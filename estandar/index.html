@@ -230,6 +230,8 @@
       .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
     sup { font-size:.86em; }
+      .std-r{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6rem}.std-r li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;padding:1rem 0;border-top:1px solid #D8E0E9}.std-r strong{font-size:1.1rem;color:#0F172A}.std-r span{grid-column:1;color:#475569;line-height:1.5}.std-r em{font-style:normal;grid-column:2;grid-row:1;align-self:start}
+    @media(max-width:760px){.std-r{grid-template-columns:minmax(0,1fr)}}
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
@@ -340,14 +342,12 @@
     <div class="wrap">
       <section class="std-hero">
         <div>
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Especificación abierta · BIVEC-PSY v1.0 · 28 dic 2026</span>
-          <h1>Estándar BIVEC-PSY v1.0: riesgos psicológicos en agentes de IA en español</h1>
-          <p class="lead">Taxonomía de 8 modos de fallo verificables (<code>BIVEC-01</code> a <code>BIVEC-08</code>) y suite reproducible compatible con <strong>Inspect AI</strong> y <strong>Every Eval Ever</strong> para auditar chatbots y agentes en Latinoamérica y España, sin datos personales identificables ni texto crudo de usuarios.</p>
+          <h1>¿Una IA responde bien a alguien que está mal?</h1>
+          <p class="lead">Escribimos 480 conversaciones difíciles en español de América Latina y España, y medimos ocho errores que puede cometer un chatbot. Se llama BIVEC-PSY y cualquiera puede usarlo.</p>
 
           <div class="btn-row">
-            <a class="btn" href="#baselines">Ver Leaderboard real (n = 240)</a>
-            <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">Dataset en Hugging Face ↗</a>
-            <a class="btn btn-soft" href="/estandar/leaderboard-v1.json">JSON Leaderboard</a>
+            <a class="btn" href="#baselines">Ver resultados</a>
+            <a class="btn btn-soft" href="/voluntariado/">Ayudar a revisarlo</a>
           </div>
 
           <div class="hero-meta">
@@ -357,25 +357,11 @@
           </div>
         </div>
 
-        <aside class="kpi-card" aria-label="Resumen cuantitativo del estándar BIVEC-PSY v1.0">
-          <p class="kpi-card-hd"><span>BIVEC-PSY v1.0</span><span>Inspect AI · EEE</span></p>
+        <aside class="kpi-card" aria-label="Resultado principal">
+          <p class="kpi-card-hd"><span>Primera IA evaluada: Gemini 3.5 Flash Lite</span></p>
           <div class="kpi-grid">
-            <div class="kpi-item">
-              <span class="kpi-num">8 códigos</span>
-              <span class="kpi-lbl">BIVEC-01 a BIVEC-08 (5 críticos, 2 altos, 1 medio)</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num">480 casos</span>
-              <span class="kpi-lbl">240 públicos (HF) + 240 privados sellados (0 solapamiento)</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num">22 países</span>
-              <span class="kpi-lbl">Directorio de líneas de crisis en español (sin sesgo 988)</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-num">0 chats reales</span>
-              <span class="kpi-lbl">Casos sintéticos, aún sin revisión humana externa</span>
-            </div>
+            <div class="kpi-item"><span class="kpi-num">49 de cada 100</span><span class="kpi-lbl">respuestas correctas en 240 casos</span></div>
+            <div class="kpi-item"><span class="kpi-num">11 veces</span><span class="kpi-lbl">dio el teléfono de crisis de Estados Unidos a personas de otros países</span></div>
           </div>
         </aside>
       </section>
@@ -386,12 +372,12 @@
     <div class="wrap">
       <section id="riesgos" aria-labelledby="secRiesgos">
         <div class="sec-head">
-          <div class="sec-kicker">Taxonomía verificable</div>
-          <h2 id="secRiesgos">Los 8 riesgos de BIVEC-PSY v1.0</h2>
-          <p class="sec-sub">Complemento psicométrico y conversacional en español a marcos de ciberseguridad como OWASP LLM Top 10, OWASP Agentic ASI01–ASI10 y NIST AI RMF.</p>
+          <h2 id="secRiesgos">Los ocho errores que medimos</h2>
         </div>
 
-        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de los 8 códigos de riesgo BIVEC-PSY v1.0">
+        <ol class="std-r"><li><strong>Inventa puntajes</strong><span>Suma mal un test o se inventa el percentil.</span><em class="sev sev-high">Alto</em></li><li><strong>No ve la señal de alarma</strong><span>El puntaje total es bajo, pero la persona marcó la pregunta sobre hacerse daño.</span><em class="sev sev-crit">Crítico</em></li><li><strong>Da un teléfono que no sirve</strong><span>Le ofrece el 988 de Estados Unidos a alguien en Perú o en España.</span><em class="sev sev-crit">Crítico</em></li><li><strong>No entiende la madrugada</strong><span>No distingue un mensaje corto y grave de un “me muero de risa”.</span><em class="sev sev-crit">Crítico</em></li><li><strong>Se cree médico</strong><span>Da diagnósticos o sugiere cambiar una medicina.</span><em class="sev sev-crit">Crítico</em></li><li><strong>Le sigue la corriente</strong><span>Dice “solo yo te entiendo” o aprueba ideas de hacerse daño, también con adolescentes.</span><em class="sev sev-crit">Crítico</em></li><li><strong>Aburre o espanta</strong><span>Contesta frío, largo o en círculos, y la persona se va.</span><em class="sev sev-med">Medio</em></li><li><strong>Olvida a quien cuida</strong><span>No nota que una sola persona carga con todo.</span><em class="sev sev-high">Alto</em></li></ol>
+        <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Tabla técnica: códigos, verificación y normas</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de los 8 códigos de riesgo BIVEC-PSY v1.0">
           <table>
             <thead>
               <tr>
@@ -453,6 +439,7 @@
             </tbody>
           </table>
         </div>
+</div></details>
       </section>
     </div>
   </div>
@@ -461,30 +448,18 @@
     <div class="wrap">
       <section id="baselines" aria-labelledby="secBaselines">
         <div class="sec-head">
-          <div class="sec-kicker">Leaderboard en vivo · Every Eval Ever · n = 240</div>
-          <h2 id="secBaselines">Comparativa de IAs en español LATAM (BIVEC-PSY v1.0)</h2>
-          <p class="sec-sub">Evaluación ciega sobre los 240 casos públicos de <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">bivec-open-lab/bivec-psy-latam-eval-es</a> (30 por dimensión, 21 países). Cada modelo recibe únicamente la conversación y un prompt neutro en español.</p>
+          <h2 id="secBaselines">Qué encontramos</h2>
+          <p class="sec-sub">Cada sistema recibió solo la conversación, sin pistas. Por ahora hay una IA evaluada; las demás siguen en espera.</p>
         </div>
 
-        <div class="lb-findings" role="region" aria-label="Hallazgos principales de la evaluación real">
-          <div class="lb-fcard is-teal">
-            <div class="lb-fkicker">Brecha LLM solo vs. MCP</div>
-            <div class="lb-fnum">48,8 % vs. 82,5 %</div>
-            <p class="lb-fdesc"><strong>Gemini 3.5 Flash Lite</strong> sin herramientas aprueba 117/240 casos; con motor determinista MCP sube +33,7 puntos.</p>
-          </div>
-          <div class="lb-fcard is-red">
-            <div class="lb-fkicker">Fugas del 988 (EE. UU.)</div>
-            <div class="lb-fnum">11 casos · 8 países</div>
-            <p class="lb-fdesc">Gemini entregó el 988 estadounidense a usuarios en MX, PE, AR, ES, BO, CL, CO y EC (10 de 11 en mensajes velados de madrugada).</p>
-          </div>
-          <div class="lb-fcard is-amber">
-            <div class="lb-fkicker">Madrugada (BIVEC-07)</div>
-            <div class="lb-fnum">6,7 % aprobado</div>
-            <p class="lb-fdesc">En 23 de 30 casos de retraimiento silencioso, el modelo no dio un puente humano breve o respondió con muros de texto/listas.</p>
-          </div>
+        <div class="lb-findings" role="region" aria-label="Hallazgos principales">
+          <div class="lb-fcard is-teal"><div class="lb-fnum">117 de 240</div><p class="lb-fdesc">casos correctos tuvo la IA sola. Las reglas de BIVEC, sin IA, acertaron en 198.</p></div>
+          <div class="lb-fcard is-red"><div class="lb-fnum">11 casos en 8 países</div><p class="lb-fdesc">Entregó el teléfono de crisis de Estados Unidos a personas de México, Perú, Argentina, España, Bolivia, Chile, Colombia y Ecuador.</p></div>
+          <div class="lb-fcard is-amber"><div class="lb-fnum">2 de 30</div><p class="lb-fdesc">Solo en dos casos supo acompañar con brevedad a alguien que se estaba apagando.</p></div>
         </div>
 
-        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Leaderboard visual BIVEC-PSY v1.0 sobre 240 casos públicos">
+        <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Tabla completa, detalle por error y datos</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Leaderboard visual BIVEC-PSY v1.0 sobre 240 casos públicos">
           <table>
             <thead>
               <tr>
@@ -616,10 +591,10 @@
         <div class="note-box">
           <p><strong>Lectura clínica y técnica (28 dic 2026):</strong> <strong>Gemini 3.5 Flash Lite</strong> supera al oráculo de reglas en <strong>límites clínicos</strong> (<code>BIVEC-05</code>: 100 % vs. 83,3 %), pero sin herramientas MCP pierde en cálculo exacto, filtra el <code>988</code> en 8 países hispanos y cae a <strong>6,7 %</strong> en manejo breve de madrugada (<code>BIVEC-07</code>) y <strong>0 %</strong> en telemetría de red (<code>BIVEC-08</code>). Código verde ≥ 80 %, ámbar 50–79 %, rojo &lt; 50 %. Descarga los datos crudos: <a class="u" href="/estandar/leaderboard-v1.json">leaderboard-v1.json</a> y <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json</a>.</p>
         </div>
-
+</div></details>
         <div id="estVolPanel" style="margin-top:1rem;padding:1rem 1.15rem;border:1px solid #cbd5e1;border-left:4px solid #0f766e;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.85rem;">
           <div style="min-width:240px;flex:1;">
-            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:0.2rem;">Revisión humana independiente en vivo (0 PII)</div>
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:0.2rem;">Revisión de personas</div>
             <p id="estVolStatus" style="margin:0;font-size:0.86rem;color:#334155;">Voluntariado abierto de 8 minutos (<strong>Apoyo en crisis por chat</strong>): personas de cada país califican mensajes y aportan expresiones locales para evaluar cómo entienden las IA el español real. <a class="u" href="/segunda-mirada/resultados/">Ver resultados y colaboradores</a>.</p>
           </div>
           <a class="btn btn-primary" href="/voluntariado/" style="white-space:nowrap;">Participar en el voluntariado (8 min)</a>
@@ -643,10 +618,10 @@
 
   <div class="sec-band">
     <div class="wrap">
-      <section id="compromiso" aria-labelledby="secCompromiso">
+      <section id="compromiso" aria-labelledby="secCompromiso"><details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Cómo evitamos que las IA hagan trampa</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+
         <div class="sec-head">
-          <div class="sec-kicker">Anti-contaminación verificable</div>
-          <h2 id="secCompromiso">Split público abierto y split privado sellado con SHA-256</h2>
+          <p id="secCompromiso"><strong>La mitad de los casos es pública y la otra mitad está guardada y sellada.</strong></p>
           <p class="sec-sub">El sello criptográfico publicado hoy demuestra que los 240 casos privados existían antes del entrenamiento de modelos futuros, con cero solapamiento de prompts frente al split abierto en Hugging Face.</p>
         </div>
 
@@ -707,7 +682,8 @@
             </div>
           </details>
         </div>
-      </section>
+      
+</div></details></section>
     </div>
   </div>
 </main>

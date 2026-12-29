@@ -64,3 +64,11 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /herramientas/iramuteq-reinert-web /herramientas/iramuteq-web-reinert/ 301
 /herramientas/iramuteq-reinert-web/ /herramientas/iramuteq-web-reinert/ 301
 /herramientas/iramuteq-reinert-web/* /herramientas/iramuteq-web-reinert/ 301
+
+# Direcciones que los robots e IA piden y no existían
+/.well-known/agent.json /.well-known/agent-card.json 301
+/ai.txt /llms.txt 301
+/docs /developers/ 301
+/acerca/ /nosotros/ 301
+/preservacion/ /permanencia/ 301
+/test-phq-gad-es/archivos/Anexo1_Cuadernillo_PHQ9_GAD7_Imprimible.pdf /test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf 301

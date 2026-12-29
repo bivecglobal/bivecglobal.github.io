@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261227v300" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261228v330" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261228p0" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -387,12 +387,17 @@
     @media (hover:none) and (pointer:coarse) {
       input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size:max(16px, 1rem) !important; }
     }
+      .cfg-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.15rem;align-items:start;max-width:1040px}.cfg-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem}.cfg-card:first-child{grid-row:span 2}
+    .cfg-card .ok-msg:empty,.cfg-card .err-msg:empty{min-height:0;margin:0}
+    .eval-card-meta{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:center}
+    @media(max-width:1000px){.cfg-grid{grid-template-columns:minmax(0,1fr);max-width:560px}.cfg-card:first-child{grid-row:auto}}
   </style>
 <link rel="canonical" href="https://somosbivec.com/app/">
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script defer src="/shared/bivec-icons-v292.js?v=20261227v293"></script>
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261228v1")</script><!-- /BIVEC:TEMA -->
 </head>
 <body>
 <a class="bvc-skip-link" href="#authView">Saltar al contenido principal</a>
@@ -404,7 +409,7 @@
     <div style="margin-bottom:0.85rem;">
       <a href="../" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:var(--muted);min-height:32px;">← BIVEC Open Lab</a>
     </div>
-    <h1 class="auth-brand" style="margin:0 0 0.25rem;">BIVEC <span>Open Lab</span></h1>
+    <h1 class="auth-brand" style="margin:0 0 0.25rem;font-weight:500;"><svg style="vertical-align:-7px;margin-right:.5rem;flex:none" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg>BIVEC <span>Open Lab</span></h1>
     <p class="auth-sub" style="margin-bottom:0.7rem;">Crea enlaces anónimos y guarda tus evaluaciones desde cualquier dispositivo.</p>
     <div id="authCtxBanner" style="display:none;margin-bottom:0.85rem;padding:0.6rem 0.78rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:9px;font-size:0.79rem;color:#0F766E;font-weight:600;line-height:1.4;"></div>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem;margin-bottom:1rem;padding:0.55rem 0.72rem;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;font-size:0.75rem;color:#334155;line-height:1.4;">
@@ -1724,6 +1729,17 @@ async function logout() {
   } catch(e) {}
 })();
 
+// El servidor nombra el espacio con la primera palabra; si es un título ("Psic.", "Dra."), usa el nombre
+function nombreEspacio() {
+  const ws = state && state.active_workspace, u = state && state.user;
+  if (!ws || !u || !/^Espacio de (psic|psicóloga?|psicologa?|dra?|lic|licda|mgs|mgtr|msc|ing|prof|sra?|srta)\.?$/i.test(ws.name || "")) return;
+  const p = String(u.name || "").split(/\s+/).find(x => x && !/\.$/.test(x) && !/^(psic|psicóloga?|psicologa?|dra?|lic|licda|mgs|mgtr|msc|ing|prof|sra?|srta)$/i.test(x));
+  if (!p) return;
+  const name = "Espacio de " + p; ws.name = name;
+  (state.workspaces || []).forEach(x => { if (x.id === ws.id) x.name = name; });
+  api(`/api/workspaces/${ws.id}`, { method: "PATCH", body: JSON.stringify({ name }) }).catch(() => {});
+}
+
 async function loadMe(opts = {}) {
   if (pendingResetToken) { showResetView(); return; }
   if (!getToken()) {
@@ -1947,6 +1963,7 @@ function openFolderMenu(ev, id) {
 }
 
 function renderSidebar() {
+  nombreEspacio();
   if (!state) return;
   const act = state.active_workspace;
   const trig = document.getElementById("wsTriggerName");
@@ -2133,7 +2150,7 @@ function renderMain() {
   if (currentView === "catalogo") {
     el.innerHTML = `
       <div class="page-head">
-        <div><h2 class="view-h1">Catálogo de instrumentos</h2><p>6 instrumentos con enlaces 1 a 1 o grupales listos para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
+        <div><h2 class="view-h1">Catálogo de tests</h2><p>Elige uno y crea el enlace para una persona o un grupo.</p></div>
       </div>
       <div class="cat-grid">
         <div class="cat-card">
@@ -2142,8 +2159,8 @@ function renderMain() {
               <span class="tag ok"><span class="dot"></span>Disponible</span>
               <span class="tag">Personalidad · 120 ítems</span>
             </div>
-            <h3>Test Big Five (BF-ES · IPIP-NEO-120)</h3>
-            <p>5 factores y 30 facetas con baremos en español (N = 2.518). Aplicación 1 a 1 o grupal, PDF editable y Excel listo para SPSS/Jamovi.</p>
+            <h3>Personalidad (Big Five)</h3>
+            <p>Cinco rasgos y 30 facetas. Recibes el informe en PDF y la base en Excel.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'bf-es')">+ Crear evaluación</button>
@@ -2157,7 +2174,7 @@ function renderMain() {
               <span class="tag">Clínica · 7 a 16 ítems</span>
             </div>
             <h3>Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
-            <p>Seguimiento T1 a Tn con baremos estratificados en 5 países (N = 275.908), cálculo de cambio fiable RCI, PDF clínico y Excel para SPSS.</p>
+            <p>Puedes repetirlo con la misma persona y ver si mejoró entre una medición y otra.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>
@@ -2170,8 +2187,8 @@ function renderMain() {
               <span class="tag ok"><span class="dot"></span>Disponible</span>
               <span class="tag">Vocacional · 30 ítems</span>
             </div>
-            <h3>Orientación Vocacional (Holland · Mini-IP)</h3>
-            <p>6 áreas vocacionales RIASEC cruzadas con Big Five y salarios en 22 países. Incluye Word (.docx) con gráficos, resumen grupal y Excel.</p>
+            <h3>Orientación vocacional (Holland)</h3>
+            <p>Intereses, carreras afines y referencias de sueldo. Informe en Word para el estudiante y la familia.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'vocacional')">+ Crear evaluación</button>
@@ -2184,8 +2201,8 @@ function renderMain() {
               <span class="tag ok"><span class="dot"></span>Disponible</span>
               <span class="tag">Bienestar · 13 o 19 ítems</span>
             </div>
-            <h3>Burnout Laboral (CBI-19 en Español)</h3>
-            <p>Alternativa abierta al Maslach (MBI) para tesis y empresas: 3 subescalas (0–100), alerta PB &ge; 75, PDF A4, Excel y SPSS.</p>
+            <h3>Burnout laboral (CBI-19)</h3>
+            <p>Desgaste personal, del trabajo y del trato con clientes. Informe en Word o PDF y base en Excel.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'burnout')">+ Crear evaluación</button>
@@ -2198,8 +2215,8 @@ function renderMain() {
               <span class="tag ok"><span class="dot"></span>México · STPS</span>
               <span class="tag">20, 46 o 72 ítems</span>
             </div>
-            <h3>NOM-035-STPS-2018 (Guías I, II y III)</h3>
-            <p>Enlace anónimo para centros de trabajo, protección por área (n &ge; 5), Ecuación 1 muestral e Informe Numeral 7.7 en Word (.docx).</p>
+            <h3>Riesgo laboral en México (NOM-035)</h3>
+            <p>Enlace anónimo para tu centro de trabajo, resultados por área e informe oficial en Word.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','nom035')">+ Crear evaluación</button>
@@ -2210,10 +2227,10 @@ function renderMain() {
           <div>
             <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
               <span class="tag ok"><span class="dot"></span>Ecuador · SUT 2026</span>
-              <span class="tag">58 ítems · MDT-2025-102/186</span>
+              <span class="tag">58 ítems</span>
             </div>
-            <h3>Riesgo Psicosocial MDT-58 (Ecuador)</h3>
-            <p>Cuestionario oficial actualizado a D.E. 255 y MDT-2025-102/186, alertas PEDVAL, Informe Técnico (.docx) y Plan Anual SUT.</p>
+            <h3>Riesgo laboral en Ecuador (MDT-58)</h3>
+            <p>Cuestionario del Ministerio del Trabajo, resultados por área, informe en Word y plan anual.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','mdt58')">+ Crear evaluación</button>
@@ -2226,8 +2243,8 @@ function renderMain() {
               <span class="tag ok"><span class="dot"></span>Gratis en 1 a 1</span>
               <span class="pro-chip">${LOCK_SVG}Grupos: Pro / $29</span>
             </div>
-            <h3>Batería de 2 Tests en 1 Enlace</h3>
-            <p>Une 2 tests seguidos (Big Five, Vocacional, PHQ/GAD o Burnout) en un mismo enlace y recibe ambos informes vinculados por código.</p>
+            <h3>Dos tests en un solo enlace</h3>
+            <p>La persona responde uno y sigue con el otro. Recibes los dos informes juntos.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-soft btn-sm" style="min-height:40px;" onclick="openNewEvalModal('one','battery')">+ 1 persona (Gratis)</button>
@@ -2236,10 +2253,10 @@ function renderMain() {
         </div>
       </div>
       <div style="margin-top:1.1rem;padding:0.9rem 1.15rem;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;font-size:0.84rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
-        <span><strong style="color:var(--ink);">¿Buscas escalas rápidas o utilidades 100 % locales (sin enlace grupal)?</strong></span>
+        <span><strong style="color:var(--ink);">Sin crear enlace:</strong></span>
         <span style="display:flex;flex-wrap:wrap;gap:0.9rem;">
-          <a href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Autoestima Rosenberg (RSES-10) ↗</a>
-          <a href="/herramientas/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">27 calculadoras APA 7 y SST ↗</a>
+          <a href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Autoestima (Rosenberg) ↗</a>
+          <a href="/herramientas/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadoras para tesis ↗</a>
         </span>
       </div>`;
     return;
@@ -2250,7 +2267,7 @@ function renderMain() {
     const logoUnlocked = canUseReportLogo();
     const isProWs = ws.plan === "pro" || hasProPlan();
     const foldersCardHtml = `
-      <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem;margin-bottom:1.15rem;">
+      <div class="cfg-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
           <h3 style="margin:0;font-size:0.98rem;color:var(--ink);">Carpetas de este espacio</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="openModal('projModal')">+ Nueva carpeta</button>
@@ -2266,9 +2283,10 @@ function renderMain() {
       </div>`;
     el.innerHTML = `
       <div class="page-head">
-        <div><h2 class="view-h1">Ajustes</h2><p>Datos por defecto de tus informes y carpetas en <strong>${esc(ws.name)}</strong>.</p></div>
+        <div><h2 class="view-h1">Ajustes</h2><p>Lo que aparece en tus informes, tus carpetas y tu contraseña.</p></div>
       </div>
-      <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem;margin-bottom:1.15rem;">
+      <div class="cfg-grid">
+      <div class="cfg-card">
         <div class="field"><label for="cfgWsName">Nombre del espacio</label><input id="cfgWsName" value="${esc(ws.name)}"></div>
         <div class="field"><label for="cfgEval">Tu nombre en los PDFs</label><input id="cfgEval" value="${esc(rDef.evaluator || state.user.name || "")}" placeholder="Ej. Psic. Alexander Imbaquingo"></div>
         <div class="field"><label for="cfgBrand">Nombre de tu centro o empresa (opcional)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)"></div>
@@ -2316,7 +2334,7 @@ function renderMain() {
         <div id="cfgErr" class="err-msg"></div>
       </div>
       ${foldersCardHtml}
-      <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem;">
+      <div class="cfg-card">
         <h3 style="margin:0 0 0.25rem;font-size:0.98rem;color:var(--ink);">Seguridad de tu cuenta</h3>
         <p style="margin:0 0 1rem;font-size:0.81rem;color:var(--muted);">Cambia tu contraseña cuando lo necesites.</p>
         <form onsubmit="changePassword(event)">
@@ -2326,7 +2344,7 @@ function renderMain() {
           <div id="cpMsg" class="ok-msg"></div>
           <div id="cpErr" class="err-msg"></div>
         </form>
-      </div>`;
+      </div></div>`;
     return;
   }
 
@@ -2363,7 +2381,7 @@ function renderMain() {
           <button class="btn btn-ghost btn-sm" style="min-height:44px;" onclick="openNewEvalModal('group')">Grupo</button>
           ${canAssignExisting ? `<button class="btn btn-soft btn-sm" style="min-height:44px;" onclick="openAddToFolderModal('${esc(proj.id)}')">+ Agregar existentes</button>` : ""}
         </div>
-        ${!proj ? `<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);">¿Quieres ver cómo luce un informe terminado antes de crear el tuyo? <a href="/test-riesgo-psicosocial-ecuador/?demo=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abrir demo Ecuador (N = 60)</a> · <a href="/test-nom-035/?demo=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Demo NOM-035</a></div>` : ""}
+        ${!proj ? `<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);">¿Quieres ver un informe terminado antes de crear el tuyo? <a href="/evaluacion/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abre “Ver muestra” en cualquier test</a></div>` : ""}
       </div>`;
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
@@ -2778,7 +2796,7 @@ function renderEvalRows() {
       isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${hasBat ? `${nTot}→${n2Tot}` : `${nTot}`} resp.</strong></span>`,
       timeLabel ? `<span title="${esc(exactTitle)}">${esc(timeLabel)}</span>` : "",
       (!proj && pObj) ? `<span>${esc(pObj.name)}</span>` : ""
-    ].filter(Boolean).join(" · ");
+    ].filter(Boolean).join("");
 
     const pulseCls = (window._lastCreatedCode && window._lastCreatedCode === s.code) ? " just-created" : "";
 
@@ -3161,7 +3179,7 @@ function syncEvAdvLabel() {
   if (p8On) tags.push("sin pregunta 9");
   if (sum) sum.textContent = tags.length
     ? `Más opciones (${tags.join(" · ")})`
-    : (isReg ? "Más opciones (carpeta y resultados visibles)" : (evalTab === "one" ? "Más opciones (carpeta y unir 2 tests)" : "Más opciones (carpeta, unir 2 tests y comité de ética)"));
+    : (evalTab === "one" ? "Más opciones (guardar en carpeta)" : (isReg ? "Más opciones (carpeta y resultados visibles)" : "Más opciones (carpeta, resultados y comité de ética)"));
   if (note) note.style.color = showOn ? "#92400e" : "var(--muted)";
 }
 
@@ -3987,7 +4005,7 @@ function onEvJurisdictionChange(sel) {
   try { if (sel && sel.value) localStorage.setItem("bivec:jurisdiction", sel.value); } catch (e) {}
   syncEvCommitteePlaceholder();
 }
-(async function initEvJurisdiction22() {
+async function initEvJurisdiction22() {
   const sel = document.getElementById("evJurisdiction");
   if (!sel || !window.BivecConsent) return;
   const initIso = window.BivecConsent.resolveDefaultJurisdiction("");
@@ -4008,7 +4026,10 @@ function onEvJurisdictionChange(sel) {
       }
     }
   } catch (e) {}
-})();
+}
+// La lista de países se carga con "defer": hay que esperar a que exista
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initEvJurisdiction22);
+else initEvJurisdiction22();
 
 loadMe();
 </script>

@@ -221,7 +221,7 @@
           term: "pago único · sin suscripción · hasta 500 trabajadores",
           cta: "Desbloquear Carpeta NOM-035 ($29 USD)",
           bullets: [
-            "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx, 20–30 págs.) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
+            "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
             "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
             "Constancia verificable de aplicación anónima con QR (/v/) y logotipo propio sin marca BIVEC",
             "Comprobante fiscal internacional con espacio para tu RFC y Razón Social (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
@@ -238,7 +238,7 @@
           term: "pago único · USD directo · sin suscripción · hasta 500 trabajadores",
           cta: "Desbloquear Carpeta SUT 2026 ($29 USD)",
           bullets: [
-            "Carpeta SUT Completa (.zip): 1 Documento Maestro Word (.docx, 20–32 págs.) con Informe Técnico + Programa 3 Niveles + 1 solo bloque de 5 firmas",
+            "Carpeta SUT Completa (.zip): 1 Documento Maestro Word (.docx) con Informe Técnico + Programa 3 Niveles + 1 solo bloque de 5 firmas",
             "Mapa de Calor Área × Dimensión (IPER D.E. 255), alertas PEDVAL (MDT-2025-102/186), perfil sociodemográfico y cronograma mensual Mes 1–12",
             "Excel operativo SUT (.xlsx) listo para copiar indicadores de Ejecución/Cobertura en sut.trabajo.gob.ec + PDF Gerencial A4 + Constancia /v/",
             "Actualizado a D.E. 255, MDT-2024-196, MDT-2025-102/186, Sentencia CC 99-22-IN/26, SISAT 00004-2026 y LOPDP (Res. SPDP 2026)"

@@ -1706,7 +1706,7 @@ function renderReport(useStd, opts = {}) {
         <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--muted);line-height:1.45;">Referencia estadística de muestra en línea de conveniencia (N = 2.518 en 15 países hispanohablantes, predominio México y España); no sustituye un baremo probabilístico nacional.</p>
       </div>
       <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
-        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF (3 págs.)</span></button>
+        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF<span class="solo-pc"> (3 págs.)</span></span></button>
         <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
         ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
@@ -3287,7 +3287,7 @@ function humanReason(reasons, durSec) {
   if (!reasons || !reasons.length) return "";
   const joined = reasons.join(" ").toLowerCase();
   const out = [];
-  if (/r[aá]pid|duraci|speed|ms|seg/.test(joined)) out.push(durSec ? `Respondió muy rápido (${fmtDur(durSec)})` : "Respondió muy rápido");
+  if (/r[aá]pid|duraci[oó]n|speed|\btiempo\b|\d\s?ms\b/.test(joined)) out.push(durSec ? `Respondió muy rápido (${fmtDur(durSec)})` : "Respondió muy rápido");
   if (/racha|longstring|id[eé]ntic|varianza|irv|uniform/.test(joined)) out.push("Respuestas repetitivas");
   if (/consisten|r_pers|contradic/.test(joined)) out.push("Patrón inconsistente");
   return out.length ? out.slice(0, 2).join(" · ") : "Revisar respuestas";
@@ -3551,7 +3551,7 @@ async function loadEvaluatorPanel(opts) {
     const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
     const hBrand = document.getElementById("headerBrandLink");
     if (hBrand) {
-      hBrand.innerHTML = `BIVEC<span class="b-sub">Open Lab</span>`;
+      hBrand.innerHTML = `<svg style="vertical-align:-7px;margin-right:.5rem;flex:none" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span style="font-weight:500">BIVEC</span><span class="b-sub">Open Lab</span>`;
       hBrand.href = hasSuite ? SUITE_URL_BASE : "../";
     }
     const hsb = document.getElementById("headerSuiteBtn");

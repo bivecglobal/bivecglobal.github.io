@@ -156,7 +156,7 @@
     .btn-soft { background:#fff; color:var(--ink); border-color:var(--line-strong); }
     .btn-soft:hover { background:var(--subtle); border-color:#94A3B8; }
 
-    .hero-specs { display:flex; flex-wrap:wrap; gap:.45rem 1.25rem; font-size:.81rem; color:var(--muted); font-weight:500; }
+     .hero-specs { display:flex; flex-wrap:wrap; gap:.45rem 1.25rem; font-size:.81rem; color:var(--muted); font-weight:500; }
     .hero-specs span { display:inline-flex; align-items:center; gap:.35rem; }
     .hero-specs strong { color:var(--ink); font-weight:600; }
 
@@ -363,9 +363,8 @@
     <div class="wrap">
       <section class="dev-hero">
     <div>
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OpenAPI 3.1 · Remote MCP · Python SDK (MIT)</span>
-      <h1>Psicometría determinista en español por API, Python y MCP</h1>
-      <p class="lead">Califica PHQ-9/PHQ-8, GAD-7, Big Five (IPIP-NEO-120), Holland RIASEC y Burnout CBI-19 con baremos hispanohablantes verificados (N = 275.908), paridad 0,0000 frente a R/SPSS y salida HL7 FHIR R4 / LOINC.</p>
+      <h1>Califica tests en español desde tu programa o tu IA</h1>
+      <p class="lead">Envías las respuestas y recibes el puntaje, el nivel y el percentil. Siempre el mismo resultado, porque lo calcula una fórmula y no una IA. Gratis y sin clave.</p>
 
       <div class="install-bar">
         <code><span class="prompt">$</span>pip install bivec-psychometrics</code>
@@ -373,17 +372,11 @@
       </div>
 
       <div class="btn-row">
-        <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Abrir API Playground ↗</a>
-        <a class="btn btn-soft" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">Paquete en PyPI ↗</a>
-        <a class="btn btn-soft" href="/estandar/">Estándar BIVEC-PSY v1.0 →</a>
-        <a class="btn btn-soft" href="/en/">English Docs (EN) →</a>
+        <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Probar la API</a>
+        <a class="btn btn-soft" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">Ver el código</a>
       </div>
 
-      <div class="hero-specs">
-        <span><strong>0 dependencias</strong> en Python</span>
-        <span><strong>28/28</strong> Golden Vectors</span>
-        <span><strong>CORS *</strong> sin clave para lectura</span>
-      </div>
+      <p class="hero-specs"><span>Tests: PHQ-9, GAD-7, Big Five, Holland, CBI-19, NOM-035 y MDT-58.</span></p>
     </div>
 
     <div class="code-shell" aria-label="Ejemplo de llamada y respuesta JSON determinista">
@@ -414,17 +407,15 @@
     <div class="wrap">
   <section class="sec" aria-labelledby="secTracks">
     <div class="sec-head">
-      <div class="sec-kicker">3 rutas de integración</div>
-      <h2 id="secTracks">Usa el motor localmente, por HTTP o desde agentes de IA</h2>
-      <p class="sec-sub">El mismo motor determinista corre en tu entorno Python offline, en Cloudflare Edge por OpenAPI 3.1 y como servidor oficial en el Registro MCP.</p>
+      <h2 id="secTracks">Tres formas de usarlo</h2>
     </div>
 
     <div class="tracks-3">
       <article class="track">
         <div>
           <span class="track-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <h3>1. Python SDK (PyPI)</h3>
-          <p>Ejecución 100 % offline sin dependencias externas para pipelines de investigación, notebooks Jupyter, validación masiva de cohortes y backends Django/FastAPI.</p>
+          <h3>En Python</h3>
+          <p>Se instala con un comando y funciona sin internet.</p>
           <pre tabindex="0"><code>from bivec_psychometrics import (
     score_phq9
 )
@@ -439,8 +430,8 @@ score_phq9([2,2,1,2,1,1,1,1,0])</code></pre>
       <article class="track t-teal">
         <div>
           <span class="track-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></span>
-          <h3>2. Remote MCP (Agentes IA)</h3>
-          <p>Conecta Claude, Cursor, ChatGPT o agentes propios vía Streamable HTTP (14 herramientas, 6 recursos y 3 prompts · MCP 2025-11-25) con Server Card SEP-2127 y enrutamiento de crisis en 22 países.</p>
+          <h3>Desde una IA</h3>
+          <p>Conecta Claude, ChatGPT o Cursor con esta dirección y pídele que califique un test.</p>
           <pre tabindex="0"><code># Endpoint MCP Streamable HTTP
 https://api.somosbivec.com/mcp
 
@@ -456,8 +447,8 @@ io.github.bivecglobal/bivec-psychometrics</code></pre>
       <article class="track t-cobalt">
         <div>
           <span class="track-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-          <h3>3. REST OpenAPI 3.1 y FHIR R4</h3>
-          <p>Calificación sin datos personales identificables, cálculo longitudinal RCI / MCID (IRT-EAP), bundles HL7 FHIR R4 Observation/QuestionnaireResponse y flujos n8n/Make.</p>
+          <h3>Desde cualquier programa</h3>
+          <p>Una llamada web. También entrega el formato médico FHIR.</p>
           <pre tabindex="0"><code>GET https://api.somosbivec.com/openapi.json
 POST https://api.somosbivec.com/v1/rci
 POST https://api.somosbivec.com/v1/fhir</code></pre>
@@ -473,10 +464,11 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
   </div>
 
   <!-- BANDA OSCURA: ARQUITECTURA DETERMINISTA SIN DATOS PERSONALES -->
-  <section class="arch-band" aria-labelledby="secArch">
+  <div class="wrap"><details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Cómo funciona por dentro</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<section class="arch-band" aria-labelledby="secArch">
     <div class="wrap">
       <p class="arch-kicker">Arquitectura verificable · sin datos personales</p>
-      <h2 id="secArch">Un mismo motor determinista de extremo a extremo</h2>
+      <h3 id="secArch">Un mismo motor determinista de extremo a extremo</h3>
       <p class="arch-sub">Tanto en local con Python como en Cloudflare Edge o desde agentes MCP, el cálculo usa exactamente las mismas tablas normativas y reglas de redondeo (paridad 0,0000 frente a R y SPSS).</p>
       <div class="arch-flow" role="group" aria-label="Flujo de arquitectura psicométrica BIVEC">
         <div class="arch-node">
@@ -499,13 +491,14 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
       </div>
     </div>
   </section>
+</div></details></div>
 
   <div class="sec-band">
     <div class="wrap">
-  <section class="sec" aria-labelledby="secManifests">
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Archivos para máquinas y datos abiertos</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<section class="sec" aria-labelledby="secManifests">
     <div class="sec-head">
-      <div class="sec-kicker">Datasets, manifiestos y reproducibilidad</div>
-      <h2 id="secManifests">Catálogos legibles por máquina y scripts auditables</h2>
+      <h3 id="secManifests">Catálogos legibles por máquina y scripts auditables</h3>
       <p class="sec-sub">Todos los baremos, claves de corrección, pruebas de paridad y datasets abiertos en formatos estándar con CORS abierto.</p>
     </div>
 
@@ -528,11 +521,12 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
       <strong>Licencias de terceros en API:</strong> los salarios referenciales de Chile (MINEDUC SIES / MiFuturo.cl, licencia <code>CC BY-NC</code>) están desactivados por defecto en <code>POST /v1/career-match</code> (<code>include_noncommercial=false</code>) para no comprometer integraciones comerciales. Los ítems O*NET® Mini-IP se distribuyen bajo la <a class="u" href="https://www.onetcenter.org/license_tools.html" target="_blank" rel="noopener noreferrer">O*NET Tools Developer License ↗</a> (USDOL/ETA).
     </div>
   </section>
+</div></details>
 
-  <section class="sec" aria-labelledby="secEntity">
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Ficha técnica del proyecto</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<section class="sec" aria-labelledby="secEntity">
     <div class="sec-head">
-      <div class="sec-kicker">Referencia estructurada</div>
-      <h2 id="secEntity">Ficha técnica de la entidad (Entity Facts)</h2>
+      <h3 id="secEntity">Ficha técnica de la entidad (Entity Facts)</h3>
       <p class="sec-sub">Resumen factual verificable en tercera persona para auditoría académica, documentación institucional y verificación automatizada.</p>
     </div>
 
@@ -559,6 +553,7 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
       </div>
     </div>
   </section>
+</div></details>
     </div>
   </div>
 </main>

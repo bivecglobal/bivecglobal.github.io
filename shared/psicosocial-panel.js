@@ -1107,7 +1107,7 @@
         tabContent =
           '<div class="pp-card" style="border-left:4px solid #142b47;">' +
             '<h2 class="pp-h2">Diagnóstico completado (' + totalCount + ' respuestas recolectadas)</h2>' +
-            '<p class="pp-sub">Tu grupo superó el umbral gratuito de microempresa (' + freeCap + ' trabajadores) o ya utilizaste el estudio piloto gratuito de tu cuenta. Desbloquea con <strong>1 pago único de $29 USD</strong> (sin suscripción) para acceder al panel completo, Mapa de Calor por áreas (n &ge; 5), Carpeta oficial (.zip con Documento Maestro de 20-32 páginas, Excel SPSS protegido y PDF Gerencial) y constancia criptográfica <code>/v/</code>.</p>' +
+            '<p class="pp-sub">Tu grupo superó el umbral gratuito de microempresa (' + freeCap + ' trabajadores) o ya utilizaste el estudio piloto gratuito de tu cuenta. Desbloquea con <strong>1 pago único de $29 USD</strong> (sin suscripción) para acceder al panel completo, Mapa de Calor por áreas (n &ge; 5), Carpeta oficial (.zip con Documento Maestro en Word, Excel SPSS protegido y PDF Gerencial) y constancia criptográfica <code>/v/</code>.</p>' +
             '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockCard">Desbloquear Carpeta Completa ($29 USD) →</button>' +
           '</div>';
       } else if (state.tab === "resumen") {
@@ -1162,7 +1162,7 @@
         ? '<div class="pp-card" style="background:#F8FAFC;border:1.5px dashed #142B47;text-align:center;padding:24px 20px;">' +
             '<div style="font-size:.75rem;font-weight:800;color:#0F766E;text-transform:uppercase;letter-spacing:.05em;">VISTA PRELIMINAR GRATUITA (MICROEMPRESA <= ' + freeCap + ' TRAB.)</div>' +
             '<h2 class="pp-h2" style="margin:6px 0 8px;">Desbloquea el Diagnóstico Completo y la Carpeta Oficial (.zip)</h2>' +
-            '<p class="pp-sub" style="max-width:56ch;margin:0 auto 16px;">Incluye todos los dominios/dimensiones, el <strong>Mapa de Calor Área × Dominio (n &ge; 5)</strong>, perfil sociodemográfico, Top 8 reactivos, Plan de Acción 12 meses en <strong>Word Maestro (20-32 págs.)</strong>, Excel SPSS protegido, PDF Gerencial y Constancia criptográfica <code>/v/</code>.</p>' +
+            '<p class="pp-sub" style="max-width:56ch;margin:0 auto 16px;">Incluye todos los dominios/dimensiones, el <strong>Mapa de Calor Área × Dominio (n &ge; 5)</strong>, perfil sociodemográfico, Top 8 reactivos, Plan de Acción 12 meses en <strong>Word Maestro</strong>, Excel SPSS protegido, PDF Gerencial y Constancia criptográfica <code>/v/</code>.</p>' +
             '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockTeaser">' + (suite === "nom035" ? 'Desbloquear Carpeta NOM-035 ($29 USD / ~$580 MXN)' : 'Desbloquear Carpeta SUT 2026 ($29 USD)') + '</button>' +
           '</div>'
         : '';
@@ -1227,7 +1227,7 @@
         if (!isUnlocked) return html + lockTeaser;
 
         if (!isMxSup && grp.areaDomainMatrix && grp.areaDomainMatrix.length) {
-          var hCols = grp.domains.map(function (dm) { return '<th style="font-size:.7rem;">' + esc(dm.name.split(" ").slice(0, 2).join(" ")) + '</th>'; }).join("");
+          var hCols = grp.domains.map(function (dm) { return '<th style="font-size:.7rem;">' + esc(({"Condiciones en el ambiente de trabajo":"Ambiente","Carga de trabajo":"Carga","Falta de control sobre el trabajo":"Control","Jornada de trabajo":"Jornada","Interferencia en la relación trabajo-familia":"Trabajo y familia","Relaciones en el trabajo":"Relaciones","Reconocimiento del desempeño":"Reconocimiento","Insuficiente sentido de pertenencia e inestabilidad":"Pertenencia"})[dm.name] || dm.name) + '</th>'; }).join("");
           var hRows = grp.areaDomainMatrix.map(function (row) {
             return '<tr><td><strong>' + esc(row.area) + '</strong> (' + row.n + ')</td>' + row.domains.map(function (dc) {
               return '<td style="background:' + dc.bg + ';color:' + dc.color + ';font-weight:700;text-align:center;">' + dc.mean.toFixed(1).replace(".", ",") + '</td>';

@@ -842,7 +842,7 @@
     }
   });
 
-  function computeLocal(){
+  function computeLocal(real){
     function sub(ids, minK){
       var vals = [];
       ids.forEach(function(id){
@@ -859,7 +859,7 @@
     var cb = ST.includeClient
       ? sub(["cb1","cb2","cb3","cb4","cb5","cb6"], 3)
       : {answered:0, total:6, score:null, omitted:true, band:{lbl:"Omitida (sin trato con público)", cls:"p-na", level:"omitted"}};
-    var elapsedSec = Math.max(1, Math.round((Date.now() - Number(ST.startedAt || Date.now())) / 1000));
+    var elapsedSec = real ? real.dur : Math.max(1, Math.round((Date.now() - Number(ST.startedAt || Date.now())) / 1000));
     var rts = Object.keys(ST.para).map(function(k){ return ST.para[k].tc * 50; }).sort(function(a,b){ return a-b; });
     var medRt = rts.length ? rts[Math.floor(rts.length/2)] : 0;
     var fastPct = rts.length ? Math.round((rts.filter(function(x){ return x < 1200; }).length / rts.length) * 100) : 0;
@@ -869,8 +869,9 @@
       if(v === prevRun) curRun++; else { curRun = 1; prevRun = v; }
       if(curRun > maxRun) maxRun = curRun;
     });
+    if(real){ medRt = real.med; fastPct = real.fast; }
     var straightlining = maxRun >= 12;
-    var rushed = elapsedSec < 20 || (rts.length >= 10 && fastPct >= 50);
+    var rushed = real ? ((real.dur > 0 && real.dur < 20) || real.fast >= 50) : (elapsedSec < 20 || (rts.length >= 10 && fastPct >= 50));
     var qualityFlags = [];
     if(straightlining) qualityFlags.push("Patrón repetitivo (" + maxRun + " respuestas idénticas seguidas, incluido el ítem invertido wb7)");
     if(rushed) qualityFlags.push("Tiempo total o por reactivo muy rápido (" + elapsedSec + " s; " + fastPct + " % < 1,2 s)");
@@ -2363,9 +2364,9 @@
       ST.includeJdr = Object.keys(ST.jdrAnswers).length > 0;
       ST.sgicObj = sj.sgic_hash ? { sgic_hash: sj.sgic_hash, sgic_loo: sj.sgic_loo || [] } : null;
       ST.orgContext = { area: sj.org_area || "", sede: sj.org_sede || "", tenure: sj.org_tenure || "" };
-      ST.lastRes = computeLocal();
-      ST.lastRes.elapsedSec = Number(p.duration_sec || ST.lastRes.elapsedSec || 0);
-      ST.viewingFromPanel = true;
+      ST.para = {};
+      ST.lastRes = computeLocal({ dur: Number(p.duration_sec || 0), med: Number(p.rt_median_ms || 0), fast: Number(p.rt_fast_pct || 0) });
+      ST.viewingFromPanel = true; var bRe = document.getElementById("btnReaplicar"); if(bRe) bRe.style.display = "none";
       var stStudy = (ST.panelData && ST.panelData.study) || {};
       var isInd = /^IND-/i.test(stStudy.code || ST.panelCode);
       var hasSess = Boolean(getSessTok());
