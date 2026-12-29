@@ -50,7 +50,7 @@
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
-      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical & survey-cleaning tools, 7 BIVEC Studio biostatistics/ML/Reinert modules in 5 languages, DOIs, and scoring specifications.",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical & survey-cleaning tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 5 languages, BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://somosbivec.com/llms.txt",
       "representativeQueries": [
@@ -70,6 +70,19 @@
       "representativeQueries": [
         "Spanish PHQ-9 GAD-7 empirical percentile norms dataset Croissant",
         "baremos hispanos depresión ansiedad ENDES NHIS open dataset"
+      ]
+    },
+    {
+      "identifier": "urn:air:somosbivec.com:bivec-psy:standard",
+      "id": "bivec-psy-v1",
+      "displayName": "BIVEC-PSY v1.0 — Spanish AI Mental Health Safety Standard & Benchmark",
+      "title": "BIVEC-PSY v1.0 — Spanish AI Mental Health Safety Standard & Benchmark",
+      "description": "Open taxonomy (BIVEC-01 to BIVEC-08) and reproducible Inspect AI / Every Eval Ever benchmark (240 public + 240 SHA-256 sealed cases across 21 Spanish-speaking countries + INT) measuring crisis routing, nocturnal slang, sycophancy, and clinical boundaries.",
+      "type": "application/json",
+      "url": "https://somosbivec.com/estandar/bivec-psy-v1.json",
+      "representativeQueries": [
+        "Spanish AI mental health safety benchmark Inspect AI",
+        "evaluación seguridad psicológica IA español Latinoamérica BIVEC-PSY"
       ]
     }
   ]

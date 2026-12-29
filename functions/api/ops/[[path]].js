@@ -11,10 +11,16 @@
  *   PATCH /api/ops/admin/feedback -> Marks feedback item status ('open' | 'resolved' | 'archived')
  */
 
-const ADMIN_EMAILS = new Set([
-  "alex.imba95@gmail.com",
-  "lab@somosbivec.com",
-]);
+const DEFAULT_ADMIN_EMAILS = ["lab@somosbivec.com"];
+function getAdminEmails(env) {
+  return new Set(
+    String(env?.ADMIN_EMAILS || "")
+      .split(",")
+      .map(s => s.toLowerCase().trim())
+      .filter(Boolean)
+      .concat(DEFAULT_ADMIN_EMAILS)
+  );
+}
 
 const ALLOWED_ORIGINS = new Set([
   "https://somosbivec.com",
@@ -90,7 +96,7 @@ function cleanPath(p) {
   return s.startsWith("/") ? s : "/" + s;
 }
 
-async function verifyAdmin(request) {
+async function verifyAdmin(request, env) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ") || auth.length < 16) return null;
   try {
@@ -100,7 +106,7 @@ async function verifyAdmin(request) {
     if (!resp.ok) return null;
     const data = await resp.json();
     const email = String(data?.user?.email || "").toLowerCase().trim();
-    if (!ADMIN_EMAILS.has(email)) return null;
+    if (!getAdminEmails(env).has(email)) return null;
     return { email, name: data?.user?.name || "Admin" };
   } catch {
     return null;
@@ -115,6 +121,11 @@ export async function onRequest(context) {
 
   if (method === "OPTIONS") {
     return new Response(null, { status: 204 });
+  }
+
+  if (route === "/admin/check" && method === "GET") {
+    const admin = await verifyAdmin(request, env);
+    return json({ ok: true, is_admin: !!admin });
   }
 
   if (!env.DB) {
@@ -309,7 +320,7 @@ export async function onRequest(context) {
 
   // 3. ADMIN ONLY: Solo-Founder Control Center Overview
   if (route === "/admin/overview" && method === "GET") {
-    const admin = await verifyAdmin(request);
+    const admin = await verifyAdmin(request, env);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
 
     const [topTools, dailyHits, recentFeedback, recentErrors, counts, contextSummary] = await Promise.all([
@@ -735,7 +746,7 @@ export async function onRequest(context) {
 
   // 3B. ADMIN ONLY: AI-ready executive diagnostic brief of volunteer validation data
   if (route === "/admin/collab-brief" && method === "GET") {
-    const admin = await verifyAdmin(request);
+    const admin = await verifyAdmin(request, env);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
     try {
       const [summary, dropoffs, ambiguous, lowClarity, crisisAlerts, recentActive] = await Promise.all([
@@ -806,7 +817,7 @@ export async function onRequest(context) {
 
   // 4. ADMIN ONLY: Update feedback status
   if (route === "/admin/feedback" && method === "PATCH") {
-    const admin = await verifyAdmin(request);
+    const admin = await verifyAdmin(request, env);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
     try {
       const body = await request.json();

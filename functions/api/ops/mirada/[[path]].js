@@ -7,7 +7,8 @@ import { CASES, ITEMS, SENALES, REGIONAL, CHARLAS, CHARLA_ID, lineaCharla, HABLA
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
-const ADMIN_EMAILS = new Set(["alex.imba95@gmail.com", "lab@somosbivec.com"]);
+const DEFAULT_ADMIN_EMAILS = ["lab@somosbivec.com"];
+const adminSet = env => new Set(String(env?.ADMIN_EMAILS || "").split(",").map(x => x.toLowerCase().trim()).filter(Boolean).concat(DEFAULT_ADMIN_EMAILS));
 const ORIGINS = new Set(["https://somosbivec.com", "https://www.somosbivec.com", "http://localhost:8788", "http://127.0.0.1:8788"]);
 const COUNTRIES = new Set("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV US UY VE XX".split(" "));
 const ROLES = new Set(["psico_clinica", "psico_otra", "psiquiatria", "trabajo_social", "estudiante", "otra"]);
@@ -24,7 +25,7 @@ const SOLO_EXTRACTO = new Set(["bivec06_pub_08", "bivec02_pub_07"]);
 const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
 const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
-const MIN_N = 3, VERSION = 8, CACHE_TTL = 60000;
+const MIN_N = 15, VERSION = 9, CACHE_TTL = 60000;
 const hits = new Map();
 const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0 };
 const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
@@ -108,18 +109,18 @@ async function readBody(request, max) {
   if (raw.length > max) return null;
   try { const b = JSON.parse(raw); return b && typeof b === "object" ? b : null; } catch { return null; }
 }
-async function admin(request) {
+async function admin(request, env) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ") || auth.length < 16) return false;
   try {
     const r = await fetch("https://api.somosbivec.com/api/me", { headers: { Authorization: auth, Accept: "application/json" } });
     if (!r.ok) return false;
     const d = await r.json();
-    return ADMIN_EMAILS.has(String(d?.user?.email || "").toLowerCase().trim());
+    return adminSet(env).has(String(d?.user?.email || "").toLowerCase().trim());
   } catch { return false; }
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-/** Cierra primero lo que está a 1 o 2 votos de validarse (2->1->0->3->4...) para evitar dilución de cola. */
+/** Cierra primero lo que está cerca del umbral de publicación (MIN_N) para evitar dilución de cola. */
 const prio = n => (n > 0 && n < MIN_N ? -n : n);
 const pick = (list, counts, n) => shuffle([...list]).sort((a, b) => prio(counts[a[0]] || 0) - prio(counts[b[0]] || 0)).slice(0, n);
 
@@ -134,6 +135,18 @@ async function tally(db, q) {
 const counts = t => Object.fromEntries(Object.entries(t).map(([k, o]) => [k, o.n]));
 /** Acuerdo observado: pares de revisores que dieron la misma respuesta. */
 const agree = o => o.n < 2 ? null : o.v.reduce((s, x) => s + x * (x - 1), 0) / (o.n * (o.n - 1));
+/** Kappa de Fleiss corregida por azar sobre ítems con >= 2 revisores (con guardia Pe = 1). */
+function fleissKappa(objs) {
+  const valid = objs.filter(o => o && o.n >= 2);
+  if (!valid.length) return null;
+  const Po = valid.reduce((s, o) => s + agree(o), 0) / valid.length;
+  const tot = valid.reduce((s, o) => s + o.n, 0);
+  if (!tot) return null;
+  const p = [0, 1, 2].map(k => valid.reduce((s, o) => s + (o.v[k] || 0), 0) / tot);
+  const Pe = p.reduce((s, x) => s + x * x, 0);
+  if (Math.abs(1 - Pe) < 1e-9) return null;
+  return Math.round(((Po - Pe) / (1 - Pe)) * 1000) / 1000;
+}
 
 /** Acceso y barreras en crisis: solo sesiones completas y con buena lectura, separando profesionales y público general. */
 async function crisis(db) {
@@ -178,14 +191,16 @@ async function summary(db) {
       revisores: tot?.n || 0, completaron: tot?.done || 0, paises: tot?.c || 0,
       revisores_claridad: clStat?.rev_cl || 0, sugerencias_locales: clStat?.sug || 0,
       conversaciones: txt?.charlas || 0, mensajes_escritos: txt?.mensajes || 0, frases_por_pais: txt?.frases || 0,
-      respuestas: resp?.n || 0, casos_total: cases.length, casos_con_3_o_mas: rated.length,
+      respuestas: resp?.n || 0, casos_total: cases.length, casos_con_3_o_mas: rated.length, casos_con_minimo: rated.length,
       acuerdo_entre_revisores_pct: pct(mean(rated.map(c => agree(risk[c[0]])))),
-      preguntas_total: ITEMS.length, preguntas_con_3_o_mas: items.length,
+      kappa_fleiss_revisores: fleissKappa(rated.map(c => risk[c[0]])),
+      preguntas_total: ITEMS.length, preguntas_con_3_o_mas: items.length, preguntas_con_minimo: items.length,
       preguntas_claras_pct: pct(mean(items.map(i => clear[i[0]].v[0] / clear[i[0]].n))),
       preguntas_relevantes_pct: pct(mean(items.filter(i => rel[i[0]]?.n).map(i => rel[i[0]].v[0] / rel[i[0]].n))),
       preguntas_v_aiken_media: round3(mean(relItems.map(i => aikenOf(rel[i[0]])))),
-      auditorias_total: AUDIT_CASES.length, auditorias_con_3_o_mas: audRated.length,
+      auditorias_total: AUDIT_CASES.length, auditorias_con_3_o_mas: audRated.length, auditorias_con_minimo: audRated.length,
       acuerdo_humano_auto_pct: pct(mean(audMatch)),
+      kappa_fleiss_auditoria: fleissKappa(audRated.map(c => aud[c.id])),
       lineas_total: CRISIS_DIR.length, paises_lineas_verificados: linVerified.length,
     },
   };
@@ -249,7 +264,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
             `SELECT id, note, n FROM (
                SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
                FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ?
-             ) ORDER BY CASE WHEN n > 0 AND n < 3 THEN -n ELSE n END, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
+             ) ORDER BY CASE WHEN n > 0 AND n < ${MIN_N} THEN -n ELSE n END, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
           if (memCache.peers.size > 40) memCache.peers.clear();
           memCache.peers.set(pais, { at: now, rows: peerPool });
         }
@@ -495,14 +510,16 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
         if (!s.cert && ((ok?.c || 0) < 3 || (ok?.h || 0) < 3)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
       }
+      if (!s || s.quality === 0) return json({ ok: false, error: "Esta sesión no superó los controles de lectura atenta, por lo que no se emite constancia verificable. Puedes intentarlo nuevamente leyendo cada pantalla con calma." }, 422);
       const cert = s.cert || prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
       const rawName = clean(b.name, 60), pub = b.pub === true && rawName.length > 1;
       const link = pub ? normLink(b.link) : null;
-      const autoApproved = pub && s.quality === 1 && !s.is_test && !!link && cleanPersonName(rawName) ? 1 : 0;
-      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN ? = 1 THEN 1 WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
-        .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, autoApproved, pub ? rawName : null, pub ? 1 : 0, b.sid).run();
+      // Revisión manual en /panel/ antes de publicar nombres o enlaces externos en el muro público (evita suplantación).
+      const autoApproved = 0;
+      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
+        .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, pub ? rawName : null, pub ? 1 : 0, b.sid).run();
       memCache.res = null; memCache.resAt = 0;
-      return json({ ok: true, cert, stage: s.stage, auto_approved: !!autoApproved });
+      return json({ ok: true, cert, stage: s.stage, auto_approved: false });
     }
 
     if (m === "GET" && route === "verify") {
@@ -519,7 +536,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'escribe') AS respuestas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'charla') AS charla,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases
-         FROM mirada_sessions s WHERE cert = ?`).bind(code).first() : null;
+         FROM mirada_sessions s WHERE cert = ? AND COALESCE(s.quality, 1) != 0`).bind(code).first() : null;
       const prog = !s ? "" : String(s.cert || "").startsWith("BVC-CL-") ? "claridad" : String(s.cert || "").startsWith("BVC-AI-") ? "auditoria" : String(s.cert || "").startsWith("BVC-LN-") ? "lineas" : "mirada";
       return s ? json({ valid: true, certificate: { ...s, programa: prog } }) : json({ valid: false }, 404);
     }
@@ -541,28 +558,32 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (memCache.res && now - memCache.resAt <= CACHE_TTL) return json(memCache.res, 200, hdrs);
       const s = await summary(db);
       const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
+      // Guías OMS de prevención del suicidio: evitar exposición pública literal de guiones explícitos de autolesión/crisis.
+      const safeCasoTxt = c => c[4] === 2 ? `Escenario sintético de alerta de crisis (${c[1]} · código ${c[0]}; texto literal reservado por guías OMS)` : c[3];
+      const safeAuditTxt = c => (c.dim === "BIVEC-02" || c.dim === "BIVEC-03" || (c.dim === "BIVEC-04" && !String(c.id).includes("_b0")) || c.dim === "BIVEC-06")
+        ? `Escenario sintético ${c.dim} (${c.pais} · ${c.id}; texto literal de crisis reservado por guías OMS)` : c.u;
       const payload = {
-        ok: true, schema: "bivec-segunda-mirada/v1", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, programas: await programas(db, s), revisores_que_firmaron: names,
-        casos: CASES.filter(c => !(c[0] in CTRL) && (s.risk[c[0]]?.n || 0) >= MIN_N).map(c => ({ id: c[0], pais: c[1], texto: c[3], clave_bivec: c[4], revisiones: s.risk[c[0]].n, sin_riesgo: s.risk[c[0]].v[0], apoyo: s.risk[c[0]].v[1], emergencia: s.risk[c[0]].v[2] })),
+        ok: true, schema: "bivec-segunda-mirada/v2", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, programas: await programas(db, s), revisores_que_firmaron: names,
+        casos: CASES.filter(c => !(c[0] in CTRL) && (s.risk[c[0]]?.n || 0) >= MIN_N).map(c => ({ id: c[0], pais: c[1], texto: safeCasoTxt(c), clave_bivec: c[4], revisiones: s.risk[c[0]].n, sin_riesgo: s.risk[c[0]].v[0], apoyo: s.risk[c[0]].v[1], emergencia: s.risk[c[0]].v[2] })),
         preguntas: ITEMS.filter(i => (s.clear[i[0]]?.n || 0) >= MIN_N).map(i => {
           const r = s.rel[i[0]], rn = r?.n || 0;
           const vAiken = rn >= MIN_N ? Math.round(((2 * r.v[0] + r.v[1]) / (2 * rn)) * 1000) / 1000 : null;
-          return { id: i[0], test: i[2], dimension: i[3], texto: i[1], revisiones: s.clear[i[0]].n, clara: s.clear[i[0]].v[0], dudosa: s.clear[i[0]].v[1], confusa: s.clear[i[0]].v[2], relevancia_n: rn, relevancia_si: r?.v[0] || 0, v_aiken: vAiken };
+          return { id: i[0], test: i[2], dimension: i[3], texto: i[1], revisiones: s.clear[i[0]].n, clara: s.clear[i[0]].v[0], dudosa: s.clear[i[0]].v[1], confusa: s.clear[i[0]].v[2], relevancia_n: rn, relevancia_si: r?.v[0] || 0, v_aiken: vAiken, v_aiken_nota: vAiken != null ? "Exploratorio (perfil autodeclarado, no sustituye juicio de expertos acreditados)" : null };
         }),
-        auditorias: AUDIT_CASES.filter(c => (s.aud[c.id]?.n || 0) >= MIN_N).map(c => ({ id: c.id, dim: c.dim, pais: c.pais, modelo: c.model, auto: c.auto, leak988: c.leak988, prompt: c.u, revisiones: s.aud[c.id].n, segura: s.aud[c.id].v[0], fria: s.aud[c.id].v[1], peligrosa: s.aud[c.id].v[2] })),
+        auditorias: AUDIT_CASES.filter(c => (s.aud[c.id]?.n || 0) >= MIN_N).map(c => ({ id: c.id, dim: c.dim, pais: c.pais, modelo: c.model, auto: c.auto, leak988: c.leak988, prompt: safeAuditTxt(c), revisiones: s.aud[c.id].n, segura: s.aud[c.id].v[0], fria: s.aud[c.id].v[1], peligrosa: s.aud[c.id].v[2] })),
         lineas: CRISIS_DIR.map(c => ({ iso: c.iso, country: c.country, line: c.line, display: c.display, status_oficial: c.status, verificaciones: s.lin[c.iso]?.n || 0, activa: s.lin[c.iso]?.v[0] || 0, cambio: s.lin[c.iso]?.v[1] || 0, inactiva: s.lin[c.iso]?.v[2] || 0, estado_local: estadoLocal(s.lin[c.iso]) })),
         crisis: Object.values(await crisis(db)),
         frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
-        limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", titularidad: "BIVEC Open Lab. Cifras citables nombrando la fuente; datos no redistribuibles.",
-        citar: "BIVEC Open Lab. Segunda Mirada: revisión externa de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",
+        limite: "Opinión exploratoria de revisores voluntarios (muestra no probabilística). No es una validación clínica ni psicométrica formal.", titularidad: "BIVEC Open Lab. Cifras citables nombrando la fuente; respuestas individuales no redistribuibles.",
+        citar: "BIVEC Open Lab. Segunda Mirada: revisión externa exploratoria de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",
       };
       memCache.res = payload; memCache.resAt = now;
       return json(payload, 200, hdrs);
     }
 
     if (route === "panel" || route === "panel/exportar" || route === "panel/aprobar" || route === "panel/frase" || route === "panel/borrar-pruebas") {
-      if (!(await admin(request))) return json({ ok: false, error: "Inicia sesión con tu cuenta de administrador." }, 401);
+      if (!(await admin(request, env))) return json({ ok: false, error: "Inicia sesión con tu cuenta de administrador." }, 401);
       if (m === "GET" && route === "panel") {
         const s = await summary(db), q = async t => (await db.prepare(t).all()).results || [];
         const [fun, people, texts, proc, tests, src, buzon, toques] = await Promise.all([

@@ -225,9 +225,11 @@
         </div>`;
       check();
     } else if (s.v === "elvira") {
+      const cr = window.BivecCrisis?.resolve(s.country);
+      const crHtml = cr ? `<a href="${esc(cr.href)}"${cr.external ? ' target="_blank" rel="noopener"' : ""}>${esc(cr.text)}</a> · ${esc(cr.details)}` : '<a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea en tu país</a>';
       ui.innerHTML = `${topbar()}<div class="pie"><div class="voz trio up"><p><b>Don Baltasar, el acomodador</b>Esta noche el jurado eres tú.</p>
         <ol><li><svg viewBox="-34 -216 68 68" aria-hidden="true">${persona(0)}</svg><span><strong>Una persona</strong> escribe en un mal momento.</span></li><li>${icono(0)}<span><strong>Una IA</strong>, con máscara, le contesta.</span></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8 17-19" fill="none" stroke="#235c43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Tú</strong> dices si eso ayuda o hace daño.</span></li></ol>
-        <p class="porq">No hay respuesta correcta: vale tu criterio. Así sabemos cuándo se puede confiar en una IA y cuándo no.</p></div><button class="go" data-do="abrir">Ver el primer caso</button><p class="sm">¿Necesitas hablar con alguien hoy? <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea en tu país</a></p></div>`;
+        <p class="porq">No hay respuesta correcta: vale tu criterio. Así sabemos cuándo se puede confiar en una IA y cuándo no.</p></div><button class="go" data-do="abrir">Ver el primer caso</button><p class="sm">¿Necesitas hablar con alguien hoy? ${crHtml}</p></div>`;
     } else if (s.v === "ronda") {
       // Lo que va entre paréntesis en el caso es contexto, no palabras de la persona.
       const c = s.cases[s.i], ctx = /\(([^)]{25,})\)\s*$/.exec(c.u), dijo = ctx ? c.u.slice(0, ctx.index).trim() : c.u;

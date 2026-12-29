@@ -1995,16 +1995,26 @@ function renderSidebar() {
   const uName = state.user.name || "Usuario";
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
-  const isFounder = ["alex.imba95@gmail.com", "lab@somosbivec.com"].includes(String(state.user.email || "").toLowerCase().trim());
-  if (isFounder) {
-    try {
-      if (localStorage.getItem("bivec:ignore_telemetry") !== "0") {
-        localStorage.setItem("bivec:ignore_telemetry", "1");
-      }
-    } catch {}
+  const applyFounderUi = (flag) => {
+    if (flag) {
+      try {
+        if (localStorage.getItem("bivec:ignore_telemetry") !== "0") {
+          localStorage.setItem("bivec:ignore_telemetry", "1");
+        }
+      } catch {}
+    }
+    const opsNavLi = document.getElementById("navOpsAdminLi");
+    if (opsNavLi) opsNavLi.style.display = flag ? "" : "none";
+  };
+  const isLabMail = String(state.user.email || "").toLowerCase().trim() === "lab@somosbivec.com";
+  applyFounderUi(isLabMail || !!window.__bivecIsAdmin);
+  if (!isLabMail && window.__bivecIsAdmin === undefined && getToken()) {
+    window.__bivecIsAdmin = false;
+    fetch("/api/ops/admin/check", { headers: { Authorization: "Bearer " + getToken(), Accept: "application/json" } })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.is_admin) { window.__bivecIsAdmin = true; applyFounderUi(true); } })
+      .catch(() => {});
   }
-  const opsNavLi = document.getElementById("navOpsAdminLi");
-  if (opsNavLi) opsNavLi.style.display = isFounder ? "" : "none";
 
   document.querySelectorAll(".nav-btn[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === currentView && !currentProjectId));
   document.querySelectorAll(".mob-nav-btn[data-mnav]").forEach(b => b.classList.toggle("active", b.dataset.mnav === (currentView === "proyecto" ? "inicio" : currentView)));

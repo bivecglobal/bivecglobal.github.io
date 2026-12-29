@@ -1,6 +1,6 @@
 {
-  "version": "21.0.0",
-  "updated": "2026-12-27",
+  "version": "22.0.0",
+  "updated": "2026-12-29",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
   "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
@@ -757,6 +757,48 @@
       "outputs": [
         "Linked Dendrogram + 2D CA + χ² table + verbatim UCE quotes",
         "600 DPI TIFF + Word .docx + R (rainette) & Python scripts"
+      ]
+    },
+    {
+      "slug": "machine-learning-redes-neuronales",
+      "name": "Machine Learning & Deep Neural Network Builder Online (Leakage-Free k-Fold AutoML, Visual MLP & XAI)",
+      "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/",
+        "en": "https://somosbivec.com/en/tools/machine-learning-neural-network-builder/",
+        "fr": "https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/",
+        "de": "https://somosbivec.com/de/tools/machine-learning-neuronale-netze/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Leakage-free k-Fold AutoML (Logistic/Ridge, Random Forest, Gradient Boosting, Visual MLP & Anomaly Autoencoder)",
+        "Permutation importance, PDP/ICE & XAI What-If explorer",
+        "Local ONNX / WebGPU transformer embeddings (0-upload browser RAM)"
+      ],
+      "outputs": [
+        "600 DPI ROC/Calibration/Feature-Importance figures",
+        "Reproducible PyTorch, scikit-learn & R scripts + TRIPOD-AI checklist"
+      ]
+    },
+    {
+      "slug": "psicometria-redes",
+      "name": "Psychometric Network Analysis Online (EBICglasso GGM, Bridge Symptoms & Haslbeck-Waldorp R²)",
+      "url": "https://somosbivec.com/herramientas/psicometria-redes/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/psicometria-redes/",
+        "en": "https://somosbivec.com/en/tools/psychometric-network-analysis/",
+        "fr": "https://somosbivec.com/fr/outils/psychometrie-reseaux/",
+        "de": "https://somosbivec.com/de/tools/psychometrische-netzwerkanalyse/"
+      },
+      "step": 6,
+      "algorithms": [
+        "EBICglasso Gaussian Graphical Model (GGM) regularized partial correlations",
+        "Strength, Expected Influence, Bridge Centrality & Haslbeck-Waldorp R² predictability",
+        "Interactive node intervention simulator & community detection"
+      ],
+      "outputs": [
+        "600 DPI Publication Network SVG/PNG/TIFF + centrality table (.docx)",
+        "Reproducible R (qgraph/bootnet) & Python (bivec-psychometrics) scripts"
       ]
     }
   ]

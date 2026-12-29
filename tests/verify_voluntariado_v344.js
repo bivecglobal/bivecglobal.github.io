@@ -6,7 +6,8 @@ for (const f of ["segunda-mirada/app.js", "claridad/claridad.js", "auditoria-ia/
 // Disentir de BIVEC no descarta.
 assert(api.includes("extremos < 2") && !api.includes("okV14"));
 // Exportar todo exige administrador.
-assert(api.indexOf("await admin(request)") < api.indexOf('=== "respuestas"'));
+const adminIdx = api.indexOf("await admin(request");
+assert(adminIdx > 0 && adminIdx < api.indexOf('=== "respuestas"'));
 // Se cuentan partidas, no personas.
 assert(!/personas (completaron|participaron|terminaron)/.test(read("estandar/index.html") + read("impacto/index.html") + read("voluntariado/siguiente.js")));
 console.log("PASS: verify_voluntariado_v344");

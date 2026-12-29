@@ -4,7 +4,7 @@
   "use strict";
   const API = "/api/ops/mirada/", KEY = "bivec:claridad:v1", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
   const FOCUS = (qs.get("test") || "").toLowerCase();
-  const TITLE = "Validación Lingüística y Psicométrica Abierta (BIVEC)";
+  const TITLE = "Revisión Lingüística Abierta (BIVEC)";
   const PAIS = {AR:"Argentina",BO:"Bolivia",CL:"Chile",CO:"Colombia",CR:"Costa Rica",CU:"Cuba",DO:"República Dominicana",EC:"Ecuador",ES:"España",US:"Estados Unidos",GQ:"Guinea Ecuatorial",GT:"Guatemala",HN:"Honduras",MX:"México",NI:"Nicaragua",PA:"Panamá",PY:"Paraguay",PE:"Perú",PR:"Puerto Rico",SV:"El Salvador",UY:"Uruguay",VE:"Venezuela",XX:"Otro país"};
   const ROL = {psico_clinica:"Psicología clínica",psico_otra:"Otra área de psicología",psiquiatria:"Psiquiatría",trabajo_social:"Trabajo social",estudiante:"Estudiante",otra:"Otra profesión"};
   /** La mitad de las personas ve las opciones al revés, para que la primera no gane por estar arriba. Sale del código de la partida. */
@@ -182,14 +182,14 @@
     const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 710 && z > 18) x.font = F(w, --z); x.fillText(t, 68, y); };
     const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
     x.fillStyle = "#fffaf0"; fit("BIVEC Open Lab · Ciencia Abierta en Español", 700, 24, 96);
-    x.fillStyle = "#ffffff"; fit("Validación Lingüística", 800, 68, 198); fit("y Psicométrica Abierta", 800, 68, 274);
+    x.fillStyle = "#ffffff"; fit("Revisión Lingüística", 800, 68, 198); fit("Abierta (BIVEC)", 800, 68, 274);
     fit(s.name, 700, 42, 366);
     x.fillStyle = "#fffaf0";
-    const extra = isPro() ? ` · ${Object.keys(s.relAns).length} juicios V de Aiken` : "";
+    const extra = isPro() ? ` · ${Object.keys(s.relAns).length} valoraciones de pertinencia` : "";
     fit(`Aporte verificado · ${paisTag} · ${realItems.length} preguntas revisadas${extra}`, 500, 24, 430);
-    fit("Contribución abierta sobre tests en español.", 400, 22, 468);
+    fit("Contribución exploratoria sobre tests en español.", 400, 22, 468);
     x.fillStyle = "#fffaf0"; fit("somosbivec.com/v     " + s.cert, 700, 24, 554);
-    const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-validacion-psicometrica.png", { type: "image/png" });
+    const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-revision-linguistica.png", { type: "image/png" });
     if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: TITLE, text: sharePost() }); return; } catch (e) { if (e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
@@ -276,6 +276,8 @@
       ui.innerHTML = `${topbar()}<div class="pie">${hablaElv(`Mucho gusto. A la canción de este pueblo le faltan doce notas, una por casa. Con cada carta nos devuelven una. Las preguntas se escribieron lejos: tú dime cómo suenan ${esc(en())}.`)}<button class="go" data-do="abrir">Abrir la primera carta</button><p class="sm">No hay respuestas correctas. Nos sirve lo que de verdad te parezca.</p></div>`;
     } else if (s.v === "ronda") {
       const it = s.items[s.i], duro = DUROS.has(it.id), dice = !duro && DICE[s.i];
+      const cr = duro ? window.BivecCrisis?.resolve(s.country) : null;
+      const crHtml = cr ? `<a href="${esc(cr.href)}"${cr.external ? ' target="_blank" rel="noopener"' : ""}>${esc(cr.text)}</a> (${esc(cr.details)})` : '<a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea de ayuda en tu país</a>';
       ui.innerHTML = `<div class="topbar"><span class="cta-n">Casa ${s.i + 1} de ${s.items.length}</span><button class="sndbtn" data-do="snd">${s.snd ? "Sonido: sí" : "Sonido: no"}</button></div>
         ${bolsa(s.i)}
         <div class="card-stage">
@@ -287,7 +289,7 @@
             <div id="noteHost"></div>
           </div>
           <div class="opts" id="opts">${alReves(CLAR.map((a, j) => `<button type="button" class="v${j}" data-cl="${j}">${a[0]}<small>${a[1]}</small></button>`)).join("")}</div>
-          ${duro ? '<p class="cuida">Si esta pregunta te toca de cerca, puedes parar cuando quieras. <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea de ayuda en tu país</a></p>' : ""}
+          ${duro ? `<p class="cuida">Si esta pregunta te toca de cerca, puedes parar cuando quieras. ${crHtml}</p>` : ""}
         </div>`;
       t0 = Date.now();
     } else if (s.v === "resumen") {
@@ -352,9 +354,9 @@
       const done = s.v === "hecho", realN = s.items.filter(it => !it.ctrl).length;
       const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
       const relN = Object.keys(s.relAns).length, nFr = s.items.filter(it => !it.ctrl && s.ans[it.id]?.note).length;
-      const cred = `<div class="cred"><span>BIVEC Open Lab · Ciencia Abierta en Español</span><div><strong>Validación Lingüística y Psicométrica</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${realN} preguntas de tests psicológicos${relN ? `, dio ${relN} juicios de contenido (V de Aiken)` : ""}${nFr ? ` y aportó ${nFr === 1 ? "una expresión real" : nFr + " expresiones reales"} ${esc(de())}` : ""}. Contribución abierta sobre tests en español.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      const cred = `<div class="cred"><span>BIVEC Open Lab · Ciencia Abierta en Español</span><div><strong>Revisión Lingüística Abierta</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${realN} preguntas de tests psicológicos${relN ? `, aportó ${relN} valoraciones de pertinencia` : ""}${nFr ? ` y ${nFr === 1 ? "una expresión real" : nFr + " expresiones reales"} ${esc(de())}` : ""}. Contribución exploratoria sobre tests en español.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
       if (!done) {
-        end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, acelera la publicación automática)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, para verificación previa)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });

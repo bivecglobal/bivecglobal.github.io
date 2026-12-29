@@ -25,12 +25,12 @@ jobs:
 
       - name: Check JavaScript syntax across core modules and functions
         run: |
-          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
+          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js "functions/api/ops/mirada/[[path]].js" functions/_auditoria_data.js functions/_crisis_data.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
             echo "Checking $f"
             node --check "$f"
           done
 
-      - name: Run all 9 automated verification suites
+      - name: Run all automated verification suites
         run: |
           for t in tests/verify_*.js; do
             echo "=== Running $t ==="
@@ -54,9 +54,12 @@ jobs:
           URLS=(
             "https://somosbivec.com/"
             "https://somosbivec.com/studio/"
+            "https://somosbivec.com/estandar/"
+            "https://somosbivec.com/voluntariado/"
             "https://somosbivec.com/herramientas/tabla-1-clinica/"
             "https://somosbivec.com/herramientas/iramuteq-web-reinert/"
             "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"
+            "https://somosbivec.com/herramientas/psicometria-redes/"
             "https://somosbivec.com/herramientas/limpiar-encuestas-excel/"
             "https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"
             "https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"
@@ -71,3 +74,29 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Ping IndexNow with modified HTML URLs on main push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          python3 -c '
+          import json, subprocess, urllib.request
+          changed = subprocess.check_output(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"], text=True).splitlines()
+          urls = []
+          for f in changed:
+            if f.endswith("index.html") and not f.startswith(("app/", "planes/", "portada/", "segunda-mirada/panel/", "orientacion-vocacional/archivos/")):
+              rel = f[:-len("index.html")]
+              urls.append("https://somosbivec.com/" + rel)
+          if not urls:
+            print("IndexNow: no public HTML URLs modified")
+            raise SystemExit(0)
+          payload = json.dumps({
+            "host": "somosbivec.com",
+            "key": "7b72fed4dd2642beb8f8f5f8cfc640f1",
+            "keyLocation": "https://somosbivec.com/7b72fed4dd2642beb8f8f5f8cfc640f1.txt",
+            "urlList": sorted(set(urls))[:100]
+          }).encode("utf-8")
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+          with urllib.request.urlopen(req, timeout=15) as r:
+            print(f"IndexNow HTTP {r.status} for {len(urls)} URL(s)")
+          '

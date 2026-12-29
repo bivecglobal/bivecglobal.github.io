@@ -228,7 +228,7 @@
           <span class="lb">¿A qué te dedicas?</span>
           <div class="chips">${Object.entries(ROL).map(([k, v]) => `<button type="button" data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div>
           <input type="text" id="otra" maxlength="60" placeholder="¿Cuál es tu profesión?" aria-label="¿Cuál es tu profesión?" value="${esc(s.other)}" ${s.role === "otra" ? "" : "hidden"}>
-          <label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC publique mis respuestas sin mi nombre, como datos abiertos.</span></label>
+          <label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC publique los resultados agregados sin mi nombre en somosbivec.com (sin redistribuir respuestas individuales).</span></label>
           <details><summary>Qué se guarda</summary>Tu país, edad, sexo, profesión y las opciones que toques. Las preguntas son sobre tu país, no sobre tu salud. No guardamos correo ni IP, y tu nombre solo si pides aparecer en la lista.</details>
           <button class="main-btn" data-do="load" id="go" disabled>Subir a la barca</button>
           <p id="err" class="err" role="alert"></p>

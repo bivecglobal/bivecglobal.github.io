@@ -9,7 +9,7 @@
     "primary_instruments_total": 11,
     "scoring_configurations_in_catalog": 13,
     "apa7_calculators": 27,
-    "studio_modules": 7,
+    "studio_modules": 8,
     "mcp_tools": 14
   },
   "pricing_usd": {
@@ -18,7 +18,7 @@
     "study_pass_once": 29,
     "pro_annual": 149
   },
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "instruments": [
     {
       "id": "bf-es-1.3",

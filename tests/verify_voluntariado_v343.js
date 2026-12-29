@@ -4,7 +4,7 @@ const api = read("functions/api/ops/mirada/[[path]].js"), res = read("segunda-mi
 // Los datos del voluntariado se muestran, no se descargan.
 assert(!/href="\/api\/ops\/mirada\/resultados"/.test(res) && !/creativecommons|"Dataset"/.test(res), "Resultados vuelve a ofrecer la descarga");
 assert(api.includes("Sec-Fetch-Site") && !api.includes('licencia: "CC BY'), "La API vuelve a abrir los datos");
-for (const f of ["segunda-mirada/app.js", "claridad/claridad.js", "auditoria-ia/auditoria-ia.js", "voluntariado/index.html"]) assert(!read(f).includes("datos abiertos"), f + ": promete datos abiertos");
+for (const f of ["segunda-mirada/app.js", "claridad/claridad.js", "auditoria-ia/auditoria-ia.js", "lineas-ayuda/lineas-ayuda.js", "voluntariado/index.html"]) assert(!read(f).includes("datos abiertos"), f + ": promete datos abiertos");
 // Contador honesto: el total solo desde 10 personas.
 assert(sig.includes("r.completaron >= 10") && res.includes("s.completaron >= 10"));
 assert(api.includes('route === "invitados"'));

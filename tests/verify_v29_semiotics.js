@@ -35,7 +35,7 @@ test("instruments.json has canonical counts_summary, disambiguation, pricing_usd
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, "instruments.json"), "utf8"));
   assert(j.disambiguation && j.disambiguation.includes("BIVEC-GIBET"), "Missing disambiguation");
   assert.strictEqual(j.counts_summary.apa7_calculators, 27);
-  assert.strictEqual(j.counts_summary.studio_modules, 7);
+  assert.strictEqual(j.counts_summary.studio_modules, 8);
   assert.strictEqual(j.counts_summary.scoring_configurations_in_catalog, j.instruments.length);
   const bf = j.instruments.find(x => x.id === "bf-es-1.3");
   assert(bf && bf.items_label.includes("15–20"), `Big Five items_label outdated: ${bf && bf.items_label}`);

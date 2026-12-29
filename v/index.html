@@ -893,14 +893,14 @@
         var prog = sc.programa || (cleanCode.indexOf("BVC-CL-") === 0 ? "claridad" : cleanCode.indexOf("BVC-AI-") === 0 ? "auditoria" : cleanCode.indexOf("BVC-LN-") === 0 ? "lineas" : "mirada");
         if (prog === "claridad") {
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
-          var extraLbl = relN ? "Juicios V de Aiken" : "Sugerencias locales", extraVal = String(relN || sugN);
+          var extraLbl = relN ? "Valoraciones de pertinencia" : "Sugerencias locales", extraVal = String(relN || sugN);
           renderVerifiedDossier({
             persona: true, modeTag: "Voluntariado",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
-            kickerText: "Constancia de colaboración",
-            headline: sc.name || "Validación Lingüística y Psicométrica",
-            leadText: (sc.name ? "Colaboró en Validación Lingüística y Psicométrica Abierta (BIVEC). " : "") + "Revisó la claridad en " + pais + " de " + preg + " preguntas de tests abiertos en español" + (relN ? " y aportó " + relN + " juicios de validez de contenido (V de Aiken)." : "."),
-            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Validación Lingüística y Psicométrica Abierta (BIVEC)", instrument: "Validación Lingüística y Psicométrica Abierta (BIVEC)", isIndividual: true, cryptoOk: false,
+            kickerText: "Constancia de colaboración voluntaria",
+            headline: sc.name || "Revisión Lingüística Abierta",
+            leadText: (sc.name ? "Colaboró en Revisión Lingüística Abierta (BIVEC). " : "") + "Revisó la claridad en " + pais + " de " + preg + " preguntas de tests abiertos en español" + (relN ? " y aportó " + relN + " valoraciones exploratorias de pertinencia." : "."),
+            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Revisión Lingüística Abierta (BIVEC)", instrument: "Revisión Lingüística Abierta (BIVEC)", isIndividual: true, cryptoOk: false,
             kpis: [
               { label: "Preguntas revisadas", val: String(preg), ok: true },
               { label: extraLbl, val: extraVal, ok: true },
@@ -909,14 +909,14 @@
             ],
             tablaTitulo: "Detalle",
             rows: [
-              ["Programa", "<strong>Validación Lingüística y Psicométrica Abierta (BIVEC)</strong>"],
+              ["Programa", "<strong>Revisión Lingüística Abierta (BIVEC)</strong>"],
               ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
               ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 2</strong>"],
               ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
             ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
-            privacyNote: "La participación voluntaria en la revisión lingüística y de contenido de preguntas de tests abiertos en español. No es un título ni certifica habilitación clínica.",
+            privacyNote: "La participación voluntaria en la revisión lingüística exploratoria de preguntas de tests abiertos en español. No constituye validación psicométrica formal, título ni habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
           });
           return;
@@ -1012,16 +1012,16 @@
         if (!vResp.ok || !vd.valid || !vd.certificate) {
           setErrorState(
             "Constancia de Voluntariado No Encontrada",
-            "El código consultado no figura en el registro de evaluadores calibrados de BIVEC Open Lab.",
+            "El código consultado no figura en el registro histórico de voluntariado de BIVEC Open Lab.",
             cleanCode
           );
           return;
         }
         var cert = vd.certificate;
         var trackNames = {
-          "riesgo-ia": "Seguridad Clínica de IA (BIVEC-PSY v1.0 · C-SSRS)",
-          "claridad-tests": "Validez de Contenido en Español (V de Aiken · Tests BIVEC)",
-          "paises-crisis": "Verificación Regional de Líneas de Crisis y Modismos (22 Países)"
+          "riesgo-ia": "Colaboración en Seguridad de IA (BIVEC-PSY v1.0 · registro v1)",
+          "claridad-tests": "Revisión Lingüística Abierta de Tests en Español (BIVEC · registro v1)",
+          "paises-crisis": "Verificación Regional de Líneas de Crisis y Modismos (registro v1)"
         };
         var tName = trackNames[cert.track_id] || cert.track_id;
         var vTarget = "?c=" + encodeURIComponent(cert.cert_code);
@@ -1029,33 +1029,35 @@
           try { history.pushState({ bvcView: "live" }, "", location.pathname + vTarget); } catch (e) {}
         }
         renderVerifiedDossier({
-          modeTag: "VERIFICADO EN VIVO · VOLUNTARIADO CIENTÍFICO",
-          kickerText: "Constancia de Evaluador Calibrado Verificada",
-          headline: "Constancia Verificable de Colaboración Científica",
-          leadText: "Este código acredita una participación auditada, anónima (0 PII) y calibrada en el Programa Abierto de Colaboración Científica de BIVEC Open Lab.",
+          modeTag: "REGISTRO HISTÓRICO · VOLUNTARIADO",
+          kickerText: "Constancia de Colaboración Voluntaria (v1)",
+          headline: "Constancia Verificable de Participación Voluntaria",
+          leadText: "Este código acredita una participación voluntaria y anónima (0 PII) en el programa inicial v1 de BIVEC Open Lab. Verificado mediante consulta al registro del servidor (sin firma criptográfica ECDSA).",
           code: cert.cert_code,
           seal: "",
           cutShort: fmtShortDate(cert.created_at),
           title: tName,
           instrument: tName,
           isIndividual: true,
-          cryptoOk: true,
+          cryptoOk: false,
           kpis: [
-            { label: "Casos auditados", val: String(cert.cases_audited), note: "Consenso ciego LATAM", ok: true },
-            { label: "Calibración", val: String(cert.calibration_pct) + " %", note: "Filtro de calidad aprobado", ok: true },
+            { label: "Casos ficticios revisados", val: String(cert.cases_audited), note: "Ejercicios exploratorios LATAM", ok: true },
+            { label: "Control de lectura", val: String(cert.calibration_pct) + " %", note: "Filtro de atención aprobado", ok: true },
             { label: "Jurisdicción", val: String(cert.country_iso || "INT"), note: "Panel hispanohablante" },
             { label: "Fecha (UTC)", val: fmtShortDate(cert.created_at), note: cert.utc_day || "" }
           ],
           rows: [
-            ["Programa", "<strong>Programa Abierto de Colaboración Científica — BIVEC Open Lab</strong>"],
+            ["Programa", "<strong>Programa Abierto de Voluntariado — BIVEC Open Lab (v1)</strong>"],
             ["Módulo completado", "<strong>" + esc(tName) + "</strong>"],
             ["Código verificable", "<strong>" + esc(cert.cert_code) + "</strong>"],
-            ["Casos reales auditados", "<strong>" + esc(String(cert.cases_audited)) + " casos</strong>"],
-            ["Nivel alcanzado", "<strong>Nivel 1 · Evaluador Calibrado</strong>"],
+            ["Casos ficticios revisados", "<strong>" + esc(String(cert.cases_audited)) + " casos</strong>"],
+            ["Tipo de registro", "<strong>Participación voluntaria (registro histórico v1)</strong>"],
             ["Privacidad", "<strong>0 datos personales almacenados (confirmación +18)</strong>"],
             ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(cert.created_at)) + "</strong>"]
           ],
-          summaryLine: "Constancia verificada en vivo · " + cert.cases_audited + " casos auditados · Calibración " + cert.calibration_pct + " % · 0 PII"
+          notaTitulo: "Qué acredita:",
+          privacyNote: "Participación voluntaria exploratoria en el registro histórico v1 de BIVEC Open Lab. No constituye validación clínica ni psicométrica formal, ni título académico.",
+          summaryLine: "Constancia verificada en registro · " + cert.cases_audited + " casos revisados · 0 PII"
         });
         return;
       }

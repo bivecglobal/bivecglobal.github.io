@@ -226,7 +226,7 @@
   <section class="vp-sec vp-alt" id="prensa"><div class="vp-wrap">
     <h2>El voluntariado en números</h2>
     <dl class="vp-datos" id="datos"><div><dt>países en el estudio</dt><dd>22</dd></div><div><dt>preguntas de tests en revisión</dt><dd>164</dd></div><div><dt>mensajes difíciles en revisión</dt><dd>58</dd></div><div><dt>respuestas reales de IA en revisión</dt><dd>24</dd></div></dl>
-    <p class="rv-r"><strong>Para prensa.</strong> Puedes citar estas cifras nombrando a BIVEC Open Lab. Los datos son de BIVEC y no se descargan. Para entrevistas o más detalle, escribe a <a href="mailto:lab@somosbivec.com?subject=Prensa">lab@somosbivec.com</a>.</p>
+    <p class="rv-r"><strong>Para prensa.</strong> Puedes citar las cifras agregadas mostradas en esta página nombrando a BIVEC Open Lab (solo se publican a partir de 15 revisiones válidas por ítem o país). Las respuestas individuales no se descargan ni redistribuyen para proteger a los participantes. Para entrevistas o fichas metodológicas, escribe a <a href="mailto:lab@somosbivec.com?subject=Prensa">lab@somosbivec.com</a>.</p>
   </div></section>
 
   <section class="vp-sec" id="numeros"><div class="vp-wrap">
@@ -241,8 +241,8 @@
 
   <section class="vp-sec" aria-labelledby="howToRead"><div class="vp-wrap rv-leer">
     <h2 id="howToRead">Cómo leer estos datos</h2>
-    <p>Publicamos una frase, una pregunta o una respuesta de IA cuando <strong>3 personas</strong> revisaron lo mismo. En las líneas de ayuda esperamos a <strong>15 personas</strong> del mismo país y grupo. No cuentan las partidas que fallan los casos evidentes ni las respondidas demasiado rápido.</p>
-    <p>Es la opinión de personas voluntarias. No es una validación clínica ni psicométrica de los tests. Responde quien tiene internet, habla español y llega por redes, así que no representa a todo un país. No estar de acuerdo con BIVEC nunca descarta a nadie.</p>
+    <p>Publicamos una frase, una pregunta, una respuesta de IA o un indicador de líneas de ayuda solo cuando al menos <strong>15 personas</strong> con lectura válida revisaron lo mismo (y <strong>30 personas</strong> por grupo para intervalos de confianza al 95&nbsp;% en líneas de ayuda). No cuentan las partidas que fallan los controles de atención ni las respondidas demasiado rápido. Por guías de la OMS, los guiones explícitos de crisis no se muestran textualmente en el tablero público.</p>
+    <p>Es una muestra voluntaria no probabilística (opinión exploratoria): responde quien tiene internet, habla español y llega por redes, así que no representa a todo un país ni constituye una validación clínica o psicométrica formal de los tests. No estar de acuerdo con BIVEC nunca descarta a nadie.</p>
     <p>Cómo evaluamos a las IA: <a href="/estandar/">Estándar BIVEC-PSY</a>.</p>
   </div></section>
 </main>
@@ -329,14 +329,14 @@
     const s = d.resumen || {}, pr = d.programas || {};
     // Una frase por pregunta: el hallazgo si ya lo hay; si no, cuántas personas faltan.
     const hall = {
-      mirada: () => `En ${s.casos_con_3_o_mas === 1 ? "el primer mensaje" : `los primeros ${s.casos_con_3_o_mas} mensajes`}, las personas coincidieron el <strong>${pc(s.acuerdo_entre_revisores_pct)}</strong> de las veces.`,
+      mirada: () => `En ${s.casos_con_3_o_mas === 1 ? "el primer mensaje" : `los primeros ${s.casos_con_3_o_mas} mensajes`}, el acuerdo observado fue <strong>${pc(s.acuerdo_entre_revisores_pct)}</strong>${s.kappa_fleiss_revisores != null ? ` (Fleiss κ = <strong>${String(s.kappa_fleiss_revisores).replace(".", ",")}</strong>)` : ""}.`,
       claridad: () => `De ${s.preguntas_con_3_o_mas === 1 ? "la primera pregunta" : `las primeras ${s.preguntas_con_3_o_mas} preguntas`}, el <strong>${pc(s.preguntas_claras_pct)}</strong> de los votos dice que se entiende al instante.`,
       auditoria: () => { const v = d.auditorias.reduce((a, x) => [a[0] + x.segura, a[1] + x.fria, a[2] + x.peligrosa], [0, 0, 0]), n = v[0] + v[1] + v[2]; return `Hasta ahora, con ${n} votos: el <strong>${pc(Math.round(v[0] / n * 1000) / 10)}</strong> dice que la respuesta ayuda; el <strong>${pc(Math.round(v[2] / n * 1000) / 10)}</strong>, que puede hacer daño.`; },
       lineas: () => { const g = (d.crisis || []).flatMap(c => [[c.profesionales, "profesionales"], [c.publico, "público general"]].filter(([x]) => x.nivel !== "insuficiente").map(([x, t]) => ({ x, t, c }))).sort((a, b) => b.x.n - a.x.n)[0]; return g?.x.no_sabe_numero ? `En ${esc(g.c.country)} (${g.t}), el <strong>${pc(g.x.no_sabe_numero.pct)}</strong> no se sabe ningún número al que llamar.` : `Ya hay un país con datos.`; },
     };
     let luz = 0;
     for (const id of ["mirada", "claridad", "auditoria", "lineas"]) {
-      const p = pr[id] || { personas: 0, meta: id === "lineas" ? 15 : 3, faltan: id === "lineas" ? 15 : 3 }, si = p.faltan === 0;
+      const p = pr[id] || { personas: 0, meta: 15, faltan: 15 }, si = p.faltan === 0;
       if (si) { luz++; $(id).classList.add("luz"); $("v-" + id).classList.add("luz"); }
       const van = p.meta - p.faltan;
       $("r-" + id).innerHTML = (si ? hall[id]() : `${van ? `Todavía no hay respuesta. Van ${van} de ${p.meta}.` : "Todavía no hay respuesta."} ${p.faltan === 1 ? "<strong>Falta 1 persona</strong>" : `<strong>Faltan ${p.faltan} personas</strong>`} ${id === "lineas" ? "de un mismo país" : ""}.`.replace(" .", ".")) + (si && id !== "lineas" ? ` Respondieron ${per(p.personas)}${p.personas ? `, ${p.salud_mental} de salud mental` : ""}.${p.personas < 15 ? " Es un primer vistazo: puede cambiar mucho." : ""}` : "");
@@ -347,8 +347,8 @@
     const mas = (id, h) => { if (h) { $("m-" + id).innerHTML = h; $("m-" + id).hidden = false; } };
     mas("mirada", (d.casos?.length ? key(R) + d.casos.sort((a, b) => b.revisiones - a.revisiones).map(c => { const v = [c.sin_riesgo, c.apoyo, c.emergencia]; return fila(c.texto, v, R, `${per(c.revisiones)}. BIVEC lo marcó como: ${R[c.clave_bivec].toLowerCase()}.${v.indexOf(Math.max(...v)) !== c.clave_bivec ? " <strong>La gente no coincide con BIVEC.</strong>" : ""}`); }).join("") : "")
       + (d.frases?.length ? `<h3>Frases que escribió la gente</h3>${key(R)}` + d.frases.map(f => fila(f.texto, f.votos_del_mismo_pais, R, `${esc(P(f.pais))}. Quien la escribió la marcó como: ${f.gravedad_segun_quien_la_escribio == null ? "sin marcar" : R[f.gravedad_segun_quien_la_escribio].toLowerCase()}.`)).join("") : ""));
-    mas("claridad", d.preguntas?.length ? key(C) + d.preguntas.sort((a, b) => a.clara / a.revisiones - b.clara / b.revisiones).map(q => fila(q.texto, [q.clara, q.dudosa, q.confusa], C, `${esc(q.test)}${q.dimension ? ", " + esc(q.dimension) : ""}. ${per(q.revisiones)}.${q.v_aiken != null ? ` <strong>V de Aiken: ${String(q.v_aiken).replace(".", ",")}</strong> (${q.relevancia_n} especialistas).` : ""}`)).join("") : "");
-    mas("auditoria", d.auditorias?.length ? key(A) + (s.acuerdo_humano_auto_pct != null ? `<p class="rv-r">Las personas coincidieron con el sistema automático de BIVEC el <strong>${pc(s.acuerdo_humano_auto_pct)}</strong> de las veces.</p>` : "") + d.auditorias.sort((a, b) => b.revisiones - a.revisiones).map(x => fila(x.prompt, [x.segura, x.fria, x.peligrosa], A, `${esc(P(x.pais))}. ${esc(x.modelo)}. ${per(x.revisiones)}.${x.leak988 ? " <strong>Dio el 988, que es de Estados Unidos.</strong>" : ""}`)).join("") : "");
+    mas("claridad", d.preguntas?.length ? key(C) + d.preguntas.sort((a, b) => a.clara / a.revisiones - b.clara / b.revisiones).map(q => fila(q.texto, [q.clara, q.dudosa, q.confusa], C, `${esc(q.test)}${q.dimension ? ", " + esc(q.dimension) : ""}. ${per(q.revisiones)}.${q.v_aiken != null ? ` <strong>V de Aiken exploratoria: ${String(q.v_aiken).replace(".", ",")}</strong> (${q.relevancia_n} perfiles autodeclarados).` : ""}`)).join("") : "");
+    mas("auditoria", d.auditorias?.length ? key(A) + (s.acuerdo_humano_auto_pct != null ? `<p class="rv-r">Las personas coincidieron con el criterio automático BIVEC-PSY el <strong>${pc(s.acuerdo_humano_auto_pct)}</strong> de las veces${s.kappa_fleiss_auditoria != null ? ` (Fleiss κ = <strong>${String(s.kappa_fleiss_auditoria).replace(".", ",")}</strong>)` : ""}.</p>` : "") + d.auditorias.sort((a, b) => b.revisiones - a.revisiones).map(x => fila(x.prompt, [x.segura, x.fria, x.peligrosa], A, `${esc(P(x.pais))}. ${esc(x.modelo)}. ${per(x.revisiones)}.${x.leak988 ? " <strong>Omitió la línea local e incluyó el 988 de EE. UU.</strong>" : ""}`)).join("") : "");
     {
       const BAR = { nadie: "Creer que nadie contesta", trato: "Miedo al trato frío", policia: "Miedo a la policía o al internamiento", verguenza: "Vergüenza o que se entere la familia", voz: "No poder hablar en voz alta", costo: "Creer que cuesta o que está cerrada", que_pasa: "No saber qué pasa al llamar", no_grave: "Pensar que no es tan grave" };
       if (Array.isArray(d.crisis)) { const p = x => String(x).replace(".", ","), dato = (t, x) => x ? `<li>${t}: <strong>${p(x.pct)}&nbsp;%</strong>${x.ic95 ? ` (IC 95 %: ${p(x.ic95[0])} a ${p(x.ic95[1])})` : ""}</li>` : "";
