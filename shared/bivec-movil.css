@@ -4,6 +4,8 @@
 @keyframes bvmver{to{opacity:1}}
 /* Al abrir o recargar: el contenido aparece cuando ya tiene su forma final, sin asomar el diseño de PC.
    Si algo fallara, se muestra solo al segundo y medio. */
+/* al recargar a media página, la barra de arriba no asoma y se va: aparece ya en su sitio */
+html.bvm-espera header.bvc-hdr{opacity:0;animation:bvmver 1ms linear 1.5s forwards}
 html.bvm-pre main,html.bvm-pre footer{opacity:0;animation:bvmver 1ms linear 1.5s forwards}
 html.bvm-pre,html.bvm-quieto{scroll-behavior:auto!important}
 html.bvm-pre *,html.bvm-mide *{transition:none!important}

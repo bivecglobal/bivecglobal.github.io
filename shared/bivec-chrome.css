@@ -796,3 +796,7 @@ main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!importan
 /* Frase en palabras simples bajo el título (tools/frase_simple.py) */
 .bvc-simple{max-width:44ch;margin:.35rem 0 .7rem;font-size:1.16rem;line-height:1.45;font-weight:500;color:#0F172A;text-wrap:pretty}
 .bvc-simple+p{font-size:.94rem;line-height:1.55;color:#475569}
+
+/* La barra de arriba no depende de lo que aún no carga: cada parte ocupa su lugar desde el inicio */
+@media(min-width:901px){.bvc-nav{margin-left:clamp(0px,calc((100vw - 1036px)/2),62px);margin-right:auto}}
+@media(min-width:1024px){html[lang^="es"] .bvc-actions{min-width:calc(clamp(190px,26vw,360px) + 96px)}}

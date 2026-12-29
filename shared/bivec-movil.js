@@ -145,15 +145,15 @@
 
   function icono(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   function barra() {
-    if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav,.bvm-tabs") || test) return;
+    if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav") || test) return;
     var b = L === "es" ? "/" : "/" + L + "/", R = { es: ["/", "/evaluacion/", "/herramientas/"], en: ["/en/", "/en/studio/", "/en/survey-data-cleaner/"], pt: ["/pt/studio/", "/pt/studio/", "/pt/limpeza-dados-questionario/"], fr: ["/fr/studio/", "/fr/studio/", "/fr/studio/"], de: ["/de/studio/", "/de/studio/", "/de/studio/"] }[L];
     var I = [icono('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'), L === "es" ? icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>') : icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>'), icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'), icono('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/>'), icono('<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>')];
     var en = function (r) { return P.indexOf(r) === 0; }, cual = L === "es" ? (P === "/" ? 0 : en("/herramientas/") || en("/studio/") || en("/tesis/") ? 2 : /^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P) ? 1 : -1) : (R[2] !== R[1] && en(R[2]) ? 2 : (en(R[1]) || /^\/(en\/tools|pt\/ferramentas|fr\/outils|de\/tools)\//.test(P) ? 1 : P === R[0] ? 0 : -1));
-    var nav = D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", L === "es" ? "Navegación principal del celular" : X[0]);
+    var nav = D.querySelector(".bvm-tabs"), ya = !!nav; nav = nav || D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", L === "es" ? "Navegación principal del celular" : X[0]);
     var it = function (i, h) { return '<a href="' + h + '"' + (i === cual ? ' aria-current="page"' : "") + (i === 4 ? ' rel="nofollow"' : "") + ">" + I[i] + "<span>" + X[i] + "</span></a>"; };
     // en los idiomas sin portada o índice aparte no se repite el mismo destino dos veces
-    nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + (R[2] === R[1] ? "" : it(2, R[2])) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
-    D.body.appendChild(nav); H.classList.add("bvm-con");
+    if (!ya) nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + (R[2] === R[1] ? "" : it(2, R[2])) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
+    if (!ya) D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
     setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
     var mb = D.querySelector("header .bvc-menu-btn"); if (mb) mb.addEventListener("click", function () { if (mq.matches && scrollY) scrollTo(0, 0); }, true);
@@ -200,7 +200,8 @@
   function vuelve() {
     var k = "bvm:y:" + P, n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], y;
     try { y = +sessionStorage.getItem(k); sessionStorage.removeItem(k); } catch (e) {}
-    if (mq.matches && y > 80 && n && /reload|back_forward/.test(n.type) && Math.abs(scrollY - y) > 80) scrollTo(0, y);
+    if (mq.matches && y > 80 && n && /reload|back_forward/.test(n.type) && Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: "instant" });
+    H.classList.remove("bvm-espera");
     addEventListener("pagehide", function () { try { sessionStorage.setItem(k, Math.round(scrollY)); } catch (e) {} });
   }
   function ya() {

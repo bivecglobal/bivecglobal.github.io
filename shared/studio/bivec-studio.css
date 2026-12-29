@@ -683,3 +683,15 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
   .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; font-size: .78rem; line-height: 1.38; }
   .bvc-st-main:has(.st-hub-start) .bvc-st-langs { margin-left: auto; }
 }
+
+/* Un solo botón de idioma, arriba a la derecha; la lista baja al tocarlo */
+.bvc-st-idioma { position: relative; margin-left: auto; flex: 0 0 auto; }
+.bvc-st-idioma > summary { display: flex; align-items: center; gap: .45rem; min-height: 42px; padding: 0 .85rem; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; color: #142B47; font-weight: 600; font-size: .92rem; cursor: pointer; list-style: none; user-select: none; white-space: nowrap; }
+.bvc-st-idioma > summary::-webkit-details-marker, .bvc-st-idioma > summary::marker { display: none; content: ""; }
+.bvc-st-idioma > summary::after, .bvc-st-idioma > summary::before { content: none !important; }
+.bvc-st-idioma .fl { transition: transform .15s; } .bvc-st-idioma[open] .fl { transform: rotate(180deg); }
+.bvc-st-top .bvc-st-idioma .bvc-st-langs { position: absolute; z-index: 40; right: 0; top: calc(100% + 6px); display: grid; gap: 2px; min-width: 172px; padding: 6px !important; margin: 0; border: 1px solid #CBD5E1 !important; border-radius: 14px; background: #fff !important; box-shadow: 0 14px 34px -10px rgba(15, 23, 42, .35); }
+.bvc-st-idioma .bvc-st-lang { display: flex; align-items: center; justify-content: flex-start; min-height: 44px; padding: 0 .8rem; border-radius: 9px; font-size: .96rem; font-weight: 500; text-decoration: none; }
+@media (max-width: 680px) { .bvc-st-top:has(.bvc-st-idioma) { flex-wrap: nowrap !important; } .bvc-st-top .bvc-st-trust { flex: 1 1 0 !important; } }
+/* el idioma se cambia en un solo sitio */
+html:not([lang^="es"]) .bvc-nav > a.bvc-nav-link[href="/"] { display: none; }

@@ -20,3 +20,10 @@ assert(!/main \.tool-card[^{]*>div\{/.test(css));
 // Una sola barra fija: nada aparece ni se esconde al bajar.
 assert(!/bvm-baja/.test(css + js));
 console.log("PASS: verify_movil_v350");
+// v362: barras fijas desde el HTML, modo oscuro preparado y un solo botón de idioma en Studio
+{
+  const st = read("studio/index.html"), th = read("shared/bivec-theme.js");
+  assert(/HEADER:END -->\s*<nav class="bvm-tabs/.test(st) && /bvm-espera/.test(st));
+  assert(/prepara: prepara/.test(th) && /BivecTema\.prepara\(\)/.test(read("shared/bivec-chrome.js")));
+  assert.strictEqual((st.match(/<details class="bvc-st-idioma">/g) || []).length, 1);
+}

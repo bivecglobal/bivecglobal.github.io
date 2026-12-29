@@ -3,7 +3,7 @@
 (function (w, d) {
   "use strict";
   if (w.BivecTema) return;
-  var COL = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|hsla?\([^()]*\)|\bwhite\b|\bblack\b/gi, vars = {}, cache = {}, vistos = {}, hoja, linea, obs, n = 0;
+  var COL = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|hsla?\([^()]*\)|\bwhite\b|\bblack\b/gi, vars = {}, cache = {}, vistos = {}, hoja, linea, obs, n = 0, activo = false, hecha = "";
   var probe = d.createElement("canvas").getContext("2d", { willReadFrequently: true });
   function rgba(c) {
     probe.fillStyle = "#010203"; probe.fillStyle = c; var s = probe.fillStyle;
@@ -77,13 +77,41 @@
     ':where(textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=color])){background-color:#131c2b;color:#e4eaf4}svg:has(text){background:#fff;border-radius:10px}main canvas{background:#fff;border-radius:10px}main img{filter:brightness(.92)}';
   var FIN = 'body{background-color:transparent!important}header.bvc-hdr{background:rgba(15,23,38,.92)!important}' +
     '.bvc-mark rect:first-child{fill:#24436b}.bvc-dd,.bvc-mob-drw{box-shadow:0 20px 44px -12px rgba(0,0,0,.6)!important}';
-  function construir() {
-    var hs = [], css = "";
+  function hojas() {
+    var hs = [];
     for (var i = 0; i < d.styleSheets.length; i++) { var s = d.styleSheets[i], o = s.ownerNode; if (o === hoja || o === linea || (s.media && /^print$/.test(s.media.mediaText))) continue; try { if (s.cssRules) hs.push(s.cssRules); } catch (e) {} }
+    return hs;
+  }
+  function firma(hs) { return hs.map(function (r) { return r.length; }).join(); }
+  function poner(css, f) {
+    hoja.textContent = "@media screen{" + BASE + css + FIN + "}"; hecha = f;
+    d.documentElement.appendChild(hoja); d.documentElement.appendChild(linea); // siempre al final, para ganar a los estilos que llegan tarde
+  }
+  function construir() {
+    var hs = hojas(), css = "";
     hs.forEach(function (r) { reglas(r, buscarVars); });
     hs.forEach(function (r) { reglas(r, function (x) { css += emitir(x); }); });
-    hoja.textContent = "@media screen{" + BASE + css + FIN + "}";
-    d.documentElement.appendChild(hoja); d.documentElement.appendChild(linea); // siempre al final, para ganar a los estilos que llegan tarde
+    poner(css, firma(hs));
+  }
+  function crear() {
+    if (hoja) return;
+    hoja = d.createElement("style"); linea = d.createElement("style"); hoja.media = linea.media = "not all";
+    d.documentElement.appendChild(hoja); d.documentElement.appendChild(linea);
+  }
+  /** Arma la versión oscura apagada, a ratos libres y sin frenar la página. */
+  function prepara() {
+    if (hoja) return; crear();
+    var hs = hojas(), f = firma(hs), css = "", a = 0, b = 0, idle = w.requestIdleCallback || function (g) { setTimeout(function () { g({ timeRemaining: function () { return 8; } }); }, 16); };
+    hs.forEach(function (r) { reglas(r, buscarVars); });
+    idle(function paso(t) {
+      if (activo || hecha) return;
+      while (a < hs.length) {
+        for (var k = 0; k < 12 && b < hs[a].length; k++) css += emitir(hs[a][b++]);
+        if (b >= hs[a].length) { a++; b = 0; }
+        if (t.timeRemaining() < 3) return idle(paso);
+      }
+      poner(css, f); sumar(enLinea(d.documentElement));
+    });
   }
   function unEstilo(el) {
     if (el.namespaceURI !== "http://www.w3.org/1999/xhtml") return "";
@@ -94,9 +122,9 @@
   function enLinea(raiz) { var o = raiz.getAttribute && raiz.getAttribute("style") ? unEstilo(raiz) : ""; if (raiz.querySelectorAll) { var l = raiz.querySelectorAll("[style]"); for (var i = 0; i < l.length; i++) o += unEstilo(l[i]); } return o; }
   function sumar(css) { if (css) linea.appendChild(d.createTextNode("@media screen{" + css + "}")); }
   function on() {
-    if (hoja) return; var c = d.documentElement;
-    hoja = d.createElement("style"); linea = d.createElement("style"); c.appendChild(hoja); c.appendChild(linea);
-    construir(); sumar(enLinea(d.documentElement));
+    if (activo) return; activo = true; crear();
+    if (hecha !== firma(hojas())) construir();
+    sumar(enLinea(d.documentElement)); hoja.media = linea.media = "all";
     obs = new MutationObserver(function (ms) {
       var css = "", re = false;
       ms.forEach(function (m) {
@@ -106,9 +134,9 @@
       if (re) construir(); sumar(css);
     });
     obs.observe(d.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
-    w.addEventListener("load", function () { if (hoja) construir(); });
+    w.addEventListener("load", function () { if (activo) construir(); });
   }
-  function off() { if (!hoja) return; obs.disconnect(); hoja.remove(); linea.remove(); hoja = linea = null; vistos = {}; n = 0; }
-  w.BivecTema = { on: on, off: off };
+  function off() { if (!activo) return; activo = false; obs.disconnect(); hoja.media = linea.media = "not all"; }
+  w.BivecTema = { on: on, off: off, prepara: prepara };
   if (d.documentElement.getAttribute("data-theme") === "dark") on();
 })(window, document);
