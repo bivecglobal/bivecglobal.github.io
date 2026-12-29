@@ -4,7 +4,7 @@
   "use strict";
   if (window.BivecMovil) return;
   var D = document, H = D.documentElement, L = (H.lang || "es").slice(0, 2), P = location.pathname, mq = matchMedia("(max-width:680px)");
-  var X = { es: ["Inicio", "Tests", "Herramientas", "Buscar", "Cuenta", "Comparar con", "Ver las {n} filas", "Ver menos"], en: ["Home", "Studio", "Cleaner", "Search", "Account", "Compare with", "Show all {n} rows", "Show less"], pt: ["Início", "Studio", "Limpeza", "Buscar", "Conta", "Comparar com", "Ver as {n} linhas", "Ver menos"], fr: ["Accueil", "Studio", "Outils", "Chercher", "Compte", "Comparer avec", "Voir les {n} lignes", "Voir moins"], de: ["Start", "Studio", "Tools", "Suche", "Konto", "Vergleichen mit", "Alle {n} Zeilen", "Weniger"] }[L] || null;
+  var X = { es: ["Tests", "Studio", "Calc.", "Buscar", "Menú", "Comparar con", "Ver las {n} filas", "Ver menos", "Mi panel", "Navegación principal del celular"], en: ["Studio", "Cleaner", "Datasets", "Search", "Menu", "Compare with", "Show all {n} rows", "Show less", "Account", "Mobile main navigation"], pt: ["Studio", "Limpeza", "", "Buscar", "Menu", "Comparar com", "Ver as {n} linhas", "Ver menos", "Conta", "Navegação principal do celular"], fr: ["Studio", "", "", "Chercher", "Menu", "Comparer avec", "Voir les {n} lignes", "Voir moins", "Compte", "Navigation principale mobile"], de: ["Studio", "", "", "Suche", "Menü", "Vergleichen mit", "Alle {n} Zeilen", "Weniger", "Konto", "Mobile Hauptnavigation"] }[L] || null;
   if (!X) { H.classList.remove("bvm-pre"); return; }
   H.classList.add("bvm-js");
   var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-[^/]+\/(index\.html)?$/.test(P);
@@ -146,13 +146,58 @@
   function icono(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   function barra() {
     if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav") || test) return;
-    var b = L === "es" ? "/" : "/" + L + "/", R = { es: ["/", "/evaluacion/", "/herramientas/"], en: ["/en/", "/en/studio/", "/en/survey-data-cleaner/"], pt: ["/pt/studio/", "/pt/studio/", "/pt/limpeza-dados-questionario/"], fr: ["/fr/studio/", "/fr/studio/", "/fr/studio/"], de: ["/de/studio/", "/de/studio/", "/de/studio/"] }[L];
-    var I = [icono('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'), L === "es" ? icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>') : icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>'), icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'), icono('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/>'), icono('<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>')];
-    var en = function (r) { return P.indexOf(r) === 0; }, cual = L === "es" ? (P === "/" ? 0 : en("/herramientas/") || en("/studio/") || en("/tesis/") ? 2 : /^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P) ? 1 : -1) : (R[2] !== R[1] && en(R[2]) ? 2 : (en(R[1]) || /^\/(en\/tools|pt\/ferramentas|fr\/outils|de\/tools)\//.test(P) ? 1 : P === R[0] ? 0 : -1));
-    var nav = D.querySelector(".bvm-tabs"), ya = !!nav; nav = nav || D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", L === "es" ? "Navegación principal del celular" : X[0]);
-    var it = function (i, h) { return '<a href="' + h + '"' + (i === cual ? ' aria-current="page"' : "") + (i === 4 ? ' rel="nofollow"' : "") + ">" + I[i] + "<span>" + X[i] + "</span></a>"; };
-    // en los idiomas sin portada o índice aparte no se repite el mismo destino dos veces
-    if (!ya) nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + (R[2] === R[1] ? "" : it(2, R[2])) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
+    // v365 Opción 1 Híbrida + barra pre-pintada sin CLS: ES = Tests | Studio | Calc. | Buscar | Menú (cambia a Mi panel si hay sesión).
+    var R = { es: ["/evaluacion/", "/studio/", "/herramientas/"], en: ["/en/studio/", "/en/survey-data-cleaner/", "/en/datasets/"], pt: ["/pt/studio/", "/pt/limpeza-dados-questionario/"], fr: ["/fr/studio/"], de: ["/de/studio/"] }[L];
+    var icoTests = icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>');
+    var icoStudio = icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>');
+    var icoCalc = icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>');
+    var icoData = icono('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>');
+    var icoBusc = icono('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>');
+    var icoMenu = icono('<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>');
+    var icoAcct = icono('<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>');
+    var I = L === "es" ? [icoTests, icoStudio, icoCalc] : L === "en" ? [icoStudio, icoCalc, icoData] : [icoStudio, icoCalc];
+    var en = function (r) { return P.indexOf(r) === 0; };
+    var stMod = /^\/herramientas\/(tabla-1-clinica|bioplot-graficas-cientificas|curva-roc-delong|curva-kaplan-meier|grafico-bland-altman|iramuteq-web-reinert|machine-learning-redes-neuronales|psicometria-redes)(\/|$)/;
+    var cual = -1;
+    if (L === "es") {
+      if (en("/studio/") || stMod.test(P)) cual = 1;
+      else if ((en("/herramientas/") && !stMod.test(P)) || en("/tesis/")) cual = 2;
+      else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P)) cual = 0;
+    } else if (L === "en") {
+      if (en("/en/datasets/")) cual = 2;
+      else if (en("/en/survey-data-cleaner/")) cual = 1;
+      else if (en("/en/studio/") || en("/en/tools/")) cual = 0;
+    } else if (L === "pt") {
+      if (en("/pt/limpeza-dados-questionario/")) cual = 1;
+      else if (en("/pt/studio/") || en("/pt/ferramentas/")) cual = 0;
+    } else {
+      if (en("/" + L + "/studio/") || /^\/(fr\/outils|de\/tools)\//.test(P)) cual = 0;
+    }
+    var nav = D.querySelector(".bvm-tabs"), ya = !!nav;
+    nav = nav || D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", X[9]);
+    var it = function (i, h) { return '<a href="' + h + '"' + (i === cual ? ' aria-current="page"' : "") + ">" + I[i] + "<span>" + X[i] + "</span></a>"; };
+    if (!ya || !nav.querySelector("[data-slot5]")) {
+      var linksHtml = R.map(function (h, i) { return it(i, h); }).join("");
+      var searchHtml = D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + icoBusc + "<span>" + X[3] + "</span></button>" : "";
+      nav.innerHTML = linksHtml + searchHtml + '<span data-slot5 style="display:contents"></span>';
+    }
+    function syncSlot5() {
+      var slot = nav.querySelector("[data-slot5]"); if (!slot) return;
+      var signed = false; try { signed = !!localStorage.getItem("bivec:session"); } catch (e) {}
+      if (signed) {
+        slot.innerHTML = '<a href="/app/" rel="nofollow" data-cuenta' + (en("/app/") ? ' aria-current="page"' : "") + ">" + icoAcct + "<span>" + X[8] + "</span></a>";
+      } else {
+        slot.innerHTML = '<button type="button" data-menu aria-label="' + X[4] + '">' + icoMenu + "<span>" + X[4] + "</span></button>";
+        var bm = slot.querySelector("[data-menu]");
+        if (bm) bm.onclick = function () {
+          var mb = D.getElementById("mobMenuBtn") || D.getElementById("bvcMobBtn") || D.querySelector("header .bvc-menu-btn");
+          if (mb) mb.click();
+        };
+      }
+    }
+    syncSlot5();
+    window.addEventListener("bivec:auth-change", syncSlot5);
+    window.addEventListener("storage", function (e) { if (!e || e.key === "bivec:session" || e.key === null) syncSlot5(); });
     if (!ya) D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
     setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);

@@ -556,6 +556,10 @@
           <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Planes</span>
           <span id="sideProChip" class="pro-chip" style="display:none;">Pro</span>
         </button>
+        <a href="../studio/" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
+          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg>BIVEC Studio</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
         <a href="../herramientas/" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
           <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Herramientas gratis</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1720,21 +1724,23 @@ async function logout() {
 (function captureBootParams() {
   try {
     const sp = new URLSearchParams(location.search);
-    if ((sp.get("mode") === "register" || sp.get("inst") === "nom035" || sp.get("inst") === "mdt58") && !getToken()) setAuthMode("register");
     const qView = (sp.get("view") || "").trim().toLowerCase();
+    const qNueva = (sp.get("nueva") || "").trim().toLowerCase();
     const qInst = (sp.get("inst") || "").trim().toLowerCase();
-    if (qView === "grupos" || qView === "grupo" || qView === "one" || qInst) {
+    const isGroupIntent = qView === "grupos" || qView === "grupo" || qNueva === "group";
+    if ((sp.get("mode") === "register" || isGroupIntent || Boolean(qInst)) && !getToken()) setAuthMode("register");
+    if (isGroupIntent || qView === "one" || qInst) {
       const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es", nom035: "nom035", "nom-035": "nom035", mdt58: "mdt58", "mdt-58": "mdt58", ecuador: "mdt58" };
       const famLblMap = { burnout: "Burnout Laboral (CBI-19)", vocacional: "Orientación Vocacional (Holland)", "phq-gad": "Depresión y Ansiedad (PHQ-9 / GAD-7)", "bf-es": "Personalidad Big Five (BF-ES)", nom035: "NOM-035-STPS-2018 (México)", mdt58: "Riesgo Psicosocial MDT-58 (Ecuador)" };
       const resolvedFam = famMap[qInst] || "";
       sessionStorage.setItem("bivec:pending_new_eval", JSON.stringify({
-        tab: (qView === "grupos" || qView === "grupo") ? "group" : "one",
+        tab: isGroupIntent ? "group" : "one",
         family: resolvedFam
       }));
       if (!getToken()) {
         const ctxEl = document.getElementById("authCtxBanner");
         if (ctxEl) {
-          const modeTxt = (qView === "grupos" || qView === "grupo") ? "tu enlace grupal" : "tu evaluación";
+          const modeTxt = isGroupIntent ? "tu enlace grupal" : "tu evaluación";
           ctxEl.textContent = resolvedFam
             ? `Inicia sesión o crea tu cuenta gratis para crear ${modeTxt} de ${famLblMap[resolvedFam]}.`
             : `Inicia sesión o crea tu cuenta gratis para abrir ${modeTxt} y guardar informes.`;

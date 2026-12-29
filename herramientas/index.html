@@ -119,8 +119,8 @@
     #toolsGrid .tool-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     #toolsGrid .tool-tag,#toolsGrid .tool-cta{display:none}
   </style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v364" />
-  <script src="/shared/bivec-chrome.js?v=20261227v364" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
+  <script src="/shared/bivec-chrome.js?v=20261227v365" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -193,8 +193,8 @@
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-quieto");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v364" />
-  <script src="/shared/bivec-movil.js?v=20261229v364" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v365" />
+  <script src="/shared/bivec-movil.js?v=20261229v365" defer></script>
 </head>
 <body data-serie="datos">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -228,20 +228,39 @@
           </div>
         </div>
       </div>
-      <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas para tus datos y tu tesis">
+      <div class="bvc-nav-item" data-dd="studio">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdStudio">Studio <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="Módulos de BIVEC Studio (Excel, SPSS y texto)">
           <div class="bvc-dd-col">
-          <div class="bvc-dd-label">¿Qué necesitas?</div>
-          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio</strong><span>Gráficas y análisis desde tu archivo Excel o SPSS</span></a>
-          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar una encuesta</strong><span>Pasa las respuestas de Google Forms a números</span></a>
-          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Saber qué prueba usar</strong><span>Te ayuda a elegir la prueba estadística</span></a>
-          <a class="bvc-dd-a" href="/tesis/"><strong>Guía para tesis</strong><span>Qué test usar, citas y ficha para tu tutor</span></a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado</strong><span>Plantilla en Word</span></a>
-          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato de juicio de expertos</strong><span>Plantilla en Word</span></a>
+          <div class="bvc-dd-label">Tablas y gráficas 600 DPI</div>
+          <a class="bvc-dd-a" href="/herramientas/tabla-1-clinica/"><strong>Tabla 1 Clínica</strong><span>Describe tu muestra en Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/bioplot-graficas-cientificas/"><strong>BioPlot 600 DPI</strong><span>Compara grupos en una gráfica de revista</span></a>
+          <a class="bvc-dd-a" href="/herramientas/curva-roc-delong/"><strong>Curva ROC + DeLong</strong><span>¿Qué tan preciso es un test o puntaje?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/curva-kaplan-meier/"><strong>Kaplan-Meier</strong><span>Supervivencia y tiempo hasta un evento</span></a>
+          <a class="bvc-dd-a" href="/herramientas/grafico-bland-altman/"><strong>Bland-Altman</strong><span>¿Dos instrumentos o evaluadores concuerdan?</span></a>
           </div>
           <div class="bvc-dd-col">
-          <div class="bvc-dd-label">Calculadoras</div>
+          <div class="bvc-dd-label">Texto, redes y modelos</div>
+          <a class="bvc-dd-a" href="/herramientas/iramuteq-web-reinert/"><strong>IRaMuTeQ Web</strong><span>Entrevistas, texto libre y método Reinert</span></a>
+          <a class="bvc-dd-a" href="/herramientas/psicometria-redes/"><strong>Psicometría de Redes</strong><span>Redes EBICglasso y síntomas puente</span></a>
+          <a class="bvc-dd-a" href="/herramientas/machine-learning-redes-neuronales/"><strong>Machine Learning</strong><span>Modelos predictivos en tu navegador</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/studio/"><strong>Abrir BIVEC Studio →</strong></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Calculadoras APA 7 y recursos para tu tesis">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Tesis y encuestas</div>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar una encuesta</strong><span>Pasa Google Forms a números y detecta azar</span></a>
+          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Saber qué prueba usar</strong><span>Te ayuda a elegir la prueba estadística</span></a>
+          <a class="bvc-dd-a" href="/tesis/"><strong>Guía para tesis</strong><span>Qué test usar, citas APA 7 y ficha para tu tutor</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado</strong><span>Plantilla editable en Word (CEISH)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato de juicio de expertos</strong><span>Plantilla en Word para validar ítems</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Calculadoras APA 7</div>
           <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>¿Mi cuestionario es confiable?</span></a>
           <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken</strong><span>¿Los expertos están de acuerdo?</span></a>
           <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra</strong><span>¿A cuántas personas necesito?</span></a>
@@ -257,7 +276,7 @@
         <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Proyecto y participación">
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">Participa</div>
-          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea</strong><span>8 minutos, con constancia</span></a>
+          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea</strong><span>4 a 8 minutos, con constancia</span></a>
           <a class="bvc-dd-a" href="/segunda-mirada/resultados/"><strong>Resultados del voluntariado</strong><span>Datos por país y colaboradores</span></a>
           <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con tu tesis o base</strong><span>Valida tus datos en el navegador</span></a>
           <a class="bvc-dd-a" href="/v/"><strong>Verificar una constancia</strong><span>Comprueba un código o QR</span></a>
@@ -267,7 +286,6 @@
           <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de BIVEC</strong><span>Quién lo hace y con qué fuentes</span></a>
           <a class="bvc-dd-a" href="/impacto/"><strong>Impacto y transparencia</strong><span>Actividad real y correcciones</span></a>
           <a class="bvc-dd-a" href="/estandar/"><strong>Estándar de IA (BIVEC-PSY)</strong><span>Cómo evaluamos a las IA</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Sin nombres ni correos en los tests</span></a>
           <a class="bvc-dd-a" href="/developers/"><strong>Desarrolladores</strong><span>API y código abierto</span></a>
           </div>
         </div>
@@ -290,17 +308,17 @@
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
-<nav class="bvm-tabs no-print" aria-label="Navegación principal del celular"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg><span>Inicio</span></a><a href="/evaluacion/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"></path></svg><span>Tests</span></a><a href="/herramientas/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg><span>Herramientas</span></a><button type="button" data-busca=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.300-4.300"></path></svg><span>Buscar</span></button><a href="/app/" rel="nofollow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span>Cuenta</span></a></nav>
+<nav class="bvm-tabs no-print" aria-label="Navegación principal del celular"><a href="/evaluacion/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Tests</span></a><a href="/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/herramientas/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menú</span></button></span></nav>
 
 <main class="bvp-mg" id="main-content" data-medida="amplia">
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · tus datos no salen de tu equipo</span>
   <h1>Calculadoras gratis para tu tesis</h1>
-  <p class="lead">Pega tus columnas de Excel y descarga la tabla en Word.</p>
+  <p class="lead">Pega tus columnas de Excel y descarga la tabla en Word (27 calculadoras APA 7 + 6 suites SST). ¿Prefieres subir tu archivo <code>.xlsx</code> o SPSS (<code>.sav</code>) para gráficas 600 DPI, Tabla 1, ROC, IRaMuTeQ o Redes? <a href="/studio/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abre BIVEC Studio →</a></p>
 
   
 
   <div class="tool-filter-bar" role="search">
-    <input id="toolSearch" class="tool-search" type="search" placeholder="Buscar: Likert, Juicio de expertos, Alfa, V de Aiken, CEAL-SM..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
+    <input id="toolSearch" class="tool-search" type="search" placeholder="Buscar: Likert, Alfa, V de Aiken, Tabla 1, BioPlot, IRaMuTeQ, CEAL-SM..." aria-label="Buscar calculadora o módulo de Studio" oninput="filterToolsGrid()" />
     <div class="tool-tabs" role="tablist" aria-label="Filtrar por categoría">
       <button type="button" class="tool-tab active" data-tcat="all" onclick="setToolCat('all',this)" role="tab" aria-selected="true">Todas (33)</button>
       <button type="button" class="tool-tab" data-tcat="inicio" onclick="setToolCat('inicio',this)" role="tab" aria-selected="false">Muestra y preparación (4)</button>
@@ -485,9 +503,11 @@
     </section>
   </div>
 
+  <div id="studioSearchHits" style="display:none;background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:1.5rem;" role="region" aria-label="Módulos coincidentes en BIVEC Studio"></div>
+
   <div id="toolsEmpty" style="display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.25rem;text-align:center;margin-bottom:2rem;" role="status">
     <strong style="display:block;font-size:0.96rem;color:var(--ink);margin-bottom:0.35rem;">No encontramos una calculadora con ese término</strong>
-    <p style="margin:0 0 0.9rem;font-size:0.85rem;color:var(--muted);">Prueba con palabras como <em>Alfa</em>, <em>V de Aiken</em>, <em>Juicio de expertos</em>, <em>CEAL-SM</em>, <em>F-PSICO</em> o muestra todas las herramientas.</p>
+    <p style="margin:0 0 0.9rem;font-size:0.85rem;color:var(--muted);">Prueba con palabras como <em>Alfa</em>, <em>V de Aiken</em>, <em>Tabla 1</em>, <em>BioPlot</em>, <em>IRaMuTeQ</em>, <em>CEAL-SM</em> o muestra todas las herramientas.</p>
     <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.84rem;cursor:pointer;" onclick="resetToolsFilter()">Ver las 33 herramientas (27 calculadoras + 6 SST)</button>
   </div>
 
@@ -514,6 +534,17 @@
 
   <script>
     var _activeToolCat = "all";
+    var _STUDIO_MODS = [
+      { t: "BIVEC Studio (Hub completo)", u: "/studio/", d: "Sube tu Excel, CSV o SPSS (.sav) y salta entre los 8 módulos locales.", k: "studio hub spss sav excel csv graficas 600 dpi tiff" },
+      { t: "Tabla 1 Clínica / Sociodemográfica", u: "/herramientas/tabla-1-clinica/", d: "Describe tu muestra por grupo con Media/Mediana, valor p, SMD y Word APA 7.", k: "tabla 1 tabla1 clinica sociodemografica consort smd spss sav studio" },
+      { t: "BioPlot 600 DPI", u: "/herramientas/bioplot-graficas-cientificas/", d: "Gráficos de cajas, violín, Raincloud y SuperPlot con corchetes p y TIFF 600 DPI.", k: "bioplot grafica graficas grafico violin boxplot raincloud superplot 600 dpi tiff studio" },
+      { t: "Curva ROC + DeLong", u: "/herramientas/curva-roc-delong/", d: "Área bajo la curva (AUC), sensibilidad, especificidad y punto de corte Youden.", k: "roc auc delong sensibilidad especificidad youden corte diagnostico studio" },
+      { t: "Curva Kaplan-Meier", u: "/herramientas/curva-kaplan-meier/", d: "Supervivencia, tiempo hasta evento, tabla de riesgo y prueba Log-Rank.", k: "kaplan meier supervivencia log-rank logrank censura tiempo evento studio" },
+      { t: "Gráfico Bland-Altman", u: "/herramientas/grafico-bland-altman/", d: "Concordancia entre dos instrumentos o evaluadores con límites al 95 %.", k: "bland altman concordancia acuerdo sesgo metodos studio" },
+      { t: "IRaMuTeQ Web (Reinert)", u: "/herramientas/iramuteq-web-reinert/", d: "Análisis cualitativo de entrevistas y texto libre: dendrograma Reinert, AFC y similitud.", k: "iramuteq reinert cualitativo entrevistas texto libre discurso afc similitud studio" },
+      { t: "Psicometría de Redes (EBICglasso)", u: "/herramientas/psicometria-redes/", d: "Redes psicológicas parciales, síntomas puente, centralidad y bootstrap.", k: "redes psicometria ebicglasso centralidad sintomas puente qgraph bootnet red studio" },
+      { t: "Machine Learning y Redes Neuronales", u: "/herramientas/machine-learning-redes-neuronales/", d: "Modelos predictivos en tu navegador con validación cruzada y matriz de confusión.", k: "machine learning ml redes neuronales ia prediccion random forest clasificacion regresion studio" }
+    ];
     function setToolCat(cat, btn) {
       _activeToolCat = cat;
       document.querySelectorAll(".tool-tab").forEach(function(b){
@@ -539,8 +570,27 @@
         });
         grp.style.display = visibleInGroup > 0 ? "" : "none";
       });
+      var stBox = document.getElementById("studioSearchHits");
+      var stCount = 0;
+      if (stBox) {
+        if (q && q.length >= 2) {
+          var tokens = q.split(/\s+/).filter(Boolean);
+          var hits = _STUDIO_MODS.filter(function(m) {
+            var hay = (m.t + " " + m.d + " " + m.k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            return tokens.every(function(tk){ return hay.indexOf(tk) !== -1; });
+          });
+          stCount = hits.length;
+          if (stCount > 0) {
+            stBox.innerHTML = '<div style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#0F766E;margin-bottom:0.55rem;">Disponible en BIVEC Studio (análisis local desde Excel / SPSS .sav)</div>'
+              + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0.65rem;">'
+              + hits.map(function(m){ return '<a href="' + m.u + '" style="display:block;padding:0.75rem 0.9rem;background:#FFFFFF;border:1px solid #CCFBF1;border-radius:10px;text-decoration:none;"><strong style="display:block;font-size:0.88rem;color:#142B47;margin-bottom:0.2rem;">' + m.t + '</strong><span style="display:block;font-size:0.78rem;color:#475569;line-height:1.4;">' + m.d + '</span></a>'; }).join("")
+              + '</div>';
+            stBox.style.display = "block";
+          } else { stBox.style.display = "none"; stBox.innerHTML = ""; }
+        } else { stBox.style.display = "none"; stBox.innerHTML = ""; }
+      }
       var empty = document.getElementById("toolsEmpty");
-      if (empty) empty.style.display = totalVisible === 0 ? "block" : "none";
+      if (empty) empty.style.display = (totalVisible === 0 && stCount === 0) ? "block" : "none";
     }
     function resetToolsFilter() {
       var inp = document.getElementById("toolSearch");
@@ -571,16 +621,18 @@
   <section class="cta-strip" aria-label="BIVEC Studio y guías prácticas paso a paso" style="display:block;">
     <div style="margin-bottom:0.85rem;">
       <h3 style="margin:0 0 0.3rem;">BIVEC Studio (8 módulos avanzados en 5 idiomas · 0 bytes subidos)</h3>
-      <p style="margin:0;">Análisis de publicación científica directo desde <code>.sav</code> / Excel / CSV: <a href="/studio/" style="color:#142B47;font-weight:700;text-decoration:underline;">Abrir Hub Studio →</a></p>
+      <p style="margin:0;">Análisis de publicación científica directo desde <code>.sav</code> / Excel / CSV: tablas Word APA 7, gráficas TIFF 600 DPI, texto Reinert y redes.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
+      <a class="btn" style="min-height:36px;padding:0.3rem 0.75rem;font-size:0.8rem;" href="/studio/">Abrir BIVEC Studio →</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/tabla-1-clinica/">Tabla 1 Clínica</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/bioplot-graficas-cientificas/">BioPlot 600 DPI</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/curva-roc-delong/">Curva ROC (DeLong)</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/curva-kaplan-meier/">Kaplan-Meier</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/grafico-bland-altman/">Bland-Altman</a>
       <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ / Reinert</a>
-      <a class="btn" style="min-height:36px;padding:0.3rem 0.75rem;font-size:0.8rem;" href="/herramientas/machine-learning-redes-neuronales/">Machine Learning y Redes Neuronales →</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/psicometria-redes/">Psicometría de Redes</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/herramientas/machine-learning-redes-neuronales/">Machine Learning</a>
     </div>
     <div style="border-top:1px solid var(--line);padding-top:0.8rem;font-size:0.84rem;color:var(--muted);">
       <strong style="color:var(--ink);">Guías prácticas:</strong>

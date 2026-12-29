@@ -79,8 +79,8 @@ test("Global chrome + standalone /app/, /v/, and 5 runner CSS anti-collision & m
   }
 });
 
-// 4. Unified Spanish Studio header dropdown label ("Calculadoras", zero "Herramientas <svg")
-test("Spanish Studio pages use unified 'Calculadoras' menu label", () => {
+// 4. Unified Spanish Studio header dropdown labels ("Studio" + "Calculadoras")
+test("Spanish Studio pages use unified 'Studio' and 'Calculadoras' menu labels", () => {
   const esStudioPages = [
     "studio/index.html",
     "herramientas/tabla-1-clinica/index.html",
@@ -89,11 +89,12 @@ test("Spanish Studio pages use unified 'Calculadoras' menu label", () => {
     "herramientas/curva-kaplan-meier/index.html",
     "herramientas/grafico-bland-altman/index.html",
     "herramientas/curva-roc-delong/index.html",
-    "herramientas/machine-learning-redes-neuronales/index.html"
+    "herramientas/machine-learning-redes-neuronales/index.html",
+    "herramientas/psicometria-redes/index.html"
   ];
   for (const p of esStudioPages) {
     const html = read(p);
-    assert(html.includes('Herramientas <svg class="bvc-chev"') && html.includes('Riesgo laboral por país'), `${p} must use the shared menu from tools/menus.py`);
+    assert(html.includes('Studio <svg class="bvc-chev"') && html.includes('Calculadoras <svg class="bvc-chev"') && html.includes('Riesgo laboral por país'), `${p} must use the shared menu from tools/menus.py`);
   }
 });
 

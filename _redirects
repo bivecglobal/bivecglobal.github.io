@@ -49,14 +49,6 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /pt/guias/ /pt/studio/ 301
 /fr/guides /fr/studio/ 301
 /fr/guides/ /fr/studio/ 301
-/en/tools /en/studio/ 301
-/en/tools/ /en/studio/ 301
-/pt/ferramentas /pt/studio/ 301
-/pt/ferramentas/ /pt/studio/ 301
-/fr/outils /fr/studio/ 301
-/fr/outils/ /fr/studio/ 301
-/de/tools /de/studio/ 301
-/de/tools/ /de/studio/ 301
 
 # Redirecciones v29.1: evitar HTTP 404 en /para-tesis/ y /de/tools/iramuteq-reinert-web/
 /para-tesis /tesis/ 301

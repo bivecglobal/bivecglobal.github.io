@@ -114,7 +114,7 @@ check("5. BivecInforme coordinates popstate/Escape with Paywall & all toasts ren
 check("6. Home 'Evaluar mi empresa' routes to /instituciones/ & button:active excludes positioned buttons", () => {
   const home = read("index.html");
   assert(!/<a\s+href="\/riesgo-psicosocial-ecuador\/"[\s\S]{0,4000}Evaluar mi empresa/.test(home), "Home 'Evaluar mi empresa' still hardcoded to Ecuador");
-  assert(/<a\s+href="\/instituciones\/"[\s\S]{0,4000}Evaluar mi empresa/.test(home), "Home 'Evaluar mi empresa' must link to /instituciones/");
+  assert(/<a\s+href="\/instituciones\/(#sst)?"[\s\S]{0,4000}Evaluar mi empresa/.test(home), "Home 'Evaluar mi empresa' must link to /instituciones/ or /instituciones/#sst");
   const chr = read("shared/bivec-chrome.css");
   assert(chr.includes("button:not(.bva-eye):not(.bvc-lb-nav):not(.bvi-falta):not(#bvcMobCompass):active"), "bivec-chrome.css button:active must exclude positioned transform buttons");
 });

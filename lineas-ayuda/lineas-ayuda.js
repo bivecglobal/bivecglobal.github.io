@@ -110,9 +110,9 @@
   function barra() { pintaBarra(); ui.style.bottom = end.style.bottom = $("ayuda").offsetHeight + "px"; ajusta(); }
   function pintaBarra() {
     const b = $("ayuda"), c = pais(), ciego = ["inicio", "quien", "elvira"].includes(s.v) || (s.v === "t" && ["recall", "num"].includes(PASO()));
-    if (!s.dir.length || !s.country) { b.innerHTML = '¿Necesitas ayuda hoy? <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea en tu país</a>'; return; }
-    b.innerHTML = ciego && !s.peek ? `¿Necesitas ayuda hoy? <button type="button" data-do="peek">Ver los números de ${esc(nom())}</button>`
-      : `¿Necesitas ayuda hoy? ${hay() ? `<b>${esc(c.display)}</b> o emergencias` : "Emergencias"} <b>${esc(c.emergency)}</b>`;
+    if (!s.dir.length || !s.country) { b.innerHTML = '¿Necesitas ayuda ahora mismo? <a href="/embed/">Ver teléfonos de emergencia (22 países)</a> · <a href="https://findahelpline.com" target="_blank" rel="noopener">Otros países</a>'; return; }
+    b.innerHTML = ciego && !s.peek ? `¿Necesitas ayuda ahora mismo? <button type="button" data-do="peek">Ver los números de ${esc(nom())}</button> · <a href="/embed/">Directorio 22 países</a>`
+      : `¿Necesitas ayuda ahora mismo? ${hay() ? `<b>${esc(c.display)}</b> o emergencias` : "Emergencias"} <b>${esc(c.emergency)}</b> · <a href="/embed/">Más líneas</a>`;
   }
 
   // ---------- recorrido ----------

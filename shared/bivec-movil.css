@@ -77,6 +77,8 @@ table.bvt-ok th,table.bvt-ok td{white-space:normal!important;min-width:0!importa
 .bvm-tabs [aria-current]{color:#142B47;font-weight:700}
 .bvm-tabs svg{width:23px;height:23px}
 .bvm-tabs [aria-current] svg{stroke-width:2.3}
+.bvm-tabs a[data-cuenta]{position:relative}
+.bvm-tabs a[data-cuenta]::after{content:"";position:absolute;top:8px;left:calc(50% + 7px);width:8px;height:8px;border-radius:999px;background:#0F766E;border:2px solid #FFFFFF;box-sizing:border-box}
 html.bvm-con body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
 html.bvm-con #bvcCmdkTrigger,html.bvm-con #navAccountBtn{display:none!important}
 html.bvm-con .bvc-actions .bvc-tema,html.bvm-con .bvc-actions .bvc-menu-btn{border:0!important;background:none!important;width:44px;height:44px}
