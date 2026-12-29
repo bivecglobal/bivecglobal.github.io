@@ -679,13 +679,38 @@
       .foot-grid { gap: 1.6rem 1.25rem; }
       .foot-bottom { flex-direction: column; align-items: flex-start; }
     }
+  
+    /* Portada: pocas palabras, una acción por bloque */
+    .ini-hero{padding:3.4rem 0 1rem}.ini-hero-g{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+    .ini-lead{font-size:1.18rem;line-height:1.55;color:#475569;margin:1rem 0 1.6rem;max-width:34ch}
+    .ini-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+    .ini-b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.6rem 1.5rem;border-radius:12px;background:#142B47;color:#fff;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid #142B47}
+    .ini-b:hover{background:#0F766E;border-color:#0F766E}.ini-b.alt{background:#fff;color:#142B47;border-color:#CBD5E1}.ini-b.alt:hover{border-color:#0F766E;color:#0F766E}
+    .ini-b.chico{min-height:42px;padding:.4rem 1.1rem;font-size:.94rem}.ini-b.claro{background:#fff;color:#142B47;border-color:#fff}
+    .ini-foto img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px}
+    .ini-sec{padding:2.6rem 0}.ini-sec h2{font-size:clamp(1.45rem,1.1rem + 1.3vw,1.95rem);font-weight:750;letter-spacing:-.025em;line-height:1.15;margin:0 0 1.2rem;color:#0F172A}
+    .ini-nec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .ini-nec a{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:0 1.15rem 1.25rem;overflow:hidden;text-decoration:none;color:#475569;font-size:.96rem;line-height:1.5;transition:border-color .15s,transform .15s}
+    .ini-nec a:hover{border-color:#0F766E;transform:translateY(-2px)}.ini-nec strong{font-size:1.12rem;color:#0F172A;margin:1rem 0 .25rem}
+    .ini-art{display:block;margin:0 -1.15rem;height:128px;background:#EDF4FA;overflow:hidden}.ini-art svg{width:100%;height:100%;display:block;padding:12px 0 0 12px;box-sizing:border-box}
+    .ini-tests{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden}
+    .ini-tests li{display:flex;align-items:center;gap:1.2rem;padding:.95rem 1.3rem;border-top:1px solid #E2E8F0}.ini-tests li:first-child{border-top:0}
+    .ini-tests li>div{flex:1;min-width:0}.ini-tests strong{display:block;font-size:1.06rem;color:#0F172A}.ini-tests span{color:#475569;font-size:.92rem}
+    .ini-l{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:.4rem 0}
+    .ini-res{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.ini-res p{font-size:1.06rem;line-height:1.6;color:#475569;max-width:42ch;margin:0 0 .8rem}
+    .ini-inf{margin:0;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:1.5rem 1.6rem;box-shadow:0 18px 40px -22px rgba(15,35,60,.35)}
+    .ini-inf figcaption{font-weight:700;color:#0F172A;margin-bottom:1rem}.ini-inf div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:center;padding:.42rem 0;color:#334155;font-size:.95rem}
+    .ini-inf i{display:block;height:12px;border-radius:6px;background:#E6ECF3}.ini-inf b{display:block;height:100%;border-radius:6px;background:#142B47}.ini-inf div:nth-of-type(odd) b{background:#0F766E}
+    .ini-vol{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:#1D1547;border-radius:22px;padding:2rem 2.2rem}.ini-sec .ini-vol h2{color:#fff;margin:0 0 .35rem}.ini-vol p{margin:0;color:#DCD6F4;font-size:1.04rem}
+    @media(max-width:900px){.ini-hero{padding:1.8rem 0 .4rem}.ini-hero-g,.ini-res{grid-template-columns:minmax(0,1fr);gap:1.6rem}.ini-nec{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.ini-art{height:92px}.ini-sec{padding:1.8rem 0}.ini-lead{max-width:none;font-size:1.08rem}}
+    @media(max-width:560px){.ini-b:not(.chico){flex:1 1 100%}.ini-nec a{padding:0 .95rem 1rem;font-size:.9rem}.ini-art{margin:0 -.95rem}.ini-tests li{gap:.7rem;padding:.85rem 1rem}.ini-tests .ini-l{display:none}.ini-vol{flex-direction:column;align-items:stretch;padding:1.5rem}.ini-inf div{grid-template-columns:7.6rem 1fr}}
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261228v1")</script><!-- /BIVEC:TEMA -->
 </head>
@@ -786,560 +811,64 @@
 <!-- BIVEC:HEADER:END -->
 
 <main id="main-content">
-  <!-- BAND 1: HERO EDITORIAL (RETRATO HUMANO + TARJETA PSICOMÉTRICA FLOTANTE) -->
-  <section class="hero-band">
-    <div class="wrap">
-      <div class="hero-split">
-        <div class="hero-copy">
-          <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Psicometría abierta · Uso libre · $0</div>
-          <h1>Aplica tests validados y descarga tus resultados listos en PDF o SPSS</h1>
-          <p class="hero-sub">Aplica escalas psicológicas validadas, limpia encuestas de Excel o genera tablas Word APA 7 directo en tu navegador — gratis, sin registro obligatorio y sin recopilar datos personales.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="./evaluacion/">Ver los 7 instrumentos gratis <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn-secondary" href="./herramientas/">27 calculadoras APA 7</a>
-          </div>
-          <ul class="hero-checks" aria-label="Garantías principales">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gratis hasta 200 por grupo</li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Anónimo (sin nombres ni correos)</li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Código auditable MIT</li>
-          </ul>
-          <p class="hero-note">
-            ¿Evalúas un aula, consultorio o tesis? <a href="./app/" rel="nofollow">Crear enlace en Mi cuenta</a> · <a href="./instituciones/#planes">Ver planes →</a>
-          </p>
-        </div>
-
-        <div class="hero-stage">
-          <div class="hero-portrait-frame">
-            <img src="./img/hero-researcher-bivec-680.webp" srcset="./img/hero-researcher-bivec-480.webp 480w, ./img/hero-researcher-bivec-680.webp 680w" sizes="(max-width: 720px) 92vw, 460px" alt="Investigadora y psicóloga latinoamericana con cuaderno de campo en campus universitario" width="680" height="724" fetchpriority="high" />
-            <div class="hero-pill-top">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>Big Five: N = 2.518 · Valores de referencia</span>
-            </div>
-          </div>
-
-          <div class="hero-float" aria-label="Vista rápida de salida Big Five en BIVEC">
-            <div class="hf-head">
-              <strong>Big Five · Perfil T real</strong>
-              <span class="hf-tag">PDF A4 · SPSS</span>
-            </div>
-            <div class="hf-rows">
-              <div class="hf-row"><span>Responsabilidad</span><div class="hf-track"><div class="hf-bar teal" style="width:74%;"></div></div><span class="hf-val">T 62</span></div>
-              <div class="hf-row"><span>Apertura</span><div class="hf-track"><div class="hf-bar" style="width:64%;"></div></div><span class="hf-val">T 57</span></div>
-              <div class="hf-row"><span>Amabilidad</span><div class="hf-track"><div class="hf-bar blue" style="width:56%;"></div></div><span class="hf-val">T 53</span></div>
-            </div>
-            <div class="hf-foot">
-              <span>55 ítems inversos · Sin datos personales directos</span>
-              <a href="#muestras-vivas">Ver salidas ↓</a>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section class="ini-hero"><div class="wrap ini-hero-g">
+    <div>
+      <h1>Tests psicológicos y tablas para tu tesis, gratis</h1>
+      <p class="ini-lead">Aplica un test o abre tu Excel, y descarga el resultado en Word, PDF o SPSS. Sin registro.</p>
+      <div class="ini-cta"><a class="ini-b" href="./evaluacion/">Ver los tests</a><a class="ini-b alt" href="/studio/">Analizar mis datos</a></div>
     </div>
-  </section>
+    <div class="ini-foto"><img src="./img/hero-researcher-bivec-680.webp" srcset="./img/hero-researcher-bivec-480.webp 480w, ./img/hero-researcher-bivec-680.webp 680w" sizes="(max-width: 720px) 92vw, 460px" alt="Investigadora y psicóloga latinoamericana con cuaderno de campo en campus universitario" width="680" height="724" fetchpriority="high" /></div>
+  </div></section>
 
-  <!-- BAND 2: 4 TESTS CON DIAGRAMAS SVG PROPIOS ANIMADOS E IDENTIDAD CROMÁTICA -->
-  <section class="tests-band" aria-labelledby="secTestsHome">
-    <div class="wrap">
-      <div class="band-head rv">
-        <div>
-          <p class="home-sec-kicker">Catálogo abierto disponible hoy</p>
-          <h2 id="secTestsHome" class="home-sec-title">Elige un test para aplicar gratis o abrir su manual</h2>
-        </div>
-        <span class="band-pill">5 escalas universales + 2 suites laborales (MX / EC) · $0 licencia</span>
-      </div>
-
-      <div class="home-tests-grid">
-        <!-- 1. BIG FIVE: PERFIL OCEAN ANIMADO -->
-        <article class="inst-card t-navy rv">
-          <div class="inst-stage navy" aria-hidden="true">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="210" y1="8" x2="210" y2="112" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="210" y="6" text-anchor="middle" fill="#64748B" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Media T = 50</text>
-              <g font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#334155">
-                <text x="8" y="25">Responsabilidad</text>
-                <rect x="108" y="16" width="218" height="11" rx="5.5" fill="#E2E8F0"/>
-                <rect class="svg-bar" x="108" y="16" width="164" height="11" rx="5.5" fill="#0F766E"/>
-                <text x="336" y="25" fill="#0F172A" font-weight="700">T 62</text>
-
-                <text x="8" y="47">Apertura</text>
-                <rect x="108" y="38" width="218" height="11" rx="5.5" fill="#E2E8F0"/>
-                <rect class="svg-bar" x="108" y="38" width="144" height="11" rx="5.5" fill="#142B47"/>
-                <text x="336" y="47" fill="#0F172A" font-weight="700">T 57</text>
-
-                <text x="8" y="69">Amabilidad</text>
-                <rect x="108" y="60" width="218" height="11" rx="5.5" fill="#E2E8F0"/>
-                <rect class="svg-bar" x="108" y="60" width="126" height="11" rx="5.5" fill="#1E40AF"/>
-                <text x="336" y="69" fill="#0F172A" font-weight="700">T 53</text>
-
-                <text x="8" y="91">Extraversión</text>
-                <rect x="108" y="82" width="218" height="11" rx="5.5" fill="#E2E8F0"/>
-                <rect class="svg-bar" x="108" y="82" width="106" height="11" rx="5.5" fill="#334155"/>
-                <text x="336" y="91" fill="#0F172A" font-weight="700">T 49</text>
-
-                <text x="8" y="113">Neuroticismo</text>
-                <rect x="108" y="104" width="218" height="11" rx="5.5" fill="#E2E8F0"/>
-                <rect class="svg-bar" x="108" y="104" width="84" height="11" rx="5.5" fill="#64748B"/>
-                <text x="336" y="113" fill="#0F172A" font-weight="700">T 43</text>
-              </g>
-            </svg>
-          </div>
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico navy" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg></span>
-                <span class="inst-src">IPIP-NEO-120 · Goldberg (2006) / Johnson (2014)</span>
-              </div>
-              <h3>Test de Personalidad Big Five (BF-ES)</h3>
-              <p>5 factores y 30 facetas (120 ítems · 15–20 min) con baremos hispanohablantes (N = 2.518) y control automático de calidad.</p>
-              <div class="inst-meta"><span>PDF A4</span><span>Excel</span><span>SPSS / R</span><span>Anónimo</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-big-five-es/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./big-five/">Guía y manual</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. PHQ-9 / GAD-7: MATRIZ CLÍNICA + CURVA RCI T1→T2 -->
-        <article class="inst-card t-teal rv">
-          <div class="inst-stage teal" aria-hidden="true">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="14" y="14" width="144" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <line x1="86" y1="14" x2="86" y2="106" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-              <line x1="14" y1="60" x2="158" y2="60" stroke="#E2E8F0" stroke-dasharray="3 3"/>
-              <rect x="86" y="14" width="72" height="46" rx="0" fill="#0F766E" fill-opacity="0.09"/>
-              <text x="24" y="30" fill="#64748B" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">PHQ-9</text>
-              <text x="122" y="100" text-anchor="middle" fill="#64748B" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">GAD-7</text>
-              <circle class="svg-dot" cx="116" cy="38" r="6" fill="#0F766E"/>
-              <circle cx="116" cy="38" r="11" fill="#0F766E" fill-opacity="0.16"/>
-
-              <rect x="174" y="14" width="192" height="92" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="188" y="31" fill="#0F172A" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">Evolución T1 → T3 (RCI)</text>
-              <path d="M192 48 L244 62 L296 76 L346 84" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M192 48 L244 62 L296 76 L346 84 L346 96 L192 96 Z" fill="#14B8A6" fill-opacity="0.12"/>
-              <circle class="svg-dot" cx="192" cy="48" r="4.5" fill="#142B47"/>
-              <circle class="svg-dot" cx="244" cy="62" r="4.5" fill="#0F766E"/>
-              <circle class="svg-dot" cx="296" cy="76" r="4.5" fill="#0F766E"/>
-              <circle class="svg-dot" cx="342" cy="84" r="5" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1.5"/>
-              <text x="192" y="101" text-anchor="middle" fill="#64748B" font-size="8" font-family="Inter,sans-serif">T1</text>
-              <text x="244" y="101" text-anchor="middle" fill="#64748B" font-size="8" font-family="Inter,sans-serif">T2</text>
-              <text x="296" y="101" text-anchor="middle" fill="#64748B" font-size="8" font-family="Inter,sans-serif">T3</text>
-              <text x="342" y="101" text-anchor="middle" fill="#0F766E" font-size="8" font-weight="700" font-family="Inter,sans-serif">-8 pts</text>
-            </svg>
-          </div>
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-                <span class="inst-src">Kroenke (2001) · Spitzer (2006) · Libre Pfizer (2010)</span>
-              </div>
-              <h3>Depresión y Ansiedad (PHQ-9 / PHQ-8 y GAD-7)</h3>
-              <p>16 preguntas (2–3 min) con baremos estratificados en 5 países (N = 275.908), seguimiento entre sesiones y líneas de ayuda en 22 países.</p>
-              <div class="inst-meta"><span>PDF A4</span><span>Excel</span><span>SPSS / R</span><span>Modo PHQ-8</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-phq-gad-es/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./phq-gad/">Guía y manual</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. VOCACIONAL HOLLAND: HEXÁGONO RIASEC ANIMADO -->
-        <article class="inst-card t-cobalt rv">
-          <div class="inst-stage cobalt" aria-hidden="true">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(88, 60)">
-                <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" stroke="#CBD5E1" stroke-width="1.3" fill="#FFFFFF"/>
-                <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" stroke="#E2E8F0" stroke-width="1" fill="none"/>
-                <polygon class="svg-poly" points="0,-19 36,-20 34,19 0,38 -18,10 -15,-9" fill="#1D4ED8" fill-opacity="0.18" stroke="#1D4ED8" stroke-width="2"/>
-                <circle class="svg-dot" cx="36" cy="-20" r="4.2" fill="#1D4ED8"/>
-                <circle class="svg-dot" cx="34" cy="19" r="4.2" fill="#1D4ED8"/>
-                <circle class="svg-dot" cx="0" cy="38" r="4.2" fill="#0F766E"/>
-                <g font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#142B47" text-anchor="middle">
-                  <text x="0" y="-50">R</text><text x="50" y="-20" fill="#1D4ED8">I</text>
-                  <text x="50" y="27" fill="#1D4ED8">A</text><text x="0" y="57" fill="#0F766E">S</text>
-                  <text x="-50" y="27">E</text><text x="-50" y="-20">C</text>
-                </g>
-              </g>
-              <g transform="translate(168, 20)" font-family="Inter,sans-serif">
-                <rect width="198" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-                <text x="14" y="23" fill="#1D4ED8" font-size="9" font-weight="700">CÓDIGO HOLLAND DOMINANTE</text>
-                <text x="14" y="48" fill="#0F172A" font-size="21" font-weight="800" letter-spacing="2">I · S · A</text>
-                <text x="14" y="67" fill="#475569" font-size="9.2">24 áreas CINE-F · 6 mercados</text>
-              </g>
-            </svg>
-          </div>
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico cobalt" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/></svg></span>
-                <span class="inst-src">Holland (1997) · O*NET® Mini-IP (USDOL/ETA)</span>
-              </div>
-              <h3>Orientación Vocacional de Holland</h3>
-              <p>30 actividades (3–4 min) con carreras universitarias y técnicas, salarios en 6 mercados, portales en 22 países y Modo Colegio.</p>
-              <div class="inst-meta"><span>Word editable</span><span>Excel</span><span>SPSS</span><span>Modo Colegio</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-orientacion-vocacional/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./orientacion-vocacional/">Guía y manual</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. BURNOUT CBI-19: 3 MEDIDORES INDEPENDIENTES 0–100 -->
-        <article class="inst-card t-amber rv">
-          <div class="inst-stage amber" aria-hidden="true">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g font-family="Inter,sans-serif" text-anchor="middle">
-                <!-- Gauge 1: Personal -->
-                <g transform="translate(74, 72)">
-                  <path d="M-42,0 A42,42 0 0,1 42,0" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/>
-                  <path class="svg-gauge" d="M-42,0 A42,42 0 0,1 -6,-41.5" stroke="#0F766E" stroke-width="9" stroke-linecap="round"/>
-                  <text y="-8" fill="#0F172A" font-size="17" font-weight="800">42</text>
-                  <text y="18" fill="#475569" font-size="9.5" font-weight="600">Personal (PB)</text>
-                </g>
-                <!-- Gauge 2: Laboral -->
-                <g transform="translate(190, 72)">
-                  <path d="M-42,0 A42,42 0 0,1 42,0" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/>
-                  <path class="svg-gauge" d="M-42,0 A42,42 0 0,1 24,-34.5" stroke="#B45309" stroke-width="9" stroke-linecap="round"/>
-                  <text y="-8" fill="#B45309" font-size="17" font-weight="800">64</text>
-                  <text y="18" fill="#475569" font-size="9.5" font-weight="600">Laboral (WB)</text>
-                </g>
-                <!-- Gauge 3: Clientes -->
-                <g transform="translate(306, 72)">
-                  <path d="M-42,0 A42,42 0 0,1 42,0" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/>
-                  <path class="svg-gauge" d="M-42,0 A42,42 0 0,1 -25,-33.5" stroke="#142B47" stroke-width="9" stroke-linecap="round"/>
-                  <text y="-8" fill="#0F172A" font-size="17" font-weight="800">28</text>
-                  <text y="18" fill="#475569" font-size="9.5" font-weight="600">Clientes (CB)</text>
-                </g>
-              </g>
-              <text x="190" y="112" text-anchor="middle" fill="#92400E" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">3 subescalas independientes (0–100 · corte riesgo ≥ 50)</text>
-            </svg>
-          </div>
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span>
-                <span class="inst-src">Kristensen (2005) · Molinero Ruiz (2013) · NFA libre</span>
-              </div>
-              <h3>Burnout Laboral Abierto (CBI-19)</h3>
-              <p>13 o 19 preguntas (3 min). Alternativa legal gratuita al Maslach (MBI) para tesis y equipos, en 3 subescalas de 0 a 100.</p>
-              <div class="inst-meta"><span>PDF A4</span><span>Word</span><span>Excel</span><span>SPSS / R</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-burnout-cbi/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./burnout-laboral/">Guía y manual</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- BAND 2B: CUMPLIMIENTO LABORAL OFICIAL POR PAIS (GEO-UX SIN CLOAKING) -->
-      <div class="band-head rv" style="margin-top:2.4rem;">
-        <div>
-          <p class="home-sec-kicker">Normativa oficial por país · Sin nombre ni documento · Word (.docx) + Excel sin macros</p>
-          <h2 class="home-sec-title" style="font-size:clamp(1.3rem,2.4vw,1.65rem);">Suites oficiales de riesgo psicosocial laboral</h2>
-        </div>
-        <div id="geoRegSwitch" style="display:inline-flex;gap:4px;background:#F1F5F9;padding:4px;border-radius:999px;border:1px solid #E2E8F0;font-size:.78rem;font-weight:700;" aria-label="Resaltar país">
-          <button type="button" data-geo="ALL" style="border:none;background:#fff;color:#142B47;padding:7px 12px;min-height:36px;border-radius:999px;cursor:pointer;font:inherit;">LATAM</button>
-          <button type="button" data-geo="MX" style="border:none;background:transparent;color:#475569;padding:7px 12px;min-height:36px;border-radius:999px;cursor:pointer;font:inherit;">México</button>
-          <button type="button" data-geo="EC" style="border:none;background:transparent;color:#475569;padding:7px 12px;min-height:36px;border-radius:999px;cursor:pointer;font:inherit;">Ecuador</button>
-        </div>
-      </div>
-
-      <div id="regCountryGrid" class="home-tests-grid" style="margin-top:0.85rem;">
-        <article class="inst-card t-teal rv" data-country="MX">
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-                <span class="inst-src">México · DOF 23 oct 2018 · STPS <span class="geo-tag" style="display:none;margin-left:6px;background:#ECFDF5;color:#0F766E;padding:2px 7px;border-radius:999px;font-weight:700;">Tu país</span></span>
-              </div>
-              <h3>NOM-035-STPS-2018 (Guías I, II y III)</h3>
-              <p>Cuestionarios oficiales textuales (20, 46 y 72 ítems), Ecuación 1 muestral, Política Guía IV, blindaje por área (n ≥ 5) e Informe Numeral 7.7 en Word con gráficos 300 DPI.</p>
-              <div class="inst-meta"><span>Word 7.7</span><span>Excel sin macros</span><span>Ecuación 1</span><span>$0 / ~$580 MXN</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-nom-035/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./nom-035/">Guía y recursos</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="inst-card t-navy rv" data-country="EC">
-          <div class="inst-body">
-            <div>
-              <div class="inst-top">
-                <span class="inst-ico navy" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-                <span class="inst-src">Ecuador · SUT 2026 · D.E. 255 / MDT-2025-102 <span class="geo-tag" style="display:none;margin-left:6px;background:#ECFDF5;color:#0F766E;padding:2px 7px;border-radius:999px;font-weight:700;">Tu país</span></span>
-              </div>
-              <h3>Riesgo Psicosocial MDT-58 (Ecuador 2026)</h3>
-              <p>58 ítems oficiales (8 dimensiones + alertas PEDVAL), actualizado a MDT-2025-186 y SISAT 2026, Informe Técnico (.docx), Plan Anual SUT 3 niveles y Constancia Anónima.</p>
-              <div class="inst-meta"><span>Informe Word</span><span>Plan SUT 3 niveles</span><span>Anónimo LOPDP</span><span>$0 / $29 USD</span></div>
-            </div>
-            <div class="inst-foot">
-              <a class="inst-btn" href="./test-riesgo-psicosocial-ecuador/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
-              <a class="inst-link" href="./riesgo-psicosocial-ecuador/">Normativa 2026</a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <script>(function(){var grid=document.getElementById("regCountryGrid"),sw=document.getElementById("geoRegSwitch");if(!grid||!sw)return;function applyGeo(iso){var c=(iso==="MX"||iso==="EC")?iso:"ALL";sw.querySelectorAll("button[data-geo]").forEach(function(b){var on=b.getAttribute("data-geo")===c;b.style.background=on?"#fff":"transparent";b.style.color=on?"#142B47":"#475569";});grid.querySelectorAll("article[data-country]").forEach(function(el){var match=el.getAttribute("data-country")===c;el.style.order=match?"-1":"0";el.style.borderColor=match?"#0F766E":"";var tg=el.querySelector(".geo-tag");if(tg)tg.style.display=match?"inline-block":"none";});}sw.addEventListener("click",function(ev){var b=ev.target.closest("button[data-geo]");if(!b)return;var g=b.getAttribute("data-geo");try{localStorage.setItem("bivec:jurisdiction",g);}catch(e){}applyGeo(g);});try{var saved=localStorage.getItem("bivec:jurisdiction");if(saved==="MX"||saved==="EC"||saved==="ALL"){applyGeo(saved);return;}}catch(e){}fetch("https://api.somosbivec.com/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&(d.country_iso==="MX"||d.country_iso==="EC")){applyGeo(d.country_iso);return;}var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(/Mexico|Monterrey|Tijuana|Merida|Cancun|Chihuahua|Hermosillo/i.test(tz))applyGeo("MX");else if(/Guayaquil|Galapagos/i.test(tz))applyGeo("EC");}).catch(function(){});})();</script>
+  <section class="ini-sec" aria-labelledby="secNec"><div class="wrap">
+    <h2 id="secNec">¿Qué necesitas hacer?</h2>
+    <div class="ini-nec">
+      <a href="/evaluacion/"><span class="ini-art"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="330" y="26" width="330" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="330" y="26" width="204" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.24"/><rect x="210" y="76" width="470" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="210" y="76" width="376" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.42"/><rect x="340" y="126" width="300" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="340" y="126" width="150" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.24"/><rect x="150" y="176" width="520" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="150" y="176" width="182" height="18" rx="9.0" fill="#5B8DC9" fill-opacity="0.24"/><rect x="310" y="226" width="380" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="310" y="226" width="266" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.42"/><rect x="220" y="276" width="430" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="220" y="276" width="236" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.24"/><rect x="394" y="326" width="280" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.09"/><rect x="394" y="326" width="252" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.24"/></svg></span><strong>Aplicar un test</strong><span>A una persona o a un grupo de hasta 200.</span></a>
+      <a href="/studio/"><span class="ini-art"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="130" y="310" width="34" height="70" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="188" y="270" width="34" height="110" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="246" y="285" width="34" height="95" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="304" y="230" width="34" height="150" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="362" y="190" width="34" height="190" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="420" y="210" width="34" height="170" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="478" y="150" width="34" height="230" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="536" y="105" width="34" height="275" rx="10" fill="#14B8A6" fill-opacity="0.34"/><rect x="594" y="130" width="34" height="250" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><rect x="652" y="60" width="34" height="320" rx="10" fill="#1F4A7A" fill-opacity="0.1"/><polyline points="147,286 205,249 263,263 321,212 379,175 437,194 495,138 553,97 611,120 669,56" fill="none" stroke="#5B8DC9" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="147" cy="286" r="7" fill="#14B8A6" fill-opacity="0.8"/><circle cx="205" cy="249" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="263" cy="263" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="321" cy="212" r="7" fill="#14B8A6" fill-opacity="0.8"/><circle cx="379" cy="175" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="437" cy="194" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="495" cy="138" r="7" fill="#14B8A6" fill-opacity="0.8"/><circle cx="553" cy="97" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="611" cy="120" r="7" fill="#5B8DC9" fill-opacity="0.8"/><circle cx="669" cy="56" r="7" fill="#14B8A6" fill-opacity="0.8"/></svg></span><strong>Analizar mis datos</strong><span>Abre tu Excel o SPSS y saca gráficas y tablas.</span></a>
+      <a href="/tesis/"><span class="ini-art"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M560 90L430 60" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M560 90L660 190" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M560 90L470 190" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M430 60L470 190" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M430 60L330 140" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M470 190L330 140" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M470 190L580 300" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M470 190L400 310" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M660 190L580 300" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M330 140L290 250" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M400 310L290 250" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M560 90L680 60" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M330 140L220 170" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M290 250L220 170" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M400 310L500 360" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><path d="M580 300L500 360" stroke="#1F4A7A" stroke-opacity=".2" stroke-width="3"/><rect x="534" y="64" width="52" height="52" rx="12" fill="#14B8A6" fill-opacity="0.5"/><rect x="416" y="46" width="28" height="28" rx="6" fill="#1F4A7A" fill-opacity="0.24"/><rect x="642" y="172" width="36" height="36" rx="8" fill="#1F4A7A" fill-opacity="0.24"/><rect x="436" y="156" width="68" height="68" rx="15" fill="#1F4A7A" fill-opacity="0.24"/><rect x="312" y="122" width="36" height="36" rx="8" fill="#5B8DC9" fill-opacity="0.5"/><rect x="558" y="278" width="44" height="44" rx="10" fill="#5B8DC9" fill-opacity="0.5"/><rect x="384" y="294" width="32" height="32" rx="7" fill="#14B8A6" fill-opacity="0.5"/><rect x="278" y="238" width="24" height="24" rx="5" fill="#1F4A7A" fill-opacity="0.24"/><rect x="669" y="49" width="22" height="22" rx="5" fill="#1F4A7A" fill-opacity="0.24"/><rect x="211" y="161" width="18" height="18" rx="4" fill="#1F4A7A" fill-opacity="0.24"/><rect x="490" y="350" width="20" height="20" rx="4" fill="#1F4A7A" fill-opacity="0.24"/></svg></span><strong>Avanzar mi tesis</strong><span>Qué test usar, cómo citarlo y tablas para Word.</span></a>
+      <a href="/riesgo-psicosocial-ecuador/"><span class="ini-art"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="188" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="262" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="336" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="410" y="14" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="484" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="558" y="14" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/><rect x="632" y="14" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="188" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="262" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="336" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="410" y="76" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/><rect x="484" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="558" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="632" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="188" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="262" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="336" y="138" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/><rect x="410" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="484" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="558" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="632" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="188" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="262" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="336" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="410" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="484" y="200" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/><rect x="558" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="632" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="188" y="262" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/><rect x="262" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="336" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="410" y="262" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="484" y="262" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="558" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="632" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="188" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="262" y="324" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="336" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="410" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="484" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.09"/><rect x="558" y="324" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.36"/><rect x="632" y="324" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.5"/></svg></span><strong>Evaluar mi empresa</strong><span>Riesgo laboral en Ecuador, México y cuatro países más.</span></a>
     </div>
-  </section>
+  </div></section>
 
-  <!-- BAND 3: SHOWCASE INTERACTIVO SOBRE AZUL MARINO PROFUNDO (CONTRASTE VISUAL) -->
-  <section id="muestras-vivas" class="dark-band" aria-labelledby="secLiveOut">
-    <div class="wrap">
-      <div class="dark-grid">
-        <div class="rv">
-          <p class="dark-kicker">Salidas reales auditables</p>
-          <h2 id="secLiveOut">Mira exactamente qué descarga tu tesis, consulta o equipo</h2>
-          <p class="dark-sub">Todas las salidas individuales y grupales (hasta 200 casos) son <strong>gratuitas ($0) en los 4 tests universales con enlace grupal</strong> (más Autoestima Rosenberg local y 1.er piloto en las 2 suites laborales interactivas MX / EC = <strong>7 instrumentos en catálogo</strong>) y <strong>27 calculadoras APA 7 + 6 módulos SST</strong>. Haz clic en cada formato para inspeccionar un ejemplo real.</p>
+  <section class="ini-sec" aria-labelledby="secTestsHome"><div class="wrap">
+    <h2 id="secTestsHome">Los 7 tests</h2>
+    <ul class="ini-tests">
+      <li><div><strong>Personalidad</strong><span>Big Five · 15 a 20 min</span></div><a class="ini-l" href="/big-five/" aria-label="Cómo funciona: Personalidad">Cómo funciona</a><a class="ini-b chico" href="./test-big-five-es/" aria-label="Empezar: Personalidad">Empezar</a></li>
+      <li><div><strong>Depresión y ansiedad</strong><span>PHQ-9 y GAD-7 · 3 min</span></div><a class="ini-l" href="/phq-gad/" aria-label="Cómo funciona: Depresión y ansiedad">Cómo funciona</a><a class="ini-b chico" href="./test-phq-gad-es/" aria-label="Empezar: Depresión y ansiedad">Empezar</a></li>
+      <li><div><strong>Orientación vocacional</strong><span>Holland · 4 min</span></div><a class="ini-l" href="/orientacion-vocacional/" aria-label="Cómo funciona: Orientación vocacional">Cómo funciona</a><a class="ini-b chico" href="./test-orientacion-vocacional/" aria-label="Empezar: Orientación vocacional">Empezar</a></li>
+      <li><div><strong>Burnout</strong><span>CBI-19 · 3 min</span></div><a class="ini-l" href="/burnout-laboral/" aria-label="Cómo funciona: Burnout">Cómo funciona</a><a class="ini-b chico" href="./test-burnout-cbi/" aria-label="Empezar: Burnout">Empezar</a></li>
+      <li><div><strong>Autoestima</strong><span>Rosenberg · 2 min</span></div><a class="ini-b chico" href="/escala-rosenberg/" aria-label="Empezar: Autoestima">Empezar</a></li>
+      <li><div><strong>Riesgo laboral en Ecuador</strong><span>MDT-58 · 58 preguntas</span></div><a class="ini-l" href="/riesgo-psicosocial-ecuador/" aria-label="Cómo funciona: Riesgo laboral en Ecuador">Cómo funciona</a><a class="ini-b chico" href="./test-riesgo-psicosocial-ecuador/" aria-label="Empezar: Riesgo laboral en Ecuador">Empezar</a></li>
+      <li><div><strong>Riesgo laboral en México</strong><span>NOM-035 · 20 a 72 preguntas</span></div><a class="ini-l" href="/nom-035/" aria-label="Cómo funciona: Riesgo laboral en México">Cómo funciona</a><a class="ini-b chico" href="./test-nom-035/" aria-label="Empezar: Riesgo laboral en México">Empezar</a></li>
+    </ul>
+  </div></section>
 
-          <div class="dark-tabs" role="tablist" aria-label="Formatos gratuitos descargables">
-            <button type="button" class="dark-tab active" role="tab" aria-selected="true" aria-controls="specBf" onclick="switchSpecimen('specBf', this)">
-              <span class="dt-num">01</span>
-              <span class="dt-copy"><strong>Informes individuales PDF A4 y Word</strong><span>Incluidos gratis en las escalas universales · ejemplo con perfil Big Five (30 facetas y control de validez)</span></span>
-            </button>
-            <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specPhq" onclick="switchSpecimen('specPhq', this)">
-              <span class="dt-num">02</span>
-              <span class="dt-copy"><strong>Seguimiento clínico y reportes grupales</strong><span>Evolución entre sesiones (RCI), baremos en español y alertas de seguridad · ejemplo PHQ-9/GAD-7</span></span>
-            </button>
-            <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specVocCbi" onclick="switchSpecimen('specVocCbi', this)">
-              <span class="dt-num">03</span>
-              <span class="dt-copy"><strong>Matrices listas para Excel, SPSS, Jamovi y R</strong><span>Ítems inversos y puntajes ya calculados en los 6 instrumentos con enlace grupal · ejemplo Vocacional Holland y Burnout CBI-19</span></span>
-            </button>
-            <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specApa" onclick="switchSpecimen('specApa', this)">
-              <span class="dt-num">04</span>
-              <span class="dt-copy"><strong>Tablas estadísticas en Word (.docx · APA 7)</strong><span>27 calculadoras gratis + 6 módulos SST en tu navegador con paridad 0,000 frente a SPSS y Jamovi</span></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="specimen-card rv" aria-label="Vista previa interactiva de resultados generados por BIVEC Open Lab">
-          <div class="spec-bar-top">
-            <span class="spec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="specFileTag" class="spec-bar-lbl">informe-big-five-bfes.pdf</span>
-          </div>
-
-          <div class="spec-body">
-            <div id="specBf" class="spec-panel" role="tabpanel">
-              <div class="spec-hdr">
-                <strong>Informe PDF A4 · Big Five (IPIP-NEO-120)</strong>
-                <span>Baremo hispano (N = 2.518)</span>
-              </div>
-              <div class="spec-bars">
-                <div class="spec-row"><span class="spec-lbl">Responsabilidad</span><div class="spec-track"><div class="spec-fill teal" style="width:68%;"></div></div><span class="spec-val">T 62</span></div>
-                <div class="spec-row"><span class="spec-lbl">Apertura</span><div class="spec-track"><div class="spec-fill" style="width:61%;"></div></div><span class="spec-val">T 57</span></div>
-                <div class="spec-row"><span class="spec-lbl">Amabilidad</span><div class="spec-track"><div class="spec-fill" style="width:55%;"></div></div><span class="spec-val">T 53</span></div>
-                <div class="spec-row"><span class="spec-lbl">Extraversión</span><div class="spec-track"><div class="spec-fill" style="width:48%;"></div></div><span class="spec-val">T 49</span></div>
-                <div class="spec-row"><span class="spec-lbl">Neuroticismo</span><div class="spec-track"><div class="spec-fill" style="width:39%;"></div></div><span class="spec-val">T 43</span></div>
-              </div>
-              <p class="spec-apa-cap">Incluye 30 facetas, inversión automática de 55 ítems negativos, control de calidad (LongString/IRV) y exportación lista para SPSS/R.</p>
-            </div>
-
-            <div id="specPhq" class="spec-panel" role="tabpanel" hidden>
-              <div class="spec-hdr">
-                <strong>Tamizaje clínico · PHQ-9 + GAD-7</strong>
-                <span>5 países (N = 275.908)</span>
-              </div>
-              <div class="spec-kpis">
-                <div class="spec-kpi">
-                  <div class="spec-kpi-lbl">PHQ-9 · Depresión</div>
-                  <div class="spec-kpi-num">11 <small>/ 27</small></div>
-                  <div class="spec-kpi-band">Moderada · Pct 84</div>
-                </div>
-                <div class="spec-kpi">
-                  <div class="spec-kpi-lbl">GAD-7 · Ansiedad</div>
-                  <div class="spec-kpi-num">9 <small>/ 21</small></div>
-                  <div class="spec-kpi-band">Corte ≥ 8 · Pct 79</div>
-                </div>
-              </div>
-              <div class="spec-note">Seguimiento T1 → T2 con cambio fiable (RCI), modo PHQ-8 para tesis masivas y protocolo automático ante riesgo en Ítem 9 (22 países).</div>
-            </div>
-
-            <div id="specVocCbi" class="spec-panel" role="tabpanel" hidden>
-              <div class="spec-hdr">
-                <strong>Vocacional (Holland) y Burnout (CBI-19)</strong>
-                <span>Word (.docx) · Excel · SPSS</span>
-              </div>
-              <div class="spec-kpis">
-                <div class="spec-kpi">
-                  <div class="spec-kpi-lbl">Holland · O*NET Mini-IP</div>
-                  <div class="spec-kpi-num">I · S · A</div>
-                  <div class="spec-kpi-band">24 áreas · 6 mercados · Modo Colegio</div>
-                </div>
-                <div class="spec-kpi">
-                  <div class="spec-kpi-lbl">Burnout · CBI-19 (0–100)</div>
-                  <div class="spec-kpi-num">42 / 64 <small>/ 28</small></div>
-                  <div class="spec-kpi-band">PB · WB · CB · Libre sin MBI</div>
-                </div>
-              </div>
-              <div class="spec-note">Informes listos para orientadores, tesis y equipos: Modo Colegio sin datos de menores y protección por áreas (&lt; 10 respuestas) en Burnout.</div>
-            </div>
-
-            <div id="specApa" class="spec-panel" role="tabpanel" hidden>
-              <div class="spec-hdr">
-                <strong>Tabla lista para Word (.docx · APA 7)</strong>
-                <span>Paridad 0,000 vs. SPSS/R</span>
-              </div>
-              <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table class="spec-apa" aria-label="Ejemplo de tabla de fiabilidad APA 7">
-                <thead>
-                  <tr><th>Dimensión</th><th>Ítems</th><th>α</th><th>ω</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Desgaste personal (PB)</td><td>6</td><td>0,89</td><td>0,90</td></tr>
-                  <tr><td>Desgaste laboral (WB)</td><td>7</td><td>0,87</td><td>0,88</td></tr>
-                  <tr><td>Desgaste con clientes (CB)</td><td>6</td><td>0,88</td><td>0,89</td></tr>
-                </tbody>
-              </table></div>
-              <p class="spec-apa-cap">Generada en tu navegador sin subir tus datos: copia o descarga en Word (.docx) sin marcas de agua.</p>
-            </div>
-          </div>
-
-          <div class="spec-foot">
-            <span>Salida gratuita ($0) · Sin marca de agua · CC BY / MIT</span>
-            <a id="specCtaLink" href="./test-big-five-es/">Probar Big Five gratis →</a>
-          </div>
-        </div>
-      </div>
+  <section id="muestras-vivas" class="ini-sec" aria-labelledby="secRes"><div class="wrap ini-res">
+    <div>
+      <h2 id="secRes">Así recibes el resultado</h2>
+      <p>Un informe claro para la persona y un Excel limpio para tu análisis. Puedes editar el Word y poner tu nombre.</p>
+      <a class="ini-l" href="/instituciones/#planes">Qué es gratis y qué no</a>
     </div>
-  </section>
+    <figure class="ini-inf" aria-label="Ejemplo de informe de personalidad">
+      <figcaption>Informe de personalidad (ejemplo)</figcaption>
+      <div><span>Responsabilidad</span><i><b style="width:74%"></b></i></div>
+      <div><span>Apertura</span><i><b style="width:64%"></b></i></div>
+      <div><span>Amabilidad</span><i><b style="width:56%"></b></i></div>
+      <div><span>Extraversión</span><i><b style="width:48%"></b></i></div>
+      <div><span>Neuroticismo</span><i><b style="width:38%"></b></i></div>
+    </figure>
+  </div></section>
 
-  <!-- BAND 4: BENTO ASIMÉTRICO POR OBJETIVO REAL -->
-  <section class="cep-band" aria-labelledby="secCepHome">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <p class="home-sec-kicker">Rutas directas</p>
-        <h2 id="secCepHome">¿Qué necesitas resolver hoy?</h2>
-        <p>Entra directo a la ruta según tu trabajo, sin perder tiempo en menús.</p>
-      </div>
+  <section class="ini-sec"><div class="wrap"><div class="ini-vol">
+    <div><h2>¿La IA entiende cómo habla tu país?</h2><p>Ayúdanos a comprobarlo en 8 minutos. Recibes una constancia.</p></div>
+    <a class="ini-b claro" href="/voluntariado/?de=inicio">Participar</a>
+  </div></div></section>
 
-      <div class="cep-grid">
-        <a class="cep-card rv" href="./tesis/">
-          <div>
-            <span class="cep-ico navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-            <div class="cep-kicker">01 · Tesis, TFG o artículo</div>
-            <h3>Respaldo metodológico para tu jurado y DSpace</h3>
-            <p>Compara escalas de uso libre anexables según su licencia en tu repositorio, genera tu redacción APA 7 con DOIs y descarga la Ficha para tu Tutor en Word.</p>
-            <div class="cep-tags"><span>Apto DSpace</span><span>Ficha Word Tutor</span><span>Citas .ris / .bib</span></div>
-          </div>
-          <span class="cep-link">Abrir guía para tesis <span class="arr" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="cep-card rv" href="./app/" rel="nofollow">
-          <div>
-            <span class="cep-ico teal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-            <div class="cep-kicker">02 · Consulta, colegio o equipo</div>
-            <h3>Crea enlaces anónimos y carpetas</h3>
-            <p>Aplica 1 a 1 sin límite o en grupos hasta 200 personas gratis, une 2 tests seguidos y descarga PDFs y matriz Excel/SPSS.</p>
-            <div class="cep-tags"><span>1 a 1 ilimitado</span><span>Grupos ≤ 200</span><span>PDF y Excel</span></div>
-          </div>
-          <span class="cep-link">Entrar a Mi cuenta <span class="arr" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="cep-card rv" href="./herramientas/">
-          <div>
-            <span class="cep-ico cobalt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
-            <div class="cep-kicker">03 · Ya tengo mi matriz en Excel</div>
-            <h3>Calcula y baja tablas Word APA&nbsp;7</h3>
-            <p>Alfa y Omega, V de Aiken, Shapiro-Wilk, Spearman, Mann-Whitney, Chi-cuadrado, baremos y RCI en tu navegador.</p>
-            <div class="cep-tags"><span>local en tu navegador</span><span>Paridad 0,000</span><span>Word .docx</span></div>
-          </div>
-          <span class="cep-link">Abrir 27 calculadoras <span class="arr" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="cep-card rv" href="./instituciones/#planes">
-          <div>
-            <span class="cep-ico amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <div class="cep-kicker">04 · Empresas, RR.HH. y SST</div>
-            <h3>Cumplimiento laboral LATAM y España</h3>
-            <p>Aplica riesgo psicosocial oficial sin recoger nombres ni documentos (datos seudonimizados por código cuando el evaluador lleva cruce externo), genera Carpetas de Inspección en Word/Excel y descarga proformas PDF.</p>
-            <div class="cep-tags"><span>MX / EC</span><span>CO / PE</span><span>CL / ES</span></div>
-          </div>
-          <span class="cep-link">Ver suites y planes <span class="arr" aria-hidden="true">→</span></span>
-        </a>
-      </div>
-
-      <div class="rv" style="margin-top:1.25rem;padding:1.35rem 1.5rem;border-radius:18px;background:linear-gradient(135deg,#F0F6FC 0%,#ECFDF5 100%);border:1px solid #CBD5E1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;">
-        <div style="flex:1 1 380px;">
-          <div style="font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0F766E;margin-bottom:.25rem;">05 · Nuevo · BIVEC Studio (ES · PT · EN · FR · DE)</div>
-          <h3 style="font-size:1.12rem;margin:0 0 .35rem;color:#0F172A;letter-spacing:-.02em;">Bioestadística clínica, Gráficas 600 DPI (Sin Prism) e IRaMuTeQ Web</h3>
-          <p style="font-size:.86rem;color:#475569;margin:0 0 .7rem;line-height:1.55;">Abre archivos <strong>SPSS (.sav)</strong>, Excel o entrevistas directo en tu navegador (0 bytes subidos): Tabla 1 CONSORT, BioPlot SuperPlots 600 DPI TIFF, Curva ROC DeLong, Kaplan-Meier, Bland-Altman y método Reinert (CHD + AFC) con código R y Python.</p>
-          <div class="cep-tags" style="margin-top:0;">
-            <span>SPSS .sav nativo</span><span>TIFF 600 DPI</span><span>IRaMuTeQ Web</span><span>Scripts R &amp; Python</span>
-          </div>
-        </div>
-        <a class="btn-primary" href="/studio/">Abrir BIVEC Studio <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 5: ESTÁNDARES CON ÍCONOS + ÍNDICE COMPLETO + FAQ -->
-  <div class="bottom-band">
-    <div class="wrap">
-      <section class="std-bar rv" aria-label="Estándares y transparencia">
-        <a class="std-cell" href="./nosotros/#politica-editorial-clinica">
-          <span class="std-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <div><strong>Escalas revisadas por pares</strong><span>Fuentes primarias citadas (Goldberg, Kroenke, O*NET®, Kristensen)</span></div>
-        </a>
-        <a class="std-cell" href="./privacidad/">
-          <span class="std-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <div><strong>Anónimo por diseño</strong><span>Sin nombres, correos ni registro obligatorio para responder</span></div>
-        </a>
-        <a class="std-cell" href="./developers/">
-          <span class="std-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <div><strong>Código auditable (MIT)</strong><span>Paridad 0,000 verificada en GitHub, PyPI y API abierta</span></div>
-        </a>
-      </section>
-
-  <script>
-    function switchSpecimen(id, btn) {
-      document.querySelectorAll(".spec-panel").forEach(function(p) { p.hidden = (p.id !== id); });
-      document.querySelectorAll(".dark-tab").forEach(function(t) {
-        var on = (t === btn);
-        t.classList.toggle("active", on);
-        t.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      var cta = document.getElementById("specCtaLink");
-      var ftag = document.getElementById("specFileTag");
-      if (id === "specPhq") {
-        if (cta) { cta.href = "./test-phq-gad-es/"; cta.textContent = "Probar PHQ-9 / GAD-7 gratis →"; }
-        if (ftag) ftag.textContent = "informe-phq9-gad7-rci.pdf";
-      } else if (id === "specVocCbi") {
-        if (cta) { cta.href = "./evaluacion/"; cta.textContent = "Ver los 7 instrumentos gratis →"; }
-        if (ftag) ftag.textContent = "informe-vocacional-y-burnout.docx";
-      } else if (id === "specApa") {
-        if (cta) { cta.href = "./herramientas/alfa-cronbach-omega/"; cta.textContent = "Abrir calculadora Alfa y Omega →"; }
-        if (ftag) ftag.textContent = "tabla-fiabilidad-apa7.docx";
-      } else {
-        if (cta) { cta.href = "./test-big-five-es/"; cta.textContent = "Probar Big Five gratis →"; }
-        if (ftag) ftag.textContent = "informe-big-five-bfes.pdf";
-      }
-      if (window.innerWidth <= 960) {
-        var card = document.querySelector(".specimen-card");
-        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    }
-    (function () {
-      if (!("IntersectionObserver" in window)) return;
-      document.documentElement.classList.add("bvc-anim");
-      var els = document.querySelectorAll(".rv");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
-      els.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
-
-  <!-- ÍNDICE COMPLETO COLAPSABLE (100 % INDEXABLE PARA SEO SIN SATURAR LA PORTADA) -->
+  <div class="bottom-band"><div class="wrap">
   <details class="hub-details" aria-labelledby="secHubLinks">
     <summary id="secHubLinks">
-      <span>Ver índice completo de guías, cuadernillos PDF, Excel/SPSS y 27 calculadoras</span>
-      <span style="font-size:0.8rem;font-weight:600;color:#475569;">Desplegar ↓</span>
+      <span>Ver todas las guías, PDF y calculadoras</span>
+      <span style="font-size:0.8rem;font-weight:600;color:#475569;">Ver ▾</span>
     </summary>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.15rem 1.4rem;font-size:0.86rem;">
       <div>

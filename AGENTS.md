@@ -20,6 +20,8 @@ This repository hosts **https://somosbivec.com/**, a 100% browser-local, zero-up
 
 ## Marca, menús y modo oscuro (no editar a mano en cada página)
 - Menús en español: `tools/menus.py` (única fuente). Después de cambiarlo, ejecutar y subir `?v=` de `bivec-chrome.js`.
+- Menús de en, pt, fr y de: `IDIOMAS` en el mismo `tools/menus.py`.
+- Páginas ligeras: `tools/aligerar.py` pliega las secciones técnicas y pasa la autoría al final. Textos de portada: cortos, en español llano, sin siglas ni cifras técnicas.
 - Logo, botón claro/oscuro, serie gráfica y medida del contenido: `tools/marca.py`. Página nueva con cabecera: ejecutar `menus.py` y `marca.py`.
 - Dibujos por familia (tests, datos, riesgo, proyecto) y títulos: `tools/serie.py` escribe el bloque SERIE de `bivec-chrome.css`.
 - Modo oscuro: `shared/bivec-theme.js` lo calcula desde los colores claros. Diseñar siempre en claro; no crear estilos oscuros aparte.

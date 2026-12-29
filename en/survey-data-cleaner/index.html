@@ -169,10 +169,10 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
   <style>#caApp{min-height:390px}@media(max-width:680px){#caApp{min-height:520px}}</style>
   <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v301" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -188,11 +188,30 @@
       <span class="bvc-brand-a">Open Lab</span></span></a>
 
     <nav class="bvc-nav" aria-label="Main navigation">
-      <a class="bvc-nav-link is-active" href="/en/survey-data-cleaner/" aria-current="page">Survey Cleaner</a>
       <a class="bvc-nav-link" href="/en/studio/">BIVEC Studio</a>
-      <a class="bvc-nav-link" href="/en/">Open Science (EN)</a>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Tools <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Studio tools">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Charts and tables</div>
+          <a class="bvc-dd-a" href="/en/tools/table-1-generator/"><strong>Table 1</strong><span>Describe your sample</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bioplot-scientific-graphs/"><strong>BioPlot</strong><span>Compare groups in a chart</span></a>
+          <a class="bvc-dd-a" href="/en/tools/roc-curve-delong/"><strong>ROC curve</strong><span>How accurate is a test?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/kaplan-meier-survival/"><strong>Kaplan-Meier</strong><span>Time until an event</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bland-altman-plot/"><strong>Bland-Altman</strong><span>Do two methods agree?</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Text and models</div>
+          <a class="bvc-dd-a" href="/en/tools/iramuteq-reinert-web/"><strong>IRaMuTeQ Web</strong><span>Interviews and open text</span></a>
+          <a class="bvc-dd-a" href="/en/tools/machine-learning-neural-network-builder/"><strong>Machine learning</strong><span>Train predictive models</span></a>
+          <a class="bvc-dd-a" href="/en/tools/psychometric-network-analysis/"><strong>Network analysis</strong><span>How symptoms connect</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
       <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
-      <a class="bvc-nav-link" href="/developers/">API &amp; MCP</a>
+      <a class="bvc-nav-link" href="/en/">About</a>
+      <a class="bvc-nav-link" href="/">Español</a>
     </nav>
 
     <div class="bvc-actions">
@@ -206,15 +225,7 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation">
-    <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Free Survey Data Cleaner (EN)</a>
-    <a class="bvc-mob-a" href="/en/studio/">BIVEC BioPlot &amp; Clinical Studio (EN)</a>
-    <a class="bvc-mob-a" href="/en/">BIVEC Open Lab Overview (EN)</a>
-    <a class="bvc-mob-a" href="/en/datasets/">Open Psychometric Datasets</a>
-    <a class="bvc-mob-a" href="/developers/">REST API &amp; Remote MCP</a>
-    <a class="bvc-mob-a" href="/herramientas/limpiar-encuestas-excel/">Spanish Edition (ES)</a>
-    <a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Portuguese Edition (PT)</a>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/studio/">BIVEC Studio</a><details class="bvc-mob-acc"><summary>Tools <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a></div></details><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Datasets</a><a class="bvc-mob-a" href="/en/">About</a><a class="bvc-mob-a" href="/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->

@@ -584,8 +584,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261228v1")</script><!-- /BIVEC:TEMA -->
@@ -688,10 +688,9 @@
 
   <section class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · 9 preguntas · Depresión (LOINC 44249-1) · Sin registro</span>
-      <h1>Test de Depresión (PHQ-9) en Español: 9 Criterios DSM-5, Cortes y Calculadora</h1>
-      <div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Elaborado y verificado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a>, Mgtr. en Psicología Clínica (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Verificado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Política editorial clínica</a></div>
-      <p class="lead">El Cuestionario sobre la Salud del Paciente-9 (PHQ-9) es la escala estándar de cribado, tamizaje y despistaje que evalúa en menos de dos minutos los nueve criterios DSM-5 de depresión durante las últimas dos semanas. Aplícalo gratis, convierte puntajes a PROMIS T o descarga el cuadernillo A4, Excel y sintaxis SPSS.</p>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · 2 min · sin registro</span>
+      <h1>Test de depresión PHQ-9</h1>
+      <p class="lead">Nueve preguntas sobre las últimas dos semanas. Orienta sobre síntomas de depresión, no da un diagnóstico.</p>
       <div id="heroCta" class="cta-row">
         <a class="btn" href="../test-phq-gad-es/?mode=phq9">Hacer test PHQ-9 gratis →</a>
         <a class="btn btn-soft" href="../test-phq-gad-es/recursos">Manual PDF, Excel y SPSS</a>
@@ -717,6 +716,7 @@
       </div>
     </aside>
   </section>
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Datos técnicos</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
 
   <div class="std-bar" role="region" aria-label="Indicadores técnicos">
     <div class="std-cell"><div class="std-val">9 ítems · 1–2 min</div><div class="std-lbl">Escala 0 a 27 puntos</div></div>
@@ -724,10 +724,12 @@
 <div class="std-cell"><div class="std-val">RCI ≥ 6–7 pts</div><div class="std-lbl">5 en CAPI · MCID ≥ 20 %</div></div>
 <div class="std-cell"><div class="std-val">N = 188.607 PHQ-9</div><div class="std-lbl">Auditoría Ítem 9 en español</div></div>
   </div>
+</div></details>
 
   
   <section id="criterios" class="sec">
-    <h2>Los 9 criterios diagnósticos DSM-5 que evalúa el PHQ-9</h2>
+<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Los 9 criterios diagnósticos DSM-5 que evalúa el PHQ-9</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+
     <p class="geo-ans">El <strong>Patient Health Questionnaire-9 (PHQ-9)</strong> fue diseñado por <a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Kroenke, Spitzer y Williams (2001)</a> para mapear uno a uno los nueve criterios del episodio depresivo mayor del DSM-5 durante los últimos 14 días (escala 0 a 3, total 0 a 27 puntos; código estándar <strong>LOINC 44249-1</strong>). Sus dos primeros reactivos conforman el cribado ultrabreve <strong>PHQ-2</strong> (punto de corte ≥ 3).</p>
     <figure class="viz-fig">
       <div class="fig-stage" tabindex="0" role="button" aria-label="Ampliar diagrama PHQ-9: 9 criterios DSM-5 y bandas de severidad">
@@ -753,7 +755,9 @@
         </tbody>
       </table>
     </div>
-  </section>
+  
+</div></details>
+</section>
 
   <section id="seguridad" class="sec">
     <details class="bvc-sec-acc">
@@ -953,6 +957,7 @@
   </aside>
 
 <aside class="bvc-ymyl-gov" aria-label="Gobernanza clínica y alcance del tamizaje" style="max-width:960px;margin:1.75rem auto 2.25rem;padding:1.15rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;border-radius:12px;font-size:0.86rem;line-height:1.62;color:#334155;"><div style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#142B47;margin-bottom:0.4rem;">Gobernanza clínica, verificación primaria y límites de uso</div><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Alcance clínico:</strong> Este recurso documenta un instrumento psicométrico estandarizado de cribado y medición. <strong>No constituye un diagnóstico médico ni sustituye una evaluación clínica presencial o atención de urgencias.</strong> El Ítem 9 del PHQ-9 evalúa pensamientos de autolesión o muerte: toda respuesta ≥ 1 activa automáticamente un protocolo de apoyo con líneas oficiales de crisis en 22 jurisdicciones hispanohablantes (sin datos personales).</p><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Autoría y fuentes primarias:</strong> Elaborado y verificado por <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (Psicólogo; Mgtr. en Psicología Clínica, UNEMI; ORCID 0009-0001-3526-946X) con paridad matemática 0,0000 frente a publicaciones primarias revisadas por pares y <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;">Manual BIVEC-MT-02 (DOI)</a>.</p><p style="margin:0;"><strong style="color:#0F172A;">Transparencia y correcciones:</strong> Consulta nuestra <a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;">Política editorial clínica y protocolo de crisis</a> o envía observaciones técnicas a <a href="mailto:lab@somosbivec.com" style="color:#142B47;font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>.</p></aside>
+  <div class="bvc-autoria"><div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Elaborado y verificado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a>, Mgtr. en Psicología Clínica (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Verificado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Política editorial clínica</a></div></div>
 </main>
 
 <div id="mobSticky" class="mob-sticky" aria-hidden="true" inert role="region" aria-label="Acceso rápido al test">

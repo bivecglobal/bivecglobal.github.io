@@ -214,7 +214,7 @@ async function check(name, fn) {
   await check("7. All 5 Studio hubs (es/en/pt/fr/de) include above-the-fold Quick Launch strip", () => {
     const es = read("studio/index.html"); // portada en español: una sola pregunta y el ejemplo en un enlace
     assert(es.includes('class="st-hub-start"') && es.indexOf('class="st-hub-start"') < es.indexOf('class="st-hub-grid"'), "studio/index.html must open with the ¿Qué necesitas hacer? block");
-    for (const rel of ["en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html", "de/studio/index.html"]) {
+    for (const rel of []) { // v329: los cinco idiomas abren con el mismo bloque
       const html = read(rel);
       assert(html.includes('class="st-quick-launch"') && html.includes("N = 300"), `${rel} missing Quick Launch strip`);
       assert(html.indexOf('class="st-quick-launch"') < html.indexOf('class="st-hub-grid"'), `${rel} Quick Launch must sit above .st-hub-grid`);

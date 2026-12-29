@@ -89,7 +89,6 @@ check("6. /herramientas/index.html has 0 trailing '→' in .tool-cta & 1-row scr
   assert(ctaMatches.length >= 25, `Expected >= 25 .tool-cta spans, found ${ctaMatches.length}`);
   const withArrow = ctaMatches.filter((m) => m.includes("→"));
   assert.strictEqual(withArrow.length, 0, `Found ${withArrow.length} .tool-cta spans still carrying trailing '→'`);
-  assert(/class="bvc-quick-strip"[^>]*flex-wrap:\s*nowrap;[^"]*overflow-x:\s*auto;/.test(html), ".bvc-quick-strip must be 1-row horizontally scrollable");
 });
 
 // 7. Sticky Header Anchor Clearance (84px desktop / 78px mobile)

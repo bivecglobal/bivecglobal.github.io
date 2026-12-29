@@ -115,9 +115,12 @@
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
-  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}    /* Tarjetas: nombre y una línea */
+    #toolsGrid .tool-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    #toolsGrid .tool-tag,#toolsGrid .tool-cta{display:none}
+  </style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -284,20 +287,11 @@
 <!-- BIVEC:HEADER:END -->
 
 <main id="main-content" data-medida="amplia">
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>27 calculadoras APA 7 + 6 módulos SST · local en tu navegador</span>
-  <h1>Calculadoras gratuitas APA 7 para tesis y encuestas</h1>
-  <p class="lead">Pega tus columnas desde Excel y descarga la tabla y el párrafo en Word (.docx), sin subir datos. <a href="#secMirror" onclick="var d=document.getElementById('secMirror');if(d)d.open=true;" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Verificada contra SPSS (0,000)</a>.</p>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · tus datos no salen de tu equipo</span>
+  <h1>Calculadoras gratis para tu tesis</h1>
+  <p class="lead">Pega tus columnas de Excel y descarga la tabla en Word.</p>
 
-  <nav class="bvc-quick-strip" aria-label="Atajos rápidos por objetivo" style="display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center;gap:.42rem;margin:.85rem 0 1rem;padding:.55rem .72rem;border-radius:12px;background:#F8FAFC;border:1px solid var(--line);">
-    <span style="font-size:.76rem;font-weight:700;color:var(--muted);margin-right:.2rem;">Atajos:</span>
-    <a href="/herramientas/limpiar-encuestas-excel/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">1. Limpiar Forms</a>
-    <a href="/herramientas/alfa-cronbach-omega/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">2. Fiabilidad α y ω</a>
-    <a href="/herramientas/correlacion-spearman-apa7/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">3. Correlación</a>
-    <a href="/herramientas/t-de-student-apa7/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">4. 2 grupos</a>
-    <a href="/herramientas/anova-un-factor-apa7/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">5. 3+ grupos</a>
-    <a href="/herramientas/formato-juicio-expertos-word/" style="flex:0 0 auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.28rem .62rem;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#142B47;text-decoration:none;">6. Juicio expertos</a>
-    <a href="/studio/" style="flex:0 0 auto;white-space:nowrap;margin-left:auto;font-size:.78rem;font-weight:700;padding:.3rem .72rem;border-radius:8px;background:#142B47;color:#fff;text-decoration:none;">BIVEC Studio (.sav · 600 DPI)</a>
-  </nav>
+  
 
   <div class="tool-filter-bar" role="search">
     <input id="toolSearch" class="tool-search" type="search" placeholder="Buscar: Likert, Juicio de expertos, Alfa, V de Aiken, CEAL-SM..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
@@ -314,24 +308,23 @@
   <div id="toolsGrid" aria-label="Listado de calculadoras gratuitas organizadas por etapa">
     <section class="tool-group" data-gcat="inicio">
       <div class="tool-group-hd">
-        <h2>1. Antes de analizar: muestra, consentimiento y limpieza de encuestas</h2>
-        <span>4 herramientas · Excel, Word (.docx) y PDF</span>
+        <h2>Antes de empezar</h2>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="inicio" data-keywords="convertir pasar codificar respuestas google forms escala likert texto a numeros excel spss jamovi invertir items limpiar encuestas respuestas al azar" href="/herramientas/limpiar-encuestas-excel/">
-          <div><div class="tool-top"><span class="tool-tag">Excel · Google Forms</span></div><h3>Pasar Google Forms y Likert a Números en Excel (y Limpiar Azar)</h3><p>Convierte respuestas de texto a números (1–5 o 1–7), invierte ítems negativos, detecta azar y exporta listo para SPSS.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Excel · Google Forms</span></div><h3>Limpiar una encuesta</h3><p>Pasa las respuestas de Google Forms a números.</p></div>
           <span class="tool-cta">Convertir mi Excel</span>
         </a>
         <a class="tool-card" data-cat="inicio" data-keywords="muestra infinita finita cochran calculo muestral n participantes encuestas" href="/herramientas/tamano-muestral-tesis/">
-          <div><div class="tool-top"><span class="tool-tag">Muestra</span></div><h3>¿Cuántas personas debo encuestar? (Tamaño de muestra)</h3><p>Fórmula de Cochran para población finita o infinita con ajuste por pérdida y párrafo Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Muestra</span></div><h3>Tamaño de muestra</h3><p>¿A cuántas personas necesito encuestar?</p></div>
           <span class="tool-cta">Calcular muestra</span>
         </a>
         <a class="tool-card" data-cat="inicio" data-keywords="consentimiento asentimiento etica ceish irb comite padres menores word" href="/herramientas/consentimiento-informado-tesis/">
-          <div><div class="tool-top"><span class="tool-tag">Ética · 22 países</span></div><h3>Carta de Consentimiento Informado (Adultos o Menores)</h3><p>Elige tu país y descarga la carta ética editable en Word (.docx) o PDF A4 para comité.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Ética · 22 países</span></div><h3>Consentimiento informado</h3><p>Carta en Word para adultos o menores.</p></div>
           <span class="tool-cta">Crear carta en Word</span>
         </a>
         <a class="tool-card" data-cat="inicio" data-keywords="potencia estadistica gpower g*power a priori muestra minima efecto beta" href="/herramientas/potencia-estadistica-gpower/">
-          <div><div class="tool-top"><span class="tool-tag">G*Power web</span></div><h3>Potencia Estadística y Muestra A Priori (Tipo G*Power)</h3><p>Calcula N mínimo exacto (t, ANOVA, r, Chi²) con paridad G*Power 3.1 y justificación CEISH en Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">G*Power web</span></div><h3>Potencia estadística</h3><p>¿Mi muestra alcanza para ver un efecto?</p></div>
           <span class="tool-cta">Calcular potencia</span>
         </a>
       </div>
@@ -339,40 +332,39 @@
 
     <section class="tool-group" data-gcat="validez">
       <div class="tool-group-hd">
-        <h2>2. Validez por jueces y fiabilidad de tu instrumento</h2>
-        <span>8 herramientas · Salida Word APA 7</span>
+        <h2>Revisar mi cuestionario</h2>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="validez" data-keywords="formato juicio de expertos word docx carta invitacion ficha validacion constancia escobar perez aiken lawshe" href="/herramientas/formato-juicio-expertos-word/">
-          <div><div class="tool-top"><span class="tool-tag">Nuevo · Word (.docx)</span></div><h3>Formato de Juicio de Expertos en Word (.docx + CSV)</h3><p>Genera carta formal de invitación, matriz de validación (Aiken 1–4 o Lawshe 1–3) y constancia firmable editable.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · Word (.docx)</span></div><h3>Formato de juicio de expertos</h3><p>Carta y matriz en Word para tus jueces.</p></div>
           <span class="tool-cta">Crear formato en Word</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="juicio de expertos validez contenido aiken v aiken jueces" href="/herramientas/v-de-aiken/">
-          <div><div class="tool-top"><span class="tool-tag">Jueces expertos</span></div><h3>Validación por Jueces Expertos (V de Aiken · IC 95 %)</h3><p>Pega las calificaciones desde Excel para verificar qué ítems se aprueban y baja la ficha Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Jueces expertos</span></div><h3>V de Aiken</h3><p>¿Los expertos aprueban mis preguntas?</p></div>
           <span class="tool-cta">Validar con jueces</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="lawshe cvr cvi tristan lopez juicio de expertos validez contenido" href="/herramientas/indice-de-lawshe-cvr/">
-          <div><div class="tool-top"><span class="tool-tag">Jueces expertos</span></div><h3>Índice de Lawshe (CVR y Tristán-López CVR')</h3><p>Calcula CVR (1975), corte Tristán &gt; 0,5823 y CVI global pegando directamente desde Excel.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Jueces expertos</span></div><h3>Índice de Lawshe</h3><p>¿Qué preguntas son esenciales según los expertos?</p></div>
           <span class="tool-cta">Calcular Lawshe CVR</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="kappa cohen fleiss acuerdo concordancia interjueces evaluadores" href="/herramientas/kappa-cohen-fleiss/">
-          <div><div class="tool-top"><span class="tool-tag">Acuerdo interjueces</span></div><h3>Concordancia Interevaluador (Kappa de Cohen y Fleiss)</h3><p>Mide el acuerdo real descontando el azar para 2 jueces (Cohen) o 3+ evaluadores (Fleiss).</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Acuerdo interjueces</span></div><h3>Kappa de Cohen y Fleiss</h3><p>¿Dos evaluadores coinciden?</p></div>
           <span class="tool-cta">Calcular Kappa</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="crombach cronbach alfa omega mcdonald confiabilidad fiabilidad likert consistencia interna" href="/herramientas/alfa-cronbach-omega/">
-          <div><div class="tool-top"><span class="tool-tag">Fiabilidad Likert</span></div><h3>Fiabilidad de tu Encuesta (Alfa de Cronbach y Omega)</h3><p>Pega columnas Likert de Excel: calcula α y ω, detecta ítems inversos y descarga tabla Word APA 7.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Fiabilidad Likert</span></div><h3>Alfa de Cronbach y Omega</h3><p>¿Mi cuestionario es confiable?</p></div>
           <span class="tool-cta">Calcular Alfa y Omega</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="kr20 kr-20 kr21 kuder richardson dicotomica confiabilidad fiabilidad si no 0 1" href="/herramientas/calculadora-kr20/">
-          <div><div class="tool-top"><span class="tool-tag">Fiabilidad 0/1</span></div><h3>Fiabilidad KR-20 (Kuder-Richardson 20)</h3><p>Para exámenes, listas de cotejo y preguntas Sí/No: KR-20, KR-21, dificultad por ítem y Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Fiabilidad 0/1</span></div><h3>KR-20</h3><p>¿Mi prueba de sí o no es confiable?</p></div>
           <span class="tool-cta">Calcular KR-20</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="ave cr fiabilidad compuesta confiabilidad compuesta validez convergente discriminante fornell larcker afc sem" href="/herramientas/ave-fiabilidad-compuesta/">
-          <div><div class="tool-top"><span class="tool-tag">Validez AFC / SEM</span></div><h3>Varianza Media Extraída (AVE) y Fiabilidad Compuesta (CR)</h3><p>Pega cargas factoriales de Jamovi, AMOS o R para comprobar AVE ≥ 0,50 y discriminante √AVE.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Validez AFC / SEM</span></div><h3>AVE y fiabilidad compuesta</h3><p>¿Mis preguntas miden lo mismo?</p></div>
           <span class="tool-cta">Calcular AVE y CR</span>
         </a>
         <a class="tool-card" data-cat="validez" data-keywords="kmo bartlett esfericidad analisis factorial exploratorio afe msa anti imagen" href="/herramientas/kmo-bartlett-online/">
-          <div><div class="tool-top"><span class="tool-tag">AFE</span></div><h3>Índice KMO y Esfericidad de Bartlett (AFE)</h3><p>Verifica adecuación muestral KMO, MSA anti-imagen por ítem y determinante det(R) desde Excel en Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">AFE</span></div><h3>KMO y Bartlett</h3><p>¿Mis datos sirven para un análisis factorial?</p></div>
           <span class="tool-cta">Calcular KMO y Bartlett</span>
         </a>
       </div>
@@ -380,56 +372,55 @@
 
     <section class="tool-group" data-gcat="pruebas">
       <div class="tool-group-hd">
-        <h2>3. Pruebas de hipótesis y tamaño del efecto (Capítulo IV)</h2>
-        <span>12 herramientas · Salida Word APA 7</span>
+        <h2>Comparar y relacionar</h2>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="pruebas" data-keywords="spearman pearson rho correlacion relacion variables r" href="/herramientas/correlacion-spearman-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Correlación</span></div><h3>Correlación de Spearman (Rho) y Pearson APA 7</h3><p>Relaciona dos variables Likert o numéricas desde Excel: ρ, r, IC 95 %, valor p y Word APA 7.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Correlación</span></div><h3>Spearman y Pearson</h3><p>¿Dos variables se relacionan?</p></div>
           <span class="tool-cta">Calcular Spearman</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="chi2 chi cuadrado ji cuadrado cramer fisher tablas cruzadas contingencia" href="/herramientas/chi-cuadrado-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Categorías</span></div><h3>Chi-Cuadrado (χ²) y V de Cramér APA 7</h3><p>Cruza dos variables categóricas con regla de Cochran, Exacta de Fisher 2×2 y tabla Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Categorías</span></div><h3>Chi-cuadrado</h3><p>¿Dos categorías se relacionan?</p></div>
           <span class="tool-cta">Calcular Chi-cuadrado</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="mann whitney t de student t student welch comparar dos grupos independientes" href="/herramientas/u-de-mann-whitney-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Comparar 2 grupos</span></div><h3>U de Mann-Whitney y t de Welch APA 7</h3><p>Compara dos grupos independientes con medianas, correlación biserial, d de Cohen y Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Comparar 2 grupos</span></div><h3>U de Mann-Whitney</h3><p>Compara dos grupos sin exigir datos normales.</p></div>
           <span class="tool-cta">Calcular Mann-Whitney</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="d de cohen g de hedges glass tamano efecto potencia" href="/herramientas/tamano-efecto-d-cohen/">
-          <div><div class="tool-top"><span class="tool-tag">Tamaño del efecto</span></div><h3>Tamaño del Efecto: d de Cohen y g de Hedges (IC 95 %)</h3><p>Calcula d de Cohen, g de Hedges, Δ de Glass y CLES desde medias y DE o datos crudos.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Tamaño del efecto</span></div><h3>d de Cohen</h3><p>¿Qué tan grande es la diferencia?</p></div>
           <span class="tool-cta">Calcular d y g</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="conversor eta cuadrado odds ratio r pearson d cohen metaanalisis" href="/herramientas/conversor-tamano-efecto/">
-          <div><div class="tool-top"><span class="tool-tag">Equivalencias</span></div><h3>Conversor de Tamaño del Efecto (d, r, η² y OR)</h3><p>Convierte al instante entre d de Cohen, r de Pearson, eta cuadrado, f de Cohen y Odds Ratio.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Equivalencias</span></div><h3>Conversor de tamaño del efecto</h3><p>Pasa de una medida a otra.</p></div>
           <span class="tool-cta">Convertir métricas</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="t de student t student welch muestras independientes relacionadas pre post levene" href="/herramientas/t-de-student-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">2 grupos</span></div><h3>Prueba t de Student (Independiente, Welch y Relacionada)</h3><p>Incluye prueba de Levene, t clásica y Welch, Pre-Post, d de Cohen, g de Hedges e IC 95 % en Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">2 grupos</span></div><h3>t de Student</h3><p>Compara el promedio de dos grupos.</p></div>
           <span class="tool-cta">Calcular t de Student</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="wilcoxon rangos con signo pre post muestras relacionadas no parametrica kerby" href="/herramientas/prueba-wilcoxon-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Pre-Post</span></div><h3>Prueba de Wilcoxon (Rangos con Signo) APA 7</h3><p>Compara Pre y Post sin normalidad con W, Z corregido por empates, r biserial de Kerby y Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Pre-Post</span></div><h3>Wilcoxon</h3><p>Compara antes y después.</p></div>
           <span class="tool-cta">Calcular Wilcoxon</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="kruskal wallis dunn bonferroni holm tres grupos no parametrica rangos" href="/herramientas/kruskal-wallis-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">3+ grupos</span></div><h3>Kruskal-Wallis (H) y Post-Hoc de Dunn APA 7</h3><p>Compara 3 o más grupos no normales con ε², η²_H y pares ajustados Dunn-Bonferroni y Holm en Word.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">3+ grupos</span></div><h3>Kruskal-Wallis</h3><p>Compara tres o más grupos sin exigir datos normales.</p></div>
           <span class="tool-cta">Calcular Kruskal-Wallis</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="anova un factor tukey hsd welch levene eta cuadrado omega cuadrado tres grupos" href="/herramientas/anova-un-factor-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">3+ grupos</span></div><h3>ANOVA de Un Factor (+ Tukey HSD, Welch y ω²)</h3><p>Tabla ANOVA completa, prueba de Levene, ANOVA de Welch y post-hoc Tukey-Kramer HSD en Word APA 7.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">3+ grupos</span></div><h3>ANOVA</h3><p>Compara el promedio de tres o más grupos.</p></div>
           <span class="tool-cta">Calcular ANOVA</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="regresion lineal simple mco r2 beta pendiente ecuacion durbin watson" href="/herramientas/regresion-lineal-simple-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Predictivo</span></div><h3>Regresión Lineal Simple (R², β, Gráfico) APA 7</h3><p>Estima Ŷ = B₀ + B₁X, R² ajustado, F, coeficientes con IC 95 %, Durbin-Watson y gráfico de dispersión.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Predictivo</span></div><h3>Regresión lineal</h3><p>¿Una variable predice otra?</p></div>
           <span class="tool-cta">Calcular regresión</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="tabla descriptivos matriz correlaciones apa 7 media desviacion asimetria curtosis pearson spearman" href="/herramientas/tabla-descriptivos-correlaciones-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">2 tablas Word</span></div><h3>Tabla de Descriptivos y Matriz de Correlaciones APA 7</h3><p>Pega 2 a 15 variables y descarga en un solo Word Tabla 1 (M, DE, g₁, g₂) y Tabla 2 triangular con asteriscos.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">2 tablas Word</span></div><h3>Tabla de descriptivos</h3><p>Promedios y correlaciones en una sola tabla.</p></div>
           <span class="tool-cta">Generar tablas APA 7</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="wilcoxon kruskal wallis anova t pareada pre post pretest postest tres grupos" href="/herramientas/contraste-hipotesis-apa7/">
-          <div><div class="tool-top"><span class="tool-tag">Pre–Post y 3+ grupos</span></div><h3>Selector de Contraste de Hipótesis (Wilcoxon / Kruskal-Wallis)</h3><p>Panel unificado para pruebas pareadas (Wilcoxon / t pareada) y 3 a 6 grupos (Kruskal-Wallis).</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Pre–Post y 3+ grupos</span></div><h3>Saber qué prueba usar</h3><p>Responde unas preguntas y te sugiere la prueba.</p></div>
           <span class="tool-cta">Abrir selector</span>
         </a>
       </div>
@@ -437,20 +428,19 @@
 
     <section class="tool-group" data-gcat="baremos">
       <div class="tool-group-hd">
-        <h2>4. Normalidad, baremos y cambio clínico entre sesiones</h2>
-        <span>3 herramientas · Word y Excel</span>
+        <h2>Interpretar puntajes</h2>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="baremos" data-keywords="shapiro wilk kolmogorov smirnov ks normalidad parametrica no parametrica" href="/herramientas/prueba-normalidad-shapiro-wilk/">
-          <div><div class="tool-top"><span class="tool-tag">Normalidad</span></div><h3>¿Qué prueba estadística usar? (Shapiro-Wilk y K-S)</h3><p>Pega columnas de Excel y comprueba si tus datos son normales para elegir paramétrica o no paramétrica.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Normalidad</span></div><h3>Shapiro-Wilk</h3><p>¿Mis datos son normales?</p></div>
           <span class="tool-cta">Probar normalidad</span>
         </a>
         <a class="tool-card" data-cat="baremos" data-keywords="baremos percentiles estanones staninos niveles bajo medio alto puntuacion z t baremacion" href="/herramientas/generador-baremos-percentiles/">
-          <div><div class="tool-top"><span class="tool-tag">Baremos</span></div><h3>Crear Niveles Bajo, Medio y Alto (Baremos y Percentiles)</h3><p>Genera percentiles, puntuaciones Z/T/estanones y clasifica automáticamente tu Excel.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Baremos</span></div><h3>Crear niveles bajo, medio y alto</h3><p>Baremos y percentiles de tu muestra.</p></div>
           <span class="tool-cta">Crear baremos</span>
         </a>
         <a class="tool-card" data-cat="baremos" data-keywords="rci jacobson truax cambio clinico mejora paciente sesiones seguimiento pre post" href="/herramientas/calculadora-rci-cambio-clinico/">
-          <div><div class="tool-top"><span class="tool-tag">Seguimiento clínico</span></div><h3>¿Mejoró tu paciente entre dos sesiones? (Cambio RCI)</h3><p>Compara T1 y T2 en PHQ-9, GAD-7, CBI-19 o cualquier escala para verificar mejoría fiable.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Seguimiento clínico</span></div><h3>Cambio entre dos sesiones</h3><p>¿Tu paciente mejoró de verdad?</p></div>
           <span class="tool-cta">Comparar sesiones</span>
         </a>
       </div>
@@ -458,32 +448,31 @@
 
     <section id="sst" class="tool-group" data-gcat="sst">
       <div class="tool-group-hd">
-        <h2>5. Módulos normativos de Riesgo Psicosocial SST (México, Ecuador, Colombia, Perú, Chile y España)</h2>
-        <span>6 módulos especializados · Sin registro · local en tu navegador</span>
+        <h2>Riesgo laboral por país</h2>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="sst" data-keywords="nom 035 nom-035 stps ecuacion 1 muestra mexico pec entrevistas" href="/nom-035/calculadora-muestra/">
-          <div><div class="tool-top"><span class="tool-tag">México · NOM-035</span></div><h3>Calculadora de Muestra NOM-035 (Ecuación 1 y PEC)</h3><p>Calcula la muestra mínima oficial del Numeral 7.2, estratificación por áreas (n &ge; 5) y entrevistas STPS.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">México · NOM-035</span></div><h3>Muestra NOM-035</h3><p>¿A cuántos trabajadores evalúo en México?</p></div>
           <span class="tool-cta">Calcular Ecuación 1</span>
         </a>
         <a class="tool-card" data-cat="sst" data-keywords="ecuador sut indicadores cobertura ejecucion mdt 58 riesgo psicosocial 2026" href="/riesgo-psicosocial-ecuador/registro-sut-indicadores/">
-          <div><div class="tool-top"><span class="tool-tag">Ecuador · SUT 2026</span></div><h3>Calculadora de Indicadores SUT (% Ejecución y Cobertura)</h3><p>Verifica tus indicadores anuales del AM MDT-2024-196 y plazos de carga en sut.trabajo.gob.ec.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Ecuador · SUT 2026</span></div><h3>Indicadores SUT</h3><p>Avance y cobertura para Ecuador.</p></div>
           <span class="tool-cta">Calcular indicadores SUT</span>
         </a>
         <a class="tool-card" data-cat="sst" data-keywords="colombia resolucion 2764 2022 bateria riesgo psicosocial forma a b baremos 0 100 pve word sst" href="/riesgo-psicosocial-colombia/">
-          <div><div class="tool-top"><span class="tool-tag">Colombia · Res. 2764</span></div><h3>Transformador 0–100 (Forma A/B) y Carpeta PVE</h3><p>Convierte puntajes brutos al baremo oficial 0–100, prioriza dominios y descarga borrador o Carpeta PVE completa.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Colombia · Res. 2764</span></div><h3>Colombia</h3><p>Puntajes de 0 a 100 y carpeta del programa.</p></div>
           <span class="tool-cta">Abrir herramienta CO</span>
         </a>
         <a class="tool-card" data-cat="sst" data-keywords="peru sunafil ley 29783 rm 050 2013 tr matriz iperc psicosocial censopas copsoq plan csst word" href="/riesgo-psicosocial-peru/">
-          <div><div class="tool-top"><span class="tool-tag">Perú · SUNAFIL</span></div><h3>Matriz IPERC Psicosocial, CENSOPAS-COPSOQ y Plan CSST</h3><p>Calcula riesgo bajo R.M. 050-2013-TR (Ley 29783), interpreta CENSOPAS y genera Paquete Técnico SUNAFIL.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Perú · SUNAFIL</span></div><h3>Perú</h3><p>Matriz IPERC y plan del comité.</p></div>
           <span class="tool-cta">Abrir generador PE</span>
         </a>
         <a class="tool-card" data-cat="sst" data-keywords="chile ceal sm ceal-sm suseso ley karin 21643 achs mutual ist isl comite aplicacion cda carta gantt" href="/riesgo-psicosocial-chile/">
-          <div><div class="tool-top"><span class="tool-tag">Nuevo · Chile CEAL-SM</span></div><h3>Intérprete CEAL-SM (12 Dimensiones), Acta CdA y Gantt</h3><p>Calcula el estado global SUSESO, alerta Ley Karin (21.643) y genera Acta del Comité de Aplicación + Carta Gantt 12m.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · Chile CEAL-SM</span></div><h3>Chile</h3><p>Resultados CEAL-SM, acta y calendario.</p></div>
           <span class="tool-cta">Abrir suite CL</span>
         </a>
         <a class="tool-card" data-cat="sst" data-keywords="espana insst f-psico fpsico 4.1 lprl ley 31 1995 itss 104 2021 informe tecnico prl pap acta css" href="/riesgo-psicosocial-espana/">
-          <div><div class="tool-top"><span class="tool-tag">Nuevo · España F-PSICO 4.1</span></div><h3>Intérprete F-PSICO 4.1 (INSST), Informe PRL y PAP 12m</h3><p>Prioriza los 9 factores F-PSICO conforme al CT ITSS 104/2021 y arma tu Informe Técnico PRL, PAP y Acta CSS.</p></div>
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · España F-PSICO 4.1</span></div><h3>España</h3><p>Resultados F-PSICO, informe y plan.</p></div>
           <span class="tool-cta">Abrir suite ES</span>
         </a>
       </div>
@@ -596,7 +585,7 @@
   </section>
 
   <div class="sub-foot">
-    <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a>) · Cálculos local en tu navegadores en tu navegador.</span>
+    <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a>) · Cálculos locales en tu navegador.</span>
     <span>¿Eres jurado o revisor de tesis? <a href="/v/">Verificar código QR de constancia →</a></span>
   </div>
   <section class="bvc-calc-bridge" aria-label="Tests validados, tesis y versiones en inglés y portugués">

@@ -215,8 +215,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -377,8 +377,7 @@
   <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <a href="/phq-gad/">PHQ-9 y GAD-7</a> › Calificar en Excel, SPSS, R e Informe</nav>
   <p class="meta-fresh">Revisado: 18 de diciembre de 2026 · Autoría técnica: <a href="/nosotros/" style="color:#0F172A;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>) · Licencia MIT / CC BY 4.0</p>
   <h1>Cómo calificar PHQ-9 y GAD-7 en Excel, SPSS y R (+ Formato de Informe Psicológico)</h1>
-      <div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Elaborado y verificado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a>, Mgtr. en Psicología Clínica (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Verificado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Política editorial clínica</a></div>
-  <div class="geo-cap">
+      <div class="geo-cap">
     <strong>Regla base (0 ítems inversos):</strong> Tanto el <strong>PHQ-9</strong> (9 ítems, rango 0–27) como el <strong>GAD-7</strong> (7 ítems, rango 0–21) se codifican en sentido directo de <strong>0 = Ningún día</strong> a <strong>3 = Casi todos los días</strong>. El error #1 en Google Forms es exportar del 1 al 4 sin restar 1 (lo que infla artificialmente +9 puntos el PHQ-9 y +7 el GAD-7). Abajo tienes las fórmulas exactas para corregir, puntuar y calificar en Excel, sintaxis SPSS/R con manejo de datos perdidos y un formato de informe clínico listo para copiar.
   </div>
 
@@ -412,8 +411,8 @@
     </table>
   </div>
 
-  <h2>2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2>
-  <p>Asumiendo que la fila 2 contiene <code>phq1..phq9</code> en <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3), copia cada fórmula limpia sin comentarios directamente en la celda indicada:</p>
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<p>Asumiendo que la fila 2 contiene <code>phq1..phq9</code> en <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3), copia cada fórmula limpia sin comentarios directamente en la celda indicada:</p>
   <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <caption>Tabla 2. Fórmulas exactas de calificación PHQ-9, GAD-7 y PHQ-ADS para Excel en español (copiar y pegar)</caption>
@@ -431,9 +430,10 @@
   <div class="copy-row">
     <a class="btn" href="/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" download>Descargar Plantilla Excel Automatizada (.xlsx) ↓</a>
   </div>
+</div></details>
 
-  <h2>3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2>
-  <p>Pega este bloque en una ventana de sintaxis de IBM SPSS Statistics (o PSPP). Si tus ítems vienen en 1–4, descomenta las primeras dos líneas.</p>
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<p>Pega este bloque en una ventana de sintaxis de IBM SPSS Statistics (o PSPP). Si tus ítems vienen en 1–4, descomenta las primeras dos líneas.</p>
   <pre id="codeSpss" tabindex="0"><code>* ======================================================================
 * SINTAXIS SPSS: PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (BIVEC Open Lab v1.0)
 * ======================================================================
@@ -465,9 +465,10 @@ EXECUTE.</code></pre>
     <button type="button" class="btn" onclick="copyPre('codeSpss', this)">Copiar sintaxis SPSS</button>
     <a class="btn btn-soft" href="/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps" download>Descargar archivo .sps ↓</a>
   </div>
+</div></details>
 
-  <h2>4. Script reproducible en R (tidyverse / base R)</h2>
-  <pre id="codeR" tabindex="0"><code># Calificación PHQ-9, GAD-7 y PHQ-ADS en R (BIVEC Open Lab)
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">4. Script reproducible en R (tidyverse / base R)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<pre id="codeR" tabindex="0"><code># Calificación PHQ-9, GAD-7 y PHQ-ADS en R (BIVEC Open Lab)
 phq_cols &lt;- paste0("phq", 1:9)
 gad_cols &lt;- paste0("gad", 1:7)
 
@@ -482,9 +483,10 @@ df$phqads_tot &lt;- df$phq9_total + df$gad7_total</code></pre>
     <button type="button" class="btn" onclick="copyPre('codeR', this)">Copiar código R</button>
     <a class="btn btn-soft" href="/test-phq-gad-es/archivos/score_phq_gad.R" download>Descargar script .R ↓</a>
   </div>
+</div></details>
 
-  <h2>5. Formato de informe psicológico clínico (PHQ-9 y GAD-7) listo para copiar</h2>
-  <p>Modelo estructurado en español para expediente clínico, consulta ambulatoria o devolución escrita. Sustituye los campos entre corchetes y recuerda conservar la aclaración ética de cribado:</p>
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">5. Formato de informe psicológico clínico (PHQ-9 y GAD-7) listo para copiar</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<p>Modelo estructurado en español para expediente clínico, consulta ambulatoria o devolución escrita. Sustituye los campos entre corchetes y recuerda conservar la aclaración ética de cribado:</p>
   <div id="tplInforme" class="tpl-box">INFORME BREVE DE CRIBADO SINTOMÁTICO (PHQ-9 Y GAD-7)
 
 1. IDENTIFICACIÓN Y CONTEXTO
@@ -515,9 +517,10 @@ Firma y registro profesional: ___________________________</div>
     <button type="button" class="btn" onclick="copyPre('tplInforme', this)">Copiar formato de informe</button>
     <a class="btn btn-soft" href="/herramientas/calculadora-rci-cambio-clinico/">Calcular evolución T1→T2 (RCI) →</a>
   </div>
+</div></details>
 
-  <h2>6. Cómo citar PHQ-9 y GAD-7 en normas APA 7</h2>
-  <div id="tplApa" class="tpl-box" style="border-left-color:var(--brand);">Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">6. Cómo citar PHQ-9 y GAD-7 en normas APA 7</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<div id="tplApa" class="tpl-box" style="border-left-color:var(--brand);">Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x
 
 Spitzer, R. L., Kroenke, K., Williams, J. B. W., &amp; Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092
 
@@ -525,6 +528,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
   <div class="copy-row">
     <button type="button" class="btn btn-soft" onclick="copyPre('tplApa', this)">Copiar referencias APA 7</button>
   </div>
+</div></details>
 
   <section class="bridge">
     <h3>¿Prefieres que el informe PDF A4 y el Excel limpio salgan automáticamente en 1 clic?</h3>
@@ -559,6 +563,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
   </div>
 
 <aside class="bvc-ymyl-gov" aria-label="Gobernanza clínica y alcance del tamizaje" style="max-width:960px;margin:1.75rem auto 2.25rem;padding:1.15rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;border-radius:12px;font-size:0.86rem;line-height:1.62;color:#334155;"><div style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#142B47;margin-bottom:0.4rem;">Gobernanza clínica, verificación primaria y límites de uso</div><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Alcance clínico:</strong> Este recurso documenta un instrumento psicométrico estandarizado de cribado y medición. <strong>No constituye un diagnóstico médico ni sustituye una evaluación clínica presencial o atención de urgencias.</strong> Las plantillas Excel, sintaxis SPSS/R y fórmulas RCI mantienen paridad matemática 0,0000 frente al manual BIVEC-MT-02 y conservan las banderas de seguridad clínica del Ítem 9.</p><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Autoría y fuentes primarias:</strong> Elaborado y verificado por <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (Psicólogo; Mgtr. en Psicología Clínica, UNEMI; ORCID 0009-0001-3526-946X) con paridad matemática 0,0000 frente a publicaciones primarias revisadas por pares y <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;">Manual BIVEC-MT-02 (DOI)</a>.</p><p style="margin:0;"><strong style="color:#0F172A;">Transparencia y correcciones:</strong> Consulta nuestra <a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;">Política editorial clínica y protocolo de crisis</a> o envía observaciones técnicas a <a href="mailto:lab@somosbivec.com" style="color:#142B47;font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>.</p></aside>
+  <div class="bvc-autoria"><div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Elaborado y verificado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a>, Mgtr. en Psicología Clínica (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Verificado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Política editorial clínica</a></div></div>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

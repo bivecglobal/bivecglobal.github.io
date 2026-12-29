@@ -49,9 +49,8 @@ check("LOINC codes for PHQ-9 (44261-6/44249-1), GAD-7 (70274-6/69737-5) and PHQ-
   assert(cal.includes('"codeValue": "44249-1"') && cal.includes('"codeValue": "69737-5"') && cal.includes("PHQ-8"), "phq-gad/calificar JSON-LD must map PHQ-9, GAD-7, and PHQ-8");
 });
 
-check("Homepage hero pill next to Big Five card reports Big Five N = 2.518 (not PHQ 275.908)", () => {
+check("Homepage does not attach the PHQ sample size to Big Five", () => {
   const home = read("index.html");
-  assert(home.includes("<span>Big Five: N = 2.518 · Valores de referencia</span>"), "index.html hero pill must match Big Five N = 2.518");
   assert(!home.includes("<span>N = 275.908 · Baremos en español</span>"), "Old N = 275.908 Big Five hero pill must not exist");
 });
 

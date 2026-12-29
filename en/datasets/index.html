@@ -515,8 +515,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -560,12 +560,31 @@
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
     <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
-    <nav class="bvc-nav" aria-label="Primary navigation">
-      <a class="bvc-nav-link" href="/en/">Overview (EN)</a>
-      <a class="bvc-nav-link" href="/en/studio/">BioPlot &amp; Clinical Studio</a>
-      <a class="bvc-nav-link is-active" aria-current="page" href="/en/datasets/">Open Datasets</a>
-      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey Cleaner</a>
-      <a class="bvc-nav-link" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; MCP ↗</a>
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/en/studio/">BIVEC Studio</a>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Tools <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Studio tools">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Charts and tables</div>
+          <a class="bvc-dd-a" href="/en/tools/table-1-generator/"><strong>Table 1</strong><span>Describe your sample</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bioplot-scientific-graphs/"><strong>BioPlot</strong><span>Compare groups in a chart</span></a>
+          <a class="bvc-dd-a" href="/en/tools/roc-curve-delong/"><strong>ROC curve</strong><span>How accurate is a test?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/kaplan-meier-survival/"><strong>Kaplan-Meier</strong><span>Time until an event</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bland-altman-plot/"><strong>Bland-Altman</strong><span>Do two methods agree?</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Text and models</div>
+          <a class="bvc-dd-a" href="/en/tools/iramuteq-reinert-web/"><strong>IRaMuTeQ Web</strong><span>Interviews and open text</span></a>
+          <a class="bvc-dd-a" href="/en/tools/machine-learning-neural-network-builder/"><strong>Machine learning</strong><span>Train predictive models</span></a>
+          <a class="bvc-dd-a" href="/en/tools/psychometric-network-analysis/"><strong>Network analysis</strong><span>How symptoms connect</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
+      <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
+      <a class="bvc-nav-link" href="/en/">About</a>
+      <a class="bvc-nav-link" href="/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool, test or question — Ctrl K" title="Search tool, test or question — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -578,27 +597,15 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation">
-    <a class="bvc-mob-a" href="/en/">English Overview</a>
-    <a class="bvc-mob-a" href="/en/studio/">BioPlot &amp; Clinical Studio (EN)</a>
-    <a class="bvc-mob-a is-active" aria-current="page" href="/en/datasets/">Open Datasets (Croissant 1.0)</a>
-    <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
-    <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; Remote MCP ↗</a>
-    <a class="bvc-mob-a" href="/">Spanish Edition (ES)</a>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/studio/">BIVEC Studio</a><details class="bvc-mob-acc"><summary>Tools <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a></div></details><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Datasets</a><a class="bvc-mob-a" href="/en/">About</a><a class="bvc-mob-a" href="/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
 <main id="main-content" data-medida="amplia">
-  <span class="eyebrow">MLCommons Croissant 1.0 · SHA-256 Verified · CC BY 4.0 / CC BY-SA 4.0 · sin datos personales</span>
+  <span class="eyebrow">MLCommons Croissant 1.0 · SHA-256 Verified · CC BY 4.0 / CC BY-SA 4.0 · no personal data</span>
   <h1>Open Spanish Psychometric Reference Norms Datasets</h1>
-  <div class="byline">
-    <span>Curated by <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-26">Updated: Dec 26, 2026</time>
-  </div>
-  <p class="lead">Machine-readable, aggregate-only Spanish psychometric norm tables (sin datos personales) published with embedded <strong>MLCommons Croissant 1.0 JSON-LD</strong> for Google Dataset Search, Hugging Face, R, Python, and reproducible research.</p>
+  <p class="lead">Machine-readable, aggregate-only Spanish psychometric norm tables (no personal data) published with embedded <strong>MLCommons Croissant 1.0 JSON-LD</strong> for Google Dataset Search, Hugging Face, R, Python, and reproducible research.</p>
 
   <section class="card">
     <h2>Dataset 1: Hispanic PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Empirical Norms (Manual N = 275,908)</h2>
@@ -614,7 +621,8 @@
   </section>
 
   <section class="card">
-    <h2>Dataset 2: Big Five BF-ES (IPIP-NEO-120) Pan-Hispanic Domain Norms (N = 2,518)</h2>
+<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Dataset 2: Big Five BF-ES (IPIP-NEO-120) Pan-Hispanic Domain Norms (N = 2,518)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+
     <p>Operational reference norms across 15 Spanish-speaking countries (general, female, and male strata) for Neuroticism, Extraversion, Openness, Agreeableness, and Conscientiousness, including Cronbach's α (0.78–0.89), McDonald's ω (0.79–0.89), and SEM. License: <strong>CC BY-SA 4.0</strong> (aligned with IPIP-NEO-120 Spanish adaptation).</p>
     <div class="sha">File: bf_es_norm_summary.csv · Size: 1,501 B · SHA-256: 2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc</div>
     <div class="btn-row">
@@ -623,10 +631,13 @@
       <a class="btn btn-soft" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">BF-ES Manual DOI ↗</a>
       <a class="btn btn-soft" href="/test-big-five-es/recursos">Spanish Technical Manual (39 pp.) →</a>
     </div>
-  </section>
+  
+</div></details>
+</section>
 
   <section class="card">
-    <h2>Dataset 3: Hispanic Vocational Career Crosswalk (22 Jurisdictions · 6 Official Salary Markets · BIVEC-MT-03)</h2>
+<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Dataset 3: Hispanic Vocational Career Crosswalk (22 Jurisdictions · 6 Official Salary Markets · BIVEC-MT-03)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+
     <p>Open crosswalk mapping 24 career families across 22 Spanish-speaking countries/territories (Latin America, Spain, and US Hispanic) to Holland RIASEC primary codes, UNESCO ISCED-F 2013, ILO ISCO-08, O*NET SOC anchors, official salary ranges, and employability benchmarks.</p>
     <div class="sha">File: hispanic_career_crosswalk_v1.csv · Size: 284,075 B · SHA-256: d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad</div>
     <div class="btn-row">
@@ -635,10 +646,13 @@
       <a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer">Vocational Manual DOI ↗</a>
       <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos">Vocational Resources &amp; Manual (ES) →</a>
     </div>
-  </section>
+  
+</div></details>
+</section>
 
   <section class="card">
-    <h2>Dataset 4: Spanish CBI-19 Burnout REGEMA v1.5 Reliability Generalization Meta-Analysis (22 Reports)</h2>
+<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Dataset 4: Spanish CBI-19 Burnout REGEMA v1.5 Reliability Generalization Meta-Analysis (22 Reports)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+
     <p>Reproducible PRISMA 2020 + REGEMA master table compiling 22 empirical Spanish-speaking reports (21 independent cohorts) for the Copenhagen Burnout Inventory (CBI-19): verified DOIs, 0–100 subscale means/SDs (PB, WB, CB), sample Cronbach's α (pooled α = 0.87–0.91), and reliability induction flags. Accompanied by full R <code>metafor</code> replication code.</p>
     <div class="sha">File: BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv · Size: 6,157 B · SHA-256: ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb</div>
     <div class="btn-row">
@@ -648,10 +662,12 @@
       <a class="btn btn-soft" href="/burnout-laboral/meta-analisis-regema/">REGEMA Meta-Analysis Hub (ES) →</a>
       <a class="btn btn-soft" href="/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" download>Download R metafor Script ↓</a>
     </div>
-  </section>
+  
+</div></details>
+</section>
 
-  <h2 style="font-size:1.18rem;margin:1.75rem 0 0.6rem;">Schema Overview (Croissant 1.0 Fields)</h2>
-  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Schema Overview (Croissant 1.0 Fields)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <thead><tr><th>File</th><th>Columns</th><th>License</th></tr></thead>
       <tbody>
@@ -662,6 +678,7 @@
       </tbody>
     </table>
   </div>
+</div></details>
 
   <h2 style="font-size:1.18rem;margin:1.5rem 0 0.6rem;">Load Directly in Python or R</h2>
   <pre class="code-box" tabindex="0"><code id="codePyR"># Python (pandas)
@@ -680,6 +697,11 @@ df_regema &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC
     <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codePyR').textContent, this, '✓ Code copied')">Copy Python / R snippet</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Datasets: PHQ-9/GAD-7 Norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/', this, '✓ Citation copied')">Copy Dataset Citation (APA 7)</button>
   </div>
+  <div class="bvc-autoria"><div class="byline">
+    <span>Curated by <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-26">Updated: Dec 26, 2026</time>
+  </div></div>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

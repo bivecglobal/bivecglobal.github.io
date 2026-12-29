@@ -169,9 +169,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v328" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
   <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v303" />
-  <script src="/shared/bivec-chrome.js?v=20261227v327" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v328" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -355,6 +355,7 @@
     </a>
   </section>
 
+  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Detalles técnicos</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
   <section class="st-pillars-strip">
     <div class="st-pillar-item">
       <h3>SPSS .sav nativo</h3>
@@ -373,6 +374,7 @@
       <p>Todo se ejecuta en la memoria de tu navegador con 0 bytes enviados a servidores externos.</p>
     </div>
   </section>
+  </div></details>
 
   <details class="st-ds-disclosure">
     <summary>14 datasets científicos reales precargados (clic para explorar)</summary>
@@ -412,7 +414,8 @@
   </section>
 
   <section class="st-guide" aria-labelledby="stGuideTitle">
-    <h2 id="stGuideTitle">¿Qué herramienta de BIVEC Studio necesito según mi archivo?</h2>
+<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 id="stGuideTitle" class="bvc-sec-acc-h">¿Qué herramienta de BIVEC Studio necesito según mi archivo?</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+
     <p>No necesitas ser estadístico ni saber programar en R o Python para elegir el módulo correcto. Piensa primero en qué tienes en tu Excel, SPSS (<code>.sav</code>) o documento de entrevistas:</p>
     <ul>
       <li><strong>Tengo respuestas abiertas de Google Forms, entrevistas transcritas o relatos en texto:</strong> entra a <a href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>. Detecta temas principales (dendrograma Reinert), construye una <strong>Red de Similitud de palabras</strong>, dibuja el mapa 2D (AFC) y extrae citas textuales. Si tu Excel trae varias preguntas abiertas, puedes cambiar entre ellas en un clic sin borrar nada.</li>
@@ -424,7 +427,9 @@
     </ul>
     <h3>¿Tu archivo viene directo de Google Forms con respuestas tipo «Totalmente de acuerdo»?</h3>
     <p>Si tu hoja tiene <em>Marca temporal</em>, correos electrónicos y decenas de preguntas en texto Likert, primero pásala por <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Excel</a> para convertir respuestas a números, detectar casos aleatorios y calcular escalas. Si subes ese mismo archivo sin limpiar a BIVEC Studio, el <strong>Escudo de Privacidad</strong> ignora automáticamente correos y fechas y te permite cambiar de módulo sin volver a subir tu archivo.</p>
-  </section>
+  
+</div></details>
+</section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Preguntas frecuentes</h2>

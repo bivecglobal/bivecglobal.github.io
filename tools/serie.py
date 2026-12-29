@@ -51,6 +51,7 @@ body[data-serie][data-bvc-tool] main h1{font-size:clamp(1.55rem,1.2rem + 1.3vw,2
 @media(max-width:900px){body[data-serie]::before{top:52px}}
 /* SERIE:FIN */
 """
+if __name__ != "__main__": raise SystemExit("Ejecutar directamente")
 p = pathlib.Path(__file__).resolve().parent.parent / "shared/bivec-chrome.css"
 s = p.read_text(encoding="utf-8")
 if "/* SERIE:INICIO" in s: s = s[:s.index("/* SERIE:INICIO")] + CSS + s[s.index("/* SERIE:FIN */") + 16:]

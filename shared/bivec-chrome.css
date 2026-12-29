@@ -468,3 +468,8 @@ body[data-serie][data-bvc-tool] main h1{font-size:clamp(1.55rem,1.2rem + 1.3vw,2
 .tool-card .tool-top{min-height:30px}
 @media(max-width:900px){body[data-serie]::before{top:52px}}
 /* SERIE:FIN */
+.bvc-autoria{margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid #E2E8F0}
+.bvc-autoria>div{margin:0!important}
+.bvc-sec-acc{margin:.8rem 0}
+main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!important;border:0!important}
+@media(min-width:901px) and (max-width:959px){html:not([lang^="es"]) .bvc-nav-link,html:not([lang^="es"]) .bvc-nav-trigger{padding-left:.4rem;padding-right:.4rem}html:not([lang^="es"]) .bvc-cmdk-kbd{display:none}}
