@@ -2221,7 +2221,7 @@
       + '</div>'
       + (totalN >= 2
           ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" id="vocDlZipBtn">'
-            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 ? iDocSvg : iLockSvg) + '<span>1 informe Word por persona + Excel en 1 clic (' + totalN + ' · .zip)</span></span>'
+            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 ? iDocSvg : iLockSvg) + '<span style="white-space:normal">Todos los informes en Word (' + totalN + ')</span></span>'
             + (!isPro && totalN > 5 ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
             + '</button>'
             + (!isPro && totalN > 5 ? '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.4rem;" id="vocDlZipSampleBtn">Probar muestra gratis (5 informes Word .zip)</button>' : '')

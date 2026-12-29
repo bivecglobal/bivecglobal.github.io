@@ -981,6 +981,8 @@
     }
 
     function renderPendingInd(st, urls) {
+      // Ya respondió, pero el servidor no muestra resultados laborales de menos de 5 personas: decirlo, en vez de «Pendiente».
+      var ya = Number((state.summary && state.summary.kpi && state.summary.kpi.total_n) || (state.exp && state.exp.exported_n) || 0);
       rootEl.innerHTML =
         '<div class="pp-wrap">' +
           renderTopBar("/app/", "← Mis evaluaciones", false) +
@@ -988,14 +990,14 @@
             '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span>' +
               '<button type="button" id="ppToggleOpen" class="pp-status-btn ' + (st.is_open ? '' : 'closed') + '"><span class="pp-status-dot"></span>' + (st.is_open ? 'Enlace activo' : 'Enlace cerrado') + '</button></div>' +
             '<h1 class="pp-h1">' + esc(st.title || st.code) + '</h1>' +
-            '<p class="pp-sub">Evaluación individual · Pendiente de respuesta (' + esc(st.code) + ')</p>' +
-            '<div class="pp-actions">' +
+            '<p class="pp-sub">Evaluación individual · ' + (ya ? 'Ya respondió' : 'Pendiente de respuesta') + ' (' + esc(st.code) + ')</p>' +
+            (ya ? '<div>' : '<div class="pp-actions">' +
               '<a class="pp-btn pp-btn-pri" href="' + esc(urls.directUrl) + '">▶ Aplicar aquí</a>' +
               '<a class="pp-btn pp-btn-soft" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
-              '<button type="button" class="pp-btn pp-btn-ghost" id="ppCopyLink">Copiar enlace</button>' +
+              '<button type="button" class="pp-btn pp-btn-ghost" id="ppCopyLink">Copiar enlace</button>') +
             '</div>' +
           '</div>' +
-          '<div class="pp-card"><p class="pp-sub" style="margin:0;">El dictamen completo se genera automáticamente en pantalla en cuanto se complete esta evaluación.</p></div>' +
+          '<div class="pp-card"><p class="pp-sub" style="margin:0;">' + (ya ? 'La respuesta está guardada, pero su resultado no se muestra aquí. En los tests de trabajo hacen falta <strong>al menos 5 respuestas</strong>, para que nadie pueda ser identificado. Si quieres ver resultados, aplica este test a un grupo.' : 'El resultado aparece aquí en cuanto se complete esta evaluación.') + '</p></div>' +
         '</div>';
       wireCommonControls(st, urls);
     }

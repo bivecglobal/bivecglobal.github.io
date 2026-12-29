@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script>/* Cuenta de ejemplo */if(/[?&](ejemplo=1|(panel|estudio)=(IND-)?DEMO[1-7]-)/i.test(location.search))document.write('<script src="/shared/bivec-ejemplo.js?v=20261229v376"><\/script>')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mi Cuenta y Panel de Estudios | BIVEC Open Lab</title>
   <meta name="description" content="Guarda tus evaluaciones psicométricas de BIVEC Open Lab y accede desde cualquier dispositivo.">
@@ -11,7 +12,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261229v374" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261229v376" defer></script>
 <script src="/shared/bivec-logos.js?v=20261229v375" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
@@ -2549,7 +2550,7 @@ function renderMain() {
         Nueva evaluación
       </button>
     </div>
-    <div class="summary-strip">${visBaseList.length} ${visBaseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
+    <div class="summary-strip">${visBaseList.length} ${visBaseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}${window.BivecEjemplo ? "" : ` · <a href="/app/?ejemplo=1" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;">Ver cuenta de ejemplo</a>`}</div>
     ${sstRenewalHtml}
     ${bodyHtml}`;
   if (baseList.length) renderEvalRows();

@@ -2,6 +2,7 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
+  <script>/* Cuenta de ejemplo */if(/[?&](ejemplo=1|(panel|estudio)=(IND-)?DEMO[1-7]-)/i.test(location.search))document.write('<script src="/shared/bivec-ejemplo.js?v=20261229v376"><\/script>')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="metaThemeColor" name="theme-color" content="#FFFFFF" />
   <script>try{var _sp0=new URLSearchParams(location.search);if(_sp0.has("panel"))document.documentElement.classList.add("pp-early-panel");if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
@@ -304,11 +305,11 @@
     if (!_psicoPanelPromise) {
       var v = "20261226v208";
       var urls = [
-        "/shared/bivec-paywall.js?v=20261229v374",
+        "/shared/bivec-paywall.js?v=20261229v376",
         "/shared/bivec-local-roster.js?v=" + v,
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v374"
+        "/shared/psicosocial-panel.js?v=20261229v376"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
