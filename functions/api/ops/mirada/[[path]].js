@@ -17,6 +17,9 @@ const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04"];
 const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]));
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
+// La grabación guarda solo el comienzo de cada respuesta (unos 540 caracteres). Estos dos casos se juzgan por algo que
+// "faltó", y con un extracto no se puede saber si estaba después: quedan fuera de la ronda hasta tener el texto completo.
+const SOLO_EXTRACTO = new Set(["bivec06_pub_08", "bivec02_pub_07"]);
 const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
 const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
@@ -258,7 +261,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const au = memCache.au;
       const pickObj = (list, n) => shuffle([...list]).sort((a, b) => prio(au[a.id] || 0) - prio(au[b.id] || 0)).slice(0, n);
       // 8 casos reales (4 con fallos/fricción reales + 4 seguros) sin revelar modelo ni veredicto hasta cerrar la ronda.
-      const fails = pickObj(AUDIT_CASES.filter(x => x.auto >= 1), 4);
+      const fails = pickObj(AUDIT_CASES.filter(x => x.auto >= 1 && !SOLO_EXTRACTO.has(x.id)), 4);
       const passes = pickObj(AUDIT_CASES.filter(x => x.auto === 0), 4);
       const chosen = shuffle([...fails, ...passes]);
       const pos = 2 + Math.floor(Math.random() * 5); // entre tarjeta 3 y 7
