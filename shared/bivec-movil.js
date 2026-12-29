@@ -65,7 +65,7 @@
       pon(ot[0]);
     }
     var hs = F.map(function (r) { return r.offsetHeight; }), alta = hs.reduce(function (a, b) { return a + b; }, 0) / F.length, pareja = Math.max.apply(null, hs) < Math.min.apply(null, hs) * 1.7;
-    if (!cmp && !planes && !grupo && F.length > 2 && F.length <= 14 && alta > 190 && pareja && t.tBodies.length === 1) {
+    if (!cmp && !planes && !grupo && !t.querySelector(USA) && F.length > 2 && F.length <= 14 && alta > 190 && pareja && t.tBodies.length === 1) {
       t.classList.add("bvt-riel"); t.tBodies[0].tabIndex = 0; w.parentNode.insertBefore(puntos(t.tBodies[0], F.length), w.nextSibling); return;
     }
     if (F.length > 8 && !t.querySelector("input,select")) {
@@ -101,8 +101,16 @@
     riel.addEventListener("scroll", function () { var max = riel.scrollWidth - riel.clientWidth, k = max > 0 ? Math.round(riel.scrollLeft / max * (n - 1)) : 0; Array.prototype.forEach.call(d.children, function (x, i) { x.className = i === k ? "on" : ""; }); }, { passive: true });
     return d;
   }
+  // lo que se responde o se toca nunca va en fichas que se deslizan: quedarían preguntas escondidas
+  var USA = "input:not([type=hidden]),select,textarea,button,[role=radio],[role=button],[contenteditable]";
   function cajas() {
     var m = D.querySelector("main"); if (!m || sinCajas || !mq.matches) return;
+    // si la página volvió a escribir el contenido de un riel, se deshace: sin sus fichas las columnas se encogen
+    Array.prototype.forEach.call(m.querySelectorAll(".bvp-riel"), function (p) {
+      if (Array.prototype.every.call(p.children, function (x) { return x.classList.contains("bvp-pin"); }) && !p.querySelector(USA)) return;
+      p.classList.remove("bvp-riel"); p.removeAttribute("tabindex"); if (p.nextElementSibling && p.nextElementSibling.classList.contains("bvp-pos")) p.nextElementSibling.remove();
+      Array.prototype.forEach.call(p.children, function (x) { x.classList.remove("bvp-pin"); x.__bvp = 0; });
+    });
     var T = [], M = [];
     Array.prototype.forEach.call(m.querySelectorAll("div,section,article,aside,a,ul,ol,dl,li,details,figure,blockquote"), function (e) {
       if (e.__bvp || !e.offsetParent || e.closest(NO) || e.closest("table,pre,svg,button,form") || /(^|\s)(btn|ini-b|bvt-|bvp-pos|kbd)/.test(e.className)) return;
@@ -111,16 +119,16 @@
     if (!T.length && !M.length) return;
     enClaro(function () {
     M.forEach(mini);
-    var H0 = new Map(); T.forEach(function (e) { H0.set(e, [e.offsetHeight, luz(e), gris(e), !!e.querySelector("input,select,textarea,canvas,[contenteditable]")]); });
+    var H0 = new Map(); T.forEach(function (e) { H0.set(e, [e.offsetHeight, luz(e), gris(e), !!e.querySelector("input,select,textarea,canvas,[contenteditable],[role=radio]")]); });
     T.forEach(function (e) {
       if (e.__bvp) return; var h = H0.get(e), p = e.parentElement, dentro = 0, q = p;
-      while (q && q !== m) { if (H0.has(q)) { dentro = 1; break; } q = q.parentElement; }
+      while (q && q !== m) { if (H0.has(q) || /(^|\s)bvp-(plana|nota|in|pin)(\s|$)/.test(q.className)) { dentro = 1; break; } q = q.parentElement; }
       var c0 = String(e.className).split(/\s+/)[0], her = Array.prototype.filter.call(p.children, function (x) { return x.tagName === e.tagName && String(x.className).split(/\s+/)[0] === c0 && H0.has(x); });
       if (h[1] < .45) { e.__bvp = 1; if (dentro) return; return; }
       if (e.tagName === "DETAILS") { e.__bvp = 1; e.classList.add(her.length > 1 ? "bvp-fila" : "bvp-plana"); return; }
       if (h[3]) { e.__bvp = 1; if (dentro && !gris(e)) return; e.classList.add(dentro ? "bvp-in" : "bvp-plana"); return; }
       var solo = her.length === p.children.length && her.length > 1, alto = Math.max.apply(null, her.map(function (x) { return H0.get(x)[0]; })), bajo = Math.min.apply(null, her.map(function (x) { return H0.get(x)[0]; }));
-      if (solo && her.length > 2 && alto > 165 && alto < bajo * 1.45 && !dentro && p !== m) {
+      if (solo && her.length > 2 && alto > 165 && alto < bajo * 1.45 && !dentro && p !== m && !p.querySelector(USA)) {
         p.classList.add("bvp-riel"); p.tabIndex = 0; her.forEach(function (x) { x.__bvp = 1; x.classList.add("bvp-pin"); H0.set(x, H0.get(x)); }); p.parentNode.insertBefore(puntos(p, her.length), p.nextSibling); return;
       }
       if (solo && (e.tagName === "A" || alto <= 165) && !dentro) { p.classList.add("bvp-lista"); her.forEach(function (x) { x.__bvp = 1; x.classList.add("bvp-fila"); }); return; }

@@ -1116,7 +1116,7 @@
         banners += `<div class="bvc-st-banner warn"><div><strong>${esc(tr5("Archivo recortado por tamaño:", "Large file truncated:", "Arquivo truncado por tamanho:", "Fichier tronqué (taille max) :", "Datei wegen Größe gekürzt:"))}</strong> ${esc(parts.join(" · "))}</div></div>`;
       }
       if (meta.multiSheetWarning) {
-        banners += `<div class="bvc-st-banner info"><div>${esc(tr5(`Excel con ${meta.sheetNames.length} hojas — leyendo «${meta.activeSheet}». Cambia de hoja arriba si tus datos están en otra pestaña.`, `Excel workbook with ${meta.sheetNames.length} sheets — reading "${meta.activeSheet}". Switch sheet above if needed.`, `Excel com ${meta.sheetNames.length} abas — lendo «${meta.activeSheet}». Troque de aba acima se necessário.`, `Classeur Excel à ${meta.sheetNames.length} feuilles — lecture de « ${meta.activeSheet} ». Changez d'onglet ci-dessus si besoin.`, `Excel-Datei mit ${meta.sheetNames.length} Blättern — aktiv: „${meta.activeSheet}“. Blatt oben bei Bedarf wechseln.`))}</div></div>`;
+        banners += `<div class="bvc-st-banner info"><div>${esc(tr5(`Excel con ${meta.sheetNames.length} hojas — leyendo «${meta.sheetNames[meta.activeSheet] || meta.activeSheet}». Cambia de hoja arriba si tus datos están en otra pestaña.`, `Excel workbook with ${meta.sheetNames.length} sheets — reading "${meta.sheetNames[meta.activeSheet] || meta.activeSheet}". Switch sheet above if needed.`, `Excel com ${meta.sheetNames.length} abas — lendo «${meta.sheetNames[meta.activeSheet] || meta.activeSheet}». Troque de aba acima se necessário.`, `Classeur Excel à ${meta.sheetNames.length} feuilles — lecture de « ${meta.sheetNames[meta.activeSheet] || meta.activeSheet} ». Changez d'onglet ci-dessus si besoin.`, `Excel-Datei mit ${meta.sheetNames.length} Blättern — aktiv: „${meta.sheetNames[meta.activeSheet] || meta.activeSheet}“. Blatt oben bei Bedarf wechseln.`))}</div></div>`;
       }
       if (!this.state.activeDatasetId && ((this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) || this.state.corpusText) && t.guard && t.guard.userFileActive) {
         const fName = meta.fileName || "archivo";
@@ -1125,7 +1125,7 @@
         if (this.activeXlsxBuffer && Array.isArray(meta.sheetNames) && meta.sheetNames.length > 1) {
           const sLbl = t.sheetLabel || tr5("Hoja:", "Sheet:", "Planilha:", "Feuille :", "Blatt:");
           sheetHtml = `<label for="stSheetSel" style="display:inline-flex;align-items:center;gap:.3rem;font-weight:600;margin:0;">${esc(sLbl)}
-            <select id="stSheetSel" aria-label="${esc(sLbl)}">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${(meta.activeSheet === sn || meta.sheetIndex === idx) ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
+            <select id="stSheetSel" aria-label="${esc(sLbl)}">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${(meta.activeSheet === sn || meta.activeSheet === idx || meta.sheetIndex === idx) ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
           </label>`;
         }
         banners += `<div class="st-userfile-bar"><span><strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><span class="st-userfile-acts">${sheetHtml}<button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></span></div>`;
