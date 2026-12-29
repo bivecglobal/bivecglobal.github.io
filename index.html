@@ -402,7 +402,7 @@
     .ini-tests li:first-child { border-top: 0; }
     .ini-tests li:hover { background: var(--subtle); }
     .ini-tests li > div { flex: 1; min-width: 0; }
-    .ini-t-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem 0.6rem; margin-bottom: 0.16rem; }
+    .ini-t-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.5rem; margin-bottom: 0.18rem; }
     .ini-tests strong { font-size: 1.02rem; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
     .ini-tests .ini-t-sub { display: block; color: var(--muted); font-size: 0.87rem; line-height: 1.42; }
     .ini-tag {
@@ -622,6 +622,8 @@
       .ini-nec a { padding: 0 0.95rem 1rem; font-size: 0.86rem; }
       .ini-art { margin: 0 -0.95rem; }
       .ini-tests li { gap: 0.7rem; padding: 0.85rem 1rem; }
+      .ini-tests .ini-t-row { flex-direction: column; align-items: flex-start; gap: 0.24rem; margin-bottom: 0.24rem; }
+      .ini-tests .ini-tag { order: -1; }
       .ini-tests .ini-l { display: none; }
       .spec-body { padding: 1rem 1rem 0.92rem; min-height: 224px; }
       .spec-row { grid-template-columns: 100px 1fr 42px; font-size: 0.78rem; }
@@ -840,7 +842,7 @@
       <span class="ini-sec-meta">Uso libre ($0) · Baremos en español</span>
     </div>
     <ul class="ini-tests">
-      <li><div><div class="ini-t-row"><strong>Personalidad</strong><span class="ini-tag t-navy">Personalidad</span></div><span class="ini-t-sub">Big Five (IPIP-NEO-120) · 15 a 20 min · 30 facetas</span></div><a class="ini-l" href="/big-five/" aria-label="Cómo funciona: Personalidad">Cómo funciona</a><a class="ini-b chico" href="./test-big-five-es/" aria-label="Empezar: Personalidad">Empezar →</a></li>
+      <li><div><div class="ini-t-row"><strong>Personalidad</strong><span class="ini-tag t-navy">Rasgos</span></div><span class="ini-t-sub">Big Five (IPIP-NEO-120) · 15 a 20 min · 30 facetas</span></div><a class="ini-l" href="/big-five/" aria-label="Cómo funciona: Personalidad">Cómo funciona</a><a class="ini-b chico" href="./test-big-five-es/" aria-label="Empezar: Personalidad">Empezar →</a></li>
       <li><div><div class="ini-t-row"><strong>Depresión y ansiedad</strong><span class="ini-tag t-teal">Clínica</span></div><span class="ini-t-sub">PHQ-9 y GAD-7 · 3 min · baremos en 5 países</span></div><a class="ini-l" href="/phq-gad/" aria-label="Cómo funciona: Depresión y ansiedad">Cómo funciona</a><a class="ini-b chico" href="./test-phq-gad-es/" aria-label="Empezar: Depresión y ansiedad">Empezar →</a></li>
       <li><div><div class="ini-t-row"><strong>Orientación vocacional</strong><span class="ini-tag t-cobalt">Vocacional</span></div><span class="ini-t-sub">Holland RIASEC (30 ítems) · 4 min · 22 países</span></div><a class="ini-l" href="/orientacion-vocacional/" aria-label="Cómo funciona: Orientación vocacional">Cómo funciona</a><a class="ini-b chico" href="./test-orientacion-vocacional/" aria-label="Empezar: Orientación vocacional">Empezar →</a></li>
       <li><div><div class="ini-t-row"><strong>Burnout laboral</strong><span class="ini-tag t-amber">Laboral</span></div><span class="ini-t-sub">CBI-19 · 3 min · alternativa libre al Maslach</span></div><a class="ini-l" href="/burnout-laboral/" aria-label="Cómo funciona: Burnout">Cómo funciona</a><a class="ini-b chico" href="./test-burnout-cbi/" aria-label="Empezar: Burnout">Empezar →</a></li>

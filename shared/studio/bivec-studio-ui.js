@@ -1114,12 +1114,13 @@
           }
         }
       }
+      this._advisorHtml = "";
       if (this.moduleId === "bioplot" && this.lastResult && Array.isArray(this.lastResult.groups) && this.lastResult.groups.length >= 2) {
-        if (ensureAuxScript("/shared/bivec-test-advisor.js?v=20261227v294", "BivecTestAdvisor", () => this.renderDynamic())) {
+        if (ensureAuxScript("/shared/bivec-test-advisor.js?v=20261229v342", "BivecTestAdvisor", () => this.renderDynamic())) {
           const grps = this.lastResult.groups.map(g => g.values || []).filter(a => a.length >= 3);
           if (grps.length >= 2) {
             const rec = global.BivecTestAdvisor.recommend({ mode: grps.length === 2 ? "ind2" : "kw", groups: grps, lang: this.lang });
-            if (rec) banners += global.BivecTestAdvisor.renderPillHtml(rec, this.lang, { showLink: this.lang === "es" });
+            if (rec) this._advisorHtml = global.BivecTestAdvisor.renderPillHtml(rec, this.lang, { showLink: this.lang === "es" });
           }
         }
       }
@@ -1636,7 +1637,8 @@
             const act = this.state.activeClass;
             const selClasses = act ? cls.filter(c => c.id === act) : cls;
             const illustPills = selClasses
-              .flatMap(c => (c.illustrative || []).slice(0, act ? 5 : 2).map(iv => ({ cls: c.label, tag: iv.tag, chi2: iv.chi2 })))
+              .flatMap(c => (c.illustrative || []).slice(0, act ? 5 : 2).map(iv => ({ cls: c.label, tag: iv.star || iv.tag || "", chi2: iv.chi2 })))
+              .filter(iv => iv.tag)
               .slice(0, 8);
             const quotes = [].concat(...selClasses.map(c => c.quotes.slice(0, act ? 8 : 2).map(q => Object.assign({ classLabel: c.label, classId: c.id }, q))));
             bodyHtml += `<div class="st-voyant-stack">
@@ -1801,7 +1803,7 @@
           </div>
         </div>`;
 
-      el.innerHTML = tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + exportStrip;
+      el.innerHTML = tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
 
       const quickQSel = el.querySelector("#stQuickTextCol");
       if (quickQSel) {

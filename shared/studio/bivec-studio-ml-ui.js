@@ -551,8 +551,11 @@
     renderShell() {
       const t = this.t;
       const demoOpts = DEMO_DATASETS.map(d => `<option value="${d.id}">${esc(this.demoLabel(d))}</option>`).join("");
+      const isCompact = typeof window !== "undefined" && window.innerWidth <= 960;
+      const cfgLbl = this.tr("Configurar modelo y variables", "Configure model & variables", "Configurar modelo e variáveis", "Configurer modèle et variables", "Modell & Variablen konfigurieren");
+      const cfgBrief = this.tr("AutoML + Red Neuronal", "AutoML + Neural Net", "AutoML + Rede Neural", "AutoML + Réseau Neuronal", "AutoML + Neuronales Netz");
       this.root.innerHTML = `
-        <div class="bvc-st-panel" style="margin-bottom:14px;">
+        <div class="bvc-st-panel" style="margin-bottom:12px;">
           <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:0;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;">
               <label class="bvc-st-btn primary" style="cursor:pointer;max-width:100%;">
@@ -570,67 +573,73 @@
           <div id="mlPiiWrap" style="margin-top:8px;"></div>
         </div>
 
-        <div class="bvc-st-panel" style="margin-bottom:14px;">
-          <div class="ml-level-strip" id="mlLevelStrip">
-            <button type="button" class="ml-level-btn" data-lvl="1"><strong>${esc(t.level1Title)}</strong><span>${esc(t.level1Sub)}</span></button>
-            <button type="button" class="ml-level-btn active" data-lvl="2"><strong>${esc(t.level2Title)}</strong><span>${esc(t.level2Sub)}</span></button>
-            <button type="button" class="ml-level-btn" data-lvl="3"><strong>${esc(t.level3Title)}</strong><span>${esc(t.level3Sub)}</span></button>
-            <button type="button" class="ml-level-btn" data-lvl="4"><strong>${esc(t.level4Title)}</strong><span>${esc(t.level4Sub)}</span></button>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-            <div>
-              <div class="st-field">
-                <label for="mlTargetSel">${esc(t.targetLbl)}</label>
-                <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.86rem;background:#FFF;"></select>
-              </div>
-              <div class="st-field" style="margin-top:10px;">
-                <label for="mlPredSearch">${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
-                <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                  <input id="mlPredSearch" type="search" class="st-col-search" placeholder="${esc(t.searchPh)}" aria-label="${esc(t.searchPh)}" style="flex:1;min-width:120px;" />
-                  <button type="button" class="st-mini-btn" id="mlBtnMain">${esc(t.btnMain)}</button>
-                  <button type="button" class="st-mini-btn" id="mlBtnAll">${esc(t.btnAll)}</button>
-                  <button type="button" class="st-mini-btn" id="mlBtnClear">${esc(t.btnClear)}</button>
-                </div>
-                <div id="mlPredList" class="st-col-list" style="max-height:178px;overflow-y:auto;"></div>
-              </div>
+        <div class="bvc-st-panel st-panel-ctrl" style="margin-bottom:12px;">
+          <details id="mlCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
+            <summary class="st-ctrl-sum">
+              <span>${esc(cfgLbl)}</span>
+              <span class="st-ctrl-brief">${esc(cfgBrief)} ▾</span>
+            </summary>
+            <div class="ml-level-strip" id="mlLevelStrip">
+              <button type="button" class="ml-level-btn" data-lvl="1"><strong>${esc(t.level1Title)}</strong><span>${esc(t.level1Sub)}</span></button>
+              <button type="button" class="ml-level-btn active" data-lvl="2"><strong>${esc(t.level2Title)}</strong><span>${esc(t.level2Sub)}</span></button>
+              <button type="button" class="ml-level-btn" data-lvl="3"><strong>${esc(t.level3Title)}</strong><span>${esc(t.level3Sub)}</span></button>
+              <button type="button" class="ml-level-btn" data-lvl="4"><strong>${esc(t.level4Title)}</strong><span>${esc(t.level4Sub)}</span></button>
             </div>
 
-            <div>
-              <div class="st-field">
-                <label>${esc(t.nnBuilderTitle)}</label>
-                <div id="mlLayerBuilder" class="ml-layer-builder"></div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+              <div>
                 <div class="st-field">
-                  <label for="mlActSel">${esc(t.actLbl)}</label>
-                  <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
-                    <option value="relu">ReLU</option>
-                    <option value="gelu">GELU (Transformer)</option>
-                    <option value="leaky_relu">LeakyReLU</option>
-                    <option value="tanh">Tanh</option>
-                    <option value="sigmoid">Sigmoid</option>
-                  </select>
+                  <label for="mlTargetSel">${esc(t.targetLbl)}</label>
+                  <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.86rem;background:#FFF;"></select>
                 </div>
-                <div class="st-field">
-                  <label for="mlDropIn">${esc(t.dropLbl)}: <strong id="mlDropVal">15%</strong></label>
-                  <input id="mlDropIn" type="range" min="0" max="45" step="5" value="15" />
-                </div>
-                <div class="st-field">
-                  <label for="mlEpIn">${esc(t.epLbl)}: <strong id="mlEpVal">75</strong></label>
-                  <input id="mlEpIn" type="range" min="25" max="160" step="5" value="75" />
-                </div>
-                <div class="st-field">
-                  <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
-                  <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
-                    <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
-                    <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
-                  </select>
+                <div class="st-field" style="margin-top:10px;">
+                  <label for="mlPredSearch">${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
+                  <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                    <input id="mlPredSearch" type="search" class="st-col-search" placeholder="${esc(t.searchPh)}" aria-label="${esc(t.searchPh)}" style="flex:1;min-width:120px;" />
+                    <button type="button" class="st-mini-btn" id="mlBtnMain">${esc(t.btnMain)}</button>
+                    <button type="button" class="st-mini-btn" id="mlBtnAll">${esc(t.btnAll)}</button>
+                    <button type="button" class="st-mini-btn" id="mlBtnClear">${esc(t.btnClear)}</button>
+                  </div>
+                  <div id="mlPredList" class="st-col-list" style="max-height:178px;overflow-y:auto;"></div>
                 </div>
               </div>
-              <button type="button" id="mlTrainBtn" class="ml-train-cta">${esc(t.trainBtn)}</button>
+
+              <div>
+                <div class="st-field">
+                  <label>${esc(t.nnBuilderTitle)}</label>
+                  <div id="mlLayerBuilder" class="ml-layer-builder"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
+                  <div class="st-field">
+                    <label for="mlActSel">${esc(t.actLbl)}</label>
+                    <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                      <option value="relu">ReLU</option>
+                      <option value="gelu">GELU (Transformer)</option>
+                      <option value="leaky_relu">LeakyReLU</option>
+                      <option value="tanh">Tanh</option>
+                      <option value="sigmoid">Sigmoid</option>
+                    </select>
+                  </div>
+                  <div class="st-field">
+                    <label for="mlDropIn">${esc(t.dropLbl)}: <strong id="mlDropVal">15%</strong></label>
+                    <input id="mlDropIn" type="range" min="0" max="45" step="5" value="15" />
+                  </div>
+                  <div class="st-field">
+                    <label for="mlEpIn">${esc(t.epLbl)}: <strong id="mlEpVal">75</strong></label>
+                    <input id="mlEpIn" type="range" min="25" max="160" step="5" value="75" />
+                  </div>
+                  <div class="st-field">
+                    <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
+                    <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                      <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
+                      <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" id="mlTrainBtn" class="ml-train-cta">${esc(t.trainBtn)}</button>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
 
         <div id="mlErrorBox" style="display:none;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:.86rem;margin-bottom:14px;"></div>

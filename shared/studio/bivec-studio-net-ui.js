@@ -750,58 +750,69 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         }
       }
 
+      const isCompact = typeof window !== "undefined" && window.innerWidth <= 1080;
+      const cfgNetTitle = ({ es: "Configurar red y nodos", en: "Configure network & nodes", pt: "Configurar rede e nós", fr: "Configurer réseau et nœuds", de: "Netzwerk & Knoten einstellen" })[lang] || "Configurar red y nodos";
+      const cfgNetBrief = res ? `${res.summary.n_nodes || state.selectedCols.length} · ${state.estimator === "ebic_glasso" ? "EBICglasso" : "Partial"} ▾` : "EBICglasso ▾";
       root.innerHTML = `
         <div class="st-net-shell">
           <aside class="st-net-side" aria-label="Configuración del análisis de red">
-            <div>
-              <h2 class="st-net-sec-h">${esc(T.secData)}</h2>
-              <label class="st-net-upload">
-                <input type="file" id="netFileInput" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav" hidden />
-                <span>${esc(T.uploadBtn)}</span>
-              </label>
-              <div class="st-net-field" style="margin-top:.65rem;">
-                <label for="netDemoSel">${esc(T.demoLbl)}</label>
-                <select id="netDemoSel" class="st-net-sel">
-                  <option value="clinical_phq_gad_cbi" ${state.demoKey === "clinical_phq_gad_cbi" ? "selected" : ""}>${esc(T.demo1)}</option>
-                  <option value="sst_psychosocial" ${state.demoKey === "sst_psychosocial" ? "selected" : ""}>${esc(T.demo2)}</option>
-                  <option value="bigfive_wellbeing" ${state.demoKey === "bigfive_wellbeing" ? "selected" : ""}>${esc(T.demo3)}</option>
-                </select>
-              </div>
-            </div>
+            <details id="netCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
+              <summary class="st-ctrl-sum">
+                <span>${esc(cfgNetTitle)}</span>
+                <span class="st-ctrl-brief">${esc(cfgNetBrief)}</span>
+              </summary>
+              <div style="display:flex;flex-direction:column;gap:.82rem;">
+                <div>
+                  <h2 class="st-net-sec-h">${esc(T.secData)}</h2>
+                  <label class="st-net-upload">
+                    <input type="file" id="netFileInput" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav" hidden />
+                    <span>${esc(T.uploadBtn)}</span>
+                  </label>
+                  <div class="st-net-field" style="margin-top:.65rem;">
+                    <label for="netDemoSel">${esc(T.demoLbl)}</label>
+                    <select id="netDemoSel" class="st-net-sel">
+                      <option value="clinical_phq_gad_cbi" ${state.demoKey === "clinical_phq_gad_cbi" ? "selected" : ""}>${esc(T.demo1)}</option>
+                      <option value="sst_psychosocial" ${state.demoKey === "sst_psychosocial" ? "selected" : ""}>${esc(T.demo2)}</option>
+                      <option value="bigfive_wellbeing" ${state.demoKey === "bigfive_wellbeing" ? "selected" : ""}>${esc(T.demo3)}</option>
+                    </select>
+                  </div>
+                </div>
 
-            <div>
-              <h2 class="st-net-sec-h">${esc(T.secModel)}</h2>
-              <div class="st-net-field">
-                <label for="netCorrSel">${esc(T.corrLbl)}</label>
-                <select id="netCorrSel" class="st-net-sel">
-                  <option value="spearman" ${state.corrMethod === "spearman" ? "selected" : ""}>${esc(T.corrSpearman)}</option>
-                  <option value="pearson" ${state.corrMethod === "pearson" ? "selected" : ""}>${esc(T.corrPearson)}</option>
-                </select>
-              </div>
-              <div class="st-net-field" style="margin-top:.55rem;">
-                <label for="netEstSel">${esc(T.estLbl)}</label>
-                <select id="netEstSel" class="st-net-sel">
-                  <option value="ebic_glasso" ${state.estimator === "ebic_glasso" ? "selected" : ""}>${esc(T.estEbic)}</option>
-                  <option value="partial_corr" ${state.estimator === "partial_corr" ? "selected" : ""}>${esc(T.estPartial)}</option>
-                </select>
-              </div>
-              <div class="st-net-field" style="margin-top:.55rem;">
-                <label for="netGammaSel">${esc(T.gammaLbl)}: <strong>${state.gamma.toFixed(2)}</strong></label>
-                <select id="netGammaSel" class="st-net-sel">
-                  <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (más aristas / exploratorio)</option>
-                  <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (equilibrado)</option>
-                  <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (estándar conservador)</option>
-                </select>
-              </div>
-            </div>
+                <div>
+                  <h2 class="st-net-sec-h">${esc(T.secModel)}</h2>
+                  <div class="st-net-field">
+                    <label for="netCorrSel">${esc(T.corrLbl)}</label>
+                    <select id="netCorrSel" class="st-net-sel">
+                      <option value="spearman" ${state.corrMethod === "spearman" ? "selected" : ""}>${esc(T.corrSpearman)}</option>
+                      <option value="pearson" ${state.corrMethod === "pearson" ? "selected" : ""}>${esc(T.corrPearson)}</option>
+                    </select>
+                  </div>
+                  <div class="st-net-field" style="margin-top:.55rem;">
+                    <label for="netEstSel">${esc(T.estLbl)}</label>
+                    <select id="netEstSel" class="st-net-sel">
+                      <option value="ebic_glasso" ${state.estimator === "ebic_glasso" ? "selected" : ""}>${esc(T.estEbic)}</option>
+                      <option value="partial_corr" ${state.estimator === "partial_corr" ? "selected" : ""}>${esc(T.estPartial)}</option>
+                    </select>
+                  </div>
+                  <div class="st-net-field" style="margin-top:.55rem;">
+                    <label for="netGammaSel">${esc(T.gammaLbl)}: <strong>${state.gamma.toFixed(2)}</strong></label>
+                    <select id="netGammaSel" class="st-net-sel">
+                      <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (más aristas / exploratorio)</option>
+                      <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (equilibrado)</option>
+                      <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (estándar conservador)</option>
+                    </select>
+                  </div>
+                </div>
 
-            <div>
-              <h2 class="st-net-sec-h">${esc(T.secVars)}</h2>
-              <p style="margin:0 0 .45rem;font-size:.82rem;color:#475569;">${esc(T.varsHint)}</p>
-              <div class="st-net-vars-box">${varsHtml}</div>
-            </div>
+                <div>
+                  <h2 class="st-net-sec-h">${esc(T.secVars)}</h2>
+                  <p style="margin:0 0 .45rem;font-size:.82rem;color:#475569;">${esc(T.varsHint)}</p>
+                  <div class="st-net-vars-box">${varsHtml}</div>
+                </div>
 
-            <button type="button" id="netRunBtn" class="st-net-run">${esc(T.btnRun)}</button>
+                <button type="button" id="netRunBtn" class="st-net-run">${esc(T.btnRun)}</button>
+              </div>
+            </details>
           </aside>
 
           <div class="st-net-main">
@@ -810,22 +821,22 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
               <div class="st-net-kpi is-bridge">
                 <span class="st-net-kpi-lbl">${esc(T.kpiBridge)}</span>
                 <span class="st-net-kpi-val">${topBr ? esc(topBr.label) : esc(T.noBridge)}</span>
-                <span class="st-net-kpi-sub">${topBr ? `Bridge = ${topBr.bridge_strength.toFixed(2)} · ${esc(topBr.community)}` : "—"}</span>
+                <span class="st-net-kpi-sub">${topBr ? `Bridge&nbsp;=&nbsp;${topBr.bridge_strength.toFixed(2)} · ${esc(topBr.community)}` : "—"}</span>
               </div>
               <div class="st-net-kpi">
                 <span class="st-net-kpi-lbl">${esc(T.kpiHub)}</span>
                 <span class="st-net-kpi-val">${topHub ? esc(topHub.label) : "—"}</span>
-                <span class="st-net-kpi-sub">${topHub ? `Strength = ${topHub.strength.toFixed(2)} · R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %` : "—"}</span>
+                <span class="st-net-kpi-sub">${topHub ? `Strength&nbsp;=&nbsp;${topHub.strength.toFixed(2)} · R²&nbsp;=&nbsp;${(topHub.predictability_r2 * 100).toFixed(0)}&nbsp;%` : "—"}</span>
               </div>
               <div class="st-net-kpi is-teal">
                 <span class="st-net-kpi-lbl">${esc(T.kpiR2)}</span>
-                <span class="st-net-kpi-val">${res ? (res.summary.mean_predictability_r2 * 100).toFixed(1) + " %" : "—"}</span>
-                <span class="st-net-kpi-sub">${res ? `N = ${res.summary.n_complete} · ${res.summary.n_edges} ${esc(T.edgesWord)}` : "—"}</span>
+                <span class="st-net-kpi-val">${res ? (res.summary.mean_predictability_r2 * 100).toFixed(1) + "&nbsp;%" : "—"}</span>
+                <span class="st-net-kpi-sub">${res ? `N&nbsp;=&nbsp;${res.summary.n_complete} · ${res.summary.n_edges}&nbsp;${esc(T.edgesWord)}` : "—"}</span>
               </div>
               <div class="st-net-kpi">
                 <span class="st-net-kpi-lbl">${esc(T.kpiVuln)}</span>
                 <span class="st-net-kpi-val">${esc(vulnTxt)}</span>
-                <span class="st-net-kpi-sub">${res ? `S = ${res.summary.global_strength.toFixed(2)} · Dens. ${(res.summary.density * 100).toFixed(0)} %` : "—"}</span>
+                <span class="st-net-kpi-sub">${res ? `S&nbsp;=&nbsp;${res.summary.global_strength.toFixed(2)} · Dens.&nbsp;${(res.summary.density * 100).toFixed(0)}&nbsp;%` : "—"}</span>
               </div>
             </div>
 

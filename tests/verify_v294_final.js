@@ -144,7 +144,7 @@ check("4. 0-PII Shield wired across Cleaner (ES/EN/PT + Worker), Studio, ML Stud
 // 5. Wiring of Statistical Test Advisor
 check("5. Statistical Test Advisor wired in contraste-hipotesis-apa7 & Studio BioPlot", () => {
   const hyp = read("herramientas/contraste-hipotesis-apa7/index.html");
-  assert(hyp.includes("/shared/bivec-test-advisor.js?v=20261227v294"), "contraste-hipotesis missing advisor script");
+  assert(hyp.includes("/shared/bivec-test-advisor.js?v="), "contraste-hipotesis missing advisor script");
   assert(hyp.includes('id="hypAdvisor"'), "contraste-hipotesis missing #hypAdvisor");
   assert((hyp.match(/advisorSpec:/g) || []).length === 5, "Expected 5 advisorSpec hooks in contraste-hipotesis");
   assert(read("shared/studio/bivec-studio-ui.js").includes("BivecTestAdvisor.recommend"), "Studio BioPlot missing BivecTestAdvisor");

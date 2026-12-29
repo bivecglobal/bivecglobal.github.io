@@ -407,18 +407,14 @@
     if (!rec) return "";
     const L = I18N[String(lang || "es").slice(0, 2).toLowerCase()] || I18N.es;
     const o = opts || {};
-    const iconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;color:#0F766E;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>';
+    const iconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;color:#0F766E;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>';
     const linkHtml = (o.showLink !== false && rec.url)
-      ? ` <a href="${escHtml(rec.url)}" style="color:#142B47;font-weight:700;text-decoration:underline;white-space:nowrap;">${escHtml(L.openCalc)}</a>`
+      ? ` <a href="${escHtml(rec.url)}" style="color:#142B47;font-weight:600;text-decoration:underline;white-space:nowrap;">${escHtml(L.openCalc)}</a>`
       : "";
-    return `<div class="bvc-advisor-pill" role="status" style="margin:0 0 12px;padding:10px 13px;border-radius:11px;border:1px solid #99F6E4;background:#F0FDFA;color:#134E4A;font-size:.82rem;line-height:1.48;display:flex;align-items:flex-start;gap:9px;">
+    return `<div class="bvc-advisor-pill" role="status" style="margin:10px 0 0;padding:8px 11px;border-radius:9px;border:1px solid #E2E8F0;border-left:3px solid #0F766E;background:#F8FAFC;color:#334155;font-size:.79rem;line-height:1.45;display:flex;align-items:flex-start;gap:8px;">
       ${iconSvg}
-      <div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px;">
-          <span style="font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0F766E;">${escHtml(L.badge)} · ${escHtml(rec.familyLabel)}</span>
-          <strong style="color:#0F172A;">Usa ${escHtml(rec.recommendedTest)}</strong>
-        </div>
-        <div>${escHtml(rec.rationale)}${linkHtml}</div>
+      <div style="min-width:0;">
+        <strong style="color:#0F172A;">${escHtml(rec.recommendedTest)}</strong> <span style="color:#64748B;">(${escHtml(rec.familyLabel)})</span> — ${escHtml(rec.rationale)}${linkHtml}
       </div>
     </div>`;
   }
