@@ -74,14 +74,15 @@
     .smr-btn-alt{background:#ece3f3;color:#1a1538 !important}
     .smr-btn-alt:hover{background:#dfd2ec}
 
-    .bvc-ftr-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;margin-bottom:1.6rem}
-    .bvc-ftr-top>div:first-child{flex:1 1 280px;max-width:400px}
-    .bvc-ftr-brand{font-weight:800;font-size:1.1rem;color:#0e2440}
-    .bvc-ftr-desc{margin:.4rem 0 0;color:#475569;font-size:.95rem}
-    .bvc-ftr-cols{display:flex;flex-wrap:wrap;gap:1.6rem 2.6rem}
-    .bvc-ftr-cols h4{margin:0 0 .3rem;font-size:.95rem;color:#0e2440}
-    .bvc-ftr-cols a{display:block;padding:.3rem 0;color:#475569;font-size:.95rem;text-decoration:none}
-    .bvc-ftr-cols a:hover{text-decoration:underline}
+    footer.bvc-ftr{margin-top:0}
+    [data-theme="dark"] .smr-hero{background:linear-gradient(168deg,#0d0b2b,#251b5a 58%,#532959)!important;color:#fdf6ee!important}
+    [data-theme="dark"] .smr-hero h1,[data-theme="dark"] .smr-fig b{color:#fff!important}
+    [data-theme="dark"] .smr-hero p,[data-theme="dark"] .smr-fig span{color:#e6e1f7!important}
+    [data-theme="dark"] .smr-crumb{color:#ffd08a!important}
+    [data-theme="dark"] .smr-btn{background:#ffd08a!important;color:#1a1538!important}
+    [data-theme="dark"] .smr-btn:hover{background:#ffe0ad!important}
+    [data-theme="dark"] .smr-btn-alt{background:#232f48!important;color:#eef3fa!important;border:1px solid #354769!important}
+    [data-theme="dark"] .smr-btn-alt:hover{background:#2e3e5e!important}
     @media(max-width:640px){
       .smr-hero{padding:2rem 0 1.9rem}
       .smr-fig{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -222,38 +223,60 @@
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
   <div class="bvc-ftr-in">
-    <div class="bvc-ftr-top">
-      <div>
-        <div class="bvc-ftr-brand">BIVEC <span>Open Lab</span></div>
-        <p class="bvc-ftr-desc">Psicometría abierta, calculadoras APA 7 y evaluación de seguridad clínica en español. Uso gratuito, código auditable y sin datos personales en los tests.</p>
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
-      <div class="bvc-ftr-cols">
-        <div>
-          <h4>Tests y guías</h4>
-          <a href="/evaluacion/">Catálogo (7 tests)</a>
-          <a href="/big-five/">Big Five (120 ítems)</a>
-          <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-          <a href="/burnout-laboral/">Burnout CBI-19</a>
-        </div>
-        <div>
-          <h4>Herramientas</h4>
-          <a href="/studio/">BIVEC Studio</a>
-          <a href="/herramientas/">27 calculadoras APA 7</a>
-          <a href="/estandar/">Estándar BIVEC-PSY</a>
-          <a href="/developers/">API y MCP</a>
-        </div>
-        <div>
-          <h4>Comunidad</h4>
-          <a href="/voluntariado/">Voluntariado</a>
-          <a href="/colaborar/">Auditar tesis / Excel</a>
-          <a href="/v/">Verificar constancia</a>
-          <a href="/privacidad/">Privacidad</a>
-        </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+        <a href="/riesgo-psicosocial-chile/">Riesgo Psicosocial Chile (CEAL-SM)</a>
+        <a href="/riesgo-psicosocial-espana/">Riesgo Psicosocial España (F-PSICO 4.1)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
+        <a href="/studio/">BIVEC Studio (600 DPI · Tabla 1 · IRaMuTeQ)</a>
+        <a href="/herramientas/limpiar-encuestas-excel/">Limpiar encuestas Google Forms</a>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">27 calculadoras APA 7 gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/accesibilidad/">Accesibilidad (WCAG 2.1 AA)</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">Para programadores (API y código)</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>BIVEC Open Lab · Ciencia abierta en español</span>
-      <span><a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a> · <a href="/accesibilidad/">Accesibilidad</a></span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>
