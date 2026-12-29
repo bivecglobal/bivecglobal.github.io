@@ -1,0 +1,105 @@
+/* BIVEC en el celular. Solo actúa hasta 680 px: en PC no cambia nada. Trabaja junto a bivec-movil.js */
+.bvt-elige,.bvt-mas,.bvm-tabs{display:none}
+@media (max-width:680px){
+/* ---------- nada se sale de la pantalla ---------- */
+.hero-grid>*,main .dev-hero>*,.bvc-ftr-grid>*,main .grid-2>*,main .grid-3>*{min-width:0}
+main img,main video{max-width:100%}
+main h1{overflow-wrap:anywhere;hyphens:auto}
+main p,main li,main h2,main h3,main td,main dd{overflow-wrap:break-word}
+main .crumb,main .bvc-crumb{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:.45rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+main .crumb::-webkit-scrollbar,main .bvc-crumb::-webkit-scrollbar{display:none}
+main .crumb>*,main .bvc-crumb>*{flex:none}
+main .crumb>span:last-child:not(:only-child),main .bvc-crumb>span:last-child:not(:only-child){display:none}
+main .crumb>span:nth-last-child(2):not(:first-child),main .bvc-crumb>span:nth-last-child(2):not(:first-child){display:none}
+
+/* ---------- tablas: cada fila es una ficha ---------- */
+.bvt-w{overflow:visible!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.bvt-w::after{display:none!important}
+.tbl-hint:has(+.bvt-w){display:none!important}
+table.bvt{display:block!important;width:100%!important;min-width:0!important;border:0!important;background:none}
+table.bvt>caption{display:block;border:0;text-align:left;padding:.9rem 1rem .2rem!important;font-size:.9rem;line-height:1.45}
+table.bvt>thead{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+table.bvt>tbody,table.bvt>tfoot{display:block}
+table.bvt tr{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem .9rem;padding:1.05rem 1rem;border:0!important;border-bottom:1px solid #E2E8F0!important}
+table.bvt tbody tr:last-child{border-bottom:0!important}
+table.bvt tr.bvt-x,table.bvt tr[hidden]{display:none!important}
+table.bvt th,table.bvt td{display:block;grid-column:1/-1;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important;position:static!important;box-shadow:none!important;font-size:.95rem!important;line-height:1.5!important}
+table.bvt td[data-l]::before{content:attr(data-l);display:block;margin-bottom:.12rem;font-size:.8rem;font-weight:500;line-height:1.35;color:#5C6878}
+table.bvt .bvt-t{font-size:1.02rem!important;font-weight:650;line-height:1.35!important;color:#0F172A}
+table.bvt .bvt-n{grid-column:1/-1;font-size:.82rem!important;font-weight:600;color:#0F766E}
+table.bvt .bvt-m3{grid-column:span 2}
+table.bvt .bvt-m2{grid-column:span 3}
+table.bvt .bvt-m2,table.bvt .bvt-m3{font-variant-numeric:tabular-nums;font-weight:600}
+table.bvt .bvt-1{display:flex!important;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600}
+table.bvt .bvt-1[data-l]::before{margin:0;font-size:.88rem}
+table.bvt .bvt-p{grid-column:span 2;font-size:.86rem!important}
+table.bvt .bvt-c{border-radius:9px;padding:.5rem .6rem!important}
+table.bvt .bvt-g{margin:-1.05rem -1rem .1rem;padding:.75rem 1rem!important;background:#F4F7FA;font-weight:650}
+table.bvt td:empty{display:none}
+table.bvt td .btn,table.bvt td button,table.bvt td>a.btn{min-height:44px!important}
+/* comparativas: BIVEC siempre a la vista y se elige contra qué */
+table.bvt-cmp .bvt-b,table.bvt-cmp .bvt-o{grid-column:span 3}
+table.bvt-cmp .bvt-b{padding:.65rem .7rem!important;border-radius:10px;background:#EEF6F5}
+table.bvt-cmp .bvt-o{padding:.65rem .7rem!important;border-radius:10px;background:#F4F7FA}
+table.bvt-cmp .bvt-b[data-l]::before{color:#0F766E;font-weight:650}
+table.bvt-cmp .bvt-b,table.bvt-cmp .bvt-o{font-size:.9rem!important}
+table.bvt-cmp .bvt-b{order:2}table.bvt-cmp .bvt-o{order:3}
+table.bvt-cmp .bvt-off{display:none!important}
+.bvt-elige{display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;overflow-x:auto;scrollbar-width:none;padding:2px}
+.bvt-elige::-webkit-scrollbar{display:none}
+.bvt-elige span{flex:none;font-size:.88rem;color:#5C6878}
+.bvt-elige button{flex:none;min-height:44px;padding:0 1rem;border:1px solid #CBD5E1;border-radius:999px;background:#fff;color:#334155;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1;cursor:pointer}
+.bvt-elige button[aria-pressed=true]{background:#142B47;border-color:#142B47;color:#fff}
+.bvt-mas{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:.75rem 0 0;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#142B47;font-family:inherit;font-weight:600;font-size:.92rem;line-height:1;cursor:pointer}
+/* tablas que ya caben */
+table.bvt-ok{width:100%!important;min-width:0!important}
+table.bvt-ok th,table.bvt-ok td{white-space:normal!important;min-width:0!important;padding:.65rem .55rem!important}
+/* tablas de resultados (APA, matrices): siguen siendo tabla y la primera columna queda fija */
+.bvt-fija{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.bvt-fija table{min-width:0!important}
+.bvt-fija table th,.bvt-fija table td{padding:.55rem .5rem!important;min-width:0!important}
+.bvt-fija table tr>:first-child:not([colspan]),.st-tbl-wrap table tr>:first-child:not([colspan]),.ml-table-wrap table tr>:first-child:not([colspan]){position:sticky;left:0;z-index:2;max-width:46vw;background:#fff}
+.bvt-fija table thead tr>:first-child{background:#F8FAFC}
+
+/* ---------- barra de navegación abajo ---------- */
+.bvm-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFFFFF;border-top:1px solid #E2E8F0;padding:0 4px env(safe-area-inset-bottom,0px);transition:transform .22s ease}
+.bvm-tabs a,.bvm-tabs button{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#5C6878;font-family:inherit;font-weight:500;font-size:.72rem;line-height:1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bvm-tabs [aria-current]{color:#142B47;font-weight:700}
+.bvm-tabs svg{width:23px;height:23px}
+.bvm-tabs [aria-current] svg{stroke-width:2.3}
+html.bvm-con body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+html.bvm-con.bvm-baja .bvm-tabs{transform:translateY(105%)}
+html.bvm-con #bvcCmdkTrigger,html.bvm-con #navAccountBtn{display:none!important}
+html.bvm-con .bvc-actions .bvc-tema,html.bvm-con .bvc-actions .bvc-menu-btn{border:0!important;background:none!important;width:44px;height:44px}
+/* el botón principal de la guía aparece al leer; al subir vuelve la navegación */
+html.bvm-con .mob-sticky{transition:transform .22s ease}
+html.bvm-con:not(.bvm-baja) .mob-sticky{transform:translateY(130%)}
+html.bvm-con .bivec-top-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+html.bvm-con.bvm-baja .bivec-top-btn{opacity:0!important;pointer-events:none!important}
+/* la cabecera se aparta al bajar */
+html.bvm-con header.bvc-hdr{transition:transform .22s ease}
+html.bvm-con.bvm-baja header.bvc-hdr{transform:translateY(-101%)}
+html.bvm-con #bvcMobCompass{transition:opacity .18s ease,transform .22s ease}
+html.bvm-con.bvm-baja #bvcMobCompass.is-vis{transform:translateY(-52px)}
+html.bvm-con .toast-pill,html.bvm-con .cat-toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+body.quiz-mode .bvm-tabs,html.bvm-teclado .bvm-tabs,html.bvm-teclado .mob-sticky{display:none!important}
+
+/* ---------- pie: secciones que se abren ---------- */
+.bvc-ftr-grid{display:block!important}
+.bvc-ftr-col{border-top:1px solid #E2E8F0}
+.bvc-ftr-col .bvc-ftr-h{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin:0!important;font-size:.95rem!important;font-weight:600;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
+.bvc-ftr-col .bvc-ftr-h::after{content:"";width:8px;height:8px;margin-right:6px;border-right:2px solid #5C6878;border-bottom:2px solid #5C6878;transform:rotate(45deg);transition:transform .2s}
+.bvc-ftr-col.abre .bvc-ftr-h::after{transform:rotate(-135deg)}
+html.bvm-js .bvc-ftr-col:not(.abre) a{display:none!important}
+.bvc-ftr-col a{display:flex!important;align-items:center;min-height:44px;font-size:.95rem!important}
+.bvc-ftr-col.abre{padding-bottom:.6rem}
+.bvc-ftr-about{margin-bottom:1.4rem}
+
+/* ---------- comodidad de lectura y de toque ---------- */
+main .std-bar .std-lbl,main .std-lbl{font-size:.8rem!important}
+main .inst-card{padding:1.15rem 1rem!important}
+main .inst-card .ev-fila{padding:0!important}
+main select,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main textarea{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.bvm-tabs,header.bvc-hdr,.mob-sticky,#bvcMobCompass{transition:none!important}}
+@media print{.bvm-tabs,.bvt-mas,.bvt-elige{display:none!important}table.bvt tr.bvt-x{display:table-row!important}}
