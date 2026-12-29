@@ -775,3 +775,21 @@ main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!importan
   #bvcMobCompass, #bvcMobCompassBg, #bvcMobCompassSheet { display: none !important; }
 }
 
+
+/* BIVEC v358 — Identidad visual unica de botones (10px PC / 12px movil; filtros en capsula 999px) */
+:root {
+  --bvc-btn-r: 10px;
+  --bvc-btn-r-mob: 12px;
+  --bvc-soft-btn: #EEF3F8;
+  --bvc-soft-bd: #D7E2EE;
+}
+.bvc-app-bridge-cta { border-radius: var(--bvc-btn-r); min-height: 42px; font-weight: 600; }
+@media (max-width: 680px) {
+  .bvc-app-bridge-cta,
+  main a.btn,
+  main button.btn,
+  main .btn-primary,
+  main .btn-soft,
+  main .btn-outline { border-radius: var(--bvc-btn-r-mob); font-weight: 600; }
+  main .btn-sm { border-radius: 10px; }
+}

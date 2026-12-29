@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261229v357" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261229v358" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261228p0" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -110,7 +110,7 @@
     .pick-row-title { font-size:0.86rem; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pick-row-sub { font-size:0.75rem; color:var(--muted); margin-top:0.12rem; display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; }
     .eval-card-acts { display:flex; align-items:center; gap:0.45rem; padding-top:0.58rem; border-top:1px solid #f1f5f9; }
-    .eval-card-acts .btn { flex:1; min-height:38px; font-size:0.82rem; border-radius:9px; }
+    .eval-card-acts .btn { flex:1; min-height:40px; font-size:0.82rem; border-radius:10px; }
     .eval-card-acts .more-btn { flex:0 0 38px; width:38px; min-height:38px; border-color:transparent; background:transparent; color:var(--muted); }
     .eval-card-acts .more-btn:hover { background:var(--subtle); color:var(--ink); }
     .mob-folder-rail { display:none; gap:0.4rem; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0.15rem 0 0.7rem; margin:0 0 0.25rem; scrollbar-width:none; }
@@ -164,9 +164,10 @@
     a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline:none; }
     .btn, .f-chip, .pill-sm, .mob-nav-btn, .mob-ws-pill, .sheet-btn, .mob-fab { transition:transform 0.1s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
     .btn:active:not(:disabled), .f-chip:active, .pill-sm:active, .mob-ws-pill:active, .mob-fab:active { transform:scale(0.975); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:40px; padding:0 1.05rem; border-radius:8px; font-size:0.85rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:42px; padding:0 1.1rem; border-radius:10px; font-size:0.86rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; }
     .btn:disabled { opacity:0.55; cursor:not-allowed; }
-    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(20,43,71,0.14); font-weight:600; }
+    .btn-soft { background:#EEF3F8; color:var(--accent); border-color:#D7E2EE; font-weight:600; }
+    @media (max-width:680px) { .btn { min-height:46px; border-radius:12px; } .btn-sm { min-height:40px; border-radius:10px; } }
     .btn-ghost { background:#fff; color:#334155; border-color:rgba(15,23,42,0.12); }
     .btn-sm { min-height:34px; padding:0 0.78rem; font-size:0.8rem; }
     .btn-full { width:100%; }

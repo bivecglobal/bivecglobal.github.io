@@ -183,8 +183,8 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
-      height: 44px; padding: 0 1.2rem; border-radius: 9px;
-      font-size: 0.88rem; font-weight: 500;
+      height: 44px; padding: 0 1.2rem; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600;
       border: 1px solid var(--accent); background: var(--accent); color: #ffffff !important;
       cursor: pointer; font-family: inherit; white-space: nowrap;
       transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
@@ -192,7 +192,7 @@
     .btn svg { flex-shrink: 0; }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-soft { background: #EDF3FA; color: var(--accent) !important; border-color: rgba(20, 43, 71, 0.14); font-weight: 600; }
+    .btn-soft { background: #EEF3F8; color: var(--accent) !important; border-color: rgba(20, 43, 71, 0.14); font-weight: 600; }
     .btn-ghost { background: #FFFFFF; color: #334155 !important; border-color: rgba(15, 23, 42, 0.14); }
     .btn-teal { background: var(--ok) !important; border-color: var(--ok) !important; color: #fff !important; font-weight: 600; }
     .btn-sm { height: 36px; padding: 0 0.88rem; font-size: 0.82rem; }

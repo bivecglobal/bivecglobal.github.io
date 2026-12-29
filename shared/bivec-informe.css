@@ -23,8 +23,8 @@
 .inf-reg i{height:8px;display:block}.inf-reg i:first-child{border-radius:9px 0 0 9px}.inf-reg i:nth-child(3){border-radius:0 9px 9px 0}
 .inf-reg u{position:absolute;top:2px;bottom:2px;border-left:1.5px dashed #475569}
 .inf-reg b{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#142B47;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3)}
-.inf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:#eef2f6;padding:.24rem;border-radius:10px;margin:0 0 1rem}
-.inf-tabs button{min-height:44px;border:0;border-radius:8px;background:transparent;color:#475569;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.inf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:#EEF3F8;padding:3px;border-radius:12px;margin:0 0 1rem}
+.inf-tabs button{min-height:42px;border:0;border-radius:9px;background:transparent;color:#475569;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
 .inf-tabs button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.09)}
 @media screen{[data-vt].inf-no{display:none!important}}
 @media print{.inf-tabs{display:none!important}}

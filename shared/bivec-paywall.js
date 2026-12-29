@@ -35,8 +35,8 @@
       .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:40px;height:40px;margin:-6px -6px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;}
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
       .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#0F172A;margin:0 0 .25rem;}
-      .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .7rem;}
-      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.32rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
+      .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;background:#EEF3F8;padding:3px;border-radius:12px;margin:0 0 .75rem;}
+      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:9px;min-height:38px;padding:.34rem .5rem;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
       .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
       .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
       .bpw-tab.active small{color:#0F766E;font-weight:600;}
@@ -50,12 +50,13 @@
       .bpw-list{list-style:none;margin:0 0 .85rem;padding:0;display:flex;flex-direction:column;gap:.42rem;}
       .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;line-height:1.38;color:#1E293B;}
       .bpw-list li svg{color:#0F766E;flex-shrink:0;margin-top:2px;}
-      .bpw-btn{width:100%;min-height:42px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
-      .bpw-btn-primary{background:#142B47;color:#fff;}
-      .bpw-btn-primary:hover{background:#0F2138;}
+      .bpw-btn{width:100%;min-height:44px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
+      .bpw-btn-primary{background:#142B47;border-color:#142B47;color:#fff;}
+      .bpw-btn-primary:hover{background:#0D1E33;border-color:#0D1E33;}
       .bpw-btn-primary:disabled{opacity:.6;cursor:wait;}
-      .bpw-btn-ghost{background:#fff;color:#142B47;border-color:#CBD5E1;margin-top:.45rem;}
-      .bpw-btn-ghost:hover{background:#F8FAFC;border-color:#94A3B8;}
+      .bpw-btn-ghost{background:#EEF3F8;color:#142B47;border-color:#D7E2EE;margin-top:.45rem;}
+      .bpw-btn-ghost:hover{background:#E2EBF4;border-color:#B8C8DC;}
+      @media(max-width:680px){.bpw-btn{min-height:48px;border-radius:12px;font-size:.93rem;}}
       .bpw-switch{margin-top:.55rem;text-align:center;font-size:.77rem;color:#475569;}
       .bpw-link{background:none;border:none;padding:0;color:#142B47;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
       .bpw-trust{margin-top:.5rem;text-align:center;font-size:.72rem;color:#64748B;line-height:1.38;}
@@ -1377,7 +1378,7 @@
     if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
     _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = "/shared/bivec-auth.js?v=20261229v357";
+      s.src = "/shared/bivec-auth.js?v=20261229v358";
       s.async = true;
       s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
       s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };

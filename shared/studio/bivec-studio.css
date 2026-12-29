@@ -85,7 +85,7 @@
 
 .st-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .36rem;
-  min-height: 36px; padding: .36rem .78rem; border-radius: 9px;
+  min-height: 38px; padding: .38rem .85rem; border-radius: 10px;
   border: 1px solid var(--st-line-2); background: #fff; color: var(--st-ink);
   font: 600 .8rem/1.25 inherit; cursor: pointer; transition: all .13s;
   white-space: nowrap; max-width: 100%; box-sizing: border-box;
@@ -563,7 +563,7 @@
   .bvc-st-bar-left { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: .38rem; }
   .bvc-st-bar-right { width: 100%; display: flex; flex-wrap: nowrap; align-items: center; gap: .38rem; }
   #stDatasetSel { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; }
-  .st-btn { white-space: normal; text-align: center; height: auto; padding: .38rem .62rem; }
+  .st-btn { white-space: normal; text-align: center; height: auto; min-height: 44px; border-radius: 12px; padding: .45rem .75rem; }
   .st-tabs { gap: .2rem; justify-content: flex-start; margin-bottom: .55rem; }
   .st-tab { padding: .36rem .58rem; min-height: 38px; font-size: 0.8rem; flex: 0 0 auto; white-space: nowrap; }
   .st-takeaway { padding: .46rem .65rem; margin-bottom: .5rem; }
