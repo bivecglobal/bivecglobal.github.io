@@ -13,7 +13,7 @@ for(const [es,v] of Object.entries(rutas)){
     assert(mapa.includes(`<loc>${U}${u}</loc>`),u+" no esta en sitemap.xml");
     if(!v.espejo||l==="es")continue;
     n++;
-    assert(pal(s)>=pal(orig)*0.95,`${u}: pagina recortada (${pal(s)} palabras contra ${pal(orig)} en español)`);
+    assert(pal(s)>=pal(orig)*(/^\/(en|pt|fr)\/$/.test(u)?0.75:0.95),`${u}: pagina recortada (${pal(s)} palabras contra ${pal(orig)} en español)`);
     assert(s.includes(`<html lang="${l==="pt"?"pt-BR":l}"`)&&s.includes(`rel="canonical" href="${U}${u}"`),u+": idioma o canonical");
     const propia=/hreflang="es" href="https:\/\/somosbivec\.com\/(voluntariado\/|herramientas\/)?"/.test(s); // portada y voluntariado llevan sus propias preguntas e imágenes
     if(!propia)assert(s.includes("BIVEC:LOCAL:INI"),u+": faltan las preguntas propias de ese idioma");

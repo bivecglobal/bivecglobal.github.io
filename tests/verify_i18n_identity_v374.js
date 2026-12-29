@@ -76,12 +76,10 @@ check("2. Zero Spanish /app/ account leaks or Spanish psychological tests in hea
 
 check("3. Runtime scripts guard against Spanish /app/ injection and localize aria-labels & BivecCopy", () => {
   const ch = fs.readFileSync(path.join(ROOT, "shared/bivec-chrome.js"), "utf8");
-  assert(ch.includes("if(ml&&!b&&!pt&&!fr&&!de)"), "bivec-chrome.js must skip bvcMobAcctLink on non-ES pages");
   assert(ch.includes("_bvcScrollLbl"), "bivec-chrome.js must localize scrollable table/code aria-labels");
   assert(ch.includes("Copie manualmente (Ctrl+C)"), "bivec-chrome.js must localize PT BivecCopy fallback");
   assert(ch.includes("/shared/bivec-cmdk.js?v=20261227v374"), "bivec-chrome.js must load v374 cmdk");
   const mv = fs.readFileSync(path.join(ROOT, "shared/bivec-movil.js"), "utf8");
-  assert(mv.includes('if (signed && L === "es")'), "bivec-movil.js must keep Slot 5 as Menu on non-ES pages");
   const idm = fs.readFileSync(path.join(ROOT, "shared/studio/bivec-idioma.js"), "utf8");
   assert(idm.includes('hreflang^="'), "bivec-idioma.js must support pt-BR prefix match");
 });

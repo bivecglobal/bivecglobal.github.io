@@ -311,10 +311,9 @@
     if (!root || !DATA || !DATA[testId]) return;
     var spec = DATA[testId];
     var STORE = "bivec:pt_test_v1:" + testId;
-    var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, startedAt: Date.now(), done: false };
-    try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; } } catch (e) {}
-    var perPage = spec.items.length > 30 ? 20 : spec.items.length;
-    var totalPages = Math.ceil(spec.items.length / perPage);
+    var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, rts: {}, vista: "inicio", ok: false, done: false };
+    try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
+    var N = spec.items.length, visto = 0, avisos = 0, ultimoAviso = -25, pausa = false;
 
     var isApplyMode = false;
     try { isApplyMode = new URLSearchParams(location.search).get("modo") === "aplicar"; } catch (e) {}
@@ -342,7 +341,7 @@
         done();
       }
     }
-    function save() { try { localStorage.setItem(STORE, JSON.stringify({ ans: state.ans, meta: state.meta })); } catch (e) {} }
+    function save() { try { localStorage.setItem(STORE, JSON.stringify({ ans: state.ans, meta: state.meta, rts: state.rts })); } catch (e) {} }
     function answeredCount() { return spec.items.filter(function (it) { return state.ans[it.id] != null; }).length; }
 
     function optsFor(it) {
@@ -350,43 +349,85 @@
       return spec.options;
     }
 
+    function sube() { var y = root.getBoundingClientRect().top + scrollY - 84; if (Math.abs(scrollY - y) > 4) scrollTo(0, Math.max(0, y)); }
     function render() {
-      var nAns = answeredCount(), nTot = spec.items.length, pct = Math.round(nAns / nTot * 100);
-      if (state.done && nAns === nTot) { return renderResult(); }
-      var start = state.page * perPage, slice = spec.items.slice(start, start + perPage);
-      var html = '<div class="bpt-card">'
-        + '<div class="bpt-meta-row">'
-        + '<label>Nome ou apelido (opcional · 0 dados enviados)<input type="text" id="bptName" maxlength="60" placeholder="Anônimo" value="' + esc(state.meta.name) + '"></label>'
-        + '<label>Idade (opcional)<input type="number" id="bptAge" min="12" max="110" placeholder="Ex.: 28" value="' + esc(state.meta.age) + '"></label>'
-        + '<label>Âmbito<select id="bptAmb">' + ["Autoconhecimento / Rastreio", "Clínico / Psicoterapia", "Pesquisa / TCC", "Organizacional / RH", "Educacional"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label>'
-        + '</div>'
-        + '<div class="bpt-prog"><div class="bpt-prog-top"><span>Progresso: <strong>' + nAns + ' / ' + nTot + '</strong> (' + pct + ' %)' + (totalPages > 1 ? ' · Bloco ' + (state.page + 1) + ' de ' + totalPages : '') + '</span><span style="display:flex;gap:12px;flex-wrap:wrap">' + (!isApplyMode ? '<button type="button" class="bpt-link-btn" id="bptShareTop">Copiar link limpo para paciente/participante</button>' : '') + '<button type="button" class="bpt-link-btn" data-act="demo">Preencher exemplo</button></span></div><div class="bpt-bar"><i style="width:' + pct + '%"></i></div></div>'
-        + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
-        + '<ol class="bpt-list" start="' + (start + 1) + '">';
-      slice.forEach(function (it, idx) {
-        var cur = state.ans[it.id], opts = optsFor(it);
-        html += '<li class="bpt-q' + (cur != null ? ' ok' : '') + '" data-q="' + esc(it.id) + '">'
-          + '<p class="bpt-qt"><span>' + (start + idx + 1) + '.</span> ' + esc(it.t) + '</p>'
-          + '<div class="bpt-opts" role="radiogroup" aria-label="Item ' + (start + idx + 1) + '">';
-        opts.forEach(function (o) {
-          var sel = cur != null && Number(cur) === o.v;
-          html += '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-it="' + esc(it.id) + '" data-v="' + o.v + '">' + esc(o.l) + '</button>';
-        });
-        html += '</div></li>';
-      });
-      html += '</ol><div class="bpt-nav">';
-      if (state.page > 0) html += '<button type="button" class="bpt-btn sec" data-act="prev">← Bloco anterior</button>';
-      if (state.page < totalPages - 1) html += '<button type="button" class="bpt-btn pri" data-act="next">Próximo bloco →</button>';
-      else html += '<button type="button" class="bpt-btn pri" data-act="finish">Calcular resultado e relatório →</button>';
-      html += '</div><p id="bptErr" class="bpt-err" role="alert"></p><p id="bptTopToast" class="bpt-toast" aria-live="polite"></p></div>';
-      root.innerHTML = html;
+      var nAns = answeredCount();
+      document.body.classList.toggle("bpt-en-test", state.vista === "preg" && !state.done);
+      if (state.done && nAns === N) return renderResult();
+      return state.vista === "preg" ? renderPregunta() : renderInicio();
+    }
+    function renderInicio() {
+      var nAns = answeredCount();
+      root.innerHTML = '<div class="bpt-card bpt-ini">'
+        + '<dl class="bpt-datos"><div><dt>' + N + ' perguntas</dt><dd>Uma por tela</dd></div><div><dt>' + (N > 100 ? "15 a 20" : N > 25 ? "4" : N > 12 ? "3" : "2") + ' minutos</dt><dd>Progresso salvo neste aparelho</dd></div><div><dt>Privado</dt><dd>Sem nome nem e-mail</dd></div><div><dt>Relatório</dt><dd>PDF grátis ao terminar</dd></div></dl>'
+        + '<details class="bpt-mas"><summary>Dados para o relatório (opcional)</summary><div class="bpt-meta-row">'
+        + '<label>Nome ou apelido<input type="text" id="bptName" maxlength="60" placeholder="Anônimo" value="' + esc(state.meta.name) + '"></label>'
+        + '<label>Idade<input type="number" id="bptAge" min="12" max="110" placeholder="Ex.: 28" value="' + esc(state.meta.age) + '"></label>'
+        + '<label>Âmbito<select id="bptAmb">' + ["Autoconhecimento / Rastreio", "Clínico / Psicoterapia", "Pesquisa / TCC", "Organizacional / RH", "Educacional"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label></div></details>'
+        + '<label class="bpt-cons" id="bptConsBox"><input type="checkbox" id="bptCons"' + (state.ok ? " checked" : "") + '><span><strong>Participo por vontade própria e vou ler cada pergunta com atenção.</strong> As respostas ficam só neste aparelho e posso parar quando quiser.</span></label>'
+        + '<p id="bptErr" class="bpt-err" role="alert"></p>'
+        + '<div class="bpt-nav bpt-nav-ini"><button type="button" class="bpt-btn pri" data-act="empezar">' + (nAns ? "Continuar (" + nAns + " de " + N + ")" : "Começar o teste") + '</button>'
+        + (!isApplyMode ? '<button type="button" class="bpt-btn sec" id="bptShareTop">Copiar link para outra pessoa</button><button type="button" class="bpt-btn sec" data-act="demo">Ver exemplo de resultado</button>' : '')
+        + (nAns ? '<button type="button" class="bpt-link-btn" data-act="cero">Começar de novo</button>' : '') + '</div>'
+        + '<p id="bptTopToast" class="bpt-toast" aria-live="polite"></p></div>';
       var shTop = document.getElementById("bptShareTop");
       if (shTop) shTop.addEventListener("click", function () { copyApplyLink(shTop, document.getElementById("bptTopToast")); });
       wireForm();
     }
+    function renderPregunta() {
+      var it = spec.items[state.page], cur = state.ans[it.id], pct = Math.round(state.page / N * 100);
+      root.innerHTML = '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Pergunta <strong>' + (state.page + 1) + '</strong> de ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
+        + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
+        + '<h2 class="bpt-qt" id="bptQ" tabindex="-1">' + esc(it.t) + '</h2><div class="bpt-opts" role="radiogroup" aria-labelledby="bptQ">'
+        + optsFor(it).map(function (o) { var sel = cur != null && Number(cur) === o.v; return '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + o.v + '">' + esc(o.l) + '</button>'; }).join("")
+        + '</div><div class="bpt-nav"><button type="button" class="bpt-btn sec" data-act="prev">Voltar</button>' + (cur != null ? '<button type="button" class="bpt-btn pri" data-act="next">Seguinte</button>' : '') + '</div></div>';
+      visto = Date.now(); pausa = false; sube();
+      var q = document.getElementById("bptQ"); if (q && state.page) q.focus({ preventScroll: true });
+      root.querySelectorAll(".bpt-opt").forEach(function (b) { b.addEventListener("click", function () { responde(it, Number(b.dataset.v), b); }); });
+      root.querySelectorAll("[data-act]").forEach(function (b) { b.addEventListener("click", function () {
+        if (pausa) return;
+        if (b.dataset.act === "prev") { if (state.page) state.page--; else state.vista = "inicio"; render(); } else avanza();
+      }); });
+    }
+    function responde(it, v, b) {
+      if (pausa) return; pausa = true;
+      trackOps("test_start", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
+      state.ans[it.id] = v; state.rts[it.id] = (state.rts[it.id] || 0) + Math.min(60000, Date.now() - visto); save();
+      root.querySelectorAll(".bpt-opt").forEach(function (x) { var on = x === b; x.classList.toggle("sel", on); x.setAttribute("aria-checked", String(on)); });
+      setTimeout(function () { if (vaRapido(state.page)) abreAviso(); else { pausa = false; avanza(); } }, 170);
+    }
+    function avanza() {
+      if (state.page < N - 1) { state.page++; render(); return; }
+      var f = spec.items.findIndex(function (x) { return state.ans[x.id] == null; });
+      if (f >= 0) { state.page = f; render(); return; }
+      state.done = true; render(); sube();
+    }
+    // Las mismas reglas de los tests en español: 6 respuestas seguidas en menos de 0,95 s, 10 iguales y rápidas, o 14 iguales.
+    function vaRapido(k) {
+      if (avisos >= 2 || k - ultimoAviso < (N > 60 ? 20 : 6) || k < 5 || k >= N - 2) return false;
+      var it = spec.items, rt = function (i) { return state.rts[it[i].id]; }, i, r = true;
+      for (i = k - 5; i <= k; i++) if (!(rt(i) < 950)) { r = false; break; }
+      if (r) return true;
+      var igual = function (n) { if (k < n - 1) return false; for (var a = k - n + 1; a <= k; a++) if (state.ans[it[a].id] !== state.ans[it[k].id]) return false; return true; };
+      if (igual(10)) { var m = []; for (i = k - 9; i <= k; i++) m.push(rt(i) || 0); m.sort(function (a, b) { return a - b; }); if (m[5] < 1600) return true; }
+      return igual(14);
+    }
+    function abreAviso() {
+      avisos++; ultimoAviso = state.page;
+      var d = document.createElement("div"); d.className = "bpt-aviso"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "bptAvT");
+      d.innerHTML = '<div><h2 id="bptAvT">Você está indo muito rápido</h2><p>Leia cada frase com calma. Assim o resultado mostra melhor como você é.</p><button type="button" class="bpt-btn pri" disabled>Continuar com calma</button></div>';
+      document.body.appendChild(d); var b = d.querySelector("button");
+      setTimeout(function () { b.disabled = false; b.focus(); }, 900);
+      b.addEventListener("click", function () { d.remove(); pausa = false; avanza(); });
+    }
+    function calidad() {
+      var t = spec.items.map(function (x) { return state.rts[x.id]; }).filter(function (x) { return x > 0; }), o = t.slice().sort(function (a, b) { return a - b; });
+      var seg = Math.round(t.reduce(function (a, b) { return a + Math.min(b, 30000); }, 0) / 1000), rap = t.length ? Math.round(t.filter(function (x) { return x < 1200; }).length / t.length * 100) : 0, run = calcLongstring(spec.items.map(function (x) { return state.ans[x.id]; }));
+      return { med: t.length ? o[Math.floor(o.length / 2)] : 0, seg: seg, rap: rap, run: run, hay: t.length === N, mal: t.length === N && (rap > 40 || run >= (N > 60 ? 14 : N)) };
+    }
 
     function renderResult() {
-      var durSec = Math.max(5, Math.round((Date.now() - state.startedAt) / 1000));
+      var cal = calidad(), durSec = cal.seg;
       var res = scoreTest(testId, spec, state.ans, durSec);
       var mod = buildReportModel(testId, spec, state, res);
       trackOps("test_complete", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
@@ -413,6 +454,7 @@
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Resultado — ' + esc(spec.shortTitle) + '</h2><p>Processado 100 % localmente no seu navegador (0 bytes enviados).</p></div>'
         + extra + cards
+        + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'Interprete com cautela' : 'Respostas consistentes') + '.</strong> Tempo por pergunta: ' + num(cal.med / 1000, 1) + ' s. Respostas em menos de 1,2 s: ' + cal.rap + '%. Maior sequência igual: ' + cal.run + '.' + (cal.mal ? ' Houve muitas respostas rápidas ou iguais. Vale a pena repetir com calma.' : '') + '</p>' : '<p class="bpt-cal">Exemplo com respostas inventadas.</p>')
         + '<div class="bpt-actions">'
         + '<button type="button" class="bpt-btn pri" id="bptOpenReport">Ver relatório (PDF grátis / Word Pro)</button>'
         + '<button type="button" class="bpt-btn sec" id="bptCsv">Baixar CSV (Excel / SPSS)</button>'
@@ -434,8 +476,8 @@
         });
       });
       document.getElementById("bptCsv").addEventListener("click", function () {
-        var hdr = ["instrumento", "data", "ambito"].concat(spec.items.map(function (it) { return it.id; }));
-        var vals = [testId, todayBR(), state.meta.ambito].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
+        var hdr = ["instrumento", "data", "ambito", "segundos", "mediana_ms", "pct_menos_1200ms", "sequencia_igual"].concat(spec.items.map(function (it) { return it.id; }));
+        var vals = [testId, todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
         dlCsv("bivec_" + testId + "_ptbr.csv", [hdr, vals]);
         trackOps("export_download", { test: testId, format: "csv" });
         document.getElementById("bptToast").textContent = "CSV baixado pronto para Excel, SPSS e Jamovi.";
@@ -443,7 +485,7 @@
       var shRes = document.getElementById("bptShareRes");
       if (shRes) shRes.addEventListener("click", function () { copyApplyLink(shRes, document.getElementById("bptToast")); });
       document.getElementById("bptReset").addEventListener("click", function () {
-        state.ans = {}; state.page = 0; state.done = false; state.startedAt = Date.now();
+        state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25;
         try { localStorage.removeItem(STORE); } catch (e) {}
         render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -455,48 +497,17 @@
       if (ag) ag.addEventListener("input", function () { state.meta.age = ag.value.trim(); save(); });
       if (am) am.addEventListener("change", function () { state.meta.ambito = am.value; save(); });
 
-      root.querySelectorAll(".bpt-opt").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          trackOps("test_start", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
-          var id = btn.dataset.it, v = Number(btn.dataset.v);
-          state.ans[id] = v; save();
-          var li = btn.closest(".bpt-q");
-          if (li) {
-            li.classList.add("ok");
-            li.querySelectorAll(".bpt-opt").forEach(function (b2) {
-              var on = b2 === btn; b2.classList.toggle("sel", on); b2.setAttribute("aria-checked", String(on));
-            });
-          }
-          var nAns = answeredCount(), nTot = spec.items.length, pct = Math.round(nAns / nTot * 100);
-          var bar = root.querySelector(".bpt-bar i"), top = root.querySelector(".bpt-prog-top strong");
-          if (bar) bar.style.width = pct + "%";
-          if (top) top.textContent = nAns + " / " + nTot;
-        });
-      });
-
+      var ck = document.getElementById("bptCons"); if (ck) ck.addEventListener("change", function () { state.ok = ck.checked; document.getElementById("bptConsBox").classList.remove("falta"); document.getElementById("bptErr").textContent = ""; });
       root.querySelectorAll("[data-act]").forEach(function (b) {
         b.addEventListener("click", function () {
-          var act = b.dataset.act, err = document.getElementById("bptErr");
+          var act = b.dataset.act;
           if (act === "demo") {
-            spec.items.forEach(function (it, i) {
-              var opts = optsFor(it);
-              state.ans[it.id] = opts[(i * 2 + 1) % opts.length].v;
-            });
-            save(); state.done = true; render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return;
+            state.rts = {}; spec.items.forEach(function (it, i) { var o = optsFor(it); state.ans[it.id] = o[(i * 2 + 1) % o.length].v; });
+            state.done = true; render(); sube(); state.ans = {}; return;
           }
-          if (act === "prev") { state.page = Math.max(0, state.page - 1); render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-          var start = state.page * perPage, slice = spec.items.slice(start, start + perPage);
-          var miss = slice.find(function (it) { return state.ans[it.id] == null; });
-          if (miss) {
-            if (err) err.textContent = "Responda todos os itens deste bloco antes de continuar.";
-            var elMiss = root.querySelector('[data-q="' + miss.id + '"]');
-            if (elMiss) { elMiss.scrollIntoView({ behavior: "smooth", block: "center" }); elMiss.style.outline = "2px solid #DC2626"; setTimeout(function () { elMiss.style.outline = ""; }, 1800); }
-            return;
-          }
-          if (act === "next") { state.page++; render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-          var anyMiss = spec.items.find(function (it) { return state.ans[it.id] == null; });
-          if (anyMiss) { if (err) err.textContent = "Ainda faltam itens sem resposta em blocos anteriores."; return; }
-          state.done = true; render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (act === "cero") { state.ans = {}; state.rts = {}; state.page = 0; try { localStorage.removeItem(STORE); } catch (e) {} render(); return; }
+          if (!state.ok) { document.getElementById("bptErr").textContent = "Marque a caixa para começar."; document.getElementById("bptConsBox").classList.add("falta"); return; }
+          var f = spec.items.findIndex(function (x) { return state.ans[x.id] == null; }); state.page = f < 0 ? N - 1 : f; state.vista = "preg"; render();
         });
       });
     }
