@@ -203,7 +203,7 @@
         <div class="field">
           <label for="inConf">Nível de confiança <button type="button" class="bvc-q-btn" aria-label="Qual nível de confiança escolher?" data-bvc-tip="95% (Z = 1,96) é o padrão quase universal em TCCs, pesquisas e artigos científicos. Só suba para 99% em estudos médicos de alta precisão.">?</button></label>
           <select id="inConf" onchange="recalc()">
-            <option value="1.645|90">90 % (Z = 1,645)</option>
+            <option value="1.645|90">90% (Z = 1,645)</option>
             <option value="1.96|95" selected>95% (Padrão universitário)</option>
             <option value="2.576|99">99% (Alta precisão)</option>
           </select>
@@ -223,8 +223,8 @@
           <label for="inP">Proporção esperada (p) <button type="button" class="bvc-q-btn" aria-label="Por que se deixa em 50% (0,50)?" data-bvc-tip="Se não há um estudo anterior que diga a porcentagem exata, 50% é o valor mais conservador: garante amostra suficiente em qualquer cenário.">?</button></label>
           <select id="inP" onchange="recalc()">
             <option value="0.5" selected>50% (Padrão mais seguro)</option>
-            <option value="0.3">30 % (p = 0,30)</option>
-            <option value="0.2">20 % (p = 0,20)</option>
+            <option value="0.3">30% (p = 0,30)</option>
+            <option value="0.2">20% (p = 0,20)</option>
           </select>
         </div>
       </details>
@@ -420,8 +420,8 @@ function recalc() {
   var bridge = document.getElementById("bivecBridge");
   bridge.innerHTML = "<strong>Próximo passo para a sua amostra de n = " + nFinal.toLocaleString("pt-BR") + " pessoas (qualquer curso ou pesquisa)</strong>"
     + "Gere em 30 segundos o seu termo de consentimento ou valide as perguntas do seu questionário com juízes especialistas."
-    + "<br><a href=\"/herramientas/consentimiento-informado-tesis/\">Gerar termo de consentimento (Word/PDF, em espanhol) →</a> · <a href=\"/herramientas/v-de-aiken/\">Validar questionário com V de Aiken →</a>"
-    + "<span style=\"display:block;margin-top:0.45rem;font-size:0.77rem;color:#475569;font-weight:400;\">Seu estudo avalia personalidade Big Five, depressão/ansiedade (PHQ-9/GAD-7), orientação profissional, burnout ou autoestima? Você também pode usar nossos <a href=\"/evaluacion/\" style=\"margin-top:0;font-weight:600;\">7 instrumentos abertos gratuitos</a>.</span>";
+    + "<br><a href=\"/herramientas/consentimiento-informado-tesis/\">Gerar termo de consentimento (Word/PDF, em espanhol) →</a> · <a href=\"/pt/ferramentas/v-de-aiken/\">Validar questionário com V de Aiken →</a>"
+    + "<span style=\"display:block;margin-top:0.45rem;font-size:0.77rem;color:#475569;font-weight:400;\">Seu estudo avalia personalidade Big Five, depressão/ansiedade (PHQ-9/GAD-7), orientação profissional, burnout ou autoestima? Você também pode usar nossos <a href=\"/pt/avaliacao/\" style=\"margin-top:0;font-weight:600;\">7 instrumentos abertos gratuitos</a>.</span>";
 }
 function copyApa(btn) {
   var txt = document.getElementById("apaOut").textContent;

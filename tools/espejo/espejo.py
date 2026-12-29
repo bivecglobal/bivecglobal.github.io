@@ -160,6 +160,8 @@ def numeros(s, l):
     return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
 LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
 def codigo_pagina(s, l):
+    s = re.sub(r'href=\\"(/[^"\\]*)\\"', lambda m: 'href=\\"' + ruta(m.group(1), l) + '\\"', s)
+    if l != 'fr': s = re.sub(r'(<option[^>]*>)([^<]*)', lambda m: m.group(1) + re.sub(r'(\d) %', r'\1%', re.sub(r'(\d),(\d)', r'\1.\2', m.group(2)) if l == 'en' else m.group(2)), s)
     s = re.sub(r'(</strong>) (?=[,.])', r'\1', s)
     if l != 'fr': s = re.sub(r'(["\']) %(?= ?["\'(,;)<])', r'\1%', s)
     return numeros(re.sub(r'(toLocale\w*String\(["\'])es(?:-\w+)?(["\'])', lambda m: m.group(1) + LOC[l] + m.group(2), s), l)
