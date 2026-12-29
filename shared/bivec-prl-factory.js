@@ -404,6 +404,34 @@
     });
   }
 
+  function trae(src, listo) {
+    if (listo()) return Promise.resolve();
+    return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+  }
+  /** El documento maestro y el acta, con el formato de los informes BIVEC, para verlos antes de pagar. */
+  function modeloDe(spec) {
+    var sec = function (doc, anexo) {
+      return (doc.sections || []).map(function (x, i) {
+        var b = (x.paragraphs || []).map(function (p) { return { t: "fijo", x: String(p) }; });
+        if (x.table) {
+          var T = x.table, an = T.headers.map(function (h, c) { var n = String(h).length; T.rows.forEach(function (r) { n = Math.max(n, String(r[c] == null ? "" : r[c]).length); }); return Math.max(8, Math.min(46, Math.sqrt(n) * 5)); });
+          b.push({ t: "tabla", cab: T.headers.map(String), an: an, filas: T.rows.map(function (r) { return r.map(function (c) { return String(c == null ? "" : c); }); }), z: 1 });
+          if (T.caption) b.push({ t: "nota", x: String(T.caption) });
+        }
+        return { h: String(x.heading || "").replace(/^\s*[\dIVX]+[.)]\s*/, ""), b: b, anexo: anexo && !i ? 1 : 0 };
+      });
+    }, m = spec.masterDoc, a = spec.committeeAct || {};
+    return { corto: spec.packTitle, titulo: m.title, sub: m.subtitle || "", cabeza: spec.packTitle, pie: spec.disclaimer || "", archivo: "muestra", firma: false, centro: spec.orgName, ficha: (m.metaRows || []).map(function (r) { return [String(r[0]), String(r[1] == null ? "" : r[1])]; }), secciones: sec(m).concat(a.sections ? sec(a, true) : []) };
+  }
+  function ofrece(spec, trigger) {
+    var paga = function () { global.BivecPaywall.open({ trigger: trigger, studyTitle: spec.packTitle || "Carpeta Oficial PRL", onUnlocked: function () { return buildAndDownloadZip(spec); } }); };
+    return trae("/shared/bivec-informe.js?v=20261229v367", function () { return !!global.BivecInforme; })
+      .then(function () { return trae("/shared/bivec-visor.js?v=20261229v367", function () { return !!global.BivecVisor; }); })
+      .then(function () { return global.BivecInforme.muestraPdf(modeloDe(spec)); })
+      .then(function (blob) { global.BivecVisor.pdf(blob, "muestra.pdf", { titulo: spec.packTitle, venta: { boton: "Descargar todo · $29", nota: "Un solo pago: Word para editar, acta y Excel, sin marca de agua.", alTocar: paga } }); })
+      .catch(paga);
+  }
+
   function downloadOfficialPack(spec) {
     spec = spec || {};
     var trigger = spec.trigger || "peru_sunafil_b2b";
@@ -431,23 +459,9 @@
       if (isUnlocked) {
         return buildAndDownloadZip(spec);
       }
-      global.BivecPaywall.open({
-        trigger: trigger,
-        studyTitle: spec.packTitle || "Carpeta Oficial PRL",
-        onUnlocked: function () {
-          return buildAndDownloadZip(spec);
-        }
-      });
-      return false;
+      return ofrece(spec, trigger).then(function () { return false; });
     }).catch(function () {
-      global.BivecPaywall.open({
-        trigger: trigger,
-        studyTitle: spec.packTitle || "Carpeta Oficial PRL",
-        onUnlocked: function () {
-          return buildAndDownloadZip(spec);
-        }
-      });
-      return false;
+      return ofrece(spec, trigger).then(function () { return false; });
     });
   }
 

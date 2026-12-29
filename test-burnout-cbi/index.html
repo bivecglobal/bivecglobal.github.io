@@ -109,14 +109,14 @@
   <script src="../shared/bivec-paywall.js?v=20261229v366" defer></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261227v293" defer></script>
-  <script src="../shared/bivec-download.js?v=20261227v299b" defer></script>
+  <script src="../shared/bivec-download.js?v=20261227v299c" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261227v293" defer></script>
   <script src="./cbi-b2b-v2.js?v=20261229v348" defer></script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/test-burnout-cbi/cbi-app.css?v=20261229v362">
-  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v358">
-  <script src="/shared/bivec-informe.js?v=20261229v366" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367">
+  <script src="/shared/bivec-informe.js?v=20261229v367" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script defer src="/shared/bivec-icons-v292.js?v=20261227v293"></script>
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
@@ -478,12 +478,11 @@
       <h2 id="resNombre">Resultado de burnout</h2>
       <div class="inf-est"><span class="inf-pill" id="resPill">Protocolo consistente</span><span>Test de burnout CBI-19</span></div>
       <p class="inf-meta" id="resSubline"></p>
-      <div class="inf-bar no-print">
-        <button type="button" class="btn btn-primary-act" id="btnPdf" onclick="downloadCbiPdf()">Descargar PDF</button>
-        <button type="button" class="btn btn-soft" id="btnDocx" onclick="downloadCbiDocx()">Editar y Word</button>
-        <button type="button" class="btn btn-ghost" id="btnXlsx" onclick="downloadCbiExcel()">Excel (.xlsx)</button>
-        <button type="button" class="btn btn-ghost" id="btnReaplicar" onclick="restartTest()">Repetir test</button>
-      </div>
+      <div class="inf-bar inf-uno no-print">
+<button type="button" class="btn btn-primary-act" id="btnDocx" onclick="downloadCbiDocx()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Ver informe</span></button>
+<details class="inf-mas"><summary class="btn btn-ghost">Más opciones</summary><div><button type="button" class="btn btn-ghost" onclick="downloadCbiPdf()" id="btnPdf">Solo el PDF</button><button type="button" class="btn btn-ghost" onclick="downloadCbiExcel()" id="btnXlsx">Excel (.xlsx)</button><button type="button" class="btn btn-ghost" onclick="restartTest()" id="btnReaplicar">Repetir test</button></div></details>
+</div>
+<p class="inf-pista no-print">Ahí lo lees completo, lo editas y lo descargas en PDF o Word.</p>
       <span id="expStatus" role="status" style="display:block;font-size:0.82rem;color:var(--ok);font-weight:600;margin-top:0.45rem;"></span>
       <input id="repCenter" type="hidden" /><input id="repEval" type="hidden" />
     </div>

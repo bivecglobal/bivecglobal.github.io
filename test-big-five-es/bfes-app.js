@@ -1706,13 +1706,11 @@ function renderReport(useStd, opts = {}) {
         </div>
         <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--muted);line-height:1.45;">Referencia estadística de muestra en línea de conveniencia (N = 2.518 en 15 países hispanohablantes, predominio México y España); no sustituye un baremo probabilístico nacional.</p>
       </div>
-      <div class="inf-bar con-icono no-print">
-        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF<span class="solo-pc"> (3 págs.)</span></span></button>
-        <button class="btn btn-soft btn-sec-act" title="Ver el informe, editarlo y descargarlo en Word" onclick="abrirInformeEditable()">Editar y Word</button>
-        <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
-        <button class="btn btn-ghost btn-sec-act${(!STUDY_CODE && !viewingFromPanel) ? "" : " btn-ancho"}" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
-        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
-      </div>
+      <div class="inf-bar inf-uno no-print">
+<button type="button" class="btn btn-primary-act" onclick="abrirInformeEditable()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Ver informe</span></button>
+<details class="inf-mas"><summary class="btn btn-ghost">Más opciones</summary><div><button type="button" class="btn btn-ghost" onclick="downloadPDF(false)">Hoja técnica (PDF)</button><button type="button" class="btn btn-ghost" onclick="downloadPDF('share')">Compartir PDF</button><button type="button" class="btn btn-ghost" onclick="downloadExcel()">Excel (.xlsx)</button>${(!STUDY_CODE && !viewingFromPanel) ? `<button type="button" class="btn btn-ghost btn-card-share" onclick="shareVisualCard(this)">Compartir tarjeta</button>` : ""}</div></details>
+</div>
+<p class="inf-pista no-print">Ahí lo lees completo, lo editas y lo descargas en PDF o Word.</p>
       ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
       <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
         <span style="font-size:0.78rem;color:var(--muted);">¿Quieres aplicar también <strong>otro instrumento</strong> (Vocacional, PHQ/GAD o Burnout) a esta persona?</span>

@@ -32,3 +32,12 @@
 .inf-hero~.rep-card>.support-card:first-child,#resMainCard>.support-card:first-child{margin-top:0}
 @media(max-width:640px){.inf-bar:not(.con-icono)>.btn:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:640px){.inf-bar:not(.con-icono)>.btn:nth-child(odd):has(+.btn[style*="none"]:last-child){grid-column:1/-1}}
+
+/* Un botón principal y el resto guardado: se entiende sin leer. Igual en los seis tests. */
+.inf-bar.inf-uno{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:.6rem}
+.inf-uno>.btn{min-height:50px;padding:0 1.5rem;font-size:1rem;gap:.55rem;border-radius:12px}
+.inf-mas{position:relative}.inf-mas>summary{min-height:50px;padding:0 1.1rem;font-size:.95rem;border-radius:12px;list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.inf-mas>summary::-webkit-details-marker{display:none}.inf-mas>summary::before{content:none!important}.inf-mas>summary::after{content:""!important;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);background:none}.inf-mas[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.inf-mas>div{display:grid;gap:.4rem;margin-top:.5rem;min-width:230px}.inf-mas>div .btn{width:100%;min-height:46px;justify-content:flex-start;padding:0 1rem;font-size:.92rem;border-radius:10px;text-decoration:none}
+.inf-pista{margin:.6rem 0 0;font-size:.88rem;line-height:1.45;color:var(--muted,#5C6878)}
+@media(max-width:640px){.inf-uno>.btn,.inf-mas,.inf-mas>summary{width:100%;justify-content:center}}

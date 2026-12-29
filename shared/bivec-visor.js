@@ -7,10 +7,10 @@
   if (w.BivecVisor) return;
   var CSS = ".bvz{position:fixed;inset:0;z-index:100000;background:#DFE5EC;display:flex;flex-direction:column;font:16px/1.4 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1B2430;color-scheme:light}.bvz *{box-sizing:border-box}"
     + ".bvz-t,.bvz-p{flex:none;display:flex;align-items:center;gap:8px;background:#fff;padding:9px 12px}.bvz-t{border-bottom:1px solid #D3DBE5}.bvz-p{border-top:1px solid #D3DBE5;justify-content:center;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}.bvz-t b{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-    + ".bvz button{font:600 15px/1.2 inherit;font-family:inherit;font-size:15px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #D3DBE5;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.bvz button.p{background:#142B47;border-color:#142B47;color:#fff}.bvz-p button{flex:1;max-width:300px}.bvz button:disabled{opacity:.5;cursor:default}.bvz button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
+    + ".bvz button{font:600 15px/1.2 inherit;font-family:inherit;font-size:15px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #D3DBE5;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.bvz button.p{background:#142B47;border-color:#142B47;color:#fff}.bvz-p button{flex:1;max-width:300px}.bvz-p{flex-wrap:wrap}.bvz-n{flex:1 1 100%;margin:0;text-align:center;font-size:14.5px;line-height:1.4;color:#3A475C}.bvz button:disabled{opacity:.5;cursor:default}.bvz button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
     + ".bvz-v{flex:none;display:flex;gap:4px;background:#fff;padding:0 12px 10px}.bvz-v button{flex:1;min-height:42px;font-size:14.5px;background:#fff}.bvz-v button[aria-pressed=true]{background:#142B47;color:#fff;border-color:#142B47}"
     + ".bvz-c{flex:1;min-height:0;overflow:auto;padding:14px 10px 84px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}.bvz-h{margin:0 auto;display:grid;gap:14px}.bvz-h canvas,.bvz-h img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0f172a26}.bvz-m{text-align:center;color:#46536A;padding:60px 16px;margin:0}"
-    + ".bvz-l{position:absolute;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 6px 22px #0f172a40;overflow:hidden}.bvz.sola .bvz-l{bottom:18px}.bvz-l button{border:0;border-radius:0;background:#fff;width:48px;padding:0}.bvz-l span{min-width:52px;text-align:center;font-size:14.5px;font-weight:600}@media print{.bvz{display:none}}";
+    + ".bvz-l{position:absolute;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 6px 22px #0f172a40;overflow:hidden}.bvz.sola .bvz-l{bottom:18px}.bvz.vende .bvz-l{bottom:calc(150px + env(safe-area-inset-bottom,0px))}.bvz-l button{border:0;border-radius:0;background:#fff;width:48px;padding:0}.bvz-l span{min-width:52px;text-align:center;font-size:14.5px;font-weight:600}@media print{.bvz{display:none}}";
   var LUPA = function (s) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.500 10.500h6' + (s ? "M10.500 7.500v6" : "") + '"/></svg>'; };
   var act = null, ign = 0;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -84,9 +84,10 @@
   }
   /** versiones: [{ t, blob() , muestra, boton, alTocar }]. La primera es la que se puede descargar tal cual. */
   function pdf(blob, nombre, o) {
-    o = o || {}; var V = o.versiones && o.versiones.length > 1 ? o.versiones : null, sel = 0, listo = { 0: blob }, comparte = false;
+    o = o || {}; var venta = o.venta, V = o.versiones && o.versiones.length > 1 ? o.versiones : null, sel = 0, listo = { 0: blob }, comparte = false;
     try { comparte = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], nombre, { type: "application/pdf" })] })); } catch (e) {}
-    var a = abre(o.titulo || "Vista previa", (comparte ? '<button type="button" data-z="comparte">Compartir</button>' : "") + '<button type="button" class="p" data-z="baja">Descargar PDF</button>', V), el = a.el, bb = el.querySelector("[data-z=baja]"), bc = el.querySelector("[data-z=comparte]");
+    var a = abre(o.titulo || "Vista previa", venta ? (venta.nota ? '<p class="bvz-n">' + esc(venta.nota) + "</p>" : "") + '<button type="button" class="p" data-z="baja">' + esc(venta.boton) + "</button>" : (comparte ? '<button type="button" data-z="comparte">Compartir</button>' : "") + '<button type="button" class="p" data-z="baja">Descargar PDF</button>', V), el = a.el, bb = el.querySelector("[data-z=baja]"), bc = el.querySelector("[data-z=comparte]");
+    if (venta && venta.nota) el.classList.add("vende");
     var falla = function () { if (a.vivo) el.querySelector(".bvz-h").innerHTML = '<p class="bvz-m">No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.</p>'; };
     pinta(a, blob).catch(falla);
     el.addEventListener("click", async function (e) {
@@ -97,6 +98,7 @@
         try { listo[sel] = listo[sel] || await v.blob(); if (sel === +b.dataset.ver) await pinta(a, listo[sel]); } catch (x) { falla(); } return;
       }
       if (b.dataset.z === "baja") {
+        if (venta) { cierra(false); if (venta.alTocar) setTimeout(venta.alTocar, 60); return; }
         if (V && V[sel].muestra) { var f = V[sel].alTocar; cierra(false); if (f) setTimeout(f, 60); return; }
         b.disabled = true; var ok = true; try { ok = await guarda(listo[sel], nombre); } catch (x) {} b.disabled = false; if (ok !== false) cierra(true);
       } else if (b.dataset.z === "comparte") { try { await navigator.share({ files: [new File([listo[sel]], nombre, { type: "application/pdf" })], title: nombre }); cierra(true); } catch (x) {} }

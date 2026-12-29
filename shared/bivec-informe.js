@@ -187,10 +187,14 @@
   async function libs() { if (!(global.jspdf && global.jspdf.jsPDF)) await carga(0); if (!global.jspdf.jsPDF.API.autoTable) await carga(1); }
   function lat(s) { return String(s == null ? "" : s).replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/[→›]/g, "a").replace(/−/g, "-").replace(/α/g, "alfa").replace(/×/g, "x").replace(/[\u00A0\u202F]/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); }
   var rgb = function (h) { return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
+  /** Marca de agua de la página activa. */
+  function marcaAgua(doc) { doc.saveGraphicsState(); doc.setGState(new doc.GState({ opacity: .16 })); doc.setFont("helvetica", "bold"); doc.setFontSize(74); doc.setTextColor(70, 80, 95); doc.text("MUESTRA", 62, 200, { angle: 45 }); doc.text("MUESTRA", 62, 110, { angle: 45 }); doc.restoreGraphicsState(); }
   async function pdfDoc(m, E, pro, dentro, muestra) {
     await libs(); var SL = dentro || E.sinSello ? null : await sello(m, E);
     var doc = dentro || new global.jspdf.jsPDF({ unit: "mm", format: "a4" }), S = resuelve(m, E, false), D = ficha(m, E).filter(function (f) { return f[1]; }), L = pro ? await logoPng(E.logo) : null, y = 19, FIN = 276;
     var col = function (h) { var c = rgb(h); doc.setTextColor(c[0], c[1], c[2]); }, fu = function (b, z, h) { doc.setFont("helvetica", b ? "bold" : "normal"); doc.setFontSize(z); col(h || INK); }, cabe = function (h) { if (y + h > FIN) { doc.addPage(); y = 20; } };
+    // El logo va grande y con aire en la primera página; en las demás, pequeño en la cabecera.
+    if (L && !dentro) { var kl = Math.min(56 / L.w, 17 / L.h), lw = L.w * kl, lh = L.h * kl; doc.addImage(L.u, "PNG", 14, 17, lw, lh, undefined, "FAST"); y = 17 + lh + 9; }
     fu(1, 13, NAVY); doc.splitTextToSize(lat(m.titulo.toUpperCase()), 182).forEach(function (l) { doc.text(l, 14, y); y += 5.4; }); fu(0, 8.8, MUTED); doc.text(doc.splitTextToSize(lat(m.sub), 182)[0], 14, y); y += 4;
     var nf = Math.ceil(D.length / 2), h = nf * 6.3 + 5; doc.setFillColor.apply(doc, rgb(SOFT)); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.35); doc.roundedRect(14, y, 182, h, 1.5, 1.5, "FD");
     D.forEach(function (f, i) { var x = i % 2 ? 108 : 18, yy = y + 6 + Math.floor(i / 2) * 6.3; fu(1, 8.3); var t = lat(f[0]) + ":"; doc.text(t, x, yy); var w = doc.getTextWidth(t) + 2; fu(0, 8.3); doc.text(doc.splitTextToSize(lat(f[1]), 84 - w)[0] || "", x + w, yy); }); y += h + 8;
@@ -218,8 +222,8 @@
     if (!firmado) firmaP();
     if (dentro) return doc;
     var N = doc.internal.getNumberOfPages();
-    for (var p = 1; p <= N; p++) { doc.setPage(p); var x0 = 14; if (L) { var k = Math.min(1, 24 / (L.w * 10), 6.5 / (L.h * 10)), w = L.w * 10 * k, hh = L.h * 10 * k; doc.addImage(L.u, "PNG", 14, 4.2 + (6.5 - hh) / 2, w, hh, undefined, "FAST"); x0 = 17 + w; } fu(0, 7.5, MUTED); doc.text(lat(cabeza(m, pro, E)), x0, 9.6); doc.text("Página " + p + " de " + N, 196, 9.6, { align: "right" }); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.3); doc.line(14, 12, 196, 12); doc.line(14, 283, 196, 283); fu(0, 7.2, MUTED); doc.text(doc.splitTextToSize(lat(pie(m, pro, E)), 145)[0], 14, 287.5); doc.text("Confidencial", 196, 287.5, { align: "right" });
-      if (muestra) { doc.saveGraphicsState(); doc.setGState(new doc.GState({ opacity: .16 })); doc.setFont("helvetica", "bold"); doc.setFontSize(74); doc.setTextColor(70, 80, 95); doc.text("MUESTRA", 62, 200, { angle: 45 }); doc.text("MUESTRA", 62, 110, { angle: 45 }); doc.restoreGraphicsState(); } }
+    for (var p = 1; p <= N; p++) { doc.setPage(p); var x0 = 14; if (L && p > 1) { var k = Math.min(1, 24 / (L.w * 10), 6.5 / (L.h * 10)), w = L.w * 10 * k, hh = L.h * 10 * k; doc.addImage(L.u, "PNG", 14, 4.2 + (6.5 - hh) / 2, w, hh, undefined, "FAST"); x0 = 17 + w; } fu(0, 7.5, MUTED); doc.text(lat(cabeza(m, pro, E)), x0, 9.6); doc.text("Página " + p + " de " + N, 196, 9.6, { align: "right" }); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.3); doc.line(14, 12, 196, 12); doc.line(14, 283, 196, 283); fu(0, 7.2, MUTED); doc.text(doc.splitTextToSize(lat(pie(m, pro, E)), 145)[0], 14, 287.5); doc.text("Confidencial", 196, 287.5, { align: "right" });
+      if (muestra) marcaAgua(doc); }
     return doc;
   }
 
@@ -264,7 +268,7 @@
     + ".bvi button,.bvi label.bvi-b{font:600 14.5px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 15px;border-radius:10px;border:1px solid #D7E2EE;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.bvi button.p{background:#142B47;border-color:#142B47;color:#fff}.bvi button:disabled{opacity:.55;cursor:wait}.bvi :focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
     + ".bvi-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr)}.bvi-lado{background:#fff;border-right:1px solid #DAE1EA;overflow-y:auto;padding:18px}.bvi-lado h3{margin:0 0 4px;font-size:17px}.bvi-lado p{margin:0 0 14px;color:#5C6878;font-size:14.5px}.bvi-lado label.c{display:block;font-weight:600;font-size:14.5px;margin:0 0 12px}.bvi-lado input[type=text],.bvi-lado select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:8px 11px;font:16px inherit;font-family:inherit;background:#fff;color:#1B2430}"
     + ".bvi-logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.bvi-logo img{max-width:130px;max-height:52px;border:1px solid #DAE1EA;border-radius:6px;padding:4px;background:#fff}.bvi-pro{background:#EEF3F8;border-radius:10px;padding:13px 14px;margin:6px 0 16px;font-size:14.5px}.bvi-pro b{display:block;margin-bottom:3px}.bvi-pro button{width:100%;margin-top:10px}.bvi-ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 12px}.bvi-ck input{width:20px;height:20px;margin:1px 0 0;flex:none}"
-    + ".bvi-hojas{overflow-y:auto;padding:22px 14px 90px}.bvi-hoja{max-width:794px;margin:0 auto;background:#fff;box-shadow:0 2px 14px #0f172a24;padding:46px 58px 54px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}.bvi-run{display:flex;align-items:center;gap:12px;color:#5C6878;font-size:11.5px;border-bottom:1px solid #DAE1EA;padding-bottom:8px;margin-bottom:22px}.bvi-run img{max-height:40px;max-width:150px}.bvi-run span:last-child{margin-left:auto}"
+    + ".bvi-hojas{overflow-y:auto;padding:22px 14px 90px}.bvi-hoja{max-width:794px;margin:0 auto;background:#fff;box-shadow:0 2px 14px #0f172a24;padding:46px 58px 54px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}.bvi-run{display:flex;align-items:center;gap:12px;color:#5C6878;font-size:11.5px;border-bottom:1px solid #DAE1EA;padding-bottom:8px;margin-bottom:22px}.bvi-run img{max-height:58px;max-width:210px}.bvi-run span:last-child{margin-left:auto}"
     + ".bvi-hoja h1{font-size:22px;line-height:1.25;color:#1E3A5F;margin:0 0 3px;letter-spacing:0}.bvi-hoja .sub{color:#5C6878;margin:0 0 16px;font-size:13.5px}.bvi-fi{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;background:#F4F7FA;border:1px solid #DAE1EA;border-radius:6px;padding:10px 16px;margin:0 0 8px}.bvi-fi div{display:flex;gap:7px;padding:4px 0;font-size:13.5px}.bvi-fi b{flex:none;max-width:52%}.bvi-fi span{flex:1;min-width:30px}"
     + ".bvi-s{position:relative}.bvi-s h2{font-size:15.5px;color:#1E3A5F;margin:26px 0 9px;padding-right:86px;line-height:1.3;letter-spacing:0}.bvi-s .q{position:absolute;right:0;top:-9px;min-height:36px;padding:0 9px;font-size:13px;font-weight:500;border:0;color:#5C6878;background:none;text-decoration:underline;text-underline-offset:3px}.bvi-s.o>*:not(h2):not(.q){display:none}.bvi-s.o h2{color:#8A97A8;text-decoration:line-through}"
     + ".bvi-ed{border-radius:5px;outline:1px dashed #B8C4D3;outline-offset:5px;margin:8px 0 14px;white-space:pre-wrap;min-height:22px;cursor:text}.bvi-ed:hover{background:#F8FAFC}.bvi-ed:focus{outline:2px solid #2563EB;background:#fff}.bvi-fi .bvi-ed{margin:0;outline-offset:1px;padding-left:4px}.bvi-ed:empty{background:#FFF3C4}.bvi-ed:empty::before{content:attr(data-pide);color:#6B5A16}.bvi-hoja .bvi-fi .bvi-ed:empty{background:none}.bvi-fi .bvi-ed:empty::before{color:#6B7786}"
@@ -362,7 +366,7 @@
 
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
-    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v366"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
+    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v367"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
     var con = function () { return pdfDoc(m, E, true, null, true).then(function (d) { return d.output("blob"); }); };
     var P = global.BivecVisor.pdf(libre, m.archivo + ".pdf", { titulo: m.corto, versiones: pro || !paga ? null : [{ t: "Gratis" }, { t: E.logo ? "Con tu logo" : "Sin marca BIVEC", muestra: 1, blob: con, boton: "Ver planes", alTocar: paga }] });
     if (conLogo) { var v = document.querySelector('.bvz [data-ver="1"]'); if (v) v.click(); }
@@ -371,6 +375,9 @@
 
   /** Hoja de perfil directa, sin pasar por la edición. Devuelve true si se descargó. */
   async function pdf(m, o) { o = o || {}; var E = estado(m); E.firma = m.firma !== false && !!E.prof; if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
+
+  /** PDF de muestra, con marca de agua, para ver un documento de pago antes de comprarlo. */
+  async function muestraPdf(m) { var E = estado(m); E.sinSello = 1; E.firma = false; return (await pdfDoc(m, E, true, null, true)).output("blob"); }
 
   /** Word en bytes, para los paquetes .zip de un grupo. o: { pro, firma } */
   async function bytesWord(m, o) { o = o || {}; var E = estado(m); E.sinSello = 1; if (o.firma === false) E.firma = false; return new Uint8Array(await (await word(m, E, !!o.pro)).arrayBuffer()); }
@@ -522,5 +529,5 @@
       secciones: S.concat([{ h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Esta es una copia personal. " + nota }, { t: "fijo", x: "Los resultados individuales son confidenciales y no deben usarse para sancionar ni para decidir sobre un empleo." }] }]) };
   }
 
-  global.BivecInforme = { abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, mdt: mdt, nom: nom, ats: ats }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+  global.BivecInforme = { marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, mdt: mdt, nom: nom, ats: ats }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
 })(window);

@@ -493,8 +493,10 @@
     // Copia personal: el informe común de BIVEC. El documento del grupo sigue su propio formato legal.
     if (!cfg.isGroup && !cfg.returnBytes && global.BivecInforme && global.BivecInforme.modelos.mdt) {
       var PR = global.BivecPsicoReports || {}, og = cfg.org || {}, B = global.BivecInforme, dd = { res: cfg.res, folio: cfg.folio === "MODO-PRUEBA" ? "" : cfg.folio, nombre: og.workerName, centro: og.name, fecha: cfg.fecha || new Date().toLocaleDateString("es-EC"), acciones: cfg.suite === "mdt58" ? PR.MDT58_DIM_PLAYBOOK : PR.NOM035_DOMAIN_PLAYBOOK };
-      await B.pdf(B.modelos[cfg.suite === "mdt58" ? "mdt" : (cfg.isG1 ? "ats" : "nom")](dd), {});
-      toast("PDF descargado");
+      var mod = B.modelos[cfg.suite === "mdt58" ? "mdt" : (cfg.isG1 ? "ats" : "nom")](dd), plan = function () { try { return JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}").plan === "pro"; } catch (e) { return false; } };
+      // Quien se evalúa por su cuenta puede editar; quien respondió para su empresa solo ve y guarda su copia.
+      if (cfg.editar) { B.abrir(mod, { pro: plan, aviso: toast, alPagar: function () { if (global.BivecPaywall) global.BivecPaywall.open({ trigger: "report_logo" }); } }); return null; }
+      if (await B.pdf(mod, {})) toast("PDF descargado");
       return null;
     }
     var jsPDF;
@@ -508,10 +510,18 @@
     var dateStr = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
     var REP = global.BivecPsicoReports || {};
 
+    // Con plan, el documento es de la empresa: su logo arriba y su nombre al pie. Sin plan, la marca BIVEC.
+    var logo = null;
+    if (cfg.pro && /^data:image\//.test(org.logo || "")) logo = await new Promise(function (ok) { var i = new Image(); i.onload = function () { var k = Math.min(1, 900 / i.width), c = document.createElement("canvas"); c.width = Math.max(1, i.width * k); c.height = Math.max(1, i.height * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); var e = Math.min(52 / c.width, 15 / c.height); ok({ u: c.toDataURL("image/png"), w: c.width * e, h: c.height * e }); }; i.onerror = function () { ok(null); }; i.src = org.logo; });
     function drawMast() {
       doc.setFillColor(20, 43, 71); doc.rect(0, 0, W, 3.2, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
-      doc.text("BIVEC | OPEN LAB", M, 10.5);
+      if (logo && doc.getNumberOfPages() === 1) {
+        doc.addImage(logo.u, "PNG", M, 7, logo.w, logo.h, undefined, "FAST");
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(100, 116, 139); doc.text("Folio: " + String(folio) + "  |  " + dateStr, W - M, 10.5, { align: "right" });
+        y = 7 + logo.h + 4; doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 7; return;
+      }
+      doc.text(cfg.pro ? doc.splitTextToSize(String(org.name || "Informe de riesgo psicosocial"), 95)[0] : "BIVEC | OPEN LAB", M, 10.5);
       doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(100, 116, 139);
       doc.text("Folio: " + String(folio) + "  |  " + dateStr, W - M, 10.5, { align: "right" });
       doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(M, 13, W - M, 13);
@@ -519,7 +529,7 @@
     }
     function ensureSpace(need) { if (y + need > H - 18) { doc.addPage(); drawMast(); } }
     function addHeading(txt) {
-      ensureSpace(14);
+      ensureSpace(20); if (y > 34) y += 5;
       doc.setFillColor(15, 118, 110); doc.rect(M, y - 3.8, 1.4, 5.2, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(20, 43, 71);
       doc.text(txt, M + 3.6, y); y += 6.5;
@@ -742,7 +752,7 @@
       }
       addKpiStrip([
         { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: isEcSup ? "Piloto n < 5 (LOPDP)" : "Ecuador MDT-58 (2026)" },
-        { label: "Puntaje Global", value: gSc + " / 232", sub: "Mayor puntaje = menor riesgo", accent: "#0F766E" },
+        { label: "Puntaje Global", value: gSc + " / 232", sub: "Más puntaje, menos riesgo", accent: "#0F766E" },
         { label: "Clasificación MDT", value: gBd.label.toUpperCase(), sub: "Vigencia SUT: 12 meses", accent: gBd.color, valColor: gBd.color },
         { label: "Semáforo PEDVAL", value: pedValTxt, sub: pedSubTxt, accent: pedCol, valColor: pedCol }
       ]);
@@ -792,15 +802,15 @@
       doc.setPage(pi);
       doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(M, H - 13, W - M, H - 13);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
-      doc.text("BIVEC Open Lab · Arquitectura 0-PII · somosbivec.com", M, H - 8.5);
+      doc.text(cfg.pro ? "Documento confidencial · Resultados del grupo, sin datos de personas" : "BIVEC Open Lab · Arquitectura 0-PII · somosbivec.com", M, H - 8.5);
+      if (cfg.muestra && global.BivecInforme) global.BivecInforme.marcaAgua(doc);
       doc.text("Página " + pi + " de " + pageCount, W - M, H - 8.5, { align: "right" });
     }
     if (cfg.returnBytes) {
       return new Uint8Array(doc.output("arraybuffer"));
     }
     var fname = (suite === "nom035" ? (isG1 ? "NOM035_Guia1_ATS_" : "NOM035_Resumen_Ejecutivo_") : "Ecuador_MDT58_Resumen_Ejecutivo_") + String(folio).replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf";
-    await savePdfBlob(doc, fname);
-    toast("PDF A4 descargado");
+    if (await savePdfBlob(doc, fname)) toast("PDF descargado");
     return null;
   }
 
@@ -1114,11 +1124,11 @@
               '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpPrint">Resumen PDF A4</button>' +
               '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'
             : (isUnlocked
-                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpZip">' + (suite === "nom035" ? 'Descargar Carpeta NOM-035 (.zip)' : 'Descargar Carpeta SUT 2026 (.zip)') + '</button>' +
-                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpDocx">' + (suite === "nom035" ? 'Word Maestro 7.7' : 'Word Maestro SUT') + '</button>' +
-                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel (.xlsx)</button>' +
-                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">PDF Gerencial</button>'
-                : '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockMain">' + (suite === "nom035" ? 'Desbloquear Carpeta NOM-035 ($29 USD / ~$580 MXN)' : 'Desbloquear Carpeta SUT 2026 ($29 USD)') + '</button>' +
+                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpPrint">Ver el informe (PDF)</button>' +
+                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpDocx">Word para editar</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpZip">Todo junto (.zip)</button>'
+                : '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockMain">Ver el informe del grupo</button>' +
                   '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'));
 
       var linkStrip = (totalCount > 0 && st.is_open)
@@ -1160,7 +1170,6 @@
             '<div class="pp-kpi-line">' +
               '<span class="pp-kpi-big">' + totalCount + '</span>' +
               '<span class="pp-kpi-txt">respuestas de ' + maxRows + ' personas</span>' +
-              (!isUnlocked ? '<button type="button" class="pp-chip-btn teal" id="ppUpgradeChip">Desbloquear + ampliar a 500 ($29 USD)</button>' : '') +
               (isG1 && alertN > 0 ? '<button type="button" class="pp-chip-btn danger" id="ppAlertChip">' + alertN + ' canalización clínica ›</button>' : '') +
               (flaggedN > 0 ? '<button type="button" class="pp-chip-btn" id="ppFlagChip">' + flaggedN + ' por revisar ›</button>' : '') +
             '</div>' +
@@ -1194,10 +1203,9 @@
       // Preliminary Preview Lock Banner if > freeCap and not unlocked yet
       var lockTeaser = !isUnlocked
         ? '<div class="pp-card" style="background:#F8FAFC;border:1.5px dashed #142B47;text-align:center;padding:24px 20px;">' +
-            '<div style="font-size:.75rem;font-weight:800;color:#0F766E;text-transform:uppercase;letter-spacing:.05em;">VISTA PRELIMINAR GRATUITA (MICROEMPRESA <= ' + freeCap + ' TRAB.)</div>' +
-            '<h2 class="pp-h2" style="margin:6px 0 8px;">Desbloquea el Diagnóstico Completo y la Carpeta Oficial (.zip)</h2>' +
-            '<p class="pp-sub" style="max-width:56ch;margin:0 auto 16px;">Incluye todos los dominios/dimensiones, el <strong>Mapa de Calor Área × Dominio (n &ge; 5)</strong>, perfil sociodemográfico, Top 8 reactivos, Plan de Acción 12 meses en <strong>Word Maestro</strong>, Excel SPSS protegido, PDF Gerencial y Constancia criptográfica <code>/v/</code>.</p>' +
-            '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockTeaser">' + (suite === "nom035" ? 'Desbloquear Carpeta NOM-035 ($29 USD / ~$580 MXN)' : 'Desbloquear Carpeta SUT 2026 ($29 USD)') + '</button>' +
+            '<h2 class="pp-h2" style="margin:0 0 8px;">Aquí ves solo una parte</h2>' +
+            '<p class="pp-sub" style="max-width:46ch;margin:0 auto 16px;">Abre el informe completo y míralo antes de decidir. Si te sirve, con un solo pago de $29 lo descargas en PDF y en Word para editarlo, con el mapa por áreas, el plan de acción y el Excel.</p>' +
+            '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockTeaser">Ver el informe del grupo</button>' +
           '</div>'
         : '';
 
@@ -1311,7 +1319,7 @@
         var pedCrit = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "critical" || (s.pedvalLevel == null && s.protocolAlert); });
         var pedPrev = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "preventive"; });
         var pedBannerHtml = pedCrit.length
-          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { var uPct = (!isEcSup && a.unfavRespPct != null) ? a.unfavRespPct : ((!isEcSup && a.unfavPct != null) ? a.unfavPct : null); return esc(a.name) + ' (' + a.band.label + (uPct != null ? ' · ' + uPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
+          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { var uPct = (!isEcSup && a.unfavRespPct != null) ? a.unfavRespPct : ((!isEcSup && a.unfavPct != null) ? a.unfavPct : null); return esc(a.name) + ' (' + a.band.label + (uPct != null ? ' · ' + uPct + '% desfav.' : '') + ')'; }).join(", ") : 'Abre el informe para ver el detalle.') + '</div>'
           : (pedPrev.length
               ? '<div class="pp-scope-banner"><strong>Alerta Preventiva PEDVAL (' + pedPrev.length + ' / 3 subdim. acoso · 0 % respuestas desfavorables):</strong> ' + pedPrev.map(function (a) { return esc(a.name); }).join(", ") + ' se ubica(n) en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión sin activar protocolo sancionatorio por falso positivo.</div>'
               : '');
@@ -1650,9 +1658,18 @@
         }
       }
 
-      ["ppUpgradeChip", "ppUnlockMain", "ppUnlockCard", "ppUnlockTeaser"].forEach(function (id) {
+      var uc = document.getElementById("ppUnlockCard");
+      if (uc) uc.addEventListener("click", openPaywall);
+      /** Primero se ve el informe real, con marca de agua. El pago se ofrece ahí, cuando ya se sabe qué se compra. */
+      async function verMuestra() {
+        var by = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: effectiveOrg, st: st, folio: st.code, returnBytes: true, pro: true, muestra: true });
+        if (!by || !global.BivecDownload || !global.BivecDownload.traeVisor) return openPaywall();
+        var V = await global.BivecDownload.traeVisor();
+        V.pdf(new Blob([by], { type: "application/pdf" }), "muestra.pdf", { titulo: "Informe de " + (effectiveOrg.name || "tu grupo"), venta: { boton: "Descargar todo · $29", nota: "Un solo pago: PDF sin marca de agua, Word para editar, Excel" + (suite === "nom035" ? " y política." : " y plan para el SUT."), alTocar: openPaywall } });
+      }
+      ["ppUnlockMain", "ppUnlockTeaser"].forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.addEventListener("click", openPaywall);
+        if (el) el.addEventListener("click", function () { withBusy(el, "Preparando el informe…", verMuestra); });
       });
       ["ppQrPoster", "ppQrPoster2"].forEach(function (id) {
         var el = document.getElementById(id);
@@ -1719,7 +1736,7 @@
         if (!isUnlocked) { openPaywall(); return; }
         withBusy(bZip, "Empaquetando .zip...", async function () {
           toast("Empaquetando Carpeta Oficial (.zip)...");
-          var pdfBytes = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: effectiveOrg, st: st, folio: st.code, returnBytes: true }).catch(function () { return null; });
+          var pdfBytes = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: effectiveOrg, st: st, folio: st.code, returnBytes: true, pro: true }).catch(function () { return null; });
           var qrPdfBytes = await downloadQrPosterPdf({ partUrl: urls.partUrl, title: st.title, orgName: effectiveOrg.name || st.institution, instLabel: urls.label, code: st.code, returnBytes: true }).catch(function () { return null; });
           if (suite === "nom035") await REP.downloadNom035ZipBundle({ result: grp, org: effectiveOrg, audit: auditObj, rawRows: rawRowsNom, pdfBytes: pdfBytes, qrPdfBytes: qrPdfBytes });
           else await REP.downloadMdt58ZipBundle({ result: grp, org: effectiveOrg, audit: auditObj, rawRows: rawRowsMdt, pdfBytes: pdfBytes, qrPdfBytes: qrPdfBytes });
@@ -1757,7 +1774,7 @@
       if (bPrt) bPrt.addEventListener("click", function () {
         if (!isUnlocked && !isG1) { openPaywall(); return; }
         withBusy(bPrt, "Generando PDF...", function () {
-          return generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: effectiveOrg, st: st, folio: st.code });
+          return generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: effectiveOrg, st: st, folio: st.code, pro: !isG1 });
         });
       });
       var bPol = document.getElementById("ppBtnPol");

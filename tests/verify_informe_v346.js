@@ -42,3 +42,10 @@ console.log("PASS: verify_informe_v346");
   assert(/\\\.pdf\$\/i\.test\(filename\) && !\(o && o\.directo\)/.test(dl));
   assert(/verificaInforme/.test(read("v/index.html")));
 }
+// v367: los seis tests terminan con un botón "Ver informe"; lo de pago se ve con marca de agua antes de pagar.
+{
+  for (const f of ["test-big-five-es/bfes-app.js", "test-phq-gad-es/index.html", "test-burnout-cbi/index.html", "test-orientacion-vocacional/index.html", "test-nom-035/index.html", "test-riesgo-psicosocial-ecuador/index.html"]) assert(/Ver informe</.test(read(f)), f);
+  const pp = read("shared/psicosocial-panel.js"), fa = read("shared/bivec-prl-factory.js");
+  assert(/muestra: true/.test(pp) && /venta: \{/.test(pp) && !/ppUpgradeChip/.test(pp));
+  assert(/muestraPdf\(modeloDe\(spec\)\)/.test(fa) && (fa.match(/BivecPaywall\.open\(/g) || []).length === 1);
+}

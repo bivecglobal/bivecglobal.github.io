@@ -28,10 +28,10 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261229v362" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261227v293" />
-  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v358" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261229v367" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
   <script src="/shared/bivec-crisis.js?v=20261228p0" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261229v366" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261229v367" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -283,7 +283,7 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261227v299b"></script>
+<script src="/shared/bivec-download.js?v=20261227v299c"></script>
 <script src="/shared/bivec-consent-legal.js?v=20261229v366"></script>
 <script src="/shared/nom035-engine.js?v=20261227v293"></script>
 <script>
@@ -308,7 +308,7 @@
         "/shared/bivec-local-roster.js?v=" + v,
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v347"
+        "/shared/psicosocial-panel.js?v=20261229v367"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
@@ -954,7 +954,7 @@
       ? 'Tu resultado personal'
       : (isG1 ? (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Evaluación individual') : (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Autoevaluación personal'));
 
-    var html = "", bots = '<button type="button" class="btn" id="btnDlPersonalPdf">Descargar PDF</button>' + (isG1 ? '<button type="button" class="btn btn-soft" id="btnDlG1Docx">Dictamen en Word</button>' : '') + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>');
+    var html = "", bots = '<button type="button" class="btn" id="btnDlPersonalPdf">Ver informe</button>' + (isG1 ? '<button type="button" class="btn btn-soft" id="btnDlG1Docx">Dictamen en Word</button>' : '') + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>');
     document.getElementById("resHero").innerHTML = isG1
       ? heroResultado({ titulo: "Resultado de la Guía I", nivel: res.requiresClinicalReferral ? "Requiere valoración clínica" : "No requiere valoración clínica", bg: res.requiresClinicalReferral ? "#FEE2E2" : "#ECFDF5", color: res.requiresClinicalReferral ? "#991B1B" : "#0F766E", test: "NOM-035, acontecimientos traumáticos severos", meta: badgeTop + '.', botones: bots })
       : heroResultado({ titulo: "Resultado de riesgo psicosocial", nivel: "Nivel " + res.levelLabel.toLowerCase(), bg: res.bg, color: res.color, test: res.guide === "g2" ? "NOM-035, Guía II" : "NOM-035, Guía III", meta: '<strong>' + res.cFinal + ' de ' + (res.maxScore || (res.guide === "g2" ? 184 : 288)) + ' puntos.</strong> Más puntaje significa más riesgo. ' + badgeTop + '.', botones: bots });
@@ -1007,7 +1007,7 @@
     });
     var bPdf = document.getElementById("btnDlPersonalPdf");
     if (bPdf) bPdf.addEventListener("click", function () {
-      ensurePsicoPanelAssets().then(function(){ if(window.BivecPsicoPanel && window.BivecPsicoPanel.generateVectorPdf) window.BivecPsicoPanel.generateVectorPdf({ suite: "nom035", res: res, isGroup: false, isG1: isG1, folio: ST.receiptCode || "MODO-PRUEBA", st: { title: "Autoevaluación personal " + instLbl, instrument_id: res.instrumentId } }); else window.print(); }).catch(function(){ window.print(); });
+      ensurePsicoPanelAssets().then(function(){ if(window.BivecPsicoPanel && window.BivecPsicoPanel.generateVectorPdf) window.BivecPsicoPanel.generateVectorPdf({ suite: "nom035", res: res, isGroup: false, editar: !isStudy, isG1: isG1, folio: ST.receiptCode || "MODO-PRUEBA", st: { title: "Autoevaluación personal " + instLbl, instrument_id: res.instrumentId } }); else window.print(); }).catch(function(){ window.print(); });
     });
     var bRe = document.getElementById("btnRestart");
     if (bRe) bRe.addEventListener("click", function () {
