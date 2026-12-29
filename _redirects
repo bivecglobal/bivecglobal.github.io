@@ -15,6 +15,16 @@
 /riesgo-psicosocial-ecuador/archivos /riesgo-psicosocial-ecuador/recursos/ 301
 /riesgo-psicosocial-ecuador/archivos/ /riesgo-psicosocial-ecuador/recursos/ 301
 
+# Redirigir prefijos de índice internacional sin página propia hacia su hub Studio correspondiente
+/en/tools /en/studio/ 301
+/en/tools/ /en/studio/ 301
+/pt/ferramentas /pt/studio/ 301
+/pt/ferramentas/ /pt/studio/ 301
+/fr/outils /fr/studio/ 301
+/fr/outils/ /fr/studio/ 301
+/de/tools /de/studio/ 301
+/de/tools/ /de/studio/ 301
+
 # Consolidar www.somosbivec.com hacia el dominio raíz canónico somosbivec.com
 https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 

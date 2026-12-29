@@ -245,9 +245,10 @@
     + "@media(max-width:860px){.bvi button,.bvi label.bvi-b{border-radius:12px}.bvi-top{flex-wrap:wrap}.bvi-top b{order:-1;flex:1 1 60%}.bvi-top .x{order:-1}.bvi-top .g{flex:1;padding:0 8px}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:2;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 90px}.bvi-hoja{padding:22px 16px 40px;font-size:15px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:560px}}";
 
   var act = null, ign = 0;
-  function cierra(vuelve) { if (!act) return; var a = act; act = null; a.el.remove(); document.documentElement.style.overflow = a.ov; if (vuelve !== false) { ign = 1; setTimeout(function () { ign = 0; }, 900); history.back(); } if (a.foco && a.foco.focus) a.foco.focus(); }
-  window.addEventListener("popstate", function (e) { if (ign) { ign = 0; e.stopImmediatePropagation(); } else if (act) { e.stopImmediatePropagation(); cierra(false); } }, true);
-  document.addEventListener("keydown", function (e) { if (act && e.key === "Escape") cierra(); });
+  function paywallActivo() { var p = document.getElementById("bivecPaywallModal"); return !!(window.__bpwClosing || (p && p.classList.contains("open"))); }
+  function cierra(vuelve) { if (!act) return; var a = act; act = null; a.el.remove(); document.documentElement.style.overflow = a.ov; if (vuelve !== false && history.state && history.state.bviInforme) { ign = 1; setTimeout(function () { ign = 0; }, 900); history.back(); } if (a.foco && a.foco.focus) a.foco.focus(); }
+  window.addEventListener("popstate", function (e) { if (ign) { ign = 0; e.stopImmediatePropagation(); return; } if (!act) return; if ((e && e.state && e.state.bviInforme) || paywallActivo()) return; e.stopImmediatePropagation(); cierra(false); }, true);
+  document.addEventListener("keydown", function (e) { if (act && e.key === "Escape" && !paywallActivo()) cierra(); });
 
   function abrir(m, o) {
     o = o || {}; if (act) cierra(false);

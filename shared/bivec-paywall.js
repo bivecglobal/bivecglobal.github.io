@@ -954,7 +954,7 @@
           <div id="bpwGoogleStatus" style="min-height:16px;font-size:.76rem;color:#475569;text-align:center;margin-top:3px;" aria-live="polite"></div>
           <div style="display:flex;align-items:center;gap:10px;margin:.55rem 0 .2rem;color:#64748B;font-size:.76rem;">
             <span style="flex:1;height:1px;background:#E2E8F0;"></span>
-            <span>${esc(pwLang() === "en" ? "or with email" : pwLang() === "pt" ? "ou com e-mail" : pwLang() === "fr" ? "ou par e-mail" : pwLang() === "de" ? "oder mit E-Mail" : "o con correo electrónico")}</span>
+            <span>${esc(_pwLang === "en" ? "or with email" : _pwLang === "pt" ? "ou com e-mail" : _pwLang === "fr" ? "ou par e-mail" : _pwLang === "de" ? "oder mit E-Mail" : "o con correo electrónico")}</span>
             <span style="flex:1;height:1px;background:#E2E8F0;"></span>
           </div>
         </div>
@@ -1378,7 +1378,7 @@
     if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
     _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = "/shared/bivec-auth.js?v=20261229v358";
+      s.src = "/shared/bivec-auth.js?v=20261229v362";
       s.async = true;
       s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
       s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };
@@ -1735,7 +1735,9 @@
       _bpwHistPushed = false;
       if (history.state && history.state.bpwModal) {
         _bpwHistIgnore = true;
-        try { history.back(); } catch (e) { _bpwHistIgnore = false; }
+        global.__bpwClosing = true;
+        setTimeout(function () { _bpwHistIgnore = false; global.__bpwClosing = false; }, 900);
+        try { history.back(); } catch (e) { _bpwHistIgnore = false; global.__bpwClosing = false; }
       }
     } else {
       _bpwHistPushed = false;
@@ -1747,6 +1749,7 @@
     global.addEventListener("popstate", function (ev) {
       if (_bpwHistIgnore) {
         _bpwHistIgnore = false;
+        global.__bpwClosing = false;
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
         return;
       }

@@ -538,7 +538,8 @@ function onConsentChange(el) {
     const cbNorm = document.getElementById("fAnonNorms");
     const isMinorStudy = Boolean(STUDY_META && /educa/i.test(STUDY_META.purpose || ""));
     if (cbNorm && !cbNorm.dataset.userTouched) {
-      cbNorm.checked = !isMinorStudy && (!STUDY_CODE || Boolean(STUDY_META && STUDY_META.norm_opt_in));
+      // Autoevaluación individual: estrictamente opt-in (desmarcado por defecto).
+      cbNorm.checked = !isMinorStudy && Boolean(STUDY_CODE && STUDY_META && STUDY_META.norm_opt_in);
     }
   }
 }

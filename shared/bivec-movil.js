@@ -4,7 +4,7 @@
   "use strict";
   if (window.BivecMovil) return;
   var D = document, H = D.documentElement, L = (H.lang || "es").slice(0, 2), P = location.pathname, mq = matchMedia("(max-width:680px)");
-  var X = { es: ["Inicio", "Tests", "Herramientas", "Buscar", "Cuenta", "Comparar con", "Ver las {n} filas", "Ver menos"], en: ["Home", "Studio", "Tools", "Search", "Account", "Compare with", "Show all {n} rows", "Show less"], pt: ["Início", "Studio", "Ferramentas", "Buscar", "Conta", "Comparar com", "Ver as {n} linhas", "Ver menos"], fr: ["Accueil", "Studio", "Outils", "Chercher", "Compte", "Comparer avec", "Voir les {n} lignes", "Voir moins"], de: ["Start", "Studio", "Tools", "Suche", "Konto", "Vergleichen mit", "Alle {n} Zeilen", "Weniger"] }[L] || null;
+  var X = { es: ["Inicio", "Tests", "Herramientas", "Buscar", "Cuenta", "Comparar con", "Ver las {n} filas", "Ver menos"], en: ["Home", "Studio", "Cleaner", "Search", "Account", "Compare with", "Show all {n} rows", "Show less"], pt: ["Início", "Studio", "Limpeza", "Buscar", "Conta", "Comparar com", "Ver as {n} linhas", "Ver menos"], fr: ["Accueil", "Studio", "Outils", "Chercher", "Compte", "Comparer avec", "Voir les {n} lignes", "Voir moins"], de: ["Start", "Studio", "Tools", "Suche", "Konto", "Vergleichen mit", "Alle {n} Zeilen", "Weniger"] }[L] || null;
   if (!X) { H.classList.remove("bvm-pre"); return; }
   H.classList.add("bvm-js");
   var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-[^/]+\/(index\.html)?$/.test(P);
@@ -77,7 +77,7 @@
   function tablas() { if (!mq.matches) return; var N = Array.prototype.filter.call(D.querySelectorAll("main table"), function (t) { return !t.__bvt && t.offsetParent; }); if (N.length) enClaro(function () { N.forEach(function (t) { try { tabla(t); } catch (e) {} }); }); }
 
   // Cajas: en el celular se quitan marcos repetidos. Varias fichas iguales pasan a lista o a riel deslizable.
-  var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,a.tool-card,.ini-nec,.ini-tests,[role=tablist],[role=radiogroup],[data-caja=fija]";
+  var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,a.tool-card,.ini-nec,.ini-tests,.tiers-grid,.tier-card,[role=tablist],[role=radiogroup],[data-caja=fija]";
   function esCaja(e) {
     var s = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 230 || r.height < 40 || s.position === "fixed" || s.position === "absolute") return 0;
     if (parseFloat(s.borderTopLeftRadius) < 6 && parseFloat(s.borderTopRightRadius) < 6) return 0;
@@ -146,13 +146,13 @@
   function icono(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   function barra() {
     if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav,.bvm-tabs") || test) return;
-    var b = L === "es" ? "/" : "/" + L + "/", R = { es: ["/", "/evaluacion/", "/herramientas/"], en: ["/en/", "/en/studio/", "/en/tools/"], pt: ["/pt/studio/", "/pt/studio/", "/pt/ferramentas/"], fr: ["/fr/studio/", "/fr/studio/", "/fr/outils/"], de: ["/de/studio/", "/de/studio/", "/de/tools/"] }[L];
+    var b = L === "es" ? "/" : "/" + L + "/", R = { es: ["/", "/evaluacion/", "/herramientas/"], en: ["/en/", "/en/studio/", "/en/survey-data-cleaner/"], pt: ["/pt/studio/", "/pt/studio/", "/pt/limpeza-dados-questionario/"], fr: ["/fr/studio/", "/fr/studio/", "/fr/studio/"], de: ["/de/studio/", "/de/studio/", "/de/studio/"] }[L];
     var I = [icono('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'), L === "es" ? icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>') : icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>'), icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'), icono('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/>'), icono('<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>')];
-    var en = function (r) { return P.indexOf(r) === 0; }, cual = L === "es" ? (P === "/" ? 0 : en("/herramientas/") || en("/studio/") || en("/tesis/") ? 2 : /^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P) ? 1 : -1) : (en(R[1]) ? 1 : en(R[2]) ? 2 : P === R[0] ? 0 : -1);
+    var en = function (r) { return P.indexOf(r) === 0; }, cual = L === "es" ? (P === "/" ? 0 : en("/herramientas/") || en("/studio/") || en("/tesis/") ? 2 : /^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P) ? 1 : -1) : (R[2] !== R[1] && en(R[2]) ? 2 : (en(R[1]) || /^\/(en\/tools|pt\/ferramentas|fr\/outils|de\/tools)\//.test(P) ? 1 : P === R[0] ? 0 : -1));
     var nav = D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", L === "es" ? "Navegación principal del celular" : X[0]);
     var it = function (i, h) { return '<a href="' + h + '"' + (i === cual ? ' aria-current="page"' : "") + (i === 4 ? ' rel="nofollow"' : "") + ">" + I[i] + "<span>" + X[i] + "</span></a>"; };
-    // en los idiomas sin portada propia no se repite el mismo destino dos veces
-    nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + it(2, R[2]) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
+    // en los idiomas sin portada o índice aparte no se repite el mismo destino dos veces
+    nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + (R[2] === R[1] ? "" : it(2, R[2])) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
     D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
     setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
