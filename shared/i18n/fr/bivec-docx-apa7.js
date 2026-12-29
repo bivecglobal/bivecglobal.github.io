@@ -803,7 +803,7 @@
     "/herramientas/anova-un-factor-apa7/": { href: "/fr/outils/tableau-descriptif-correlations-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
     "/herramientas/kruskal-wallis-apa7/": { href: "/fr/outils/etalonnage-percentiles-stanines/", label: "Étape suivante : normes et percentiles →" },
     "/herramientas/chi-cuadrado-apa7/": { href: "/fr/outils/tableau-descriptif-correlations-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
-    "/herramientas/generador-baremos-percentiles/": { href: "/evaluacion/", label: "Voir les tests gratuits →" }
+    "/herramientas/generador-baremos-percentiles/": { href: "/fr/tests/", label: "Voir les tests gratuits →" }
   };
 
   function showPostExportToast() {
@@ -813,7 +813,7 @@
     if (existing) existing.remove();
     var pth = String((document.documentElement.getAttribute("data-es")||location.pathname) || "/");
     if (!pth.endsWith("/")) pth += "/";
-    var next = NEXT_STEP_FLOW[pth] || { href: "/evaluacion/", label: "Voir les tests gratuits →" };
+    var next = NEXT_STEP_FLOW[pth] || { href: "/fr/tests/", label: "Voir les tests gratuits →" };
     var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
     var waMsg = "Je te partage cet outil gratuit de BIVEC Open Lab (il génère des tableaux prêts pour Word APA 7 sans installer SPSS) : " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);

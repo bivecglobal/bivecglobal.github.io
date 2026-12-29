@@ -161,7 +161,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
-  <script src="/shared/bivec-chrome.js?v=20261229v391" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261229v393" defer></script>
   <!-- BIVEC:CHROME:END -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacidad y Ética de Datos | BIVEC Open Lab" />
@@ -171,7 +171,7 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <script src="/shared/bivec-movil.js?v=20261229v391" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261229v393" defer></script>
 </head>
 <body data-serie="proyecto">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -299,6 +299,7 @@
       <li><strong>Sin datos personales:</strong> no pedimos nombre, documento, correo, teléfono ni dirección.</li>
       <li><strong>Cálculo local:</strong> los puntajes, el informe PDF y el Excel se generan dentro de tu navegador.</li>
       <li><strong>Aporte opcional a ciencia abierta (mayores de 18 años):</strong> solo si aceptas al inicio y no desmarcas la casilla al finalizar, se guardan tus puntajes numéricos, país a nivel macro, edad/sexo opcionales y tiempos por pregunta. Nunca guardamos tu dirección IP junto a tus respuestas. Si marcas la casilla adicional de datos abiertos (Hugging Face / Zenodo), la edad se agrupa en rangos, la fecha se recorta al mes (<code>AAAA-MM</code>) y se aplica supresión estadística (<em>k</em> ≥ 10).</li>
+      <li><strong>Tests en inglés, portugués y francés (mayores de 18 años):</strong> las respuestas se quedan en tu dispositivo. Solo si marcas la casilla opcional se guardan las respuestas, el tiempo por pregunta y el país. No se guardan nombre, edad, correo ni dirección IP. Cada idioma tiene su propia base de datos, separada de las demás y de la española.</li>
       <li><strong>Voluntariado “Apoyo en crisis por chat” (mayores de 18 años):</strong> guardamos tu país, grupo de edad, sexo, profesión, respuestas, textos que escribas y tiempos, sin correo ni dirección IP. Publicamos resultados en conjunto y textos sin tu nombre. Los datos los custodia BIVEC y no se ofrecen para descargar. Tu nombre y tu perfil solo se guardan si eliges aparecer en la lista de voluntarios. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</li>
       <li><strong>Avance en los voluntariados:</strong> tu navegador recuerda qué historias terminaste y tu país, edad, sexo y profesión, para sugerirte la siguiente y no volver a preguntarte. Esa memoria no se envía a BIVEC y se va si borras los datos del navegador. Si compartes tu enlace, lleva un código al azar que solo sirve para contar cuántas personas entraron por él.</li>
       <li><strong>Voluntariado “¿Se ve el faro en tu país?” (mayores de 18 años):</strong> guardamos país, grupo de edad, sexo, profesión, las opciones que tocas y los tiempos. Todas las preguntas son sobre tu país o tu entorno: no preguntamos por tu salud ni hay espacio para contar tu historia. Los porcentajes se publican solo con 15 personas o más por grupo. Se borra igual, con tu código.</li>

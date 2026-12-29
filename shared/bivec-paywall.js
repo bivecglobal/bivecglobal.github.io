@@ -142,7 +142,29 @@
   }
   global.BivecPrecios = PRECIOS;
 
+  // Los planes en inglés y francés. Los paquetes del Studio ya traían sus textos en planSpec.
+  const PLAN_X = {
+    en: {
+      report_pass: g => ({ badge: "One report · One-time payment", title: g ? "Download this group report with your branding" : "Download this report with your branding", price: `$${PRECIOS.informe} USD`, term: "one-time payment · this report only", cta: `Unlock this report ($${PRECIOS.informe} USD)`, bullets: ["Editable Word (.docx) and PDF, without BIVEC branding", "With your logo, your signature and the text you edited", "The PDF with BIVEC branding and the CSV stay free"] }),
+      study_pass: () => ({ badge: "One-Time Pass · One-time payment", title: "One-Time Pass (one study)", price: "$29 USD", term: "one-time payment · no subscription", cta: "Activate One-Time Pass ($29 USD)", bullets: ["Editable Word (.docx) reports with your logo and no BIVEC branding", "600 DPI Publication Kit (TIFF, Word, R and Python scripts) in BIVEC Studio", "14-day refund guarantee"], switchLabel: "Working on several studies this year? See BIVEC Pro ($149 USD/year)", switchTo: "pro_annual" }),
+      pro_annual: () => ({ badge: "BIVEC Pro · Annual plan", title: "BIVEC Pro (all your studies and reports)", price: "$149 USD", term: "/ year · one annual payment", cta: "Activate BIVEC Pro ($149 USD/year)", bullets: ["Unlimited Word (.docx) and PDF reports with your logo", "Unlimited 600 DPI Publication Kits in BIVEC Studio", "Separate workspaces for each lab, clinic or project", "Cancel whenever you like · 14-day refund guarantee"], switchLabel: "Only one study? See the One-Time Pass ($29 USD)", switchTo: "study_pass" })
+    },
+    fr: {
+      report_pass: g => ({ badge: "Un rapport · Paiement unique", title: g ? "Télécharger ce rapport de groupe à votre image" : "Télécharger ce rapport à votre image", price: `$${PRECIOS.informe} USD`, term: "paiement unique · ce rapport uniquement", cta: `Débloquer ce rapport ($${PRECIOS.informe} USD)`, bullets: ["Word (.docx) modifiable et PDF, sans la marque BIVEC", "Avec votre logo, votre signature et vos textes modifiés", "Le PDF avec la marque BIVEC et le CSV restent gratuits"] }),
+      study_pass: () => ({ badge: "Pass Unique · Paiement unique", title: "Pass Unique (une étude)", price: "$29 USD", term: "paiement unique · sans abonnement", cta: "Activer le Pass Unique ($29 USD)", bullets: ["Rapports Word (.docx) modifiables avec votre logo, sans la marque BIVEC", "Pack Publication 600 DPI (TIFF, Word, scripts R et Python) dans BIVEC Studio", "Remboursement garanti pendant 14 jours"], switchLabel: "Plusieurs études dans l’année ? Voir BIVEC Pro ($149 USD/an)", switchTo: "pro_annual" }),
+      pro_annual: () => ({ badge: "BIVEC Pro · Formule annuelle", title: "BIVEC Pro (toutes vos études et tous vos rapports)", price: "$149 USD", term: "/ an · un paiement annuel", cta: "Activer BIVEC Pro ($149 USD/an)", bullets: ["Rapports Word (.docx) et PDF illimités avec votre logo", "Packs Publication 600 DPI illimités dans BIVEC Studio", "Un espace séparé pour chaque laboratoire, cabinet ou projet", "Résiliation à tout moment · remboursement garanti pendant 14 jours"], switchLabel: "Une seule étude ? Voir le Pass Unique ($29 USD)", switchTo: "study_pass" })
+    }
+  };
+  const REQ_X = {
+    es: null,
+    en: ["Request registered", "Tracking code:", "We received your request for", "We will reply from lab@somosbivec.com within 24 business hours with the payment and activation steps.", "Write now", "This report"],
+    fr: ["Demande enregistrée", "Code de suivi :", "Nous avons reçu votre demande pour", "Nous vous répondrons depuis lab@somosbivec.com sous 24 h ouvrées avec les étapes de paiement et d’activation.", "Écrire maintenant", "Ce rapport"],
+    pt: ["Pedido registrado", "Código de acompanhamento:", "Recebemos seu pedido para", "Responderemos de lab@somosbivec.com em até 24 h úteis com as instruções de pagamento e ativação.", "Escrever agora", "Este relatório"]
+  };
+
   function planSpec(planKey) {
+    const X = PLAN_X[getPwLang()];
+    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass") return X[planKey](Boolean((_ctx || {}).esGrupo));
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
       if (getPwLang() === "pt") {
@@ -778,7 +800,7 @@
       proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
       lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
       proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
-      trustPass: "Paiement unique en USD · Sans abonnement · Facture fiscale officielle et garantie 14 jours",
+      trustPass: "Paiement unique en USD · Sans abonnement · Reçu international et remboursement garanti 14 jours",
       trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Facture internationale et garantie 14 jours",
       reqBadge: "Activation directe", reqTitle: "Activer :",
       reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
@@ -932,6 +954,11 @@
     }
 
     if (_ctx.view === "request_sent") {
+      const rq = REQ_X[getPwLang()];
+      if (rq) {
+        card.innerHTML = `<div class="bpw-ok"><div class="bpw-ok-ic">${SVG_CHECK}</div><h3 class="bpw-h">${esc(rq[0])}</h3><p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">${esc(rq[1])} <strong>${esc(_ctx.requestCode || "")}</strong>.<br>${esc(rq[2])} <strong>${esc(_ctx.reqEmail || "")}</strong>. ${esc(rq[3])}</p><a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("BIVEC · " + (_ctx.requestCode || ""))}">${esc(rq[4])}</a><button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button></div>`;
+        return;
+      }
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
@@ -985,7 +1012,7 @@
     }
 
     if (_ctx.view === "request_form") {
-      const targetTxt = _ctx.activePlan === "report_pass" ? `Este informe ($${PRECIOS.informe} USD)` : _ctx.activePlan === "study_pass"
+      const targetTxt = _ctx.activePlan === "report_pass" ? `${(REQ_X[getPwLang()] || [])[5] || "Este informe"} ($${PRECIOS.informe} USD)` : _ctx.activePlan === "study_pass"
         ? `${pwT.passTab} (${pwT.passSub})`
         : `${pwT.proTab} (${pwT.proSub})`;
       card.innerHTML = `
@@ -1089,7 +1116,7 @@
 
     const planTabsHtml = _ctx.lockPlan ? "" : `
       <div class="bpw-tabs${_ctx.trigger === "report_edit" ? " tres" : ""}" role="tablist" aria-label="${esc(pwT.choosePlan)}">
-        ${_ctx.trigger === "report_edit" ? `<button type="button" role="tab" aria-selected="${_ctx.activePlan === "report_pass"}" class="bpw-tab ${_ctx.activePlan === "report_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('report_pass')"><span>Este informe</span><small>$${PRECIOS.informe} USD</small></button>` : ""}
+        ${_ctx.trigger === "report_edit" ? `<button type="button" role="tab" aria-selected="${_ctx.activePlan === "report_pass"}" class="bpw-tab ${_ctx.activePlan === "report_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('report_pass')"><span>${esc((REQ_X[getPwLang()] || [])[5] || "Este informe")}</span><small>$${PRECIOS.informe} USD</small></button>` : ""}
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
           <span>${esc(pwT.passTab)}</span><small>${esc(pwT.passSub)}</small>
         </button>
@@ -1668,7 +1695,7 @@
         isPro,
         credits,
         workspaceId: activeWs.id || "",
-        workspaceName: activeWs.name || "Mi espacio",
+        workspaceName: activeWs.name || ({ en: "My workspace", pt: "Meu espaço", fr: "Mon espace" }[getPwLang()] || "Mi espacio"),
         userEmail: d.user?.email || ""
       };
     } catch (e) {
@@ -1736,7 +1763,7 @@
       totalN: Number(o.totalN || 0),
       maxRows: Number(o.maxRows || 200),
       workspaceId: o.workspaceId || "",
-      workspaceName: o.workspaceName || "Mi espacio",
+      workspaceName: o.workspaceName || ({ en: "My workspace", pt: "Meu espaço", fr: "Mon espace" }[getPwLang()] || "Mi espacio"),
       workspacePlan: o.workspacePlan || "free",
       userEmail: o.userEmail || "",
       authToken: o.authToken || "",

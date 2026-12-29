@@ -1,0 +1,730 @@
+{
+ "SATEPSI_NOTA": "Ces questionnaires sont d'usage libre ou du domaine public. Ils servent au dépistage, à la recherche, à l'enseignement et à la connaissance de soi. Ils ne remplacent ni une évaluation clinique ni un diagnostic.",
+ "rses": {
+  "id": "rses",
+  "title": "Échelle d'estime de soi de Rosenberg (EES-10)",
+  "shortTitle": "Estime de soi de Rosenberg",
+  "subtitle": "10 items · 2 min",
+  "cortes": [
+   30,
+   34
+  ],
+  "prompt": "À quel point êtes-vous d'accord avec cette phrase ?",
+  "ref": "Rosenberg, M. (1965). Society and the adolescent self-image. Version française : Vallières, E. F., & Vallerand, R. J. (1990). Traduction et validation canadienne-française de l'échelle de l'estime de soi de Rosenberg. International Journal of Psychology, 25(2), 305–316.",
+  "options": [
+   {
+    "v": 1,
+    "l": "Tout à fait en désaccord"
+   },
+   {
+    "v": 2,
+    "l": "Plutôt en désaccord"
+   },
+   {
+    "v": 3,
+    "l": "Plutôt en accord"
+   },
+   {
+    "v": 4,
+    "l": "Tout à fait en accord"
+   }
+  ],
+  "items": [
+   {
+    "id": "R1",
+    "rev": false,
+    "t": "Je pense que je suis une personne de valeur, au moins égale à n'importe qui d'autre."
+   },
+   {
+    "id": "R2",
+    "rev": false,
+    "t": "Je pense que je possède un certain nombre de belles qualités."
+   },
+   {
+    "id": "R3",
+    "rev": true,
+    "t": "Tout bien considéré, je suis porté(e) à me considérer comme un(e) raté(e)."
+   },
+   {
+    "id": "R4",
+    "rev": false,
+    "t": "Je suis capable de faire les choses aussi bien que la majorité des gens."
+   },
+   {
+    "id": "R5",
+    "rev": true,
+    "t": "Je sens peu de raisons d'être fier(e) de moi."
+   },
+   {
+    "id": "R6",
+    "rev": false,
+    "t": "J'ai une attitude positive vis-à-vis de moi-même."
+   },
+   {
+    "id": "R7",
+    "rev": false,
+    "t": "Dans l'ensemble, je suis satisfait(e) de moi."
+   },
+   {
+    "id": "R8",
+    "rev": true,
+    "t": "J'aimerais avoir plus de respect pour moi-même."
+   },
+   {
+    "id": "R9",
+    "rev": true,
+    "t": "Parfois, je me sens vraiment inutile."
+   },
+   {
+    "id": "R10",
+    "rev": true,
+    "t": "Il m'arrive de penser que je suis un(e) bon(ne) à rien."
+   }
+  ]
+ },
+ "phq_gad": {
+  "id": "phq_gad",
+  "title": "PHQ-9 et GAD-7 : dépression et anxiété",
+  "shortTitle": "PHQ-9 et GAD-7",
+  "subtitle": "16 items · 3 min",
+  "prompt": "Au cours des deux dernières semaines, à quelle fréquence avez-vous été dérangé(e) par ce problème ?",
+  "ref": "Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). Journal of General Internal Medicine, 16(9), 606–613. Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). Archives of Internal Medicine, 166(10), 1092–1097. Versions françaises diffusées par Pfizer (PHQ Screeners).",
+  "options": [
+   {
+    "v": 0,
+    "l": "Jamais"
+   },
+   {
+    "v": 1,
+    "l": "Plusieurs jours"
+   },
+   {
+    "v": 2,
+    "l": "Plus de la moitié des jours"
+   },
+   {
+    "v": 3,
+    "l": "Presque tous les jours"
+   }
+  ],
+  "items": [
+   {
+    "id": "PHQ1",
+    "g": "PHQ",
+    "t": "Peu d'intérêt ou de plaisir à faire des choses"
+   },
+   {
+    "id": "PHQ2",
+    "g": "PHQ",
+    "t": "Se sentir triste, déprimé(e) ou désespéré(e)"
+   },
+   {
+    "id": "PHQ3",
+    "g": "PHQ",
+    "t": "Difficultés à s'endormir ou à rester endormi(e), ou trop dormir"
+   },
+   {
+    "id": "PHQ4",
+    "g": "PHQ",
+    "t": "Se sentir fatigué(e) ou avoir peu d'énergie"
+   },
+   {
+    "id": "PHQ5",
+    "g": "PHQ",
+    "t": "Peu d'appétit ou trop manger"
+   },
+   {
+    "id": "PHQ6",
+    "g": "PHQ",
+    "t": "Mauvaise perception de vous-même, ou vous pensez que vous êtes un perdant ou que vous n'avez pas satisfait vos propres attentes ou celles de votre famille"
+   },
+   {
+    "id": "PHQ7",
+    "g": "PHQ",
+    "t": "Difficultés à se concentrer sur des choses telles que lire le journal ou regarder la télévision"
+   },
+   {
+    "id": "PHQ8",
+    "g": "PHQ",
+    "t": "Vous bougez ou parlez si lentement que les autres personnes ont pu le remarquer. Ou au contraire, vous êtes si agité(e) que vous bougez beaucoup plus que d'habitude"
+   },
+   {
+    "id": "PHQ9",
+    "g": "PHQ",
+    "t": "Vous avez pensé que vous seriez mieux mort(e) ou pensé à vous blesser d'une façon ou d'une autre"
+   },
+   {
+    "id": "GAD1",
+    "g": "GAD",
+    "t": "Sentiment de nervosité, d'anxiété ou de tension"
+   },
+   {
+    "id": "GAD2",
+    "g": "GAD",
+    "t": "Incapable d'arrêter de vous inquiéter ou de contrôler vos inquiétudes"
+   },
+   {
+    "id": "GAD3",
+    "g": "GAD",
+    "t": "Inquiétudes excessives à propos de tout et de rien"
+   },
+   {
+    "id": "GAD4",
+    "g": "GAD",
+    "t": "Difficulté à se détendre"
+   },
+   {
+    "id": "GAD5",
+    "g": "GAD",
+    "t": "Agitation telle qu'il est difficile de rester tranquille"
+   },
+   {
+    "id": "GAD6",
+    "g": "GAD",
+    "t": "Devenir facilement contrarié(e) ou irritable"
+   },
+   {
+    "id": "GAD7",
+    "g": "GAD",
+    "t": "Avoir peur que quelque chose d'épouvantable puisse arriver"
+   }
+  ]
+ },
+ "cbi": {
+  "id": "cbi",
+  "title": "Test de burnout CBI (Copenhagen Burnout Inventory)",
+  "shortTitle": "Burnout CBI-19",
+  "subtitle": "19 items · 3 min",
+  "ref": "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192–207. Traduction française : BIVEC Open Lab, sans étude de validation publiée.",
+  "scales": {
+   "PB": {
+    "name": "Épuisement personnel",
+    "sub": "Fatigue physique et psychique générale"
+   },
+   "WB": {
+    "name": "Épuisement lié au travail",
+    "sub": "Fatigue que vous associez à votre travail"
+   },
+   "CB": {
+    "name": "Épuisement lié à la relation",
+    "sub": "Fatigue liée au contact avec les personnes accompagnées"
+   }
+  },
+  "optionsFreq": [
+   {
+    "v": 100,
+    "l": "Toujours"
+   },
+   {
+    "v": 75,
+    "l": "Souvent"
+   },
+   {
+    "v": 50,
+    "l": "Parfois"
+   },
+   {
+    "v": 25,
+    "l": "Rarement"
+   },
+   {
+    "v": 0,
+    "l": "Jamais / presque jamais"
+   }
+  ],
+  "optionsDeg": [
+   {
+    "v": 100,
+    "l": "À un très haut degré"
+   },
+   {
+    "v": 75,
+    "l": "À un haut degré"
+   },
+   {
+    "v": 50,
+    "l": "Moyennement"
+   },
+   {
+    "v": 25,
+    "l": "À un faible degré"
+   },
+   {
+    "v": 0,
+    "l": "À un très faible degré"
+   }
+  ],
+  "items": [
+   {
+    "id": "PB1",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence vous sentez-vous fatigué(e) ?"
+   },
+   {
+    "id": "PB2",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence êtes-vous physiquement épuisé(e) ?"
+   },
+   {
+    "id": "PB3",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence êtes-vous émotionnellement épuisé(e) ?"
+   },
+   {
+    "id": "PB4",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence pensez-vous : « Je n'en peux plus » ?"
+   },
+   {
+    "id": "PB5",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence vous sentez-vous vidé(e) ?"
+   },
+   {
+    "id": "PB6",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "À quelle fréquence vous sentez-vous faible et susceptible de tomber malade ?"
+   },
+   {
+    "id": "WB1",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Votre travail est-il épuisant sur le plan émotionnel ?"
+   },
+   {
+    "id": "WB2",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Vous sentez-vous épuisé(e) à cause de votre travail ?"
+   },
+   {
+    "id": "WB3",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Votre travail vous frustre-t-il ?"
+   },
+   {
+    "id": "WB4",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Vous sentez-vous vidé(e) à la fin d'une journée de travail ?"
+   },
+   {
+    "id": "WB5",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Êtes-vous épuisé(e) le matin à l'idée d'une autre journée de travail ?"
+   },
+   {
+    "id": "WB6",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Avez-vous l'impression que chaque heure de travail est fatigante ?"
+   },
+   {
+    "id": "WB7",
+    "s": "WB",
+    "kind": "freq",
+    "rev": true,
+    "t": "Avez-vous assez d'énergie pour votre famille et vos amis pendant votre temps libre ?"
+   },
+   {
+    "id": "CB1",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Trouvez-vous difficile de travailler avec des clients, patients ou élèves ?"
+   },
+   {
+    "id": "CB2",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Trouvez-vous frustrant de travailler avec des clients, patients ou élèves ?"
+   },
+   {
+    "id": "CB3",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Travailler avec des clients, patients ou élèves vous prend-il toute votre énergie ?"
+   },
+   {
+    "id": "CB4",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Avez-vous l'impression de donner plus que vous ne recevez quand vous travaillez avec eux ?"
+   },
+   {
+    "id": "CB5",
+    "s": "CB",
+    "kind": "freq",
+    "rev": false,
+    "t": "En avez-vous assez de travailler avec des clients, patients ou élèves ?"
+   },
+   {
+    "id": "CB6",
+    "s": "CB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Vous demandez-vous parfois combien de temps vous pourrez continuer à travailler avec eux ?"
+   }
+  ]
+ },
+ "holland": {
+  "id": "holland",
+  "title": "Test d'orientation Holland (RIASEC)",
+  "shortTitle": "Orientation (Holland)",
+  "subtitle": "30 activités · 4 min",
+  "prompt": "Aimeriez-vous faire cette activité ? Ne pensez ni au salaire ni aux études nécessaires.",
+  "ref": "Holland, J. L. (1997). Making vocational choices (3e éd.). O*NET® Mini Interest Profiler : Rounds, J., Wee, C. J. M., Cao, M., Song, C., & Lewis, P. (2016). Traduction française : BIVEC Open Lab, sans étude de validation publiée.",
+  "areas": {
+   "R": {
+    "name": "Réaliste",
+    "sub": "Travail pratique avec des outils, des machines, des plantes ou des animaux",
+    "uni": "Génie mécanique ou civil, agronomie, écoles d'ingénieurs",
+    "tec": "CAP ou BTS électricité, menuiserie, maintenance, aménagement paysager"
+   },
+   "I": {
+    "name": "Investigateur",
+    "sub": "Recherche, analyse et résolution de problèmes complexes",
+    "uni": "Biologie, médecine, physique, science des données, psychologie",
+    "tec": "BTS ou BUT analyses de biologie, mesures physiques, informatique"
+   },
+   "A": {
+    "name": "Artistique",
+    "sub": "Créer, écrire, jouer et concevoir",
+    "uni": "Arts, design, architecture, cinéma, lettres",
+    "tec": "BTS ou DN MADE design, métiers de l'audiovisuel, photographie"
+   },
+   "S": {
+    "name": "Social",
+    "sub": "Enseigner, aider et soigner",
+    "uni": "Sciences de l'éducation, soins infirmiers, orthophonie, psychologie",
+    "tec": "Diplômes d'éducateur, d'aide-soignant, d'assistant de service social"
+   },
+   "E": {
+    "name": "Entreprenant",
+    "sub": "Diriger, convaincre et mener des projets",
+    "uni": "Gestion, droit, économie, écoles de commerce",
+    "tec": "BTS ou BUT commerce, négociation, création d'entreprise"
+   },
+   "C": {
+    "name": "Conventionnel",
+    "sub": "Organiser des données, des dossiers et des procédures",
+    "uni": "Comptabilité, finance, statistique, gestion",
+    "tec": "BTS comptabilité, assistanat, logistique"
+   }
+  },
+  "options": [
+   {
+    "v": 0,
+    "l": "Pas du tout"
+   },
+   {
+    "v": 1,
+    "l": "Plutôt pas"
+   },
+   {
+    "v": 2,
+    "l": "Je ne sais pas"
+   },
+   {
+    "v": 3,
+    "l": "Plutôt oui"
+   },
+   {
+    "v": 4,
+    "l": "Beaucoup"
+   }
+  ],
+  "items": [
+   {
+    "id": "H1",
+    "c": "R",
+    "t": "Fabriquer des meubles de cuisine"
+   },
+   {
+    "id": "H2",
+    "c": "I",
+    "t": "Mettre au point un nouveau médicament"
+   },
+   {
+    "id": "H3",
+    "c": "A",
+    "t": "Écrire des livres ou des pièces de théâtre"
+   },
+   {
+    "id": "H4",
+    "c": "S",
+    "t": "Aider des personnes qui ont des problèmes personnels ou émotionnels"
+   },
+   {
+    "id": "H5",
+    "c": "E",
+    "t": "Diriger un service dans une grande entreprise"
+   },
+   {
+    "id": "H6",
+    "c": "C",
+    "t": "Installer des logiciels sur les ordinateurs d'un grand réseau"
+   },
+   {
+    "id": "H7",
+    "c": "R",
+    "t": "Réparer des appareils électroménagers"
+   },
+   {
+    "id": "H8",
+    "c": "I",
+    "t": "Étudier des moyens de réduire la pollution de l'eau"
+   },
+   {
+    "id": "H9",
+    "c": "A",
+    "t": "Composer ou arranger de la musique"
+   },
+   {
+    "id": "H10",
+    "c": "S",
+    "t": "Conseiller des personnes sur leur orientation professionnelle"
+   },
+   {
+    "id": "H11",
+    "c": "E",
+    "t": "Créer votre propre entreprise"
+   },
+   {
+    "id": "H12",
+    "c": "C",
+    "t": "Utiliser une calculatrice"
+   },
+   {
+    "id": "H13",
+    "c": "R",
+    "t": "Assembler des pièces électroniques"
+   },
+   {
+    "id": "H14",
+    "c": "I",
+    "t": "Réaliser des expériences de chimie"
+   },
+   {
+    "id": "H15",
+    "c": "A",
+    "t": "Créer des effets spéciaux pour le cinéma"
+   },
+   {
+    "id": "H16",
+    "c": "S",
+    "t": "Pratiquer des soins de rééducation"
+   },
+   {
+    "id": "H17",
+    "c": "E",
+    "t": "Négocier des contrats commerciaux"
+   },
+   {
+    "id": "H18",
+    "c": "C",
+    "t": "Tenir les registres d'expédition et de réception"
+   },
+   {
+    "id": "H19",
+    "c": "R",
+    "t": "Conduire un camion pour livrer des colis à des bureaux et des particuliers"
+   },
+   {
+    "id": "H20",
+    "c": "I",
+    "t": "Examiner des échantillons de sang au microscope"
+   },
+   {
+    "id": "H21",
+    "c": "A",
+    "t": "Peindre des décors de théâtre"
+   },
+   {
+    "id": "H22",
+    "c": "S",
+    "t": "Faire du bénévolat dans une association"
+   },
+   {
+    "id": "H23",
+    "c": "E",
+    "t": "Commercialiser une nouvelle ligne de vêtements"
+   },
+   {
+    "id": "H24",
+    "c": "C",
+    "t": "Faire l'inventaire des fournitures avec un terminal portable"
+   },
+   {
+    "id": "H25",
+    "c": "R",
+    "t": "Contrôler la qualité des pièces avant leur expédition"
+   },
+   {
+    "id": "H26",
+    "c": "I",
+    "t": "Trouver une meilleure façon de prévoir la météo"
+   },
+   {
+    "id": "H27",
+    "c": "A",
+    "t": "Écrire des scénarios de films ou de séries"
+   },
+   {
+    "id": "H28",
+    "c": "S",
+    "t": "Enseigner dans un lycée"
+   },
+   {
+    "id": "H29",
+    "c": "E",
+    "t": "Vendre des articles dans un grand magasin"
+   },
+   {
+    "id": "H30",
+    "c": "C",
+    "t": "Affranchir, trier et distribuer le courrier d'une organisation"
+   }
+  ]
+ },
+ "big_five": {
+  "id": "big_five",
+  "title": "Test de personnalité Big Five (IPIP-NEO-120)",
+  "shortTitle": "Big Five (IPIP-NEO-120)",
+  "subtitle": "120 items · 5 facteurs et 30 facettes",
+  "prompt": "Cette phrase vous décrit-elle bien, tel(le) que vous êtes en général ?",
+  "ref": "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. Journal of Research in Personality, 51, 78–89. Adaptation française : Thiry, B., & Piolti, M. (2023), d'après Gravel, avec des retouches de BIVEC. Valeurs de référence : Kajonius, P. J., & Johnson, J. A. (2019), N = 320 128, États-Unis.",
+  "options": [
+   {
+    "v": 1,
+    "l": "Pas du tout"
+   },
+   {
+    "v": 2,
+    "l": "Plutôt pas"
+   },
+   {
+    "v": 3,
+    "l": "Ni oui ni non"
+   },
+   {
+    "v": 4,
+    "l": "Plutôt"
+   },
+   {
+    "v": 5,
+    "l": "Tout à fait"
+   }
+  ],
+  "domains": [
+   {
+    "code": "N",
+    "name": "Névrosisme",
+    "poleLo": "Stabilité émotionnelle",
+    "poleHi": "Réactivité émotionnelle",
+    "facets": [
+     "Anxiété",
+     "Colère",
+     "Dépression",
+     "Timidité",
+     "Impulsivité",
+     "Vulnérabilité"
+    ],
+    "descHi": "Vous ressentez le stress et l'inquiétude plus souvent que la plupart des gens, parfois avec intensité.",
+    "descMid": "Vous réagissez à la pression comme la plupart des gens, et vous récupérez.",
+    "descLo": "Vous restez calme en général et récupérez vite quand les choses tournent mal."
+   },
+   {
+    "code": "E",
+    "name": "Extraversion",
+    "poleLo": "Réserve",
+    "poleHi": "Sociabilité",
+    "facets": [
+     "Cordialité",
+     "Grégarité",
+     "Assertivité",
+     "Niveau d'activité",
+     "Recherche de sensations",
+     "Gaieté"
+    ],
+    "descHi": "Le contact des autres vous donne de l'énergie ; vous prenez l'initiative et cherchez l'activité.",
+    "descMid": "Vous aimez la compagnie et avez aussi besoin de moments seul(e).",
+    "descLo": "Vous préférez les lieux calmes, quelques proches et le temps de réfléchir."
+   },
+   {
+    "code": "O",
+    "name": "Ouverture à l'expérience",
+    "poleLo": "Sens pratique",
+    "poleHi": "Curiosité",
+    "facets": [
+     "Imagination",
+     "Intérêts artistiques",
+     "Émotivité",
+     "Goût de l'aventure",
+     "Intellect",
+     "Libéralisme"
+    ],
+    "descHi": "Vous êtes curieux(se), aimez les idées et l'art, et le changement vous attire.",
+    "descMid": "Vous associez la curiosité à des méthodes pratiques et éprouvées.",
+    "descLo": "Vous préférez le concret, le familier et le pratique."
+   },
+   {
+    "code": "A",
+    "name": "Agréabilité",
+    "poleLo": "Franchise, scepticisme",
+    "poleHi": "Coopération",
+    "facets": [
+     "Confiance",
+     "Moralité",
+     "Altruisme",
+     "Coopération",
+     "Modestie",
+     "Sympathie"
+    ],
+    "descHi": "Vous faites confiance, coopérez facilement et tenez compte de ce que ressentent les autres.",
+    "descMid": "Vous conciliez attention aux autres et défense de votre point de vue.",
+    "descLo": "Vous êtes direct(e), compétitif(ve) ou prudent(e) face aux intentions des autres."
+   },
+   {
+    "code": "C",
+    "name": "Conscience",
+    "poleLo": "Spontanéité",
+    "poleHi": "Organisation",
+    "facets": [
+     "Efficacité personnelle",
+     "Ordre",
+     "Sens du devoir",
+     "Recherche de réussite",
+     "Autodiscipline",
+     "Prudence"
+    ],
+    "descHi": "Vous planifiez, tenez vos engagements et persévérez jusqu'au bout.",
+    "descMid": "Vous êtes fiable et savez aussi changer de plan.",
+    "descLo": "Vous êtes spontané(e) et souple ; les routines strictes vous conviennent moins."
+   }
+  ]
+ }
+}

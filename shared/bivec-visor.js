@@ -4,6 +4,10 @@
    Todo se dibuja en el aparato: el documento no se envía a ningún lado. */
 (function (w, d) {
   "use strict";
+  var I = { en: { "Cerrar": "Close", "Versión": "Version", "Preparando la vista previa…": "Preparing the preview…", "Tamaño": "Size", "Alejar": "Zoom out", "Ampliar": "Zoom in", "Vista previa": "Preview", "Compartir": "Share", "Descargar PDF": "Download PDF", "Página ": "Page ", " de ": " of ", "No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.": "This browser could not show the preview. You can download the file." },
+    pt: { "Cerrar": "Fechar", "Versión": "Versão", "Preparando la vista previa…": "Preparando a pré-visualização…", "Tamaño": "Tamanho", "Alejar": "Afastar", "Ampliar": "Aproximar", "Vista previa": "Pré-visualização", "Compartir": "Compartilhar", "Descargar PDF": "Baixar PDF", "Página ": "Página ", " de ": " de ", "No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.": "Este navegador não conseguiu mostrar a pré-visualização. Você pode baixar o arquivo." },
+    fr: { "Cerrar": "Fermer", "Versión": "Version", "Preparando la vista previa…": "Préparation de l’aperçu…", "Tamaño": "Taille", "Alejar": "Réduire", "Ampliar": "Agrandir", "Vista previa": "Aperçu", "Compartir": "Partager", "Descargar PDF": "Télécharger le PDF", "Página ": "Page ", " de ": " sur ", "No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.": "Ce navigateur n’a pas pu afficher l’aperçu. Vous pouvez télécharger le fichier." } };
+  function T(x) { var l = I[(document.documentElement.lang || "").slice(0, 2)]; return l && l[x] || x; }
   if (w.BivecVisor) return;
   var CSS = ".bvz{position:fixed;inset:0;z-index:100000;background:#DFE5EC;display:flex;flex-direction:column;font:16px/1.4 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1B2430;color-scheme:light}.bvz *{box-sizing:border-box}"
     + ".bvz-t,.bvz-p{flex:none;display:flex;align-items:center;gap:8px;background:#fff;padding:9px 12px}.bvz-t{border-bottom:1px solid #D3DBE5}.bvz-p{border-top:1px solid #D3DBE5;justify-content:center;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}.bvz-t b{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
@@ -36,8 +40,8 @@
     if (act) cierra(false);
     if (!d.getElementById("bvzCss")) { var s = d.createElement("style"); s.id = "bvzCss"; s.textContent = CSS; d.head.appendChild(s); }
     var el = d.createElement("div"); el.className = "bvz no-print" + (botones ? "" : " sola"); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", titulo);
-    el.innerHTML = '<div class="bvz-t"><b>' + esc(titulo) + '</b><button type="button" data-z="x">Cerrar</button></div>' + (versiones ? '<div class="bvz-v" role="group" aria-label="Versión">' + versiones.map(function (v, i) { return '<button type="button" data-ver="' + i + '" aria-pressed="' + (!i) + '">' + esc(v.t) + "</button>"; }).join("") + "</div>" : "")
-      + '<div class="bvz-c" tabindex="0"><div class="bvz-h"><p class="bvz-m" role="status">Preparando la vista previa…</p></div></div><div class="bvz-l" role="group" aria-label="Tamaño"><button type="button" data-z="-" aria-label="Alejar">' + LUPA(0) + '</button><span aria-live="polite">100 %</span><button type="button" data-z="+" aria-label="Ampliar">' + LUPA(1) + "</button></div>" + (botones ? '<div class="bvz-p">' + botones + "</div>" : "");
+    el.innerHTML = '<div class="bvz-t"><b>' + esc(titulo) + '</b><button type="button" data-z="x">'+T("Cerrar")+'</button></div>' + (versiones ? '<div class="bvz-v" role="group" aria-label="'+T("Versión")+'">' + versiones.map(function (v, i) { return '<button type="button" data-ver="' + i + '" aria-pressed="' + (!i) + '">' + esc(v.t) + "</button>"; }).join("") + "</div>" : "")
+      + '<div class="bvz-c" tabindex="0"><div class="bvz-h"><p class="bvz-m" role="status">'+T("Preparando la vista previa…")+'</p></div></div><div class="bvz-l" role="group" aria-label="'+T("Tamaño")+'"><button type="button" data-z="-" aria-label="'+T("Alejar")+'">' + LUPA(0) + '</button><span aria-live="polite">100 %</span><button type="button" data-z="+" aria-label="'+T("Ampliar")+'">' + LUPA(1) + "</button></div>" + (botones ? '<div class="bvz-p">' + botones + "</div>" : "");
     d.body.appendChild(el);
     var a = act = { el: el, z: 1, vivo: true, ov: d.documentElement.style.overflow, foco: d.activeElement, pag: [] };
     a.promesa = new Promise(function (ok) { a.fin = ok; }); d.documentElement.style.overflow = "hidden";
@@ -73,7 +77,7 @@
   }
   async function pinta(a, blob) {
     var turno = a.turno = (a.turno || 0) + 1, L = await pdfjs(), doc = await L.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise, h = a.el.querySelector(".bvz-h"), P = [];
-    for (var i = 1; i <= doc.numPages; i++) { var pg = await doc.getPage(i), v = pg.getViewport({ scale: 1 }), cv = d.createElement("canvas"); cv.width = 60; cv.height = Math.round(60 * v.height / v.width); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Página " + i + " de " + doc.numPages); P.push({ pg: pg, cv: cv }); }
+    for (var i = 1; i <= doc.numPages; i++) { var pg = await doc.getPage(i), v = pg.getViewport({ scale: 1 }), cv = d.createElement("canvas"); cv.width = 60; cv.height = Math.round(60 * v.height / v.width); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", T("Página ") + i + T(" de ") + doc.numPages); P.push({ pg: pg, cv: cv }); }
     if (!a.vivo || turno !== a.turno) return; h.innerHTML = ""; P.forEach(function (p) { h.appendChild(p.cv); }); a.pag = P; await nitido(a);
     var c = a.el.querySelector(".bvz-c"); if (!c.dataset.s) { c.dataset.s = 1; c.addEventListener("scroll", function () { clearTimeout(a.t); a.t = setTimeout(function () { nitido(a); }, 120); }, { passive: true }); }
   }
@@ -86,15 +90,15 @@
   function pdf(blob, nombre, o) {
     o = o || {}; var venta = o.venta, V = o.versiones && o.versiones.length > 1 ? o.versiones : null, sel = 0, listo = { 0: blob }, comparte = false;
     try { comparte = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], nombre, { type: "application/pdf" })] })); } catch (e) {}
-    var a = abre(o.titulo || "Vista previa", venta ? (venta.nota ? '<p class="bvz-n">' + esc(venta.nota) + "</p>" : "") + '<button type="button" class="p" data-z="baja">' + esc(venta.boton) + "</button>" : (comparte ? '<button type="button" data-z="comparte">Compartir</button>' : "") + '<button type="button" class="p" data-z="baja">Descargar PDF</button>', V), el = a.el, bb = el.querySelector("[data-z=baja]"), bc = el.querySelector("[data-z=comparte]");
+    var a = abre(o.titulo || T("Vista previa"), venta ? (venta.nota ? '<p class="bvz-n">' + esc(venta.nota) + "</p>" : "") + '<button type="button" class="p" data-z="baja">' + esc(venta.boton) + "</button>" : (comparte ? '<button type="button" data-z="comparte">'+T("Compartir")+'</button>' : "") + '<button type="button" class="p" data-z="baja">'+T("Descargar PDF")+'</button>', V), el = a.el, bb = el.querySelector("[data-z=baja]"), bc = el.querySelector("[data-z=comparte]");
     if (venta && venta.nota) el.classList.add("vende");
-    var falla = function () { if (a.vivo) el.querySelector(".bvz-h").innerHTML = '<p class="bvz-m">No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.</p>'; };
+    var falla = function () { if (a.vivo) el.querySelector(".bvz-h").innerHTML = '<p class="bvz-m">'+T("No se pudo mostrar la vista previa en este navegador. Puedes descargar el archivo.")+'</p>'; };
     pinta(a, blob).catch(falla);
     el.addEventListener("click", async function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.ver != null) {
         sel = +b.dataset.ver; Array.prototype.forEach.call(el.querySelectorAll("[data-ver]"), function (x, i) { x.setAttribute("aria-pressed", String(i === sel)); });
-        var v = V[sel]; bb.textContent = v.muestra ? v.boton : "Descargar PDF"; if (bc) bc.style.display = v.muestra ? "none" : "";
+        var v = V[sel]; bb.textContent = v.muestra ? v.boton : T("Descargar PDF"); if (bc) bc.style.display = v.muestra ? "none" : "";
         try { listo[sel] = listo[sel] || await v.blob(); if (sel === +b.dataset.ver) await pinta(a, listo[sel]); } catch (x) { falla(); } return;
       }
       if (b.dataset.z === "baja") {
@@ -105,12 +109,12 @@
     });
     return a.promesa;
   }
-  function imagen(cv, titulo) { var a = abre(titulo || "Vista previa", ""), i = new Image(); i.alt = titulo || ""; i.onload = function () { if (!a.vivo) return; var h = a.el.querySelector(".bvz-h"); h.innerHTML = ""; h.appendChild(i); if (a.base < 500) zoom(0, 1.75), a.el.querySelector(".bvz-c").scrollTo(0, 0); }; i.src = cv.toDataURL ? cv.toDataURL("image/png") : cv; return a.promesa; }
+  function imagen(cv, titulo) { var a = abre(titulo || T("Vista previa"), ""), i = new Image(); i.alt = titulo || ""; i.onload = function () { if (!a.vivo) return; var h = a.el.querySelector(".bvz-h"); h.innerHTML = ""; h.appendChild(i); if (a.base < 500) zoom(0, 1.75), a.el.querySelector(".bvz-c").scrollTo(0, 0); }; i.src = cv.toDataURL ? cv.toDataURL("image/png") : cv; return a.promesa; }
   /** Dibuja el PDF dentro de un contenedor propio, con su lupa. Devuelve cuántas páginas tiene. */
   async function enLinea(blob, caja) {
     var L = await pdfjs(), doc = await L.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise, z = 1, hoja = d.createElement("div"), base = Math.min(860, caja.clientWidth);
     hoja.className = "bvz-en"; hoja.style.cssText = "display:grid;gap:14px;margin:0 auto;width:" + base + "px"; var P = [];
-    for (var i = 1; i <= doc.numPages; i++) { var pg = await doc.getPage(i), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: Math.min(2400, base * Math.max(2, w.devicePixelRatio || 1)) / v0.width }), cv = d.createElement("canvas"); cv.width = Math.round(v.width); cv.height = Math.round(v.height); cv.style.cssText = "display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0f172a26"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Página " + i + " de " + doc.numPages); await pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise; P.push(cv); }
+    for (var i = 1; i <= doc.numPages; i++) { var pg = await doc.getPage(i), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: Math.min(2400, base * Math.max(2, w.devicePixelRatio || 1)) / v0.width }), cv = d.createElement("canvas"); cv.width = Math.round(v.width); cv.height = Math.round(v.height); cv.style.cssText = "display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0f172a26"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", T("Página ") + i + T(" de ") + doc.numPages); await pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise; P.push(cv); }
     if (!caja.isConnected) return 0; caja.innerHTML = ""; P.forEach(function (c) { hoja.appendChild(c); }); caja.appendChild(hoja);
     caja.zoom = function (s) { z = Math.max(1, Math.min(3, z + s * .5)); hoja.style.width = Math.round(base * z) + "px"; return z; }; return doc.numPages;
   }

@@ -35,6 +35,8 @@
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/big-five-personality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-big-five/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/big-five/"/>
   </url>
   <url>
@@ -53,6 +55,8 @@
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-gad-7-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-phq-9-gad-7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
   </url>
   <url>
@@ -98,6 +102,8 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tests/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tests/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/evaluacion/"/>
   </url>
   <url>
@@ -392,6 +398,8 @@
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/orientacion-vocacional/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/orientacao-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/holland-code-career-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-holland-riasec/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/orientacion-vocacional/"/>
   </url>
   <url>
@@ -593,6 +601,8 @@
     <image:image><image:loc>https://somosbivec.com/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/burnout-laboral/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/burnout-test-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-burnout-cbi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/burnout-laboral/"/>
   </url>
   <url>
@@ -837,6 +847,8 @@
     <priority>0.93</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/rosenberg-self-esteem-scale/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/echelle-estime-de-soi-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/escala-rosenberg/"/>
   </url>
   <url>
@@ -1438,6 +1450,8 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/rosenberg-self-esteem-scale/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/echelle-estime-de-soi-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/escala-rosenberg/"/>
   </url>
   <url>
@@ -1447,6 +1461,8 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-gad-7-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-phq-9-gad-7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
   </url>
   <url>
@@ -1456,6 +1472,8 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/burnout-laboral/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/burnout-test-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-burnout-cbi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/burnout-laboral/"/>
   </url>
   <url>
@@ -1465,6 +1483,8 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/orientacion-vocacional/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/orientacao-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/holland-code-career-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-holland-riasec/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/orientacion-vocacional/"/>
   </url>
   <url>
@@ -1474,6 +1494,8 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/big-five-personality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-big-five/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/big-five/"/>
   </url>
   <url>
@@ -1483,6 +1505,8 @@
     <priority>0.92</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tests/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tests/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/evaluacion/"/>
   </url>
   <url>
@@ -2752,5 +2776,137 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/expert-content-validity-form-word/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/grille-validation-experts-word/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/big-five-personality-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/big-five-personality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-big-five/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/big-five/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-big-five/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/big-five-personality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-big-five/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/big-five/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/burnout-test-cbi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/burnout-test-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-burnout-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/burnout-laboral/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-burnout-cbi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/burnout-test-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-burnout-cbi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/burnout-laboral/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/rosenberg-self-esteem-scale/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/rosenberg-self-esteem-scale/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/echelle-estime-de-soi-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/escala-rosenberg/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/echelle-estime-de-soi-rosenberg/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/rosenberg-self-esteem-scale/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/echelle-estime-de-soi-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/escala-rosenberg/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tests/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tests/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tests/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/evaluacion/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/tests/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tests/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tests/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/evaluacion/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/holland-code-career-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/orientacion-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/orientacao-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/holland-code-career-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-holland-riasec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/orientacion-vocacional/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-holland-riasec/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/orientacion-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/orientacao-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/holland-code-career-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-holland-riasec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/orientacion-vocacional/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/phq-9-gad-7-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-gad-7-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-phq-9-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-phq-9-gad-7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-gad-7-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-phq-9-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
   </url>
 </urlset>

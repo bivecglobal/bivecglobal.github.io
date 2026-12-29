@@ -102,11 +102,17 @@ def previo(es, s):
         s = re.sub(r'\s*<li><div><div class="ini-t-row"><strong>Riesgo laboral en (?:Ecuador|México)[\s\S]*?</li>', '', s)
         s = s.replace('href="/tesis/">\n        <span class="ini-art', 'href="/herramientas/contraste-hipotesis-apa7/">\n        <span class="ini-art').replace('href="/instituciones/#sst"', 'href="/herramientas/iramuteq-web-reinert/"')
         for a, b in (('MDT-58 · NOM-035 · 6 países', 'Entrevistas · IRaMuTeQ'), ('Evaluar mi empresa', 'Analizar entrevistas'), ('Riesgo psicosocial laboral con informe Word y Excel.', 'Agrupa los temas de tus textos sin instalar R.'), ('Ver normativa →', 'Abrir análisis de texto →'), ('Citas · Baremos · Word', '5 tipos de análisis · Word'), ('Qué test elegir, cómo citarlo y 27 calculadoras APA 7.', 'Di qué quieres comparar y te indicamos la prueba.'), ('Ver guía de tesis →', 'Elegir mi prueba →'), ('Avanzar mi tesis', 'Elegir prueba estadística'), ('6 suites laborales SST, ', ''), ('7 tests', '5 tests'), ('7 escalas', '5 escalas'), ('27 calculadoras', '24 calculadoras')): s = s.replace(a, b)
+    if es == '/evaluacion/':  # sin riesgo laboral por país, muestras ni guías que solo existen en español
+        s = s.replace('"../', '"/').replace("'../", "'/")
+        s = re.sub(r'\s*<!-- SUITE (?:MEXICO|ECUADOR)[^>]*-->\s*<article[\s\S]*?</article>', '', s); s = re.sub(r'\s*<div class="collab-bar"[\s\S]*?</div>\s*</div>', '', s, count=1); s = re.sub(r'\s*<div class="collab-bar">[\s\S]*?</div>', '', s)
+        s = re.sub(r'fetch\("https://api\.somosbivec\.com/api/stats/public"\)[\s\S]*?catch\(function\(\)\{\}\);', '', s)
+        s = re.sub(r'\s*<button type="button" class="btn-secondary" onclick="openRepPreview[^>]*>[^<]*</button>', '', s); s = re.sub(r'\s*<a class="btn-secondary" href="/[^"]*">[^<]*</a>', '', s); s = re.sub(r'\s*<section class="road-wrap"[\s\S]*?</section>', '', s)
     if es == '/herramientas/':  # sin riesgo laboral por país ni guías que solo existen en español
         s = re.sub(r'\s*<section id="sst"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<button[^>]*>Normativa SST \(6\)</button>', '', s)
         s = re.sub(r'\s*<section class="bvc-calc-bridge"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<div style="border-top:1px solid var\(--line\);padding-top:0.8rem[\s\S]*?</div>', '', s); s = re.sub(r'\s*<span>¿Eres jurado[\s\S]*?</span>', '', s)
     return s
-ALIAS = {'pt': {'/test-big-five-es/': '/pt/big-five/', '/test-phq-gad-es/': '/pt/phq-gad/', '/test-orientacion-vocacional/': '/pt/orientacao-vocacional/', '/test-burnout-cbi/': '/pt/burnout-laboral/'}, 'en': {}, 'fr': {}}
+RUT0 = json.load(open(os.path.join(AQUI, 'rutas.json'), encoding='utf8'))
+ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/phq-9/': '/phq-gad/', '/gad-7/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
 def textos(ruta):
     s = previo('/' + ruta, lee(ruta + 'index.html')); L = []; f = lambda t, c: (L.append((c, t)), t)[1]
     for v in cabeza(s).values(): v and f(v, 'cab')
@@ -247,7 +253,7 @@ def arma(es, l, L):
     head = re.sub(r'<html lang="[^"]*"', f'<html lang="{cfg["html"]}" data-es="{es}"', head)
     head = re.sub(r'(<title>)([^<]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'txt'), head)
     head = re.sub(r'((?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'cab'), head)
-    head = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', lambda m: '<script type="application/ld+json">' + enlaces(json.dumps(ld_lengua(ld_cambia(sin_img(json.loads(m.group(1))), L), cfg['html']), ensure_ascii=False), l) + '</script>', head)
+    head = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', lambda m: '<script type="application/ld+json">' + enlaces(json.dumps(ld_lengua(ld_cambia(sin_ajenos(sin_img(json.loads(m.group(1))), l), L), cfg['html']), ensure_ascii=False), l) + '</script>', head)
     head = re.sub(r'[ \t]*<meta property="og:locale:alternate"[^>]*>\r?\n', '', head).replace('content="es_ES"', f'content="{cfg["og"]}"')
     head = head.replace('../../favicon.svg', '/favicon.svg')
     U = 'https://somosbivec.com'
@@ -264,10 +270,8 @@ def arma(es, l, L):
     if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
     main = re.sub(r'aria-label="([^"{]+)"', lambda m: f'aria-label="{L.d[m.group(1)]}"' if L.d.get(m.group(1), '=')[:1] not in '=~{' else m.group(0), main)
     for a, b in VALORES.items(): main = main.replace(f'value="{a}"', f'value="{b[l]}"')
+    if es == '/voluntariado/': main = re.sub(r'(<a class="vp-btn" href="/(?:segunda-mirada|claridad|auditoria-ia|lineas-ayuda)/[^>]*>)([^<]*)', lambda m: m.group(1) + m.group(2) + {'en': ' (in Spanish)', 'pt': ' (em espanhol)', 'fr': ' (en espagnol)'}[l], main)
     if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
-    if es == '/' and l != 'pt':  # fuera del español y el portugués, lo primero son las calculadoras (los tests están en español)
-        main = main.replace('class="ini-b" href="/evaluacion/"', 'class="ini-b" href="@@"').replace('<p class="hero-sublink">', '<p class="hero-sublink" data-x>', 1)
-        main = re.sub(r'(data-x>[\s\S]*?href=")/herramientas/', r'\1/evaluacion/', main, count=1).replace(' data-x', '').replace('@@', '/herramientas/')
     if es == '/' and ruta('/evaluacion/', l) == '/evaluacion/':  # mientras no haya tests en este idioma, la portada no los ofrece
         main = re.sub(r'\s*<p class="hero-sublink">[\s\S]*?</p>', '', main); main = re.sub(r'\s*<section class="ini-sec" aria-labelledby="secTestsHome">[\s\S]*?</section>', '', main)
         main = re.sub(r'\s*<a href="/evaluacion/">\s*<span class="ini-art[\s\S]*?</a>', '', main, count=1); main = re.sub(r'\s*<li><a href="/test-[^"]*"[\s\S]*?</li>', '', main)
@@ -281,12 +285,41 @@ def arma(es, l, L):
     for k in LANGS:
         if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
     o = con_imagen(con_local(o, es, l), RUTAS[es][l], l)
+    o = re.sub(r'"/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7\.docx"( download)?', lambda _: '"' + RUTAS['/herramientas/formato-juicio-expertos-word/'][l] + '"', o)
+    if es == '/voluntariado/': o = re.sub(r'\s*<p><a href="/segunda-mirada/resultados/"[\s\S]*?</p>', '', o)
+    o = solido(o, l)
     if l != 'fr': o = o.replace('«', '“').replace('»', '”')
     return re.sub(r'<!-- BIVEC:(?:HEADER|FOOTER):(?:START|END) -->\n?', '', o)
+RELATOS = '/segunda-mirada/|/claridad/|/auditoria-ia/|/lineas-ayuda/'
+def solido(s, l):
+    """Quien entra en un idioma se queda en él: quita de la página los enlaces internos que llevan a otro idioma."""
+    i, j = s.index('<main') if '<main' in s else s.index('<body'), s.index('</main>') if '</main>' in s else s.index('<footer class="bvc-ftr"'); m = s[i:j]
+    m = re.sub(r'\s*<details class="bvc-st-idioma">[\s\S]*?</details>', '', m); m = re.sub(r'\s*<div class="ca-langs"[\s\S]*?</div>', '', m)
+    otro = lambda u: not re.match(rf'(https://somosbivec\.com)?/({l}/|app/|shared/)', u) and re.match(r'(https://somosbivec\.com)?/(?!/)', u) and not re.search(r'\.[a-z0-9]{1,5}$', u.split('?')[0].split('#')[0], re.I) and not re.match('(https://somosbivec.com)?(' + RELATOS + ')\\?', u)
+    def f(x):
+        a, t = x.group(2), x.group(3); u = re.search(r'href="([^"]*)"', a)
+        if not u or not otro(u.group(1)): return x.group(0)
+        if re.search(r'class="[^"]*(cross-card|btn|tool-card|bvc-st)', a) or re.search(r'<(strong|h3)\b', t): return ''
+        v = re.sub(r'<[^>]+>', '', t).strip()
+        return '\x00' if v[-1:] in '→↓↗' else x.group(1) + t
+    m = re.sub(r'(\s*)<a\b([^>]*)>([\s\S]*?)</a>', f, m)
+    m = re.sub(r'\x00\s*·\s*|\s*·\s*\x00|\x00', ' ', m); m = re.sub(r'(?:\s|&nbsp;)*(?:<li>\s*</li>)', '', m)
+    return s[:i] + m + s[j:]
 def pon_t(L, t, c): return L(t, 'txt' if c == 'txt' else 'atr') if LETRA.search(t) else t
 def ld_lengua(o, h):
     if isinstance(o, dict): return {k: (h if k == 'inLanguage' else ld_lengua(v, h)) for k, v in o.items()}
     return [ld_lengua(x, h) for x in o] if isinstance(o, list) else o
+def sin_ajenos(o, l):
+    """En las listas (ItemList) deja solo páginas que existen en este idioma."""
+    if isinstance(o, dict):
+        o = {k: sin_ajenos(v, l) for k, v in o.items()}
+        if o.get('@type') == 'ItemList' and isinstance(o.get('itemListElement'), list):
+            L = [x for x in o['itemListElement'] if not (lambda u: isinstance(u, str) and u.startswith('https://somosbivec.com/') and ruta(u, l) == u)(x.get('url') or (x['item'].get('url') if isinstance(x.get('item'), dict) else x.get('item')))]
+            for n, x in enumerate(L, 1): x['position'] = n
+            o['itemListElement'] = L
+            if 'numberOfItems' in o: o['numberOfItems'] = len(L)
+        return o
+    return [sin_ajenos(x, l) for x in o] if isinstance(o, list) else o
 def sin_img(o):
     """La infografía en español no describe la página en otro idioma."""
     if isinstance(o, dict) and '@graph' in o: o['@graph'] = [x for x in o['@graph'] if x.get('@type') != 'ImageObject']
@@ -346,7 +379,7 @@ def todo(rutas=None):
                 if L.falta: faltan[f'{l} {es}'] = L.falta
     for es, r in RUTAS.items():
         for l, u in [('es', es)] + [(l, r[l]) for l in LANGS if r.get(l) and not r.get('espejo')]:
-            s = lee(u[1:] + 'index.html'); n += escribe(u[1:] + 'index.html', con_imagen(pon_alternos(s, es), u, l))
+            s = lee(u[1:] + 'index.html'); s = con_imagen(pon_alternos(s, es), u, l); n += escribe(u[1:] + 'index.html', s if l == 'es' else solido(s, l))
     return n + mapa(), faltan
 if __name__ == '__main__':
     o = sys.argv[1]

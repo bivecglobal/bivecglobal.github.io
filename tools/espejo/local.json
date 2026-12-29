@@ -584,6 +584,33 @@
       ]
      ]
     ]
+   ],
+   "/evaluacion/": [
+    [
+     "Which test should I take first?",
+     "It depends on your question. For a broad picture of your personality, choose the Big Five. If you have felt low or worried in the last two weeks, choose the PHQ-9 and GAD-7. If you are deciding what to study or which job to look for, choose the career interests test. If work is wearing you out, choose the burnout test. For how you value yourself, choose the Rosenberg scale.",
+     []
+    ],
+    [
+     "Can I use these tests in a paper or class project?",
+     "Yes. All five use questions that their authors or publishers allow people to use for free, and each page names the original study, so you can cite it. Check your own sample too: report the reliability you get, not only the one published by the authors.",
+     []
+    ],
+    [
+     "What are my scores compared with?",
+     "The Big Five uses published means from 320,128 adults in the United States. The PHQ-9 and GAD-7 use the severity bands from the original studies. The other three show your own score and where it falls on the scale, with no ranking against other people.",
+     [
+      [
+       "Kajonius & Johnson (2019)",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/"
+      ]
+     ]
+    ],
+    [
+     "Can an employer use them to hire someone?",
+     "Please don't. They were not built or checked for hiring decisions, and people can guess the answer that looks best. Use them for self-knowledge, teaching, research, or as a starting point for a talk with a professional.",
+     []
+    ]
    ]
   },
   "pt": {
@@ -1147,6 +1174,38 @@
      "O orientador vai aceitar um cálculo feito no navegador?",
      "Informe no método qual ferramenta usou, a data e o teste aplicado, como faria com SPSS, Jamovi ou R. Cada arquivo Word termina com a referência pronta. Você também pode colar a matriz de exemplo desta página no Jamovi e comparar os números.",
      []
+    ],
+    [
+     "Preciso instalar algum programa?",
+     "Não. As calculadoras abrem no navegador do computador ou do celular. Copie as colunas do Excel ou do Google Planilhas, cole na página e baixe o resultado em Word. Seus dados não saem do aparelho.",
+     []
+    ]
+   ],
+   "/evaluacion/": [
+    [
+     "Por qual teste eu começo?",
+     "Depende da sua pergunta. Para conhecer sua personalidade, escolha o Big Five. Se nas últimas duas semanas você se sentiu para baixo ou preocupado, escolha o PHQ-9 e o GAD-7. Se está escolhendo curso ou profissão, use o teste vocacional. Se o trabalho está esgotando você, faça o de burnout. Para saber como você se avalia, use a escala de Rosenberg.",
+     []
+    ],
+    [
+     "Posso usar estes testes no TCC?",
+     "Pode, se o seu orientador e o comitê de ética aprovarem. Os cinco usam perguntas de uso livre, e cada página mostra o estudo original para você citar. Leia também o que cada página diz sobre a validação no Brasil: alguns têm estudos brasileiros publicados e outros usam tradução própria, ainda sem validação.",
+     []
+    ],
+    [
+     "Estes testes aparecem no SATEPSI?",
+     "O SATEPSI avalia testes psicológicos de uso exclusivo de psicólogos. Os instrumentos desta página são questionários de uso livre para rastreio, pesquisa e autoconhecimento. Se você é psicólogo e precisa emitir um laudo, consulte a lista de testes favoráveis antes de escolher.",
+     [
+      [
+       "SATEPSI, Conselho Federal de Psicologia",
+       "https://satepsi.cfp.org.br/"
+      ]
+     ]
+    ],
+    [
+     "Uma empresa pode usar para contratar?",
+     "Não use para isso. Eles não foram feitos nem testados para seleção de pessoal, e é fácil adivinhar a resposta que parece melhor. Servem para autoconhecimento, ensino, pesquisa e para começar uma conversa com um profissional.",
+     []
     ]
    ]
   },
@@ -1701,6 +1760,33 @@
     [
      "Virgule ou point pour les décimales ?",
      "En français, on écrit la virgule : 0,84. Les tableaux téléchargés ici la respectent. Si votre article paraît dans une revue en anglais, utilisez la version anglaise de la page, qui met le point et retire le zéro devant p et r.",
+     []
+    ]
+   ],
+   "/evaluacion/": [
+    [
+     "Par quel test commencer ?",
+     "Cela dépend de votre question. Pour mieux connaître votre personnalité, choisissez le Big Five. Si vous vous sentez triste ou inquiet depuis deux semaines, choisissez le PHQ-9 et le GAD-7. Pour choisir des études ou un métier, prenez le test d'intérêts professionnels. Si votre travail vous épuise, prenez le test de burnout. Pour savoir comment vous vous évaluez, prenez l'échelle de Rosenberg.",
+     []
+    ],
+    [
+     "Puis-je les utiliser dans un mémoire ?",
+     "Oui, avec l'accord de votre directeur de mémoire et, si besoin, du comité d'éthique. Les cinq tests reposent sur des questions libres d'utilisation et chaque page indique l'étude d'origine à citer. Lisez aussi ce que chaque page dit de la version française : certaines ont été validées, d'autres sont des traductions maison, encore sans validation.",
+     []
+    ],
+    [
+     "À quoi mes scores sont-ils comparés ?",
+     "Le Big Five utilise des moyennes publiées sur 320 128 adultes des États-Unis, car nous n'avons pas encore de normes françaises. Le PHQ-9 et le GAD-7 utilisent les seuils des études d'origine. Les autres tests situent votre score sur l'échelle, sans vous classer par rapport à d'autres personnes.",
+     [
+      [
+       "Kajonius et Johnson (2019)",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/"
+      ]
+     ]
+    ],
+    [
+     "Un employeur peut-il s'en servir pour recruter ?",
+     "Non, ce n'est pas leur but. Ils n'ont pas été conçus ni vérifiés pour le recrutement, et il est facile de deviner la réponse qui paraît la meilleure. Ils servent à mieux se connaître, à enseigner, à faire de la recherche ou à préparer un échange avec un professionnel.",
      []
     ]
    ]

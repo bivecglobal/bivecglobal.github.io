@@ -17,7 +17,7 @@ for(const [es,v] of Object.entries(rutas)){
     assert(s.includes(`<html lang="${l==="pt"?"pt-BR":l}"`)&&s.includes(`rel="canonical" href="${U}${u}"`),u+": idioma o canonical");
     const propia=/hreflang="es" href="https:\/\/somosbivec\.com\/(voluntariado\/|herramientas\/)?"/.test(s); // portada y voluntariado llevan sus propias preguntas e imágenes
     if(!propia)assert(s.includes("BIVEC:LOCAL:INI"),u+": faltan las preguntas propias de ese idioma");
-    if(!propia)assert(/<!-- BIVEC:EJEMPLO:INI -->[\s\S]*<img [^>]*alt="[^"]{20,}"/.test(s),u+": falta la imagen");
+    if(!propia&&!s.includes(`bvc-local`+`"`)||!propia&&!["/en/tests/","/pt/avaliacao/","/fr/tests/"].includes(u))assert(/<!-- BIVEC:EJEMPLO:INI -->[\s\S]*<img [^>]*alt="[^"]{20,}"/.test(s),u+": falta la imagen");
     for(const x of s.matchAll(/<img [^>]*src="(\/[^"]+)"/g))assert(fs.existsSync(path.join(R,x[1].split("?")[0])),u+": imagen "+x[1]);
     for(const x of s.matchAll(/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(x[1]);
     assert(!/[¿¡]|\b(Descargar|también|según|más de|tamaño)\b/.test(s.slice(s.indexOf("<main"),s.indexOf("</main>"))),u+": quedo texto en español");

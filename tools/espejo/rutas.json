@@ -6,19 +6,28 @@
   "espejo": 1
  },
  "/big-five/": {
-  "pt": "/pt/big-five/"
+  "pt": "/pt/big-five/",
+  "en": "/en/big-five-personality-test/",
+  "fr": "/fr/test-big-five/"
  },
  "/burnout-laboral/": {
-  "pt": "/pt/burnout-laboral/"
+  "pt": "/pt/burnout-laboral/",
+  "en": "/en/burnout-test-cbi/",
+  "fr": "/fr/test-burnout-cbi/"
  },
  "/escala-rosenberg/": {
-  "pt": "/pt/escala-rosenberg/"
+  "pt": "/pt/escala-rosenberg/",
+  "en": "/en/rosenberg-self-esteem-scale/",
+  "fr": "/fr/echelle-estime-de-soi-rosenberg/"
  },
  "/estandar/": {
   "en": "/en/bivec-psy/"
  },
  "/evaluacion/": {
-  "pt": "/pt/avaliacao/"
+  "pt": "/pt/avaliacao/",
+  "en": "/en/tests/",
+  "fr": "/fr/tests/",
+  "espejo": 1
  },
  "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": {
   "pt": "/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"
@@ -222,10 +231,14 @@
   "espejo": 1
  },
  "/orientacion-vocacional/": {
-  "pt": "/pt/orientacao-vocacional/"
+  "pt": "/pt/orientacao-vocacional/",
+  "en": "/en/holland-code-career-test/",
+  "fr": "/fr/test-holland-riasec/"
  },
  "/phq-gad/": {
-  "pt": "/pt/phq-gad/"
+  "pt": "/pt/phq-gad/",
+  "en": "/en/phq-9-gad-7-test/",
+  "fr": "/fr/test-phq-9-gad-7/"
  },
  "/studio/": {
   "en": "/en/studio/",

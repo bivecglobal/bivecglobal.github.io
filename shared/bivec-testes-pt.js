@@ -38,7 +38,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261229v376";
+    sc.src = "/shared/bivec-paywall.js?v=20261229v393";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -84,7 +84,7 @@
     var CONF = "Documento confidencial. Deve ser entregue apenas à pessoa avaliada ou a quem ela autorizar.";
 
     if (testId === "rses") {
-      var tot = res.total, bajo = tot <= 25, medio = tot >= 26 && tot <= 29;
+      var tot = res.total, CT = spec.cortes || [25, 29], bajo = tot <= CT[0], medio = !bajo && tot <= CT[1];
       var sug = {
         motivo: ["Rastreio de autoestima global com a Escala de Rosenberg (RSES-10) como apoio clínico, educacional ou de autoconhecimento.", "Avaliação inicial solicitada para identificar recursos de autovalorização."],
         conclu: bajo ? ["A pontuação (" + tot + "/40) situa-se na faixa baixa (<= 25), indicando autocrítica elevada ou vulnerabilidade na autovalorização que merece investigação em entrevista."] : medio ? ["A pontuação (" + tot + "/40) situa-se na faixa média (26–29), indicando autoestima funcional com oportunidades de fortalecimento."] : ["A pontuação (" + tot + "/40) situa-se na faixa elevada (30–40), sugerindo autovalorização positiva e consistente."],
@@ -101,7 +101,7 @@
         secciones: [
           { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita a avaliação e qual objetivo deseja responder" }] },
           { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicou-se a Escala de Autoestima de Rosenberg em português do Brasil (RSES-10; Hutz & Zanon, 2011; 10 itens, pontuação de 10 a 40; itens 3, 5, 8, 9 e 10 invertidos). Faixas orientativas: 10–25 baixa, 26–29 média, 30–40 elevada." }, { t: "texto", pide: "outras técnicas utilizadas: entrevista, observação, outras escalas" }] },
-          { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuação RSES-10 de 10 a 40", filas: [{ n: "Autoestima global (RSES-10)", v: tot, max: 40, txt: tot + " de 40 · " + res.band, corte: 25, tramos: [[25, R], [29, A], [40, V]], sub: "Itens diretos: " + res.posSum + "/20 · Itens invertidos: " + res.negSum + "/20" }] }, { t: "nota", x: "Vermelho: baixa (<= 25). Amarelo: média (26–29). Verde: elevada (30–40)." }, { t: "fijo", n: "Leitura psicométrica:", x: res.interp }] },
+          { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuação RSES-10 de 10 a 40", filas: [{ n: "Autoestima global (RSES-10)", v: tot, max: 40, txt: tot + " de 40 · " + res.band, corte: CT[0], tramos: [[CT[0], R], [CT[1], A], [40, V]], sub: "Itens diretos: " + res.posSum + "/20 · Itens invertidos: " + res.negSum + "/20" }] }, { t: "nota", x: "Vermelho: baixa (<= 25). Amarelo: média (26–29). Verde: elevada (30–40)." }, { t: "fijo", n: "Leitura psicométrica:", x: res.interp }] },
           { h: "Conclusões", b: [{ t: "texto", pide: "conclusão sobre autovalorização e contexto", x: sug.conclu[0] }] },
           { h: "Recomendações", b: [{ t: "texto", pide: "passos e acompanhamento recomendados", x: sug.rec.join("\n"), lista: 1 }] },
           { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: LIM }, { t: "fijo", x: CONF }] },
@@ -235,9 +235,10 @@
         rows.push([it.id + " · " + it.t, String(raw), String(scored)]);
       });
       var total = posSum + negSum;
-      var band = total <= 25 ? "Baixa" : total <= 29 ? "Média" : "Elevada";
-      var color = total <= 25 ? "#B91C1C" : total <= 29 ? "#B45309" : "#0F766E";
-      var interp = total <= 25 ? "Pontuação na faixa baixa (10–25): sugere presença de autocrítica elevada ou fragilidade na autovalorização atual. Recomenda-se acolhimento e investigação em contexto clínico." : total <= 29 ? "Pontuação na faixa média (26–29): indica autoestima funcional e estável, com espaço para fortalecer confiança em áreas específicas." : "Pontuação na faixa elevada (30–40): indica autovalorização positiva, respeito próprio e percepção consistente de competência pessoal.";
+      var CT = spec.cortes || [25, 29];
+      var band = total <= CT[0] ? "Baixa" : total <= CT[1] ? "Média" : "Elevada";
+      var color = total <= CT[0] ? "#B91C1C" : total <= CT[1] ? "#B45309" : "#0F766E";
+      var interp = total <= CT[0] ? "Pontuação na faixa baixa (10–25): sugere presença de autocrítica elevada ou fragilidade na autovalorização atual. Recomenda-se acolhimento e investigação em contexto clínico." : total <= CT[1] ? "Pontuação na faixa média (26–29): indica autoestima funcional e estável, com espaço para fortalecer confiança em áreas específicas." : "Pontuação na faixa elevada (30–40): indica autovalorização positiva, respeito próprio e percepção consistente de competência pessoal.";
       return { total: total, posSum: posSum, negSum: negSum, band: band, color: color, interp: interp, rows: rows };
     }
     if (testId === "phq_gad") {
@@ -297,7 +298,7 @@
     spec.domains.forEach(function (d, di) {
       d.facets.forEach(function (fn, fi) {
         var raw = facSums[di + "_" + fi] || 0;
-        var band = raw <= 10 ? "Baixo" : raw <= 14 ? "Médio" : "Alto";
+        var fn2 = d.fn && d.fn[fi], ft = fn2 ? 50 + 10 * (raw - fn2[0]) / fn2[1] : null, band = (ft == null ? raw <= 10 : ft < 45) ? "Baixo" : (ft == null ? raw <= 14 : ft <= 55) ? "Médio" : "Alto";
         facets.push({ code: d.code + (fi + 1), name: fn, dom: d.name, raw: raw, band: band });
       });
     });
@@ -311,7 +312,7 @@
     if (!root || !DATA || !DATA[testId]) return;
     var spec = DATA[testId];
     var STORE = "bivec:pt_test_v1:" + testId;
-    var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, rts: {}, vista: "inicio", ok: false, done: false };
+    var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, rts: {}, vista: "inicio", ok: false, dona: false, pais: "", edad: "", done: false };
     try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
     var N = spec.items.length, visto = 0, avisos = 0, ultimoAviso = -25, pausa = false;
 
@@ -365,6 +366,7 @@
         + '<label>Idade<input type="number" id="bptAge" min="12" max="110" placeholder="Ex.: 28" value="' + esc(state.meta.age) + '"></label>'
         + '<label>Âmbito<select id="bptAmb">' + ["Autoconhecimento / Rastreio", "Clínico / Psicoterapia", "Pesquisa / TCC", "Organizacional / RH", "Educacional"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label></div></details>'
         + '<label class="bpt-cons" id="bptConsBox"><input type="checkbox" id="bptCons"' + (state.ok ? " checked" : "") + '><span><strong>Participo por vontade própria e vou ler cada pergunta com atenção.</strong> As respostas ficam só neste aparelho e posso parar quando quiser.</span></label>'
+        + '<label class="bpt-cons bpt-dona"><input type="checkbox" id="bptDona"' + (state.dona ? " checked" : "") + '><span>Tenho 18 anos ou mais e quero somar minhas respostas à base em português para pesquisa. É opcional. Guardamos as respostas, o tempo por pergunta e o país. Nunca seu nome nem seu IP.</span></label>'
         + '<p id="bptErr" class="bpt-err" role="alert"></p>'
         + '<div class="bpt-nav bpt-nav-ini"><button type="button" class="bpt-btn pri" data-act="empezar">' + (nAns ? "Continuar (" + nAns + " de " + N + ")" : "Começar o teste") + '</button>'
         + (!isApplyMode ? '<button type="button" class="bpt-btn sec" id="bptShareTop">Copiar link para outra pessoa</button><button type="button" class="bpt-btn sec" data-act="demo">Ver exemplo de resultado</button>' : '')
@@ -400,7 +402,15 @@
       if (state.page < N - 1) { state.page++; render(); return; }
       var f = spec.items.findIndex(function (x) { return state.ans[x.id] == null; });
       if (f >= 0) { state.page = f; render(); return; }
-      state.done = true; render(); sube();
+      state.done = true; dona(); render(); sube();
+    }
+    // Cada idioma guarda en su propia base: nunca se mezclan. Solo con permiso y sin nombre, edad ni dirección IP.
+    var donado = "";
+    function dona() {
+      if (!state.dona || donado) return; var c = calidad(); donado = "…";
+      fetch("/api/ops/respuestas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: "pt", test: testId, r: spec.items.map(function (x) { return Number(state.ans[x.id]); }), ms: spec.items.map(function (x) { return Math.round(state.rts[x.id] || 0); }), avisos: avisos, adulto: true, id: (global.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)) }) })
+        .then(function (x) { return x.json(); }).then(function (x) { donado = x.ok ? "Suas respostas foram somadas à base em português. Obrigado." : "Não foi possível somar as respostas à base."; }).catch(function () { donado = "Não foi possível somar as respostas à base."; })
+        .then(function () { var t = document.getElementById("bptDonado"); if (t) t.textContent = donado; });
     }
     // Las mismas reglas de los tests en español: 6 respuestas seguidas en menos de 0,95 s, 10 iguales y rápidas, o 14 iguales.
     function vaRapido(k) {
@@ -461,6 +471,7 @@
         + '<button type="button" class="bpt-btn sec" id="bptShareRes">Copiar link limpo para paciente/participante</button>'
         + '<button type="button" class="bpt-btn sec" id="bptReset">Refazer teste</button>'
         + '</div>'
+        + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
         + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Referência científica:</strong> ' + esc(spec.ref) + '</p>'
@@ -485,7 +496,7 @@
       var shRes = document.getElementById("bptShareRes");
       if (shRes) shRes.addEventListener("click", function () { copyApplyLink(shRes, document.getElementById("bptToast")); });
       document.getElementById("bptReset").addEventListener("click", function () {
-        state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25;
+        state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25; donado = "";
         try { localStorage.removeItem(STORE); } catch (e) {}
         render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -497,6 +508,7 @@
       if (ag) ag.addEventListener("input", function () { state.meta.age = ag.value.trim(); save(); });
       if (am) am.addEventListener("change", function () { state.meta.ambito = am.value; save(); });
 
+      var dn = document.getElementById("bptDona"); if (dn) dn.addEventListener("change", function () { state.dona = dn.checked; });
       var ck = document.getElementById("bptCons"); if (ck) ck.addEventListener("change", function () { state.ok = ck.checked; document.getElementById("bptConsBox").classList.remove("falta"); document.getElementById("bptErr").textContent = ""; });
       root.querySelectorAll("[data-act]").forEach(function (b) {
         b.addEventListener("click", function () {

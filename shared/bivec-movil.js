@@ -176,7 +176,7 @@
     } else {
       var E = H.getAttribute("data-es") || "", busca = function (x) { for (var i = 0; i < R.length; i++) if (x.test(R[i])) return i; return -1; };
       if (stMod.test(P) || /\/studio\/$/.test(P)) cual = busca(/\/studio\/$/);
-      else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|test-)/.test(E) || /^\/pt\/(avaliacao|big-five|phq-gad|burnout|escala-|orientacao)/.test(P)) cual = busca(/\/(tests|avaliacao)\/$/);
+      else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|test-)/.test(E) || /^\/(pt\/(avaliacao|big-five|phq-gad|burnout|escala-|orientacao)|en\/(tests|big-five|phq-9|holland|burnout|rosenberg)|fr\/(tests|test-|echelle))/.test(P)) cual = busca(/\/(tests|avaliacao)\/$/);
       else if (/^\/(en\/tools|pt\/ferramentas|fr\/outils)\//.test(P) || /survey-data-cleaner|limpeza-dados/.test(P)) cual = busca(/\/(tools|ferramentas|outils)\/$/);
       if (nav0) Array.prototype.forEach.call(nav0.querySelectorAll("a[href]:not([data-cuenta])"), function (a, i) { if (i === cual) a.setAttribute("aria-current", "page"); });
     }

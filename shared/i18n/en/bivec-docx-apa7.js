@@ -803,7 +803,7 @@
     "/herramientas/anova-un-factor-apa7/": { href: "/en/tools/descriptive-statistics-correlation-table-apa7/", label: "Next step: APA 7 descriptives table →" },
     "/herramientas/kruskal-wallis-apa7/": { href: "/en/tools/norms-percentiles-stanines-calculator/", label: "Next step: Norms and percentiles →" },
     "/herramientas/chi-cuadrado-apa7/": { href: "/en/tools/descriptive-statistics-correlation-table-apa7/", label: "Next step: APA 7 descriptives table →" },
-    "/herramientas/generador-baremos-percentiles/": { href: "/evaluacion/", label: "See the free tests →" }
+    "/herramientas/generador-baremos-percentiles/": { href: "/en/tests/", label: "See the free tests →" }
   };
 
   function showPostExportToast() {
@@ -813,7 +813,7 @@
     if (existing) existing.remove();
     var pth = String((document.documentElement.getAttribute("data-es")||location.pathname) || "/");
     if (!pth.endsWith("/")) pth += "/";
-    var next = NEXT_STEP_FLOW[pth] || { href: "/evaluacion/", label: "See the free tests →" };
+    var next = NEXT_STEP_FLOW[pth] || { href: "/en/tests/", label: "See the free tests →" };
     var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
     var waMsg = "Here is a free tool from BIVEC Open Lab (it makes APA 7 tables ready for Word, no SPSS needed): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);

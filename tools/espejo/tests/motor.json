@@ -1,0 +1,1030 @@
+{
+ "Relatório Word (.docx) + Marca Branca": [
+  "Word report (.docx) + white label",
+  "Rapport Word (.docx) + marque blanche"
+ ],
+ "Relatório Clínico Individual (PT-BR)": [
+  "Individual report",
+  "Rapport individuel"
+ ],
+ "Anônimo": [
+  "Anonymous",
+  "Anonyme"
+ ],
+ "Autoconhecimento / Rastreio": [
+  "Self-knowledge / Screening",
+  "Connaissance de soi / Dépistage"
+ ],
+ "Pessoa avaliada": [
+  "Person assessed",
+  "Personne évaluée"
+ ],
+ "Idade": [
+  "Age",
+  "Âge"
+ ],
+ "Data da avaliação": [
+  "Date of assessment",
+  "Date de l'évaluation"
+ ],
+ "Âmbito": [
+  "Setting",
+  "Contexte"
+ ],
+ "Os resultados referem-se ao momento da aplicação. Um questionário de autorrelato não substitui entrevista clínica, diagnóstico profissional nem testes privativos do SATEPSI/CFP.": [
+  "These results describe the moment when the questionnaire was answered. A self-report questionnaire does not replace a clinical interview or a professional diagnosis.",
+  "Les résultats décrivent le moment de la passation. Un questionnaire d'auto-évaluation ne remplace ni un entretien clinique ni un diagnostic professionnel."
+ ],
+ "Documento confidencial. Deve ser entregue apenas à pessoa avaliada ou a quem ela autorizar.": [
+  "Confidential document. Give it only to the person assessed or to someone they authorise.",
+  "Document confidentiel. À remettre uniquement à la personne évaluée ou à quelqu'un qu'elle autorise."
+ ],
+ "Rastreio de autoestima global com a Escala de Rosenberg (RSES-10) como apoio clínico, educacional ou de autoconhecimento.": [
+  "Global self-esteem screening with the Rosenberg Scale (RSES) to support clinical, educational or personal work.",
+  "Dépistage de l'estime de soi globale avec l'échelle de Rosenberg (EES-10), en appui à un travail clinique, éducatif ou personnel."
+ ],
+ "Avaliação inicial solicitada para identificar recursos de autovalorização.": [
+  "Initial assessment to identify personal strengths and resources.",
+  "Évaluation initiale pour repérer les ressources personnelles."
+ ],
+ "A pontuação (": [
+  "The score (",
+  "Le score ("
+ ],
+ "/40) situa-se na faixa baixa (<= 25), indicando autocrítica elevada ou vulnerabilidade na autovalorização que merece investigação em entrevista.": [
+  "/40) is in the low range (24 or less), which suggests strong self-criticism that is worth exploring in an interview.",
+  "/40) se situe dans la zone basse (30 ou moins), ce qui suggère une forte autocritique à explorer en entretien."
+ ],
+ "/40) situa-se na faixa média (26–29), indicando autoestima funcional com oportunidades de fortalecimento.": [
+  "/40) is in the middle range (25–35), which most adults reach.",
+  "/40) se situe dans la zone moyenne (31–34)."
+ ],
+ "/40) situa-se na faixa elevada (30–40), sugerindo autovalorização positiva e consistente.": [
+  "/40) is in the high range (36–40), which suggests steady, positive self-regard.",
+  "/40) se situe dans la zone haute (35–40), ce qui suggère un regard positif et stable sur soi."
+ ],
+ "Explorar fatores emocionais associados (como PHQ-9 / GAD-7) e rede de apoio em entrevista.": [
+  "Explore related emotional factors (for example with the PHQ-9 and GAD-7) and the person's support network.",
+  "Explorer les facteurs émotionnels associés (par exemple avec le PHQ-9 et le GAD-7) et le réseau de soutien."
+ ],
+ "Estabelecer metas graduadas de autoeficácia e reaplicar a RSES-10 em 4 a 8 semanas.": [
+  "Set small, graded goals and repeat the scale in 4 to 8 weeks.",
+  "Fixer de petits objectifs progressifs et refaire l'échelle dans 4 à 8 semaines."
+ ],
+ "Manter hábitos e vínculos protetores da autovalorização atual.": [
+  "Keep the habits and relationships that support current self-regard.",
+  "Entretenir les habitudes et les liens qui soutiennent l'estime de soi actuelle."
+ ],
+ "Conversar os resultados em devolutiva considerando o contexto de vida recente.": [
+  "Discuss the results in the light of recent life events.",
+  "Discuter les résultats à la lumière des événements récents."
+ ],
+ "Relatório Autoestima Rosenberg": [
+  "Rosenberg Self-Esteem Report",
+  "Rapport Estime de soi Rosenberg"
+ ],
+ "Relatório de Avaliação de Autoestima (RSES-10)": [
+  "Self-Esteem Assessment Report (RSES)",
+  "Rapport d'évaluation de l'estime de soi (EES-10)"
+ ],
+ "Escala de Autoestima de Rosenberg — versão brasileira (Hutz & Zanon, 2011)": [
+  "Rosenberg Self-Esteem Scale — original English version (Rosenberg, 1965)",
+  "Échelle d'estime de soi de Rosenberg — version française (Vallières et Vallerand, 1990)"
+ ],
+ "BIVEC Open Lab · Escala de Rosenberg (RSES-10 · PT-BR)": [
+  "BIVEC Open Lab · Rosenberg Self-Esteem Scale",
+  "BIVEC Open Lab · Échelle de Rosenberg (EES-10)"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/escala-rosenberg/ · Hutz & Zanon (2011)": [
+  "BIVEC Open Lab · somosbivec.com/en/rosenberg-self-esteem-scale/ · Rosenberg (1965)",
+  "BIVEC Open Lab · somosbivec.com/fr/echelle-estime-de-soi-rosenberg/ · Vallières et Vallerand (1990)"
+ ],
+ "Relatorio_Autoestima_Rosenberg_": [
+  "Rosenberg_Self_Esteem_Report_",
+  "Rapport_Estime_de_soi_Rosenberg_"
+ ],
+ "Motivo da avaliação": [
+  "Reason for assessment",
+  "Motif de l'évaluation"
+ ],
+ "quem solicita a avaliação e qual objetivo deseja responder": [
+  "who asked for the assessment and what question it should answer",
+  "qui demande l'évaluation et à quelle question elle doit répondre"
+ ],
+ "Instrumento e procedimento": [
+  "Instrument and procedure",
+  "Instrument et procédure"
+ ],
+ "Aplicou-se a Escala de Autoestima de Rosenberg em português do Brasil (RSES-10; Hutz & Zanon, 2011; 10 itens, pontuação de 10 a 40; itens 3, 5, 8, 9 e 10 invertidos). Faixas orientativas: 10–25 baixa, 26–29 média, 30–40 elevada.": [
+  "The Rosenberg Self-Esteem Scale was given in its original English version (Rosenberg, 1965; 10 items, scores from 10 to 40; items 3, 5, 8, 9 and 10 reversed). Rosenberg set no official cut-offs. The bands used here are a common convention: 10–24 low, 25–35 middle, 36–40 high.",
+  "L'échelle d'estime de soi de Rosenberg a été proposée dans sa version française (Vallières et Vallerand, 1990 ; 10 items, score de 10 à 40 ; items 3, 5, 8, 9 et 10 inversés). Repères d'usage courant en français : 30 ou moins, bas ; 31–34, moyen ; 35–40, haut."
+ ],
+ "outras técnicas utilizadas: entrevista, observação, outras escalas": [
+  "other techniques used: interview, observation, other scales",
+  "autres techniques utilisées : entretien, observation, autres échelles"
+ ],
+ "Resultados": [
+  "Results",
+  "Résultats"
+ ],
+ "Pontuação RSES-10 de 10 a 40": [
+  "RSES score from 10 to 40",
+  "Score EES-10 de 10 à 40"
+ ],
+ "Autoestima global (RSES-10)": [
+  "Global self-esteem (RSES)",
+  "Estime de soi globale (EES-10)"
+ ],
+ "Itens diretos: ": [
+  "Positive items: ",
+  "Items directs : "
+ ],
+ "/20 · Itens invertidos: ": [
+  "/20 · Reversed items: ",
+  "/20 · Items inversés : "
+ ],
+ "Vermelho: baixa (<= 25). Amarelo: média (26–29). Verde: elevada (30–40).": [
+  "Red: low (24 or less). Yellow: middle (25–35). Green: high (36–40).",
+  "Rouge : bas (30 ou moins). Jaune : moyen (31–34). Vert : haut (35–40)."
+ ],
+ "Leitura psicométrica:": [
+  "Reading the score:",
+  "Lecture du score :"
+ ],
+ "Conclusões": [
+  "Conclusions",
+  "Conclusions"
+ ],
+ "conclusão sobre autovalorização e contexto": [
+  "conclusion about self-regard and its context",
+  "conclusion sur l'estime de soi et son contexte"
+ ],
+ "Recomendações": [
+  "Recommendations",
+  "Recommandations"
+ ],
+ "passos e acompanhamento recomendados": [
+  "recommended steps and follow-up",
+  "étapes et suivi recommandés"
+ ],
+ "Alcance ético e confidencialidade": [
+  "Ethical scope and confidentiality",
+  "Portée éthique et confidentialité"
+ ],
+ "Anexo: respostas por item": [
+  "Appendix: answers by item",
+  "Annexe : réponses par item"
+ ],
+ "Item": [
+  "Item",
+  "Item"
+ ],
+ "Resposta bruta (1–4)": [
+  "Raw answer (1–4)",
+  "Réponse brute (1–4)"
+ ],
+ "Pontuação (1–4)": [
+  "Score (1–4)",
+  "Score (1–4)"
+ ],
+ "Avaliar diretamente o risco de autolesão/suicídio nesta consulta e pactuar plano de segurança e rede de apoio (Brasil: CVV Ligue 188, 24h gratuito).": [
+  "Assess the risk of self-harm or suicide directly in this session and agree on a safety plan and support network (US and Canada: 988, call or text).",
+  "Évaluer directement le risque suicidaire pendant cette consultation et convenir d'un plan de sécurité et d'un réseau de soutien (France : 3114, 24 h/24, gratuit)."
+ ],
+ "Realizar entrevista clínica estruturada (critérios CID-11 / DSM-5-TR).": [
+  "Carry out a structured clinical interview (ICD-11 / DSM-5-TR criteria).",
+  "Mener un entretien clinique structuré (critères CIM-11 / DSM-5-TR)."
+ ],
+ "Investigar duração dos sintomas, prejuízo funcional, histórico de hipomania/mania e causas médicas.": [
+  "Check how long symptoms have lasted, how they affect daily life, any history of mania or hypomania, and medical causes.",
+  "Explorer la durée des symptômes, leur retentissement, les antécédents de manie ou d'hypomanie et les causes médicales."
+ ],
+ "Reaplicar PHQ-9 e GAD-7 em 2 a 4 semanas para acompanhar resposta.": [
+  "Repeat the PHQ-9 and GAD-7 in 2 to 4 weeks to follow the response.",
+  "Refaire le PHQ-9 et le GAD-7 dans 2 à 4 semaines pour suivre l'évolution."
+ ],
+ "Manter acompanhamento preventivo habitual e reaplicar se surgirem novos sintomas.": [
+  "Continue usual preventive care and repeat if new symptoms appear.",
+  "Poursuivre le suivi préventif habituel et refaire le questionnaire si de nouveaux symptômes apparaissent."
+ ],
+ "Rastreio emocional inicial para verificar frequência de sintomas depressivos e ansiosos nas últimas duas semanas.": [
+  "Initial screening of how often depressive and anxiety symptoms were present in the last two weeks.",
+  "Dépistage initial de la fréquence des symptômes dépressifs et anxieux des deux dernières semaines."
+ ],
+ "Acompanhamento clínico periódico de evolução sintomática.": [
+  "Regular clinical follow-up of symptoms.",
+  "Suivi clinique régulier des symptômes."
+ ],
+ "A resposta positiva no item 9 requer avaliação direta imediata de segurança e acolhimento clínico.": [
+  "The positive answer to item 9 calls for an immediate, direct safety assessment.",
+  "La réponse positive à l'item 9 demande une évaluation directe et immédiate de la sécurité."
+ ],
+ "A pontuação atinge ou supera o ponto de corte orientativo (>= 10), justificando entrevista clínica aprofundada sem constituir diagnóstico isolado.": [
+  "The score reaches the usual cut-off (10 or more), which justifies a fuller clinical interview. It is not a diagnosis on its own.",
+  "Le score atteint le seuil habituel (10 ou plus), ce qui justifie un entretien clinique approfondi. Ce n'est pas un diagnostic à lui seul."
+ ],
+ "As pontuações situam-se abaixo do ponto de corte orientativo (10), indicando baixa frequência de sintomas nas últimas duas semanas.": [
+  "The scores are below the usual cut-off (10), which points to a low frequency of symptoms in the last two weeks.",
+  "Les scores sont sous le seuil habituel (10), ce qui indique une faible fréquence de symptômes ces deux dernières semaines."
+ ],
+ "Relatório PHQ-9 e GAD-7": [
+  "PHQ-9 and GAD-7 Report",
+  "Rapport PHQ-9 et GAD-7"
+ ],
+ "Relatório de Rastreio — Depressão e Ansiedade": [
+  "Depression and Anxiety Screening Report",
+  "Rapport de dépistage — Dépression et anxiété"
+ ],
+ "PHQ-9 (Santos et al., 2013) e GAD-7 (Moreno et al., 2016) · Últimas 2 semanas": [
+  "PHQ-9 (Kroenke et al., 2001) and GAD-7 (Spitzer et al., 2006) · Last 2 weeks",
+  "PHQ-9 (Kroenke et al., 2001) et GAD-7 (Spitzer et al., 2006) · 2 dernières semaines"
+ ],
+ "BIVEC Open Lab · PHQ-9 e GAD-7 (PT-BR)": [
+  "BIVEC Open Lab · PHQ-9 and GAD-7",
+  "BIVEC Open Lab · PHQ-9 et GAD-7"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/phq-gad/ · Rastreio não diagnóstico": [
+  "BIVEC Open Lab · somosbivec.com/en/phq-9-gad-7-test/ · Screening, not a diagnosis",
+  "BIVEC Open Lab · somosbivec.com/fr/test-phq-9-gad-7/ · Dépistage, pas un diagnostic"
+ ],
+ "Relatorio_PHQ9_GAD7_": [
+  "PHQ9_GAD7_Report_",
+  "Rapport_PHQ9_GAD7_"
+ ],
+ "motivo da consulta e quem solicita o rastreio": [
+  "reason for the visit and who asked for the screening",
+  "motif de la consultation et qui demande le dépistage"
+ ],
+ "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de domínio público (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias).": [
+  "The PHQ-9 (9 items; Kroenke et al., 2001) and the GAD-7 (7 items; Spitzer et al., 2006) were given in English. Both are free to use. They ask how often each symptom was present in the last two weeks, from 0 (not at all) to 3 (nearly every day).",
+  "Le PHQ-9 (9 items ; Kroenke et al., 2001) et le GAD-7 (7 items ; Spitzer et al., 2006) ont été proposés en français. Leur usage est libre. Ils demandent la fréquence de chaque symptôme au cours des deux dernières semaines, de 0 (jamais) à 3 (presque tous les jours)."
+ ],
+ "outras técnicas usadas: entrevista clínica, observação, outras escalas": [
+  "other techniques used: clinical interview, observation, other scales",
+  "autres techniques utilisées : entretien clinique, observation, autres échelles"
+ ],
+ "Pontuações PHQ-9, GAD-7 e PHQ-ADS": [
+  "PHQ-9, GAD-7 and PHQ-ADS scores",
+  "Scores PHQ-9, GAD-7 et PHQ-ADS"
+ ],
+ "PHQ-9 · Sintomas depressivos": [
+  "PHQ-9 · Depressive symptoms",
+  "PHQ-9 · Symptômes dépressifs"
+ ],
+ "Ponto de corte orientativo: 10": [
+  "Usual cut-off: 10",
+  "Seuil habituel : 10"
+ ],
+ "GAD-7 · Sintomas de ansiedade": [
+  "GAD-7 · Anxiety symptoms",
+  "GAD-7 · Symptômes anxieux"
+ ],
+ "PHQ-ADS · Sofrimento combinado": [
+  "PHQ-ADS · Combined distress",
+  "PHQ-ADS · Détresse combinée"
+ ],
+ "Ponto de corte orientativo: 20": [
+  "Usual cut-off: 20",
+  "Seuil habituel : 20"
+ ],
+ "Verde: mínimo. Amarelo: leve. Laranja: moderado. Vermelho: moderadamente grave ou grave.": [
+  "Green: minimal. Yellow: mild. Orange: moderate. Red: moderately severe or severe.",
+  "Vert : minime. Jaune : léger. Orange : modéré. Rouge : modérément sévère ou sévère."
+ ],
+ "Item 9 (ideias de morte ou autolesão):": [
+  "Item 9 (thoughts of death or self-harm):",
+  "Item 9 (idées de mort ou de se blesser) :"
+ ],
+ " Requer avaliação clínica direta.": [
+  " Needs direct clinical assessment.",
+  " Demande une évaluation clinique directe."
+ ],
+ "Análise e integração clínica": [
+  "Clinical analysis",
+  "Analyse clinique"
+ ],
+ "integração das pontuações com a entrevista e história clínica": [
+  "how the scores fit with the interview and clinical history",
+  "lien entre les scores, l'entretien et l'histoire clinique"
+ ],
+ "Recomendações e encaminhamento": [
+  "Recommendations and referral",
+  "Recommandations et orientation"
+ ],
+ "plano, encaminhamento e data de retorno": [
+  "plan, referral and return date",
+  "plan, orientation et date de retour"
+ ],
+ "Apoio imediato no Brasil:": [
+  "Immediate support:",
+  "Aide immédiate :"
+ ],
+ "CVV — Centro de Valorização da Vida: Ligue 188 (24 horas, gratuito e sigiloso) ou acesse cvv.org.br. Emergência médica: SAMU 192.": [
+  "US and Canada: call or text 988. UK and Ireland: Samaritans, 116 123. Elsewhere: findahelpline.com. In an emergency, call your local emergency number.",
+  "France : 3114 (24 h/24, gratuit). Canada : 9-8-8. Belgique : 0800 32 123. Suisse : 143. En urgence : 15 ou 112."
+ ],
+ "PHQ-9 e GAD-7 são escalas de rastreio de domínio público (Pfizer) e não substituem diagnóstico médico ou psicológico. ": [
+  "The PHQ-9 and GAD-7 are free screening tools and do not replace a medical or psychological diagnosis. ",
+  "Le PHQ-9 et le GAD-7 sont des outils de dépistage d'usage libre et ne remplacent pas un diagnostic médical ou psychologique. "
+ ],
+ "Código": [
+  "Code",
+  "Code"
+ ],
+ "Sintoma": [
+  "Symptom",
+  "Symptôme"
+ ],
+ "Resposta": [
+  "Answer",
+  "Réponse"
+ ],
+ "Pontos": [
+  "Points",
+  "Points"
+ ],
+ "Oferecer avaliação voluntária de sintomas depressivos e ansiosos (ex.: PHQ-9 / GAD-7) e acolhimento psicológico.": [
+  "Offer a voluntary check for depressive and anxiety symptoms (e.g. PHQ-9 and GAD-7) and psychological support.",
+  "Proposer un dépistage volontaire des symptômes dépressifs et anxieux (p. ex. PHQ-9 et GAD-7) et un soutien psychologique."
+ ],
+ "Revisar carga de trabalho, pausas, horários e autonomia junto à liderança (alinhado à NR-1 / PGR de Riscos Psicossociais).": [
+  "Review workload, breaks, hours and autonomy with management.",
+  "Revoir la charge de travail, les pauses, les horaires et l'autonomie avec la hiérarchie."
+ ],
+ "Definir medidas organizacionais concretas com responsáveis e prazos.": [
+  "Agree on concrete changes at work, with someone responsible and a deadline.",
+  "Convenir de mesures concrètes au travail, avec un responsable et une échéance."
+ ],
+ "Reaplicar o CBI-19 em 3 a 6 meses para monitorar evolução.": [
+  "Repeat the CBI in 3 to 6 months to follow progress.",
+  "Refaire le CBI dans 3 à 6 mois pour suivre l'évolution."
+ ],
+ "Preservar os fatores protetores atuais e monitorar anualmente ou em mudanças de função.": [
+  "Protect what works now and check again once a year or when the job changes.",
+  "Préserver ce qui fonctionne et refaire le point chaque année ou en cas de changement de poste."
+ ],
+ "Avaliação preventiva de desgaste ocupacional (burnout) no trabalho atual.": [
+  "Preventive check for burnout in the current job.",
+  "Évaluation préventive de l'épuisement (burnout) dans le poste actuel."
+ ],
+ "Rastreio solicitado diante de sinais de fadiga laboral ou sobrecarga percebida.": [
+  "Screening requested because of signs of fatigue or work overload.",
+  "Dépistage demandé devant des signes de fatigue ou de surcharge."
+ ],
+ "Identifica-se desgaste em nível de atenção em ": [
+  "There are signs of burnout to act on in ",
+  "Des signes d'épuisement à surveiller apparaissent dans : "
+ ],
+ " (>= 50), recomendando ajustes organizacionais e recuperação ativa.": [
+  " (50 or more). Changes at work and active recovery are recommended.",
+  " (50 ou plus). Des ajustements au travail et une récupération active sont recommandés."
+ ],
+ "As três dimensões de burnout encontram-se na faixa baixa (< 50).": [
+  "All three burnout dimensions are in the low range (below 50).",
+  "Les trois dimensions de l'épuisement sont dans la zone basse (moins de 50)."
+ ],
+ "Relatório Burnout CBI-19": [
+  "CBI Burnout Report",
+  "Rapport Burnout CBI"
+ ],
+ "Relatório de Desgaste Ocupacional (Burnout)": [
+  "Job Burnout Report",
+  "Rapport d'épuisement professionnel (burnout)"
+ ],
+ "Copenhagen Burnout Inventory (Kristensen et al., 2005)": [
+  "=",
+  "="
+ ],
+ "BIVEC Open Lab · Burnout CBI-19 (PT-BR)": [
+  "BIVEC Open Lab · Copenhagen Burnout Inventory",
+  "BIVEC Open Lab · Burnout CBI-19"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/burnout-laboral/": [
+  "BIVEC Open Lab · somosbivec.com/en/burnout-test-cbi/",
+  "BIVEC Open Lab · somosbivec.com/fr/test-burnout-cbi/"
+ ],
+ "Relatorio_Burnout_CBI19_": [
+  "CBI_Burnout_Report_",
+  "Rapport_Burnout_CBI19_"
+ ],
+ "quem solicita e qual situação de trabalho motiva a avaliação": [
+  "who asked for it and what work situation prompted the assessment",
+  "qui demande l'évaluation et quelle situation de travail la motive"
+ ],
+ "Aplicou-se o Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; estudado no Brasil por Rocha et al., 2020, e Moser et al., 2023). Cada dimensão varia de 0 a 100 e é interpretada separadamente.": [
+  "The Copenhagen Burnout Inventory was given in English (CBI, 19 items; Kristensen et al., 2005). Each dimension runs from 0 to 100 and is read separately.",
+  "Le Copenhagen Burnout Inventory a été proposé en français (CBI, 19 items ; Kristensen et al., 2005 ; traduction de BIVEC Open Lab, sans étude de validation publiée). Chaque dimension va de 0 à 100 et se lit séparément."
+ ],
+ "outras fontes: entrevista, observação do posto de trabalho": [
+  "other sources: interview, observation of the workplace",
+  "autres sources : entretien, observation du poste de travail"
+ ],
+ "Pontuação CBI-19 de 0 a 100": [
+  "CBI score from 0 to 100",
+  "Score CBI de 0 à 100"
+ ],
+ "Abaixo de 50: baixo. De 50 a 74: moderado. A partir de 75: alto. Linha tracejada = ponto de atenção (50).": [
+  "Below 50: low. 50 to 74: moderate. 75 or more: high. Dashed line = point of attention (50).",
+  "Moins de 50 : bas. De 50 à 74 : modéré. 75 ou plus : élevé. Ligne pointillée = point d'attention (50)."
+ ],
+ "Dimensão": [
+  "Dimension",
+  "Dimension"
+ ],
+ "Pontuação (0–100)": [
+  "Score (0–100)",
+  "Score (0–100)"
+ ],
+ "Nível": [
+  "Level",
+  "Niveau"
+ ],
+ "Análise e conclusões": [
+  "Analysis and conclusions",
+  "Analyse et conclusions"
+ ],
+ "conclusão sobre o desgaste e sua relação com as condições de trabalho": [
+  "conclusion about burnout and how it relates to working conditions",
+  "conclusion sur l'épuisement et son lien avec les conditions de travail"
+ ],
+ "Recomendações e NR-1": [
+  "Recommendations",
+  "Recommandations"
+ ],
+ "plano de ação e acompanhamento": [
+  "action plan and follow-up",
+  "plan d'action et suivi"
+ ],
+ "O burnout é classificado pela CID-11 (QD85) como fenômeno ocupacional, não como diagnóstico psiquiátrico. Para empresas no Brasil, este rastreio individual complementa — mas não substitui isoladamente — o gerenciamento coletivo de riscos psicossociais do PGR (NR-1 / Portaria MTE nº 1.419/2024). ": [
+  "ICD-11 (QD85) classes burnout as an occupational phenomenon, not a medical condition. An individual screening adds to an employer's assessment of risks at work; it does not replace it. ",
+  "La CIM-11 (QD85) classe le burnout comme un phénomène lié au travail, pas comme une maladie. Un dépistage individuel complète l'évaluation des risques psychosociaux de l'employeur ; il ne la remplace pas. "
+ ],
+ "Processo de orientação vocacional para explorar opções de graduação ou formação técnica no Brasil.": [
+  "Career guidance process to explore study or training options.",
+  "Démarche d'orientation pour explorer des études ou une formation."
+ ],
+ "Acompanhamento para confirmar ou redirecionar escolhas de carreira.": [
+  "Support to confirm or change a career choice.",
+  "Accompagnement pour confirmer ou changer un choix d'orientation."
+ ],
+ "O perfil evidencia interesses predominantes nas áreas ": [
+  "The strongest interests are in ",
+  "Les intérêts dominants concernent "
+ ],
+ " (código Holland ": [
+  " (Holland code ",
+  " (code Holland "
+ ],
+ "), compatíveis com as trilhas de formação sugeridas.": [
+  "), which fit the study paths suggested here.",
+  "), en accord avec les pistes de formation proposées."
+ ],
+ "Comparar matrizes curriculares (Sisu/Enem, graduação e cursos técnicos SENAI/IFs) das 3 áreas principais.": [
+  "Compare course content and entry requirements in the three main areas.",
+  "Comparer les programmes et les conditions d'admission dans les trois domaines principaux."
+ ],
+ "Conversar com profissionais atuantes nessas áreas antes da escolha definitiva.": [
+  "Talk to people who work in these areas before deciding.",
+  "Rencontrer des professionnels de ces domaines avant de décider."
+ ],
+ "Relatório Vocacional Holland": [
+  "Holland Career Report",
+  "Rapport Holland RIASEC"
+ ],
+ "Relatório de Orientação Vocacional (RIASEC)": [
+  "Career Interests Report (RIASEC)",
+  "Rapport d'orientation (RIASEC)"
+ ],
+ "Interesses profissionais segundo o modelo de Holland (O*NET® Mini-IP · PT-BR)": [
+  "Career interests in Holland's model (O*NET® Mini-IP)",
+  "Intérêts professionnels selon le modèle de Holland (O*NET® Mini-IP)"
+ ],
+ "BIVEC Open Lab · Orientação Vocacional (PT-BR)": [
+  "BIVEC Open Lab · Holland Career Interests",
+  "BIVEC Open Lab · Orientation (Holland)"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/orientacao-vocacional/ · O*NET® Mini-IP": [
+  "BIVEC Open Lab · somosbivec.com/en/holland-code-career-test/ · O*NET® Mini-IP",
+  "BIVEC Open Lab · somosbivec.com/fr/test-holland-riasec/ · O*NET® Mini-IP"
+ ],
+ "Relatorio_Vocacional_Holland_": [
+  "Holland_Career_Report_",
+  "Rapport_Holland_"
+ ],
+ "Motivo da orientação": [
+  "Reason for guidance",
+  "Motif de l'orientation"
+ ],
+ "momento atual e qual decisão de estudo ou carreira deseja apoiar": [
+  "current situation and which study or career decision this should support",
+  "situation actuelle et décision d'études ou de carrière à éclairer"
+ ],
+ "Instrumento": [
+  "Instrument",
+  "Instrument"
+ ],
+ "Aplicou-se o inventário de 30 atividades baseado no O*NET® Mini Interest Profiler (modelo RIASEC de Holland), adaptado ao português do Brasil. Mede interesses e preferências, não aptidão nem rendimento acadêmico.": [
+  "The 30 activities of the O*NET® Mini Interest Profiler (Holland's RIASEC model) were given in English. It measures interests, not ability or grades.",
+  "Les 30 activités de l'O*NET® Mini Interest Profiler (modèle RIASEC de Holland) ont été proposées dans une traduction française de BIVEC Open Lab. L'outil mesure des intérêts, pas des aptitudes ni des résultats scolaires."
+ ],
+ "Resultados: Hexágono de Holland": [
+  "Results: Holland hexagon",
+  "Résultats : hexagone de Holland"
+ ],
+ "Código de Holland: ": [
+  "Holland code: ",
+  "Code Holland : "
+ ],
+ "As três áreas principais são ": [
+  "The three main areas are ",
+  "Les trois domaines principaux sont "
+ ],
+ "Área": [
+  "Area",
+  "Domaine"
+ ],
+ "Pontuação": [
+  "Score",
+  "Score"
+ ],
+ "Perfil de interesse": [
+  "Interest profile",
+  "Profil d'intérêts"
+ ],
+ "Trilhas de formação no Brasil para explorar": [
+  "Study and training paths to explore",
+  "Pistes de formation à explorer"
+ ],
+ "Graduação (Sisu / Universidades)": [
+  "University degrees",
+  "Études universitaires"
+ ],
+ "Formação técnica / Tecnólogo": [
+  "Shorter training and trades",
+  "Formations courtes et métiers"
+ ],
+ "síntese das opções vocacionais mais promissoras": [
+  "summary of the most promising options",
+  "synthèse des options les plus prometteuses"
+ ],
+ "Plano de ação": [
+  "Action plan",
+  "Plan d'action"
+ ],
+ "passos práticos para pesquisar cursos e carreiras": [
+  "practical steps to research courses and careers",
+  "étapes pratiques pour se renseigner sur les formations et les métiers"
+ ],
+ "Alcance ético e créditos": [
+  "Ethical scope and credits",
+  "Portée éthique et crédits"
+ ],
+ "Os interesses evoluem com novas experiências. ": [
+  "Interests change with new experiences. ",
+  "Les intérêts évoluent avec l'expérience. "
+ ],
+ "Inclui adaptações das O*NET® Career Exploration Tools (USDOL/ETA) sob a O*NET Tools Developer License.": [
+  "This page includes information from the O*NET® Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the O*NET® Tools Developer License. O*NET® is a trademark of USDOL/ETA. BIVEC Open Lab has modified some of this information; USDOL/ETA has not approved, endorsed or tested these modifications.",
+  "Contient des informations des O*NET® Career Exploration Tools de l'U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilisées sous la licence O*NET® Tools Developer. O*NET® est une marque de l'USDOL/ETA. BIVEC Open Lab a traduit et modifié ces informations ; l'USDOL/ETA n'a ni approuvé ni testé ces modifications."
+ ],
+ "Médio": [
+  "Average",
+  "Moyen"
+ ],
+ "Avaliação exploratória de traços de personalidade (Big Five) para autoconhecimento, pesquisa ou acompanhamento.": [
+  "Exploratory assessment of personality traits (Big Five) for self-knowledge, research or follow-up.",
+  "Évaluation exploratoire des traits de personnalité (Big Five) pour la connaissance de soi, la recherche ou un suivi."
+ ],
+ "Levantamento de perfil comportamental como apoio complementar à entrevista.": [
+  "Personality profile to complement an interview.",
+  "Profil de personnalité en complément d'un entretien."
+ ],
+ "O perfil destaca variações em ": [
+  "The profile stands out in ",
+  "Le profil se distingue par : "
+ ],
+ ", que devem ser contextualizadas em entrevista.": [
+  ", to be read in the light of an interview.",
+  ", à mettre en contexte lors d'un entretien."
+ ],
+ "Os cinco fatores situam-se na faixa média normativa (T 45 a 55), sem polarizações extremas.": [
+  "All five factors are in the average range (T 45 to 55).",
+  "Les cinq facteurs se situent dans la moyenne (T de 45 à 55)."
+ ],
+ "Realizar devolutiva valorizando primeiro os recursos pessoais observados no perfil.": [
+  "Start the feedback session with the person's strengths.",
+  "Commencer la restitution par les points forts de la personne."
+ ],
+ "Integrar os traços com exemplos concretos de comportamento e história de vida.": [
+  "Link each trait to concrete examples from daily life.",
+  "Relier chaque trait à des exemples concrets de la vie quotidienne."
+ ],
+ "Relatório Big Five (IPIP-NEO-120)": [
+  "Big Five Report (IPIP-NEO-120)",
+  "Rapport Big Five (IPIP-NEO-120)"
+ ],
+ "Relatório de Perfil de Personalidade Big Five": [
+  "Big Five Personality Profile Report",
+  "Rapport de profil de personnalité Big Five"
+ ],
+ "Cinco Grandes Fatores e 30 Facetas (IPIP-NEO-120 · PT-BR)": [
+  "Five factors and 30 facets (IPIP-NEO-120)",
+  "Cinq facteurs et 30 facettes (IPIP-NEO-120)"
+ ],
+ "BIVEC Open Lab · Big Five (IPIP-NEO-120 · PT-BR)": [
+  "BIVEC Open Lab · Big Five (IPIP-NEO-120)",
+  "BIVEC Open Lab · Big Five (IPIP-NEO-120)"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/big-five/ · Domínio público IPIP": [
+  "BIVEC Open Lab · somosbivec.com/en/big-five-personality-test/ · IPIP public domain",
+  "BIVEC Open Lab · somosbivec.com/fr/test-big-five/ · Domaine public IPIP"
+ ],
+ "Relatorio_BigFive_": [
+  "Big_Five_Report_",
+  "Rapport_Big_Five_"
+ ],
+ "Instrumento e qualidade do protocolo": [
+  "Instrument and answer quality",
+  "Instrument et qualité des réponses"
+ ],
+ "Aplicou-se o inventário público IPIP-NEO-120 em tradução própria para o português do Brasil, ainda sem validação publicada (120 itens, 5 fatores e 30 facetas; Goldberg et al., 2006; Johnson, 2014). Escores T provisórios, calculados com uma amostra em espanhol (N = 2.518): servem de orientação e não de norma brasileira.": [
+  "The public-domain IPIP-NEO-120 was given in its original English version (120 items, 5 factors, 30 facets; Johnson, 2014). T scores use the averages of 320,128 adults in the United States who answered online (Kajonius & Johnson, 2019). That sample was not drawn to represent the whole population.",
+  "L'inventaire IPIP-NEO-120, du domaine public, a été proposé en français (120 items, 5 facteurs, 30 facettes ; Johnson, 2014 ; adaptation de Gravel puis de Thiry et Piolti, 2023, avec des retouches de BIVEC). Il n'existe pas de normes françaises publiées pour cette version. Les scores T s'appuient sur 320 128 adultes des États-Unis (Kajonius et Johnson, 2019) : ils orientent, ils ne valent pas comme norme française."
+ ],
+ "Indicador": [
+  "Indicator",
+  "Indicateur"
+ ],
+ "Valor": [
+  "Value",
+  "Valeur"
+ ],
+ "Critério": [
+  "Criterion",
+  "Critère"
+ ],
+ "Status": [
+  "Status",
+  "Statut"
+ ],
+ "Itens respondidos": [
+  "Items answered",
+  "Items répondus"
+ ],
+ "Completo": [
+  "Complete",
+  "Complet"
+ ],
+ "Conforme": [
+  "OK",
+  "Conforme"
+ ],
+ "Respostas idênticas seguidas": [
+  "Identical answers in a row",
+  "Réponses identiques à la suite"
+ ],
+ "Menos de 12": [
+  "Fewer than 12",
+  "Moins de 12"
+ ],
+ "Revisar": [
+  "Check",
+  "À vérifier"
+ ],
+ "Variabilidade (IRV)": [
+  "Variability (IRV)",
+  "Variabilité (IRV)"
+ ],
+ "Duração": [
+  "Time taken",
+  "Durée"
+ ],
+ "3 min ou mais": [
+  "3 min or more",
+  "3 min ou plus"
+ ],
+ "Rápido": [
+  "Fast",
+  "Rapide"
+ ],
+ "Resultados: Cinco Grandes Fatores": [
+  "Results: the five factors",
+  "Résultats : les cinq facteurs"
+ ],
+ "Perfil dos Cinco Grandes Fatores": [
+  "Big Five profile",
+  "Profil des cinq facteurs"
+ ],
+ "A faixa sombreada representa o intervalo médio (T 45 a 55).": [
+  "The shaded band is the average range (T 45 to 55).",
+  "La bande grisée indique la zone moyenne (T de 45 à 55)."
+ ],
+ "Fator": [
+  "Factor",
+  "Facteur"
+ ],
+ "Escore bruto (24–120)": [
+  "Raw score (24–120)",
+  "Score brut (24–120)"
+ ],
+ "Faixa": [
+  "Range",
+  "Zone"
+ ],
+ "Interpretação por fator": [
+  "Interpretation by factor",
+  "Interprétation par facteur"
+ ],
+ "síntese integrativa do perfil": [
+  "overall summary of the profile",
+  "synthèse générale du profil"
+ ],
+ "passos sugeridos para devolutiva": [
+  "suggested steps for the feedback session",
+  "étapes proposées pour la restitution"
+ ],
+ "Anexo: 30 facetas": [
+  "Appendix: 30 facets",
+  "Annexe : 30 facettes"
+ ],
+ "Faceta": [
+  "Facet",
+  "Facette"
+ ],
+ "Bruto (4–20)": [
+  "Raw (4–20)",
+  "Brut (4–20)"
+ ],
+ "Baixa": [
+  "Low",
+  "Bas"
+ ],
+ "Média": [
+  "Middle",
+  "Moyen"
+ ],
+ "Elevada": [
+  "High",
+  "Haut"
+ ],
+ "Pontuação na faixa baixa (10–25): sugere presença de autocrítica elevada ou fragilidade na autovalorização atual. Recomenda-se acolhimento e investigação em contexto clínico.": [
+  "Low range (10–24): suggests strong self-criticism at the moment. It is worth talking about it with someone you trust or a professional.",
+  "Zone basse (30 ou moins) : suggère une forte autocritique en ce moment. Cela vaut la peine d'en parler à une personne de confiance ou à un professionnel."
+ ],
+ "Pontuação na faixa média (26–29): indica autoestima funcional e estável, com espaço para fortalecer confiança em áreas específicas.": [
+  "Middle range (25–35): most adults score here. You see your strengths and also your limits.",
+  "Zone moyenne (31–34) : vous voyez vos qualités et aussi vos limites."
+ ],
+ "Pontuação na faixa elevada (30–40): indica autovalorização positiva, respeito próprio e percepção consistente de competência pessoal.": [
+  "High range (36–40): suggests steady, positive self-regard and trust in your abilities.",
+  "Zone haute (35–40) : suggère un regard positif et stable sur vous et confiance en vos capacités."
+ ],
+ "Mínimo": [
+  "Minimal",
+  "Minime"
+ ],
+ "Leve": [
+  "Mild",
+  "Léger"
+ ],
+ "Moderado": [
+  "Moderate",
+  "Modéré"
+ ],
+ "Moderadamente grave": [
+  "Moderately severe",
+  "Modérément sévère"
+ ],
+ "Grave": [
+  "Severe",
+  "Sévère"
+ ],
+ "Baixo": [
+  "Low",
+  "Faible"
+ ],
+ "Alto": [
+  "High",
+  "Élevé"
+ ],
+ "Muito alto": [
+  "Very high",
+  "Très élevé"
+ ],
+ "Avaliação": [
+  "Assessment",
+  "Évaluation"
+ ],
+ "</strong><span>100 % confidencial · Processado no seu navegador</span>": [
+  "</strong><span>Confidential · Processed in your browser</span>",
+  "</strong><span>Confidentiel · Traité dans votre navigateur</span>"
+ ],
+ "✓ Link limpo copiado para enviar ao paciente ou participante.": [
+  "✓ Link copied, ready to send.",
+  "✓ Lien copié, prêt à envoyer."
+ ],
+ "✓ Link copiado": [
+  "✓ Link copied",
+  "✓ Lien copié"
+ ],
+ " perguntas</dt><dd>Uma por tela</dd></div><div><dt>": [
+  " questions</dt><dd>One per screen</dd></div><div><dt>",
+  " questions</dt><dd>Une par écran</dd></div><div><dt>"
+ ],
+ " minutos</dt><dd>Progresso salvo neste aparelho</dd></div><div><dt>Privado</dt><dd>Sem nome nem e-mail</dd></div><div><dt>Relatório</dt><dd>PDF grátis ao terminar</dd></div></dl>": [
+  " minutes</dt><dd>Progress saved on this device</dd></div><div><dt>Private</dt><dd>No name or email</dd></div><div><dt>Report</dt><dd>Free PDF at the end</dd></div></dl>",
+  " minutes</dt><dd>Progression gardée sur cet appareil</dd></div><div><dt>Privé</dt><dd>Sans nom ni e-mail</dd></div><div><dt>Rapport</dt><dd>PDF gratuit à la fin</dd></div></dl>"
+ ],
+ "<details class=\"bpt-mas\"><summary>Dados para o relatório (opcional)</summary><div class=\"bpt-meta-row\">": [
+  "~Dados para o relatório (opcional)~Details for the report (optional)",
+  "~Dados para o relatório (opcional)~Données pour le rapport (facultatif)"
+ ],
+ "<label>Nome ou apelido<input type=\"text\" id=\"bptName\" maxlength=\"60\" placeholder=\"Anônimo\" value=\"": [
+  "~Nome ou apelido~Name or nickname~Anônimo~Anonymous",
+  "~Nome ou apelido~Nom ou pseudonyme~Anônimo~Anonyme"
+ ],
+ "<label>Idade<input type=\"number\" id=\"bptAge\" min=\"12\" max=\"110\" placeholder=\"Ex.: 28\" value=\"": [
+  "~Idade~Age~Ex.: 28~e.g. 28",
+  "~Idade~Âge~Ex.: 28~Ex. : 28"
+ ],
+ "<label>Âmbito<select id=\"bptAmb\">": [
+  "~Âmbito~Setting",
+  "~Âmbito~Contexte"
+ ],
+ "Clínico / Psicoterapia": [
+  "Clinical / Psychotherapy",
+  "Clinique / Psychothérapie"
+ ],
+ "Pesquisa / TCC": [
+  "Research / Thesis",
+  "Recherche / Mémoire"
+ ],
+ "Organizacional / RH": [
+  "Workplace / HR",
+  "Entreprise / RH"
+ ],
+ "Educacional": [
+  "Education",
+  "Éducation"
+ ],
+ "Continuar (": [
+  "Continue (",
+  "Continuer ("
+ ],
+ "Começar o teste": [
+  "Start the test",
+  "Commencer le test"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptShareTop\">Copiar link para outra pessoa</button><button type=\"button\" class=\"bpt-btn sec\" data-act=\"demo\">Ver exemplo de resultado</button>": [
+  "~Copiar link para outra pessoa~Copy link for someone else~Ver exemplo de resultado~See a sample result",
+  "~Copiar link para outra pessoa~Copier le lien pour quelqu'un~Ver exemplo de resultado~Voir un exemple de résultat"
+ ],
+ "<button type=\"button\" class=\"bpt-link-btn\" data-act=\"cero\">Começar de novo</button>": [
+  "~Começar de novo~Start over",
+  "~Começar de novo~Recommencer"
+ ],
+ "<div class=\"bpt-card bpt-uno\"><div class=\"bpt-prog\"><div class=\"bpt-prog-top\"><span>Pergunta <strong>": [
+  "~Pergunta ~Question ",
+  "~Pergunta ~Question "
+ ],
+ "</div><div class=\"bpt-nav\"><button type=\"button\" class=\"bpt-btn sec\" data-act=\"prev\">Voltar</button>": [
+  "~Voltar~Back",
+  "~Voltar~Retour"
+ ],
+ "<button type=\"button\" class=\"bpt-btn pri\" data-act=\"next\">Seguinte</button>": [
+  "~Seguinte~Next",
+  "~Seguinte~Suivant"
+ ],
+ "<div><h2 id=\"bptAvT\">Você está indo muito rápido</h2><p>Leia cada frase com calma. Assim o resultado mostra melhor como você é.</p><button type=\"button\" class=\"bpt-btn pri\" disabled>Continuar com calma</button></div>": [
+  "~Você está indo muito rápido~You are going very fast~Leia cada frase com calma. Assim o resultado mostra melhor como você é.~Take a moment to read each question. Your result will describe you better.~Continuar com calma~Continue calmly",
+  "~Você está indo muito rápido~Vous allez très vite~Leia cada frase com calma. Assim o resultado mostra melhor como você é.~Prenez le temps de lire chaque question. Le résultat vous décrira mieux.~Continuar com calma~Continuer calmement"
+ ],
+ "<div class=\"bpt-kpis\"><div class=\"bpt-kpi\"><span>Autoestima Global (RSES-10)</span><strong style=\"color:": [
+  "~Autoestima Global (RSES-10)~Global self-esteem (RSES)",
+  "~Autoestima Global (RSES-10)~Estime de soi globale (EES-10)"
+ ],
+ "</strong></div><div class=\"bpt-kpi\"><span>Itens diretos / invertidos</span><strong>": [
+  "~Itens diretos / invertidos~Positive / reversed items",
+  "~Itens diretos / invertidos~Items directs / inversés"
+ ],
+ "<div class=\"bpt-kpis\"><div class=\"bpt-kpi\"><span>PHQ-9 (Depressão)</span><strong>": [
+  "~PHQ-9 (Depressão)~PHQ-9 (Depression)",
+  "~PHQ-9 (Depressão)~PHQ-9 (Dépression)"
+ ],
+ "</strong></div><div class=\"bpt-kpi\"><span>GAD-7 (Ansiedade)</span><strong>": [
+  "~GAD-7 (Ansiedade)~GAD-7 (Anxiety)",
+  "~GAD-7 (Ansiedade)~GAD-7 (Anxiété)"
+ ],
+ "</strong></div><div class=\"bpt-kpi\"><span>PHQ-ADS (Combinado)</span><strong>": [
+  "~PHQ-ADS (Combinado)~PHQ-ADS (Combined)",
+  "~PHQ-ADS (Combinado)~PHQ-ADS (Combiné)"
+ ],
+ "<div class=\"bpt-crisis\"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href=\"https://cvv.org.br/\" target=\"_blank\" rel=\"noopener\">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>": [
+  "<div class=\"bpt-crisis\"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <strong>call or text 988</strong>. In the UK and Ireland, call the Samaritans on <strong>116 123</strong>. Elsewhere, find a free line at <a href=\"https://findahelpline.com/\" target=\"_blank\" rel=\"noopener\">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>",
+  "<div class=\"bpt-crisis\"><strong>Une aide gratuite, tout de suite</strong><p>Vous avez indiqué des pensées de vous blesser ou qu'il vaudrait mieux être mort(e). Vous n'avez pas à traverser cela seul(e). En France, appelez le <strong>3114</strong> (24 h/24, gratuit). Au Canada : <strong>9-8-8</strong>. En Belgique : <strong>0800 32 123</strong>. En Suisse : <strong>143</strong>. Ailleurs : <a href=\"https://findahelpline.com/\" target=\"_blank\" rel=\"noopener\">findahelpline.com</a>. En cas de danger, appelez le <strong>15</strong> ou le <strong>112</strong>.</p></div>"
+ ],
+ "<div class=\"bpt-crisis\"><strong>Atenção ao esgotamento elevado</strong><p>Se sentir sobrecarga emocional intensa, considere conversar com um profissional de saúde mental. Apoio emocional gratuito 24h no Brasil: <strong>CVV — Ligue 188</strong>.</p></div>": [
+  "<div class=\"bpt-crisis\"><strong>Your exhaustion score is high</strong><p>If you feel overwhelmed, consider talking to a health professional. Free emotional support: 988 in the US and Canada, 116 123 in the UK and Ireland.</p></div>",
+  "<div class=\"bpt-crisis\"><strong>Votre score d'épuisement est élevé</strong><p>Si vous vous sentez débordé(e), parlez-en à votre médecin ou au médecin du travail. En cas de détresse, le 3114 répond en France 24 h/24, gratuitement.</p></div>"
+ ],
+ "<div class=\"bpt-kpis\"><div class=\"bpt-kpi\"><span>Seu Código de Holland</span><strong style=\"color:#0F766E;font-size:1.55rem\">": [
+  "~Seu Código de Holland~Your Holland code",
+  "~Seu Código de Holland~Votre code Holland"
+ ],
+ "<div class=\"bpt-tbl-wrap\"><table class=\"bpt-tbl\"><thead><tr><th>Área</th><th>Pontos</th><th>Graduação (Brasil)</th><th>Técnico / Tecnólogo</th></tr></thead><tbody>": [
+  "~Área~Area~Pontos~Points~Graduação (Brasil)~University degrees~Técnico / Tecnólogo~Shorter training and trades",
+  "~Área~Domaine~Pontos~Points~Graduação (Brasil)~Études universitaires~Técnico / Tecnólogo~Formations courtes et métiers"
+ ],
+ "</strong><small>Bruto ": [
+  "~Bruto ~Raw ",
+  "~Bruto ~Brut "
+ ],
+ "<div class=\"bpt-tbl-wrap\"><table class=\"bpt-tbl\"><thead><tr><th>Fator</th><th>T</th><th>Faixa</th><th>Síntese interpretativa</th></tr></thead><tbody>": [
+  "~Fator~Factor~Faixa~Range~Síntese interpretativa~What it means",
+  "~Fator~Facteur~Faixa~Zone~Síntese interpretativa~Ce que cela signifie"
+ ],
+ "<div class=\"bpt-res-head\"><h2>Resultado — ": [
+  "~Resultado — ~Result: ",
+  "~Resultado — ~Résultat : "
+ ],
+ "</h2><p>Processado 100 % localmente no seu navegador (0 bytes enviados).</p></div>": [
+  "~Processado 100 % localmente no seu navegador (0 bytes enviados).~Calculated in your browser.",
+  "~Processado 100 % localmente no seu navegador (0 bytes enviados).~Calculé dans votre navigateur."
+ ],
+ "Interprete com cautela": [
+  "Read this result with caution",
+  "À interpréter avec prudence"
+ ],
+ "Respostas consistentes": [
+  "Consistent answers",
+  "Réponses cohérentes"
+ ],
+ ".</strong> Tempo por pergunta: ": [
+  ".</strong> Time per question: ",
+  ".</strong> Temps par question : "
+ ],
+ " s. Respostas em menos de 1,2 s: ": [
+  " s. Answers under 1.2 s: ",
+  " s. Réponses en moins de 1,2 s : "
+ ],
+ "%. Maior sequência igual: ": [
+  "%. Longest identical run: ",
+  "%. Plus longue suite identique : "
+ ],
+ " Houve muitas respostas rápidas ou iguais. Vale a pena repetir com calma.": [
+  " Many answers were very fast or identical. It is worth repeating the test calmly.",
+  " Beaucoup de réponses ont été très rapides ou identiques. Il vaut mieux refaire le test calmement."
+ ],
+ "<p class=\"bpt-cal\">Exemplo com respostas inventadas.</p>": [
+  "~Exemplo com respostas inventadas.~Sample with made-up answers.",
+  "~Exemplo com respostas inventadas.~Exemple avec des réponses inventées."
+ ],
+ "<button type=\"button\" class=\"bpt-btn pri\" id=\"bptOpenReport\">Ver relatório (PDF grátis / Word Pro)</button>": [
+  "~Ver relatório (PDF grátis / Word Pro)~See report (free PDF / Word Pro)",
+  "~Ver relatório (PDF grátis / Word Pro)~Voir le rapport (PDF gratuit / Word Pro)"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptCsv\">Baixar CSV (Excel / SPSS)</button>": [
+  "~Baixar CSV (Excel / SPSS)~Download CSV (Excel / SPSS)",
+  "~Baixar CSV (Excel / SPSS)~Télécharger le CSV (Excel / SPSS)"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptShareRes\">Copiar link limpo para paciente/participante</button>": [
+  "~Copiar link limpo para paciente/participante~Copy link for someone else",
+  "~Copiar link limpo para paciente/participante~Copier le lien pour quelqu'un"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptReset\">Refazer teste</button>": [
+  "~Refazer teste~Take it again",
+  "~Refazer teste~Refaire le test"
+ ],
+ "<p class=\"bpt-ref\"><strong>Referência científica:</strong> ": [
+  "~Referência científica:~Reference:",
+  "~Referência científica:~Référence :"
+ ],
+ "Carregando módulo de relatório…": [
+  "Loading the report…",
+  "Chargement du rapport…"
+ ],
+ "CSV baixado pronto para Excel, SPSS e Jamovi.": [
+  "CSV downloaded, ready for Excel, SPSS and Jamovi.",
+  "CSV téléchargé, prêt pour Excel, SPSS et Jamovi."
+ ],
+ "Marque a caixa para começar.": [
+  "Tick the box to start.",
+  "Cochez la case pour commencer."
+ ],
+ "><span><strong>Participo por vontade própria e vou ler cada pergunta com atenção.</strong> As respostas ficam só neste aparelho e posso parar quando quiser.</span></label>": [
+  "><span><strong>I am taking part freely and will read each question carefully.</strong> My answers stay on this device and I can stop at any time.</span></label>",
+  "><span><strong>Je participe librement et je lirai chaque question avec attention.</strong> Mes réponses restent sur cet appareil et je peux arrêter à tout moment.</span></label>"
+ ],
+ "Suas respostas foram somadas à base em português. Obrigado.": [
+  "Your answers were added to the English dataset. Thank you.",
+  "Vos réponses ont été ajoutées à la base en français. Merci."
+ ],
+ "Não foi possível somar as respostas à base.": [
+  "Your answers could not be added to the dataset.",
+  "Vos réponses n'ont pas pu être ajoutées à la base."
+ ],
+ "><span>Tenho 18 anos ou mais e quero somar minhas respostas à base em português para pesquisa. É opcional. Guardamos as respostas, o tempo por pergunta e o país. Nunca seu nome nem seu IP.</span></label>": [
+  "><span>I am 18 or older and want to add my answers to the English-language research dataset. This is optional. We store the answers, the time per question and the country. Never your name or IP address.</span></label>",
+  "><span>J'ai 18 ans ou plus et je veux ajouter mes réponses à la base de recherche en français. C'est facultatif. Nous gardons les réponses, le temps par question et le pays. Jamais votre nom ni votre adresse IP.</span></label>"
+ ]
+}

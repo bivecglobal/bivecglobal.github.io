@@ -13,9 +13,12 @@
   // Cómo se llama el registro que acompaña a la firma en cada país.
   var REG = { BR: "Registro profissional (CRP)", PT: "Cédula profissional (OPP)", EC: "Registro profesional", MX: "Cédula profesional", CO: "Tarjeta profesional", PE: "N.º de colegiatura (C.Ps.P.)", CL: "Registro profesional", ES: "N.º de colegiado/a", AR: "Matrícula profesional", UY: "Registro profesional", BO: "Matrícula profesional", PY: "Registro profesional", VE: "N.º de colegiado/a (FPV)", CR: "Código profesional (CPPCR)", GT: "N.º de colegiado/a", HN: "N.º de colegiado/a", SV: "N.º de junta (JVPP)", NI: "Registro profesional", PA: "Idoneidad profesional", DO: "Exequátur / N.º de colegiado", PR: "Licencia profesional", CU: "Registro profesional", GQ: "Registro profesional", US: "License number" };
   var PAIS = { BR: "Brasil", PT: "Portugal", AR: "Argentina", BO: "Bolivia", CL: "Chile", CO: "Colombia", CR: "Costa Rica", CU: "Cuba", DO: "República Dominicana", EC: "Ecuador", SV: "El Salvador", ES: "España", US: "Estados Unidos", GT: "Guatemala", GQ: "Guinea Ecuatorial", HN: "Honduras", MX: "México", NI: "Nicaragua", PA: "Panamá", PY: "Paraguay", PE: "Perú", PR: "Puerto Rico", UY: "Uruguay", VE: "Venezuela" };
+  var XI = (typeof window !== "undefined" && window.BIVEC_INFORME_I18N) || null; // inglés y francés
+  if (XI) { REG = {}; PAIS = XI.paises; }
   function isPt(m) { return !!((m && /^pt/i.test(m.lang || "")) || (typeof document !== "undefined" && /^pt/i.test((document.documentElement && document.documentElement.lang) || ""))); }
-  var regLbl = function (p, pt) { return REG[p] || (pt ? "Registro profissional" : "Registro profesional"); };
+  var regLbl = function (p, pt) { return REG[p] || (XI ? XI.reg : pt ? "Registro profissional" : "Registro profesional"); };
   function L(pt) {
+    if (XI) return XI.ui;
     return pt ? {
       cerrar: "Fechar", pdfGratis: "PDF Grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
       bajarPdf: "Baixar PDF", bajarPdfGratis: "Baixar PDF grátis", desbloquear: "Desbloquear Word + PDF",
@@ -103,10 +106,10 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function xesc(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function num(v, d) { return v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d).replace(".", ","); }
+  function num(v, d) { return v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d).replace(".", XI ? XI.dec : ","); }
   function lee(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
   function romano(n) { return ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"][n] || String(n); }
-  function fechaLarga(pt) { return new Date().toLocaleDateString(pt ? "pt-BR" : "es-EC", { day: "numeric", month: "long", year: "numeric" }); }
+  function fechaLarga(pt) { return new Date().toLocaleDateString(XI ? XI.loc : pt ? "pt-BR" : "es-EC", { day: "numeric", month: "long", year: "numeric" }); }
   function logoOk(u) { return /^data:image\/(png|jpe?g|webp);base64,/i.test(u || "") ? u : ""; }
   function baja(blob, nombre, directo) { if (global.BivecDownload && global.BivecDownload.smartDownload) return global.BivecDownload.smartDownload(blob, nombre, directo ? { directo: true } : undefined); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 6000); }
 
@@ -320,7 +323,7 @@
   function estado(m) {
     var pt = isPt(m), p = lee(K_PROF), rd = lee("bivec:report_defaults"), logo = ""; try { logo = rd.logo || localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch (e) {}
     var auto = /^(autoadministrado|an[oóô]nimo|bivec open lab)?$/i;
-    var defPais = pt ? "BR" : "EC";
+    var defPais = XI ? XI.pais : pt ? "BR" : "EC";
     var E = { texto: {}, ficha: {}, oculta: {}, firma: m.firma !== false, qr: p.qr !== 0, sal: "", prof: !auto.test(m.evaluador || "") ? m.evaluador : (p.prof || rd.evaluator || ""), registro: p.registro || "", pais: (pt && !p.pais) ? "BR" : (p.pais || m.pais || defPais), centro: !auto.test(m.centro || "") ? m.centro : (p.centro || rd.clinic || ""), logo: logoOk(m.logo) || logoOk(logo), emision: m.emision || fechaLarga(pt) };
     if (!PAIS[E.pais]) E.pais = defPais;
     return E;
@@ -350,6 +353,7 @@
   ];
   function claveSug(p) {
     p = String(p || "").toLowerCase();
+    if (XI) return /reason|asked|visit|situation|motif|demande/.test(p) ? "motivo" : /analysis|analyse|conclu|summary|synth/.test(p) ? "conclu" : /steps|plan|follow|étapes|suivi/.test(p) ? "rec" : "";
     if (/se evaluó al grupo/.test(p)) return "objetivo"; if (/eligió a los participantes/.test(p)) return "muestra"; if (/seguimiento acordados/.test(p)) return "rec";
     if (/pide la evaluación|motivo|la solicita|solicita la evaluación|proceso, puesto|momento en que está|demanda|objetivo/.test(p)) return "motivo";
     if (/actitud|presentación|contexto|otras (técnicas|fuentes)|exige el puesto|fortalezas|atitude|outras (t[eé]cnicas|fontes)|observa/.test(p)) return "obs";
@@ -362,7 +366,7 @@
     var out = [], seen = {}, pt = isPt(m);
     var add = function (arr) { (arr || []).forEach(function (x) { if (x && !seen[x]) { seen[x] = 1; out.push(x); } }); };
     if (m && m.sug) { var k = claveSug(p); if (k && m.sug[k]) add(m.sug[k]); }
-    var bank = pt ? FRASES_PT : FRASES;
+    var bank = XI ? XI.frases : pt ? FRASES_PT : FRASES;
     for (var i = 0; i < bank.length; i++) if (bank[i][0].test(p || "")) { add(bank[i][1]); break; }
     return out.length ? out : null;
   }
@@ -427,7 +431,7 @@
   function textoPromptIA(m, E) {
     var ui = L(isPt(m)), r = resumen(m, E);
     var F = ficha(m, E), amb = "";
-    F.forEach(function (f) { if (/[áâa]mbito/i.test(f[0]) && f[1]) amb = f[1]; });
+    F.forEach(function (f) { if (/[áâa]mbito|setting|contexte/i.test(f[0]) && f[1]) amb = f[1]; });
     var lineas = [
       ui.iaPrompt1,
       ui.iaPrompt2 + m.titulo + " (" + m.sub + ").",
@@ -441,8 +445,8 @@
   /** Lo que lleva el QR: test, fecha, iniciales y puntajes. Nunca el nombre completo ni los textos. */
   function resumen(m, E) { if (m.sinQr) return null;
     var r = []; m.secciones.forEach(function (s) { s.b.forEach(function (b) { if (!GRAF[b.t] || r.length) return; r = (b.filas || []).filter(function (x) { return x && x.n; }).slice(0, 8).map(function (x) { return [String(x.n).replace(/\s*\([A-Z]\)$/, "").slice(0, 28), String(x.txt != null && x.txt !== "" ? x.txt : x.v != null ? x.v : "—").slice(0, 24)]; }); }); });
-    var F = ficha(m, E), de = function (k) { var x = F.filter(function (f) { return k.test(f[0]); })[0]; return x ? x[1] : ""; }, q = de(/^(Persona|Pessoa)/);
-    return r.length ? { t: m.corto, f: de(/^(Fecha|Data)/) || E.emision, q: !q || /^an[oóô]nimo$/i.test(q) ? "" : q.trim().split(/\s+/).slice(0, 4).map(function (x) { return x[0].toUpperCase() + "."; }).join(""), r: r, s: E.sal } : null;
+    var F = ficha(m, E), de = function (k) { var x = F.filter(function (f) { return k.test(f[0]); })[0]; return x ? x[1] : ""; }, q = de(/^(Persona|Pessoa|Person)/);
+    return r.length ? { t: m.corto, f: de(/^(Fecha|Data|Date)/) || E.emision, q: !q || /^(an[oóô]nimo|anonymous|anonyme)$/i.test(q) ? "" : q.trim().split(/\s+/).slice(0, 4).map(function (x) { return x[0].toUpperCase() + "."; }).join(""), r: r, s: E.sal } : null;
   }
   async function sello(m, E) { var d = E.qr && resumen(m, E); if (!d) return null; try { if (!global.BivecSello) await trae("/shared/bivec-sello.js?v=20261229v366"); return await global.BivecSello.crear(d); } catch (e) { return null; } }
   function trae(u) { return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
@@ -579,7 +583,7 @@
       var faltaN = faltan(m, E).length;
       return '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
         + cropHtml()
-        + (crop || pt ? "" : '<div id="bviLogos"></div>')
+        + (crop || pt || XI ? "" : '<div id="bviLogos"></div>')
         + (P ? "" : (modo === "free"
             ? '<div class="bvi-pro"><b>' + esc(ui.vGratisTit) + '</b>' + esc(ui.vGratisBody) + '<button type="button" class="teal sm" data-modo="pro">' + esc(ui.probarPro) + '</button></div>'
             : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + esc(ui.desbloquear) + '</button></div>'))
@@ -638,7 +642,7 @@
     var libreB = null, nomLogo = "";
     async function pintaLibre() {
       var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">Preparando tu PDF…</p>';
-      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v374"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
+      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v393"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
       catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.</p>'; }
     }
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
@@ -749,7 +753,7 @@
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
     var ui = L(isPt(m));
-    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v374"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
+    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v393"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
     var con = function () { return pdfDoc(m, E, true, null, true).then(function (d) { return d.output("blob"); }); };
     var P = global.BivecVisor.pdf(libre, m.archivo + ".pdf", { titulo: m.corto, versiones: pro || !paga ? null : [{ t: ui.verGratis }, { t: E.logo ? ui.verLogo : ui.verSinMarca, muestra: 1, blob: con, boton: ui.verPlanes, alTocar: paga }] });
     if (conLogo) { var v = document.querySelector('.bvz [data-ver="1"]'); if (v) v.click(); }

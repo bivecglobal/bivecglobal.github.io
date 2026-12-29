@@ -1823,7 +1823,7 @@
     const ver = () => {
       const abre = () => global.BivecVisor.imagen(canvas, titulo);
       if (global.BivecVisor) return abre();
-      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261229v374"; s.onload = abre; document.head.appendChild(s);
+      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261229v393"; s.onload = abre; document.head.appendChild(s);
     };
     b.onclick = ver; canvas.style.cursor = "zoom-in"; canvas.onclick = ver; wrap.appendChild(b);
   }

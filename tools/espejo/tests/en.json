@@ -1,0 +1,730 @@
+{
+ "SATEPSI_NOTA": "These are free-to-use or public-domain questionnaires for screening, research, teaching and self-knowledge. They do not replace a clinical assessment or a diagnosis.",
+ "rses": {
+  "id": "rses",
+  "title": "Rosenberg Self-Esteem Scale (RSES)",
+  "shortTitle": "Rosenberg Self-Esteem",
+  "subtitle": "10 items · 2 min",
+  "cortes": [
+   24,
+   35
+  ],
+  "prompt": "How much do you agree with each statement?",
+  "ref": "Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.",
+  "options": [
+   {
+    "v": 1,
+    "l": "Strongly disagree"
+   },
+   {
+    "v": 2,
+    "l": "Disagree"
+   },
+   {
+    "v": 3,
+    "l": "Agree"
+   },
+   {
+    "v": 4,
+    "l": "Strongly agree"
+   }
+  ],
+  "items": [
+   {
+    "id": "R1",
+    "rev": false,
+    "t": "I feel that I am a person of worth, at least on an equal plane with others."
+   },
+   {
+    "id": "R2",
+    "rev": false,
+    "t": "I feel that I have a number of good qualities."
+   },
+   {
+    "id": "R3",
+    "rev": true,
+    "t": "All in all, I am inclined to feel that I am a failure."
+   },
+   {
+    "id": "R4",
+    "rev": false,
+    "t": "I am able to do things as well as most other people."
+   },
+   {
+    "id": "R5",
+    "rev": true,
+    "t": "I feel I do not have much to be proud of."
+   },
+   {
+    "id": "R6",
+    "rev": false,
+    "t": "I take a positive attitude toward myself."
+   },
+   {
+    "id": "R7",
+    "rev": false,
+    "t": "On the whole, I am satisfied with myself."
+   },
+   {
+    "id": "R8",
+    "rev": true,
+    "t": "I wish I could have more respect for myself."
+   },
+   {
+    "id": "R9",
+    "rev": true,
+    "t": "I certainly feel useless at times."
+   },
+   {
+    "id": "R10",
+    "rev": true,
+    "t": "At times I think I am no good at all."
+   }
+  ]
+ },
+ "phq_gad": {
+  "id": "phq_gad",
+  "title": "PHQ-9 and GAD-7: Depression and Anxiety",
+  "shortTitle": "PHQ-9 and GAD-7",
+  "subtitle": "16 items · 3 min",
+  "prompt": "Over the last 2 weeks, how often have you been bothered by this problem?",
+  "ref": "Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). Journal of General Internal Medicine, 16(9), 606–613. Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). Archives of Internal Medicine, 166(10), 1092–1097.",
+  "options": [
+   {
+    "v": 0,
+    "l": "Not at all"
+   },
+   {
+    "v": 1,
+    "l": "Several days"
+   },
+   {
+    "v": 2,
+    "l": "More than half the days"
+   },
+   {
+    "v": 3,
+    "l": "Nearly every day"
+   }
+  ],
+  "items": [
+   {
+    "id": "PHQ1",
+    "g": "PHQ",
+    "t": "Little interest or pleasure in doing things"
+   },
+   {
+    "id": "PHQ2",
+    "g": "PHQ",
+    "t": "Feeling down, depressed, or hopeless"
+   },
+   {
+    "id": "PHQ3",
+    "g": "PHQ",
+    "t": "Trouble falling or staying asleep, or sleeping too much"
+   },
+   {
+    "id": "PHQ4",
+    "g": "PHQ",
+    "t": "Feeling tired or having little energy"
+   },
+   {
+    "id": "PHQ5",
+    "g": "PHQ",
+    "t": "Poor appetite or overeating"
+   },
+   {
+    "id": "PHQ6",
+    "g": "PHQ",
+    "t": "Feeling bad about yourself, or that you are a failure or have let yourself or your family down"
+   },
+   {
+    "id": "PHQ7",
+    "g": "PHQ",
+    "t": "Trouble concentrating on things, such as reading the newspaper or watching television"
+   },
+   {
+    "id": "PHQ8",
+    "g": "PHQ",
+    "t": "Moving or speaking so slowly that other people could have noticed. Or the opposite: being so fidgety or restless that you have been moving around a lot more than usual"
+   },
+   {
+    "id": "PHQ9",
+    "g": "PHQ",
+    "t": "Thoughts that you would be better off dead, or of hurting yourself in some way"
+   },
+   {
+    "id": "GAD1",
+    "g": "GAD",
+    "t": "Feeling nervous, anxious, or on edge"
+   },
+   {
+    "id": "GAD2",
+    "g": "GAD",
+    "t": "Not being able to stop or control worrying"
+   },
+   {
+    "id": "GAD3",
+    "g": "GAD",
+    "t": "Worrying too much about different things"
+   },
+   {
+    "id": "GAD4",
+    "g": "GAD",
+    "t": "Trouble relaxing"
+   },
+   {
+    "id": "GAD5",
+    "g": "GAD",
+    "t": "Being so restless that it is hard to sit still"
+   },
+   {
+    "id": "GAD6",
+    "g": "GAD",
+    "t": "Becoming easily annoyed or irritable"
+   },
+   {
+    "id": "GAD7",
+    "g": "GAD",
+    "t": "Feeling afraid, as if something awful might happen"
+   }
+  ]
+ },
+ "cbi": {
+  "id": "cbi",
+  "title": "Copenhagen Burnout Inventory (CBI)",
+  "shortTitle": "Burnout (CBI)",
+  "subtitle": "19 items · 3 min",
+  "ref": "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192–207.",
+  "scales": {
+   "PB": {
+    "name": "Personal burnout",
+    "sub": "General physical and mental exhaustion"
+   },
+   "WB": {
+    "name": "Work-related burnout",
+    "sub": "Exhaustion linked to your work"
+   },
+   "CB": {
+    "name": "Client-related burnout",
+    "sub": "Exhaustion linked to working with people"
+   }
+  },
+  "optionsFreq": [
+   {
+    "v": 100,
+    "l": "Always"
+   },
+   {
+    "v": 75,
+    "l": "Often"
+   },
+   {
+    "v": 50,
+    "l": "Sometimes"
+   },
+   {
+    "v": 25,
+    "l": "Seldom"
+   },
+   {
+    "v": 0,
+    "l": "Never / almost never"
+   }
+  ],
+  "optionsDeg": [
+   {
+    "v": 100,
+    "l": "To a very high degree"
+   },
+   {
+    "v": 75,
+    "l": "To a high degree"
+   },
+   {
+    "v": 50,
+    "l": "Somewhat"
+   },
+   {
+    "v": 25,
+    "l": "To a low degree"
+   },
+   {
+    "v": 0,
+    "l": "To a very low degree"
+   }
+  ],
+  "items": [
+   {
+    "id": "PB1",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often do you feel tired?"
+   },
+   {
+    "id": "PB2",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often are you physically exhausted?"
+   },
+   {
+    "id": "PB3",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often are you emotionally exhausted?"
+   },
+   {
+    "id": "PB4",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often do you think: “I can't take it anymore”?"
+   },
+   {
+    "id": "PB5",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often do you feel worn out?"
+   },
+   {
+    "id": "PB6",
+    "s": "PB",
+    "kind": "freq",
+    "rev": false,
+    "t": "How often do you feel weak and susceptible to illness?"
+   },
+   {
+    "id": "WB1",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Is your work emotionally exhausting?"
+   },
+   {
+    "id": "WB2",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Do you feel burnt out because of your work?"
+   },
+   {
+    "id": "WB3",
+    "s": "WB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Does your work frustrate you?"
+   },
+   {
+    "id": "WB4",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Do you feel worn out at the end of the working day?"
+   },
+   {
+    "id": "WB5",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Are you exhausted in the morning at the thought of another day at work?"
+   },
+   {
+    "id": "WB6",
+    "s": "WB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Do you feel that every working hour is tiring for you?"
+   },
+   {
+    "id": "WB7",
+    "s": "WB",
+    "kind": "freq",
+    "rev": true,
+    "t": "Do you have enough energy for family and friends during leisure time?"
+   },
+   {
+    "id": "CB1",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Do you find it hard to work with clients?"
+   },
+   {
+    "id": "CB2",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Do you find it frustrating to work with clients?"
+   },
+   {
+    "id": "CB3",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Does it drain your energy to work with clients?"
+   },
+   {
+    "id": "CB4",
+    "s": "CB",
+    "kind": "deg",
+    "rev": false,
+    "t": "Do you feel that you give more than you get back when you work with clients?"
+   },
+   {
+    "id": "CB5",
+    "s": "CB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Are you tired of working with clients?"
+   },
+   {
+    "id": "CB6",
+    "s": "CB",
+    "kind": "freq",
+    "rev": false,
+    "t": "Do you sometimes wonder how long you will be able to continue working with clients?"
+   }
+  ]
+ },
+ "holland": {
+  "id": "holland",
+  "title": "Holland Code Career Interests (RIASEC)",
+  "shortTitle": "Holland Career Interests",
+  "subtitle": "30 activities · 4 min",
+  "prompt": "How would you feel about doing this work? Do not think about pay or training.",
+  "ref": "Holland, J. L. (1997). Making vocational choices (3rd ed.). O*NET® Mini Interest Profiler: Rounds, J., Wee, C. J. M., Cao, M., Song, C., & Lewis, P. (2016). National Center for O*NET Development.",
+  "areas": {
+   "R": {
+    "name": "Realistic",
+    "sub": "Practical, hands-on work with tools, machines, plants or animals",
+    "uni": "Mechanical or civil engineering, agriculture, forestry, construction management",
+    "tec": "Electrician, carpenter, mechatronics technician, HVAC technician"
+   },
+   "I": {
+    "name": "Investigative",
+    "sub": "Research, analysis and solving complex problems",
+    "uni": "Biology, medicine, data science, physics, psychology research",
+    "tec": "Laboratory technician, pharmacy technician, data analyst"
+   },
+   "A": {
+    "name": "Artistic",
+    "sub": "Creating, writing, performing and designing",
+    "uni": "Graphic design, architecture, film, music, literature",
+    "tec": "UX/UI designer, photographer, audio or video editor"
+   },
+   "S": {
+    "name": "Social",
+    "sub": "Teaching, helping and caring for people",
+    "uni": "Education, nursing, social work, counselling, speech therapy",
+    "tec": "Nursing assistant, childcare worker, community health worker"
+   },
+   "E": {
+    "name": "Enterprising",
+    "sub": "Leading, persuading and running projects",
+    "uni": "Business, law, economics, marketing, public administration",
+    "tec": "Sales representative, real estate agent, small business owner"
+   },
+   "C": {
+    "name": "Conventional",
+    "sub": "Organising data, records and processes",
+    "uni": "Accounting, finance, statistics, information management",
+    "tec": "Bookkeeper, administrative assistant, payroll clerk"
+   }
+  },
+  "options": [
+   {
+    "v": 0,
+    "l": "Strongly dislike"
+   },
+   {
+    "v": 1,
+    "l": "Dislike"
+   },
+   {
+    "v": 2,
+    "l": "Unsure"
+   },
+   {
+    "v": 3,
+    "l": "Like"
+   },
+   {
+    "v": 4,
+    "l": "Strongly like"
+   }
+  ],
+  "items": [
+   {
+    "id": "H1",
+    "c": "R",
+    "t": "Build kitchen cabinets"
+   },
+   {
+    "id": "H2",
+    "c": "I",
+    "t": "Develop a new medicine"
+   },
+   {
+    "id": "H3",
+    "c": "A",
+    "t": "Write books or plays"
+   },
+   {
+    "id": "H4",
+    "c": "S",
+    "t": "Help people with personal or emotional problems"
+   },
+   {
+    "id": "H5",
+    "c": "E",
+    "t": "Manage a department within a large company"
+   },
+   {
+    "id": "H6",
+    "c": "C",
+    "t": "Install software across computers on a large network"
+   },
+   {
+    "id": "H7",
+    "c": "R",
+    "t": "Repair household appliances"
+   },
+   {
+    "id": "H8",
+    "c": "I",
+    "t": "Study ways to reduce water pollution"
+   },
+   {
+    "id": "H9",
+    "c": "A",
+    "t": "Compose or arrange music"
+   },
+   {
+    "id": "H10",
+    "c": "S",
+    "t": "Give career guidance to people"
+   },
+   {
+    "id": "H11",
+    "c": "E",
+    "t": "Start your own business"
+   },
+   {
+    "id": "H12",
+    "c": "C",
+    "t": "Operate a calculator"
+   },
+   {
+    "id": "H13",
+    "c": "R",
+    "t": "Assemble electronic parts"
+   },
+   {
+    "id": "H14",
+    "c": "I",
+    "t": "Conduct chemical experiments"
+   },
+   {
+    "id": "H15",
+    "c": "A",
+    "t": "Create special effects for movies"
+   },
+   {
+    "id": "H16",
+    "c": "S",
+    "t": "Perform rehabilitation therapy"
+   },
+   {
+    "id": "H17",
+    "c": "E",
+    "t": "Negotiate business contracts"
+   },
+   {
+    "id": "H18",
+    "c": "C",
+    "t": "Keep shipping and receiving records"
+   },
+   {
+    "id": "H19",
+    "c": "R",
+    "t": "Drive a truck to deliver packages to offices and homes"
+   },
+   {
+    "id": "H20",
+    "c": "I",
+    "t": "Examine blood samples using a microscope"
+   },
+   {
+    "id": "H21",
+    "c": "A",
+    "t": "Paint sets for plays"
+   },
+   {
+    "id": "H22",
+    "c": "S",
+    "t": "Do volunteer work at a non-profit organization"
+   },
+   {
+    "id": "H23",
+    "c": "E",
+    "t": "Market a new line of clothing"
+   },
+   {
+    "id": "H24",
+    "c": "C",
+    "t": "Inventory supplies using a hand-held computer"
+   },
+   {
+    "id": "H25",
+    "c": "R",
+    "t": "Test the quality of parts before shipment"
+   },
+   {
+    "id": "H26",
+    "c": "I",
+    "t": "Develop a way to better predict the weather"
+   },
+   {
+    "id": "H27",
+    "c": "A",
+    "t": "Write scripts for movies or television shows"
+   },
+   {
+    "id": "H28",
+    "c": "S",
+    "t": "Teach a high-school class"
+   },
+   {
+    "id": "H29",
+    "c": "E",
+    "t": "Sell merchandise at a department store"
+   },
+   {
+    "id": "H30",
+    "c": "C",
+    "t": "Stamp, sort, and distribute mail for an organization"
+   }
+  ]
+ },
+ "big_five": {
+  "id": "big_five",
+  "title": "Big Five Personality Test (IPIP-NEO-120)",
+  "shortTitle": "Big Five (IPIP-NEO-120)",
+  "subtitle": "120 items · 5 factors and 30 facets",
+  "prompt": "How accurately does this describe you, as you generally are now?",
+  "ref": "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. Journal of Research in Personality, 51, 78–89. Reference values: Kajonius, P. J., & Johnson, J. A. (2019). Assessing the structure of the Five Factor Model of personality (IPIP-NEO-120) in the public domain. Europe's Journal of Psychology, 15(2), 260–275 (N = 320,128, United States).",
+  "options": [
+   {
+    "v": 1,
+    "l": "Very inaccurate"
+   },
+   {
+    "v": 2,
+    "l": "Moderately inaccurate"
+   },
+   {
+    "v": 3,
+    "l": "Neither accurate nor inaccurate"
+   },
+   {
+    "v": 4,
+    "l": "Moderately accurate"
+   },
+   {
+    "v": 5,
+    "l": "Very accurate"
+   }
+  ],
+  "domains": [
+   {
+    "code": "N",
+    "name": "Neuroticism",
+    "poleLo": "Emotional stability",
+    "poleHi": "Emotional reactivity",
+    "facets": [
+     "Anxiety",
+     "Anger",
+     "Depression",
+     "Self-consciousness",
+     "Immoderation",
+     "Vulnerability"
+    ],
+    "descHi": "You feel stress and worry more often than most people, and your emotions can be intense.",
+    "descMid": "You react to pressure about as much as most people, and you recover.",
+    "descLo": "You usually stay calm and recover quickly when things go wrong."
+   },
+   {
+    "code": "E",
+    "name": "Extraversion",
+    "poleLo": "Reserved",
+    "poleHi": "Outgoing",
+    "facets": [
+     "Friendliness",
+     "Gregariousness",
+     "Assertiveness",
+     "Activity level",
+     "Excitement-seeking",
+     "Cheerfulness"
+    ],
+    "descHi": "You get energy from people, take the lead and look for activity.",
+    "descMid": "You enjoy company and also need time on your own.",
+    "descLo": "You prefer quiet places, a few close people and time to think."
+   },
+   {
+    "code": "O",
+    "name": "Openness to experience",
+    "poleLo": "Practical",
+    "poleHi": "Curious",
+    "facets": [
+     "Imagination",
+     "Artistic interests",
+     "Emotionality",
+     "Adventurousness",
+     "Intellect",
+     "Liberalism"
+    ],
+    "descHi": "You are curious, enjoy ideas and art, and like change.",
+    "descMid": "You combine curiosity with practical, tested ways of doing things.",
+    "descLo": "You prefer concrete, familiar and practical ways of doing things."
+   },
+   {
+    "code": "A",
+    "name": "Agreeableness",
+    "poleLo": "Direct, sceptical",
+    "poleHi": "Cooperative",
+    "facets": [
+     "Trust",
+     "Morality",
+     "Altruism",
+     "Cooperation",
+     "Modesty",
+     "Sympathy"
+    ],
+    "descHi": "You trust others, cooperate easily and care about how they feel.",
+    "descMid": "You balance care for others with standing up for your own view.",
+    "descLo": "You are direct, competitive or sceptical of other people's intentions."
+   },
+   {
+    "code": "C",
+    "name": "Conscientiousness",
+    "poleLo": "Spontaneous",
+    "poleHi": "Organised",
+    "facets": [
+     "Self-efficacy",
+     "Orderliness",
+     "Dutifulness",
+     "Achievement-striving",
+     "Self-discipline",
+     "Cautiousness"
+    ],
+    "descHi": "You plan, keep your commitments and persist until things are done.",
+    "descMid": "You are reliable and can also change plans when needed.",
+    "descLo": "You are spontaneous and flexible, and strict routines suit you less."
+   }
+  ]
+ }
+}

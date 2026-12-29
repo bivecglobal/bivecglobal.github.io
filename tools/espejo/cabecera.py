@@ -52,6 +52,27 @@ def piezas(l):
     i = F.index('</div>\n    <div class="bvc-ftr-bot">')
     F = F[:i] + f'  <div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t("Idiomas", l)}</p>\n        <a href="/en/">English</a>\n        <a href="/pt/">Português</a>\n        <a href="/fr/">Français</a>\n        <a href="/">Español</a>\n      </div>\n    ' + F[i:]
     return H, F
+def buscador():
+    """Buscador: en cada idioma, solo páginas de ese idioma. Los datos van dentro de bivec-cmdk.js, entre /*BUSCA*/ y /*FIN*/."""
+    import subprocess, html
+    s = e.lee('shared/bivec-cmdk.js'); s = re.sub(r'/\*BUSCA\*/[\s\S]*?/\*FIN\*/', '/*BUSCA*/{}/*FIN*/', s); e.escribe('shared/bivec-cmdk.js', s)
+    es = json.loads(subprocess.check_output(['node', '-e', 'console.log(JSON.stringify(require("./shared/bivec-cmdk.js").buildCatalog("es").map(x=>[x.id,x.group,x.url,x.kw])))'], cwd=e.RAIZ))
+    limpia = lambda x: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x))).strip(); B = {}
+    for l in ('en', 'pt', 'fr'):
+        o = []; vistos = set()
+        def pon(i, g, u, kw):
+            if u in vistos: return
+            vistos.add(u); x = e.lee(u[1:].split('#')[0] + 'index.html'); h = limpia(re.search(r'<h1[^>]*>([\s\S]*?)</h1>', x).group(1)); d = limpia(re.search(r'name="description" content="([^"]*)', x).group(1)); d = d if len(d) < 92 else d[:88].rsplit(' ', 1)[0] + '…'
+            t = limpia(re.search(r'<title>([^<]*)', x).group(1)).split(' | ')[0]
+            o.append({'id': i, 'group': g, 'url': u, 'title': h if len(h) < 80 else t, 'sub': d, 'kw': (kw + ' ' + t).lower()})
+        for i, g, u, kw in es:
+            r = va(u, l)
+            if r and u != '/app/': pon(i, g, r, kw)
+        pon('hub-' + l, 'page', f'/{l}/', 'home inicio accueil bivec')
+        if l == 'en': pon('hub-en-ds', 'page', '/en/datasets/', 'datasets open data')
+        o.append({'id': 'hub-app', 'group': 'page', 'url': '/app/', 'title': t('Mi cuenta', l), 'sub': {'en': 'Sign in, saved logo and Pro', 'pt': 'Entrar, logo salvo e Pro', 'fr': 'Connexion, logo enregistré et Pro'}[l], 'kw': 'account login sign in pricing plans conta entrar preços planos compte connexion prix tarifs'})
+        B[l] = o
+    return e.escribe('shared/bivec-cmdk.js', s.replace('/*BUSCA*/{}/*FIN*/', '/*BUSCA*/' + json.dumps(B, ensure_ascii=False, separators=(',', ':')) + '/*FIN*/'))
 def main():
     n = 0
     for l in ('en', 'pt', 'fr'):
@@ -65,7 +86,8 @@ def main():
             t2 = re.sub(r'<header id="siteHeader"[\s\S]*?</header>[\s\S]*?(?=<main|<div class="bvc-page|<!-- BIVEC:HEADER:END)', lambda _: H.split('\n<nav class="bvm-tabs')[0] + '\n', s, count=1) if '<nav class="bvm-tabs' in s and 'BIVEC:HEADER:END' in s else re.sub(r'<header id="siteHeader"[\s\S]*?</header>[\s\S]*?(?=<main)', lambda _: H + '\n', s, count=1)
             if 'BIVEC:HEADER:END' in s: t2 = re.sub(r'<nav class="bvm-tabs[\s\S]*?</nav>', lambda _: '<nav class="bvm-tabs' + H.split('\n<nav class="bvm-tabs')[1], t2, count=1)
             t2 = re.sub(r'<footer class="bvc-ftr"[\s\S]*?</footer>', lambda _: F, t2, count=1)
+            t2 = e.solido(t2, l)
             if '<header id="siteHeader"' not in s: print('SIN CABECERA', p)
             n += e.escribe(p, t2)
-    print('cabeceras:', n)
+    n += buscador(); print('cabeceras:', n)
 if __name__ == '__main__': main()
