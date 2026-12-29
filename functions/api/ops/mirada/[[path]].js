@@ -190,6 +190,20 @@ async function summary(db) {
   };
 }
 
+/** Por historia: cuántas personas la terminaron y cuántas faltan para que se publique su primer resultado. */
+async function programas(db, s) {
+  const L = (await db.prepare(`SELECT CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS p, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND cert IS NOT NULL GROUP BY p`).all()).results || [];
+  const hechas = Object.fromEntries(L.map(x => [x.p, x.n]));
+  const faltan = (t, ids) => Math.max(0, MIN_N - Math.max(0, ...ids.map(id => t[id]?.n || 0)));
+  const cr = Object.values(await crisis(db)).flatMap(c => [c.profesionales, c.publico]).map(g => g.nivel === "insuficiente" ? g.faltan : 0);
+  return {
+    mirada: { personas: hechas.mirada || 0, meta: MIN_N, faltan: faltan(s.risk, CASES.filter(c => !(c[0] in CTRL)).map(c => c[0])) },
+    claridad: { personas: hechas.claridad || 0, meta: MIN_N, faltan: faltan(s.clear, ITEMS.map(i => i[0])) },
+    auditoria: { personas: hechas.auditoria || 0, meta: MIN_N, faltan: faltan(s.aud, AUDIT_CASES.map(c => c.id)) },
+    lineas: { personas: hechas.lineas || 0, meta: 15, faltan: Math.min(15, ...cr) },
+  };
+}
+
 /** Frases aprobadas con la gravedad que les dio quien las escribió y los votos de otras personas de su país. */
 async function phrases(db) {
   const L = (await db.prepare(`SELECT a.id, a.item_id, a.note, a.ok, a.value AS leg, a.ms, s.country, s.role, s.role_other, s.age, s.sex, s.quality, s.is_test, s.sid,
@@ -503,7 +517,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const s = await summary(db);
       const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
       const payload = {
-        ok: true, schema: "bivec-segunda-mirada/v1", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, revisores_que_firmaron: names,
+        ok: true, schema: "bivec-segunda-mirada/v1", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, programas: await programas(db, s), revisores_que_firmaron: names,
         casos: CASES.filter(c => !(c[0] in CTRL) && (s.risk[c[0]]?.n || 0) >= MIN_N).map(c => ({ id: c[0], pais: c[1], texto: c[3], clave_bivec: c[4], revisiones: s.risk[c[0]].n, sin_riesgo: s.risk[c[0]].v[0], apoyo: s.risk[c[0]].v[1], emergencia: s.risk[c[0]].v[2] })),
         preguntas: ITEMS.filter(i => (s.clear[i[0]]?.n || 0) >= MIN_N).map(i => {
           const r = s.rel[i[0]], rn = r?.n || 0;
