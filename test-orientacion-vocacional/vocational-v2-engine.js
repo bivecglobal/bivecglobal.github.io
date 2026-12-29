@@ -704,7 +704,44 @@
     return packageDocx(parts, "Resumen Familias 1 Página: " + alias, true);
   }
 
+  // Los dos salen en el informe común de BIVEC (shared/bivec-informe.js), con vista previa editable.
+  function _T(pide, x, lista) { return { t: "texto", pide: pide, x: x || "", lista: lista ? 1 : 0 }; }
+  function _atrib(o) { return o.itemMode === "bivec_beta" ? "BIVEC-IP-30 v2.0-beta: banco exploratorio en fase de calibración, sin baremos propios (CC BY 4.0). Sin aval ni relación con USDOL/ETA." : ((o.result && o.result.usdol_attribution) || "Incluye información de las O*NET® Career Exploration Tools (USDOL/ETA), usada bajo la O*NET Tools Developer License."); }
+  function _alias(o) { return /^(|estudiante \(0 pii\))$/i.test(String(o.alias || "").trim()) ? "" : String(o.alias).trim(); }
+  function _base(o, x) { var a = _alias(o); return Object.assign({ cabeza: "BIVEC Open Lab · Orientación vocacional", pie: "BIVEC Open Lab · somosbivec.com/orientacion-vocacional", centro: o.orgName || "", evaluador: o.counselorName || "", pais: o.country, ficha: [["Estudiante", a || "Anónimo"], ["Fecha", new Date().toLocaleDateString("es-EC")]] }, x, { archivo: x.archivo + (a ? "_" + a.replace(/[^A-Za-z0-9]+/g, "_") : "") }); }
+  /** Resumen para la familia. Regla ética: nunca menciona la respuesta sobre presión familiar. */
+  function modeloFamilia(o) {
+    var r = o.result, M = (o.enrichedMatches || r.top_career_matches || []).slice(0, 3), W = "";
+    if (o.valuesMap && o.extData && o.extData.work_values_4) W = o.extData.work_values_4.filter(function (v) { return Number(o.valuesMap[v.id]) >= 1; }).sort(function (a, b) { return Number(o.valuesMap[b.id]) - Number(o.valuesMap[a.id]); }).slice(0, 2).map(function (v) { return v.label.toLowerCase(); }).join(" y ");
+    var P = (o.portals || []).filter(function (p) { return !(o.itemMode === "bivec_beta" && /O\*NET|miproximopaso/i.test(String(p.name || "") + String(p.url || ""))); }).slice(0, 2).map(function (p) { return p.name + " (" + p.url + ")"; }).join(", ");
+    return _base(o, { corto: "Resumen para la familia", titulo: "Resumen vocacional para la familia", sub: "Para conversar en casa", archivo: "Resumen_Familia", firma: false, secciones: [
+      { h: "Qué significa este resultado", b: [{ t: "fijo", x: "Muestra las actividades que hoy más le interesan. No mide inteligencia ni decide su carrera. Una carrera universitaria y una técnica son caminos igual de valiosos." }] },
+      { h: "Lo que más le interesa", b: [{ t: "fijo", x: r.flat_profile ? "Sus intereses están muy parejos. Es normal: conviene probar actividades antes de elegir." : r.ranked_areas.slice(0, 3).map(function (a) { return a.name_es + " (" + a.score + " de 20)"; }).join(", ") + "." }].concat(W ? [{ t: "fijo", x: "En un trabajo le importa sobre todo: " + W + "." }] : []) },
+      { h: "Tres opciones para investigar", b: [{ t: "tabla", cab: ["Carreras", "Ruta universitaria", "Ruta técnica"], an: [32, 34, 34], neg: [0], filas: M.map(function (m) { return [m.name_es, (m.university_tracks || []).slice(0, 2).join(", ") || "—", (m.fp_technical_tracks || []).slice(0, 2).join(", ") || "—"]; }) }] },
+      { h: "Tres conversaciones para esta semana", b: [_T("ideas para conversar en casa", "¿Cuál de estas áreas te sorprendió y cuál te describe mejor?\n¿Buscamos juntos una carrera universitaria y una técnica" + (P ? " en los portales oficiales? " + P + "." : "?") + "\n¿A quién conocido podemos pedirle 15 minutos para que nos cuente cómo es su trabajo?", 1)] },
+      { h: "Cómo acompañar", b: [_T("mensaje del orientador para la familia", "Escuchen primero lo que le entusiasma. Cambiar de idea es parte normal del proceso."), { t: "nota", x: _atrib(o) }] }
+    ] });
+  }
+  /** Guion de entrevista de 15 minutos: uso interno del orientador. */
+  function modeloGuion(o) {
+    var r = o.result, t = o.triage, st = t ? t.structure : computeHollandStructure(r.scores, r.ranked_areas.map(function (a) { return a.code; })), m = (o.enrichedMatches || r.top_career_matches || [])[0], plano = st.differentiation <= 3, bajo = plano && st.elevation_mean < 7, n = function (v) { return String(v).replace(".", ","); };
+    return _base(o, { corto: "Guion de entrevista", titulo: "Guion de entrevista vocacional", sub: "Quince minutos. Uso interno del orientador", archivo: "Guion_Entrevista", firma: false, secciones: [
+      { h: "Antes de empezar", b: [{ t: "tabla", cab: ["Qué mirar", "Resultado", "Cómo usarlo"], an: [24, 28, 48], neg: [0], filas: [
+        ["Código de Holland", r.flat_profile ? "Sin preferencia clara" : r.holland_code_3, r.ranked_areas.slice(0, 3).map(function (a) { return a.name_es + " (" + a.score + ")"; }).join(", ")],
+        ["Diferencia entre áreas", st.differentiation + " puntos", plano ? (bajo ? "Todo salió bajo y parejo: puede haber desánimo o cansancio, no solo dudas." : "Todo salió parejo: le interesan muchas cosas.") : "Hay preferencias claras."],
+        ["Consistencia", String(st.consistency_label || "").replace(/\s*\(.*\)/, ""), st.consistency === 1 ? "Intereses poco comunes juntos: buscar carreras que los combinen." : "Sus intereses principales se llevan bien."],
+        ["Prioridad de atención", t ? t.badge.replace(/^[^A-Za-zÁ-ú]+/, "") : "Seguimiento habitual", t ? t.reasons.join(" ") : "—"]] }] },
+      { h: "Minutos 0 a 2: apertura", b: [_T("pregunta de apertura", "¿En qué te gustaría que te ayude esta conversación?\nRespondió en " + (t ? t.duration_sec : r.duration_sec) + " segundos. Si parece apurado, proponle repetirlo, sin reproche.", 1)] },
+      { h: "Minutos 2 a 6: sus resultados", b: [_T("preguntas sobre el resultado", "De tus tres áreas, ¿cuál te da más energía? Cuéntame un ejemplo.\n¿Cómo se podrían juntar tus dos primeros intereses en un trabajo?" + (t && t.delta_vi != null && t.delta_vi >= .3 ? "\nLo que valora y lo que le interesa no coinciden del todo. ¿Qué pesa más hoy: estabilidad, autonomía, ayudar o innovar?" : "") + (bajo ? "\nExplora cómo está de ánimo, de sueño y de carga escolar. Si hace falta, deriva." : ""), 1)].concat(t && t.family_pressure_confidential_flag ? [{ t: "fijo", n: "Confidencial:", x: "señaló presión familiar alta. Conversarlo a solas y no contarlo a la familia sin su permiso." }] : []) },
+      { h: "Minutos 6 a 11: su historia", b: [_T("preguntas narrativas", "¿A quién admirabas de niño o niña? Dime tres palabras que lo describan.\n¿Qué videos, temas o actividades buscas por gusto, sin que nadie te lo pida?\n¿Qué consejo te repites cuando tienes que decidir algo difícil?", 1)] },
+      { h: "Minutos 11 a 15: próximos pasos", b: (m ? [{ t: "fijo", n: "Para contrastar:", x: m.name_es + ". Universidad: " + ((m.university_tracks || []).slice(0, 2).join(", ") || "—") + ". Técnica: " + ((m.fp_technical_tracks || []).slice(0, 2).join(", ") || "—") + "." }] : []).concat([_T("acuerdos con fecha", "Revisar el plan de estudios, la duración y los costos en el portal oficial.\nConversar 15 minutos con alguien que estudie o trabaje en eso.\nVolver a vernos en 4 a 12 semanas.", 1)]) },
+      { h: "Notas de la entrevista", b: [_T("lo más importante que dijo y tu impresión")] },
+      { h: "Reserva", b: [{ t: "fijo", x: "Documento de uso interno. No se entrega a la familia ni se archiva con las calificaciones." }, { t: "nota", x: "Basado en Holland (1997), Gati, Krausz y Osipow (1996) y la entrevista de construcción de carrera de Savickas (2012, 2019). " + _atrib(o) }] }
+    ] });
+  }
+
   function downloadParentSummaryDocx(opts) {
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloFamilia(opts), { pro: opts.pro, wordLibre: true, alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildParentSummaryDocxBytes(opts);
     var safe = String((opts && opts.alias) || "Estudiante").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 24) || "Estudiante";
     triggerDownload(bytes, "Resumen_Familias_1Pag_" + safe + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
@@ -774,12 +811,15 @@
   }
 
   function downloadDeceInterviewScriptDocx(opts) {
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGuion(opts), { pro: opts.pro, wordLibre: true, alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildDeceInterviewScriptDocxBytes(opts);
     var safe = String((opts && opts.alias) || "Estudiante").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 24) || "Estudiante";
     triggerDownload(bytes, "Guion_Entrevista_DECE_15min_" + safe + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   }
 
   global.BivecVocV2 = {
+    modeloFamilia: modeloFamilia,
+    modeloGuion: modeloGuion,
     ARCHETYPE_ES: ARCHETYPE_ES,
     scoreBfEs20: scoreBfEs20,
     big5TToNorm: big5TToNorm,

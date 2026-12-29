@@ -27,4 +27,8 @@ assert(/!cfg\.isGroup && !cfg\.returnBytes && global\.BivecInforme/.test(read("s
 assert(M.grupoVoc && /global\.BivecInforme\.abrir\(modeloGrupo/.test(read("orientacion-vocacional/vocational-export.js")));
 assert(/a\.suppressed\) \{ F\.push\(\[a\.name, a\.suppressionReason/.test(read("test-burnout-cbi/cbi-b2b-v2.js")));
 assert(!/\bBRAND\b/.test(read("shared/bivec-battery-zip.js")) && !/\n\s+renderAnyIntoDoc\(/.test(read("shared/bivec-battery-zip.js")));
+// Selección de personal lleva puesto y preguntas de entrevista; la familia nunca lee la respuesta sobre presión familiar.
+const v2 = read("test-orientacion-vocacional/vocational-v2-engine.js"), fam = v2.slice(v2.indexOf("function modeloFamilia"), v2.indexOf("/** Guion de entrevista"));
+assert(fam.length > 500 && !/presi[oó]n|indecision|triage/i.test(fam) && /family_pressure_confidential_flag/.test(v2.slice(v2.indexOf("function modeloGuion"))));
+assert(/sel \? \{ h: "Relación con el puesto"/.test(src));
 console.log("PASS: verify_informe_v346");

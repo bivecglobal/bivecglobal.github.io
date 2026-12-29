@@ -225,7 +225,7 @@
   function estado(m) {
     var p = lee(K_PROF), rd = lee("bivec:report_defaults"), logo = ""; try { logo = rd.logo || localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch (e) {}
     var auto = /^(autoadministrado|anónimo|bivec open lab)?$/i;
-    var E = { texto: {}, ficha: {}, oculta: {}, firma: m.firma !== false, prof: !auto.test(m.evaluador || "") ? m.evaluador : (p.prof || rd.evaluator || ""), registro: p.registro || "", pais: p.pais || m.pais || "EC", centro: !auto.test(m.centro || "") ? m.centro : (p.centro || rd.clinic || ""), logo: logoOk(m.logo) || logoOk(logo), emision: fechaLarga() };
+    var E = { texto: {}, ficha: {}, oculta: {}, firma: m.firma !== false, prof: !auto.test(m.evaluador || "") ? m.evaluador : (p.prof || rd.evaluator || ""), registro: p.registro || "", pais: p.pais || m.pais || "EC", centro: !auto.test(m.centro || "") ? m.centro : (p.centro || rd.clinic || ""), logo: logoOk(m.logo) || logoOk(logo), emision: m.emision || fechaLarga() };
     if (!PAIS[E.pais]) E.pais = "EC";
     return E;
   }
@@ -339,22 +339,29 @@
   /** Línea de ayuda del país, con su horario, cuando el resultado lo pide. */
   function ayuda(pais) { try { var h = global.BivecCrisis.resolve(pais || "INT", new Date()); return h.text + (h.details ? ". " + h.details : ""); } catch (e) { return "Directorio internacional gratuito: findahelpline.com. En peligro inmediato, llamar a emergencias."; } }
 
+  /** Tres preguntas de entrevista, según los factores que más se alejan del promedio. */
+  function entrevista(D) {
+    var P = { N: ["Manejo de la presión", "Cuéntame de un momento de mucha carga o de un error urgente. ¿Qué hiciste y cómo terminó?"], E: ["Trato e iniciativa", "Describe una vez en que tuviste que defender una idea ante un cliente o un jefe. ¿Qué pasó?"], O: ["Adaptación al cambio", "Cuéntame de un cambio grande en tu forma de trabajar. ¿Cómo lo asumiste?"], A: ["Trabajo en equipo", "Describe un desacuerdo con un compañero. ¿Cómo lo resolvieron?"], C: ["Organización y metas", "Cuéntame de una meta exigente con pocos recursos. ¿Qué hiciste paso a paso y qué lograste?"] };
+    return D.slice().sort(function (a, b) { return Math.abs(b.t - 50) - Math.abs(a.t - 50); }).slice(0, 3).map(function (x) { return [P[x.code][0], P[x.code][1], ""]; });
+  }
+
   /** Big Five: { res, nombre, evaluador, centro, fecha, dur, ambito, edad, sexo, logo, pais } */
   function bf(d) {
     var r = d.res, D = r.domains, fuera = D.filter(function (x) { return x.band !== "Promedio"; }), dec = function (v) { return num(v, 1); };
     var ok = function (c) { return c ? "Conforme" : "Revisar"; }, sel = /selecci|labor|organiz|empres/i.test(d.ambito || ""), edu = /educa|escol|docen/i.test(d.ambito || "");
     return { test: "bf", corto: "Informe de personalidad Big Five", titulo: "Informe de evaluación de la personalidad", sub: "Cinco grandes factores y 30 facetas (BF-ES, IPIP-NEO-120)", cabeza: "BIVEC Open Lab · Test Big Five (BF-ES)", pie: "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI 10.5281/zenodo.25072172", archivo: archivo("Informe_Personalidad", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
-      ficha: comun(d), secciones: [
-        { h: "Motivo de la evaluación", b: [T("quién pide la evaluación, para qué y qué pregunta debe responder")] },
+      ficha: sel ? comun(d, [["Puesto", ""], ["Empresa o área", ""]]) : comun(d), secciones: [
+        { h: "Motivo de la evaluación", b: [T(sel ? "proceso, puesto y qué decisión debe apoyar este informe" : "quién pide la evaluación, para qué y qué pregunta debe responder")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó el Test de Personalidad Big Five en español (BF-ES, 120 ítems, IPIP-NEO-120), que describe cinco factores y 30 facetas de la personalidad. Los puntajes se expresan en escala T (media 50, desviación 10) según la referencia " + r.normLabel + "." }, T("otras técnicas usadas: entrevista, observación, otras pruebas")] },
         { h: "Observación y validez del protocolo", b: [T("actitud, comprensión de las instrucciones y condiciones de la aplicación"), { t: "tabla", cab: ["Indicador", "Valor", "Criterio", "Estado"], an: [40, 18, 24, 18], filas: [["Preguntas sin responder", "0 de 120", "10 o menos", "Conforme"], ["Respuestas iguales seguidas", String(r.maxRun), "Menos de 12", ok(r.maxRun < 12)], ["Variabilidad de respuesta (IRV)", num(r.irv, 2), "0,45 a 1,95", ok(r.irv >= .45 && r.irv <= 1.95)], ["Consistencia interna de la persona", num(r.rPers, 2), "0,30 o más", ok(r.rPers >= .3)], ["Tiempo de respuesta", d.dur || "No registrado", "3 minutos o más", ok(!r.speeding)]] }] },
         { h: "Resultados: perfil de los cinco factores", junto: 120, b: [{ t: "perfil", alt: "Perfil de los cinco factores", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: D.map(function (x) { return { n: x.name + " (" + x.code + ")", izq: x.poleLo, der: x.poleHi, v: x.t, txt: "T " + dec(x.t) + " · " + x.band }; }) }, { t: "nota", x: "La franja sombreada es el rango promedio (T 45 a 55)." }, { t: "tabla", cab: ["Factor", "Puntaje directo", "Intervalo 95 %", "T", "Nivel"], an: [36, 17, 18, 11, 18], filas: D.map(function (x) { return [x.name + " (" + x.code + ")", String(x.pd), num(x.icLow, 0) + " a " + num(x.icHigh, 0), dec(x.t), x.band]; }), marca: D.map(function (x) { return x.band !== "Promedio"; }), neg: [0] }] },
         { h: "Interpretación", b: D.map(function (x) { return T("", x.name + " (" + x.band.toLowerCase() + ", T " + dec(x.t) + "). " + String(x.desc).replace(/\*/g, "")); }).concat([T("", r.combined)]) },
+        sel ? { h: "Relación con el puesto", b: [T("qué exige el puesto y cómo se relaciona con este perfil"), { t: "tabla", cab: ["Tema", "Pregunta para la entrevista", "Evidencia recogida"], an: [22, 48, 30], neg: [0], filas: entrevista(D) }, { t: "nota", x: "Preguntas según los factores que más se apartan del promedio. Pide una situación real, qué hizo la persona y qué resultado obtuvo (método STAR)." }] } : null,
         { h: "Conclusiones", b: [T("respuesta a la pregunta que motivó la evaluación", (fuera.length ? "Los rasgos que más se apartan del promedio son: " + fuera.map(function (x) { return x.name + " (" + x.band.toLowerCase() + ")"; }).join(", ") + "." : "Los cinco factores se ubican en el rango promedio.") + (r.valid ? " El protocolo es consistente y puede interpretarse." : " Algunos indicadores de validez piden cautela al interpretar."))] },
         { h: "Recomendaciones", b: [T("qué conviene hacer a partir de estos resultados", sel ? "Contrastar el perfil con una entrevista por competencias y con las exigencias reales del puesto.\nNo usar este resultado como único criterio para aceptar o descartar a una persona.\nEntregar a la persona una devolución clara de sus resultados." : edu ? "Conversar los resultados con la persona y relacionarlos con sus hábitos de estudio e intereses.\nCompletar con una evaluación de intereses vocacionales si está por elegir una carrera." : "Conversar los resultados con la persona y contrastarlos con su historia y su situación actual.\nProfundizar en la entrevista los rasgos que se apartan del promedio.", 1)] },
         { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: LIMITE }, { t: "fijo", x: CONF }] },
         { anexo: 1, h: "Anexo: puntajes de las 30 facetas", b: [{ t: "tabla", cab: ["Faceta", "Puntaje (4 a 20)", "T", "Nivel"], an: [46, 20, 14, 20], filas: [].concat.apply([], D.map(function (x) { return x.facets.map(function (f) { return [f.code + " " + f.name.replace(/\*$/, ""), String(f.pd), dec(f.t), f.band]; }); })), marca: [].concat.apply([], D.map(function (x) { return x.facets.map(function (f) { return f.band !== "Promedio"; }); })) }, { t: "nota", x: "Las filas resaltadas se apartan del rango promedio." }] }
-      ] };
+      ].filter(Boolean) };
   }
 
   var V = "BFE3CF", A = "FBE3A1", N = "F7C08A", R = "F2A7A0";

@@ -1235,6 +1235,7 @@
     if (!res) return;
     var portals = (state.extData && state.extData.official_portals && (state.extData.official_portals[state.country] || state.extData.official_portals.INT)) || [];
     window.BivecVocV2.downloadParentSummaryDocx({
+      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast, country: state.country,
       result: res,
       enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
       triage: rec ? rec.triage : state.lastTriage,
@@ -1253,6 +1254,7 @@
     var res = rec ? rec.result : state.lastResult;
     if (!res) return;
     window.BivecVocV2.downloadDeceInterviewScriptDocx({
+      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast, country: state.country,
       result: res,
       enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
       triage: rec ? rec.triage : state.lastTriage,
