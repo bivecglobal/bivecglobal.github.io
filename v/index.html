@@ -876,7 +876,7 @@
     document.getElementById("certLead").textContent = "Contrastando el código y el sello contra el registro oficial de BIVEC Open Lab.";
 
     try {
-      if (cleanCode.indexOf("BVC-SM-") === 0) {
+      if (cleanCode.indexOf("BVC-SM-") === 0 || cleanCode.indexOf("BVC-CL-") === 0) {
         var sResp = await fetch("/api/ops/mirada/verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
         var sd = await sResp.json().catch(function () { return {}; });
         if (!sResp.ok || !sd.valid || !sd.certificate) {
@@ -887,7 +887,38 @@
         var sTarget = "?c=" + encodeURIComponent(sc.cert);
         if (location.search !== sTarget) { try { history.pushState({ bvcView: "live" }, "", location.pathname + sTarget); } catch (e) {} }
         var smRoles = { psico_clinica: "Psicología clínica", psico_otra: "Psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante", otra: "Participante" };
-        var frases = Number(sc.frases || sc.charla || 0), pais = paisClaro(sc.country), dia = fechaClara(sc.created_at);
+        var pais = paisClaro(sc.country), dia = fechaClara(sc.created_at), esClaridad = sc.programa === "claridad" || cleanCode.indexOf("BVC-CL-") === 0;
+        if (esClaridad) {
+          var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
+          var extraLbl = relN ? "Juicios V de Aiken" : "Sugerencias locales", extraVal = String(relN || sugN);
+          renderVerifiedDossier({
+            persona: true, modeTag: "Voluntariado",
+            sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
+            kickerText: "Constancia de colaboración",
+            headline: sc.name || "Validación Lingüística y Psicométrica",
+            leadText: (sc.name ? "Colaboró en Validación Lingüística y Psicométrica Abierta (BIVEC). " : "") + "Revisó la claridad en " + pais + " de " + preg + " preguntas de tests abiertos en español" + (relN ? " y aportó " + relN + " juicios de validez de contenido (V de Aiken)." : "."),
+            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Validación Lingüística y Psicométrica Abierta (BIVEC)", instrument: "Validación Lingüística y Psicométrica Abierta (BIVEC)", isIndividual: true, cryptoOk: false,
+            kpis: [
+              { label: "Preguntas revisadas", val: String(preg), ok: true },
+              { label: extraLbl, val: extraVal, ok: true },
+              { label: "País", val: pais },
+              { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
+            ],
+            tablaTitulo: "Detalle",
+            rows: [
+              ["Programa", "<strong>Validación Lingüística y Psicométrica Abierta (BIVEC)</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
+              ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 2</strong>"],
+              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
+            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+            notaTitulo: "Qué acredita:",
+            privacyNote: "La participación voluntaria en la revisión lingüística y de contenido de preguntas de tests abiertos en español. No es un título ni certifica habilitación clínica.",
+            summaryLine: "Constancia verificada · " + dia
+          });
+          return;
+        }
+        var frases = Number(sc.frases || sc.charla || 0);
         renderVerifiedDossier({
           persona: true, modeTag: "Voluntariado",
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },

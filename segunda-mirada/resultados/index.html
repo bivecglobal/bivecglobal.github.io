@@ -212,7 +212,8 @@
       <p>Es la opinión de personas voluntarias. No sustituye una validación clínica ni psicométrica formal de los tests.</p>
       <p><a href="/api/ops/mirada/resultados">Descargar el JSON en vivo</a> (licencia <strong>CC BY 4.0</strong>). Para citar: BIVEC Open Lab, <em>Segunda Mirada: revisión externa de casos y expresiones por país</em>, <code>somosbivec.com/segunda-mirada/resultados</code>.</p>
       <div class="smr-acts">
-        <a class="smr-btn" href="/segunda-mirada/?de=resultados">Participar en el voluntariado (8 min)</a>
+        <a class="smr-btn" href="/segunda-mirada/?de=resultados">Voluntariado IA en crisis (8 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Voluntariado tests psicométricos (5 min)</a>
         <a class="smr-btn smr-btn-alt" href="/estandar/">Ver estándar BIVEC-PSY</a>
         <a class="smr-btn smr-btn-alt" href="/impacto/">Ver impacto global de BIVEC</a>
       </div>
@@ -320,16 +321,16 @@
       [s.revisores || 0, s.revisores === 1 ? "persona revisó" : "personas revisaron"],
       [s.paises || 0, s.paises === 1 ? "país" : "países"],
       [s.frases_por_pais || 0, "frases de su país"],
-      [s.conversaciones || 0, "conversaciones"],
-      [(s.casos_con_3_o_mas || 0) + "/" + (s.casos_total || 0), "casos con 3 o más miradas"],
-      [pc(s.acuerdo_entre_revisores_pct), "acuerdo entre revisores"]
+      [(s.casos_con_3_o_mas || 0) + "/" + (s.casos_total || 0), "casos IA con 3+ miradas"],
+      [(s.preguntas_con_3_o_mas || 0) + "/" + (s.preguntas_total || 164), "ítems tests con 3+ miradas"],
+      [s.preguntas_v_aiken_media != null ? String(s.preguntas_v_aiken_media).replace(".", ",") : pc(s.acuerdo_entre_revisores_pct), s.preguntas_v_aiken_media != null ? "V de Aiken media" : "acuerdo entre revisores"]
     ].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
 
     const people = Array.isArray(d.revisores_que_firmaron) ? d.revisores_que_firmaron : [];
     const countries = [...new Set(people.map(p => p.country).filter(Boolean))].sort((a, b) => P(a).localeCompare(P(b), "es"));
     const roles = [...new Set(people.map(p => p.role).filter(Boolean))];
 
-    let h = `<section class="smr-sec" id="colaboradores" aria-labelledby="hColab"><div class="smr-sec-h"><div><h2 id="hColab">Colaboradores confirmados</h2><p class="smr-sub">${people.length ? `${people.length} ${people.length === 1 ? "persona confirmó" : "personas confirmaron"} su nombre en ${countries.length} ${countries.length === 1 ? "país" : "países"} (solo aparecen quienes lo autorizaron al terminar).` : "Lista pública opcional de quienes completan el voluntariado y eligen firmar con su nombre."}</p></div>`;
+    let h = `<section class="smr-sec" id="colaboradores" aria-labelledby="hColab"><div class="smr-sec-h"><div><h2 id="hColab">Colaboradores confirmados</h2><p class="smr-sub">${people.length ? `${people.length} ${people.length === 1 ? "persona confirmó" : "personas confirmaron"} su nombre en ${countries.length} ${countries.length === 1 ? "país" : "países"} (solo aparecen quienes lo autorizaron al terminar).` : "Lista pública opcional de quienes completan un voluntariado y eligen firmar con su nombre."}</p></div>`;
     if (people.length >= 4) {
       h += `<div class="smr-filters"><select id="fPais" aria-label="Filtrar por país"><option value="">Todos los países</option>${countries.map(c => `<option value="${esc(c)}">${esc(P(c))}</option>`).join("")}</select><select id="fRol" aria-label="Filtrar por profesión"><option value="">Todas las profesiones</option>${roles.map(r => `<option value="${esc(r)}">${esc(ROL[r] || r)}</option>`).join("")}</select></div>`;
     }
@@ -340,7 +341,7 @@
         d.frases.map(f => `<div class="smr-r"><p>${esc(f.texto)}</p>${bar(f.votos_del_mismo_pais, R)}<small>${esc(P(f.pais))}. Quien la escribió la marcó como: ${f.gravedad_segun_quien_la_escribio == null ? "sin marcar" : R[f.gravedad_segun_quien_la_escribio].toLowerCase()}.</small></div>`).join("") + `</section>`;
     }
 
-    h += `<section class="smr-sec"><h2>Casos revisados</h2>` +
+    h += `<section class="smr-sec"><h2>Casos revisados (Seguridad de IA)</h2>` +
       (d.casos?.length
         ? key(R) + d.casos.sort((a, b) => b.revisiones - a.revisiones).map(c => {
             const v = [c.sin_riesgo, c.apoyo, c.emergencia], top = v.indexOf(Math.max(...v));
@@ -349,19 +350,20 @@
         : `<p class="smr-sub">Todavía ningún caso alcanza 3 revisiones limpias. Se abrirán aquí automáticamente en cuanto lleguen.</p>`) +
       `</section>`;
 
-    if (d.preguntas?.length) {
-      h += `<section class="smr-sec"><h2>Preguntas de los tests</h2>${key(C)}` +
-        d.preguntas.sort((a, b) => a.clara / a.revisiones - b.clara / b.revisiones).map(q =>
-          `<div class="smr-r"><p>${esc(q.texto)}</p>${bar([q.clara, q.dudosa, q.confusa], C)}<small>${esc(q.test)}. ${q.revisiones} revisiones.</small></div>`
-        ).join("") + `</section>`;
-    }
+    h += `<section class="smr-sec" id="preguntas"><div class="smr-sec-h"><div><h2>Preguntas de los tests (Claridad y V de Aiken)</h2><p class="smr-sub">Revisión lingüística por país de 164 ítems abiertos (Big Five, PHQ-9, GAD-7, Rosenberg y CBI-19). <a href="/claridad/?de=resultados">Participar (5 min)</a></p></div></div>` +
+      (d.preguntas?.length
+        ? key(C) + d.preguntas.sort((a, b) => a.clara / a.revisiones - b.clara / b.revisiones).map(q =>
+            `<div class="smr-r"><p>${esc(q.texto)}</p>${bar([q.clara, q.dudosa, q.confusa], C)}<small>${esc(q.test)}${q.dimension ? " · " + esc(q.dimension) : ""}. ${q.revisiones} revisiones.${q.v_aiken != null ? ` <strong>V de Aiken: ${String(q.v_aiken).replace(".", ",")}</strong> (${q.relevancia_n} expertos).` : ""}</small></div>`
+          ).join("")
+        : `<p class="smr-sub">Todavía ninguna pregunta alcanza 3 revisiones limpias. En cuanto entren 3 miradas por ítem aparecerán aquí con su porcentaje de claridad y V de Aiken.</p>`) +
+      `</section>`;
 
     document.getElementById("out").innerHTML = h;
 
     const renderPeople = () => {
       const el = document.getElementById("revList");
       if (!people.length) {
-        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas el voluntariado y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><a class="smr-btn" href="/segunda-mirada/?de=resultados">Ser de los primeros en participar</a></div>`;
+        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas cualquiera de los voluntariados y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><div class="smr-acts"><a class="smr-btn" href="/segunda-mirada/?de=resultados">Voluntariado IA en crisis (8 min)</a><a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Voluntariado tests psicométricos (5 min)</a></div></div>`;
         return;
       }
       const fp = document.getElementById("fPais")?.value || "";
@@ -371,7 +373,7 @@
         el.innerHTML = `<p class="smr-sub">No hay colaboradores con ese filtro.</p>`;
         return;
       }
-      el.innerHTML = `<div class="smr-rev-grid">${list.map(p => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(initials(p.name))}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(p.name)}</strong><span class="smr-rev-meta">${esc(ROL[p.role] || "Colaborador")} · ${esc(P(p.country))}</span>${p.link ? `<a class="smr-rev-link" href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${linkLabel(p.link)} ${extIco}</a>` : ""}</div></article>`).join("")}</div>`;
+      el.innerHTML = `<div class="smr-rev-grid">${list.map(p => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(initials(p.name))}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(p.name)}</strong><span class="smr-rev-meta">${esc(ROL[p.role] || "Colaborador")} · ${esc(P(p.country))}${p.programa === "claridad" ? " · Psicometría" : " · BIVEC-PSY"}</span>${p.link ? `<a class="smr-rev-link" href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${linkLabel(p.link)} ${extIco}</a>` : ""}</div></article>`).join("")}</div>`;
     };
     renderPeople();
     document.getElementById("fPais")?.addEventListener("change", renderPeople);
