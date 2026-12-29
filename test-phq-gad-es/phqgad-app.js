@@ -1296,7 +1296,7 @@ function abrirInformeEditable() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261228p0");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261229v348");
   }
 }
 

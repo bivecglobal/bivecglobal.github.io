@@ -1704,11 +1704,12 @@
     var orgLabel = (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada";
     if(ST.b2bSource === "demo" && !/demo/i.test(orgLabel)) orgLabel = orgLabel + " (Muestra Demo)";
     window.BivecCbiV2.downloadExecutiveTeamDocx(ST.b2bAnalysis, {
+      pro: ST.b2bSource !== "demo", aviso: showToast, alPagar: function(){ openCbiPaywall("report_logo"); },
       orgName: orgLabel,
       waveTitle: (document.getElementById("b2bWaveTitle")||{}).value || "Pulso Organizacional",
       regCountry: (document.getElementById("b2bRegCountry")||{}).value || "INT"
     });
-    if(sm) sm.textContent = "Informe Ejecutivo de Equipo (.docx) descargado con gráficos embebidos y privacidad k ≥ 10.";
+    if(sm) sm.textContent = "";
   };
 
   // =========================================================================

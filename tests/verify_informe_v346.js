@@ -23,4 +23,8 @@ assert(/return pro \? \(E\.centro/.test(src) && /huella\(JSON\.stringify/.test(s
 // Los dos legales (México y Ecuador) también usan la línea común para la copia personal; el documento del grupo no se toca.
 for (const d of ["test-nom-035", "test-riesgo-psicosocial-ecuador"]) { const h = read(d + "/index.html"); assert(h.includes("heroResultado(") && h.includes("/shared/bivec-informe.js?v=") && !/ejemplo real/i.test(h), d); }
 assert(/!cfg\.isGroup && !cfg\.returnBytes && global\.BivecInforme/.test(read("shared/psicosocial-panel.js")) && M.mdt && M.nom && M.ats);
+// Grupo: el informe del equipo respeta el mínimo de personas, y el PDF que une dos tests ya no depende de una variable que no existe.
+assert(M.grupoVoc && /global\.BivecInforme\.abrir\(modeloGrupo/.test(read("orientacion-vocacional/vocational-export.js")));
+assert(/a\.suppressed\) \{ F\.push\(\[a\.name, a\.suppressionReason/.test(read("test-burnout-cbi/cbi-b2b-v2.js")));
+assert(!/\bBRAND\b/.test(read("shared/bivec-battery-zip.js")) && !/\n\s+renderAnyIntoDoc\(/.test(read("shared/bivec-battery-zip.js")));
 console.log("PASS: verify_informe_v346");

@@ -645,7 +645,7 @@
     const pb = sj && sj.PB != null ? Number(sj.PB) : (row.t_n != null && Number(row.t_n) >= 0 ? Number(row.t_n) : null);
     const wb = sj && sj.WB != null ? Number(sj.WB) : (row.t_e != null && Number(row.t_e) >= 0 ? Number(row.t_e) : null);
     const cb = sj && sj.CB != null ? Number(sj.CB) : (row.t_o != null && Number(row.t_o) >= 0 ? Number(row.t_o) : null);
-    const band = (v) => v == null ? "No aplica" : (v >= 75 ? "Severo (≥ 75)" : (v >= 50 ? "Moderado (50–74)" : "Bajo (< 50)"));
+    const band = (v) => v == null ? "No aplica" : (v >= 75 ? "Alto (≥ 75)" : (v >= 50 ? "Moderado (50–74)" : "Bajo (< 50)"));
     return {
       pb, wb, cb, pbBand: band(pb), wbBand: band(wb), cbBand: band(cb),
       alertPb75: pb != null && pb >= 75,
@@ -653,71 +653,25 @@
     };
   }
 
-  function renderVocIntoDoc(doc, vs, meta, opts = {}) {
-    const M = 18;
-    let y = 26;
-    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...BRAND.navy);
-    doc.text((opts.partPrefix ? opts.partPrefix + " · " : "") + "PERFIL VOCACIONAL DE HOLLAND (RIASEC · O*NET MINI-IP)", M, y);
-    y += 6;
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BRAND.muted);
-    doc.text(`Evaluado/a: ${meta.label || "Anónimo"}   |   Fecha: ${vs.date || "-"}   |   Código dominante: ${vs.code3} (D = ${vs.spread})`, M, y);
-    y += 7;
-    if (doc.autoTable) {
-      doc.autoTable({
-        startY: y, margin: { left: M, right: M },
-        head: [["Orden", "Área RIASEC", "Puntaje (0–20)", "Porcentaje"]],
-        body: vs.ranked.map(a => [`${a.rank}.°`, `${a.code} · ${a.name}`, `${a.score} / 20`, `${a.pct} %`]),
-        styles: { font: "helvetica", fontSize: 9, cellPadding: 2.5 },
-        headStyles: { fillColor: BRAND.navy, textColor: [255,255,255] },
-        alternateRowStyles: { fillColor: BRAND.soft }
-      });
-      y = doc.lastAutoTable.finalY + 8;
-    }
-    doc.setFontSize(8.5); doc.setTextColor(...BRAND.muted);
-    doc.text("Atribución: O*NET® Career Exploration Tools (USDOL/ETA, O*NET Tools Developer License). Protocolo BIVEC-MT-03.", M, y, { maxWidth: 174 });
-    if (opts.drawSignature && meta.includeSig) {
-      y += 14;
-      doc.setDrawColor(...BRAND.line); doc.line(M, y, M + 70, y);
-      doc.setFontSize(8.5); doc.text(meta.evaluator || "Profesional orientador/a", M, y + 4.5);
-    }
+  // Vocacional y Burnout: el informe común de BIVEC, dibujado dentro del PDF que une los dos tests.
+  async function informeListo() {
+    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261229v348");
+    return global.BivecInforme;
   }
-
-  function renderCbiIntoDoc(doc, cs, meta, opts = {}) {
-    const M = 18;
-    let y = 26;
-    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...BRAND.navy);
-    doc.text((opts.partPrefix ? opts.partPrefix + " · " : "") + "DESGASTE OCUPACIONAL — BURNOUT CBI-19 (0–100)", M, y);
-    y += 6;
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BRAND.muted);
-    doc.text(`Evaluado/a: ${meta.label || "Anónimo"}   |   Fecha: ${cs.date || "-"}   |   Estado: ${cs.valid ? "Protocolo válido" : "Revisar validez"}`, M, y);
-    y += 7;
-    if (doc.autoTable) {
-      doc.autoTable({
-        startY: y, margin: { left: M, right: M },
-        head: [["Subescala CBI-19", "Puntaje (0–100)", "Nivel orientativo"]],
-        body: [
-          ["PB · Desgaste Personal (6 ítems)", cs.pb != null ? cs.pb.toFixed(1).replace(".", ",") : "ND", cs.pbBand],
-          ["WB · Desgaste Laboral (7 ítems, wb7 inv.)", cs.wb != null ? cs.wb.toFixed(1).replace(".", ",") : "ND", cs.wbBand],
-          ["CB · Desgaste por Clientes (6 ítems)", cs.cb != null ? cs.cb.toFixed(1).replace(".", ",") : "Omitida", cs.cbBand]
-        ],
-        styles: { font: "helvetica", fontSize: 9, cellPadding: 2.5 },
-        headStyles: { fillColor: BRAND.navy, textColor: [255,255,255] },
-        alternateRowStyles: { fillColor: BRAND.soft }
-      });
-      y = doc.lastAutoTable.finalY + 8;
-    }
-    if (cs.alertPb75) {
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(153, 27, 27);
-      doc.text("Alerta de cuidado: Desgaste Personal >= 75. Se recomienda entrevista confidencial y acompañamiento psicosocial.", M, y, { maxWidth: 174 });
-      y += 7;
-    }
-    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...BRAND.muted);
-    doc.text("Instrumento: Copenhagen Burnout Inventory (Kristensen et al., 2005; Molinero Ruiz et al., 2013; BIVEC-MT-04 v2.0).", M, y, { maxWidth: 174 });
-    if (opts.drawSignature && meta.includeSig) {
-      y += 14;
-      doc.setDrawColor(...BRAND.line); doc.line(M, y, M + 70, y);
-      doc.setFontSize(8.5); doc.text(meta.evaluator || "Evaluador/a", M, y + 4.5);
-    }
+  const metaInforme = (meta, fecha) => ({ nombre: meta.label, evaluador: meta.evaluator === "Evaluador/a" ? "" : meta.evaluator, centro: meta.clinic, fecha: String(fecha || "").replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3/$2/$1"), ambito: meta.scope });
+  async function pintaInforme(doc, modelo, meta, opts) {
+    const B = await informeListo();
+    if (opts.partPrefix) modelo.titulo = opts.partPrefix.charAt(0) + opts.partPrefix.slice(1).toLowerCase() + ". " + modelo.titulo;
+    await B.pdfDentro(doc, modelo, { firma: Boolean(opts.drawSignature && meta.includeSig) });
+  }
+  async function renderVocIntoDoc(doc, vs, meta, opts = {}) {
+    const B = await informeListo();
+    await pintaInforme(doc, B.modelos.voc({ ...metaInforme(meta, vs.date), areas: vs.ranked.map(a => ({ code: a.code, name_es: a.name, score: a.score })), holland: vs.code3, plano: vs.spread <= 2, carreras: [] }), meta, opts);
+  }
+  async function renderCbiIntoDoc(doc, cs, meta, opts = {}) {
+    const B = await informeListo();
+    const e = (v) => ({ score: v, band: { lbl: v == null ? "No aplica" : (v >= 75 ? "Alto (75 o más)" : (v >= 50 ? "Moderado (50 a 74)" : "Bajo (menos de 50)")) } });
+    await pintaInforme(doc, B.modelos.cbi({ ...metaInforme(meta, cs.date), res: { PB: e(cs.pb), WB: e(cs.wb), CB: { ...e(cs.cb), omitted: cs.cb == null }, alertPB75: cs.alertPb75, qualityFlags: cs.valid ? [] : ["El protocolo tiene señales que conviene revisar"] } }), meta, opts);
   }
 
   function classifyInst(instId) {
@@ -738,11 +692,11 @@
     return bf ? { kind: "bf", data: bf } : null;
   }
 
-  function renderAnyIntoDoc(doc, scored, meta, opts) {
+  async function renderAnyIntoDoc(doc, scored, meta, opts) {
     if (!scored || !scored.data) return;
     if (scored.kind === "phq") renderPhqIntoDoc(doc, scored.data, meta, opts);
-    else if (scored.kind === "voc") renderVocIntoDoc(doc, scored.data, meta, opts);
-    else if (scored.kind === "cbi") renderCbiIntoDoc(doc, scored.data, meta, opts);
+    else if (scored.kind === "voc") await renderVocIntoDoc(doc, scored.data, meta, opts);
+    else if (scored.kind === "cbi") await renderCbiIntoDoc(doc, scored.data, meta, opts);
     else renderBigFiveIntoDoc(doc, scored.data, meta, opts);
   }
 
@@ -833,7 +787,7 @@
       if (layout === "folders") {
         if (sc1) {
           const doc = new jsPDF({ unit: "mm", format: "a4" });
-          renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
+          await renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl1.hdr, footerDefault: `Informe ${lbl1.title} · Uso profesional` });
           const fn = uniqueName(`01_${lbl1.slug}/${safeId}_${lbl1.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
@@ -841,7 +795,7 @@
         }
         if (sc2 && lbl2) {
           const doc = new jsPDF({ unit: "mm", format: "a4" });
-          renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
+          await renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl2.hdr, footerDefault: `Informe ${lbl2.title} · Uso profesional` });
           const fn = uniqueName(`02_${lbl2.slug}/${safeId}_${lbl2.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
@@ -850,21 +804,21 @@
       } else {
         const doc = new jsPDF({ unit: "mm", format: "a4" });
         if (sc1 && sc2 && lbl2) {
-          renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
+          await renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
           doc.addPage();
-          renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
+          await renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
           const fn = uniqueName(`${safeId}_Informe_Completo.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         } else if (sc1) {
-          renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
+          await renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl1.hdr, footerDefault: `Informe ${lbl1.title} · Uso profesional` });
           const fn = uniqueName(`${safeId}_Solo_${lbl1.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         } else if (sc2 && lbl2) {
-          renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
+          await renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl2.hdr, footerDefault: `Informe ${lbl2.title} · Uso profesional` });
           const fn = uniqueName(`${safeId}_Solo_${lbl2.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
@@ -953,9 +907,9 @@
     const meta = { ...resolveMeta(primarySt, wsDef), label: participantCode || row1.participant_code || row2.participant_code || "Evaluado/a" };
     const { jsPDF } = global.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
-    renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
+    await renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
     doc.addPage();
-    renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
+    await renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
     stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
     doc.save(`${safeFileCode(meta.label, "Persona")}_Informe_Completo.pdf`);
     if (onToast) onToast(`PDF integrado (${lbl1.title} + ${lbl2.title}) descargado`);

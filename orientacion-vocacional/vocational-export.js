@@ -915,7 +915,31 @@
     return wrapDocxBytes(parts, "Informe Grupal Vocacional: " + groupTitle, mediaList);
   }
 
+  // El informe común de BIVEC (shared/bivec-informe.js) da el diseño del grupo y el de cada persona.
+  function modeloGrupo(opts) {
+    var records = opts.records || [], st = computeCohortStats(records);
+    var isBeta = opts.itemMode === "bivec_beta" || records.some(function (r) { return r && (r.itemMode === "bivec_beta" || (r.result && r.result.item_mode === "bivec_beta")); });
+    var r0 = (records.filter(function (r) { return r.result && r.result.usdol_attribution; })[0] || {}).result;
+    return global.BivecInforme.modelos.grupoVoc({
+      titulo: String(opts.groupTitle || opts.courseCode || "").trim(), codigo: opts.courseCode, fecha: new Date().toLocaleDateString("es-EC"), pais: opts.country, evaluador: opts.counselorName, centro: opts.orgName, st: st,
+      metodo: isBeta ? "Se aplicó el banco exploratorio BIVEC-IP-30 v2.0-beta (30 actividades, de 0 a 4), en fase de calibración y sin baremos propios. No corresponde atribuirle las propiedades del O*NET Mini-IP." : "Se aplicó el O*NET Mini Interest Profiler en español (30 actividades, de 0 a 4; Rounds et al., 2016), basado en el modelo de Holland (1997). Cada área va de 0 a 20 puntos.",
+      atrib: isBeta ? "" : (r0 ? r0.usdol_attribution : "Incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License. O*NET® es una marca registrada de USDOL/ETA. USDOL/ETA no ha aprobado, avalado ni probado estas modificaciones."),
+      ref: isBeta ? "Referencias: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. Imbaquingo Castro, J. A. (2026). Banco exploratorio BIVEC-IP-30 v2.0-beta de intereses RIASEC en español. BIVEC Open Lab." : "Referencias: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. Rounds, J., et al. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP). National Center for O*NET Development. Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (Manual BIVEC-MT-03, v1.0). BIVEC Open Lab.",
+      lista: records.slice(0, 250).map(function (rec, i) { var r = rec.result || {}, sc = r.scores || {}, t1 = (rec.enrichedMatches && rec.enrichedMatches[0]) || (r.top_career_matches && r.top_career_matches[0]) || null; return [String(rec.alias || "P-" + (i + 1)) + (rec.quarantine ? " *" : ""), r.flat_profile ? "Sin preferencia" : (r.holland_code_3 || "—"), RIASEC_ORDER.map(function (k) { return sc[k] == null ? "—" : sc[k]; }).join(", "), t1 ? t1.name_es + " (" + (t1.fit_total_pct != null ? t1.fit_total_pct : t1.fit_pct) + " %)" : "—"]; })
+    });
+  }
+  function modeloPersona(rec, idx, opts) {
+    var r = rec.result, src = opts.sourceMeta || {}, L = (rec.enrichedMatches && rec.enrichedMatches.length ? rec.enrichedMatches : r.top_career_matches || []).slice(0, 6), c = opts.country || "INT";
+    return global.BivecInforme.modelos.voc({
+      areas: r.ranked_areas, holland: r.holland_code_3, plano: r.flat_profile, beta: (rec.itemMode || r.item_mode) === "bivec_beta", atrib: r.usdol_attribution,
+      carreras: L.map(function (m) { var lm = (m.labor_markets && (m.labor_markets[c] || m.labor_markets.INT)) || {}; return { n: m.name_es, af: m.has_integrated ? m.fit_total_pct : m.fit_pct, uni: (m.university_tracks || []).slice(0, 3).join(", "), tec: (m.fp_technical_tracks || []).slice(0, 2).join(", "), sal: lm.license_nc && (opts.commercialMode || opts.omitNonCommercialLabor) ? "Consultar mifuturo.cl" : (lm.salary_display || "—") }; }),
+      fuente: src.source_name ? "Referencia salarial: " + src.source_name + " (" + src.reference_year + ")." : "",
+      nombre: rec.alias || "P-" + (idx + 1), evaluador: opts.counselorName, centro: opts.orgName, fecha: rec.ts ? new Date(rec.ts).toLocaleDateString("es-EC") : new Date().toLocaleDateString("es-EC"), pais: c
+    });
+  }
+
   function downloadGroupExecutiveDocx(opts) {
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGrupo(opts), { pro: Boolean(opts.pro), wordLibre: true, alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildGroupExecutiveDocxBytes(opts);
     var safeCode = String(opts.courseCode || opts.groupTitle || "Grupo").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 32) || "Grupo";
     triggerDownload(bytes, "Informe_Grupal_Vocacional_" + safeCode + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
@@ -929,7 +953,7 @@
    *  - SPSS scoring syntax (.sps)
    *  - Individual editable .docx report (with embedded Holland Hexagon + Bars chart!) for EVERY participant!
    */
-  function buildClassroomBulkZipBytes(opts) {
+  async function buildClassroomBulkZipBytes(opts) {
     opts = opts || {};
     var records = opts.records || [];
     if (!records.length) return null;
@@ -939,7 +963,7 @@
 
     // 0. Group Executive Word Report (.docx with embedded group chart!)
     var isBetaZip = (opts.itemMode === "bivec_beta") || records.some(function (r) { return r && (r.itemMode === "bivec_beta" || (r.result && r.result.item_mode === "bivec_beta")); });
-    var execBytes = buildGroupExecutiveDocxBytes({
+    var INF = global.BivecInforme, execBytes = INF ? await INF.bytesWord(modeloGrupo(Object.assign({}, opts, { courseCode: courseCode, country: country })), { pro: opts.pro }) : buildGroupExecutiveDocxBytes({
       records: records,
       courseCode: courseCode,
       groupTitle: opts.groupTitle || courseCode,
@@ -958,7 +982,9 @@
     for (var q = 1; q <= 30; q++) csvHeaders.push("IP" + (q < 10 ? "0" + q : q));
     var csvLines = [csvHeaders.join(",")];
 
-    records.forEach(function (rec, idx) {
+    for (var idx = 0; idx < records.length; idx++) {
+      var rec = records[idx];
+      if (opts.avance) opts.avance(idx + 1, records.length);
       var top1 = (rec.enrichedMatches && rec.enrichedMatches[0]) ? rec.enrichedMatches[0] : ((rec.result.top_career_matches && rec.result.top_career_matches[0]) ? rec.result.top_career_matches[0] : { name_es: "", fit_pct: 0 });
       var fit1 = top1.fit_total_pct != null ? top1.fit_total_pct : top1.fit_pct;
       var recMode = (rec.itemMode || (rec.result && rec.result.item_mode) || "onet");
@@ -986,7 +1012,7 @@
       csvLines.push(row.join(","));
 
       // Individual editable .docx with embedded chart inside informes_word_editables/
-      var docBytes = buildVocationalReportDocxBytes({
+      var docBytes = INF ? await INF.bytesWord(modeloPersona(rec, idx, Object.assign({}, opts, { country: country })), { pro: opts.pro }) : buildVocationalReportDocxBytes({
         result: rec.result,
         enrichedMatches: rec.enrichedMatches || null,
         itemMode: recMode,
@@ -1001,7 +1027,7 @@
       });
       var safeA = String(rec.alias || ("P_" + (idx + 1))).replace(/[^A-Za-z0-9_-]/g, "_") || ("P_" + (idx + 1));
       entries.push({ name: "informes_word_editables/Informe_" + (idx + 1) + "_" + safeA + ".docx", content: docBytes });
-    });
+    }
 
     entries.splice(1, 0, { name: "Base_Datos_" + courseCode + "_Excel_SPSS_Jamovi.csv", content: "\uFEFF" + csvLines.join("\r\n") });
     var spsName = isBetaZip ? "BIVEC_Sintaxis_BIVEC_IP30_Beta_SPSS.sps" : "BIVEC_Sintaxis_Holland_MiniIP_SPSS.sps";
@@ -1058,9 +1084,9 @@
     return buildZipUint8(entries);
   }
 
-  function downloadClassroomBulkZip(opts) {
+  async function downloadClassroomBulkZip(opts) {
     opts = opts || {};
-    var zipBytes = buildClassroomBulkZipBytes(opts);
+    var zipBytes = await buildClassroomBulkZipBytes(opts);
     if (!zipBytes) return;
     var courseCode = String(opts.courseCode || "GRUPO_0PII").replace(/[^A-Za-z0-9_-]/g, "_");
     triggerDownload(zipBytes, "BIVEC_Vocacional_" + courseCode + "_Informes_Word_y_Base.zip", "application/zip");

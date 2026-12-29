@@ -31,3 +31,4 @@
 @media(max-width:640px){.inf-hero{padding:1rem}.inf-card{padding:1rem 1rem .2rem!important}.inf-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.inf-bar .btn{width:100%;padding:0 .5rem;font-size:.84rem}.inf-bar.con-icono{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}.inf-bar.con-icono .btn-ancho{grid-column:1/-1}}
 .inf-hero~.rep-card>.support-card:first-child,#resMainCard>.support-card:first-child{margin-top:0}
 @media(max-width:640px){.inf-bar:not(.con-icono)>.btn:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:640px){.inf-bar:not(.con-icono)>.btn:nth-child(odd):has(+.btn[style*="none"]:last-child){grid-column:1/-1}}

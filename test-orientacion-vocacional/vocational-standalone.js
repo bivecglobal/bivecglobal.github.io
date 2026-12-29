@@ -2569,7 +2569,7 @@
     var orig = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = maxSampleN ? ("Generando muestra de " + maxSampleN + " informes Word...") : "Generando informes Word con gráficos...";
-    fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export?include_partner=1", { headers: resolveAdminHeaders(PANEL_CODE) })
+    return fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export?include_partner=1", { headers: resolveAdminHeaders(PANEL_CODE) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok || !Array.isArray(d.rows) || !d.rows.length) {
@@ -2653,6 +2653,8 @@
           return;
         }
         var opts = {
+          pro: isPaid, aviso: showToast, alPagar: function () { openVocPaywall("report_logo"); },
+          avance: function (i, n) { btn.textContent = "Informe " + i + " de " + n + "..."; },
           records: recs,
           courseCode: st.code || PANEL_CODE,
           groupTitle: st.title || st.code || PANEL_CODE,
@@ -2663,9 +2665,10 @@
           counselorName: st.report_evaluator || wsDef.evaluator || el("vocCounselorInp")?.value || "",
           sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
         };
-        if (asFullZip) window.BivecVocationalExport.downloadClassroomBulkZip(opts);
-        else window.BivecVocationalExport.downloadGroupExecutiveDocx(opts);
+        if (asFullZip) return window.BivecVocationalExport.downloadClassroomBulkZip(opts);
+        window.BivecVocationalExport.downloadGroupExecutiveDocx(opts);
       })
+      .catch(function () { showToast("No se pudo generar la descarga. Inténtalo otra vez.", true); })
       .finally(function () {
         btn.disabled = false;
         btn.innerHTML = orig;
@@ -2946,7 +2949,9 @@
       });
       return;
     }
-    window.BivecVocationalExport.downloadClassroomBulkZip({
+    showToast("Generando los informes...");
+    await window.BivecVocationalExport.downloadClassroomBulkZip({
+      pro: isPaid,
       records: state.classroomRecords,
       itemMode: state.itemMode,
       courseCode: el("vocCourseCodeInp")?.value || state.courseCode,
