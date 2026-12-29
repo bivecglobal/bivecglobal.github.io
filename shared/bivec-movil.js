@@ -157,7 +157,7 @@
   function barra() {
     if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav") || test) return;
     // v365 Opción 1 Híbrida + barra pre-pintada sin CLS: ES = Tests | Studio | Calc. | Buscar | Menú (cambia a Mi panel si hay sesión).
-    var R = { es: ["/evaluacion/", "/studio/", "/herramientas/"], en: ["/en/studio/", "/en/survey-data-cleaner/", "/en/datasets/"], pt: ["/pt/studio/", "/pt/limpeza-dados-questionario/"], fr: ["/fr/studio/"], de: ["/de/studio/"] }[L];
+    var nav0 = D.querySelector(".bvm-tabs"), R = L === "es" ? ["/evaluacion/", "/studio/", "/herramientas/"] : Array.prototype.map.call(nav0 ? nav0.querySelectorAll("a[href]:not([data-cuenta])") : [], function (a) { return a.getAttribute("href"); });
     var icoTests = icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>');
     var icoStudio = icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>');
     var icoCalc = icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>');
@@ -165,7 +165,7 @@
     var icoBusc = icono('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>');
     var icoMenu = icono('<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>');
     var icoAcct = icono('<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>');
-    var I = L === "es" ? [icoTests, icoStudio, icoCalc] : L === "en" ? [icoStudio, icoCalc, icoData] : [icoStudio, icoCalc];
+    var I = [icoTests, icoStudio, icoCalc];
     var en = function (r) { return P.indexOf(r) === 0; };
     var stMod = /^\/(?:herramientas\/(?:tabla-1-clinica|bioplot-graficas-cientificas|curva-roc-delong|curva-kaplan-meier|grafico-bland-altman|iramuteq-web-reinert|machine-learning-redes-neuronales|psicometria-redes)|pt\/ferramentas\/(?:tabela-1-clinica|bioplot-graficos-cientificos|curva-roc-delong|curva-kaplan-meier|grafico-bland-altman|iramuteq-online-reinert|machine-learning-redes-neurais|psicometria-redes)|en\/tools\/(?:table-1-generator|bioplot-scientific-graphs|roc-curve-delong|kaplan-meier-survival|bland-altman-plot|iramuteq-reinert-web|machine-learning-neural-network-builder|psychometric-network-analysis)|fr\/outils\/(?:generateur-tableau-1|bioplot-graphiques-scientifiques|courbe-roc-delong|courbe-kaplan-meier|graphique-bland-altman|iramuteq-en-ligne-reinert|machine-learning-reseaux-neurones|psychometrie-reseaux))(\/|$)/;
     var cual = -1;
@@ -173,15 +173,12 @@
       if (en("/studio/") || stMod.test(P)) cual = 1;
       else if ((en("/herramientas/") && !stMod.test(P)) || en("/tesis/")) cual = 2;
       else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|nom-035|riesgo-|test-)/.test(P)) cual = 0;
-    } else if (L === "en") {
-      if (en("/en/datasets/")) cual = 2;
-      else if (en("/en/survey-data-cleaner/")) cual = 1;
-      else if (en("/en/studio/") || stMod.test(P)) cual = 0;
-    } else if (L === "pt") {
-      if (en("/pt/limpeza-dados-questionario/")) cual = 1;
-      else if (en("/pt/studio/") || stMod.test(P)) cual = 0;
     } else {
-      if (en("/" + L + "/studio/") || stMod.test(P) || /^\/de\/tools\//.test(P)) cual = 0;
+      var E = H.getAttribute("data-es") || "", busca = function (x) { for (var i = 0; i < R.length; i++) if (x.test(R[i])) return i; return -1; };
+      if (stMod.test(P) || /\/studio\/$/.test(P)) cual = busca(/\/studio\/$/);
+      else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|test-)/.test(E) || /^\/pt\/(avaliacao|big-five|phq-gad|burnout|escala-|orientacao)/.test(P)) cual = busca(/\/(tests|avaliacao)\/$/);
+      else if (/^\/(en\/tools|pt\/ferramentas|fr\/outils)\//.test(P) || /survey-data-cleaner|limpeza-dados/.test(P)) cual = busca(/\/(tools|ferramentas|outils)\/$/);
+      if (nav0) Array.prototype.forEach.call(nav0.querySelectorAll("a[href]:not([data-cuenta])"), function (a, i) { if (i === cual) a.setAttribute("aria-current", "page"); });
     }
     var nav = D.querySelector(".bvm-tabs"), ya = !!nav;
     nav = nav || D.createElement("nav"); nav.className = "bvm-tabs no-print"; nav.setAttribute("aria-label", X[9]);
@@ -194,7 +191,7 @@
     function syncSlot5() {
       var slot = nav.querySelector("[data-slot5]"); if (!slot) return;
       var signed = false; try { signed = !!localStorage.getItem("bivec:session"); } catch (e) {}
-      if (signed && L === "es") {
+      if (signed) {
         slot.innerHTML = '<a href="/app/" rel="nofollow" data-cuenta' + (en("/app/") ? ' aria-current="page"' : "") + ">" + icoAcct + "<span>" + X[8] + "</span></a>";
       } else {
         slot.innerHTML = '<button type="button" data-menu aria-label="' + X[4] + '">' + icoMenu + "<span>" + X[4] + "</span></button>";

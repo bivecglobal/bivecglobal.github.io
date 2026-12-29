@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Cabecera, menú, barra del celular y pie en inglés, portugués y francés: salen de la portada en español.
+Un enlace aparece solo cuando su página existe en ese idioma (rutas.json). Uso: python3 tools/espejo/cabecera.py  y después espejo.py arma"""
+import re, os, sys, glob, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import espejo as e, menus as m
+T = json.load(open(os.path.join(e.AQUI, 'cabecera.json'), encoding='utf8'))
+def t(x, l):
+    if x in T: return T[x][('en', 'pt', 'fr').index(l)]
+    raise SystemExit('Falta en cabecera.json: ' + x)
+def va(u, l):
+    """Dirección en ese idioma, o None si la página todavía no existe."""
+    if u == '/app/': return u
+    p, h, q = u.partition('#'); r = e.ruta(p, l)
+    return None if r == p else r + h + q
+def menu(l):
+    o = []
+    for x in m.MENU:
+        if len(x) == 2:
+            if va(x[0], l): o.append((va(x[0], l), t(x[1], l)))
+            continue
+        k, tit, i, lab, its = x; n = []; 
+        for y in its:
+            if isinstance(y, str):
+                if n and isinstance(n[-1], str): n.pop()
+                n.append(t(y, l))
+            elif va(y[0], l): n.append((va(y[0], l), t(y[1], l), t(y[2], l) if y[2] else ''))
+        if k == 'comunidad' and l == 'en': n.append(('/en/datasets/', 'Open datasets', 'Free data to practise and replicate'))
+        if n and isinstance(n[-1], str): n.pop()
+        if len(n) == 1 or not n: continue
+        if sum(not isinstance(y, str) for y in n) == 1: y = [y for y in n if not isinstance(y, str)][0]; o.append((y[0], y[1])); continue
+        o.append((k, t(tit, l), i, t(lab, l), n))
+    return o
+SEP = '<div class="bvc-dd-label">'
+def piezas(l):
+    s = e.lee('index.html'); H = re.search(r'<header id="siteHeader"[\s\S]*?</header>', s).group(0); F = re.search(r'<footer class="bvc-ftr"[\s\S]*?</footer>', s).group(0)
+    H = re.sub(r'<nav class="bvc-nav"[\s\S]*?</nav>', lambda _: m.nav(menu(l), t('Navegación principal', l)), H)
+    H = H.replace('href="/" aria-label="BIVEC Open Lab, inicio"', f'href="/{l}/" aria-label="{t("BIVEC Open Lab, inicio", l)}"')
+    for a in ('Buscar herramienta, test o pregunta — Ctrl K', 'Cambiar entre modo claro y oscuro', 'Abrir menú', 'Iniciar sesión', 'Mi cuenta'): H = H.replace(a, t(a, l))
+    m._DOCK_CFG[l] = (t('Navegación principal del celular', l), [(va(u, l) or f'/{l}/', t(n, l), i) for u, n, i in m._DOCK_CFG['es'][1] if va(u, l)], t('Buscar', l), t('Menú', l))
+    a, links, sl, ml = m._DOCK_CFG[l]
+    dock = f'<nav class="bvm-tabs no-print" aria-label="{a}">' + ''.join(f'<a href="{h}">{m._DOCK_ICO[i]}<span>{n}</span></a>' for h, n, i in links) + f'<button type="button" data-busca>{m._DOCK_ICO["search"]}<span>{sl}</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="{ml}">{m._DOCK_ICO["menu"]}<span>{ml}</span></button></span></nav>'
+    H += f'\n<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>\n  <nav class="bvc-mob-list" aria-label="{t("Navegación móvil", l)}">{m.mob(menu(l))}</nav>\n</div>\n<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>\n{dock}'
+    F = F.replace('href="/" aria-label="BIVEC Open Lab, inicio"', f'href="/{l}/" aria-label="{t("BIVEC Open Lab, inicio", l)}"')
+    def col(c):
+        L = re.findall(r'<a href="([^"]*)"([^>]*)>([^<]*)</a>', c.group(0)); h = re.search(r'bvc-ftr-h">([^<]*)', c.group(0)).group(1)
+        k = ''.join(f'\n        <a href="{va(u, l)}"{x}>{t(n, l)}</a>' for u, x, n in L if va(u, l) and va(u.split('#')[0], l))
+        if h == 'Psicosocial LATAM' or not k: return ''
+        return f'<div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t(h, l)}</p>{k}\n      </div>'
+    F = re.sub(r'<div class="bvc-ftr-col">[\s\S]*?</div>', col, F)
+    F = re.sub(r'(<p>|<span>)([^<]{20,})(</p>|</span>)', lambda x: x.group(1) + t(x.group(2), l) + x.group(3), F)
+    i = F.index('</div>\n    <div class="bvc-ftr-bot">')
+    F = F[:i] + f'  <div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t("Idiomas", l)}</p>\n        <a href="/en/">English</a>\n        <a href="/pt/">Português</a>\n        <a href="/fr/">Français</a>\n        <a href="/">Español</a>\n      </div>\n    ' + F[i:]
+    return H, F
+def main():
+    n = 0
+    for l in ('en', 'pt', 'fr'):
+        H, F = piezas(l); s = H + '\n<!--MAIN-->\n' + F + '\n'
+        n += e.escribe(f'tools/espejo/plantilla/{l}.html', s)
+        esp = {r[l] for r in e.RUTAS.values() if r.get('espejo') and r.get(l)}
+        for f in glob.glob(f'{e.RAIZ}/{l}/**/index.html', recursive=True):
+            p = os.path.relpath(f, e.RAIZ)
+            if '/' + p[:-10] in esp: continue
+            s = e.lee(p); fin = '\n' if '\r\n' not in s else '\r\n'
+            t2 = re.sub(r'<header id="siteHeader"[\s\S]*?</header>[\s\S]*?(?=<main|<div class="bvc-page|<!-- BIVEC:HEADER:END)', lambda _: H.split('\n<nav class="bvm-tabs')[0] + '\n', s, count=1) if '<nav class="bvm-tabs' in s and 'BIVEC:HEADER:END' in s else re.sub(r'<header id="siteHeader"[\s\S]*?</header>[\s\S]*?(?=<main)', lambda _: H + '\n', s, count=1)
+            if 'BIVEC:HEADER:END' in s: t2 = re.sub(r'<nav class="bvm-tabs[\s\S]*?</nav>', lambda _: '<nav class="bvm-tabs' + H.split('\n<nav class="bvm-tabs')[1], t2, count=1)
+            t2 = re.sub(r'<footer class="bvc-ftr"[\s\S]*?</footer>', lambda _: F, t2, count=1)
+            if '<header id="siteHeader"' not in s: print('SIN CABECERA', p)
+            n += e.escribe(p, t2)
+    print('cabeceras:', n)
+if __name__ == '__main__': main()

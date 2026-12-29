@@ -1,0 +1,622 @@
+{
+ "Tests": [
+  "Tests",
+  "Testes",
+  "Tests"
+ ],
+ "Tests por tema": [
+  "Tests by topic",
+  "Testes por tema",
+  "Tests par thème"
+ ],
+ "Psicológicos": [
+  "Psychological",
+  "Psicológicos",
+  "Psychologiques"
+ ],
+ "Riesgo laboral por país": [
+  "Work risk by country",
+  "Risco no trabalho por país",
+  "Risques au travail par pays"
+ ],
+ "Personalidad (Big Five)": [
+  "Personality (Big Five)",
+  "Personalidade (Big Five)",
+  "Personnalité (Big Five)"
+ ],
+ "120 preguntas · 15 a 20 min": [
+  "120 questions · 15 to 20 min",
+  "120 perguntas · 15 a 20 min",
+  "120 questions · 15 à 20 min"
+ ],
+ "Depresión y ansiedad (PHQ-9 / GAD-7)": [
+  "Depression and anxiety (PHQ-9 / GAD-7)",
+  "Depressão e ansiedade (PHQ-9 / GAD-7)",
+  "Dépression et anxiété (PHQ-9 / GAD-7)"
+ ],
+ "16 preguntas · 3 min": [
+  "16 questions · 3 min",
+  "16 perguntas · 3 min",
+  "16 questions · 3 min"
+ ],
+ "Orientación vocacional (Holland)": [
+  "Career interests (Holland)",
+  "Orientação vocacional (Holland)",
+  "Orientation professionnelle (Holland)"
+ ],
+ "30 actividades · 4 min": [
+  "30 activities · 4 min",
+  "30 atividades · 4 min",
+  "30 activités · 4 min"
+ ],
+ "Burnout (CBI-19)": [
+  "Burnout (CBI-19)",
+  "Burnout (CBI-19)",
+  "Burnout (CBI-19)"
+ ],
+ "19 preguntas · 3 min": [
+  "19 questions · 3 min",
+  "19 perguntas · 3 min",
+  "19 questions · 3 min"
+ ],
+ "Autoestima (Rosenberg)": [
+  "Self-esteem (Rosenberg)",
+  "Autoestima (Rosenberg)",
+  "Estime de soi (Rosenberg)"
+ ],
+ "10 preguntas": [
+  "10 questions",
+  "10 perguntas",
+  "10 questions"
+ ],
+ "Ver todos los tests →": [
+  "See all tests →",
+  "Ver todos os testes →",
+  "Voir tous les tests →"
+ ],
+ "Studio": [
+  "Studio",
+  "Studio",
+  "Studio"
+ ],
+ "Módulos de BIVEC Studio (Excel, SPSS y texto)": [
+  "BIVEC Studio modules (Excel, SPSS and text)",
+  "Módulos do BIVEC Studio (Excel, SPSS e texto)",
+  "Modules de BIVEC Studio (Excel, SPSS et texte)"
+ ],
+ "Tablas y gráficas 600 DPI": [
+  "Tables and 600 DPI graphs",
+  "Tabelas e gráficos 600 DPI",
+  "Tableaux et graphiques 600 DPI"
+ ],
+ "Tabla 1 Clínica": [
+  "Clinical Table 1",
+  "Tabela 1 clínica",
+  "Tableau 1 clinique"
+ ],
+ "Describe tu muestra en Word APA 7": [
+  "Describe your sample in Word, APA 7",
+  "Descreva sua amostra em Word APA 7",
+  "Décrivez votre échantillon en Word APA 7"
+ ],
+ "BioPlot 600 DPI": [
+  "BioPlot 600 DPI",
+  "BioPlot 600 DPI",
+  "BioPlot 600 DPI"
+ ],
+ "Compara grupos en una gráfica de revista": [
+  "Compare groups in a journal-ready graph",
+  "Compare grupos em um gráfico de revista",
+  "Comparez des groupes dans un graphique de revue"
+ ],
+ "Curva ROC + DeLong": [
+  "ROC curve + DeLong",
+  "Curva ROC + DeLong",
+  "Courbe ROC + DeLong"
+ ],
+ "¿Qué tan preciso es un test o puntaje?": [
+  "How accurate is a test or score?",
+  "Quão preciso é um teste ou escore?",
+  "Un test ou un score est-il précis ?"
+ ],
+ "Kaplan-Meier": [
+  "Kaplan-Meier",
+  "Kaplan-Meier",
+  "Kaplan-Meier"
+ ],
+ "Supervivencia y tiempo hasta un evento": [
+  "Survival and time to an event",
+  "Sobrevivência e tempo até um evento",
+  "Survie et temps avant un événement"
+ ],
+ "Bland-Altman": [
+  "Bland-Altman",
+  "Bland-Altman",
+  "Bland-Altman"
+ ],
+ "¿Dos instrumentos o evaluadores concuerdan?": [
+  "Do two instruments or raters agree?",
+  "Dois instrumentos ou avaliadores concordam?",
+  "Deux instruments ou évaluateurs concordent-ils ?"
+ ],
+ "Texto, redes y modelos": [
+  "Text, networks and models",
+  "Texto, redes e modelos",
+  "Texte, réseaux et modèles"
+ ],
+ "IRaMuTeQ Web": [
+  "IRaMuTeQ Web",
+  "IRaMuTeQ Web",
+  "IRaMuTeQ Web"
+ ],
+ "Entrevistas, texto libre y método Reinert": [
+  "Interviews, open text and the Reinert method",
+  "Entrevistas, texto livre e método Reinert",
+  "Entretiens, texte libre et méthode Reinert"
+ ],
+ "Psicometría de Redes": [
+  "Network psychometrics",
+  "Psicometria de redes",
+  "Psychométrie des réseaux"
+ ],
+ "Redes EBICglasso y síntomas puente": [
+  "EBICglasso networks and bridge symptoms",
+  "Redes EBICglasso e sintomas-ponte",
+  "Réseaux EBICglasso et symptômes ponts"
+ ],
+ "Machine Learning": [
+  "Machine learning",
+  "Machine learning",
+  "Machine learning"
+ ],
+ "Modelos predictivos en tu navegador": [
+  "Predictive models in your browser",
+  "Modelos preditivos no seu navegador",
+  "Modèles prédictifs dans votre navigateur"
+ ],
+ "Abrir BIVEC Studio →": [
+  "Open BIVEC Studio →",
+  "Abrir o BIVEC Studio →",
+  "Ouvrir BIVEC Studio →"
+ ],
+ "Calculadoras": [
+  "Calculators",
+  "Calculadoras",
+  "Calculateurs"
+ ],
+ "Calculadoras APA 7 y recursos para tu tesis": [
+  "APA 7 calculators and thesis resources",
+  "Calculadoras APA 7 e recursos para TCC e tese",
+  "Calculateurs APA 7 et ressources pour votre mémoire"
+ ],
+ "Tesis y encuestas": [
+  "Theses and surveys",
+  "TCC, teses e questionários",
+  "Mémoires et enquêtes"
+ ],
+ "Limpiar una encuesta": [
+  "Clean a survey",
+  "Limpar um questionário",
+  "Nettoyer une enquête"
+ ],
+ "Pasa Google Forms a números y detecta azar": [
+  "Turns Google Forms into numbers and flags careless answers",
+  "Converte Google Forms em números e detecta respostas ao acaso",
+  "Convertit Google Forms en nombres et repère les réponses au hasard"
+ ],
+ "Saber qué prueba usar": [
+  "Which test should I use?",
+  "Qual teste usar",
+  "Quel test choisir"
+ ],
+ "Te ayuda a elegir la prueba estadística": [
+  "Helps you choose the statistical test",
+  "Ajuda a escolher o teste estatístico",
+  "Vous aide à choisir le test statistique"
+ ],
+ "Guía para tesis": [
+  "Thesis guide",
+  "Guia para TCC e tese",
+  "Guide pour le mémoire"
+ ],
+ "Qué test usar, citas APA 7 y ficha para tu tutor": [
+  "Which test to use, APA 7 citations and a sheet for your supervisor",
+  "Qual teste usar, citações APA 7 e ficha para o orientador",
+  "Quel test utiliser, citations APA 7 et fiche pour votre directeur"
+ ],
+ "Consentimiento informado": [
+  "Informed consent",
+  "Termo de consentimento",
+  "Consentement éclairé"
+ ],
+ "Plantilla editable en Word (CEISH)": [
+  "Editable Word template",
+  "Modelo editável em Word",
+  "Modèle Word modifiable"
+ ],
+ "Formato de juicio de expertos": [
+  "Expert review form",
+  "Ficha de juízes especialistas",
+  "Grille de validation par des experts"
+ ],
+ "Plantilla en Word para validar ítems": [
+  "Word template to validate items",
+  "Modelo em Word para validar itens",
+  "Modèle Word pour valider des items"
+ ],
+ "Calculadoras APA 7": [
+  "APA 7 calculators",
+  "Calculadoras APA 7",
+  "Calculateurs APA 7"
+ ],
+ "Alfa de Cronbach y Omega": [
+  "Cronbach's alpha and omega",
+  "Alfa de Cronbach e ômega",
+  "Alpha de Cronbach et oméga"
+ ],
+ "¿Mi cuestionario es confiable?": [
+  "Is my questionnaire reliable?",
+  "Meu questionário é confiável?",
+  "Mon questionnaire est-il fidèle ?"
+ ],
+ "V de Aiken": [
+  "Aiken's V",
+  "V de Aiken",
+  "V d'Aiken"
+ ],
+ "¿Los expertos están de acuerdo?": [
+  "Do the experts agree?",
+  "Os juízes concordam?",
+  "Les experts sont-ils d'accord ?"
+ ],
+ "Tamaño de muestra": [
+  "Sample size",
+  "Tamanho da amostra",
+  "Taille d'échantillon"
+ ],
+ "¿A cuántas personas necesito?": [
+  "How many people do I need?",
+  "De quantas pessoas preciso?",
+  "De combien de personnes ai-je besoin ?"
+ ],
+ "Shapiro-Wilk": [
+  "Shapiro-Wilk",
+  "Shapiro-Wilk",
+  "Shapiro-Wilk"
+ ],
+ "¿Mis datos son normales?": [
+  "Are my data normal?",
+  "Meus dados são normais?",
+  "Mes données sont-elles normales ?"
+ ],
+ "Spearman y Pearson": [
+  "Spearman and Pearson",
+  "Spearman e Pearson",
+  "Spearman et Pearson"
+ ],
+ "¿Dos variables se relacionan?": [
+  "Are two variables related?",
+  "Duas variáveis se relacionam?",
+  "Deux variables sont-elles liées ?"
+ ],
+ "Ver las 27 calculadoras →": [
+  "See all calculators →",
+  "Ver todas as calculadoras →",
+  "Voir tous les calculateurs →"
+ ],
+ "Planes": [
+  "Plans",
+  "Planos",
+  "Offres"
+ ],
+ "Más": [
+  "More",
+  "Mais",
+  "Plus"
+ ],
+ "Proyecto y participación": [
+  "Project and community",
+  "Projeto e participação",
+  "Projet et participation"
+ ],
+ "Participa": [
+  "Take part",
+  "Participe",
+  "Participer"
+ ],
+ "Voluntariado en línea": [
+  "Online volunteering",
+  "Voluntariado online",
+  "Bénévolat en ligne"
+ ],
+ "4 a 8 minutos, con constancia": [
+  "4 to 8 minutes, with a certificate",
+  "4 a 8 minutos, com declaração",
+  "4 à 8 minutes, avec attestation"
+ ],
+ "Resultados del voluntariado": [
+  "Volunteering results",
+  "Resultados do voluntariado",
+  "Résultats du bénévolat"
+ ],
+ "Datos por país y colaboradores": [
+  "Data by country and contributors",
+  "Dados por país e colaboradores",
+  "Données par pays et contributeurs"
+ ],
+ "Colaborar con tu tesis o base": [
+  "Contribute your thesis or dataset",
+  "Colaborar com sua tese ou base",
+  "Contribuer avec votre mémoire ou vos données"
+ ],
+ "Valida tus datos en el navegador": [
+  "Check your data in the browser",
+  "Valide seus dados no navegador",
+  "Vérifiez vos données dans le navigateur"
+ ],
+ "Verificar una constancia": [
+  "Verify a certificate",
+  "Verificar uma declaração",
+  "Vérifier une attestation"
+ ],
+ "Comprueba un código o QR": [
+  "Check a code or QR",
+  "Confira um código ou QR",
+  "Contrôlez un code ou un QR"
+ ],
+ "El proyecto": [
+  "The project",
+  "O projeto",
+  "Le projet"
+ ],
+ "Acerca de BIVEC": [
+  "About BIVEC",
+  "Sobre o BIVEC",
+  "À propos de BIVEC"
+ ],
+ "Quién lo hace y con qué fuentes": [
+  "Who makes it and with which sources",
+  "Quem faz e com quais fontes",
+  "Qui le fait et avec quelles sources"
+ ],
+ "Impacto y transparencia": [
+  "Impact and transparency",
+  "Impacto e transparência",
+  "Impact et transparence"
+ ],
+ "Actividad real y correcciones": [
+  "Real activity and corrections",
+  "Atividade real e correções",
+  "Activité réelle et corrections"
+ ],
+ "Estándar de IA (BIVEC-PSY)": [
+  "AI standard (BIVEC-PSY)",
+  "Padrão de IA (BIVEC-PSY)",
+  "Standard d'IA (BIVEC-PSY)"
+ ],
+ "Cómo evaluamos a las IA": [
+  "How we evaluate AI systems",
+  "Como avaliamos as IAs",
+  "Comment nous évaluons les IA"
+ ],
+ "Desarrolladores": [
+  "Developers",
+  "Desenvolvedores",
+  "Développeurs"
+ ],
+ "API y código abierto": [
+  "API and open source",
+  "API e código aberto",
+  "API et code ouvert"
+ ],
+ "Navegación principal": [
+  "Main navigation",
+  "Navegação principal",
+  "Navigation principale"
+ ],
+ "Navegación móvil": [
+  "Mobile navigation",
+  "Navegação móvel",
+  "Navigation mobile"
+ ],
+ "Navegación principal del celular": [
+  "Mobile main navigation",
+  "Navegação principal do celular",
+  "Navigation principale mobile"
+ ],
+ "BIVEC Open Lab, inicio": [
+  "BIVEC Open Lab, home",
+  "BIVEC Open Lab, início",
+  "BIVEC Open Lab, accueil"
+ ],
+ "Buscar herramienta, test o pregunta — Ctrl K": [
+  "Search a tool, test or question — Ctrl K",
+  "Buscar ferramenta, teste ou pergunta — Ctrl K",
+  "Chercher un outil, un test ou une question — Ctrl K"
+ ],
+ "Cambiar entre modo claro y oscuro": [
+  "Switch between light and dark mode",
+  "Alternar entre modo claro e escuro",
+  "Basculer entre mode clair et sombre"
+ ],
+ "Abrir menú": [
+  "Open menu",
+  "Abrir menu",
+  "Ouvrir le menu"
+ ],
+ "Iniciar sesión": [
+  "Sign in",
+  "Entrar",
+  "Se connecter"
+ ],
+ "Mi cuenta": [
+  "My account",
+  "Minha conta",
+  "Mon compte"
+ ],
+ "Buscar": [
+  "Search",
+  "Buscar",
+  "Chercher"
+ ],
+ "Menú": [
+  "Menu",
+  "Menu",
+  "Menu"
+ ],
+ "Calc.": [
+  "Calc.",
+  "Calc.",
+  "Calc."
+ ],
+ "Idiomas": [
+  "Languages",
+  "Idiomas",
+  "Langues"
+ ],
+ "Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.": [
+  "Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original licence).",
+  "Projeto independente de psicometria e estatística abertas e gratuitas, baseado em instrumentos de uso livre (nas condições de cada licença original).",
+  "Projet indépendant de psychométrie et de statistique ouvertes et gratuites, fondé sur des instruments d'usage libre (selon les conditions de chaque licence d'origine)."
+ ],
+ "Tests e instrumentos": [
+  "Tests and instruments",
+  "Testes e instrumentos",
+  "Tests et instruments"
+ ],
+ "Catálogo de instrumentos gratis": [
+  "Free test catalogue",
+  "Catálogo de testes grátis",
+  "Catalogue de tests gratuits"
+ ],
+ "Big Five (IPIP-NEO-120)": [
+  "Big Five (IPIP-NEO-120)",
+  "Big Five (IPIP-NEO-120)",
+  "Big Five (IPIP-NEO-120)"
+ ],
+ "PHQ-9 y GAD-7": [
+  "PHQ-9 and GAD-7",
+  "PHQ-9 e GAD-7",
+  "PHQ-9 et GAD-7"
+ ],
+ "Orientación Vocacional (Holland)": [
+  "Career interests (Holland)",
+  "Orientação vocacional (Holland)",
+  "Orientation professionnelle (Holland)"
+ ],
+ "Burnout Laboral (CBI-19)": [
+  "Job burnout (CBI-19)",
+  "Burnout no trabalho (CBI-19)",
+  "Burnout au travail (CBI-19)"
+ ],
+ "Autoestima de Rosenberg (RSES)": [
+  "Rosenberg self-esteem (RSES)",
+  "Autoestima de Rosenberg (RSES)",
+  "Estime de soi de Rosenberg (RSES)"
+ ],
+ "Tesis, Studio y calculadoras": [
+  "Theses, Studio and calculators",
+  "TCC, Studio e calculadoras",
+  "Mémoire, Studio et calculateurs"
+ ],
+ "BIVEC Studio (600 DPI · Gráficas · Tabla 1)": [
+  "BIVEC Studio (600 DPI · Graphs · Table 1)",
+  "BIVEC Studio (600 DPI · Gráficos · Tabela 1)",
+  "BIVEC Studio (600 DPI · Graphiques · Tableau 1)"
+ ],
+ "IRaMuTeQ Web (análisis de texto)": [
+  "IRaMuTeQ Web (text analysis)",
+  "IRaMuTeQ Web (análise de texto)",
+  "IRaMuTeQ Web (analyse de texte)"
+ ],
+ "Psicometría de Redes (EBICglasso)": [
+  "Network psychometrics (EBICglasso)",
+  "Psicometria de redes (EBICglasso)",
+  "Psychométrie des réseaux (EBICglasso)"
+ ],
+ "Limpiar encuestas Google Forms": [
+  "Clean Google Forms surveys",
+  "Limpar questionários do Google Forms",
+  "Nettoyer des enquêtes Google Forms"
+ ],
+ "Guía y matriz para tesis": [
+  "Thesis guide and matrix",
+  "Guia e matriz para TCC e tese",
+  "Guide et matrice pour le mémoire"
+ ],
+ "27 calculadoras APA 7 gratis": [
+  "Free APA 7 calculators",
+  "Calculadoras APA 7 grátis",
+  "Calculateurs APA 7 gratuits"
+ ],
+ "Planes y capacidades": [
+  "Plans and features",
+  "Planos e recursos",
+  "Offres et fonctions"
+ ],
+ "Proyecto y API": [
+  "Project and API",
+  "Projeto e API",
+  "Projet et API"
+ ],
+ "Acerca del proyecto": [
+  "About the project",
+  "Sobre o projeto",
+  "À propos du projet"
+ ],
+ "Sala de prensa y kit de medios": [
+  "Press room and media kit",
+  "Sala de imprensa e kit de mídia",
+  "Espace presse et kit média"
+ ],
+ "Widget líneas de ayuda (medios)": [
+  "Helpline widget (media)",
+  "Widget de linhas de ajuda (mídia)",
+  "Widget lignes d'aide (médias)"
+ ],
+ "Transparencia y estado": [
+  "Transparency and status",
+  "Transparência e status",
+  "Transparence et état"
+ ],
+ "Privacidad y anonimato": [
+  "Privacy and anonymity",
+  "Privacidade e anonimato",
+  "Confidentialité et anonymat"
+ ],
+ "Accesibilidad (WCAG 2.1 AA)": [
+  "Accessibility (WCAG 2.1 AA)",
+  "Acessibilidade (WCAG 2.1 AA)",
+  "Accessibilité (WCAG 2.1 AA)"
+ ],
+ "Términos y reembolsos": [
+  "Terms and refunds",
+  "Termos e reembolsos",
+  "Conditions et remboursements"
+ ],
+ "Preservación y DOIs": [
+  "Preservation and DOIs",
+  "Preservação e DOIs",
+  "Préservation et DOI"
+ ],
+ "Para programadores (API y código)": [
+  "For developers (API and code)",
+  "Para programadores (API e código)",
+  "Pour développeurs (API et code)"
+ ],
+ "Voluntariado en línea (4 historias)": [
+  "Online volunteering (4 stories)",
+  "Voluntariado online (4 histórias)",
+  "Bénévolat en ligne (4 histoires)"
+ ],
+ "© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta": [
+  "© 2026 BIVEC Open Lab · Independent open science project",
+  "© 2026 BIVEC Open Lab · Projeto independente de ciência aberta",
+  "© 2026 BIVEC Open Lab · Projet indépendant de science ouverte"
+ ],
+ "Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT": [
+  "Anonymous by design · Primary sources cited · Open licences CC BY / MIT",
+  "Anônimo por padrão · Fontes primárias citadas · Licenças abertas CC BY / MIT",
+  "Anonyme par conception · Sources primaires citées · Licences ouvertes CC BY / MIT"
+ ]
+}

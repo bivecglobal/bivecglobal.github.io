@@ -557,6 +557,33 @@
      "It helps. Experts judge whether the items cover the construct, but only the people who will answer can tell you whether they understand the wording. Run a short round of interviews with them and report it separately from the expert panel.",
      []
     ]
+   ],
+   "/herramientas/": [
+    [
+     "Which calculator do I need first?",
+     "Start from your question. To compare two groups, open the test selector and answer three questions. To check a questionnaire, start with Cronbach's alpha and omega. To plan a study, start with sample size or statistical power.",
+     []
+    ],
+    [
+     "Will my supervisor accept results from a web calculator?",
+     "Say which tool you used, its version or date, and the test it ran, the same way you would cite SPSS or R. Each Word file ends with a ready reference. You can also paste the sample matrix on this page into SPSS or Jamovi and compare the numbers.",
+     [
+      [
+       "APA Style: software references",
+       "https://apastyle.apa.org/style-grammar-guidelines/references/examples/computer-software-references"
+      ]
+     ]
+    ],
+    [
+     "Do the tables follow APA 7?",
+     "Yes: number, title in italics, horizontal lines only, and a note below. In English the decimals use a point, and values that cannot exceed 1, such as p or r, drop the leading zero.",
+     [
+      [
+       "APA Style: numbers and statistics guide",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ]
+     ]
+    ]
    ]
   },
   "pt": {
@@ -1104,6 +1131,23 @@
      "Pergunte ao CEP da sua instituição antes de enviar a carta. Quando os juízes são considerados participantes da pesquisa, eles também assinam o termo de consentimento. A declaração que você baixa aqui registra a avaliação; ela não substitui o TCLE.",
      []
     ]
+   ],
+   "/herramientas/": [
+    [
+     "Por qual calculadora eu começo?",
+     "Comece pela sua pergunta. Para comparar dois grupos, abra o seletor de testes e responda três perguntas. Para revisar um questionário, comece pelo alfa de Cronbach e ômega. Para planejar o estudo, use tamanho da amostra ou poder estatístico.",
+     []
+    ],
+    [
+     "Minha faculdade pede ABNT. Posso usar a tabela APA?",
+     "Pergunte ao orientador. Muitos cursos de Psicologia e Saúde aceitam APA. Se o seu pede ABNT, a tabela baixada em Word é editável: mude o título, a fonte e a nota conforme o manual da sua instituição. Os números não mudam.",
+     []
+    ],
+    [
+     "O orientador vai aceitar um cálculo feito no navegador?",
+     "Informe no método qual ferramenta usou, a data e o teste aplicado, como faria com SPSS, Jamovi ou R. Cada arquivo Word termina com a referência pronta. Você também pode colar a matriz de exemplo desta página no Jamovi e comparar os números.",
+     []
+    ]
    ]
   },
   "fr": {
@@ -1641,6 +1685,23 @@
        "https://pubmed.ncbi.nlm.nih.gov/17654487/"
       ]
      ]
+    ]
+   ],
+   "/herramientas/": [
+    [
+     "Par quel calculateur commencer ?",
+     "Partez de votre question. Pour comparer deux groupes, ouvrez le sélecteur de test et répondez à trois questions. Pour vérifier un questionnaire, commencez par l'alpha de Cronbach et l'oméga. Pour préparer l'étude, voyez la taille d'échantillon ou la puissance statistique.",
+     []
+    ],
+    [
+     "Mon jury acceptera-t-il un calcul fait dans le navigateur ?",
+     "Indiquez dans la méthode l'outil utilisé, la date et le test appliqué, comme vous le feriez avec SPSS, Jamovi ou R. Chaque fichier Word se termine par la référence prête à copier. Vous pouvez aussi coller la matrice d'exemple de cette page dans Jamovi et comparer les résultats.",
+     []
+    ],
+    [
+     "Virgule ou point pour les décimales ?",
+     "En français, on écrit la virgule : 0,84. Les tableaux téléchargés ici la respectent. Si votre article paraît dans une revue en anglais, utilisez la version anglaise de la page, qui met le point et retire le zéro devant p et r.",
+     []
     ]
    ]
   }

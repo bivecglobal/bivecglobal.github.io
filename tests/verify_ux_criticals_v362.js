@@ -37,9 +37,8 @@ check("1. bivec-paywall.js has zero undefined pwLang() calls and resets _bpwHist
 
 check("2. Mobile bottom tabs (.bvm-tabs) have 0 dead 404 routes across all 5 languages + _redirects + pricing intact", () => {
   const mjs = read("shared/bivec-movil.js");
-  const m = mjs.match(/R\s*=\s*(\{[^}]+\})/);
-  assert(m, "Could not locate R route map in bivec-movil.js");
-  const routes = Array.from(m[1].matchAll(/["'](\/[^"']*)["']/g)).map((x) => x[1]);
+  const barra = ["index.html", "tools/espejo/plantilla/en.html", "tools/espejo/plantilla/pt.html", "tools/espejo/plantilla/fr.html"].map((f) => (read(f).match(/<nav class="bvm-tabs[\s\S]*?<\/nav>/) || [""])[0]).join("");
+  const routes = Array.from(barra.matchAll(/href="(\/[^"#]*)"/g)).map((x) => x[1]);
   assert(routes.length >= 10, "Unexpectedly few routes in .bvm-tabs");
   for (const r of routes) {
     const rel = r === "/" ? "index.html" : r.replace(/^\/+/, "") + "index.html";

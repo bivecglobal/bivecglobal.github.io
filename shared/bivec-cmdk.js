@@ -43,7 +43,7 @@
     pt: {
       btn: "Buscar",
       closeLbl: "Fechar",
-      footCount: "BIVEC Brasil · Testes, Studio e APA 7",
+      footCount: "BIVEC Open Lab · Testes, Studio e APA 7",
       suggestTpl: (q) => `Busquei "${q}" e gostaria de encontrar esta ferramenta no BIVEC.`,
       aria: "Buscar ferramenta, teste ou dúvida (Ctrl+K)",
       ph: "Descreva: alfa de cronbach, phq-9, big five, rosenberg, shapiro-wilk, iramuteq...",
@@ -57,7 +57,7 @@
     fr: {
       btn: "Rechercher",
       closeLbl: "Fermer",
-      footCount: "BIVEC Français · Studio & Calculatrices",
+      footCount: "BIVEC Open Lab · Studio & Calculatrices",
       suggestTpl: (q) => `J'ai recherché « ${q} » et j'aimerais trouver cet outil sur BIVEC.`,
       aria: "Rechercher un outil ou une question (Ctrl+K)",
       ph: "Ex. : alpha de cronbach, shapiro-wilk, v d'aiken, iramuteq, tableau 1, roc...",

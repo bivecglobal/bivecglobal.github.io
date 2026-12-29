@@ -102,6 +102,9 @@ def previo(es, s):
         s = re.sub(r'\s*<li><div><div class="ini-t-row"><strong>Riesgo laboral en (?:Ecuador|México)[\s\S]*?</li>', '', s)
         s = s.replace('href="/tesis/">\n        <span class="ini-art', 'href="/herramientas/contraste-hipotesis-apa7/">\n        <span class="ini-art').replace('href="/instituciones/#sst"', 'href="/herramientas/iramuteq-web-reinert/"')
         for a, b in (('MDT-58 · NOM-035 · 6 países', 'Entrevistas · IRaMuTeQ'), ('Evaluar mi empresa', 'Analizar entrevistas'), ('Riesgo psicosocial laboral con informe Word y Excel.', 'Agrupa los temas de tus textos sin instalar R.'), ('Ver normativa →', 'Abrir análisis de texto →'), ('Citas · Baremos · Word', '5 tipos de análisis · Word'), ('Qué test elegir, cómo citarlo y 27 calculadoras APA 7.', 'Di qué quieres comparar y te indicamos la prueba.'), ('Ver guía de tesis →', 'Elegir mi prueba →'), ('Avanzar mi tesis', 'Elegir prueba estadística'), ('6 suites laborales SST, ', ''), ('7 tests', '5 tests'), ('7 escalas', '5 escalas'), ('27 calculadoras', '24 calculadoras')): s = s.replace(a, b)
+    if es == '/herramientas/':  # sin riesgo laboral por país ni guías que solo existen en español
+        s = re.sub(r'\s*<section id="sst"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<button[^>]*>Normativa SST \(6\)</button>', '', s)
+        s = re.sub(r'\s*<section class="bvc-calc-bridge"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<div style="border-top:1px solid var\(--line\);padding-top:0.8rem[\s\S]*?</div>', '', s); s = re.sub(r'\s*<span>¿Eres jurado[\s\S]*?</span>', '', s)
     return s
 ALIAS = {'pt': {'/test-big-five-es/': '/pt/big-five/', '/test-phq-gad-es/': '/pt/phq-gad/', '/test-orientacion-vocacional/': '/pt/orientacao-vocacional/', '/test-burnout-cbi/': '/pt/burnout-laboral/'}, 'en': {}, 'fr': {}}
 def textos(ruta):
@@ -265,8 +268,14 @@ def arma(es, l, L):
     if es == '/' and l != 'pt':  # fuera del español y el portugués, lo primero son las calculadoras (los tests están en español)
         main = main.replace('class="ini-b" href="/evaluacion/"', 'class="ini-b" href="@@"').replace('<p class="hero-sublink">', '<p class="hero-sublink" data-x>', 1)
         main = re.sub(r'(data-x>[\s\S]*?href=")/herramientas/', r'\1/evaluacion/', main, count=1).replace(' data-x', '').replace('@@', '/herramientas/')
+    if es == '/' and ruta('/evaluacion/', l) == '/evaluacion/':  # mientras no haya tests en este idioma, la portada no los ofrece
+        main = re.sub(r'\s*<p class="hero-sublink">[\s\S]*?</p>', '', main); main = re.sub(r'\s*<section class="ini-sec" aria-labelledby="secTestsHome">[\s\S]*?</section>', '', main)
+        main = re.sub(r'\s*<a href="/evaluacion/">\s*<span class="ini-art[\s\S]*?</a>', '', main, count=1); main = re.sub(r'\s*<li><a href="/test-[^"]*"[\s\S]*?</li>', '', main)
+    if es == '/' and ruta('/instituciones/', l) == '/instituciones/': main = re.sub(r'\s*<a class="ini-spec-link" href="/instituciones/#planes">[\s\S]*?</a>', '', main)
     main = main.replace('font-weight:600;color:#475569;">', 'font-weight:600;color:#475569;white-space:nowrap;">')
     o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
+    if es == '/': o = re.sub(r'\s*<li>\s*<a href="[^"]*" hreflang="es"[^>]*>[\s\S]*?</li>', '', o)
+    if es == '/herramientas/': o = re.sub(r'\s*<a class="tool-card"[^>]*hreflang="es"[\s\S]*?</a>', '', o)
     o = codigo_pagina(compartidos(o, l), l)
     o = o.replace('href="/">Español', f'href="{es}">Español')
     for k in LANGS:

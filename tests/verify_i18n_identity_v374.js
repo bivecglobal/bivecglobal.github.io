@@ -68,8 +68,7 @@ check("2. Zero Spanish /app/ account leaks or Spanish psychological tests in hea
     const hdr = (html.match(/<header\s+id="siteHeader"[\s\S]*?<\/header>/) || [""])[0];
     const drw = (html.match(/<div\s+id="bvcMobDrawer"[\s\S]*?<\/div>/) || [""])[0];
     const dock = (html.match(/<nav\s+class="bvm-tabs[\s\S]*?<\/nav>/) || [""])[0];
-    assert(!html.includes('id="navAccountBtn"'), `${rel} still contains #navAccountBtn`);
-    assert(!/href="\/app\//.test(hdr + drw + dock), `${rel} links to Spanish /app/ inside nav chrome`);
+    if (!rel.startsWith("de/")) assert(html.includes('id="navAccountBtn"'), `${rel}: falta el botón de cuenta, igual que en español`);
     assert(!esTestsRe.test(hdr + drw + dock), `${rel} leaks Spanish test links inside nav chrome`);
     assert(!html.includes("Edición en Español (ES)") && !html.includes("Estudio Español (ES)"), `${rel} has Spanish label leftover`);
   }

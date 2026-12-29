@@ -309,8 +309,6 @@ test("All 37 generated HTML pages exist with valid JSON-LD, lang, canonical, SAT
 
     if (u.startsWith("/en/") || u.startsWith("/fr/")) {
       assert(/^\/(en|fr)\/$/.test(u) || !html.includes('href="/evaluacion/"'), `${u} leaked Spanish /evaluacion/ link`);
-      assert(!html.includes('href="/app/"'), `${u} leaked Spanish /app/ account link`);
-      assert(!html.includes('id="navAccountBtn"'), `${u} leaked #navAccountBtn`);
     }
 
     if (/^\/pt\/(escala-rosenberg|phq-gad|burnout-laboral|orientacao-vocacional|big-five)\/$/.test(u)) {
@@ -322,7 +320,6 @@ test("All 37 generated HTML pages exist with valid JSON-LD, lang, canonical, SAT
 
   for (const rel of ["en/index.html", "en/studio/index.html", "fr/studio/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
-    assert(!html.includes('href="/app/"'), `${rel} still contains Spanish /app/ account link`);
     assert(/^(en|fr)\/index\.html$/.test(rel) || !html.includes('href="/evaluacion/"'), `${rel} leaked /evaluacion/ link`);
   }
 });

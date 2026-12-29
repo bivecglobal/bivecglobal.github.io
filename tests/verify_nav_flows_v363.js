@@ -30,9 +30,7 @@ console.log("=== verify_nav_flows_v363 ===");
 
 check("1. Mobile bottom dock implements Opción 1 Híbrida (Tests|Studio|Calc.|Buscar|Menú/Mi panel) + accurate Studio/Calc highlighting", () => {
   const mjs = read("shared/bivec-movil.js");
-  assert(mjs.includes('es: ["/evaluacion/", "/studio/", "/herramientas/"]'), "ES dock must be Tests | Studio | Calc.");
-  assert(mjs.includes('en: ["/en/studio/", "/en/survey-data-cleaner/", "/en/datasets/"]'), "EN dock must be Studio | Cleaner | Datasets");
-  assert(mjs.includes('pt: ["/pt/studio/", "/pt/limpeza-dados-questionario/"]'), "PT dock must be Studio | Limpeza");
+  assert(mjs.includes('L === "es" ? ["/evaluacion/", "/studio/", "/herramientas/"]'), "ES dock must be Tests | Studio | Calc.");
   assert(mjs.includes("data-slot5") && mjs.includes("data-menu") && mjs.includes("data-cuenta"), "Slot #5 must dynamically swap Menú <-> Mi panel");
   assert(mjs.includes('addEventListener("bivec:auth-change", syncSlot5)'), "Slot #5 must react live to bivec:auth-change");
   assert(mjs.includes("stMod.test(P)"), "Active tab must distinguish Studio modules from standalone calculators");
@@ -44,7 +42,7 @@ check("1. Mobile bottom dock implements Opción 1 Híbrida (Tests|Studio|Calc.|B
   const hrDock = (read("herramientas/index.html").match(/<nav class="bvm-tabs\b[\s\S]*?<\/nav>/) || [""])[0];
   assert(hrDock.includes('href="/herramientas/" aria-current="page"') && hrDock.includes('href="/studio/"'), "herramientas/index.html static .bvm-tabs must highlight Calc. and link Studio");
   const enDock = (read("en/studio/index.html").match(/<nav class="bvm-tabs\b[\s\S]*?<\/nav>/) || [""])[0];
-  assert(enDock.includes('href="/en/datasets/"') && enDock.includes('aria-label="Mobile main navigation"'), "en/studio/index.html static .bvm-tabs must link Datasets with localized aria-label");
+  assert(enDock.includes('href="/en/tools/"') && enDock.includes('aria-label="Mobile main navigation"'), "en/studio/index.html static .bvm-tabs must link the calculators with localized aria-label");
 });
 
 check("2. PC header promotes Studio (8/8 modules), renames Calculadoras, compacts ES search, restores >=1080px Entrar/Mi cuenta label, removes i18n duplicate Studio link", () => {
@@ -115,7 +113,7 @@ check("5. All 4 international Psychometric Network Analysis footers point to Net
   for (const rel of files) {
     const ftr = (read(rel).match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];
     assert(!/href="[^"]*machine-learning[^"]*"\s+hreflang=/.test(ftr), `${rel} footer hreflang still leaks to machine-learning`);
-    assert(/href="\/herramientas\/psicometria-redes\/"\s+hreflang="es"/.test(ftr), `${rel} footer missing ES psicometria-redes hreflang`);
+    if (!rel.startsWith("de/")) assert(/hreflang="es" href="https:\/\/somosbivec\.com\/herramientas\/psicometria-redes\/"/.test(read(rel)), `${rel} missing ES psicometria-redes hreflang`);
   }
 });
 

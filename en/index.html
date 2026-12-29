@@ -511,42 +511,81 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <script src="/shared/bivec-chrome.js?v=20261229v391" defer></script>
   <!-- BIVEC:CHROME:END -->
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-quieto");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <script src="/shared/bivec-movil.js?v=20261229v387" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261229v391" defer></script>
 </head>
 <body data-serie="proyecto">
-<a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
-    <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab — English home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
+    <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
     <nav class="bvc-nav" aria-label="Main navigation">
       <div class="bvc-nav-item" data-dd="studio">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdStudio">Studio <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="BIVEC Studio modules">
+        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="BIVEC Studio modules (Excel, SPSS and text)">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Charts and tables</div>
-            <a class="bvc-dd-a" href="/en/tools/table-1-generator/"><strong>Table 1</strong><span>Describe your sample</span></a><a class="bvc-dd-a" href="/en/tools/bioplot-scientific-graphs/"><strong>BioPlot</strong><span>Compare groups in a chart</span></a><a class="bvc-dd-a" href="/en/tools/roc-curve-delong/"><strong>ROC curve</strong><span>How accurate is a test?</span></a><a class="bvc-dd-a" href="/en/tools/kaplan-meier-survival/"><strong>Kaplan-Meier</strong><span>Time until an event</span></a><a class="bvc-dd-a" href="/en/tools/bland-altman-plot/"><strong>Bland-Altman</strong><span>Do two methods agree?</span></a>
+          <div class="bvc-dd-label">Tables and 600 DPI graphs</div>
+          <a class="bvc-dd-a" href="/en/tools/table-1-generator/"><strong>Clinical Table 1</strong><span>Describe your sample in Word, APA 7</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bioplot-scientific-graphs/"><strong>BioPlot 600 DPI</strong><span>Compare groups in a journal-ready graph</span></a>
+          <a class="bvc-dd-a" href="/en/tools/roc-curve-delong/"><strong>ROC curve + DeLong</strong><span>How accurate is a test or score?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/kaplan-meier-survival/"><strong>Kaplan-Meier</strong><span>Survival and time to an event</span></a>
+          <a class="bvc-dd-a" href="/en/tools/bland-altman-plot/"><strong>Bland-Altman</strong><span>Do two instruments or raters agree?</span></a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Text and models</div>
-            <a class="bvc-dd-a" href="/en/tools/iramuteq-reinert-web/"><strong>IRaMuTeQ Web</strong><span>Interviews and open text</span></a><a class="bvc-dd-a" href="/en/tools/machine-learning-neural-network-builder/"><strong>Machine learning</strong><span>Train predictive models</span></a><a class="bvc-dd-a" href="/en/tools/psychometric-network-analysis/"><strong>Network analysis</strong><span>How symptoms connect</span></a><a class="bvc-dd-a bvc-dd-todo" href="/en/studio/"><strong>Open BIVEC Studio Hub →</strong></a>
+          <div class="bvc-dd-label">Text, networks and models</div>
+          <a class="bvc-dd-a" href="/en/tools/iramuteq-reinert-web/"><strong>IRaMuTeQ Web</strong><span>Interviews, open text and the Reinert method</span></a>
+          <a class="bvc-dd-a" href="/en/tools/psychometric-network-analysis/"><strong>Network psychometrics</strong><span>EBICglasso networks and bridge symptoms</span></a>
+          <a class="bvc-dd-a" href="/en/tools/machine-learning-neural-network-builder/"><strong>Machine learning</strong><span>Predictive models in your browser</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/en/studio/"><strong>Open BIVEC Studio →</strong></a>
           </div>
         </div>
       </div>
-      <a class="bvc-nav-link" href="/en/tools/">Calculators</a>
-      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
-      <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
-      <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculators <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="APA 7 calculators and thesis resources">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Theses and surveys</div>
+          <a class="bvc-dd-a" href="/en/survey-data-cleaner/"><strong>Clean a survey</strong><span>Turns Google Forms into numbers and flags careless answers</span></a>
+          <a class="bvc-dd-a" href="/en/tools/which-statistical-test-selector/"><strong>Which test should I use?</strong><span>Helps you choose the statistical test</span></a>
+          <a class="bvc-dd-a" href="/en/tools/expert-content-validity-form-word/"><strong>Expert review form</strong><span>Word template to validate items</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">APA 7 calculators</div>
+          <a class="bvc-dd-a" href="/en/tools/cronbach-alpha-mcdonald-omega/"><strong>Cronbach's alpha and omega</strong><span>Is my questionnaire reliable?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/aikens-v-content-validity/"><strong>Aiken's V</strong><span>Do the experts agree?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/sample-size-calculator/"><strong>Sample size</strong><span>How many people do I need?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/shapiro-wilk-normality-test/"><strong>Shapiro-Wilk</strong><span>Are my data normal?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/spearman-pearson-correlation-apa7/"><strong>Spearman and Pearson</strong><span>Are two variables related?</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/en/tools/"><strong>See all calculators →</strong></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">More <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Project and community">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Take part</div>
+          <a class="bvc-dd-a" href="/en/volunteering/"><strong>Online volunteering</strong><span>4 to 8 minutes, with a certificate</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">The project</div>
+          <a class="bvc-dd-a" href="/en/bivec-psy/"><strong>AI standard (BIVEC-PSY)</strong><span>How we evaluate AI systems</span></a>
+          <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practise and replicate</span></a>
+          </div>
+        </div>
+      </div>
     </nav>
+
     <div class="bvc-actions">
-      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool or calculator — Ctrl K" title="Search tool or calculator — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search a tool, test or question — Ctrl K" title="Search a tool, test or question — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
       <button type="button" class="bvc-tema" data-bvc-tema aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Sign in</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>My account</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -554,10 +593,10 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Tables and 600 DPI graphs</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Clinical Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve + DeLong</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text, networks and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network psychometrics</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio →</a></div></details><details class="bvc-mob-acc"><summary>Calculators <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Theses and surveys</div><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Clean a survey</a><a class="bvc-mob-a" href="/en/tools/which-statistical-test-selector/">Which test should I use?</a><a class="bvc-mob-a" href="/en/tools/expert-content-validity-form-word/">Expert review form</a><div class="bvc-dd-label">APA 7 calculators</div><a class="bvc-mob-a" href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's alpha and omega</a><a class="bvc-mob-a" href="/en/tools/aikens-v-content-validity/">Aiken's V</a><a class="bvc-mob-a" href="/en/tools/sample-size-calculator/">Sample size</a><a class="bvc-mob-a" href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk</a><a class="bvc-mob-a" href="/en/tools/spearman-pearson-correlation-apa7/">Spearman and Pearson</a><a class="bvc-mob-a bvc-dd-todo" href="/en/tools/">See all calculators →</a></div></details><details class="bvc-mob-acc"><summary>More <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Take part</div><a class="bvc-mob-a" href="/en/volunteering/">Online volunteering</a><div class="bvc-dd-label">The project</div><a class="bvc-mob-a" href="/en/bivec-psy/">AI standard (BIVEC-PSY)</a><a class="bvc-mob-a" href="/en/datasets/">Open datasets</a></div></details></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
-<nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Datasets</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
+<nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
 <main id="main-content">
   <section class="hero-band">
     <div class="wrap">
@@ -570,7 +609,6 @@
             <a class="ini-b" href="/en/tools/">See the 24 calculators <span class="arr" aria-hidden="true">→</span></a>
             <a class="ini-b alt" href="/en/studio/">Open BIVEC Studio</a>
           </div>
-          <p class="hero-sublink">Need a psychological test? <a href="/evaluacion/" hreflang="es">See the 5 tests (in Spanish) →</a></p>
           <ul class="hero-checks" aria-label="Main guarantees">
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Free for groups of up to 200</li>
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Anonymous (0-PII)</li>
@@ -622,13 +660,6 @@
       </div>
     </div>
     <div class="ini-nec">
-      <a href="/evaluacion/" hreflang="es">
-        <span class="ini-art a-navy"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="330" y="26" width="330" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="330" y="26" width="204" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="210" y="76" width="470" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="210" y="76" width="376" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.52"/><rect x="340" y="126" width="300" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="340" y="126" width="150" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="150" y="176" width="520" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="150" y="176" width="182" height="18" rx="9.0" fill="#5B8DC9" fill-opacity="0.38"/><rect x="310" y="226" width="380" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="310" y="226" width="266" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.52"/><rect x="220" y="276" width="430" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="220" y="276" width="236" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="394" y="326" width="280" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="394" y="326" width="252" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/></svg></span>
-        <span class="ini-kicker">5 open scales · in Spanish</span>
-        <strong>Give a test</strong>
-        <span>One to one or to groups of up to 200 with an anonymous link.</span>
-        <span class="ini-nec-go">Go to the catalogue →</span>
-      </a>
       <a href="/en/studio/">
         <span class="ini-art a-teal"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="130" y="310" width="34" height="70" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="188" y="270" width="34" height="110" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="246" y="285" width="34" height="95" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="304" y="230" width="34" height="150" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="362" y="190" width="34" height="190" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="420" y="210" width="34" height="170" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="478" y="150" width="34" height="230" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="536" y="105" width="34" height="275" rx="10" fill="#14B8A6" fill-opacity="0.46"/><rect x="594" y="130" width="34" height="250" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="652" y="60" width="34" height="320" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><polyline points="147,286 205,249 263,263 321,212 379,175 437,194 495,138 553,97 611,120 669,56" fill="none" stroke="#3B82F6" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="147" cy="286" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="205" cy="249" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="263" cy="263" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="321" cy="212" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="379" cy="175" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="437" cy="194" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="495" cy="138" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="553" cy="97" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="611" cy="120" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="669" cy="56" r="7" fill="#14B8A6" fill-opacity="0.88"/></svg></span>
         <span class="ini-kicker">Excel · SPSS · Networks</span>
@@ -653,23 +684,6 @@
     </div>
   </div></section>
 
-  <section class="ini-sec" aria-labelledby="secTestsHome"><div class="wrap">
-    <div class="ini-sec-head">
-      <div>
-        <p class="ini-sec-kicker">Open catalogue available today</p>
-        <h2 id="secTestsHome">The 5 tests</h2>
-      </div>
-      <span class="ini-sec-meta">Free to use ($0) · In Spanish for now</span>
-    </div>
-    <ul class="ini-tests">
-      <li><div><div class="ini-t-row"><strong>Personality</strong><span class="ini-tag t-navy">Traits</span></div><span class="ini-t-sub">Big Five (IPIP-NEO-120) · 15 to 20 min · 30 facets</span></div><a class="ini-l" href="/big-five/" hreflang="es" aria-label="How it works: Personality">How it works</a><a class="ini-b chico" href="/test-big-five-es/" hreflang="es" aria-label="Start: Personality">Start →</a></li>
-      <li><div><div class="ini-t-row"><strong>Depression and anxiety</strong><span class="ini-tag t-teal">Clinical</span></div><span class="ini-t-sub">PHQ-9 and GAD-7 · 3 min · norms from 5 Spanish-speaking countries</span></div><a class="ini-l" href="/phq-gad/" hreflang="es" aria-label="How it works: Depression and anxiety">How it works</a><a class="ini-b chico" href="/test-phq-gad-es/" hreflang="es" aria-label="Start: Depression and anxiety">Start →</a></li>
-      <li><div><div class="ini-t-row"><strong>Career interests</strong><span class="ini-tag t-cobalt">Careers</span></div><span class="ini-t-sub">Holland RIASEC (30 items) · 4 min</span></div><a class="ini-l" href="/orientacion-vocacional/" hreflang="es" aria-label="How it works: Career interests">How it works</a><a class="ini-b chico" href="/test-orientacion-vocacional/" hreflang="es" aria-label="Start: Career interests">Start →</a></li>
-      <li><div><div class="ini-t-row"><strong>Job burnout</strong><span class="ini-tag t-amber">Work</span></div><span class="ini-t-sub">CBI-19 · 3 min · a free alternative to the Maslach</span></div><a class="ini-l" href="/burnout-laboral/" hreflang="es" aria-label="How it works: Burnout">How it works</a><a class="ini-b chico" href="/test-burnout-cbi/" hreflang="es" aria-label="Start: Burnout">Start →</a></li>
-      <li><div><div class="ini-t-row"><strong>Self-esteem</strong><span class="ini-tag t-teal">Clinical</span></div><span class="ini-t-sub">Rosenberg Scale (RSES-10) · 2 min</span></div><a class="ini-b chico" href="/escala-rosenberg/" hreflang="es" aria-label="Start: Self-esteem">Start →</a></li>
-    </ul>
-  </div></section>
-
   <section id="muestras-vivas" class="ini-spec-band" aria-labelledby="secRes">
     <div class="wrap ini-res">
       <div>
@@ -681,7 +695,6 @@
           <button type="button" class="ini-spec-tab" role="tab" aria-selected="false" aria-controls="specPhq" data-spec="specPhq" data-file="tamizaje-phq9-gad7.pdf">PHQ/GAD screening</button>
           <button type="button" class="ini-spec-tab" role="tab" aria-selected="false" aria-controls="specApa" data-spec="specApa" data-file="tabla-apa7-cronbach.docx">APA 7 Word table</button>
         </div>
-        <a class="ini-spec-link" href="/instituciones/#planes" hreflang="es">What's free and what Pro includes (in Spanish) →</a>
       </div>
 
       <div class="specimen-card" aria-label="Interactive preview of results produced by BIVEC Open Lab">
@@ -772,44 +785,21 @@
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Big Five (120 items) · guides in Spanish</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="/test-big-five-es/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Take the Big Five test online for free</a></li>
-          <li><a href="/big-five/calificar-spss-excel/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Scoring Excel (download) and SPSS/R syntax</a></li>
-          <li><a href="/big-five/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Big Five booklet in PDF (120 items and key)</a></li>
-          <li><a href="/big-five/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">OCEAN model, 30 facets, technical sheet and norms</a></li>
-          <li><a href="/big-five/seleccion-personal/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Big Five for hiring and interviews</a></li>
         </ul>
       </div>
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Depression and Anxiety (PHQ-9 / GAD-7) · in Spanish</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="/test-phq-gad-es/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Give the PHQ-9 and GAD-7 online for free</a></li>
-          <li><a href="/phq-gad/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PHQ-9 and GAD-7 guide: 2×2 matrix and norms (N = 275,908)</a></li>
-          <li><a href="/phq-9/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PHQ-9 depression guide: 9 DSM-5 criteria and cut-offs</a> · <a href="/phq-9/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PDF</a></li>
-          <li><a href="/gad-7/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">GAD-7 anxiety guide: symptoms and cut-off ≥ 8</a> · <a href="/gad-7/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PDF</a></li>
-          <li><a href="/phq-gad/calificar-excel-spss-r/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Score the PHQ-9/GAD-7 in Excel, SPSS, R and a report</a></li>
-          <li><a href="/phq-gad/comparativa-escalas/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Compared: PHQ-9 vs BDI-II vs DASS-21 and GAD-7 vs BAI</a></li>
         </ul>
       </div>
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Career Interests (Holland · 30 items) · in Spanish</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="/test-orientacion-vocacional/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Take the career interests test online for free</a></li>
-          <li><a href="/orientacion-vocacional/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Career guide, salaries and Big Five cross-reading</a></li>
-          <li><a href="/orientacion-vocacional/adultos/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Career test for adults and career change</a></li>
-          <li><a href="/orientacion-vocacional/orientadores-colegios/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">For schools and counsellors (School Mode, no data from minors)</a></li>
-          <li><a href="/orientacion-vocacional/test-de-holland-pdf-excel/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Holland test in A4 PDF, Excel and Word (.docx)</a></li>
-          <li><a href="/orientacion-vocacional/holland-vs-chaside/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Holland vs. CHASIDE</a> · <a href="/orientacion-vocacional/alternativa-kuder-ippr/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Alt. to Kuder/IPP-R</a></li>
         </ul>
       </div>
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Job Burnout (CBI-19 · 13 or 19 items) · in Spanish</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="/test-burnout-cbi/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Take the CBI-19 burnout test online for free</a></li>
-          <li><a href="/burnout-laboral/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Technical sheet, 3 subscales and cut-off simulator</a></li>
-          <li><a href="/burnout-laboral/cbi-vs-maslach-mbi/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 vs. Maslach (MBI): a legal alternative for theses</a></li>
-          <li><a href="/burnout-laboral/pdf-excel-spss/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Score in A4 PDF, macro-free Excel, SPSS and R</a></li>
-          <li><a href="/burnout-laboral/empresas-equipos/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Anonymous assessment in companies and teams</a></li>
-          <li><a href="/burnout-laboral/meta-analisis-regema/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 reliability in Spanish: a synthesis of 22 studies</a></li>
         </ul>
       </div>
     </div>
@@ -920,11 +910,48 @@ Content-Type: application/json
   </div>
 </main>
 
-<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
-        <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio &amp; Data</p><a href="/en/studio/">BIVEC Studio Hub</a><a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a href="/en/datasets/">Open Datasets</a><a href="/en/bivec-psy/">BIVEC-PSY AI Safety</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/en/volunteering/">Online volunteering</a><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/">Português (Brasil)</a><a href="/fr/">Français</a><a href="/">Español (ES)</a></div>
-      </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer>
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original licence).</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      
+
+      
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Theses, Studio and calculators</p>
+        <a href="/en/studio/">BIVEC Studio (600 DPI · Graphs · Table 1)</a>
+        <a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web (text analysis)</a>
+        <a href="/en/tools/psychometric-network-analysis/">Network psychometrics (EBICglasso)</a>
+        <a href="/en/survey-data-cleaner/">Clean Google Forms surveys</a>
+        <a href="/en/tools/">Free APA 7 calculators</a>
+        <a href="/app/" rel="nofollow">My account</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Project and API</p>
+        <a href="/en/volunteering/">Online volunteering (4 stories)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Languages</p>
+        <a href="/en/">English</a>
+        <a href="/pt/">Português</a>
+        <a href="/fr/">Français</a>
+        <a href="/">Español</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Independent open science project</span>
+      <span>Anonymous by design · Primary sources cited · Open licences CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

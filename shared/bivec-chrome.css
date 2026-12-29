@@ -423,15 +423,15 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
 .bvc-dd-a.bvc-dd-todo strong,.bvc-mob-acc-body .bvc-mob-a.bvc-dd-todo{color:#0f766e;font-weight:700}
 /* Buscador equilibrado en computadora (v365): deja aire para Tests | Studio | Calculadoras | Planes | Más + Entrar */
 @media(min-width:901px){
-html[lang^="es"] .bvc-cmdk-trigger{width:clamp(140px,15vw,210px);min-height:42px;justify-content:flex-start;gap:.5rem;padding:0 .55rem 0 .75rem;border-radius:12px;cursor:text;text-align:left}
-html[lang^="es"] .bvc-cmdk-trigger svg{flex:none}
-html[lang^="es"] .bvc-cmdk-trigger::after{content:"Buscar...";order:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .86rem/1.2 Inter,system-ui,sans-serif;color:var(--bvc-muted)}
-html[lang^="es"] .bvc-cmdk-trigger .bvc-cmdk-kbd{order:2;flex:none}
+.bvc-cmdk-trigger{width:clamp(140px,15vw,210px);min-height:42px;justify-content:flex-start;gap:.5rem;padding:0 .55rem 0 .75rem;border-radius:12px;cursor:text;text-align:left}
+.bvc-cmdk-trigger svg{flex:none}
+.bvc-cmdk-trigger::after{content:"Buscar...";order:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .86rem/1.2 Inter,system-ui,sans-serif;color:var(--bvc-muted)}
+.bvc-cmdk-trigger .bvc-cmdk-kbd{order:2;flex:none}
 }
 @media(min-width:1180px){
-html[lang^="es"] .bvc-cmdk-trigger::after{content:"Buscar test, Studio o duda"}
+.bvc-cmdk-trigger::after{content:"Buscar test, Studio o duda"}
 }
-@media(min-width:901px) and (max-width:1099px){html[lang^="es"] .bvc-cmdk-trigger .bvc-cmdk-kbd{display:none}}
+@media(min-width:901px) and (max-width:1099px){.bvc-cmdk-trigger .bvc-cmdk-kbd{display:none}}
 /* Logo: fijo en la página, sin negrita */
 .bvc-brand{display:inline-flex!important;align-items:center!important;gap:9px!important}
 .bvc-brand .bvc-mark{width:26px;height:26px;flex:0 0 26px;display:block;border-radius:6px}
@@ -480,7 +480,6 @@ body[data-serie][data-bvc-tool] main h1{font-size:clamp(1.55rem,1.2rem + 1.3vw,2
 .bvc-autoria>div{margin:0!important}
 .bvc-sec-acc{margin:.8rem 0}
 main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!important;border:0!important}
-@media(min-width:901px) and (max-width:959px){html:not([lang^="es"]) .bvc-nav-link,html:not([lang^="es"]) .bvc-nav-trigger{padding-left:.4rem;padding-right:.4rem}html:not([lang^="es"]) .bvc-cmdk-kbd{display:none}}
 
 /* ==========================================================================
    BIVEC v344 — Mobile-First Ergonomics Across All 158 Pages
@@ -807,11 +806,28 @@ main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!importan
 
 /* La barra de arriba no depende de lo que aún no carga: cada parte ocupa su lugar desde el inicio */
 @media(min-width:901px){.bvc-nav{margin-left:clamp(0px,calc((100vw - 1100px)/2),44px);margin-right:auto}}
-@media(min-width:1024px){html[lang^="es"] .bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 96px)}}
-@media(min-width:1080px){html[lang^="es"] .bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 148px)}}
+@media(min-width:1024px){.bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 166px)}}
+@media(min-width:1080px){.bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 218px)}}
 html:lang(en) details.bvc-info-fold > summary::after, html:lang(en) details.bvc-fold-sec > summary::after { content: "Show guide ▾"; }
 html:lang(en) details.bvc-info-fold[open] > summary::after, html:lang(en) details.bvc-fold-sec[open] > summary::after { content: "Hide ▴"; }
 html:lang(pt) details.bvc-info-fold > summary::after, html:lang(pt) details.bvc-fold-sec > summary::after { content: "Mostrar guia ▾"; }
 html:lang(pt) details.bvc-info-fold[open] > summary::after, html:lang(pt) details.bvc-fold-sec[open] > summary::after { content: "Ocultar ▴"; }
 html:lang(fr) details.bvc-info-fold > summary::after, html:lang(fr) details.bvc-fold-sec > summary::after { content: "Afficher le guide ▾"; }
 html:lang(fr) details.bvc-info-fold[open] > summary::after, html:lang(fr) details.bvc-fold-sec[open] > summary::after { content: "Masquer ▴"; }
+/* Idiomas */
+.bvc-lang{display:none;position:relative}
+.bvc-lang summary{list-style:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 10px;border-radius:12px;font-size:.84rem;font-weight:600;color:#334155;cursor:pointer}
+.bvc-lang summary::-webkit-details-marker{display:none}
+.bvc-lang summary:hover,.bvc-lang[open] summary{background:#F1F5F9}
+.bvc-lang-l{position:absolute;right:0;top:48px;min-width:170px;padding:6px;border-radius:12px;background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 12px 32px rgba(15,23,42,.14);z-index:60}
+.bvc-lang-a{display:block;padding:10px 12px;border-radius:8px;font-size:.92rem;color:#0F172A;text-decoration:none}
+.bvc-lang-a:hover{background:#F1F5F9}
+.bvc-lang-a[aria-current]{font-weight:700;color:#0F766E}
+@media(min-width:901px){.bvc-lang{display:block}}
+.bvc-mob-lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 0 8px}
+.bvc-mob-lang a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#F1F5F9;color:#0F172A;text-decoration:none;font-size:.95rem;font-weight:500}
+.bvc-mob-lang a[aria-current]{background:#142B47;color:#FFFFFF}
+html:lang(en) .bvc-cmdk-trigger::after{content:"Search a tool or question"}
+html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar ferramenta ou dúvida"}
+html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher un outil"}
+@media(min-width:901px) and (max-width:1023px){.bvc-lang summary span{display:none}}

@@ -44,3 +44,5 @@ python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("sitemap.xml").getroo
 El sitio y Studio se publican en español, inglés, portugués de Brasil y francés. La carpeta `de/` queda archivada: `_redirects` lleva sus direcciones a la página en inglés. No agregues alemán ni otro idioma.
 
 Las páginas en `en/`, `pt/` y `fr/` marcadas con `"espejo": 1` en `tools/espejo/rutas.json` se generan desde la página en español con `python3 tools/espejo/espejo.py arma`: no las edites a mano. Si cambias la página en español o un archivo `shared/` que tenga copia en `shared/i18n/`, vuelve a ejecutar ese comando. Los textos viven en `tools/espejo/textos/`, las preguntas propias de cada idioma con sus fuentes en `tools/espejo/local.json` y las imágenes de ejemplo en `tools/espejo/imagenes.json`.
+
+El menú, la marca, la barra del celular y el pie de en, pt y fr salen de la portada en español con `python3 tools/espejo/cabecera.py` (textos en `cabecera.json`); después ejecuta `espejo.py arma`. Un enlace aparece solo si su página existe en ese idioma. No uses `IDIOMAS` de `tools/menus.py` para esos tres idiomas.

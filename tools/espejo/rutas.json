@@ -30,7 +30,8 @@
  "/herramientas/": {
   "en": "/en/tools/",
   "pt": "/pt/ferramentas/",
-  "fr": "/fr/outils/"
+  "fr": "/fr/outils/",
+  "espejo": 1
  },
  "/herramientas/alfa-cronbach-omega/": {
   "en": "/en/tools/cronbach-alpha-mcdonald-omega/",
