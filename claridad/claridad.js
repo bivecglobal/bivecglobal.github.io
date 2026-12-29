@@ -20,19 +20,19 @@
   };
   // Vecinos: [quién, qué entrega, dibujo, piel, pelo, ropa, talla]. Salen en distinto orden y no dependen de la respuesta.
   const VEC = [
-    ["Don Julio", "Pan recién salido del horno. Quema, así que sopla.", "pan", "#b87850", "#e9e4da", "#c65a3a", 1],
-    ["Doña Mercedes", "Un café para el camino. Dice que Elvira ya se tomó tres.", "cafe", "#8f5a3c", "#8b8f94", "#7a4b8c", .95],
-    ["Tomás, de seis años", "Un avión de papel. Lo hizo con la carta del mes pasado.", "avion", "#d9a07a", "#3a2a24", "#2f6f9f", .66],
-    ["Rosalba", "Una naranja de su patio. La más grande se la llevó Sello.", "naranja", "#a86a46", "#2a1a12", "#e0a32e", .95],
-    ["El gato de la esquina", "Abrió él. Te deja un botón que no es suyo.", "boton", "gato", "", "", .8],
-    ["Las gemelas Paz", "Una flor cada una. Discuten cuál es la tuya.", "flor", "#c98a63", "#5b3a2e", "#d9705a", .7],
-    ["Don Anselmo", "Una llave. Ya no recuerda qué abre.", "llave", "#d9a07a", "#c9ced4", "#4f7a54", 1],
-    ["Nena", "Una bufanda a medio tejer. Te da el resto cuando vuelvas.", "bufanda", "#8f5a3c", "#c9ced4", "#1c7c7d", .92],
-    ["Marcelo", "Una radio que solo agarra una emisora. Es buena.", "radio", "#c98a63", "#3a2a24", "#23405c", 1.05],
-    ["Inés", "Un libro sin la última página. Pide que le cuentes el final.", "libro", "#e0b08c", "#a9452f", "#4f7a54", .97],
-    ["Samuel, el del mar", "Un caracol. Si lo acercas al oído, se oye el pueblo de al lado.", "caracol", "#6f4630", "#2a1a12", "#7fb7c4", 1.04],
-    ["La maestra Luz", "Su guitarra. Era la nota que faltaba.", "guitarra", "#a86a46", "#2a1a12", "#d9482f", 1],
-  ], VELA = ["Una ventana encendida", "Elvira deja la carta y se queda un momento en la puerta.", "vela"];
+    ["Don Julio", "Pan caliente", "pan", "#b87850", "#e9e4da", "#c65a3a", 1],
+    ["Doña Mercedes", "Un café", "cafe", "#8f5a3c", "#8b8f94", "#7a4b8c", .95],
+    ["Tomás, de seis años", "Un avión de papel", "avion", "#d9a07a", "#3a2a24", "#2f6f9f", .66],
+    ["Rosalba", "Una naranja", "naranja", "#a86a46", "#2a1a12", "#e0a32e", .95],
+    ["El gato de la esquina", "Un botón ajeno", "boton", "gato", "", "", .8],
+    ["Las gemelas Paz", "Una flor", "flor", "#c98a63", "#5b3a2e", "#d9705a", .7],
+    ["Don Anselmo", "Una llave vieja", "llave", "#d9a07a", "#c9ced4", "#4f7a54", 1],
+    ["Nena", "Media bufanda", "bufanda", "#8f5a3c", "#c9ced4", "#1c7c7d", .92],
+    ["Marcelo", "Una radio", "radio", "#c98a63", "#3a2a24", "#23405c", 1.05],
+    ["Inés", "Un libro", "libro", "#e0b08c", "#a9452f", "#4f7a54", .97],
+    ["Samuel, el del mar", "Un caracol", "caracol", "#6f4630", "#2a1a12", "#7fb7c4", 1.04],
+    ["La maestra Luz", "Su guitarra", "guitarra", "#a86a46", "#2a1a12", "#d9482f", 1],
+  ], VELA = ["Una ventana encendida", "Elvira deja la carta", "vela"];
   const DIB = {
     pan: '<path d="M6 30c0-12 9-17 18-17s18 5 18 17c0 5-3 7-6 7H12c-3 0-6-2-6-7z" fill="#d99a4e"/><path d="M15 18l4 8M23 16l4 8M31 18l3 7" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/><path d="M17 9q-3-3 0-6M27 8q-3-3 0-6" stroke="#b9c4cc" stroke-width="2" fill="none" stroke-linecap="round"/>',
     cafe: '<path d="M9 18h24v14q0 8-8 8h-8q-8 0-8-8z" fill="#2f6f9f"/><path d="M33 21h4q5 0 5 6t-6 6h-4" fill="none" stroke="#2f6f9f" stroke-width="4"/><ellipse cx="21" cy="18" rx="12" ry="3.500" fill="#4a2a18"/><path d="M16 12q-4-4 0-8M25 12q-4-4 0-8" stroke="#b9c4cc" stroke-width="2.500" fill="none" stroke-linecap="round"/>',
@@ -384,19 +384,19 @@
     const listo = () => { if (!adelanta) return; adelanta = null; T.forEach(clearTimeout); fin(); };
     ui.classList.add("visita"); ui.querySelector(".card-stage")?.remove();
     if (!calma) $("cam").style.transform = `translate(${200 - e * (x + 34)}px,${Math.round(alto / u * .5 - e * y)}px) scale(${e})`;
-    if (!vela) T.push(setTimeout(() => mus.fx("toc"), calma ? 0 : 420));
+    if (!vela) T.push(setTimeout(() => mus.fx("toc"), calma ? 0 : 200));
     T.push(setTimeout(() => {
       $("h" + k).classList.add("si"); mus.fx("nota", k); mus.notas(k + 1);
       $("puerta").innerHTML = `<rect x="${x + 26}" y="${y - 19}" width="11" height="20" rx="1.500" fill="#ffd766"/>${vela ? "" : `<g transform="translate(${x + 32} ${y + 2}) scale(.25)"><g class="asoma">${j === 5 ? `<g transform="translate(-34 6)">${vecino(q, 1)}</g><g transform="translate(6 0)">${vecino(q, 1)}</g>` : vecino(q, j)}</g></g>`}`;
-      ui.insertAdjacentHTML("beforeend", `<button type="button" class="regalo">${vela ? "" : '<span class="rayos" aria-hidden="true"></span>'}<span class="obj" id="obj">${dib(q[2])}</span><span class="txt"><b>${q[0]}</b>${q[1]}<small>Nota ${k + 1} de 12</small></span></button>`);
+      ui.insertAdjacentHTML("beforeend", `<button type="button" class="regalo">${vela ? "" : '<span class="rayos" aria-hidden="true"></span>'}<span class="obj" id="obj">${dib(q[2])}</span><span class="txt"><b>${q[0]}</b>${q[1]}</span></button>`);
       adelanta = listo; if (j === 3 || j === 4) mus.fx("guau");
       T.push(setTimeout(() => {
         const o = $("obj"), h = $("b" + k); if (!o || !h) return;
         const A = o.getBoundingClientRect(), B = h.getBoundingClientRect();
         if (!calma) { o.style.transition = "transform .5s cubic-bezier(.5,-.3,.6,1)"; o.style.transform = `translate(${B.left + B.width / 2 - A.left - A.width / 2}px,${B.top + B.height / 2 - A.top - A.height / 2}px) scale(${B.width / A.width})`; }
         T.push(setTimeout(() => { h.innerHTML = dib(q[2]); h.classList.add("cae"); o.style.opacity = 0; mus.fx("bolsa"); }, calma ? 0 : 470));
-      }, 2300), setTimeout(listo, 3150));
-    }, calma ? 150 : 950));
+      }, 950), setTimeout(listo, 1500));
+    }, calma ? 150 : 620));
   }
 
   function advanceClarity(v, note) {
