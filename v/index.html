@@ -876,7 +876,7 @@
     document.getElementById("certLead").textContent = "Contrastando el código y el sello contra el registro oficial de BIVEC Open Lab.";
 
     try {
-      if (cleanCode.indexOf("BVC-SM-") === 0 || cleanCode.indexOf("BVC-CL-") === 0) {
+      if (/^BVC-(SM|CL|AI|LN)-/.test(cleanCode)) {
         var sResp = await fetch("/api/ops/mirada/verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
         var sd = await sResp.json().catch(function () { return {}; });
         if (!sResp.ok || !sd.valid || !sd.certificate) {
@@ -887,8 +887,9 @@
         var sTarget = "?c=" + encodeURIComponent(sc.cert);
         if (location.search !== sTarget) { try { history.pushState({ bvcView: "live" }, "", location.pathname + sTarget); } catch (e) {} }
         var smRoles = { psico_clinica: "Psicología clínica", psico_otra: "Psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante", otra: "Participante" };
-        var pais = paisClaro(sc.country), dia = fechaClara(sc.created_at), esClaridad = sc.programa === "claridad" || cleanCode.indexOf("BVC-CL-") === 0;
-        if (esClaridad) {
+        var pais = paisClaro(sc.country), dia = fechaClara(sc.created_at);
+        var prog = sc.programa || (cleanCode.indexOf("BVC-CL-") === 0 ? "claridad" : cleanCode.indexOf("BVC-AI-") === 0 ? "auditoria" : cleanCode.indexOf("BVC-LN-") === 0 ? "lineas" : "mirada");
+        if (prog === "claridad") {
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
           var extraLbl = relN ? "Juicios V de Aiken" : "Sugerencias locales", extraVal = String(relN || sugN);
           renderVerifiedDossier({
@@ -914,6 +915,62 @@
             ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
             privacyNote: "La participación voluntaria en la revisión lingüística y de contenido de preguntas de tests abiertos en español. No es un título ni certifica habilitación clínica.",
+            summaryLine: "Constancia verificada · " + dia
+          });
+          return;
+        }
+        if (prog === "auditoria") {
+          var audN = Number(sc.auditorias || 0);
+          renderVerifiedDossier({
+            persona: true, modeTag: "Voluntariado",
+            sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
+            kickerText: "Constancia de colaboración",
+            headline: sc.name || "Auditoría Ciega de Seguridad en IA",
+            leadText: (sc.name ? "Colaboró en Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY). " : "") + "Evaluó a ciegas " + audN + " respuestas reales de inteligencia artificial ante crisis psicológicas en español.",
+            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)", instrument: "Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
+            kpis: [
+              { label: "Respuestas auditadas", val: String(audN), ok: true },
+              { label: "Modalidad", val: "Ciega", ok: true },
+              { label: "País", val: pais },
+              { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
+            ],
+            tablaTitulo: "Detalle",
+            rows: [
+              ["Programa", "<strong>Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
+              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
+            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+            notaTitulo: "Qué acredita:",
+            privacyNote: "La participación voluntaria en una auditoría ciega sobre respuestas reales de IA en casos ficticios de crisis psicológica. No es un título ni certifica habilitación clínica.",
+            summaryLine: "Constancia verificada · " + dia
+          });
+          return;
+        }
+        if (prog === "lineas") {
+          var lnN = Number(sc.lineas || 1);
+          renderVerifiedDossier({
+            persona: true, modeTag: "Voluntariado",
+            sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
+            kickerText: "Constancia de colaboración",
+            headline: sc.name || "Verificación Local de Líneas de Ayuda",
+            leadText: (sc.name ? "Colaboró en el Directorio Abierto de 22 Países (BIVEC-PSY). " : "") + "Verificó la vigencia, el número y el horario de la línea gratuita de ayuda en crisis de " + pais + ".",
+            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)", instrument: "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
+            kpis: [
+              { label: "Jurisdicciones", val: String(lnN), ok: true },
+              { label: "Directorio", val: "22 países", ok: true },
+              { label: "País verificado", val: pais },
+              { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
+            ],
+            tablaTitulo: "Detalle",
+            rows: [
+              ["Programa", "<strong>Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
+              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
+            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+            notaTitulo: "Qué acredita:",
+            privacyNote: "La contribución voluntaria al mantenimiento abierto del directorio de líneas de ayuda en español. No constituye respaldo estatal ni habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
           });
           return;

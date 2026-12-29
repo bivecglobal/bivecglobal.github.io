@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 720" width="840" height="720" fill="none" role="img" aria-label="Ilustración editorial del directorio abierto de líneas gratuitas de ayuda en 22 países hispanohablantes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061a18"/>
+      <stop offset="55%" stop-color="#0d3d38"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#061a18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="840" height="720" fill="url(#bg)"/>
+  <rect width="840" height="720" fill="url(#glow)"/>
+  <g stroke="#6ee7b7" stroke-opacity=".15" stroke-width="2">
+    <circle cx="660" cy="145" r="88"/>
+    <circle cx="660" cy="145" r="150"/>
+    <circle cx="660" cy="145" r="215"/>
+  </g>
+  <g transform="translate(105 124)">
+    <rect width="630" height="466" rx="30" fill="#fdfbf7"/>
+    <rect x="38" y="34" width="218" height="34" rx="17" fill="#d1fae5"/>
+    <text x="58" y="57" fill="#065f46" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">22 PAÍSES HISPANOS</text>
+    <rect x="444" y="34" width="148" height="34" rx="17" fill="#fee2e2"/>
+    <text x="466" y="57" fill="#991b1b" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">CERO FUGA 988</text>
+    <!-- 4 country verification rows -->
+    <g transform="translate(38 96)">
+      <rect width="554" height="72" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+      <text x="22" y="32" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">Colombia · 106 / 192</text>
+      <text x="22" y="56" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Línea nacional gratuita · 24 horas</text>
+      <rect x="420" y="18" width="114" height="36" rx="18" fill="#10b981"/>
+      <text x="443" y="42" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Activa</text>
+    </g>
+    <g transform="translate(38 182)">
+      <rect width="554" height="72" rx="16" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+      <text x="22" y="32" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">Ecuador · 171 opción 6</text>
+      <text x="22" y="56" fill="#7c4308" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">¿07:00–20:00 o 24/7? Confirmar horario</text>
+      <rect x="404" y="18" width="130" height="36" rx="18" fill="#f59e0b"/>
+      <text x="426" y="42" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Verificar</text>
+    </g>
+    <g transform="translate(38 268)">
+      <rect width="554" height="72" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+      <text x="22" y="32" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">México · 800 911 2000</text>
+      <text x="22" y="56" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Línea de la Vida (CONASAMA) · 24 horas</text>
+      <rect x="420" y="18" width="114" height="36" rx="18" fill="#10b981"/>
+      <text x="443" y="42" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Activa</text>
+    </g>
+    <g transform="translate(38 354)">
+      <rect width="554" height="72" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+      <text x="22" y="32" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">Perú · 113 opción 5 · Chile · *4141</text>
+      <text x="22" y="56" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Directorio auditado por residentes locales</text>
+      <rect x="420" y="18" width="114" height="36" rx="18" fill="#0f766e"/>
+      <text x="438" y="42" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">+17 más</text>
+    </g>
+  </g>
+</svg>

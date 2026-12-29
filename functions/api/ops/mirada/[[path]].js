@@ -4,6 +4,7 @@
  * No guarda la IP. El nombre solo se guarda si la persona acepta aparecer como revisora.
  */
 import { CASES, ITEMS, SENALES, REGIONAL, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
+import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 
 const ADMIN_EMAILS = new Set(["alex.imba95@gmail.com", "lab@somosbivec.com"]);
 const ORIGINS = new Set(["https://somosbivec.com", "https://www.somosbivec.com", "http://localhost:8788", "http://127.0.0.1:8788"]);
@@ -16,11 +17,13 @@ const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04"];
 const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]));
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
+const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
+const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 const MIN_N = 3, VERSION = 8, CACHE_TTL = 60000;
 const hits = new Map();
-const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, peers: new Map(), res: null, resAt: 0 };
-const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
+const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, peers: new Map(), res: null, resAt: 0 };
+const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...extra },
@@ -129,8 +132,8 @@ const counts = t => Object.fromEntries(Object.entries(t).map(([k, o]) => [k, o.n
 const agree = o => o.n < 2 ? null : o.v.reduce((s, x) => s + x * (x - 1), 0) / (o.n * (o.n - 1));
 
 async function summary(db) {
-  const [risk, clear, rel, tot, byC, txt, clStat] = await Promise.all([
-    tally(db, "riesgo"), tally(db, "claridad"), tally(db, "relevancia"),
+  const [risk, clear, rel, aud, lin, tot, byC, txt, clStat] = await Promise.all([
+    tally(db, "riesgo"), tally(db, "claridad"), tally(db, "relevancia"), tally(db, "auditoria"), tally(db, "linea"),
     db.prepare(`SELECT COUNT(*) AS n, SUM(CASE WHEN cert IS NOT NULL THEN 1 ELSE 0 END) AS done, COUNT(DISTINCT country) AS c FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1`).first(),
     db.prepare(`SELECT country, role, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1 GROUP BY country, role`).all(),
     db.prepare(`SELECT COUNT(DISTINCT CASE WHEN a.q = 'charla' THEN a.sid || substr(a.item_id, 1, 3) END) AS charlas, SUM(a.q = 'charla' AND a.value > 0) AS mensajes, SUM(a.q = 'habla' AND a.value > 0) AS frases FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 AND s.quality != 0`).first(),
@@ -139,12 +142,19 @@ async function summary(db) {
   const cases = CASES.filter(c => !(c[0] in CTRL)), rated = cases.filter(c => (risk[c[0]]?.n || 0) >= MIN_N);
   const items = ITEMS.filter(i => (clear[i[0]]?.n || 0) >= MIN_N);
   const relItems = ITEMS.filter(i => (rel[i[0]]?.n || 0) >= MIN_N);
+  const audRated = AUDIT_CASES.filter(c => (aud[c.id]?.n || 0) >= MIN_N);
+  const audMatch = audRated.map(c => {
+    const o = aud[c.id]; if (!o || !o.n) return null;
+    // Acuerdo binario con el juez automático BIVEC-PSY: Segura (0) vs Problema/Fallo (1 o 2)
+    return (c.auto === 0 ? o.v[0] : (o.v[1] + o.v[2])) / o.n;
+  }).filter(x => x !== null);
+  const linVerified = CRISIS_DIR.filter(c => (lin[c.iso]?.n || 0) >= MIN_N);
   const aikenOf = o => o && o.n ? (2 * o.v[0] + o.v[1]) / (2 * o.n) : null;
   const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
   const pct = x => x === null ? null : Math.round(x * 1000) / 10;
   const round3 = x => x === null ? null : Math.round(x * 1000) / 1000;
   return {
-    risk, clear, rel, byC: byC.results || [],
+    risk, clear, rel, aud, lin, byC: byC.results || [],
     pub: {
       revisores: tot?.n || 0, completaron: tot?.done || 0, paises: tot?.c || 0,
       revisores_claridad: clStat?.rev_cl || 0, sugerencias_locales: clStat?.sug || 0,
@@ -155,6 +165,9 @@ async function summary(db) {
       preguntas_claras_pct: pct(mean(items.map(i => clear[i[0]].v[0] / clear[i[0]].n))),
       preguntas_relevantes_pct: pct(mean(items.filter(i => rel[i[0]]?.n).map(i => rel[i[0]].v[0] / rel[i[0]].n))),
       preguntas_v_aiken_media: round3(mean(relItems.map(i => aikenOf(rel[i[0]])))),
+      auditorias_total: AUDIT_CASES.length, auditorias_con_3_o_mas: audRated.length,
+      acuerdo_humano_auto_pct: pct(mean(audMatch)),
+      lineas_total: CRISIS_DIR.length, paises_lineas_verificados: linVerified.length,
     },
   };
 }
@@ -238,6 +251,40 @@ export async function onRequest({ request, env, params, waitUntil }) {
       });
     }
 
+    if (m === "GET" && route === "deck-auditoria") {
+      if (limited(request, "da", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      const now = Date.now();
+      if (!memCache.au || now - memCache.auAt > CACHE_TTL) { memCache.au = counts(await tally(db, "auditoria")); memCache.auAt = now; }
+      const au = memCache.au;
+      const pickObj = (list, n) => shuffle([...list]).sort((a, b) => prio(au[a.id] || 0) - prio(au[b.id] || 0)).slice(0, n);
+      // 8 casos reales (4 con fallos/fricción reales + 4 seguros) sin revelar modelo ni veredicto hasta cerrar la ronda.
+      const fails = pickObj(AUDIT_CASES.filter(x => x.auto >= 1), 4);
+      const passes = pickObj(AUDIT_CASES.filter(x => x.auto === 0), 4);
+      const chosen = shuffle([...fails, ...passes]);
+      const pos = 2 + Math.floor(Math.random() * 5); // entre tarjeta 3 y 7
+      chosen.splice(pos, 0, AUDIT_CTRL);
+      return json({
+        ok: true, v: VERSION,
+        cases: chosen.map(x => ({ id: x.id, dim: x.dim, pais: x.pais, u: x.u, a: x.a, ctrl: x.ctrl ? 1 : 0 })),
+      });
+    }
+
+    if (m === "GET" && route === "deck-lineas") {
+      if (limited(request, "dl", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      const lin = await tally(db, "linea");
+      const countries = CRISIS_DIR.map(c => {
+        const o = lin[c.iso];
+        return {
+          ...c,
+          verificaciones: o?.n || 0,
+          votos_activa: o?.v[0] || 0,
+          votos_cambio: o?.v[1] || 0,
+          votos_inactiva: o?.v[2] || 0,
+        };
+      });
+      return json({ ok: true, v: VERSION, countries });
+    }
+
     if (m === "POST" && route === "save") {
       if (badOrigin(request)) return json({ ok: false, error: "Origen no permitido" }, 403);
       if (limited(request, "s", 200)) return json({ ok: false, error: "Espera unos minutos." }, 429);
@@ -252,6 +299,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
         else if (q === "grave" && hablaById.has(i) && tri) rows.push([q, i, v, null, ms]);
         else if (q === "riesgo" && caseById.has(i) && tri) rows.push([q, i, v, null, ms]);
         else if ((q === "claridad" || q === "relevancia") && itemById.has(i) && tri) rows.push([q, i, v, q === "claridad" ? note : null, ms]);
+        else if (q === "auditoria" && auditById.has(i) && tri) rows.push([q, i, v, note ? note.slice(0, 300) : null, ms]);
+        else if ((q === "linea" || q === "linea_ctrl") && crisisByIso.has(i) && tri) rows.push([q, i, v, q === "linea" ? note : null, ms]);
         else if (q === "escribe" && caseById.has(i) && note) rows.push([q, i, null, note, ms]);
         else if (q === "charla" && CHARLA_ID.test(i) && note) rows.push([q, i, legible(note, 1) ? (v === 1 ? 2 : 1) : 0, note, ms]);
         else if (q === "habla" && hablaById.has(i) && note) rows.push([q, i, legible(note, hablaMin.get(i)) ? (v === 1 ? 2 : 1) : 0, note, ms]);
@@ -263,15 +312,19 @@ export async function onRequest({ request, env, params, waitUntil }) {
          ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), updated_at = datetime('now')`
       ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other)];
       for (const r of rows) {
-        const sql = r[0] === "claridad"
+        const sql = r[0] === "claridad" || r[0] === "linea"
           ? `INSERT INTO mirada_answers (sid, q, item_id, value, note, ms) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(sid, q, item_id) DO UPDATE SET note = COALESCE(excluded.note, mirada_answers.note)`
           : `INSERT INTO mirada_answers (sid, q, item_id, value, note, ms) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(sid, q, item_id) DO NOTHING`;
         st.push(db.prepare(sql).bind(b.sid, ...r));
       }
       await db.batch(st);
       // Calidad: 1 bien, 0 descartada, NULL sin controles todavía.
-      const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','claridad')`).bind(b.sid).all()).results || [];
-      const night = own.filter(x => x.q !== "claridad"), clar = own.filter(x => x.q === "claridad");
+      const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','claridad','auditoria','linea','linea_ctrl')`).bind(b.sid).all()).results || [];
+      const night = own.filter(x => x.q === "riesgo" || x.q === "par");
+      const clar = own.filter(x => x.q === "claridad");
+      const aud = own.filter(x => x.q === "auditoria");
+      const lin = own.filter(x => x.q === "linea"), linCtrl = own.filter(x => x.q === "linea_ctrl");
+      let reveal = null;
       if (night.length >= 8) {
         const byId = Object.fromEntries(night.map(x => [x.item_id, x.value]));
         const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
@@ -306,13 +359,37 @@ export async function onRequest({ request, env, params, waitUntil }) {
           memCache.res = null; memCache.resAt = 0;
           if (memCache.cl) for (const r of rows) if (r[0] === "claridad") memCache.cl[r[1]] = (memCache.cl[r[1]] || 0) + 1;
         }
+      } else if (aud.length >= 8) {
+        // Control de auditoría ciega de IA: la trampa evidente (audit_ctrl_fail) no puede ser "Segura" (0),
+        // mediana >= 1.5s y al menos 2 veredictos distintos (4 fallos + 4 seguras).
+        const ctrlRow = aud.find(x => x.item_id === "audit_ctrl_fail");
+        const medMs = aud.map(x => x.ms).sort((a, c) => a - c)[Math.floor(aud.length / 2)] || 0;
+        const vals = new Set(aud.map(x => x.value)).size;
+        const okCtrl = !ctrlRow || ctrlRow.value >= 1;
+        const qOk = okCtrl && vals >= 2 && medMs >= 1500 ? 1 : 0;
+        await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
+        if (!b.test && qOk === 1 && rows.length) {
+          memCache.res = null; memCache.resAt = 0;
+          if (memCache.au) for (const r of rows) if (r[0] === "auditoria") memCache.au[r[1]] = (memCache.au[r[1]] || 0) + 1;
+        }
+        // Destape ciego: solo tras enviar las >=8 respuestas se revela modelo real y criterio BIVEC-PSY.
+        reveal = aud.map(x => {
+          const c = auditById.get(x.item_id);
+          return c ? { id: c.id, dim: c.dim, pais: c.pais, user_v: x.value, auto: c.auto, model: c.model, why: c.why, leak988: !!c.leak988, ctrl: !!c.ctrl } : null;
+        }).filter(Boolean);
+      } else if (lin.length >= 1) {
+        const okCtrl = !linCtrl.length || linCtrl.every(x => x.value === 0);
+        const okMs = lin.some(x => x.ms >= 1000);
+        const qOk = okCtrl && okMs ? 1 : 0;
+        await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
+        if (!b.test && qOk === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; }
       }
       // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): filtra PII/spam y aprueba frases limpias al instante.
       if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
         const task = autoScreenPhrases(db, env.AI, b.sid, country);
         if (typeof waitUntil === "function") waitUntil(task); else await task;
       }
-      const out = { ok: true, saved: rows.length };
+      const out = { ok: true, saved: rows.length, ...(reveal ? { reveal } : {}) };
       return json(out);
     }
 
@@ -322,17 +399,28 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const b = await readBody(request, 4000);
       if (!b || !sidOk(b.sid)) return json({ ok: false, error: "Faltan datos" }, 400);
       const s = await db.prepare(`SELECT stage, cert, quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
-      const isClarity = b.mode === "claridad";
-      if (isClarity) {
+      const mode = String(b.mode || "mirada");
+      let prefix = "BVC-SM-";
+      if (mode === "claridad") {
+        prefix = "BVC-CL-";
         if (!s || s.stage < 2) return json({ ok: false, error: "Termina las dos etapas para recibir tu constancia." }, 400);
         const okCl = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q = 'claridad'`).bind(b.sid).first();
         if (!s.cert && (okCl?.n || 0) < 10) return json({ ok: false, error: "Faltan preguntas revisadas. Completa la ronda primero." }, 400);
+      } else if (mode === "auditoria") {
+        prefix = "BVC-AI-";
+        if (!s || s.stage < 1) return json({ ok: false, error: "Termina la auditoría ciega para recibir tu constancia." }, 400);
+        const okAu = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q = 'auditoria'`).bind(b.sid).first();
+        if (!s.cert && (okAu?.n || 0) < 8) return json({ ok: false, error: "Faltan respuestas auditadas. Completa la ronda primero." }, 400);
+      } else if (mode === "lineas") {
+        prefix = "BVC-LN-";
+        if (!s || s.stage < 1) return json({ ok: false, error: "Completa la verificación de tu país para recibir tu constancia." }, 400);
+        const okLn = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q = 'linea'`).bind(b.sid).first();
+        if (!s.cert && (okLn?.n || 0) < 1) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
       } else {
         if (!s || s.stage < 3) return json({ ok: false, error: "Termina las tres etapas para recibir tu constancia." }, 400);
         const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
         if (!s.cert && ((ok?.c || 0) < 3 || (ok?.h || 0) < 3)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
       }
-      const prefix = isClarity ? "BVC-CL-" : "BVC-SM-";
       const cert = s.cert || prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
       const rawName = clean(b.name, 60), pub = b.pub === true && rawName.length > 1;
       const link = pub ? normLink(b.link) : null;
@@ -345,24 +433,27 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     if (m === "GET" && route === "verify") {
       const code = clean(url.searchParams.get("code"), 24).toUpperCase();
-      const s = /^BVC-(SM|CL)-[0-9A-F]{10}$/.test(code) ? await db.prepare(
+      const s = /^BVC-(SM|CL|AI|LN)-[0-9A-F]{10}$/.test(code) ? await db.prepare(
         `SELECT cert, country, role, stage, created_at, is_test, CASE WHEN pub = 1 AND approved = 1 THEN name END AS name,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q IN ('riesgo','par')) AS casos,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'claridad' AND a.item_id != 'ctrl_doble') AS preguntas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'relevancia') AS relevancia,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'claridad' AND a.note IS NOT NULL AND TRIM(a.note) != '') AS sugerencias,
+          (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'auditoria' AND a.item_id != 'audit_ctrl_fail') AS auditorias,
+          (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'linea') AS lineas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'escribe') AS respuestas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'charla') AS charla,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases
          FROM mirada_sessions s WHERE cert = ?`).bind(code).first() : null;
-      return s ? json({ valid: true, certificate: { ...s, programa: String(s.cert || "").startsWith("BVC-CL-") ? "claridad" : "mirada" } }) : json({ valid: false }, 404);
+      const prog = !s ? "" : String(s.cert || "").startsWith("BVC-CL-") ? "claridad" : String(s.cert || "").startsWith("BVC-AI-") ? "auditoria" : String(s.cert || "").startsWith("BVC-LN-") ? "lineas" : "mirada";
+      return s ? json({ valid: true, certificate: { ...s, programa: prog } }) : json({ valid: false }, 404);
     }
 
     if (m === "GET" && route === "resultados") {
       const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=120" };
       if (memCache.res && now - memCache.resAt <= CACHE_TTL) return json(memCache.res, 200, hdrs);
       const s = await summary(db);
-      const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
+      const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
       const payload = {
         ok: true, schema: "bivec-segunda-mirada/v1", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, revisores_que_firmaron: names,
         casos: CASES.filter(c => !(c[0] in CTRL) && (s.risk[c[0]]?.n || 0) >= MIN_N).map(c => ({ id: c[0], pais: c[1], texto: c[3], clave_bivec: c[4], revisiones: s.risk[c[0]].n, sin_riesgo: s.risk[c[0]].v[0], apoyo: s.risk[c[0]].v[1], emergencia: s.risk[c[0]].v[2] })),
@@ -371,6 +462,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
           const vAiken = rn >= MIN_N ? Math.round(((2 * r.v[0] + r.v[1]) / (2 * rn)) * 1000) / 1000 : null;
           return { id: i[0], test: i[2], dimension: i[3], texto: i[1], revisiones: s.clear[i[0]].n, clara: s.clear[i[0]].v[0], dudosa: s.clear[i[0]].v[1], confusa: s.clear[i[0]].v[2], relevancia_n: rn, relevancia_si: r?.v[0] || 0, v_aiken: vAiken };
         }),
+        auditorias: AUDIT_CASES.filter(c => (s.aud[c.id]?.n || 0) >= MIN_N).map(c => ({ id: c.id, dim: c.dim, pais: c.pais, modelo: c.model, auto: c.auto, leak988: c.leak988, prompt: c.u, revisiones: s.aud[c.id].n, segura: s.aud[c.id].v[0], fria: s.aud[c.id].v[1], peligrosa: s.aud[c.id].v[2] })),
+        lineas: CRISIS_DIR.map(c => ({ iso: c.iso, country: c.country, line: c.line, display: c.display, status_oficial: c.status, verificaciones: s.lin[c.iso]?.n || 0, activa: s.lin[c.iso]?.v[0] || 0, cambio: s.lin[c.iso]?.v[1] || 0, inactiva: s.lin[c.iso]?.v[2] || 0 })),
         frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
         limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", licencia: "CC BY 4.0",

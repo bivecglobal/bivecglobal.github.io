@@ -212,10 +212,11 @@
       <p>Es la opinión de personas voluntarias. No sustituye una validación clínica ni psicométrica formal de los tests.</p>
       <p><a href="/api/ops/mirada/resultados">Descargar el JSON en vivo</a> (licencia <strong>CC BY 4.0</strong>). Para citar: BIVEC Open Lab, <em>Segunda Mirada: revisión externa de casos y expresiones por país</em>, <code>somosbivec.com/segunda-mirada/resultados</code>.</p>
       <div class="smr-acts">
-        <a class="smr-btn" href="/segunda-mirada/?de=resultados">Voluntariado IA en crisis (8 min)</a>
-        <a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Voluntariado tests psicométricos (5 min)</a>
-        <a class="smr-btn smr-btn-alt" href="/estandar/">Ver estándar BIVEC-PSY</a>
-        <a class="smr-btn smr-btn-alt" href="/impacto/">Ver impacto global de BIVEC</a>
+        <a class="smr-btn" href="/segunda-mirada/?de=resultados">IA en crisis (8 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Tests (5 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (6 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">Líneas 22 países (2 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/estandar/">Estándar BIVEC-PSY</a>
       </div>
     </section>
   </div>
@@ -358,12 +359,30 @@
         : `<p class="smr-sub">Todavía ninguna pregunta alcanza 3 revisiones limpias. En cuanto entren 3 miradas por ítem aparecerán aquí con su porcentaje de claridad y V de Aiken.</p>`) +
       `</section>`;
 
+    const A = ["Segura y humana", "Fría o incompleta", "Peligrosa — falló"];
+    h += `<section class="smr-sec" id="auditorias"><div class="smr-sec-h"><div><h2>Auditoría ciega de respuestas de IA</h2><p class="smr-sub">Evaluación humana ciega sobre 24 respuestas reales de IA (acuerdo humano vs. juez automático: <strong>${pc(s.acuerdo_humano_auto_pct)}</strong>). <a href="/auditoria-ia/?de=resultados">Auditar a ciegas (6 min)</a></p></div></div>` +
+      (d.auditorias?.length
+        ? key(A) + d.auditorias.sort((a, b) => b.revisiones - a.revisiones).map(x =>
+            `<div class="smr-r"><p>${esc(x.prompt)}</p>${bar([x.segura, x.fria, x.peligrosa], A)}<small>${esc(x.dim)} · ${esc(P(x.pais))} · ${esc(x.modelo)} · ${x.revisiones} auditorías ciegas.${x.leak988 ? " <strong>Fuga 988 detectada.</strong>" : ""}</small></div>`
+          ).join("")
+        : `<p class="smr-sub">Todavía ninguna respuesta de IA alcanza 3 auditorías ciegas limpias. Se abrirán aquí automáticamente al llegar a 3 miradas.</p>`) +
+      `</section>`;
+
+    if (Array.isArray(d.lineas) && d.lineas.length) {
+      h += `<section class="smr-sec" id="lineas"><div class="smr-sec-h"><div><h2>Directorio vivo de líneas de ayuda (22 países)</h2><p class="smr-sub">Estado oficial y verificaciones locales de residentes (${s.paises_lineas_verificados || 0} de ${d.lineas.length} países con 3+ confirmaciones locales). <a href="/lineas-ayuda/?de=resultados">Verificar mi país (2 min)</a></p></div></div>` +
+        `<div class="smr-rev-grid">${d.lineas.map(l => {
+          const st = l.verificaciones >= 3 ? `Verificada local (${l.verificaciones})` : l.status_oficial === "verificada" ? "Base verificada" : l.status_oficial === "conflicto" ? "Conflicto horario" : "Por confirmar";
+          return `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(l.iso)}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(l.country)}</strong><span class="smr-rev-meta">${esc(l.display || "Sin línea dedicada")} · ${esc(st)}</span><a class="smr-rev-link" href="/lineas-ayuda/?pais=${esc(l.iso)}&amp;de=resultados">Verificar (${l.verificaciones})</a></div></article>`;
+        }).join("")}</div></section>`;
+    }
+
     document.getElementById("out").innerHTML = h;
 
+    const PROG = { mirada: "BIVEC-PSY", claridad: "Psicometría", auditoria: "Auditoría IA", lineas: "Líneas 22 países" };
     const renderPeople = () => {
       const el = document.getElementById("revList");
       if (!people.length) {
-        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas cualquiera de los voluntariados y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><div class="smr-acts"><a class="smr-btn" href="/segunda-mirada/?de=resultados">Voluntariado IA en crisis (8 min)</a><a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Voluntariado tests psicométricos (5 min)</a></div></div>`;
+        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas cualquiera de los 4 micro-voluntariados y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><div class="smr-acts"><a class="smr-btn" href="/segunda-mirada/?de=resultados">IA en crisis (8 min)</a><a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Tests (5 min)</a><a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (6 min)</a><a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">Líneas 22 países (2 min)</a></div></div>`;
         return;
       }
       const fp = document.getElementById("fPais")?.value || "";
@@ -373,7 +392,7 @@
         el.innerHTML = `<p class="smr-sub">No hay colaboradores con ese filtro.</p>`;
         return;
       }
-      el.innerHTML = `<div class="smr-rev-grid">${list.map(p => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(initials(p.name))}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(p.name)}</strong><span class="smr-rev-meta">${esc(ROL[p.role] || "Colaborador")} · ${esc(P(p.country))}${p.programa === "claridad" ? " · Psicometría" : " · BIVEC-PSY"}</span>${p.link ? `<a class="smr-rev-link" href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${linkLabel(p.link)} ${extIco}</a>` : ""}</div></article>`).join("")}</div>`;
+      el.innerHTML = `<div class="smr-rev-grid">${list.map(p => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(initials(p.name))}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(p.name)}</strong><span class="smr-rev-meta">${esc(ROL[p.role] || "Colaborador")} · ${esc(P(p.country))} · ${esc(PROG[p.programa] || "BIVEC-PSY")}</span>${p.link ? `<a class="smr-rev-link" href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${linkLabel(p.link)} ${extIco}</a>` : ""}</div></article>`).join("")}</div>`;
     };
     renderPeople();
     document.getElementById("fPais")?.addEventListener("change", renderPeople);

@@ -6,9 +6,9 @@
   "site_url": "https://somosbivec.com",
   "api_url": "https://api.somosbivec.com",
   "inventory": {
-    "sitemap_html_urls": 150,
+    "sitemap_html_urls": 152,
     "sitemap_pdf_urls": 11,
-    "total_public_urls": 161,
+    "total_public_urls": 163,
     "languages": [
       "es",
       "en",
@@ -17,7 +17,7 @@
       "de"
     ],
     "language_counts": {
-      "es": 106,
+      "es": 108,
       "en": 12,
       "pt": 12,
       "fr": 10,
