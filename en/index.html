@@ -233,15 +233,13 @@
     <section class="card"><h2>Open datasets</h2><p>Reference data for depression, anxiety and personality tests in Spanish.</p><div class="btn-row"><a class="btn" href="/en/datasets/">See datasets</a></div></section>
     <section class="card"><h2>API for developers</h2><p>Score tests from your own app or AI agent, with exact and repeatable results.</p><div class="btn-row"><a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Open the API</a></div></section>
   </div>
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Key figures</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
-<div class="kpi-strip">
+  <div class="kpi-strip">
     <div class="kpi"><strong>N = 275,908</strong><span>PHQ-9/8 &amp; GAD-7 archive (264,011 strict ES · 5 countries · stratified)</span></div>
     <div class="kpi"><strong>N = 2,518</strong><span>Big Five BF-ES (IPIP-NEO-120 · 15 countries · online convenience)</span></div>
     <div class="kpi"><strong>0.0000</strong><span>Verified parity across 6 platforms (28/28 Golden Vectors)</span></div>
     <div class="kpi"><strong>Local-first</strong><span>No personal data required · CC BY / CC0 / MIT</span></div>
   </div>
-</div></details>
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Open Spanish Psychometric Manuals &amp; Datasets</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>Open Spanish Psychometric Manuals &amp; Datasets</h2>
 <p>Fully documented, DSpace-ready technical manuals and machine-readable empirical norms in CSV and Croissant 1.0 JSON-LD:</p>
       <ul>
         <li><strong>PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS (BIVEC-MT-02 v1.0):</strong> 37-page manual (DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a>), ordinal ω = 0.92–0.97, Bifactor (S-1), PROsetta Stone PROMIS T equivalences, IRT-EAP RCI/MCID, and mandatory non-imputed Item-9 safety routing across 22 Spanish-speaking jurisdictions.</li>
@@ -253,8 +251,7 @@
         <a class="btn" href="/en/datasets/">Explore Croissant Datasets →</a>
         <a class="btn btn-soft" href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face Organization ↗</a>
       </div>
-</div></details>
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Deterministic REST API, Remote MCP &amp; Python/R SDKs</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>Deterministic REST API, Remote MCP &amp; Python/R SDKs</h2>
 <p>Eliminate LLM scoring hallucinations and missing-item errors across 6 deterministic API/MCP instruments (PHQ/GAD, Big Five, Vocational RIASEC, Burnout CBI-19, Mexico NOM-035, Ecuador MDT-58) plus local Rosenberg RSES-10:</p>
       <ul>
         <li><strong>Remote MCP Streamable HTTP:</strong> <code>https://api.somosbivec.com/mcp</code> (14 read-only tools, 6 resources, 3 prompts, <code>/.well-known/mcp/server-card.json</code>).</li>
@@ -266,8 +263,7 @@
         <a class="btn btn-soft" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">PyPI Package ↗</a>
         <a class="btn btn-soft" href="/developers/">Developer Portal (ES) →</a>
       </div>
-</div></details>
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Quick MCP &amp; REST Discovery Endpoints</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2 class="sec-t">Quick MCP &amp; REST Discovery Endpoints</h2>
 <pre class="code-box" tabindex="0"><code id="codeMcpEn"># MCP Server Card (SEP-2127 · Streamable HTTP 2025-11-25)
 GET https://api.somosbivec.com/.well-known/mcp/server-card.json
 
@@ -282,8 +278,7 @@ Content-Type: application/json
     <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codeMcpEn').textContent, this, '✓ Snippets copied')">Copy API / MCP snippet</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
   </div>
-</div></details>
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="sec-t bvc-sec-acc-h">BIVEC Studio (Browser-Local Clinical, Scientific &amp; Qualitative Suite · 5 Languages · no personal data)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2 class="sec-t">BIVEC Studio (Browser-Local Clinical, Scientific &amp; Qualitative Suite · 5 Languages · no personal data)</h2>
 <p style="font-size:0.9rem;color:var(--muted);margin:0 0 0.85rem;">Zero-upload scientific workspace with native SPSS <code>.sav</code> import, 14 preloaded open-science datasets, 600 DPI TIFF/SVG export, editable Word tables, and reproducible R &amp; Python scripts:</p>
   <div class="btn-row" style="margin-bottom:1.35rem;">
     <a class="btn" href="/en/studio/">Open BIVEC Studio (EN) →</a>
@@ -294,9 +289,8 @@ Content-Type: application/json
     <a class="btn btn-soft" href="/en/tools/bland-altman-plot/">Bland-Altman</a>
     <a class="btn btn-soft" href="/en/tools/iramuteq-reinert-web/">Text &amp; Interview Clustering</a>
   </div>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="sec-t bvc-sec-acc-h">Browser-Local Open Thesis &amp; Psychometrics Suite (27 Tools · Spanish UI · no personal data)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (27 Tools · Spanish UI · no personal data)</h2>
 <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
@@ -313,9 +307,8 @@ Content-Type: application/json
     </table>
   </div>
   <p style="font-size:0.84rem;color:var(--muted);margin:0 0 1.4rem;">Explore the complete catalog of all <a href="/herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">27 browser-local APA 7 calculators (ES) →</a>, our <a href="/en/studio/" style="color:var(--brand);font-weight:600;text-decoration:underline;">BIVEC Clinical &amp; Scientific Studio (EN) →</a>, or try the <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;">English</a> / <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portuguese</a> Survey Data Cleaner.</p>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="sec-t bvc-sec-acc-h">How to Cite &amp; Governance (COPE / ICMJE)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Show ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2 class="sec-t">How to Cite &amp; Governance (COPE / ICMJE)</h2>
 <div class="cite-box">
     <strong>BF-ES v1.3.0 (Zenodo DOI · BIVEC-MT-01):</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0, pp. 1–39). BIVEC Open Lab. <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">DOI: 10.5281/zenodo.25072172</a><br><br>
     <strong>PHQ-GAD-ES v1.0 (Figshare DOI · BIVEC-MT-02):</strong> Imbaquingo Castro, J. A. (2026). <em>Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID</em> (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">DOI: 10.6084/m9.figshare.35444722</a><br><br>
@@ -327,7 +320,6 @@ Content-Type: application/json
     <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722', this, '✓ PHQ-GAD citation copied')">Copy PHQ-GAD Citation</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Generalización de la Fiabilidad (REGEMA / PRISMA 2020) y Referencias Sectoriales del Copenhagen Burnout Inventory (CBI-19) en Población Hispanohablante: Síntesis de 22 Informes (BIVEC-WP-04, v1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/meta-analisis-regema/', this, '✓ REGEMA citation copied')">Copy REGEMA Citation</button>
   </div>
-</div></details>
   <div class="bvc-autoria"><div class="byline">
     <span>Scientific lead: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · <a href="https://scholar.google.com/citations?user=mNEt-mgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>)</span>
     <span aria-hidden="true">·</span>

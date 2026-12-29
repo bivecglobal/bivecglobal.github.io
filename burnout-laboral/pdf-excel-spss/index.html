@@ -367,7 +367,7 @@
   <strong>Regla de valores perdidos (Kristensen et al., 2005):</strong> Calcula la media aritmética de cada subescala únicamente si tiene al menos la mitad de sus ítems respondidos: <strong>PB ≥ 3 de 6</strong>, <strong>WB ≥ 4 de 7</strong> y <strong>CB ≥ 3 de 6</strong>. Si faltan más respuestas, esa subescala debe reportarse como <code>NA</code> (no computable). Usa redondeo <code>ROUND_HALF_UP</code> a 1 decimal.
 </div>
 
-<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Sintaxis oficial lista para SPSS (.sps)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+<h2>Sintaxis oficial lista para SPSS (.sps)</h2>
 <p>Asume columnas <code>pb1</code> a <code>pb6</code>, <code>wb1</code> a <code>wb7</code> y <code>cb1</code> a <code>cb6</code> codificadas de 0 a 4 (tal como exporta la hoja <code>Base_SPSS_Jamovi</code> de nuestro Excel):</p>
 <div class="code-box" tabindex="0">
   <div class="code-top"><span>CBI19_Calificador_SPSS.sps · Extracto verificable</span><div style="display:flex;gap:.45rem;"><button type="button" class="btn btn-sm btn-soft" onclick="BivecCopy(document.getElementById('spssSnip').textContent,this)">Copiar</button><a class="btn btn-sm btn-ghost" href="/test-burnout-cbi/archivos/CBI19_Calificador_SPSS.sps" download>Descargar .sps</a></div></div>
@@ -379,7 +379,6 @@ COMPUTE CBI_CB = RND(MEAN.3(cb1_100, cb2_100, cb3_100, cb4_100, cb5_100, cb6_100
 COMPUTE CBI_alerta_PB75 = (CBI_PB >= 75).
 EXECUTE.</pre>
 </div>
-</div></details>
 
 <h2>Código determinista en R y Python</h2>
 <div class="grid-2">
@@ -396,8 +395,7 @@ EXECUTE.</pre>
 </div>
 
 <section>
-<details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Guías y herramientas del ecosistema Burnout CBI-19</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
-
+<h2>Guías y herramientas del ecosistema Burnout CBI-19</h2>
   <div class="cluster-grid">
     <a class="cluster-card" href="/test-burnout-cbi/">
       <strong>Aplicar Test de Burnout online gratis →</strong>
@@ -428,8 +426,6 @@ EXECUTE.</pre>
       <span>Cruza Burnout CBI-19 con Ansiedad (GAD-7) o Big Five en Spearman, Alfa/Omega o RCI.</span>
     </a>
   </div>
-
-</div></details>
 </section>
 <div style="margin:1.75rem 0 1.25rem;padding:1.05rem 1.2rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3.5px solid #142B47;border-radius:12px;">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.45rem;">

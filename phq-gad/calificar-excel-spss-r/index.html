@@ -411,7 +411,7 @@
     </table>
   </div>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2>
 <p>Asumiendo que la fila 2 contiene <code>phq1..phq9</code> en <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3), copia cada fórmula limpia sin comentarios directamente en la celda indicada:</p>
   <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
@@ -430,9 +430,8 @@
   <div class="copy-row">
     <a class="btn" href="/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" download>Descargar Plantilla Excel Automatizada (.xlsx) ↓</a>
   </div>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2>
 <p>Pega este bloque en una ventana de sintaxis de IBM SPSS Statistics (o PSPP). Si tus ítems vienen en 1–4, descomenta las primeras dos líneas.</p>
   <pre id="codeSpss" tabindex="0"><code>* ======================================================================
 * SINTAXIS SPSS: PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (BIVEC Open Lab v1.0)
@@ -465,9 +464,8 @@ EXECUTE.</code></pre>
     <button type="button" class="btn" onclick="copyPre('codeSpss', this)">Copiar sintaxis SPSS</button>
     <a class="btn btn-soft" href="/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps" download>Descargar archivo .sps ↓</a>
   </div>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">4. Script reproducible en R (tidyverse / base R)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>4. Script reproducible en R (tidyverse / base R)</h2>
 <pre id="codeR" tabindex="0"><code># Calificación PHQ-9, GAD-7 y PHQ-ADS en R (BIVEC Open Lab)
 phq_cols &lt;- paste0("phq", 1:9)
 gad_cols &lt;- paste0("gad", 1:7)
@@ -483,9 +481,8 @@ df$phqads_tot &lt;- df$phq9_total + df$gad7_total</code></pre>
     <button type="button" class="btn" onclick="copyPre('codeR', this)">Copiar código R</button>
     <a class="btn btn-soft" href="/test-phq-gad-es/archivos/score_phq_gad.R" download>Descargar script .R ↓</a>
   </div>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">5. Formato de informe psicológico clínico (PHQ-9 y GAD-7) listo para copiar</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>5. Formato de informe psicológico clínico (PHQ-9 y GAD-7) listo para copiar</h2>
 <p>Modelo estructurado en español para expediente clínico, consulta ambulatoria o devolución escrita. Sustituye los campos entre corchetes y recuerda conservar la aclaración ética de cribado:</p>
   <div id="tplInforme" class="tpl-box">INFORME BREVE DE CRIBADO SINTOMÁTICO (PHQ-9 Y GAD-7)
 
@@ -517,9 +514,8 @@ Firma y registro profesional: ___________________________</div>
     <button type="button" class="btn" onclick="copyPre('tplInforme', this)">Copiar formato de informe</button>
     <a class="btn btn-soft" href="/herramientas/calculadora-rci-cambio-clinico/">Calcular evolución T1→T2 (RCI) →</a>
   </div>
-</div></details>
 
-  <details class="bvc-sec-acc"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">6. Cómo citar PHQ-9 y GAD-7 en normas APA 7</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Ver ▾</span></summary><div class="bvc-sec-acc-body">
+  <h2>6. Cómo citar PHQ-9 y GAD-7 en normas APA 7</h2>
 <div id="tplApa" class="tpl-box" style="border-left-color:var(--brand);">Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x
 
 Spitzer, R. L., Kroenke, K., Williams, J. B. W., &amp; Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092
@@ -528,7 +524,6 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
   <div class="copy-row">
     <button type="button" class="btn btn-soft" onclick="copyPre('tplApa', this)">Copiar referencias APA 7</button>
   </div>
-</div></details>
 
   <section class="bridge">
     <h3>¿Prefieres que el informe PDF A4 y el Excel limpio salgan automáticamente en 1 clic?</h3>
