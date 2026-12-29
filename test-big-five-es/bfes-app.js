@@ -1710,13 +1710,13 @@ function renderReport(useStd, opts = {}) {
 <button type="button" class="btn btn-primary-act" onclick="abrirInformeEditable()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Ver informe</span></button>
 <details class="inf-mas"><summary class="btn btn-ghost">Más opciones</summary><div><button type="button" class="btn btn-ghost" onclick="downloadPDF(false)">Hoja técnica (PDF)</button><button type="button" class="btn btn-ghost" onclick="downloadPDF('share')">Compartir PDF</button><button type="button" class="btn btn-ghost" onclick="downloadExcel()">Excel (.xlsx)</button>${(!STUDY_CODE && !viewingFromPanel) ? `<button type="button" class="btn btn-ghost btn-card-share" onclick="shareVisualCard(this)">Compartir tarjeta</button>` : ""}</div></details>
 </div>
-<p class="inf-pista no-print">Ahí lo lees completo, lo editas y lo descargas en PDF o Word.</p>
+<p class="inf-pista no-print">El PDF es gratis. Si quieres, lo editas con tu marca.</p>
       ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
       <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres aplicar también <strong>otro instrumento</strong> (Vocacional, PHQ/GAD o Burnout) a esta persona?</span>
+        <span style="font-size:0.78rem;color:var(--muted);"><strong>¿Otro test para esta persona?</strong> Crea un segundo enlace; los dos informes quedan juntos en tu panel.</span>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar otro test (Gratis)</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">Agregar otro test, gratis</button>
         </div>
       </div>` : ""}
     </div>
@@ -2474,7 +2474,7 @@ function returnToGroupPanel() {
   }
 }
 
-function openStudyPaywall(trigger) {
+function openStudyPaywall(trigger, esGrupo) {
   if (!window.BivecPaywall || typeof window.BivecPaywall.open !== "function") {
     showToast("Cargando opciones de ampliación...", true);
     return;
@@ -2488,6 +2488,7 @@ function openStudyPaywall(trigger) {
   if (!tok) { try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {} }
   window.BivecPaywall.open({
     trigger: trigger || "study_zip",
+    esGrupo: Boolean(esGrupo),
     studyCode: PANEL_CODE || st.code || "",
     studyTitle: st.title || "",
     totalN: Number(k.total_n || 0),
@@ -2824,8 +2825,45 @@ function abrirInformeEditable() {
   if (!lastReportData || !window.BivecInforme) return;
   const d = lastReportData, st = (_panelLastData && _panelLastData.study) || {};
   window.BivecInforme.abrir(window.BivecInforme.modelos.bf({ res: d.res, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, dur: d.dur, ambito: d.scope, edad: d.ageYr, sexo: d.sexCode, pais: st.jurisdiction }), {
-    pro: () => isPanelPro(), alPagar: () => openStudyPaywall("report_logo"), aviso: (t, mal) => showToast(t, mal)
+    directo: 1, pro: () => isPanelPro(), alPagar: () => openStudyPaywall("report_edit"), aviso: (t, mal) => showToast(t, mal)
   });
+}
+
+/** Informe del grupo: PDF gratis a la vista y versión editable, con la misma ventana del informe individual. */
+async function abrirInformeGrupo(btn) {
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Preparando informe..."; }
+  try {
+    if (!window.BivecInforme || !window.BivecInforme.modelos.grupoBf) throw new Error("No se pudo cargar el informe. Recarga la página.");
+    const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, { headers: { "Authorization": `Bearer ${PANEL_KEY}` } });
+    const x = await r.json().catch(() => ({}));
+    if (!r.ok || !x.ok) throw new Error(x.error || "No se pudo cargar el grupo.");
+    const rows = x.rows || [];
+    if (!rows.length) { showToast("Aún no hay respuestas para el informe.", true); return; }
+    const val = rows.filter(q => q.normative_tier !== "quarantine"), pool = val.length ? val : rows, n = pool.length;
+    const media = v => v.reduce((a, b) => a + b, 0) / v.length;
+    const desv = v => { const m = media(v); return v.length > 1 ? Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1)) : 0; };
+    const items = pool.filter(q => /^[1-5]{120}$/.test(String(q.responses_120 || ""))).map(q => [...q.responses_120].map((ch, i) => NEG_ITEMS.has(i + 1) ? 6 - Number(ch) : Number(ch)));
+    const conAlfa = items.length >= 30;
+    const alfa = its => { const k = its.length, vt = desv(items.map(p => its.reduce((s, i) => s + p[i - 1], 0))) ** 2; return vt > 0 ? k / (k - 1) * (1 - its.reduce((s, i) => s + desv(items.map(p => p[i - 1])) ** 2, 0) / vt) : null; };
+    const dom = DOMAINS.map(d => {
+      const v = pool.map(q => { const t = Number(q[`t_${d.code.toLowerCase()}`]); return (Number.isFinite(t) ? t : 500) / 10; }), pc = f => v.filter(f).length / n * 100;
+      return { c: d.code, n: d.name, izq: d.poleLo, der: d.poleHi, m: media(v), de: desv(v), min: Math.min(...v), max: Math.max(...v), lo: pc(t => t < 44.8), mid: pc(t => t >= 44.8 && t <= 55.2), hi: pc(t => t > 55.2), a: conAlfa ? alfa(d.facets.flatMap(f => f.items)) : null };
+    });
+    let fac = [];
+    if (items.length >= 3) fac = DOMAINS.flatMap(d => d.facets.map(f => [f.n, media(items.map(p => 50 + 10 * ((f.items.reduce((s, i) => s + p[i - 1], 0) - f.m) / f.sd)))])).sort((a, b) => b[1] - a[1]);
+    const st = x.study || {}, ws = x.workspace_defaults || (_panelLastData && _panelLastData.workspace_defaults) || {}, f = t => new Date(t * 1000).toLocaleDateString("es-EC"), ts = rows.map(q => Number(q.created_at)).filter(Boolean).sort((a, b) => a - b);
+    const sx = [["Mujeres", "F"], ["Hombres", "M"]].map(([l, c]) => [l, rows.filter(q => q.sex_code === c).length]).filter(q => q[1] >= 5).map(([l, c]) => [l, String(c), (c / rows.length * 100).toFixed(1).replace(".", ",") + " %"]);
+    const ed = rows.map(q => Number(q.age_yr)).filter(a => a >= 10 && a <= 100), au = (_panelLastData && _panelLastData.consent_audit) || {};
+    const ambitos = { investigacion: "Académico / Investigación", tesis: "Académico / Investigación", clinica: "Clínico", organizaciones: "Organizacional", org: "Organizacional", rrhh: "Organizacional", educacion: "Educativo", docencia: "Educativo", educativo: "Educativo" };
+    window.BivecInforme.abrir(window.BivecInforme.modelos.grupoBf({
+      titulo: st.title, codigo: st.code || PANEL_CODE, centro: st.institution || ws.clinic || "", evaluador: st.report_evaluator || ws.evaluator || "", ambito: ambitos[st.purpose] || "", pais: st.jurisdiction,
+      desde: ts.length ? f(ts[0]) : "", hasta: ts.length ? f(ts[ts.length - 1]) : "", est: { total: rows.length, validas: val.length, usa: n }, dom, alfa: conAlfa, altas: fac.slice(0, 5), bajas: fac.slice(-5).reverse(), sexo: sx,
+      consent: au.consented_n != null ? Number(au.consented_n) : null,
+      edad: ed.length >= 5 ? `Edad: promedio ${media(ed).toFixed(1).replace(".", ",")} años (DE ${desv(ed).toFixed(1).replace(".", ",")}), entre ${Math.min(...ed)} y ${Math.max(...ed)}, con ${ed.length} personas que la indicaron.` : ""
+    }), { directo: 1, pro: () => isPanelPro(), alPagar: () => openStudyPaywall("report_edit", true), aviso: (t, mal) => showToast(t, mal) });
+  } catch (e) { showToast(e.message || "No se pudo abrir el informe del grupo.", true); }
+  finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
 }
 
 async function downloadPDF(previewOnly) {
@@ -3515,7 +3553,7 @@ async function loadEvaluatorPanel(opts) {
       el.innerHTML = renderPanelSkeleton();
     } else {
       const bl = document.getElementById("bootLoader");
-      if (bl) { bl.textContent = "Cargando evaluación..."; bl.style.display = "block"; }
+      if (bl) { bl.style.cssText = "display:block;padding:1rem 0;text-align:left"; bl.innerHTML = '<p role="status" style="text-align:center;margin:0 0 1rem;font-size:1rem">Abriendo el informe…</p>' + renderPanelSkeleton(); }
     }
   }
   const wasInReport = document.getElementById("view-report")?.style.display === "block";
@@ -3608,8 +3646,7 @@ async function loadEvaluatorPanel(opts) {
     if (isIndividual) {
       if (k.total_n > 0 && firstProtoId && !window._indAutoOpened && !opts.silent) {
         window._indAutoOpened = true;
-        await openParticipantReport(firstProtoId, { textContent: "", disabled: false });
-        return;
+        if (await openParticipantReport(firstProtoId, { textContent: "", disabled: false })) return;
       }
       const indBat = data.battery || null;
       const indPartnerCode = indBat ? (indBat.partner_code || indBat.partner_study_code || "") : "";
@@ -3646,7 +3683,7 @@ async function loadEvaluatorPanel(opts) {
           ${!indPartnerCode ? `
           <div style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;width:100%;">
             <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>otro instrumento</strong> (Vocacional, PHQ/GAD o Burnout) a esta persona?</span>
-            <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar otro test (Gratis)</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachPhqToIndividualBf(this)">Agregar otro test, gratis</button>
           </div>` : ""}
         </div>
         <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
@@ -3662,8 +3699,7 @@ async function loadEvaluatorPanel(opts) {
 
     if (URL_PROTO && !window._urlProtoOpened && data.recent.some(r => Number(r.id) === URL_PROTO)) {
       window._urlProtoOpened = true;
-      await openParticipantReport(URL_PROTO, { textContent: "", disabled: false });
-      return;
+      if (await openParticipantReport(URL_PROTO, { textContent: "", disabled: false })) return;
     }
 
     // VISTA GRUPAL MINIMALISTA ESTILO GOOGLE FORMS
@@ -3799,7 +3835,7 @@ async function loadEvaluatorPanel(opts) {
         </div>
         <div class="panel-actions ${k.total_n > 0 ? "grp-bar" : "pair-equal"}">
           ${k.total_n > 0
-            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen del grupo (PDF)</span></button>
+            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="abrirInformeGrupo(this)">${gPdfSvg}<span>Ver informe del grupo</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel del grupo</span></button>
                <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel del grupo" aria-label="Compartir Excel del grupo" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
@@ -3844,7 +3880,8 @@ async function loadEvaluatorPanel(opts) {
       <div id="panelTabSummary" style="display:${_panelMainTab === "summary" ? "block" : "none"};">
         ${k.total_n > 0 ? `<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>${k.total_n}</strong> completaron</span><span>·</span><span><strong>${k.valid_n}</strong> válidas (${validPct} %)</span></div>` : ""}
         ${snapHtml}
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
+        <p style="margin:1rem 0 0;font-size:0.92rem;color:var(--muted);">Anexos gratis para tu tesis o tu informe</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;">
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
           <button type="button" class="btn btn-soft btn-sm" ${k.total_n === 0 ? `disabled style="opacity:0.5;cursor:not-allowed;" title="Disponible al recibir la primera respuesta"` : `onclick="openPanelVerificationAnexo()"`}>Certificado de aplicación</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
@@ -3862,6 +3899,7 @@ async function loadEvaluatorPanel(opts) {
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
               ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupPDF(this, 'preview')">Hoja técnica (PDF)</button>
               ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}` : ""}
             </div>
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal, el Anexo verificable con QR y el Excel incluyen constancia de consentimiento informado (${esc(data.consent_audit?.legal_framework || "Marco ético internacional")}) y cero nombres ni documentos de identidad en servidor.</div>
@@ -3920,7 +3958,7 @@ async function loadEvaluatorPanel(opts) {
   } catch (e) {
     if (!opts.silent) {
       show("view-panel");
-      el.innerHTML = `<p style="color:#991b1b;">${esc(e.message || "Error al cargar el panel.")}</p><a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
+      el.innerHTML = `<h2 class="rep-h1">No se pudo abrir la evaluación</h2><p>${esc(e.message || "Revisa tu conexión e inténtalo de nuevo.")}</p><button type="button" class="btn btn-sm" onclick="loadEvaluatorPanel()">Reintentar</button> <a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
     }
   }
 }
@@ -4762,8 +4800,10 @@ async function openParticipantReport(protoId, btn) {
     const protoFecha = p.created_at ? new Date(p.created_at * 1000).toLocaleDateString("es-EC") : new Date().toLocaleDateString("es-EC");
     viewingFromPanel = true;
     renderReport(false, { fecha: protoFecha, ageYr: p.age_yr ?? null, sexCode: p.sex_code || "N", skipSubmit: true });
+    return true;
   } catch (e) {
     showToast(e.message || "Error al abrir el informe individual.", true);
+    return false;
   } finally {
     if (btn) {
       btn.disabled = false;

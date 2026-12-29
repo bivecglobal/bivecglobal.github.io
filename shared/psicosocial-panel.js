@@ -1107,9 +1107,10 @@
       var pEnt = (state.exp && state.exp.psico_entitlements) || null;
       var totalCount = (state.exp && state.exp.exported_n) || items.length;
       var maxRows = st.max_export_rows || ent.max_rows || 200;
-      var freeCap = pEnt ? pEnt.free_cap : (suite === "mdt58" ? 9 : 15);
+      // Gratis solo hasta 9 personas, igual en Ecuador y en México. El servidor aún dice 15 para México: manda el menor.
+      var freeCap = Math.min(9, (pEnt && Number(pEnt.free_cap)) || 9), pagado = !!(ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro");
       var isG1 = urls.instId === "nom035-g1-mx-1.0";
-      var isUnlocked = isG1 || (pEnt ? pEnt.unlocked : (totalCount <= freeCap || ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro"));
+      var isUnlocked = isG1 || pagado || (totalCount <= freeCap && (pEnt ? pEnt.unlocked : true));
       var serverLocked = !!(pEnt && pEnt.locked_server);
       var pPriv = (state.exp && state.exp.psico_privacy) || (state.summary && state.summary.psico_privacy) || null;
       var serverGlobalSuppressed = !!(pPriv && pPriv.global_suppressed && !isG1 && totalCount > 0 && items.length === 0);

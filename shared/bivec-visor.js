@@ -106,5 +106,13 @@
     return a.promesa;
   }
   function imagen(cv, titulo) { var a = abre(titulo || "Vista previa", ""), i = new Image(); i.alt = titulo || ""; i.onload = function () { if (!a.vivo) return; var h = a.el.querySelector(".bvz-h"); h.innerHTML = ""; h.appendChild(i); if (a.base < 500) zoom(0, 1.75), a.el.querySelector(".bvz-c").scrollTo(0, 0); }; i.src = cv.toDataURL ? cv.toDataURL("image/png") : cv; return a.promesa; }
-  w.BivecVisor = { pdf: pdf, imagen: imagen, abierto: function () { return !!act || !!ign; } };
+  /** Dibuja el PDF dentro de un contenedor propio, con su lupa. Devuelve cuántas páginas tiene. */
+  async function enLinea(blob, caja) {
+    var L = await pdfjs(), doc = await L.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise, z = 1, hoja = d.createElement("div"), base = Math.min(860, caja.clientWidth);
+    hoja.className = "bvz-en"; hoja.style.cssText = "display:grid;gap:14px;margin:0 auto;width:" + base + "px"; var P = [];
+    for (var i = 1; i <= doc.numPages; i++) { var pg = await doc.getPage(i), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: Math.min(2400, base * Math.max(2, w.devicePixelRatio || 1)) / v0.width }), cv = d.createElement("canvas"); cv.width = Math.round(v.width); cv.height = Math.round(v.height); cv.style.cssText = "display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0f172a26"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Página " + i + " de " + doc.numPages); await pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise; P.push(cv); }
+    if (!caja.isConnected) return 0; caja.innerHTML = ""; P.forEach(function (c) { hoja.appendChild(c); }); caja.appendChild(hoja);
+    caja.zoom = function (s) { z = Math.max(1, Math.min(3, z + s * .5)); hoja.style.width = Math.round(base * z) + "px"; return z; }; return doc.numPages;
+  }
+  w.BivecVisor = { enLinea: enLinea, pdf: pdf, imagen: imagen, abierto: function () { return !!act || !!ign; } };
 })(window, document);

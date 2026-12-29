@@ -372,7 +372,7 @@ for (const t of PT_TESTS) {
   </section>`;
   const scripts = `
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
-  <script src="/shared/bivec-paywall.js?v=20261229v366" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261229v374" defer></script>
   <script src="/shared/bivec-informe.js?v=${V}" defer></script>
   <script src="/shared/bivec-testes-pt-data.js?v=${V}" defer></script>
   <script src="/shared/bivec-testes-pt.js?v=${V}" defer></script>

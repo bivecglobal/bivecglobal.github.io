@@ -36,6 +36,7 @@
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
       .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#0F172A;margin:0 0 .25rem;}
       .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;background:#EEF3F8;padding:3px;border-radius:12px;margin:0 0 .75rem;}
+      .bpw-tabs.tres{grid-template-columns:repeat(3,minmax(0,1fr));}
       .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:9px;min-height:38px;padding:.34rem .5rem;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
       .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
       .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
@@ -130,7 +131,28 @@
     return getSessionToken();
   }
 
+  // PRECIOS: el único lugar donde se cambian (USD). Al cambiarlos aquí cambian la ventana de pago y los textos de las
+  // páginas que la usan. Lo que se cobra de verdad lo decide el precio creado en Paddle: hay que cambiar los dos.
+  const PRECIOS = { informe: 3, grupo: 29, anual: 149 };
+  const _BASE = { grupo: 29, anual: 149 };
+  function ponPrecios(raiz) {
+    if (!raiz || (PRECIOS.grupo === _BASE.grupo && PRECIOS.anual === _BASE.anual)) return;
+    const w = document.createTreeWalker(raiz, 4); let n;
+    while ((n = w.nextNode())) { const t = n.nodeValue; if (t.indexOf("$") < 0 && t.indexOf("29") < 0) continue; const r = t.replace(/\$(149|29)(?!\d|[.,]\d)/g, (_, x) => "$" + (x === "29" ? PRECIOS.grupo : PRECIOS.anual)); if (r !== t) n.nodeValue = r; }
+  }
+  global.BivecPrecios = PRECIOS;
+
   function planSpec(planKey) {
+    if (planKey === "report_pass") {
+      const g = Boolean((_ctx || {}).esGrupo);
+      return {
+        badge: "Un informe · Pago único",
+        title: g ? "Descargar este informe grupal con tu marca" : "Descargar este informe con tu marca",
+        price: `$${PRECIOS.informe} USD`, term: "pago único · solo este informe",
+        cta: `Desbloquear este informe ($${PRECIOS.informe} USD)`,
+        bullets: ["Word (.docx) editable y PDF, sin marca BIVEC", "Con tu logo, tu firma y los textos que ya escribiste", "El PDF con marca BIVEC y el Excel siguen siendo gratis"]
+      };
+    }
     const c = _ctx || {};
     const totalN = Number(c.totalN || 0);
     if (planKey === "study_pass") {
@@ -792,7 +814,8 @@
     } catch (e) {}
   }
 
-  function render() {
+  function render() { pinta(); ponPrecios(document.getElementById("bivecPaywallCard")); }
+  function pinta() {
     if (!_ctx) return;
     const card = document.getElementById("bivecPaywallCard");
     if (!card) return;
@@ -860,7 +883,7 @@
 
     if (_ctx.view === "proforma_form") {
       const specP = planSpec(_ctx.activePlan);
-      const defaultPrice = _ctx.activePlan === "pro_annual" ? "149" : "29";
+      const defaultPrice = String(_ctx.activePlan === "pro_annual" ? PRECIOS.anual : _ctx.activePlan === "report_pass" ? PRECIOS.informe : PRECIOS.grupo);
       _ctx._profPrice = defaultPrice;
       _ctx._profDesc = _ctx.activePlan === "pro_annual"
         ? (pwT.proTab + " (" + pwT.proSub + ")")
@@ -896,7 +919,7 @@
     }
 
     if (_ctx.view === "request_form") {
-      const targetTxt = _ctx.activePlan === "study_pass"
+      const targetTxt = _ctx.activePlan === "report_pass" ? `Este informe ($${PRECIOS.informe} USD)` : _ctx.activePlan === "study_pass"
         ? `${pwT.passTab} (${pwT.passSub})`
         : `${pwT.proTab} (${pwT.proSub})`;
       card.innerHTML = `
@@ -999,7 +1022,8 @@
       : "";
 
     const planTabsHtml = _ctx.lockPlan ? "" : `
-      <div class="bpw-tabs" role="tablist" aria-label="${esc(pwT.choosePlan)}">
+      <div class="bpw-tabs${_ctx.trigger === "report_edit" ? " tres" : ""}" role="tablist" aria-label="${esc(pwT.choosePlan)}">
+        ${_ctx.trigger === "report_edit" ? `<button type="button" role="tab" aria-selected="${_ctx.activePlan === "report_pass"}" class="bpw-tab ${_ctx.activePlan === "report_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('report_pass')"><span>Este informe</span><small>$${PRECIOS.informe} USD</small></button>` : ""}
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
           <span>${esc(pwT.passTab)}</span><small>${esc(pwT.passSub)}</small>
         </button>
@@ -1012,7 +1036,7 @@
       ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${esc(spec.switchTo)}')">${esc(spec.switchLabel)}</button></div>`
       : "";
 
-    const trustLine = _ctx.activePlan === "study_pass" ? pwT.trustPass : pwT.trustPro;
+    const trustLine = _ctx.activePlan !== "pro_annual" ? pwT.trustPass : pwT.trustPro;
 
     card.innerHTML = `
       <div class="bpw-top">
@@ -1055,7 +1079,7 @@
 
     try {
       const cfg = await getBillingConfig(false);
-      if (!cfg?.enabled) {
+      if (!cfg?.enabled || (_ctx.activePlan === "report_pass" && !(cfg.prices && cfg.prices.report_pass))) {
         _ctx.busy = false;
         _ctx.view = "request_form";
         render();
@@ -1063,7 +1087,7 @@
       }
 
       // If Pro Anual or Workspace study credit / local PRL suite is chosen without a logged-in account, authenticate in-place first
-      const needsSession = _ctx.activePlan === "pro_annual" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
+      const needsSession = _ctx.activePlan !== "study_pass" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
       if (needsSession && !getSessionToken()) {
         _ctx.busy = false;
         _ctx.authMode = _ctx.authMode || "register";
@@ -1286,16 +1310,16 @@
           org_type: "clinica",
           contact_name: org,
           contact_email: email,
-          plan_tier: _ctx.activePlan === "study_pass" ? "evento_pro" : "institucional",
-          estimated_n: _ctx.activePlan === "study_pass" ? 500 : 2000,
+          plan_tier: _ctx.activePlan !== "pro_annual" ? "evento_pro" : "institucional",
+          estimated_n: _ctx.activePlan === "report_pass" ? 1 : _ctx.activePlan === "study_pass" ? 500 : 2000,
           study_code: _ctx.studyCode || undefined,
-          notes: `Solicitud inline desde ${_ctx.trigger || "app"}`
+          notes: (_ctx.activePlan === "report_pass" ? `INFORME EDITABLE $${PRECIOS.informe}: ` : "") + `Solicitud inline desde ${_ctx.trigger || "app"}`
         })
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "No se pudo enviar la solicitud.");
       _ctx.busy = false;
-      _ctx.requestCode = d.request_code || (_ctx.activePlan === "study_pass" ? "BIVEC-PASE" : "BIVEC-PRO");
+      _ctx.requestCode = d.request_code || (_ctx.activePlan === "pro_annual" ? "BIVEC-PRO" : _ctx.activePlan === "report_pass" ? "BIVEC-INF" : "BIVEC-PASE");
       _ctx.view = "request_sent";
       render();
     } catch (err) {
@@ -1537,7 +1561,7 @@
   async function _submitProformaPdf(priceArg, descArg) {
     if (!_ctx || _ctx.busy) return;
     const t = getPwT();
-    const price = priceArg || _ctx._profPrice || (_ctx.activePlan === "pro_annual" ? "149" : "29");
+    const price = priceArg || _ctx._profPrice || (String(_ctx.activePlan === "pro_annual" ? PRECIOS.anual : _ctx.activePlan === "report_pass" ? PRECIOS.informe : PRECIOS.grupo));
     const desc = descArg || _ctx._profDesc || (t.passTab + " (" + t.passSub + ")");
     const org = (document.getElementById("bpwProfOrg")?.value || "").trim() || t.pdfDefOrg;
     const tax = (document.getElementById("bpwProfTax")?.value || "").trim() || t.pdfDefTax;
@@ -1602,7 +1626,7 @@
 
   function _switchPlan(nextPlan) {
     if (!_ctx) return;
-    _ctx.activePlan = nextPlan === "pro_annual" ? "pro_annual" : "study_pass";
+    _ctx.activePlan = nextPlan === "pro_annual" || nextPlan === "report_pass" ? nextPlan : "study_pass";
     _ctx.error = "";
     render();
   }
@@ -1628,12 +1652,13 @@
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
       "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "studio_manuscript_pass"
     ]);
-    const defaultPlan = (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
+    const defaultPlan = trigger === "report_edit" ? "report_pass" : (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
       : (studyTriggers.has(trigger) ? "study_pass" : "pro_annual");
 
     _ctx = {
       trigger,
+      esGrupo: Boolean(o.esGrupo),
       defaultPlan,
       lockPlan: Boolean(o.lockPlan),
       fromCheckoutReturn: Boolean(o.fromCheckoutReturn),
@@ -1770,6 +1795,11 @@
     } else {
       setTimeout(checkReturnFromCheckout, 150);
     }
+  }
+
+  if (PRECIOS.grupo !== _BASE.grupo || PRECIOS.anual !== _BASE.anual) {
+    const todo = () => { ponPrecios(document.body); new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => ponPrecios(n.nodeType === 1 ? n : n.parentNode)))).observe(document.body, { childList: true, subtree: true }); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", todo); else todo();
   }
 
   global.BivecPaywall = {

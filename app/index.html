@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261229v366" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261229v374" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -44,6 +44,11 @@
     body.has-sess #authView { display:none !important; }
     body.has-sess #appShell { display:grid; }
 
+    .evq { display:grid; gap:.75rem; } .evq p { margin:0; color:var(--muted); font-size:.95rem; }
+    .ev-pag { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin:.9rem 0 0; font-size:.95rem; color:#334155; }
+    .ev-pag nav { display:flex; gap:.4rem; } .ev-pag button { min-width:44px; min-height:44px; padding:0 .8rem; border:1px solid var(--line); border-radius:10px; background:#fff; color:#142B47; font:600 .95rem/1 inherit; font-family:inherit; cursor:pointer; }
+    .ev-pag button[aria-current] { background:#142B47; color:#fff; border-color:#142B47; } .ev-pag button:disabled { opacity:.4; cursor:default; }
+    .ev-av { display:grid; gap:.2rem; justify-items:start; }
     /* AUTH SCREEN */
     .auth-shell { min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:var(--bg); }
     .auth-card { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:2rem 1.75rem; box-shadow:0 8px 30px rgba(15,23,42,0.06); }
@@ -596,7 +601,7 @@
           <a href="../" target="_blank" rel="noopener noreferrer" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         </div>
       </div>
-      <div id="mainArea"></div>
+      <div id="mainArea"><div class="evq" role="status" aria-label="Cargando tus evaluaciones"><p>Cargando tus evaluaciones…</p><div class="skel" style="height:30px;width:55%"></div><div class="skel" style="height:44px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div></div></div>
     </main>
   </div>
 </div>
@@ -1094,6 +1099,8 @@ let state = null;
 let currentView = "inicio";
 let currentProjectId = null;
 let searchRaw = "";
+let evPag = 1, evPagFiltro = "";
+function irEvPag(n) { evPag = n; renderEvalRows(); const t = document.querySelector(".filter-bar"); if (t) window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 76), behavior: "instant" }); }
 let statusFilter = "all";
 let instFilter = "all";
 let sortBy = "recent";
@@ -1796,6 +1803,7 @@ async function loadMe(opts = {}) {
         renderMain();
       } else {
         document.getElementById("mainArea").innerHTML = `
+          <p role="status" style="margin:0 0 .8rem;color:var(--muted);font-size:.95rem;">Cargando tus evaluaciones…</p>
           <div class="skel" style="width:170px;height:26px;margin-bottom:0.55rem;"></div>
           <div class="skel" style="width:130px;height:14px;margin-bottom:1.1rem;"></div>
           <div style="display:flex;flex-direction:column;gap:0.75rem;">
@@ -2472,11 +2480,12 @@ function renderMain() {
       </div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Evaluación</th><th>Test</th><th>Respuestas</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <thead><tr><th>Evaluación</th><th>Avance</th><th>Acciones</th></tr></thead>
           <tbody id="evalTbody"></tbody>
         </table>
       </div>
-      <div id="evalMobList" class="mob-eval-list"></div>`;
+      <div id="evalMobList" class="mob-eval-list"></div>
+      <div id="evalPag" class="ev-pag"></div>`;
   }
 
   const sstRenewalHtml = (function buildSstRenewalBanner() {
@@ -2737,8 +2746,19 @@ function renderEvalRows() {
     return (b.last_response_at || b.created_at || 0) - (a.last_response_at || a.created_at || 0);
   });
 
+  // Una página a la vez: siempre se sabe cuántas hay y dónde se está.
+  const pagEl = document.getElementById("evalPag"), porPag = window.innerWidth <= 768 ? 8 : 10, firma = [searchRaw, statusFilter, instFilter, sortBy, currentProjectId].join("|");
+  if (firma !== evPagFiltro) { evPagFiltro = firma; evPag = 1; }
+  const totPag = Math.max(1, Math.ceil(list.length / porPag)), totEv = list.length;
+  evPag = Math.min(Math.max(1, evPag), totPag);
+  if (pagEl) {
+    const de = (evPag - 1) * porPag + 1, ver = (totPag <= 4 ? [1, 2, 3, 4] : [...new Set([1, evPag - 1, evPag, evPag + 1, totPag])]).filter(n => n >= 1 && n <= totPag && (window.innerWidth > 480 || totPag <= 4 || n === evPag));
+    pagEl.innerHTML = totEv ? `<span role="status">${totPag > 1 ? `Evaluaciones <strong>${de} a ${Math.min(totEv, de + porPag - 1)}</strong> de <strong>${totEv}</strong>` : `${totEv} ${totEv === 1 ? "evaluación" : "evaluaciones"}`}</span>${totPag > 1 ? `<nav aria-label="Páginas de evaluaciones"><button type="button" ${evPag === 1 ? "disabled" : ""} onclick="irEvPag(${evPag - 1})">Anterior</button>${ver.map(n => `<button type="button" aria-label="Página ${n}" ${n === evPag ? 'aria-current="page"' : ""} onclick="irEvPag(${n})">${n}</button>`).join("")}<button type="button" ${evPag === totPag ? "disabled" : ""} onclick="irEvPag(${evPag + 1})">Siguiente</button></nav>` : ""}` : "";
+  }
+  list = list.slice((evPag - 1) * porPag, evPag * porPag);
+
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:1.5rem;">No hay evaluaciones que coincidan con este filtro.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:1.5rem;">No hay evaluaciones que coincidan con este filtro.</td></tr>`;
     mobList.innerHTML = `<div class="eval-card" style="text-align:center;color:var(--muted);padding:1.4rem;">No hay evaluaciones que coincidan con este filtro.</div>`;
     return;
   }
@@ -2804,13 +2824,8 @@ function renderEvalRows() {
       }
     }
 
-    const testTagHtml = hasBat
-      ? `<span class="tag">${esc(im.tag)} + ${esc(im2.tag)}</span>`
-      : `<span class="tag">${esc(im.tag)}</span>`;
+    const testTxt = hasBat ? `${esc(im.tag)} + ${esc(im2.tag)}` : esc(im.tag);
 
-    const batteryChipHtml = hasBat
-      ? ` · <span class="tag">2 tests unidos</span>`
-      : "";
 
     const isFollowupOpen = isInd && ((isClin1 && nTot > 0 && s.is_open) || (isClin2 && n2Tot > 0 && s2 && s2.is_open));
     const followNextNum = (isClin1 && nTot > 0 && s.is_open) ? (nTot + 1) : (n2Tot + 1);
@@ -2833,11 +2848,10 @@ function renderEvalRows() {
       ? (nTot > 0
           ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>${hasBat ? (n2Tot > 0 ? `<a class="btn btn-ghost btn-sm" href="${panel2Url}">${esc(im2.tag)} ›</a>` : (part2Url ? `<button type="button" class="btn btn-ghost btn-sm" data-copy-url="${esc(part2Url)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar Parte 2</button>` : "")) : ""}`
           : `<a class="btn btn-soft btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`)
-      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver grupo (2 tests)" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`;
+      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}Ver grupo</a>`;
 
     const mobMetaHtml = [
       hasBat ? `<span class="inst-chip">${esc(im.tag)} + ${esc(im2.tag)}</span>` : `<span class="inst-chip">${esc(im.tag)}</span>`,
-      hasBat ? `<span class="inst-chip">2 tests unidos</span>` : "",
       isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${hasBat ? `${nTot}→${n2Tot}` : `${nTot}`} resp.</strong></span>`,
       timeLabel ? `<span title="${esc(exactTitle)}">${esc(timeLabel)}</span>` : "",
       (!proj && pObj) ? `<span>${esc(pObj.name)}</span>` : ""
@@ -2849,11 +2863,9 @@ function renderEvalRows() {
       <tr>
         <td>
           <a href="${primaryUrl}" style="font-weight:600;color:#0f172a;">${esc(s.title)}</a>
-          <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}${batteryChipHtml}</div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${testTxt} · ${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}</div>
         </td>
-        <td>${testTagHtml}</td>
-        <td>${respCell}</td>
-        <td>${stateTag}</td>
+        <td><div class="ev-av">${stateTag}${isInd && !hasBat && !(isClin1 && nTot >= 2) && !(nTot > 0 && nVal === 0) ? "" : `<span>${respCell}</span>`}</div></td>
         <td>
           <div class="row-actions">
             ${actionsTonal}
@@ -3192,7 +3204,7 @@ function syncEvalInstrument() {
   const capNote = document.getElementById("evGrpCapNote");
   if (capNote) {
     if (fam === "nom035") {
-      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> 1 estudio piloto gratis ($0) · Guía I ATS siempre gratis. <strong>Empresas (16–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta NOM-035 (.zip) por <strong>$29 USD (~$580 MXN)</strong> pago único. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
+      capNote.innerHTML = '<strong>Hasta 9 trabajadores:</strong> 1 estudio piloto gratis ($0) · Guía I ATS siempre gratis. <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta NOM-035 (.zip) por <strong>$29 USD (~$580 MXN)</strong> pago único. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else if (fam === "mdt58") {
       capNote.innerHTML = '<strong>Microempresa (1–9 trab. · MDT-2025-186):</strong> 1 estudio piloto gratis ($0). <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta SUT 2026 (.zip) por <strong>$29 USD</strong> pago único. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else {
@@ -3710,6 +3722,7 @@ function openRowMenu(ev, code) {
     ${followupBtn}
     ${addTestBtn}
     ${optInBtn}
+    <button type="button" class="ctx-item" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this);setTimeout(closeRowMenu, 900)">Copiar enlace del test</button>
     <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
     <button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openConsentAnexoFromSuite(this.dataset.code)">Consentimiento informado (anexo)</button>
     ${verifBtn}
