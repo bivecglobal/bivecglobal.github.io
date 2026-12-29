@@ -53,8 +53,9 @@
     /** Página de Voluntariado: lo que ya hiciste, lo que dejaste a medias y cuánta gente ha ayudado de verdad. */
     async portada() {
       const o = lee(), ya = IDS.filter(id => o.hechos[id]), med = IDS.filter(id => !o.hechos[id] && aMedias(id));
-      const marca = (id, t) => document.querySelectorAll(`a[href^="${H[id].u}"]`).forEach(a => { if (a.closest(".vp-edif")) a.querySelector("span").textContent = t; const c = a.closest(".vp-card"); if (c) { c.querySelector("h3").insertAdjacentHTML("afterend", `<p class="vp-ya">${t}</p>`); if (t === "La dejaste a medias") a.textContent = "Seguir donde me quedé"; } });
-      ya.forEach(id => marca(id, "Ya la hiciste")); med.forEach(id => marca(id, "La dejaste a medias"));
+      const W = { en: ["You've done it", "You left it halfway", "Pick up where I left off"], pt: ["Você já fez", "Você parou no meio", "Continuar de onde parei"], fr: ["Déjà terminée", "Laissée à moitié", "Reprendre où j'en étais"] }[document.documentElement.lang.slice(0, 2)] || ["Ya la hiciste", "La dejaste a medias", "Seguir donde me quedé"];
+      const marca = (id, t) => document.querySelectorAll(`a[href^="${H[id].u}"]`).forEach(a => { if (a.closest(".vp-edif")) a.querySelector("span").textContent = t; const c = a.closest(".vp-card"); if (c) { c.querySelector("h3").insertAdjacentHTML("afterend", `<p class="vp-ya">${t}</p>`); if (t === W[1]) a.textContent = W[2]; } });
+      ya.forEach(id => marca(id, W[0])); med.forEach(id => marca(id, W[1]));
       const l = document.querySelector(".vp-lead"); if (l && ya.length) l.textContent = (ya.length < 4 ? `Llevas ${ya.length} de 4. ` : "Hiciste las cuatro. Gracias, de verdad. ") + fraseInv(await invitados());
       try {
         const d = await (await fetch("/api/ops/mirada/resultados")).json(), r = d.resumen, el = document.getElementById("vpVan"); if (!el) return;
