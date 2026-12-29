@@ -37,8 +37,8 @@
     const T = {}; C.forEach(c => { const o = T[c.id] = T[c.id] || { id: c.id, p: 0, m: 0, r: "" }; o.p += c.p; if (c.p > o.m) { o.m = c.p; o.r = c.r; } });
     return Object.values(T).sort((a, b) => b.p - a.p)[0] || null;
   }
-  const faltan = async () => {
-    try { const c = new AbortController(); setTimeout(() => c.abort(), 1500); const d = await (await fetch("/api/ops/mirada/resultados", { signal: c.signal })).json(); return Object.fromEntries(IDS.map(id => [id, d.programas?.[id]?.faltan])); } catch { return {}; }
+  const programas = async () => {
+    try { const c = new AbortController(); setTimeout(() => c.abort(), 1500); const d = await (await fetch("/api/ops/mirada/resultados", { signal: c.signal })).json(); return d.programas || {}; } catch { return {}; }
   };
   const CSS = `.bvs{background:#1b1547;color:#fff;border-radius:20px;padding:18px 16px;margin:20px 0}.bvs h3{margin:0;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.015em;color:#fff}.bvs-e{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0 16px;padding:9px 9px 13px;background:#120d38;border-top:7px solid #3a2f86;border-radius:9px 9px 0 0}
 .bvs-e a,.bvs-e span{display:block;position:relative;border:3px solid #0a0726;box-shadow:0 5px 0 #3a2f86;line-height:0}.bvs-e img{display:block;width:100%;height:auto;aspect-ratio:9/10;object-fit:cover}.bvs-e a img{filter:brightness(.34) saturate(.55)}.bvs-e a.va{border-color:#ffd08a}.bvs-e a.va img{filter:brightness(.72)}
@@ -70,12 +70,14 @@
     async pinta(el, actual, s, d) {
       if (!el) return; const o = lee();
       o.hechos[actual] = 1; o.perfil = { country: s.country, age: s.age, sex: s.sex, role: s.role, other: s.other || "" }; guarda(o);
-      const n = IDS.filter(id => o.hechos[id]).length, v = elige(actual, d, o.hechos, n < 4 ? await faltan() : {});
+      const n = IDS.filter(id => o.hechos[id]).length, pr = await programas(), v = elige(actual, d, o.hechos, Object.fromEntries(IDS.map(id => [id, pr[id]?.faltan])));
       if (!el.isConnected) return;
       const edif = `<div class="bvs-e">${IDS.map(id => { const i = `<img src="/voluntariado/img/ventana-${H[id].img}.svg?v=3" width="90" height="100" alt="${H[id].t}${o.hechos[id] ? ", hecha" : ""}">`; return o.hechos[id] ? `<span>${i}</span>` : `<a href="${liga(id)}"${v?.id === id ? ' class="va"' : ""}>${i}</a>`; }).join("")}</div>`;
       el.innerHTML = `<div class="bvs"><h3>${n < 4 ? `Encendiste ${n} de 4 ventanas` : "Encendiste las cuatro ventanas"}</h3>${edif}${v
         ? `<div class="bvs-c"><b>${H[v.id].t}</b><p>${v.r}${v.r.includes("minutos") ? "" : ` ${H[v.id].min} minutos.`}</p></div><a class="bvs-b" href="${liga(v.id)}">${H[v.id].b}</a>`
         : `<p>Hiciste todas las historias. Gracias, de verdad. Mira lo que vamos descubriendo con las respuestas de todos.</p><a class="bvs-b" href="/segunda-mirada/resultados/">Ver los resultados</a>`}</div>`;
+      // Cuánta gente la completó: solo desde 10 personas reales. Con menos, el número desanima y no se muestra.
+      if (pr[actual]?.personas >= 10) el.insertAdjacentHTML("afterbegin", `<p style="text-align:center"><strong>${pr[actual].personas} personas</strong> ya completaron esta historia.</p>`);
       const g = await invitados(); if (g && el.isConnected) el.querySelector(".bvs").insertAdjacentHTML("beforeend", `<p>${fraseInv(g)}</p>`);
     },
   };

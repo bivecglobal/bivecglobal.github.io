@@ -221,6 +221,8 @@
       .input-row .btn{width:100%}
     }
     /* Constancia del voluntariado */
+    .cert-arte{margin:0;height:clamp(190px,30vw,300px);overflow:hidden;position:relative;background:#1b1547}.cert-arte[hidden]{display:none}.cert-arte img{display:block;width:100%;height:100%;object-fit:cover}
+    .state-ok .bvc-simple,.state-err .bvc-simple{display:none}
     .es-persona .dos-title{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.35rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
     .es-persona .dos-sub{font-size:1.02rem;line-height:1.6}.es-persona .dos-wm strong{font-weight:600}
     .es-persona .seal-kicker,.es-persona .dos-top-r{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600}
@@ -359,6 +361,7 @@
       <span id="dosTopRight" class="dos-top-r">VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES</span>
     </div>
 
+    <figure id="certArte" class="cert-arte" hidden></figure>
     <div class="dos-body">
       <div class="seal-hero">
         <div class="seal-copy">
@@ -609,7 +612,20 @@
   var LAST_VERIFIED_SEAL = "";
   var LAST_VERIFIED_HASH = "";
 
+  /** Dibujo de la historia que hizo la persona. Sin programa, no se muestra nada. */
+  var ARTE = {
+    mirada: ["noche", "Apoyo en crisis por chat", "60%"], claridad: ["elvira-luz", "Doce casas esperan carta", "78%"],
+    auditoria: ["mascaras", "Seis máscaras", "50%"], lineas: ["faro-luz", "¿Se ve el faro en tu país?", "62%"]
+  };
+  function pintaArte(p) {
+    var f = document.getElementById("certArte"), a = ARTE[p];
+    if (!f) return;
+    f.hidden = !a;
+    f.innerHTML = a ? '<img src="/voluntariado/img/' + a[0] + '.svg" alt="Dibujo de la historia: ' + a[1] + '" width="840" height="720" style="object-position:50% ' + a[2] + '">' : "";
+  }
+
   function setIdleState() {
+    pintaArte();
     var card = document.getElementById("dossierCard");
     card.className = "dossier";
     document.getElementById("dosTopRight").textContent = "VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES";
@@ -632,6 +648,7 @@
   }
 
   function setErrorState(title, detail, codeShown) {
+    pintaArte();
     var card = document.getElementById("dossierCard");
     card.className = "dossier state-err";
     document.getElementById("dosTopRight").textContent = "ALERTA DE INTEGRIDAD";
@@ -653,6 +670,7 @@
   }
 
   function renderVerifiedDossier(rec) {
+    pintaArte(rec.programa);
     var card = document.getElementById("dossierCard");
     card.className = "dossier state-ok" + (rec.persona ? " es-persona" : "");
     document.getElementById("dosTopRight").textContent = rec.modeTag || "VERIFICADO · ECDSA P-256";
@@ -899,7 +917,7 @@
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
           var extraLbl = relN ? "Valoraciones de pertinencia" : "Sugerencias locales", extraVal = String(relN || sugN);
           renderVerifiedDossier({
-            persona: true, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Voluntariado",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración voluntaria",
             headline: sc.name || "Revisión Lingüística Abierta",
@@ -928,7 +946,7 @@
         if (prog === "auditoria") {
           var audN = Number(sc.auditorias || 0);
           renderVerifiedDossier({
-            persona: true, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Voluntariado",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración",
             headline: sc.name || "Auditoría Ciega de Seguridad en IA",
@@ -958,7 +976,7 @@
           // Las constancias emitidas antes del rediseño conservan lo que esa persona hizo de verdad.
           var nuevo = Number(sc.acceso || 0) > 0, lnT = nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis · 22 Países (BIVEC-PSY)" : "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)";
           renderVerifiedDossier({
-            persona: true, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Voluntariado",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración",
             headline: sc.name || (nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis" : "Verificación Local de Líneas de Ayuda"),
@@ -985,7 +1003,7 @@
         }
         var frases = Number(sc.frases || sc.charla || 0);
         renderVerifiedDossier({
-          persona: true, modeTag: "Voluntariado",
+          persona: true, programa: prog, modeTag: "Voluntariado",
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
           kickerText: "Constancia de colaboración",
           headline: sc.name || "Colaboración en Seguridad de IA",
