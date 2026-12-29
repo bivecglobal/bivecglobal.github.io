@@ -473,3 +473,305 @@ body[data-serie][data-bvc-tool] main h1{font-size:clamp(1.55rem,1.2rem + 1.3vw,2
 .bvc-sec-acc{margin:.8rem 0}
 main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!important;border:0!important}
 @media(min-width:901px) and (max-width:959px){html:not([lang^="es"]) .bvc-nav-link,html:not([lang^="es"]) .bvc-nav-trigger{padding-left:.4rem;padding-right:.4rem}html:not([lang^="es"]) .bvc-cmdk-kbd{display:none}}
+
+/* ==========================================================================
+   BIVEC v344 — Mobile-First Ergonomics Across All 158 Pages
+   - Mobile Section Compass bar + bottom sheet (long guides/articles <= 900px)
+   - Auto table wrapper + localized swipe cue ("Desliza ↔")
+   - Horizontal scroll fade masks for filter/tab/module bars
+   - Cleaner calculator mobile PC-tip placement & guide touch targets
+   ========================================================================== */
+.bvc-mob-pc-tip { margin: 1.05rem 0 0 !important; padding: .68rem .88rem !important; }
+.bvc-tbl-scroll { position: relative; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl-wrap, .guide-tbl-wrap, .cmp-wrap, .ml-table-wrap, .ml-tbl-wrap, .ca-tbl-wrap { position: relative; }
+
+@media (max-width: 768px) {
+  .bvc-tbl-can-scroll {
+    box-shadow: inset -14px 0 12px -12px rgba(15, 23, 42, 0.22);
+  }
+  .bvc-tbl-can-scroll::after {
+    content: attr(data-bvc-swipe);
+    position: sticky;
+    float: right;
+    right: 6px;
+    bottom: 6px;
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 6px 4px 0;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(20, 43, 71, 0.9);
+    color: #FFFFFF;
+    font: 600 11px/1.2 Inter, InterFallback, system-ui, sans-serif;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 4;
+  }
+  .bvc-tbl-can-scroll.bvc-tbl-scrolled::after { opacity: 0; }
+  .bvc-tbl-can-scroll.bvc-tbl-at-end { box-shadow: none; }
+}
+
+/* Smooth fade edges on horizontal scrollable strips (eliminates hard mid-word cutoff look) */
+.bvc-hfade-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 30px), transparent 100%);
+}
+.bvc-hfade-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22px, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22px, #000 100%);
+}
+.bvc-hfade-l.bvc-hfade-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22px, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22px, #000 calc(100% - 30px), transparent 100%);
+}
+
+/* Mobile guide polish: swipeable single-row .toc-pills + comfortable touch targets */
+@media (max-width: 720px) {
+  .toc-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 0.42rem !important;
+  }
+  .toc-pills::-webkit-scrollbar { display: none; }
+  .toc-pills a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 38px !important;
+    padding: 0 0.78rem !important;
+    font-size: 0.8rem !important;
+  }
+  .bvc-crumb a, .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 2px 0;
+  }
+  .hero-grid .cta-row + p, .hero-sublinks {
+    line-height: 2.05 !important;
+  }
+  .hero-grid .cta-row + p a, .hero-sublink {
+    display: inline-block;
+    padding: 5px 2px;
+  }
+  .std-bar .std-cell {
+    padding: 0.68rem 0.72rem !important;
+  }
+  .std-bar .std-val {
+    font-size: 0.84rem !important;
+    line-height: 1.28 !important;
+  }
+  .std-bar .std-lbl {
+    font-size: 0.72rem !important;
+    line-height: 1.32 !important;
+  }
+}
+
+/* Mobile Section Compass Bar & Native Bottom Sheet (ONLY <= 900px on long pages) */
+#bvcMobCompass, #bvcMobCompassBg, #bvcMobCompassSheet { display: none; }
+@media (max-width: 900px) {
+  html.bvc-compass-on { scroll-padding-top: 104px; }
+  #bvcMobCompass {
+    display: flex;
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    padding: 0 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    z-index: 54;
+    font-family: Inter, InterFallback, system-ui, sans-serif;
+    color: #0F172A;
+    cursor: pointer;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    width: 100%;
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #bvcMobCompass.is-vis {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #bvcMobCompass .bvc-cp-left {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    min-width: 0;
+    flex: 1;
+  }
+  #bvcMobCompass .bvc-cp-idx {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #0F766E;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  #bvcMobCompass .bvc-cp-lbl {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #bvcMobCompass .bvc-cp-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #142B47;
+  }
+  #bvcMobCompass .bvc-cp-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: #0F766E;
+    transition: width 0.12s linear;
+  }
+  #bvcMobCompassBg {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    background: rgba(15, 23, 42, 0.46);
+  }
+  #bvcMobCompassBg.open { display: block; }
+  #bvcMobCompassSheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 255;
+    max-height: 74dvh;
+    background: #FFFFFF;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.24);
+    flex-direction: column;
+    padding: 0.6rem 0.9rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    font-family: Inter, InterFallback, system-ui, sans-serif;
+    animation: bvcSheetUp 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  #bvcMobCompassSheet.open { display: flex; }
+  .bvc-cp-grip {
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: #CBD5E1;
+    margin: 0 auto 0.55rem;
+    flex-shrink: 0;
+  }
+  .bvc-cp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.25rem 0.6rem;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+  .bvc-cp-head strong { font-size: 0.9rem; font-weight: 700; color: #0F172A; }
+  .bvc-cp-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .bvc-cp-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.45rem 0 0.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bvc-cp-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.55rem 0.72rem;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font: 500 0.88rem/1.32 inherit;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+  }
+  .bvc-cp-item:hover, .bvc-cp-item.is-cur {
+    background: #F0FDFA;
+    color: #0F766E;
+    font-weight: 700;
+  }
+  .bvc-cp-num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .bvc-cp-item.is-cur .bvc-cp-num {
+    background: #0F766E;
+    color: #FFFFFF;
+  }
+  body.quiz-mode #bvcMobCompass { display: none !important; }
+  html[data-theme="dark"] #bvcMobCompass {
+    background: rgba(15, 23, 38, 0.95);
+    border-bottom-color: #24354F;
+    color: #F1F5F9;
+  }
+  html[data-theme="dark"] #bvcMobCompass .bvc-cp-lbl { color: #F1F5F9; }
+  html[data-theme="dark"] #bvcMobCompass .bvc-cp-btn { color: #99F6E4; }
+  html[data-theme="dark"] #bvcMobCompass .bvc-cp-idx { background: rgba(20, 184, 166, 0.16); border-color: rgba(94, 234, 212, 0.35); color: #5EEAD4; }
+  html[data-theme="dark"] #bvcMobCompassSheet { background: #131F33; color: #F1F5F9; }
+  html[data-theme="dark"] .bvc-cp-head { border-bottom-color: #24354F; }
+  html[data-theme="dark"] .bvc-cp-head strong { color: #F1F5F9; }
+  html[data-theme="dark"] .bvc-cp-close { background: #1E2E47; border-color: #33496B; color: #E2E8F0; }
+  html[data-theme="dark"] .bvc-cp-item { color: #CBD5E1; }
+  html[data-theme="dark"] .bvc-cp-item.is-cur { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
+  html[data-theme="dark"] .bvc-cp-num { background: #1E2E47; color: #94A3B8; }
+}
+@media print {
+  #bvcMobCompass, #bvcMobCompassBg, #bvcMobCompassSheet { display: none !important; }
+}
+

@@ -549,8 +549,11 @@
   body.bvc-studio-body main.bvc-st-main, .bvc-st-main { padding: .55rem .65rem 4.8rem !important; }
   .bvc-st-top { flex-wrap: nowrap; justify-content: flex-end; gap: .4rem; margin-bottom: .38rem; }
   .bvc-st-main:not(:has(.st-hub-start)) .bvc-st-trust { display: none; }
-  .bvc-st-trust { font-size: .72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
-  .bvc-st-langs { flex: 0 0 auto; }
+  .bvc-st-trust { font-size: .74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+  .bvc-st-langs { flex: 0 0 auto; gap: .12rem; padding: 2px; }
+  .bvc-st-lang { min-height: 36px; min-width: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 .48rem; font-size: .8rem; }
+  .st-mod-nav { padding-bottom: .36rem; gap: .28rem; }
+  .st-mod-link { min-height: 38px; padding: .34rem .68rem; font-size: .8rem; }
   .bvc-st-hero { margin-bottom: .5rem; }
   body.bvc-studio-body .bvc-st-h1, .bvc-st-h1 { font-size: 1.12rem !important; line-height: 1.18 !important; margin-bottom: .14rem !important; }
   .bvc-st-main:not(:has(.st-hub-start)) .bvc-st-lead { display: none; }
@@ -562,7 +565,7 @@
   #stDatasetSel { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; }
   .st-btn { white-space: normal; text-align: center; height: auto; padding: .38rem .62rem; }
   .st-tabs { gap: .2rem; justify-content: flex-start; margin-bottom: .55rem; }
-  .st-tab { padding: .34rem .54rem; font-size: 0.8rem; flex: 0 0 auto; white-space: nowrap; }
+  .st-tab { padding: .36rem .58rem; min-height: 38px; font-size: 0.8rem; flex: 0 0 auto; white-space: nowrap; }
   .st-takeaway { padding: .46rem .65rem; margin-bottom: .5rem; }
   .st-takeaway-txt { font-size: .8rem; }
   .st-pub-tbl { font-size: 0.78rem; }
@@ -573,11 +576,11 @@
   .st-export-actions .st-btn, .st-dl-dd, .st-dl-dd > summary { width: 100%; }
   .st-cite-mini { width: 100%; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .2rem; flex-wrap: nowrap; }
   .st-cite-mini > span { font-size: .74rem; line-height: 1.3; }
-  #stQuickCiteBtn { font-size: .75rem; padding: .32rem .64rem; white-space: nowrap; flex-shrink: 0; }
+  #stQuickCiteBtn { font-size: .78rem; min-height: 38px; padding: .36rem .72rem; white-space: nowrap; flex-shrink: 0; }
   .st-dl-menu { left: 0; right: 0; min-width: 0; }
   .st-hub-grid { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
   .bvc-st-panel { padding: .66rem .7rem; }
-  .st-zoom-btn { top: 4px; right: 4px; padding: .22rem .42rem; font-size: 0.75rem; }
+  .st-zoom-btn { top: 4px; right: 4px; min-height: 34px; padding: .28rem .56rem; font-size: 0.78rem; }
 }
 
 /* BIVEC Studio v29.2 — Collapsible Tutorial Guide (Calm Workspace, 100% SEO-intact) */
@@ -674,4 +677,9 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
 .st-hub-start p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--st-muted); }
 .st-hub-start a { color: var(--st-ok); font-weight: 600; text-decoration: underline; }
 #stGuideTitle { scroll-margin-top: 90px; }
-@media (max-width: 680px) { .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 0 1 auto; } }
+@media (max-width: 680px) {
+  .bvc-st-main:has(.st-hub-start) { padding-top: .85rem !important; }
+  .bvc-st-main:has(.st-hub-start) .bvc-st-top { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem .6rem; margin-bottom: .85rem; }
+  .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; font-size: .78rem; line-height: 1.38; }
+  .bvc-st-main:has(.st-hub-start) .bvc-st-langs { margin-left: auto; }
+}
