@@ -16,22 +16,22 @@ const PROG = {
   SM: {
     title: "Colaboración en Seguridad de IA (BIVEC-PSY)",
     desc: "Constancia verificada de colaboración voluntaria evaluando casos ficticios de crisis y expresiones locales en español.",
-    img: "https://somosbivec.com/segunda-mirada/og.png"
+    img: "https://somosbivec.com/voluntariado/fin-mirada.png"
   },
   CL: {
     title: "Revisión Lingüística Abierta (BIVEC)",
     desc: "Constancia verificada de revisión lingüística abierta de preguntas psicométricas gratuitas en español.",
-    img: "https://somosbivec.com/claridad/og.png"
+    img: "https://somosbivec.com/voluntariado/fin-claridad.png"
   },
   AI: {
     title: "Auditoría Ciega de Seguridad en IA (BIVEC-PSY)",
     desc: "Constancia verificada de auditoría ciega de respuestas de inteligencia artificial ante escenarios ficticios de crisis.",
-    img: "https://somosbivec.com/auditoria-ia/og.png"
+    img: "https://somosbivec.com/voluntariado/fin-auditoria.png"
   },
   LN: {
     title: "Mapeo Abierto de Acceso y Barreras en Crisis (BIVEC-PSY)",
     desc: "Constancia verificada de aporte abierto sobre conocimiento y barreras de acceso a líneas gratuitas de ayuda en 22 países.",
-    img: "https://somosbivec.com/lineas-ayuda/og.png"
+    img: "https://somosbivec.com/voluntariado/fin-lineas.png"
   }
 };
 

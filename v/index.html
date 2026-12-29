@@ -221,7 +221,7 @@
       .input-row .btn{width:100%}
     }
     /* Constancia del voluntariado */
-    .cert-arte{margin:0;height:clamp(190px,30vw,300px);overflow:hidden;position:relative;background:#1b1547}.cert-arte[hidden]{display:none}.cert-arte img{display:block;width:100%;height:100%;object-fit:cover}
+    .cert-arte{margin:0;overflow:hidden;position:relative;background:#142B47}.cert-arte[hidden]{display:none}.cert-arte img{display:block;width:100%;height:clamp(252px,44vw,480px);object-fit:cover}.cert-fin{display:block;padding:.8rem 1.15rem;color:#fff;font-size:1.02rem;font-weight:600;line-height:1.35;text-wrap:balance}
     .state-ok .bvc-simple,.state-err .bvc-simple{display:none}
     .es-persona .dos-title{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.35rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
     .es-persona .dos-sub{font-size:1.02rem;line-height:1.6}.es-persona .dos-wm strong{font-weight:600}
@@ -631,16 +631,18 @@
   var LAST_VERIFIED_SEAL = "";
   var LAST_VERIFIED_HASH = "";
 
-  /** Dibujo de la historia que hizo la persona. Sin programa, no se muestra nada. */
+  /** El final de la historia que hizo la persona: quien colabora ve el desenlace, no el problema. Sin programa, no se muestra nada. */
   var ARTE = {
-    mirada: ["noche", "Apoyo en crisis por chat", "60%"], claridad: ["elvira-luz", "Doce casas esperan carta", "78%"],
-    auditoria: ["mascaras", "Seis máscaras", "50%"], lineas: ["faro-luz", "¿Se ve el faro en tu país?", "62%"]
+    mirada: ["fin-mirada", "un joven sonríe acompañado junto a su ventana y sus vecinos saludan", "24%", "Amaneció, y ya no está solo."],
+    claridad: ["fin-claridad", "la cartera Elvira celebra con el pueblo, todos con su carta en la mano", "42%", "Las cartas llegaron, y todos las entendieron."],
+    auditoria: ["fin-auditoria", "una persona levanta la máscara en alto junto a un robot que sonríe", "22%", "Cayó la máscara: ya se ve qué hay detrás."],
+    lineas: ["fin-lineas", "los faros están encendidos y una barca llega a puerto", "34%", "Los faros se encendieron, y todos llegaron a puerto."]
   };
   function pintaArte(p) {
     var f = document.getElementById("certArte"), a = ARTE[p];
     if (!f) return;
     f.hidden = !a;
-    f.innerHTML = a ? '<img src="/voluntariado/img/' + a[0] + '.svg" alt="Dibujo de la historia: ' + a[1] + '" width="840" height="720" style="object-position:50% ' + a[2] + '">' : "";
+    f.innerHTML = a ? '<img src="/voluntariado/img/' + a[0] + '.svg" alt="Final de la historia: ' + a[1] + '" width="840" height="720" style="object-position:50% ' + a[2] + '"><span class="cert-fin">' + a[3] + '</span>' : "";
   }
 
   function setIdleState() {

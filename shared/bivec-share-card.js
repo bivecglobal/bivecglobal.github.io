@@ -13,7 +13,7 @@
   };
 
   // Qué parte del dibujo se conserva al recortarlo: 0 arriba, 1 abajo.
-  const FOCO = { mirada: .6, claridad: .8, auditoria: .5, lineas: .5 };
+  const FOCO = { mirada: .3, claridad: .5, auditoria: .22, lineas: .42 };
 
   function rrect(ctx, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
@@ -61,8 +61,8 @@
     ctx.restore();
   }
 
-  // Dibujo de cada historia: el mismo que se ve en Voluntariado y en somosbivec.com/v.
-  const DIBUJO = { mirada: "noche", claridad: "elvira-luz", auditoria: "mascaras", lineas: "faro-luz" };
+  // El final feliz de cada historia: el mismo que se ve en somosbivec.com/v.
+  const DIBUJO = { mirada: "fin-mirada", claridad: "fin-claridad", auditoria: "fin-auditoria", lineas: "fin-lineas" };
   const dibujo = track => new Promise(r => {
     const i = new Image();
     i.onload = () => r(i); i.onerror = () => r(null);
