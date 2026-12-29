@@ -502,6 +502,7 @@
     "@media(min-width:681px){.bva-toast{bottom:24px}}",
     "@media(max-width:680px){.bva-bg{align-items:flex-end;padding:0}.bva-card{max-width:none;border-radius:20px 20px 0 0;border-bottom:0;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%)}.bva-bg.open .bva-card{transform:translateY(0)}.bva-grip{display:block}}",
     "html[data-theme='dark'] .bva-card{background:#131F33;color:#F1F5F9;border-color:#263754}",
+    "html[data-theme='dark'] .bva-gslot{color-scheme:light}",
     "html[data-theme='dark'] .bva-brand h2,html[data-theme='dark'] .bva-uname{color:#F8FAFC}",
     "html[data-theme='dark'] .bva-sub,html[data-theme='dark'] .bva-umail,html[data-theme='dark'] .bva-gst,html[data-theme='dark'] .bva-note,html[data-theme='dark'] .bva-div{color:#94A3B8}",
     "html[data-theme='dark'] .bva-x{background:#1E2E47;border-color:#33496B;color:#E2E8F0}",
