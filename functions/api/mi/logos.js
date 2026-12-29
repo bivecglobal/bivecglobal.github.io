@@ -1,0 +1,46 @@
+/**
+ * BIVEC Open Lab — Mis logos (MIT). Lista privada de logos de cada cuenta, en D1 `bfes-db`.
+ *   GET    /api/mi/logos            -> { ok, logos: [{ id, name, data }] }
+ *   POST   /api/mi/logos {name,data}-> guarda uno (el mismo logo no se repite)
+ *   DELETE /api/mi/logos?id=…       -> borra uno propio
+ * Se borran solos al eliminar la cuenta (ON DELETE CASCADE).
+ */
+const MAX_LOGOS = 12, MAX_LEN = 400000;
+const RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+const TABLA = "CREATE TABLE IF NOT EXISTS user_logos (id TEXT NOT NULL, user_id TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', data TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, id), FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)";
+const hex = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+
+export async function onRequest({ request, env }) {
+  try {
+    if (!["GET", "POST", "DELETE"].includes(request.method)) return json({ error: "Método no permitido." }, 405);
+    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+    if (!token || token.length > 512) return json({ error: "Inicia sesión para ver tus logos." }, 401);
+    const s = await env.DB.prepare("SELECT user_id FROM sessions WHERE token_hash = ?1 AND expires_at > ?2 AND created_at > ?2 - 7776000").bind(await hex(token), Math.floor(Date.now() / 1000)).first();
+    if (!s) return json({ error: "Tu sesión terminó. Vuelve a entrar." }, 401);
+    const uid = s.user_id;
+    await env.DB.prepare(TABLA).run();
+
+    if (request.method === "GET") {
+      const r = await env.DB.prepare("SELECT id, name, data FROM user_logos WHERE user_id = ? ORDER BY created_at DESC LIMIT ?").bind(uid, MAX_LOGOS).all();
+      return json({ ok: true, logos: r.results || [] });
+    }
+    if (request.method === "DELETE") {
+      const id = String(new URL(request.url).searchParams.get("id") || "").slice(0, 40);
+      await env.DB.prepare("DELETE FROM user_logos WHERE user_id = ? AND id = ?").bind(uid, id).run();
+      return json({ ok: true });
+    }
+    if (Number(request.headers.get("Content-Length") || 0) > MAX_LEN + 2000) return json({ error: "Ese logo pesa demasiado." }, 413);
+    let b = null; try { b = JSON.parse(await request.text()); } catch (e) {}
+    const data = String((b && b.data) || ""), name = String((b && b.name) || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+    if (data.length > MAX_LEN) return json({ error: "Ese logo pesa demasiado." }, 413);
+    if (!RE.test(data)) return json({ error: "Usa una imagen PNG, JPG o WebP." }, 400);
+    const id = (await hex(data)).slice(0, 24);
+    // El límite se comprueba dentro del mismo INSERT, para que dos subidas a la vez no lo pasen.
+    const w = await env.DB.prepare("INSERT INTO user_logos (id, user_id, name, data, created_at) SELECT ?1, ?2, ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM user_logos WHERE user_id = ?2) < ?6 OR EXISTS (SELECT 1 FROM user_logos WHERE user_id = ?2 AND id = ?1) ON CONFLICT (user_id, id) DO UPDATE SET created_at = excluded.created_at").bind(id, uid, name, data, Math.floor(Date.now() / 1000), MAX_LOGOS).run();
+    if (!w.meta.changes) return json({ error: `Ya tienes ${MAX_LOGOS} logos guardados. Borra uno para agregar otro.`, code: "LLENO" }, 409);
+    return json({ ok: true, id });
+  } catch (e) {
+    return json({ error: "No se pudo guardar ahora. Intenta de nuevo." }, 500);
+  }
+}

@@ -87,7 +87,7 @@
       falta1: "Falta 1 texto por completar (opcional).", faltaN: function (n) { return "Faltan " + n + " textos por completar (opcional)."; },
       autoBtn: "Completar borrador inteligente", irSig: "Ir al siguiente",
       prep: "Preparando…", wordOk: "Informe Word descargado.", pdfOk: "PDF descargado.", errGen: "No se pudo generar el archivo.",
-      logoOkMsg: "Logo recortado y aplicado en vivo.", logoBig: "El logo pesa más de 4 MB. Usa uno más liviano.",
+      logoPuesto: "Logo puesto en tu informe.", logoOkMsg: "Logo recortado y aplicado en vivo.", logoBig: "El logo pesa más de 4 MB. Usa uno más liviano.",
       logoErr: "No se pudo leer esa imagen. Prueba con PNG o JPG.",
       draftOk: function (n) { return "Borrador completado (" + n + " campos). Revísalo antes de firmar."; },
       draftFull: "Todos los textos ya están completos.",
@@ -309,7 +309,7 @@
     if (!firmado) firmaP();
     if (dentro) return doc;
     var N = doc.internal.getNumberOfPages();
-    for (var p = 1; p <= N; p++) { doc.setPage(p); var x0 = 14; if (LG && p > 1) { var k = Math.min(1, 24 / (LG.w * 10), 6.5 / (LG.h * 10)), w = LG.w * 10 * k, hh = LG.h * 10 * k; doc.addImage(LG.u, "PNG", 14, 4.2 + (6.5 - hh) / 2, w, hh, undefined, "FAST"); x0 = 17 + w; } if (E.marca) { doc.setFillColor.apply(doc, rgb(NAVY)); doc.roundedRect(14, 4.1, 7, 7, 1.4, 1.4, "F"); fu(1, 11, "FFFFFF"); doc.text("B", 17.5, 8.9, { align: "center" }); doc.setFillColor(45, 212, 191); doc.rect(15.8, 9.7, 3.4, .5, "F"); fu(1, 8.6, NAVY); doc.text("BIVEC", 23, 8.9); fu(0, 8.6, NAVY); doc.text("Open Lab", 33.6, 8.9); } else { fu(0, 7.5, MUTED); doc.text(lat(cabeza(m, pro, E)), x0, 9.6); } fu(0, 7.5, MUTED); doc.text(ui.pagina + p + ui.de + N, 196, 9.6, { align: "right" }); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.3); doc.line(14, 12, 196, 12); doc.line(14, 283, 196, 283); fu(0, 7.2, MUTED); doc.text(doc.splitTextToSize(lat(pie(m, pro, E)), 145)[0], 14, 287.5); doc.text(ui.confidencial, 196, 287.5, { align: "right" });
+    for (var p = 1; p <= N; p++) { doc.setPage(p); var x0 = 14; if (LG && p > 1) { var k = Math.min(1, 24 / (LG.w * 10), 6.5 / (LG.h * 10)), w = LG.w * 10 * k, hh = LG.h * 10 * k; doc.addImage(LG.u, "PNG", 14, 4.2 + (6.5 - hh) / 2, w, hh, undefined, "FAST"); x0 = 17 + w; } fu(0, 7.5, MUTED); doc.text(lat(cabeza(m, pro, E)), x0, 9.6); doc.text(ui.pagina + p + ui.de + N, 196, 9.6, { align: "right" }); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.3); doc.line(14, 12, 196, 12); doc.line(14, 283, 196, 283); fu(0, 7.2, MUTED); doc.text(doc.splitTextToSize(lat(pie(m, pro, E)), 145)[0], 14, 287.5); doc.text(ui.confidencial, 196, 287.5, { align: "right" });
       if (muestra) marcaAgua(doc, ui.muestra); }
     return doc;
   }
@@ -579,6 +579,7 @@
       var faltaN = faltan(m, E).length;
       return '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
         + cropHtml()
+        + (crop || pt ? "" : '<div id="bviLogos"></div>')
         + (P ? "" : (modo === "free"
             ? '<div class="bvi-pro"><b>' + esc(ui.vGratisTit) + '</b>' + esc(ui.vGratisBody) + '<button type="button" class="teal sm" data-modo="pro">' + esc(ui.probarPro) + '</button></div>'
             : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + esc(ui.desbloquear) + '</button></div>'))
@@ -634,14 +635,17 @@
     }
 
     /** El PDF gratis, tal como se va a descargar. Se hace una sola vez. */
-    var libreB = null;
+    var libreB = null, nomLogo = "";
     async function pintaLibre() {
       var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">Preparando tu PDF…</p>';
       try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v374"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
       catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.</p>'; }
     }
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
-    function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); }
+    function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
+    /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v375"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaLado(); pintaHoja(); }
 
     function abrirRecorte(dataUrl) {
@@ -671,7 +675,7 @@
       if (e.target.dataset.firma != null) { E.firma = e.target.checked; pintaHoja(); }
       if (e.target.dataset.qr != null) { E.qr = e.target.checked; guarda(); pintaHoja(); }
       if (e.target.dataset.logo != null && e.target.files[0]) {
-        var f = e.target.files[0]; if (f.size > 4e6) return aviso(ui.logoBig, true);
+        var f = e.target.files[0]; nomLogo = String(f.name || "").replace(/\.[^.]+$/, ""); if (f.size > 4e6) return aviso(ui.logoBig, true);
         var r = new FileReader(); r.onload = function () { abrirRecorte(r.result); }; r.readAsDataURL(f);
       }
     });
@@ -688,9 +692,9 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          E.logo = outUrl;
-          try { localStorage.setItem("bivec:report_logo_dataurl", outUrl); } catch (x) {}
-          modo = "pro"; crop = null; pintaTodo(); aviso(ui.logoOkMsg);
+          if (pt) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v375"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
         }
         return;
       }
@@ -740,7 +744,7 @@
   }
 
   /** El PDF gratis: con marca BIVEC y solo lo que el test ya sabe, sin textos por completar. */
-  async function libre(m) { var E = estado(m); E.logo = ""; E.marca = 1; E.firma = m.firma !== false && !!E.prof; E.sal = Math.random().toString(36).slice(2, 10); return (await pdfDoc(m, E, false)).output("blob"); }
+  async function libre(m) { var E = estado(m); E.logo = ""; E.firma = m.firma !== false && !!E.prof; E.sal = Math.random().toString(36).slice(2, 10); return (await pdfDoc(m, E, false)).output("blob"); }
 
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {

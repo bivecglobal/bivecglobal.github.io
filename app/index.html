@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="../shared/bivec-paywall.js?v=20261229v374" defer></script>
+<script src="/shared/bivec-logos.js?v=20261229v375" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -1715,7 +1716,7 @@ async function logout() {
   try { await api("/api/auth/logout", { method: "POST" }); } catch(e) {}
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
-  try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
+  try { localStorage.removeItem("bivec:report_logo_dataurl"); localStorage.removeItem("bivec:logos"); } catch(e) {}
   try {
     Object.keys(localStorage).forEach(function (k) {
       if (k && k.indexOf("bivec:prl_unlocked:") === 0) localStorage.removeItem(k);
@@ -2371,6 +2372,8 @@ function renderMain() {
               </div>
             </div>`}
         </div>
+        <div id="cfgLogos"></div>
+        <label class="btn btn-soft btn-sm" style="min-height:44px;margin:0 0 1rem;cursor:pointer;">Agregar logo a mi lista<input type="file" accept="image/png,image/jpeg,image/webp" onchange="agregaLogoLista(this)" style="position:absolute;opacity:0;width:1px;height:1px;"></label>
         <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;min-height:36px;">
           <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""} aria-label="Agregar espacio para firma y fecha al final del PDF">
           Agregar espacio para tu firma y fecha al final del PDF
@@ -2398,6 +2401,7 @@ function renderMain() {
           <div id="cpErr" class="err-msg"></div>
         </form>
       </div></div>`;
+    pintaMisLogos();
     return;
   }
 
@@ -2946,11 +2950,42 @@ function syncBatteryPair(changedIdx) {
   syncEvalInstrument();
 }
 
+/** Mis logos: la lista se guarda en la cuenta; el logo de cada informe se elige de ahí. */
+function pintaMisLogos() {
+  const c = document.getElementById("cfgLogos");
+  if (!c || !window.BivecLogos) return;
+  window.BivecLogos.pinta(c, { aviso: (t, mal) => showToast(t, mal), alUsar: (u) => {
+    if (canUseReportLogo()) { usaLogo(u); return; }
+    try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch(e) {}
+    showToast("Listo: verás este logo al editar un informe con tu marca.");
+  } });
+}
+function agregaLogoLista(inp) {
+  const f = inp?.files?.[0];
+  if (!f) return;
+  if (f.size > 4e6) { showToast("El logo pesa más de 4 MB. Usa uno más liviano.", true); inp.value = ""; return; }
+  const r = new FileReader();
+  r.onload = async () => {
+    try { await window.BivecLogos.guarda(r.result, f.name.replace(/\.[^.]+$/, "")); showToast("Logo guardado en tu cuenta"); }
+    catch(e) { showToast(e.message || "No se pudo guardar el logo.", true); }
+    inp.value = "";
+    pintaMisLogos();
+  };
+  r.readAsDataURL(f);
+}
+
 async function handleLogoUpload(inp) {
   const file = inp && inp.files && inp.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = async () => {
+    try { await window.BivecLogos?.guarda(reader.result, file.name.replace(/\.[^.]+$/, "")); } catch(e) {}
+    usaLogo(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+/** Deja este logo como el de todos los PDF del espacio. */
+function usaLogo(origen) {
     const img = new Image();
     img.onload = async () => {
       const maxH = 64, maxW = 220;
@@ -2989,9 +3024,7 @@ async function handleLogoUpload(inp) {
         } catch (e) { showToast("Logo guardado localmente", true); }
       }
     };
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(file);
+    img.src = origen;
 }
 
 async function clearReportLogo() {
