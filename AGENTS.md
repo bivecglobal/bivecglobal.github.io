@@ -18,6 +18,13 @@ This repository hosts **https://somosbivec.com/**, a 100% browser-local, zero-up
 - `bivec-studio-ml-charts.js` & `bivec-studio-ml-ui.js` — Publication SVGs + 5-language UI + opt-in Level 3 `@huggingface/transformers` (ONNX/WebGPU).
 - `bivec-studio-export.js` — 600 DPI PackBits TIFF, PNG, SVG, Word `.docx`, and Anti-Reviewer `.zip`.
 
+## Marca, menús y modo oscuro (no editar a mano en cada página)
+- Menús en español: `tools/menus.py` (única fuente). Después de cambiarlo, ejecutar y subir `?v=` de `bivec-chrome.js`.
+- Logo, botón claro/oscuro, serie gráfica y medida del contenido: `tools/marca.py`. Página nueva con cabecera: ejecutar `menus.py` y `marca.py`.
+- Dibujos por familia (tests, datos, riesgo, proyecto) y títulos: `tools/serie.py` escribe el bloque SERIE de `bivec-chrome.css`.
+- Modo oscuro: `shared/bivec-theme.js` lo calcula desde los colores claros. Diseñar siempre en claro; no crear estilos oscuros aparte.
+- Cambios importantes: agregar una línea en la bitácora de `impacto/index.html`.
+
 ## Quick Verification Commands (Works in OpenCode & Any Local Shell)
 ```bash
 # 1. Syntax check all Studio & ML modules
