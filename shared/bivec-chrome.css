@@ -809,3 +809,9 @@ main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!importan
 @media(min-width:901px){.bvc-nav{margin-left:clamp(0px,calc((100vw - 1100px)/2),44px);margin-right:auto}}
 @media(min-width:1024px){html[lang^="es"] .bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 96px)}}
 @media(min-width:1080px){html[lang^="es"] .bvc-actions{min-width:calc(clamp(140px,15vw,210px) + 148px)}}
+html:lang(en) details.bvc-info-fold > summary::after, html:lang(en) details.bvc-fold-sec > summary::after { content: "Show guide ▾"; }
+html:lang(en) details.bvc-info-fold[open] > summary::after, html:lang(en) details.bvc-fold-sec[open] > summary::after { content: "Hide ▴"; }
+html:lang(pt) details.bvc-info-fold > summary::after, html:lang(pt) details.bvc-fold-sec > summary::after { content: "Mostrar guia ▾"; }
+html:lang(pt) details.bvc-info-fold[open] > summary::after, html:lang(pt) details.bvc-fold-sec[open] > summary::after { content: "Ocultar ▴"; }
+html:lang(fr) details.bvc-info-fold > summary::after, html:lang(fr) details.bvc-fold-sec > summary::after { content: "Afficher le guide ▾"; }
+html:lang(fr) details.bvc-info-fold[open] > summary::after, html:lang(fr) details.bvc-fold-sec[open] > summary::after { content: "Masquer ▴"; }
