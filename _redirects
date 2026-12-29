@@ -16,12 +16,7 @@
 /riesgo-psicosocial-ecuador/archivos/ /riesgo-psicosocial-ecuador/recursos/ 301
 
 # Redirigir prefijos de índice internacional sin página propia hacia su hub Studio correspondiente
-/en/tools /en/studio/ 301
-/en/tools/ /en/studio/ 301
-/pt/ferramentas /pt/studio/ 301
-/pt/ferramentas/ /pt/studio/ 301
-/fr/outils /fr/studio/ 301
-/fr/outils/ /fr/studio/ 301
+# (/en/tools/, /pt/ferramentas/, /fr/outils/, /pt/ y /fr/ ya tienen index.html propio desde Olas 1–3)
 /de/tools /de/studio/ 301
 /de/tools/ /de/studio/ 301
 
@@ -37,10 +32,6 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /acerca-de/* /nosotros/ 301
 
 # Consolidar directorios hub sin index.html propio (evitar HTTP 404 en navegación por ruta)
-/pt /pt/studio/ 301
-/pt/ /pt/studio/ 301
-/fr /fr/studio/ 301
-/fr/ /fr/studio/ 301
 /de /de/studio/ 301
 /de/ /de/studio/ 301
 /guias /herramientas/ 301

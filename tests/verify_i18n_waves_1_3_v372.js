@@ -375,6 +375,11 @@ test("sitemap.xml has all 37 new URLs with 0 duplicates, llms.txt updated, and t
 
   const inst = fs.readFileSync(path.join(ROOT, "instituciones/index.html"), "utf8");
   assert(inst.includes('href="/developers/#planes-api"'), "instituciones/index.html missing discrete developer API link");
+
+  const redir = fs.readFileSync(path.join(ROOT, "_redirects"), "utf8");
+  for (const hub of ["/pt/", "/pt/ferramentas/", "/en/tools/", "/fr/", "/fr/outils/"]) {
+    assert(!new RegExp(`^${hub.replace(/\//g, "\\/")}\\s+`, "m").test(redir), `_redirects must not hijack native hub ${hub}`);
+  }
 });
 
 console.log(`\nResult: ${passed}/${passed + failures.length} checks passed.`);
