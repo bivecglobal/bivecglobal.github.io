@@ -948,6 +948,15 @@
           ${esc(isPassAuth ? pwT.authDescPass : pwT.authDescPro)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+        <div id="bpwGoogleWrap" style="margin:0 0 .65rem;">
+          <div id="bpwGoogleSlot" style="min-height:44px;display:flex;justify-content:center;align-items:center;"></div>
+          <div id="bpwGoogleStatus" style="min-height:16px;font-size:.76rem;color:#475569;text-align:center;margin-top:3px;" aria-live="polite"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin:.55rem 0 .2rem;color:#64748B;font-size:.76rem;">
+            <span style="flex:1;height:1px;background:#E2E8F0;"></span>
+            <span>${esc(pwLang() === "en" ? "or with email" : pwLang() === "pt" ? "ou com e-mail" : pwLang() === "fr" ? "ou par e-mail" : pwLang() === "de" ? "oder mit E-Mail" : "o con correo electrónico")}</span>
+            <span style="flex:1;height:1px;background:#E2E8F0;"></span>
+          </div>
+        </div>
         <form onsubmit="event.preventDefault();BivecPaywall._submitGuestAuth()">
           ${mode === "register" ? `
           <div class="bpw-field">
@@ -967,6 +976,7 @@
           <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.back)}</button>
         </form>
       `;
+      _mountPaywallGoogle();
       return;
     }
 
@@ -1359,6 +1369,64 @@
       _ctx.error = err?.message || "No se pudo autenticar.";
       render();
     }
+  }
+
+  let _bpwAuthScriptPromise = null;
+  function _ensureBivecAuth() {
+    if (global.BivecAuth) return Promise.resolve(global.BivecAuth);
+    if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
+    _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
+      const s = document.createElement("script");
+      s.src = "/shared/bivec-auth.js?v=20261229v356";
+      s.async = true;
+      s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
+      s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };
+      document.head.appendChild(s);
+    });
+    return _bpwAuthScriptPromise;
+  }
+
+  async function _finishGoogleAuth(d, me) {
+    if (!_ctx || !d || !d.token) return;
+    _ctx.busy = true;
+    try {
+      const ws = (me && me.active_workspace) || d.active_workspace;
+      if (ws?.id || d.active_workspace_id) _ctx.workspaceId = ws?.id || d.active_workspace_id;
+      if (ws?.name) _ctx.workspaceName = ws.name;
+      _ctx.userEmail = (me && me.user && me.user.email) || d.user?.email || _ctx.userEmail || "";
+      if (_ctx.studyCode && _ctx.authToken && _ctx.authToken !== d.token) {
+        await fetch(`${API_BASE}/api/studies/claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${d.token}` },
+          body: JSON.stringify({ code: _ctx.studyCode, admin_key: _ctx.authToken })
+        }).catch(() => {});
+      }
+      _ctx.authToken = d.token;
+      try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+      _ctx.busy = false;
+      _ctx.view = "offer";
+      await _startCheckout();
+    } catch (err) {
+      _ctx.busy = false;
+      _ctx.error = err?.message || "No se pudo continuar con Google.";
+      render();
+    }
+  }
+
+  function _mountPaywallGoogle() {
+    const slot = document.getElementById("bpwGoogleSlot");
+    const st = document.getElementById("bpwGoogleStatus");
+    if (!slot) return;
+    _ensureBivecAuth().then(function (auth) {
+      const curSlot = document.getElementById("bpwGoogleSlot");
+      if (!curSlot || !_ctx || _ctx.view !== "guest_auth") return;
+      auth.mountGoogleButton(curSlot, {
+        fallbackEl: st,
+        onStatus: function (msg) { const el = document.getElementById("bpwGoogleStatus"); if (el) el.textContent = msg || ""; },
+        onError: function (msg) { if (_ctx) { _ctx.error = msg; render(); } },
+        onSuccess: function (data, me) { _finishGoogleAuth(data, me); }
+      });
+    }).catch(function () {});
   }
 
   function pdfSafe(s) {

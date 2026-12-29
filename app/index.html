@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261228v330" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261229v356" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261228p0" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -1584,6 +1584,7 @@ async function submitAuth(e) {
     const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
     const data = await api(endpoint, { method: "POST", body: JSON.stringify({ email, password, name }) });
     document.getElementById("authPass").value = "";
+    try { sessionStorage.removeItem("bivec:logged_out"); } catch(e) {}
     setToken(data.token);
     clearMeCache();
     const resMe = await loadMe({ rethrow: true, fromAuth: true });
@@ -1619,6 +1620,7 @@ async function handleGoogleCredential(response) {
       method: "POST",
       body: JSON.stringify({ credential })
     });
+    try { sessionStorage.removeItem("bivec:logged_out"); } catch(e) {}
     setToken(data.token);
     clearMeCache();
     const resMe = await loadMe({ rethrow: true, fromAuth: true });
@@ -1633,6 +1635,16 @@ async function handleGoogleCredential(response) {
   }
 }
 
+let _googlePromptTried = false;
+function _canGoogleAutoSelect() {
+  if (getToken()) return false;
+  try {
+    if (sessionStorage.getItem("bivec:logged_out") === "1") return false;
+    if (/[?&]logout=1\b/.test(location.search)) return false;
+  } catch(e) {}
+  return true;
+}
+
 function initGoogleSignIn(attempt) {
   const n = attempt || 0;
   const slot = document.getElementById("googleSignInSlot");
@@ -1641,21 +1653,27 @@ function initGoogleSignIn(attempt) {
     if (n < 30) setTimeout(() => initGoogleSignIn(n + 1), 250);
     return;
   }
+  const allowAuto = _canGoogleAutoSelect();
   if (!_googleGsiInitialized) {
     window.google.accounts.id.initialize({
       client_id: GOOGLE_CLIENT_ID,
       callback: handleGoogleCredential,
       ux_mode: "popup",
-      auto_select: false,
-      context: "use"
+      auto_select: allowAuto,
+      use_fedcm_for_button: true,
+      button_auto_select: true,
+      itp_support: true,
+      context: "use",
+      cancel_on_tap_outside: true
     });
     _googleGsiInitialized = true;
   }
   const w = Math.max(240, Math.min(362, Math.floor(slot.clientWidth || 362)));
+  const isDarkTheme = document.documentElement.getAttribute("data-theme") === "dark";
   slot.innerHTML = "";
   window.google.accounts.id.renderButton(slot, {
     type: "standard",
-    theme: "outline",
+    theme: isDarkTheme ? "filled_black" : "outline",
     size: "large",
     text: "continue_with",
     shape: "rectangular",
@@ -1663,6 +1681,10 @@ function initGoogleSignIn(attempt) {
     locale: "es",
     width: w
   });
+  if (!_googlePromptTried && allowAuto && !pendingResetToken && document.getElementById("authForm")?.style.display !== "none") {
+    _googlePromptTried = true;
+    try { window.google.accounts.id.prompt(); } catch(e) {}
+  }
 }
 
 if (document.readyState === "loading") {
@@ -1672,6 +1694,12 @@ if (document.readyState === "loading") {
 }
 
 async function logout() {
+  try { sessionStorage.setItem("bivec:logged_out", "1"); } catch(e) {}
+  try {
+    if (window.google && window.google.accounts && window.google.accounts.id && typeof window.google.accounts.id.disableAutoSelect === "function") {
+      window.google.accounts.id.disableAutoSelect();
+    }
+  } catch(e) {}
   try { await api("/api/auth/logout", { method: "POST" }); } catch(e) {}
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
