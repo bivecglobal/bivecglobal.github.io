@@ -150,12 +150,13 @@ async function crisis(db) {
 }
 
 async function summary(db) {
-  const [risk, clear, rel, aud, lin, tot, byC, txt, clStat] = await Promise.all([
+  const [risk, clear, rel, aud, lin, tot, byC, txt, clStat, resp] = await Promise.all([
     tally(db, "riesgo"), tally(db, "claridad"), tally(db, "relevancia"), tally(db, "auditoria"), tally(db, "linea"),
     db.prepare(`SELECT COUNT(*) AS n, SUM(CASE WHEN cert IS NOT NULL THEN 1 ELSE 0 END) AS done, COUNT(DISTINCT country) AS c FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1`).first(),
     db.prepare(`SELECT country, role, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1 GROUP BY country, role`).all(),
     db.prepare(`SELECT COUNT(DISTINCT CASE WHEN a.q = 'charla' THEN a.sid || substr(a.item_id, 1, 3) END) AS charlas, SUM(a.q = 'charla' AND a.value > 0) AS mensajes, SUM(a.q = 'habla' AND a.value > 0) AS frases FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 AND s.quality != 0`).first(),
     db.prepare(`SELECT COUNT(DISTINCT CASE WHEN a.q = 'claridad' THEN a.sid END) AS rev_cl, SUM(a.q = 'claridad' AND a.note IS NOT NULL AND TRIM(a.note) != '') AS sug FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'claridad' AND s.is_test = 0 AND s.quality != 0`).first(),
+  db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE s.is_test = 0 AND s.quality != 0 AND s.stage >= 1`).first(),
   ]);
   const cases = CASES.filter(c => !(c[0] in CTRL)), rated = cases.filter(c => (risk[c[0]]?.n || 0) >= MIN_N);
   const items = ITEMS.filter(i => (clear[i[0]]?.n || 0) >= MIN_N);
@@ -177,7 +178,7 @@ async function summary(db) {
       revisores: tot?.n || 0, completaron: tot?.done || 0, paises: tot?.c || 0,
       revisores_claridad: clStat?.rev_cl || 0, sugerencias_locales: clStat?.sug || 0,
       conversaciones: txt?.charlas || 0, mensajes_escritos: txt?.mensajes || 0, frases_por_pais: txt?.frases || 0,
-      casos_total: cases.length, casos_con_3_o_mas: rated.length,
+      respuestas: resp?.n || 0, casos_total: cases.length, casos_con_3_o_mas: rated.length,
       acuerdo_entre_revisores_pct: pct(mean(rated.map(c => agree(risk[c[0]])))),
       preguntas_total: ITEMS.length, preguntas_con_3_o_mas: items.length,
       preguntas_claras_pct: pct(mean(items.map(i => clear[i[0]].v[0] / clear[i[0]].n))),
@@ -511,8 +512,20 @@ export async function onRequest({ request, env, params, waitUntil }) {
       return s ? json({ valid: true, certificate: { ...s, programa: prog } }) : json({ valid: false }, 404);
     }
 
+    // Cuántas personas válidas entraron por un enlace compartido. Solo devuelve un número.
+    if (m === "GET" && route === "invitados") {
+      const c = url.searchParams.get("c") || "";
+      if (!/^[a-f0-9]{8}$/.test(c)) return json({ ok: false, n: 0 }, 400);
+      if (limited(request, "inv", 60)) return json({ ok: false, n: 0 }, 429);
+      const r = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_sessions WHERE src IN (?, ?) AND is_test = 0 AND quality != 0 AND stage >= 1`).bind("i_" + c, "r_" + c).first();
+      return json({ ok: true, n: r?.n || 0 });
+    }
+
     if (m === "GET" && route === "resultados") {
-      const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=120" };
+      // Los datos son de BIVEC: se ven en la página, no se ofrecen como archivo ni a otros sitios.
+      const propio = request.headers.get("Sec-Fetch-Site") ? request.headers.get("Sec-Fetch-Site") === "same-origin" : (() => { try { return new URL(request.headers.get("Referer")).host === url.host; } catch { return false; } })();
+      if (!propio) return json({ ok: false, error: "Los resultados se ven en somosbivec.com/segunda-mirada/resultados. Para usar los datos, escribe a lab@somosbivec.com." }, 403);
+      const now = Date.now(), hdrs = { "Cache-Control": "private, max-age=120" };
       if (memCache.res && now - memCache.resAt <= CACHE_TTL) return json(memCache.res, 200, hdrs);
       const s = await summary(db);
       const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
@@ -529,7 +542,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         crisis: Object.values(await crisis(db)),
         frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
-        limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", licencia: "CC BY 4.0",
+        limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", titularidad: "BIVEC Open Lab. Cifras citables nombrando la fuente; datos no redistribuibles.",
         citar: "BIVEC Open Lab. Segunda Mirada: revisión externa de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",
       };
       memCache.res = payload; memCache.resAt = now;

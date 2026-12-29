@@ -5,14 +5,20 @@
   "use strict";
   const TEST = new URLSearchParams(location.search).has("prueba"), KEY = TEST ? "bivec:vol:prueba" : "bivec:vol";
   const H = {
-    mirada: { t: "Apoyo en crisis por chat", u: "/segunda-mirada/", min: 8, img: 1, b: "Leer los mensajes" },
-    claridad: { t: "Doce casas esperan carta", u: "/claridad/", min: 5, img: 2, b: "Salir con Elvira" },
-    auditoria: { t: "Seis máscaras", u: "/auditoria-ia/", min: 4, img: 3, b: "Entrar al teatro" },
-    lineas: { t: "¿Se ve el faro en tu país?", u: "/lineas-ayuda/", min: 4, img: 4, b: "Subir a la barca" },
+    mirada: { t: "Apoyo en crisis por chat", u: "/segunda-mirada/", k: "bivec:mirada:v5", min: 8, img: 1, b: "Leer los mensajes" },
+    claridad: { t: "Doce casas esperan carta", u: "/claridad/", k: "bivec:claridad:v1", min: 5, img: 2, b: "Salir con Elvira" },
+    auditoria: { t: "Seis máscaras", u: "/auditoria-ia/", k: "bivec:auditoria:v1", min: 4, img: 3, b: "Entrar al teatro" },
+    lineas: { t: "¿Se ve el faro en tu país?", u: "/lineas-ayuda/", k: "bivec:faro:v2", min: 4, img: 4, b: "Subir a la barca" },
   };
   const IDS = Object.keys(H), CLIN = ["psico_clinica", "psico_otra", "psiquiatria"];
-  const lee = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); return { hechos: o?.hechos || {}, perfil: o?.perfil || {} }; } catch { return { hechos: {}, perfil: {} }; } };
+  const lee = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); return { hechos: o?.hechos || {}, perfil: o?.perfil || {}, cod: o?.cod || "" }; } catch { return { hechos: {}, perfil: {}, cod: "" }; } };
   const guarda = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+  /** Código al azar de este aparato: permite contar cuántas personas entraron por tu enlace, sin saber quiénes son. */
+  const codigo = t => { const o = lee(); if (!/^[a-f0-9]{8}$/.test(o.cod)) { o.cod = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join(""); guarda(o); } return `${t}_${o.cod}`; };
+  const invitados = async () => { const c = lee().cod; if (!c) return 0; try { return (await (await fetch("/api/ops/mirada/invitados?c=" + c)).json()).n || 0; } catch { return 0; } };
+  const fraseInv = n => n ? `Por tu invitación ya ${n === 1 ? "ayudó 1 persona" : `ayudaron ${n} personas`}.` : "";
+  /** Una historia empezada y sin terminar, de los últimos siete días. */
+  const aMedias = id => { try { const s = JSON.parse(localStorage.getItem(H[id].k)); return !!s?.sid && !["inicio", "quien", "hecho"].includes(s.v) && Date.now() - s.at < 6048e5; } catch { return false; } };
   const liga = id => `${H[id].u}?de=siguiente${TEST ? "&prueba=1&nuevo=1" : ""}`;
 
   /** d = { pais, rol, escribio, danos } de la historia que acaba de terminar; faltan = personas que le faltan a cada historia. */
@@ -39,8 +45,26 @@
 .bvs-c{display:grid;gap:3px}.bvs-c b{font-size:19px;line-height:1.25;color:#fff}#end .bvs p,.bvs p{margin:3px 0 0;color:#dcd9f3;font-size:16px;line-height:1.4}#end .bvs a.bvs-b,.bvs a.bvs-b{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:13px;border-radius:13px;background:#ffd08a;color:#1a1538!important;font-weight:700;text-decoration:none;text-align:center;font-size:17.5px}.bvs a:focus-visible{outline:3px solid #fff;outline-offset:2px}`;
   if (!document.getElementById("bvsCss")) document.head.insertAdjacentHTML("beforeend", `<style id="bvsCss">${CSS}</style>`);
 
+  // Contador diario de cuántas veces se abre cada historia. Sin cookies ni identificador; en modo prueba no cuenta.
+  { const id = IDS.find(x => location.pathname === H[x].u); if (id && !TEST && location.hostname.endsWith("somosbivec.com")) { try { navigator.sendBeacon("/api/ops/telemetry", new Blob([JSON.stringify({ event: "vol_entra", slug: id })], { type: "application/json" })); } catch {} } }
+
   window.BVSigue = {
-    lee, HISTORIAS: H,
+    lee, HISTORIAS: H, codigo,
+    /** Página de Voluntariado: lo que ya hiciste, lo que dejaste a medias y cuánta gente ha ayudado de verdad. */
+    async portada() {
+      const o = lee(), ya = IDS.filter(id => o.hechos[id]), med = IDS.filter(id => !o.hechos[id] && aMedias(id));
+      const marca = (id, t) => document.querySelectorAll(`a[href^="${H[id].u}"]`).forEach(a => { if (a.closest(".vp-edif")) a.querySelector("span").textContent = t; const c = a.closest(".vp-card"); if (c) { c.querySelector("h3").insertAdjacentHTML("afterend", `<p class="vp-ya">${t}</p>`); if (t === "La dejaste a medias") a.textContent = "Seguir donde me quedé"; } });
+      ya.forEach(id => marca(id, "Ya la hiciste")); med.forEach(id => marca(id, "La dejaste a medias"));
+      const l = document.querySelector(".vp-lead"); if (l && ya.length) l.textContent = (ya.length < 4 ? `Llevas ${ya.length} de 4. ` : "Hiciste las cuatro. Gracias, de verdad. ") + fraseInv(await invitados());
+      try {
+        const d = await (await fetch("/api/ops/mirada/resultados")).json(), r = d.resumen, el = document.getElementById("vpVan"); if (!el) return;
+        // El total solo se muestra desde 10 personas. Antes, se dice a cuál le falta poco: nunca un número inflado.
+        const cerca = IDS.filter(id => !o.hechos[id] && d.programas?.[id]?.faltan > 0 && d.programas[id].faltan < d.programas[id].meta && d.programas[id].faltan <= 3).sort((a, b) => d.programas[a].faltan - d.programas[b].faltan)[0];
+        const total = r.completaron >= 10 ? `Ya ayudaron <strong>${r.completaron} personas</strong> de ${r.paises === 1 ? "un país" : r.paises + " países"}. ` : "";
+        const falta = cerca ? `A <a href="${H[cerca].u}?de=falta">${H[cerca].t}</a> ${d.programas[cerca].faltan === 1 ? "le falta <strong>1 persona</strong>" : `le faltan <strong>${d.programas[cerca].faltan} personas</strong>`} para su primer resultado.` : "";
+        if (total || falta) { el.innerHTML = total + falta; el.hidden = false; }
+      } catch {}
+    },
     /** Evita volver a preguntar país, edad, sexo y profesión en la siguiente historia. */
     rellena(s) { const p = lee().perfil; if (!s.age && !s.sex && !s.role) ["country", "age", "sex", "role", "other"].forEach(k => { if (!s[k] && p[k]) s[k] = p[k]; }); },
     async pinta(el, actual, s, d) {
@@ -48,10 +72,11 @@
       o.hechos[actual] = 1; o.perfil = { country: s.country, age: s.age, sex: s.sex, role: s.role, other: s.other || "" }; guarda(o);
       const n = IDS.filter(id => o.hechos[id]).length, v = elige(actual, d, o.hechos, n < 4 ? await faltan() : {});
       if (!el.isConnected) return;
-      const edif = `<div class="bvs-e">${IDS.map(id => { const i = `<img src="/voluntariado/img/ventana-${H[id].img}.svg" width="90" height="100" alt="${H[id].t}${o.hechos[id] ? ", hecha" : ""}">`; return o.hechos[id] ? `<span>${i}</span>` : `<a href="${liga(id)}"${v?.id === id ? ' class="va"' : ""}>${i}</a>`; }).join("")}</div>`;
+      const edif = `<div class="bvs-e">${IDS.map(id => { const i = `<img src="/voluntariado/img/ventana-${H[id].img}.svg?v=3" width="90" height="100" alt="${H[id].t}${o.hechos[id] ? ", hecha" : ""}">`; return o.hechos[id] ? `<span>${i}</span>` : `<a href="${liga(id)}"${v?.id === id ? ' class="va"' : ""}>${i}</a>`; }).join("")}</div>`;
       el.innerHTML = `<div class="bvs"><h3>${n < 4 ? `Encendiste ${n} de 4 ventanas` : "Encendiste las cuatro ventanas"}</h3>${edif}${v
         ? `<div class="bvs-c"><b>${H[v.id].t}</b><p>${v.r}${v.r.includes("minutos") ? "" : ` ${H[v.id].min} minutos.`}</p></div><a class="bvs-b" href="${liga(v.id)}">${H[v.id].b}</a>`
         : `<p>Hiciste todas las historias. Gracias, de verdad. Mira lo que vamos descubriendo con las respuestas de todos.</p><a class="bvs-b" href="/segunda-mirada/resultados/">Ver los resultados</a>`}</div>`;
+      const g = await invitados(); if (g && el.isConnected) el.querySelector(".bvs").insertAdjacentHTML("beforeend", `<p>${fraseInv(g)}</p>`);
     },
   };
 })();

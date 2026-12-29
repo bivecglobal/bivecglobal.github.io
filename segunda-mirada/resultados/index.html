@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Resultados del voluntariado, en vivo | BIVEC Open Lab</title>
-  <meta name="description" content="Qué estamos descubriendo con el voluntariado de BIVEC Open Lab: cuatro preguntas sobre IA, tests y líneas de ayuda en 22 países. Datos abiertos CC BY 4.0." />
+  <meta name="description" content="Qué estamos descubriendo con el voluntariado de BIVEC Open Lab: cuatro preguntas sobre IA, tests y líneas de ayuda en 22 países." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/segunda-mirada/resultados/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/resultados/" />
@@ -27,12 +27,11 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Dataset",
-        "@id": "https://somosbivec.com/segunda-mirada/resultados/#dataset",
-        "name": "Resultados abiertos del voluntariado BIVEC-PSY (Apoyo en crisis, Claridad psicométrica, Auditoría ciega de IA y Líneas de ayuda)",
-        "description": "Datos abiertos (CC BY 4.0) y lista pública de colaboradores verificados de los cuatro programas de voluntariado científico en línea de BIVEC Open Lab en Latinoamérica y España.",
+        "@type": "WebPage",
+        "@id": "https://somosbivec.com/segunda-mirada/resultados/#pagina",
+        "name": "Resultados del voluntariado BIVEC-PSY (Apoyo en crisis, Claridad psicométrica, Auditoría ciega de IA y Líneas de ayuda)",
+        "description": "Resultados en vivo y lista pública de colaboradores verificados de los cuatro programas de voluntariado científico en línea de BIVEC Open Lab en Latinoamérica y España.",
         "url": "https://somosbivec.com/segunda-mirada/resultados/",
-        "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
         "inLanguage": "es",
         "creator": {
@@ -54,7 +53,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261229v342" />
+  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261229v343" />
   <style>
     .rv-volver{display:inline-block;margin-bottom:.9rem;color:#ffd08a;font-weight:600;text-decoration:none;font-size:1rem}
     .rv-hero .vp-edif a{color:#1a1538}.rv-hero .vp-edif img{filter:brightness(.3) saturate(.5)}.rv-hero .vp-edif a.luz img{filter:none}.rv-hero .vp-edif:hover a:not(.luz) img{filter:brightness(.45) saturate(.6)}
@@ -71,7 +70,7 @@
     .rv-pais{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:1.6rem;align-items:center;margin-top:1.1rem}.rv-pais select{width:100%;min-height:54px;padding:.5rem .9rem;border:2px solid #b9b3d6;border-radius:12px;background:#fff;color:var(--ink);font:600 1.05rem/1.3 inherit;font-family:inherit}
     .rv-num b{display:block;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;color:var(--navy);letter-spacing:-.015em}.rv-num p{margin:.2rem 0 0;color:var(--mut)}
     .rv-nombres{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem 2rem}.rv-nombres b{display:block;color:var(--navy)}.rv-nombres span{color:var(--mut);font-size:1rem}
-    .rv-leer p{max-width:66ch;margin:0 0 .9rem}.rv-leer a,.rv-q .rv-mas a,.rv-nombres a{color:var(--teal);font-weight:600}
+    .rv-leer p{max-width:66ch;margin:0 0 .9rem}.rv-leer a,#prensa .rv-r a,.rv-q .rv-mas a,.rv-nombres a{color:var(--teal);font-weight:600}
     @media(max-width:800px){.rv-q{grid-template-columns:92px minmax(0,1fr);gap:.3rem 1rem;align-items:start;padding:1.4rem 0}.rv-q>img{width:92px;border-width:5px}.rv-q .vp-btn{grid-column:1/-1;margin-top:.8rem}.rv-pais{grid-template-columns:1fr;gap:1rem}}
     [data-theme="dark"] .rv-q .vp-btn{background:#ffd08a!important;color:#1a1538!important}[data-theme="dark"] .rv-hero .vp-edif span{background:#dcd9f3!important}[data-theme="dark"] .rv-hero .vp-edif .luz span{background:#ffd08a!important}[data-theme="dark"] .rv-r strong,[data-theme="dark"] .rv-num b,[data-theme="dark"] .rv-nombres b{color:#f1f5f9}[data-theme="dark"] .rv-r,[data-theme="dark"] .rv-num p,[data-theme="dark"] .rv-nombres span,[data-theme="dark"] .rv-i small,[data-theme="dark"] .rv-k{color:#c3cede}[data-theme="dark"] .rv-gente svg{fill:#3b4a66}[data-theme="dark"] .rv-gente svg.si{fill:#5eead4}[data-theme="dark"] .rv-pais select{background:#1b263b;color:#f1f5f9}
   </style>
@@ -190,9 +189,9 @@
       </div>
       <nav class="vp-edif" aria-label="Las cuatro preguntas">
         <a href="#mirada" id="v-mirada"><img src="/voluntariado/img/ventana-1.svg?v=2" width="360" height="400" alt="Alguien despierto de madrugada con su celular" /><span>Mensajes</span></a>
-        <a href="#claridad" id="v-claridad"><img src="/voluntariado/img/ventana-2.svg?v=2" width="360" height="400" alt="Elvira, la cartera, con un sobre" /><span>Tests</span></a>
+        <a href="#claridad" id="v-claridad"><img src="/voluntariado/img/ventana-2.svg?v=3" width="360" height="400" alt="Elvira, la cartera, con un sobre" /><span>Tests</span></a>
         <a href="#auditoria" id="v-auditoria"><img src="/voluntariado/img/ventana-3.svg?v=2" width="360" height="400" alt="Una IA con máscara en un escenario" /><span>Respuestas de IA</span></a>
-        <a href="#lineas" id="v-lineas"><img src="/voluntariado/img/ventana-4.svg?v=2" width="360" height="400" alt="Nerea, la farera, con su farol" /><span>Líneas de ayuda</span></a>
+        <a href="#lineas" id="v-lineas"><img src="/voluntariado/img/ventana-4.svg?v=3" width="360" height="400" alt="Nerea, la farera, con su farol" /><span>Líneas de ayuda</span></a>
       </nav>
     </div>
   </section>
@@ -205,7 +204,7 @@
         <div class="rv-mas" id="m-mirada" hidden></div>
       </section>
       <section class="rv-q" id="claridad">
-        <img src="/voluntariado/img/ventana-2.svg?v=2" width="360" height="400" alt="" loading="lazy" />
+        <img src="/voluntariado/img/ventana-2.svg?v=3" width="360" height="400" alt="" loading="lazy" />
         <div><h2>¿Se entienden las preguntas de los tests?</h2><p class="rv-r" id="r-claridad">Cargando…</p><div class="rv-gente" id="g-claridad" aria-hidden="true"></div></div>
         <a class="vp-btn" href="/claridad/?de=resultados">Salir con Elvira</a>
         <div class="rv-mas" id="m-claridad" hidden></div>
@@ -217,28 +216,34 @@
         <div class="rv-mas" id="m-auditoria" hidden></div>
       </section>
       <section class="rv-q" id="lineas">
-        <img src="/voluntariado/img/ventana-4.svg?v=2" width="360" height="400" alt="" loading="lazy" />
+        <img src="/voluntariado/img/ventana-4.svg?v=3" width="360" height="400" alt="" loading="lazy" />
         <div><h2>¿La gente sabe a quién llamar en una crisis?</h2><p class="rv-r" id="r-lineas">Cargando…</p><div class="rv-gente" id="g-lineas" aria-hidden="true"></div></div>
         <a class="vp-btn" href="/lineas-ayuda/?de=resultados">Subir a la barca</a>
         <div class="rv-mas" id="m-lineas" hidden></div>
       </section>
   </div></div>
 
-  <section class="vp-sec vp-alt" id="numeros"><div class="vp-wrap">
+  <section class="vp-sec vp-alt" id="prensa"><div class="vp-wrap">
+    <h2>El voluntariado en números</h2>
+    <dl class="vp-datos" id="datos"><div><dt>países en el estudio</dt><dd>22</dd></div><div><dt>preguntas de tests en revisión</dt><dd>164</dd></div><div><dt>mensajes difíciles en revisión</dt><dd>58</dd></div><div><dt>respuestas reales de IA en revisión</dt><dd>24</dd></div></dl>
+    <p class="rv-r"><strong>Para prensa.</strong> Puedes citar estas cifras nombrando a BIVEC Open Lab. Los datos son de BIVEC y no se descargan. Para entrevistas o más detalle, escribe a <a href="mailto:lab@somosbivec.com?subject=Prensa">lab@somosbivec.com</a>.</p>
+  </div></section>
+
+  <section class="vp-sec" id="numeros"><div class="vp-wrap">
     <h2>El número de ayuda de tu país</h2>
     <div class="rv-pais"><select id="selPais" aria-label="Elige tu país"><option value="">Elige tu país</option></select><div class="rv-num" id="num" aria-live="polite"><p>Te mostramos el número que tenemos y si ya fue confirmado por gente que vive ahí.</p></div></div>
   </div></section>
 
-  <section class="vp-sec" id="colaboradores"><div class="vp-wrap">
+  <section class="vp-sec vp-alt" id="colaboradores"><div class="vp-wrap">
     <h2>Quienes ayudaron</h2>
     <div id="nombres"><p class="rv-r">Cargando…</p></div>
   </div></section>
 
-  <section class="vp-sec vp-alt" aria-labelledby="howToRead"><div class="vp-wrap rv-leer">
+  <section class="vp-sec" aria-labelledby="howToRead"><div class="vp-wrap rv-leer">
     <h2 id="howToRead">Cómo leer estos datos</h2>
     <p>Publicamos una frase, una pregunta o una respuesta de IA cuando <strong>3 personas</strong> revisaron lo mismo. En las líneas de ayuda esperamos a <strong>15 personas</strong> del mismo país y grupo. No cuentan las partidas que fallan los casos evidentes ni las respondidas demasiado rápido.</p>
     <p>Es la opinión de personas voluntarias. No es una validación clínica ni psicométrica de los tests.</p>
-    <p><a href="/api/ops/mirada/resultados">Descargar todos los datos</a> (JSON, licencia CC BY 4.0). Para citar: BIVEC Open Lab, <em>Segunda Mirada: revisión externa de casos y expresiones por país</em>, somosbivec.com/segunda-mirada/resultados. Método: <a href="/estandar/">Estándar BIVEC-PSY</a>.</p>
+    <p>Cómo evaluamos a las IA: <a href="/estandar/">Estándar BIVEC-PSY</a>.</p>
   </div></section>
 </main>
 
@@ -306,7 +311,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/voluntariado/siguiente.js?v=1"></script>
+<script src="/voluntariado/siguiente.js?v=2"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
@@ -350,6 +355,10 @@
       const G = d.crisis.flatMap(c => [["profesionales", "profesionales de salud mental"], ["publico", "público general"]].filter(([k]) => c[k]?.nivel !== "insuficiente").map(([k, t]) => ({ c, g: c[k], t })));
       mas("lineas", G.map(({ c, g, t }) => `<div class="rv-i"><p>${esc(c.country)}, ${t}</p><small>${per(g.n)}${g.nivel === "piloto" ? ". Es un piloto: puede cambiar mucho" : ""}.</small><ul>${dato("No se sabe ningún número", g.no_sabe_numero)}${dato("Nunca había oído de la línea", g.nunca_oyo_la_linea)}${Object.entries(g.barreras).filter(x => x[1]?.pct).sort((a, b) => b[1].pct - a[1].pct).slice(0, 3).map(([k, x]) => dato(BAR[k], x)).join("")}</ul></div>`).join("")); }
     }
+
+    // Cifras de participación: solo desde 10 personas, para no mostrar un número que no dice nada.
+    const v = [[s.completaron, "personas terminaron una historia"], [s.respuestas, "respuestas válidas"], [s.paises, s.paises === 1 ? "país con participantes" : "países con participantes"]];
+    $("datos").innerHTML = [...(s.completaron >= 10 ? v : []), [s.lineas_total || 22, "países en el estudio"], [s.preguntas_total || 164, "preguntas de tests en revisión"], [s.casos_total || 58, "mensajes difíciles en revisión"], [s.auditorias_total || 24, "respuestas reales de IA en revisión"]].map(([n, t]) => `<div><dt>${t}</dt><dd>${Number(n).toLocaleString("es-EC")}</dd></div>`).join("");
 
     // Número de ayuda por país
     const L = [...(d.lineas || [])].sort((a, b) => a.country.localeCompare(b.country, "es")), sel = $("selPais");

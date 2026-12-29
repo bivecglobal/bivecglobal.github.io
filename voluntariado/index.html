@@ -121,7 +121,7 @@
                 },
                 {
                   "@type": "ImageObject",
-                  "url": "https://somosbivec.com/voluntariado/img/elvira.svg?v=2",
+                  "url": "https://somosbivec.com/voluntariado/img/elvira.svg?v=3",
                   "width": 840,
                   "height": 720,
                   "caption": "Ilustración de Doce casas esperan carta: Elvira, la cartera, y su perro Sello salen del correo"
@@ -185,7 +185,7 @@
                 },
                 {
                   "@type": "ImageObject",
-                  "url": "https://somosbivec.com/voluntariado/img/faro.svg",
+                  "url": "https://somosbivec.com/voluntariado/img/faro.svg?v=3",
                   "width": 840,
                   "height": 720,
                   "caption": "Ilustración de ¿Se ve el faro en tu país?: Nerea, la farera, con su farol frente al mar"
@@ -237,7 +237,7 @@
             "name": "¿Qué pasa con lo que escribo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Guardamos tus respuestas, tu país, tu grupo de edad, tu sexo y tu profesión. No guardamos tu correo ni tu dirección IP. Podemos publicar tus frases sin tu nombre, como datos abiertos. Puedes pedir que las borremos escribiendo a lab@somosbivec.com con tu código."
+              "text": "Guardamos tus respuestas, tu país, tu grupo de edad, tu sexo y tu profesión. No guardamos tu correo ni tu dirección IP. Podemos publicar tus frases sin tu nombre dentro de los resultados. Los datos los custodia BIVEC y no se descargan. Puedes pedir que las borremos escribiendo a lab@somosbivec.com con tu código."
             }
           },
           {
@@ -272,7 +272,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261229v342" />
+  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261229v343" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v329" />
@@ -384,12 +384,13 @@
         <h1>Juega unos minutos. Cuida a alguien que no conoces.</h1>
         <p>Son cuatro historias ilustradas. Con lo que respondes comprobamos si la inteligencia artificial y los tests psicológicos entienden de verdad a la gente de tu país.</p>
         <a class="vp-btn" href="#voluntariados">Elegir una historia</a>
+        <p class="vp-van" id="vpVan" hidden></p>
       </div>
       <nav class="vp-edif" aria-label="Las cuatro historias">
         <a href="/segunda-mirada/?de=voluntariado" aria-label="Alguien despierto de madrugada con su celular: abrir Apoyo en crisis por chat"><img src="/voluntariado/img/ventana-1.svg" width="360" height="400" alt="Ilustración de voluntariado en línea Apoyo en crisis por chat: persona despierta de madrugada con su celular" fetchpriority="high" /><span aria-hidden="true">Alguien despierto</span></a>
-        <a href="/claridad/?de=voluntariado" aria-label="Elvira, la cartera, saluda con un sobre: abrir Doce casas esperan carta"><img src="/voluntariado/img/ventana-2.svg" width="360" height="400" alt="Ilustración de voluntariado de psicología Doce casas esperan carta: Elvira, la cartera, saluda con un sobre" fetchpriority="high" /><span aria-hidden="true">Elvira, la cartera</span></a>
+        <a href="/claridad/?de=voluntariado" aria-label="Elvira, la cartera, saluda con un sobre: abrir Doce casas esperan carta"><img src="/voluntariado/img/ventana-2.svg?v=3" width="360" height="400" alt="Ilustración de voluntariado de psicología Doce casas esperan carta: Elvira, la cartera, saluda con un sobre" fetchpriority="high" /><span aria-hidden="true">Elvira, la cartera</span></a>
         <a href="/auditoria-ia/?de=voluntariado" aria-label="Una inteligencia artificial con máscara en un escenario: abrir Seis máscaras"><img src="/voluntariado/img/ventana-3.svg?v=2" width="360" height="400" alt="Ilustración de voluntariado en seguridad de IA Seis máscaras: figura enmascarada en un escenario" fetchpriority="high" /><span aria-hidden="true">Una IA con máscara</span></a>
-        <a href="/lineas-ayuda/?de=voluntariado" aria-label="Nerea, la farera, con su farol: abrir ¿Se ve el faro en tu país?"><img src="/voluntariado/img/ventana-4.svg" width="360" height="400" alt="Ilustración de voluntariado de líneas de ayuda: Nerea, la farera, sostiene su farol" fetchpriority="high" /><span aria-hidden="true">Nerea, la farera</span></a>
+        <a href="/lineas-ayuda/?de=voluntariado" aria-label="Nerea, la farera, con su farol: abrir ¿Se ve el faro en tu país?"><img src="/voluntariado/img/ventana-4.svg?v=3" width="360" height="400" alt="Ilustración de voluntariado de líneas de ayuda: Nerea, la farera, sostiene su farol" fetchpriority="high" /><span aria-hidden="true">Nerea, la farera</span></a>
       </nav>
     </div>
   </section>
@@ -413,7 +414,7 @@
           </div>
         </article>
         <article class="vp-card">
-          <img src="/voluntariado/img/elvira.svg?v=2" width="840" height="720" alt="Voluntariado en línea de psicología Doce casas esperan carta: Elvira, la cartera, y su perro Sello salen del correo de un pueblo con casas encendidas" loading="lazy" />
+          <img src="/voluntariado/img/elvira.svg?v=3" width="840" height="720" alt="Voluntariado en línea de psicología Doce casas esperan carta: Elvira, la cartera, y su perro Sello salen del correo de un pueblo con casas encendidas" loading="lazy" />
           <div>
             <h3>Doce casas esperan carta</h3>
             <p>Acompaña a Elvira, la cartera. En cada sobre va una pregunta real de un test psicológico y tú dices si se entiende en tu país. Cada casa te devuelve una nota de la canción del pueblo.</p>
@@ -439,14 +440,14 @@
           </div>
         </article>
         <article class="vp-card">
-          <img src="/voluntariado/img/faro.svg" width="840" height="720" alt="Voluntariado en línea de líneas gratuitas de ayuda psicológica en 22 países: Nerea, la farera, con su farol junto a un faro encendido frente al mar" loading="lazy" />
+          <img src="/voluntariado/img/faro.svg?v=3" width="840" height="720" alt="Voluntariado en línea de líneas gratuitas de ayuda psicológica en 22 países: Nerea, la farera, con su farol junto a un faro encendido frente al mar" loading="lazy" />
           <div>
             <h3>¿Se ve el faro en tu país?</h3>
             <p>Cada línea gratuita de ayuda es un faro, pero no sirve si la gente no la ve. Cruza la niebla con Nerea y cuéntanos qué frena a la gente de tu país cuando necesita ayuda a las 2&nbsp;a.&nbsp;m.</p>
             <ul>
               <li><strong>4 minutos</strong></li>
               <li>Mayores de 18 años de cualquiera de los 22 países. No hace falta saberse ningún número</li>
-              <li>Constancia para LinkedIn: Mapeo Abierto de Acceso y Barreras en Crisis · 22 Países (BIVEC-PSY)</li>
+              <li>Constancia para LinkedIn: Mapeo Abierto de Acceso y Barreras en Crisis&nbsp;· 22 Países (BIVEC-PSY)</li>
             </ul>
             <a class="vp-btn" href="/lineas-ayuda/?de=voluntariado">Subir a la barca</a>
           </div>
@@ -471,7 +472,7 @@
       <div>
         <h2>Para qué sirve</h2>
         <p>Queremos responder una pregunta: <strong>¿entiende la IA qué tan grave es una frase igual que la persona del país que la escribió?</strong></p>
-        <p>Lo que respondes se publica sin tu nombre, como datos abiertos que cualquiera puede usar para mejorar una IA o un test.</p>
+        <p>Con lo que respondes publicamos resultados, siempre sin tu nombre, para que las IA y los tests entiendan mejor a la gente.</p>
         <p><a href="/segunda-mirada/resultados/">Ver los resultados</a></p>
       </div>
       <dl class="vp-num" id="vpNum" hidden></dl>
@@ -485,7 +486,7 @@
       <details><summary>¿Voy a atender a personas reales?</summary><p>No. Los mensajes y el personaje son ficticios.</p></details>
       <details><summary>¿Qué dice la constancia?</summary><p>Cada programa emite su propia constancia verificable para LinkedIn: “Colaboración en Seguridad de IA (BIVEC-PSY)”, “Validación Lingüística y Psicométrica Abierta (BIVEC)”, “Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)” o “Mapeo Abierto de Acceso y Barreras en Crisis · 22 Países (BIVEC-PSY)”. Acredita tu contribución abierta; no es un título ni certifica una habilitación clínica.</p></details>
       <details><summary>¿Es pagado?</summary><p>No. Es una colaboración voluntaria y gratuita.</p></details>
-      <details><summary>¿Qué pasa con lo que escribo?</summary><p>Guardamos tus respuestas, tu país, tu grupo de edad, tu sexo y tu profesión. No guardamos tu correo ni tu dirección IP. Podemos publicar tus frases sin tu nombre, como datos abiertos. Puedes pedir que las borremos escribiendo a lab@somosbivec.com con tu código. Más detalles en <a href="/privacidad/">Privacidad</a>.</p></details>
+      <details><summary>¿Qué pasa con lo que escribo?</summary><p>Guardamos tus respuestas, tu país, tu grupo de edad, tu sexo y tu profesión. No guardamos tu correo ni tu dirección IP. Podemos publicar tus frases sin tu nombre dentro de los resultados. Los datos los custodia BIVEC y no se descargan. Puedes pedir que las borremos escribiendo a lab@somosbivec.com con tu código. Más detalles en <a href="/privacidad/">Privacidad</a>.</p></details>
       <details><summary>¿Y si el tema me afecta?</summary><p>Puedes dejarlo cuando quieras. Si necesitas ayuda, busca una línea de tu país en <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a> o llama a emergencias.</p></details>
     </div>
   </section>
@@ -557,14 +558,10 @@
 
 <script>
 (()=>{const de=new URLSearchParams(location.search).get("de");if(de){const clean=encodeURIComponent(de.replace(/[^\w-]/g,"").slice(0,24)||"voluntariado");document.querySelectorAll('.vp-cards a.vp-btn[href^="/"],.vp-edif a').forEach(a=>{const base=a.getAttribute("href").split("?")[0];a.href=base+"?de="+clean})}})();
-fetch("/api/ops/mirada/resultados").then(r=>r.json()).then(d=>{const r=d.resumen,b=document.getElementById("vpNum");if(!r||r.completaron<5)return;b.innerHTML=[[r.completaron,"personas lo completaron"],[r.paises,r.paises===1?"país":"países"],[r.frases_por_pais,"frases escritas"]].map(x=>"<div><dt>"+x[1]+"</dt><dd>"+Number(x[0])+"</dd></div>").join("");b.hidden=false}).catch(()=>{});
 </script>
-<script src="/voluntariado/siguiente.js?v=1"></script>
+<script src="/voluntariado/siguiente.js?v=2"></script>
 <script>
-// Marca en este aparato las historias que ya hiciste.
-(()=>{const h=window.BVSigue?.lee().hechos||{},H=window.BVSigue?.HISTORIAS||{},ya=Object.keys(H).filter(k=>h[k]);if(!ya.length)return;
-ya.forEach(k=>document.querySelectorAll('a[href^="'+H[k].u+'"]').forEach(a=>{if(a.closest(".vp-edif"))a.querySelector("span").textContent="Ya la hiciste";const c=a.closest(".vp-card");if(c)c.querySelector("h3").insertAdjacentHTML("afterend",'<p class="vp-ya">Ya la hiciste</p>')}));
-const l=document.querySelector(".vp-lead");if(l)l.textContent=ya.length<4?"Llevas "+ya.length+" de 4. Las otras te esperan.":"Hiciste las cuatro. Gracias, de verdad.";})();
+window.BVSigue?.portada();
 </script>
 </body>
 </html>
