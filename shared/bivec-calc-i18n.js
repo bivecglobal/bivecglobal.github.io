@@ -598,6 +598,11 @@
           + '<button type="button" class="bpt-btn sec" id="cCopyApa">' + esc(T.copyApa) + '</button>'
           + '</div><p id="cToast" class="bpt-toast" aria-live="polite"></p>';
 
+        try {
+          if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
+            global.BivecOps.trackOnce("tool_run", { lang: lang, tool: toolId, page_path: location.pathname });
+          }
+        } catch (e) {}
         document.getElementById("cCopyApa").addEventListener("click", function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(r.apa).then(function () { document.getElementById("cToast").textContent = T.copied; });
@@ -614,6 +619,11 @@
               note: T.notePrefix + " " + r.apa
             });
             document.getElementById("cToast").textContent = T.wordOk;
+            try {
+              if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
+                global.BivecOps.trackOnce("export_download", { lang: lang, tool: toolId, format: "docx", page_path: location.pathname });
+              }
+            } catch (e) {}
           }
         });
       } catch (e) {

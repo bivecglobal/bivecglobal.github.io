@@ -11,7 +11,7 @@
   // Solo se cambia desde la versión en español, que es la de entrada. Quien abre /en/ o /fr/, o vuelve de ahí al español, lo eligió.
   var deOtro = /^\/(en|pt|fr|de)\//.test(document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
   if (aqui === "es" && !deOtro && va && va !== aqui && !navigator.webdriver && !/bot|crawl|spider|google|bing|lighthouse|headless|preview|facebookexternal/i.test(navigator.userAgent)) {
-    var l = document.querySelector('link[rel="alternate"][hreflang="' + va + '"]'), u = l && new URL(l.href).pathname;
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + va + '"], link[rel="alternate"][hreflang^="' + va + '-"]'), u = l && new URL(l.href).pathname;
     if (u && u !== location.pathname) { location.replace(u + location.search + location.hash); return; }
   }
   document.addEventListener("click", function (e) {

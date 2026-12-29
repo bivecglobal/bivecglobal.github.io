@@ -145,6 +145,15 @@
   function planSpec(planKey) {
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
+      if (getPwLang() === "pt") {
+        return {
+          badge: "Um relatório · Pagamento único",
+          title: g ? "Baixar este relatório grupal com sua marca" : "Baixar este relatório com sua marca",
+          price: `$${PRECIOS.informe} USD`, term: "pagamento único · apenas este relatório",
+          cta: `Desbloquear este relatório ($${PRECIOS.informe} USD)`,
+          bullets: ["Word (.docx) editável e PDF sem marca BIVEC", "Com seu logo, CRP, assinatura e textos editados", "O PDF com marca BIVEC e o CSV continuam gratuitos"]
+        };
+      }
       return {
         badge: "Un informe · Pago único",
         title: g ? "Descargar este informe grupal con tu marca" : "Descargar este informe con tu marca",
@@ -419,7 +428,39 @@
         };
         return L[lang] || L.es;
       }
+      if (c.trigger === "informe_pt") {
+        return {
+          badge: "Passe Único · Sem assinatura",
+          title: "Relatório Word (.docx) Editável + Marca Branca (CRP)",
+          price: "$29 USD",
+          term: "pagamento único · sem assinatura · 100% local (LGPD)",
+          cta: "Desbloquear Word + Marca Branca ($29 USD)",
+          bullets: [
+            "Edite e baixe relatórios Word (.docx) profissionais sem marca d'água BIVEC",
+            "Insira seu logotipo, nome, CRP e assinatura direto no PDF e no Word",
+            "Válido em todos os 5 testes PT-BR + Pacote Editorial 600 DPI no BIVEC Studio"
+          ],
+          switchLabel: "Atende vários pacientes ou pesquisa o ano todo? Ver BIVEC Pro ($149 USD/ano)",
+          switchTo: "pro_annual"
+        };
+      }
       if (!c.studyCode && (c.trigger === "study_pass" || c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace" || c.trigger === "battery_one")) {
+        if (getPwLang() === "pt") {
+          return {
+            badge: "Passe Único · Pagamento único",
+            title: c.trigger === "report_logo" ? "Seu logo nos relatórios ($29 USD)" : "Passe Único (1 estudo / relatório)",
+            price: "$29 USD",
+            term: "pagamento único · sem assinatura · 100% local (LGPD)",
+            cta: "Ativar Passe Único ($29 USD)",
+            bullets: [
+              "Relatórios Word (.docx) editáveis com sua marca/CRP e sem marca d'água BIVEC",
+              "Pacote Editorial 600 DPI (TIFF, Word, scripts R/Python) no BIVEC Studio",
+              "100% processado no navegador (0 bytes enviados · garantia de 14 dias)"
+            ],
+            switchLabel: "Avalia o ano todo ou orienta alunos? Ver BIVEC Pro ($149 USD/ano)",
+            switchTo: "pro_annual"
+          };
+        }
         return {
           badge: "Pase de Estudio · Pago único",
           title: c.trigger === "report_logo" ? "Tu logo en 1 grupo puntual ($29 USD)" : "Pase de Estudio (para 1 grupo)",
@@ -564,6 +605,24 @@
       title = "2 tests seguidos en todos tus grupos";
     } else if (c.trigger === "account_plan") {
       title = "BIVEC Pro (todos tus estudios)";
+    }
+
+    if (c.trigger === "informe_pt" || getPwLang() === "pt") {
+      return {
+        badge: "BIVEC Pro · Plano Anual",
+        title: "BIVEC Pro (Relatórios e Pacotes Ilimitados)",
+        price: "$149 USD",
+        term: "/ ano · 1 pagamento anual (se paga a partir de 6 relatórios)",
+        cta: "Ativar BIVEC Pro ($149 USD/ano)",
+        bullets: [
+          "Relatórios Word (.docx) e PDF ilimitados com seu logotipo e CRP (sem marca BIVEC)",
+          "Todos os 5 testes PT-BR + Pacotes Editoriais 600 DPI (TIFF, Word, R/Python) no Studio",
+          "Espaços separados por clínica, projeto ou pesquisa (100% local · LGPD)",
+          "Cancele quando quiser · recibo internacional e garantia de 14 dias"
+        ],
+        switchLabel: "Apenas 1 relatório ou estudo pontual? Ver Passe Único ($29 USD)",
+        switchTo: "study_pass"
+      };
     }
 
     return {
@@ -823,20 +882,27 @@
     const pwT = getPwT();
 
     if (_ctx.view === "pro_active") {
+      const pa = {
+        pt: { badge: "Pro ativo", title: "Seu espaço tem o BIVEC Pro ativo", defSpace: "Meu espaço", b1: "Até 2.000 pessoas por grupo em estudos ilimitados", b2: "Seu logotipo salvo em todos os seus relatórios (sem marca BIVEC)", b3: "Pacotes editoriais 600 DPI e espaços separados por projeto", foot: "Precisa de recibo ou ajuda? Escreva para lab@somosbivec.com" },
+        en: { badge: "Pro active", title: "Your workspace has BIVEC Pro active", defSpace: "My workspace", b1: "Unlimited 600 DPI Publication Kits across all Studio modules", b2: "Custom lab or clinic branding on reports (no BIVEC watermark)", b3: "Separate workspaces per project, study, or client", foot: "Need an invoice or help? Email lab@somosbivec.com" },
+        fr: { badge: "Pro actif", title: "Votre espace dispose de BIVEC Pro actif", defSpace: "Mon espace", b1: "Packs Publication 600 DPI illimités sur tous les modules Studio", b2: "Votre logo sur tous vos rapports (sans marque BIVEC)", b3: "Espaces dédiés par projet, laboratoire ou clinique", foot: "Besoin d'une facture ou d'aide ? lab@somosbivec.com" },
+        de: { badge: "Pro aktiv", title: "Ihr Arbeitsbereich hat BIVEC Pro aktiv", defSpace: "Mein Bereich", b1: "Unbegrenzte 600-DPI-Publikationspakete in allen Studio-Modulen", b2: "Eigenes Logo auf allen Berichten (ohne BIVEC-Wasserzeichen)", b3: "Getrennte Arbeitsbereiche pro Projekt oder Klinik", foot: "Rechnung oder Hilfe? lab@somosbivec.com" },
+        es: { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com" }
+      }[_pwLang] || { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com" };
       card.innerHTML = `
         <div class="bpw-top">
-          <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} Pro activo</span>
+          <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} ${esc(pa.badge)}</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
-        <h3 class="bpw-h">Tu espacio tiene BIVEC Pro activo</h3>
-        <div class="bpw-target"><span>${esc(pwT.lblSpace)}</span><strong>${esc(_ctx.workspaceName || "Mi espacio")}</strong></div>
+        <h3 class="bpw-h">${esc(pa.title)}</h3>
+        <div class="bpw-target"><span>${esc(pwT.lblSpace)}</span><strong>${esc(_ctx.workspaceName || pa.defSpace)}</strong></div>
         <ul class="bpw-list">
-          <li>${SVG_CHECK}<span>Hasta 2.000 personas por grupo en estudios ilimitados</span></li>
-          <li>${SVG_CHECK}<span>Tu logo guardado en todos tus PDFs (sin marca BIVEC)</span></li>
-          <li>${SVG_CHECK}<span>2 tests seguidos, descargas .zip completas y espacios separados</span></li>
+          <li>${SVG_CHECK}<span>${esc(pa.b1)}</span></li>
+          <li>${SVG_CHECK}<span>${esc(pa.b2)}</span></li>
+          <li>${SVG_CHECK}<span>${esc(pa.b3)}</span></li>
         </ul>
         <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button>
-        <div class="bpw-trust">¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com</div>
+        <div class="bpw-trust">${esc(pa.foot)}</div>
       `;
       return;
     }

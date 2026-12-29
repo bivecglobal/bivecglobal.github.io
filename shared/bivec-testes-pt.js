@@ -27,11 +27,31 @@
     } catch (e) { return false; }
   }
   function openUpgrade() {
+    var payload = {
+      trigger: "informe_pt",
+      source: "informe_pt",
+      feature: "Relatório Word (.docx) + Marca Branca",
+      workspaceName: "Relatório Clínico Individual (PT-BR)"
+    };
     if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
-      global.BivecPaywall.open({ source: "informe_pt", feature: "Relatório Word (.docx) + Marca Branca" });
-    } else {
-      location.href = "/instituciones/#planes";
+      global.BivecPaywall.open(payload);
+      return;
     }
+    var sc = document.createElement("script");
+    sc.src = "/shared/bivec-paywall.js?v=20261229v374";
+    sc.onload = function () {
+      if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
+        global.BivecPaywall.open(payload);
+      }
+    };
+    document.head.appendChild(sc);
+  }
+  function trackOps(ev, meta) {
+    try {
+      if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
+        global.BivecOps.trackOnce(ev, Object.assign({ lang: "pt", page_path: location.pathname }, meta || {}));
+      }
+    } catch (e) {}
   }
 
   function calcLongstring(vals) {
@@ -296,6 +316,32 @@
     var perPage = spec.items.length > 30 ? 20 : spec.items.length;
     var totalPages = Math.ceil(spec.items.length / perPage);
 
+    var isApplyMode = false;
+    try { isApplyMode = new URLSearchParams(location.search).get("modo") === "aplicar"; } catch (e) {}
+    if (isApplyMode) {
+      document.body.classList.add("quiz-mode");
+      var existingBar = document.getElementById("bptApplyBar");
+      if (!existingBar && root.parentNode) {
+        var barEl = document.createElement("div");
+        barEl.id = "bptApplyBar";
+        barEl.className = "bpt-apply-bar";
+        barEl.innerHTML = "<strong>" + esc(spec.shortTitle || spec.title || "Avaliação") + "</strong><span>100 % confidencial · Processado no seu navegador</span>";
+        root.parentNode.insertBefore(barEl, root);
+      }
+    }
+    function copyApplyLink(btnEl, toastEl) {
+      var cleanUrl = location.origin + location.pathname + "?modo=aplicar";
+      var done = function () {
+        if (toastEl) toastEl.textContent = "✓ Link limpo copiado para enviar ao paciente ou participante.";
+      };
+      if (global.BivecCopy) {
+        global.BivecCopy(cleanUrl, btnEl, "✓ Link copiado", function () { done(); });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(done);
+      } else {
+        done();
+      }
+    }
     function save() { try { localStorage.setItem(STORE, JSON.stringify({ ans: state.ans, meta: state.meta })); } catch (e) {} }
     function answeredCount() { return spec.items.filter(function (it) { return state.ans[it.id] != null; }).length; }
 
@@ -314,7 +360,7 @@
         + '<label>Idade (opcional)<input type="number" id="bptAge" min="12" max="110" placeholder="Ex.: 28" value="' + esc(state.meta.age) + '"></label>'
         + '<label>Âmbito<select id="bptAmb">' + ["Autoconhecimento / Rastreio", "Clínico / Psicoterapia", "Pesquisa / TCC", "Organizacional / RH", "Educacional"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label>'
         + '</div>'
-        + '<div class="bpt-prog"><div class="bpt-prog-top"><span>Progresso: <strong>' + nAns + ' / ' + nTot + '</strong> (' + pct + ' %)' + (totalPages > 1 ? ' · Bloco ' + (state.page + 1) + ' de ' + totalPages : '') + '</span><button type="button" class="bpt-link-btn" data-act="demo">Preencher exemplo</button></div><div class="bpt-bar"><i style="width:' + pct + '%"></i></div></div>'
+        + '<div class="bpt-prog"><div class="bpt-prog-top"><span>Progresso: <strong>' + nAns + ' / ' + nTot + '</strong> (' + pct + ' %)' + (totalPages > 1 ? ' · Bloco ' + (state.page + 1) + ' de ' + totalPages : '') + '</span><span style="display:flex;gap:12px;flex-wrap:wrap">' + (!isApplyMode ? '<button type="button" class="bpt-link-btn" id="bptShareTop">Copiar link limpo para paciente/participante</button>' : '') + '<button type="button" class="bpt-link-btn" data-act="demo">Preencher exemplo</button></span></div><div class="bpt-bar"><i style="width:' + pct + '%"></i></div></div>'
         + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
         + '<ol class="bpt-list" start="' + (start + 1) + '">';
       slice.forEach(function (it, idx) {
@@ -332,8 +378,10 @@
       if (state.page > 0) html += '<button type="button" class="bpt-btn sec" data-act="prev">← Bloco anterior</button>';
       if (state.page < totalPages - 1) html += '<button type="button" class="bpt-btn pri" data-act="next">Próximo bloco →</button>';
       else html += '<button type="button" class="bpt-btn pri" data-act="finish">Calcular resultado e relatório →</button>';
-      html += '</div><p id="bptErr" class="bpt-err" role="alert"></p></div>';
+      html += '</div><p id="bptErr" class="bpt-err" role="alert"></p><p id="bptTopToast" class="bpt-toast" aria-live="polite"></p></div>';
       root.innerHTML = html;
+      var shTop = document.getElementById("bptShareTop");
+      if (shTop) shTop.addEventListener("click", function () { copyApplyLink(shTop, document.getElementById("bptTopToast")); });
       wireForm();
     }
 
@@ -341,6 +389,8 @@
       var durSec = Math.max(5, Math.round((Date.now() - state.startedAt) / 1000));
       var res = scoreTest(testId, spec, state.ans, durSec);
       var mod = buildReportModel(testId, spec, state, res);
+      trackOps("test_complete", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
+      trackOps("result_viewed", { test: testId });
       var cards = "", extra = "";
       if (testId === "rses") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Autoestima Global (RSES-10)</span><strong style="color:' + res.color + '">' + res.total + ' / 40 · ' + res.band + '</strong></div><div class="bpt-kpi"><span>Itens diretos / invertidos</span><strong>' + res.posSum + '/20 · ' + res.negSum + '/20</strong></div></div><p class="bpt-interp">' + esc(res.interp) + '</p>';
@@ -366,6 +416,7 @@
         + '<div class="bpt-actions">'
         + '<button type="button" class="bpt-btn pri" id="bptOpenReport">Ver relatório (PDF grátis / Word Pro)</button>'
         + '<button type="button" class="bpt-btn sec" id="bptCsv">Baixar CSV (Excel / SPSS)</button>'
+        + '<button type="button" class="bpt-btn sec" id="bptShareRes">Copiar link limpo para paciente/participante</button>'
         + '<button type="button" class="bpt-btn sec" id="bptReset">Refazer teste</button>'
         + '</div>'
         + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
@@ -375,6 +426,7 @@
 
       document.getElementById("bptOpenReport").addEventListener("click", function () {
         if (!global.BivecInforme) { document.getElementById("bptToast").textContent = "Carregando módulo de relatório…"; return; }
+        trackOps("export_download", { test: testId, format: "report_open" });
         global.BivecInforme.abrir(mod, {
           pro: isPro,
           alPagar: openUpgrade,
@@ -385,8 +437,11 @@
         var hdr = ["instrumento", "data", "ambito"].concat(spec.items.map(function (it) { return it.id; }));
         var vals = [testId, todayBR(), state.meta.ambito].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
         dlCsv("bivec_" + testId + "_ptbr.csv", [hdr, vals]);
+        trackOps("export_download", { test: testId, format: "csv" });
         document.getElementById("bptToast").textContent = "CSV baixado pronto para Excel, SPSS e Jamovi.";
       });
+      var shRes = document.getElementById("bptShareRes");
+      if (shRes) shRes.addEventListener("click", function () { copyApplyLink(shRes, document.getElementById("bptToast")); });
       document.getElementById("bptReset").addEventListener("click", function () {
         state.ans = {}; state.page = 0; state.done = false; state.startedAt = Date.now();
         try { localStorage.removeItem(STORE); } catch (e) {}
@@ -402,6 +457,7 @@
 
       root.querySelectorAll(".bpt-opt").forEach(function (btn) {
         btn.addEventListener("click", function () {
+          trackOps("test_start", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
           var id = btn.dataset.it, v = Number(btn.dataset.v);
           state.ans[id] = v; save();
           var li = btn.closest(".bpt-q");

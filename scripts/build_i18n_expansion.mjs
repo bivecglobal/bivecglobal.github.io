@@ -8,18 +8,13 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { LOGO_SVG, renderI18nChrome } from "./i18n_chrome_templates.mjs";
 
 const ROOT = process.cwd();
 const BASE = "https://somosbivec.com";
 const V = "20261229v372";
-const V_NEW = "20261229v373";
-
-const LOGO_SVG = `<svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg>`;
-function moonBtn(lang) {
-  const lbl = lang === "en" ? "Toggle dark mode" : lang === "fr" ? "Changer de thème" : "Alternar tema";
-  return `<button type="button" class="bvc-icon-btn" data-bvc-tema aria-label="${lbl}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`;
-}
-const MENU_BTN = `<button type="button" class="bvc-icon-btn bvc-mob-toggle" data-menu aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>`;
+const V_INFORME = "20261229v375";
+const V_NEW = "20261229v374";
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -33,35 +28,11 @@ function writePage(relUrl, html) {
 }
 
 function buildNav(lang, active) {
+  const chrome = renderI18nChrome(lang, active);
   if (lang === "pt") {
     return {
       skip: "Pular para o conteúdo principal",
-      header: `<header id="siteHeader" class="bvc-hdr"><div class="bvc-hdr-in">
-        <a class="bvc-brand" href="/pt/" aria-label="BIVEC Open Lab Brasil">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Brasil</span></span></a>
-        <nav class="bvc-nav" aria-label="Navegação principal">
-          <a class="bvc-nav-link"${active === "tests" ? ' aria-current="page"' : ""} href="/pt/avaliacao/">Testes</a>
-          <a class="bvc-nav-link"${active === "calcs" ? ' aria-current="page"' : ""} href="/pt/ferramentas/">Calculadoras</a>
-          <a class="bvc-nav-link"${active === "studio" ? ' aria-current="page"' : ""} href="/pt/studio/">Studio</a>
-          <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpeza</a>
-          <a class="bvc-nav-link" href="/">Español</a>
-        </nav>
-        <div class="bvc-hdr-actions">${moonBtn("pt")}${MENU_BTN}</div>
-      </div></header>
-      <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Menu móvel">
-        <a class="bvc-mob-a" href="/pt/">Início Brasil</a>
-        <a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a>
-        <a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/pt/studio/">BIVEC Studio</a>
-        <a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a>
-        <a class="bvc-mob-a" href="/">Versión en Español</a>
-      </nav></div>
-      <nav class="bvm-tabs no-print" aria-label="Navegação móvel">
-        <a href="/pt/avaliacao/"${active === "tests" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg><span>Testes</span></a>
-        <a href="/pt/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a>
-        <a href="/pt/ferramentas/"${active === "calcs" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a>
-        <a href="/pt/limpeza-dados-questionario/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M7 12h10M10 18h4"/></svg><span>Limpeza</span></a>
-        <span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span>
-      </nav>`,
+      header: chrome.combined,
       footer: `<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/pt/">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Brasil</span></span></a><p>Laboratório independente de psicometria aberta e bioestatística 100 % local no navegador (0 bytes enviados · LGPD · licença aberta).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">Testes Gratuitos (PT-BR)</p><a href="/pt/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a><a href="/pt/phq-gad/">PHQ-9 e GAD-7</a><a href="/pt/burnout-laboral/">Burnout CBI-19</a><a href="/pt/orientacao-vocacional/">Orientação Vocacional (Holland)</a><a href="/pt/big-five/">Personalidade Big Five</a></div>
@@ -73,35 +44,7 @@ function buildNav(lang, active) {
   if (lang === "en") {
     return {
       skip: "Skip to main content",
-      header: `<header id="siteHeader" class="bvc-hdr"><div class="bvc-hdr-in">
-        <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab English">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
-        <nav class="bvc-nav" aria-label="Main navigation">
-          <a class="bvc-nav-link" href="/en/studio/">Studio</a>
-          <a class="bvc-nav-link"${active === "calcs" ? ' aria-current="page"' : ""} href="/en/tools/">Calculators</a>
-          <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Cleaner</a>
-          <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
-          <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
-          <a class="bvc-nav-link" href="/">Español</a>
-        </nav>
-        <div class="bvc-hdr-actions">${moonBtn("en")}${MENU_BTN}</div>
-      </div></header>
-      <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Mobile navigation">
-        <a class="bvc-mob-a" href="/en/">Home (EN)</a>
-        <a class="bvc-mob-a" href="/en/studio/">BIVEC Studio</a>
-        <a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a>
-        <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a>
-        <a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a>
-        <a class="bvc-mob-a" href="/developers/#planes-api">API &amp; MCP</a>
-        <a class="bvc-mob-a" href="/pt/">Português (BR)</a>
-        <a class="bvc-mob-a" href="/">Español</a>
-      </nav></div>
-      <nav class="bvm-tabs no-print" aria-label="Mobile navigation">
-        <a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a>
-        <a href="/en/tools/"${active === "calcs" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a>
-        <a href="/en/survey-data-cleaner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M7 12h10M10 18h4"/></svg><span>Cleaner</span></a>
-        <a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/></svg><span>Data</span></a>
-        <span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span>
-      </nav>`,
+      header: chrome.combined,
       footer: `<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
@@ -112,32 +55,7 @@ function buildNav(lang, active) {
   }
   return {
     skip: "Aller au contenu principal",
-    header: `<header id="siteHeader" class="bvc-hdr"><div class="bvc-hdr-in">
-      <a class="bvc-brand" href="/fr/" aria-label="BIVEC Open Lab Français">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Français</span></span></a>
-      <nav class="bvc-nav" aria-label="Navigation principale">
-        <a class="bvc-nav-link" href="/fr/studio/">Studio</a>
-        <a class="bvc-nav-link"${active === "calcs" ? ' aria-current="page"' : ""} href="/fr/outils/">Calculatrices</a>
-        <a class="bvc-nav-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ</a>
-        <a class="bvc-nav-link" href="/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/">Guide</a>
-        <a class="bvc-nav-link" href="/">Español</a>
-      </nav>
-      <div class="bvc-hdr-actions">${moonBtn("fr")}${MENU_BTN}</div>
-    </div></header>
-    <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Menu mobile">
-      <a class="bvc-mob-a" href="/fr/">Accueil (FR)</a>
-      <a class="bvc-mob-a" href="/fr/studio/">BIVEC Studio</a>
-      <a class="bvc-mob-a" href="/fr/outils/">Calculatrices APA 7</a>
-      <a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a>
-      <a class="bvc-mob-a" href="/en/">English (EN)</a>
-      <a class="bvc-mob-a" href="/pt/">Português (BR)</a>
-      <a class="bvc-mob-a" href="/">Español</a>
-    </nav></div>
-    <nav class="bvm-tabs no-print" aria-label="Navigation mobile">
-      <a href="/fr/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a>
-      <a href="/fr/outils/"${active === "calcs" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a>
-      <a href="/fr/outils/iramuteq-en-ligne-reinert/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/></svg><span>IRaMuTeQ</span></a>
-      <span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span>
-    </nav>`,
+    header: chrome.combined,
     footer: `<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
       <div class="bvc-ftr-about"><a class="bvc-brand" href="/fr/">${LOGO_SVG}<span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Français</span></span></a><p>Laboratoire indépendant de biostatistique, IRaMuTeQ en ligne et calculatrices APA 7 100 % locales dans votre navigateur (0 donnée envoyée · RGPD).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
       <div class="bvc-ftr-col"><p class="bvc-ftr-h">Calculatrices APA 7</p><a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Alpha de Cronbach &amp; Oméga</a><a href="/fr/outils/v-aiken-validite-contenu/">V d'Aiken</a><a href="/fr/outils/test-normalite-shapiro-wilk/">Shapiro-Wilk</a><a href="/fr/outils/indice-changement-fiable-rci/">RCI Clinique</a><a href="/fr/outils/">Toutes les calculatrices →</a></div>
@@ -365,7 +283,7 @@ for (const t of PT_TESTS) {
     <div class="bpt-badges">${t.badges.map(b => `<span>${esc(b)}</span>`).join("")}</div>
   </section>
   <div id="bptTestRoot"></div>
-  <p class="bpt-satepsi"><strong>Transparência SATEPSI / CFP (Brasil):</strong> instrumento científico de domínio público / uso livre destinado a rastreio, pesquisa acadêmica (TCC), ensino e autoconhecimento. Não substitui testes psicológicos privativos avaliados pelo SATEPSI nem diagnóstico clínico. Em emergência emocional no Brasil, ligue grátis para o <strong>CVV (188)</strong>.</p>
+  <p class="bpt-satepsi bpt-seo-extra"><strong>Transparência SATEPSI / CFP (Brasil):</strong> instrumento científico de domínio público / uso livre destinado a rastreio, pesquisa acadêmica (TCC), ensino e autoconhecimento. Não substitui testes psicológicos privativos avaliados pelo SATEPSI nem diagnóstico clínico. Em emergência emocional no Brasil, ligue grátis para o <strong>CVV (188)</strong>.</p>
   <section class="bpt-faq" aria-label="Perguntas frequentes">
     <h2 class="bpt-sec-h">Perguntas frequentes</h2>
     ${t.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
@@ -373,9 +291,9 @@ for (const t of PT_TESTS) {
   const scripts = `
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
   <script src="/shared/bivec-paywall.js?v=20261229v374" defer></script>
-  <script src="/shared/bivec-informe.js?v=${V}" defer></script>
-  <script src="/shared/bivec-testes-pt-data.js?v=${V}" defer></script>
-  <script src="/shared/bivec-testes-pt.js?v=${V}" defer></script>
+  <script src="/shared/bivec-informe.js?v=${V_INFORME}" defer></script>
+  <script src="/shared/bivec-testes-pt-data.js?v=${V_NEW}" defer></script>
+  <script src="/shared/bivec-testes-pt.js?v=${V_NEW}" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecTestesPT)BivecTestesPT.mount("bptTestRoot","${t.id}");});</script>`;
   writePage(t.url, renderShell({ lang: "pt", htmlLang: "pt-BR", url: t.url, title: t.title, desc: t.desc, active: "tests", alternates: alts, jsonLd, bodyHtml, scripts }));
   generatedUrls.push(t.url);

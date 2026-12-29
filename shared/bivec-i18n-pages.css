@@ -1,5 +1,5 @@
 /* BIVEC Open Lab — Shared Styles for i18n Portals, PT-BR Psychological Tests & Multilingual Calculators */
-:root{--bpt-navy:#142B47;--bpt-teal:#0F766E;--bpt-ink:#1B2430;--bpt-muted:#556274;--bpt-bg:#FAF9F6;--bpt-card:#FFFFFF;--bpt-line:#DCE3EC;--bpt-soft:#F3F6FA;--bpt-rad:14px}
+:root{--bpt-navy:#142B47;--bpt-teal:#0F766E;--bpt-ink:#0F172A;--bpt-muted:#475569;--bpt-bg:#FFFFFF;--bpt-card:#FFFFFF;--bpt-line:#E2E8F0;--bpt-soft:#F8FAFC;--bpt-rad:14px}
 html[data-theme="dark"]{--bpt-bg:#0F172A;--bpt-card:#162033;--bpt-ink:#E5EDF5;--bpt-muted:#9FB0C4;--bpt-line:#26344B;--bpt-soft:#1D2A40;--bpt-navy:#93C5FD;--bpt-teal:#2DD4BF}
 body.bpt-page{margin:0;background:var(--bpt-bg);color:var(--bpt-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.58}
 .bpt-wrap{max-width:1040px;margin:0 auto;padding:22px 18px 88px}
@@ -68,3 +68,11 @@ html[data-theme="dark"] .bpt-opt.sel{background:#0F766E;border-color:#0F766E}
 .bpt-faq details p{margin:8px 0 0;color:var(--bpt-muted);font-size:.94rem}
 .bpt-tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:0 0 14px}
 @media(max-width:680px){.bpt-wrap{padding:14px 12px 92px}.bpt-hero,.bpt-card{padding:16px 14px}.bpt-opts{flex-direction:column}.bpt-opt,.bpt-btn{width:100%;border-radius:12px}}
+
+/* Distraction-free external participant mode (?modo=aplicar) */
+.bpt-apply-bar{display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 16px;border-radius:12px;background:var(--bpt-soft);border:1px solid var(--bpt-line);font-size:.88rem;color:var(--bpt-ink);flex-wrap:wrap}
+.bpt-apply-bar strong{color:var(--bpt-navy)}
+.bpt-apply-bar span{color:var(--bpt-teal);font-weight:600;font-size:.82rem}
+body.quiz-mode .bvc-hdr,body.quiz-mode .bvc-ftr,body.quiz-mode .bvm-tabs,body.quiz-mode #bvcOpsFab,body.quiz-mode .bpt-crumb,body.quiz-mode .bpt-hero,body.quiz-mode .bpt-seo-extra,body.quiz-mode .bpt-faq{display:none !important}
+body.quiz-mode .bpt-wrap{max-width:760px;padding:18px 14px 48px}
+body.quiz-mode .bpt-apply-bar{display:flex}
