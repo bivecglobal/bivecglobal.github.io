@@ -982,38 +982,80 @@
   </url>
   <url>
     <loc>https://somosbivec.com/voluntariado/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/og.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/noche.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/elvira.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/mascaras.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/faro.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/claridad/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/claridad/og.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/elvira.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/auditoria-ia/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/auditoria-ia/og.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/mascaras.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/lineas-ayuda/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/lineas-ayuda/og.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/faro.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/segunda-mirada/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/segunda-mirada/og.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/voluntariado/img/noche.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/segunda-mirada/resultados/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/segunda-mirada/og.png</image:loc>
+    </image:image>
   </url>
 </urlset>
