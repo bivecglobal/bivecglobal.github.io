@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261229v356" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261229v357" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261228p0" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -134,7 +134,7 @@
     .sheet-btn:hover { background:var(--subtle); color:var(--accent); }
     .sheet-btn.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
     .sheet-btn.danger { color:var(--err); }
-    .toast-pill { position:fixed; left:50%; bottom:calc(132px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); background:#0f172a; color:#f8fafc; padding:0.68rem 1.05rem; border-radius:999px; font-size:0.82rem; font-weight:500; box-shadow:0 10px 28px rgba(15,23,42,0.28); z-index:260; opacity:0; pointer-events:none; transition:opacity 0.18s ease, transform 0.18s ease; max-width:calc(100vw - 2rem); text-align:center; }
+    .toast-pill { position:fixed; left:50%; bottom:calc(132px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); background:#0f172a; color:#f8fafc; padding:0.68rem 1.05rem; border-radius:12px; font-size:0.82rem; font-weight:500; box-shadow:0 10px 28px rgba(15,23,42,0.28); z-index:260; opacity:0; pointer-events:none; transition:opacity 0.18s ease, transform 0.18s ease; width:max-content; max-width:calc(100vw - 2rem); text-align:center; }
     .toast-pill.show { opacity:1; transform:translate(-50%, 0); }
     .toast-pill.err { background:#991b1b; }
     @media (min-width: 821px) { .toast-pill { bottom:24px; } }

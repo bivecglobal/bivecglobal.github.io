@@ -425,7 +425,7 @@
     .sgic-badge { font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; background: #fff; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0.2rem 0.5rem; color: var(--accent); font-weight: 700; }
 
     /* TOAST Y MODALES UNIFICADOS */
-    .toast-pill { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: #0F172A; color: #F8FAFC; padding: 0.65rem 1.05rem; border-radius: 999px; font-size: 0.83rem; font-weight: 500; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28); z-index: 260; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; max-width: calc(100vw - 1.5rem); }
+    .toast-pill { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: #0F172A; color: #F8FAFC; padding: 0.65rem 1.05rem; border-radius: 12px; font-size: 0.83rem; font-weight: 500; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28); z-index: 260; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; width: max-content; max-width: calc(100vw - 1.5rem); }
     .toast-pill.show { opacity: 1; transform: translate(-50%, 0); }
     .toast-pill.err { background: #991B1B; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 220; padding: 1rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease, visibility 0.18s ease; }

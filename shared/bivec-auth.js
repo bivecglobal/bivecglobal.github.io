@@ -50,8 +50,8 @@
       errExists: "Ese correo ya tiene cuenta. Ingresa tu contraseña para entrar.",
       errCreds: "Correo o contraseña incorrectos.",
       errGeneric: "No se pudo completar el acceso. Intenta de nuevo.",
-      toastSignedIn: "Sesión iniciada · Sigues en esta página",
-      toastSignedInAs: "Sesión iniciada como {name}",
+      toastSignedIn: "Sesión activa",
+      toastSignedInAs: "Hola, {name}",
       toastSignedOut: "Sesión cerrada",
       openPanel: "Abrir mi panel y estudios",
       goPanelShort: "Mi panel",
@@ -482,7 +482,7 @@
     ".bva-inp{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#FFFFFF;color:#0F172A;font:400 16px/1.3 inherit}",
     ".bva-inp:focus{outline:2px solid #142B47;outline-offset:1px;border-color:#142B47}",
     ".bva-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px!important;border:0;background:transparent;color:#64748B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px}",
-    ".bva-btn{width:100%;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid #142B47;background:#142B47;color:#FFFFFF;font:600 .92rem/1 inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none!important;margin-top:4px}",
+    ".bva-btn{width:100%;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #142B47;background:#142B47;color:#FFFFFF;font:600 .92rem/1.2 inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none!important;margin-top:4px;white-space:nowrap}",
     ".bva-btn:hover{background:#0D1E33;border-color:#0D1E33}",
     ".bva-btn:disabled{opacity:.6;cursor:wait}",
     ".bva-btn-ghost{background:#F8FAFC;border-color:#CBD5E1;color:#142B47!important;margin-top:8px}",
@@ -496,10 +496,12 @@
     ".bva-uname{font-size:.92rem;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".bva-umail{font-size:.78rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".bva-plan{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;background:#ECFDF5;color:#0F766E;border:1px solid #A7F3D0}",
-    ".bva-toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:1270;background:#0F172A;color:#F8FAFC;padding:10px 15px;border-radius:999px;box-shadow:0 14px 36px rgba(15,23,42,.32);font:500 .84rem/1.3 Inter,InterFallback,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .2s ease}",
-    ".bva-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}",
-    ".bva-toast a{color:#5EEAD4!important;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}",
-    "@media(min-width:681px){.bva-toast{bottom:24px}}",
+    ".bva-toast{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateY(14px);z-index:1270;background:#0F172A;color:#F8FAFC;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(15,23,42,.28);font:500 .85rem/1.3 Inter,InterFallback,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .2s ease;box-sizing:border-box}",
+    ".bva-toast.show{opacity:1;pointer-events:auto;transform:translateY(0)}",
+    ".bva-toast .bva-tmsg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}",
+    ".bva-toast .bva-tdot{width:8px;height:8px;border-radius:999px;background:#14B8A6;flex:none}",
+    ".bva-toast a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:8px;background:rgba(94,234,212,.14);color:#5EEAD4!important;font-weight:600;font-size:.8rem;text-decoration:none!important;white-space:nowrap}",
+    "@media(min-width:681px){.bva-toast{left:50%;right:auto;bottom:24px;width:max-content;max-width:min(440px,calc(100vw - 32px));transform:translate(-50%,14px);gap:14px}.bva-toast.show{transform:translate(-50%,0)}}",
     "@media(max-width:680px){.bva-bg{align-items:flex-end;padding:0}.bva-card{max-width:none;border-radius:20px 20px 0 0;border-bottom:0;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%)}.bva-bg.open .bva-card{transform:translateY(0)}.bva-grip{display:block}}",
     "html[data-theme='dark'] .bva-card{background:#131F33;color:#F1F5F9;border-color:#263754}",
     "html[data-theme='dark'] .bva-gslot{color-scheme:light}",
@@ -538,12 +540,15 @@
       el.className = "bva-toast no-print";
       el.setAttribute("role", "status");
       el.setAttribute("aria-live", "polite");
+      el.addEventListener("click", function (ev) {
+        if (!ev.target || !ev.target.closest || !ev.target.closest("a")) el.classList.remove("show");
+      });
       document.body.appendChild(el);
     }
-    el.innerHTML = "<span>" + esc(msg) + "</span>" + (withPanelLink ? '<a href="/app/" rel="nofollow">' + esc(T().goPanelShort) + " &#8594;</a>" : "");
+    el.innerHTML = '<span class="bva-tmsg"><i class="bva-tdot" aria-hidden="true"></i>' + esc(msg) + '</span>' + (withPanelLink ? '<a href="/app/" rel="nofollow">' + esc(T().goPanelShort) + " &#8594;</a>" : "");
     el.classList.add("show");
     clearTimeout(_toastTimer);
-    _toastTimer = setTimeout(function () { el.classList.remove("show"); }, 4600);
+    _toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3600);
   }
 
   var LOGO_SVG = '<svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex:none"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg>';
