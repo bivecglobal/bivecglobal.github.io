@@ -883,9 +883,17 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/formato-juicio-expertos-word/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-formato-juicio-expertos-word.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ficha-juizes-especialistas-word/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/expert-content-validity-form-word/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/grille-validation-experts-word/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-chile/</loc>
@@ -2702,5 +2710,47 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/ficha-juizes-especialistas-word/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-ficha-juizes-especialistas-word.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ficha-juizes-especialistas-word/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/expert-content-validity-form-word/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/grille-validation-experts-word/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/expert-content-validity-form-word/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-expert-content-validity-form-word.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ficha-juizes-especialistas-word/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/expert-content-validity-form-word/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/grille-validation-experts-word/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/grille-validation-experts-word/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-grille-validation-experts-word.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ficha-juizes-especialistas-word/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/expert-content-validity-form-word/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/grille-validation-experts-word/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/formato-juicio-expertos-word/"/>
   </url>
 </urlset>

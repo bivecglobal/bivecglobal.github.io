@@ -41,8 +41,15 @@ def frase(t, cambia, c='txt'):
     a, m, b = limpia(t); h = hijos(m)
     if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
     return a + cambia(m, c) + b
-EXACTOS = {' y P67 = ', ' y b = ', 'Puntaje_Directo;Frecuencia;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Caso;Puntaje_Directo;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Baremo_Tabla_BIVEC.csv', 'Casos_Baremados_SPSS_BIVEC.csv', 'cuestionable', 'a priori', 'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
+EXACTOS = {' y P67 = ', ' y b = ', 'Puntaje_Directo;Frecuencia;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Caso;Puntaje_Directo;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Baremo_Tabla_BIVEC.csv', 'Casos_Baremados_SPSS_BIVEC.csv', 'cuestionable', 'a priori', 'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'Atentamente,', 'Autor(es)', 'BIVEC_Plantilla_Tabulacion_', 'Jueces.csv', 'BIVEC_Formato_Juicio_Expertos_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
 CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
+VALORES = {  # ejemplos escritos dentro de casillas
+ 'Estrés académico y estrategias de afrontamiento en estudiantes universitarios': {'en': 'Academic stress and coping strategies in university students', 'pt': 'Estresse acadêmico e estratégias de enfrentamento em estudantes universitários', 'fr': "Stress universitaire et stratégies d'adaptation chez les étudiants"},
+ 'María Fernanda Paredes López': {'en': 'Emily Carter', 'pt': 'Mariana Souza Ribeiro', 'fr': 'Camille Moreau'},
+ 'Facultad de Ciencias Humanas y Sociales': {'en': 'School of Social Sciences', 'pt': 'Faculdade de Ciências Humanas e Sociais', 'fr': 'Faculté des sciences humaines et sociales'},
+ 'Cuestionario de Estrés Académico Universitario (CEAU-8)': {'en': 'University Academic Stress Questionnaire (8 items)', 'pt': 'Questionário de Estresse Acadêmico Universitário (8 itens)', 'fr': 'Questionnaire de stress universitaire (8 items)'},
+ 'Estrés académico': {'en': 'Academic stress', 'pt': 'Estresse acadêmico', 'fr': 'Stress universitaire'},
+}
 def es_texto_js(lit):
     """¿Este literal de código es un texto que lee una persona?"""
     x = lit[1:-1]
@@ -174,6 +181,8 @@ PRUEBA = {'en': 'Work Burnout (CBI-19)', 'pt': 'Burnout no Trabalho (CBI-19)', '
 def codigo_pagina(s, l):
     s = s.replace('lang: "es"', f'lang: "{l}"').replace('renderPillHtml(rec, "es")', f'renderPillHtml(rec, "{l}")')
     s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l])
+    s = s.replace('"indice-de-lawshe-cvr/" : "v-de-aiken/"', '"%s/" : "%s/"' % tuple(RUTAS[f'/herramientas/{x}/'][l].strip('/').split('/')[-1] for x in ('indice-de-lawshe-cvr', 'v-de-aiken')))
+    if l == 'en': s = s.replace('[hdr.join(";")]', '[hdr.join(",")]').replace('concat(blanks).join(";")', 'concat(blanks).join(",")')  # Excel en inglés separa con coma
     s = re.sub(r'(matHeaders = \[[^\]]*)"DE"', lambda m: m.group(1) + '"' + {'en': 'SD', 'pt': 'DP', 'fr': 'ET'}[l] + '"', s)
     if l == 'en':
         s = re.sub(r'([≥≤] ?)(\d+),(\d+)', r'\1\2.\3', s)
@@ -250,6 +259,7 @@ def arma(es, l, L):
     if 'bivec-i18n-pages.css' not in head: pass
     ex = os.path.join(AQUI, 'extra', f'{l}-inicio.html')
     if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
+    for a, b in VALORES.items(): main = main.replace(f'value="{a}"', f'value="{b[l]}"')
     if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
     if es == '/' and l != 'pt':  # fuera del español y el portugués, lo primero son las calculadoras (los tests están en español)
         main = main.replace('class="ini-b" href="/evaluacion/"', 'class="ini-b" href="@@"').replace('<p class="hero-sublink">', '<p class="hero-sublink" data-x>', 1)

@@ -69,6 +69,13 @@
   "src": "/en/tools/img/apa7-table-example-effect-size-converter.webp",
   "w": 1200
  },
+ "/en/tools/expert-content-validity-form-word/": {
+  "alt": "Example: Rating matrix with four criteria per item, ready for the expert",
+  "cap": "Rating matrix with four criteria per item, ready for the expert. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/example-expert-content-validity-form-word.webp",
+  "w": 1200
+ },
  "/en/tools/iramuteq-reinert-web/": {
   "alt": "Example: Word-class dendrogram using the Reinert method",
   "cap": "Word-class dendrogram using the Reinert method. Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -300,6 +307,13 @@
   "src": "/fr/outils/img/exemple-graphique-bland-altman.webp",
   "w": 1200
  },
+ "/fr/outils/grille-validation-experts-word/": {
+  "alt": "Exemple : Matrice d’évaluation avec quatre critères par item, prête pour l’expert",
+  "cap": "Matrice d’évaluation avec quatre critères par item, prête pour l’expert. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 784,
+  "src": "/fr/outils/img/exemple-grille-validation-experts-word.webp",
+  "w": 1200
+ },
  "/fr/outils/indice-changement-fiable-rci/": {
   "alt": "Exemple de tableau APA 7 : Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression))",
   "cap": "Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression)). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -517,6 +531,13 @@
   "src": "/herramientas/img/ejemplo-curva-roc-delong.webp",
   "w": 1200
  },
+ "/herramientas/formato-juicio-expertos-word/": {
+  "alt": "Ejemplo: Matriz de validación con cuatro criterios para cada ítem, lista para el experto",
+  "cap": "Matriz de validación con cuatro criterios para cada ítem, lista para el experto. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 824,
+  "src": "/herramientas/img/ejemplo-formato-juicio-expertos-word.webp",
+  "w": 1200
+ },
  "/herramientas/generador-baremos-percentiles/": {
   "alt": "Tabla APA 7 de ejemplo: Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30)",
   "cap": "Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -711,6 +732,13 @@
   "cap": "Curva ROC com AUC e comparação de DeLong. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 937,
   "src": "/pt/ferramentas/img/exemplo-curva-roc-delong.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/ficha-juizes-especialistas-word/": {
+  "alt": "Exemplo: Matriz de avaliação com quatro critérios por item, pronta para o juiz",
+  "cap": "Matriz de avaliação com quatro critérios por item, pronta para o juiz. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 724,
+  "src": "/pt/ferramentas/img/exemplo-ficha-juizes-especialistas-word.webp",
   "w": 1200
  },
  "/pt/ferramentas/grafico-bland-altman/": {

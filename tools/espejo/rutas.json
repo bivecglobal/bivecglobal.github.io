@@ -236,5 +236,11 @@
   "pt": "/pt/voluntariado/",
   "fr": "/fr/benevolat/",
   "espejo": 1
+ },
+ "/herramientas/formato-juicio-expertos-word/": {
+  "en": "/en/tools/expert-content-validity-form-word/",
+  "pt": "/pt/ferramentas/ficha-juizes-especialistas-word/",
+  "fr": "/fr/outils/grille-validation-experts-word/",
+  "espejo": 1
  }
 }

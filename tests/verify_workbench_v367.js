@@ -42,7 +42,7 @@ const i18nTools = [
 
 check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n tools", () => {
   assert.strictEqual(esTools.length, 35, `Expected 35 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 105, `Expected 105 i18n tools, got ${i18nTools.length}`);
+  assert.strictEqual(i18nTools.length, 108, `Expected 108 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");

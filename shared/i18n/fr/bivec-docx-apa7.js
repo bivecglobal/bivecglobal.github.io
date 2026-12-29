@@ -788,7 +788,7 @@
 
   var NEXT_STEP_FLOW = {
     "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Étape suivante : lettre de consentement →" },
-    "/herramientas/consentimiento-informado-tesis/": { href: "/herramientas/formato-juicio-expertos-word/", label: "Étape suivante : grille pour experts →" },
+    "/herramientas/consentimiento-informado-tesis/": { href: "/fr/outils/grille-validation-experts-word/", label: "Étape suivante : grille pour experts →" },
     "/herramientas/formato-juicio-expertos-word/": { href: "/fr/outils/v-aiken-validite-contenu/", label: "Étape suivante : V d'Aiken →" },
     "/herramientas/v-de-aiken/": { href: "/fr/outils/alpha-cronbach-omega-mcdonald/", label: "Étape suivante : fidélité alpha et oméga →" },
     "/herramientas/indice-de-lawshe-cvr/": { href: "/fr/outils/alpha-cronbach-omega-mcdonald/", label: "Étape suivante : fidélité alpha et oméga →" },

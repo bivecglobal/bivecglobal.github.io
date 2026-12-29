@@ -535,6 +535,28 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/formato-juicio-expertos-word/": [
+    [
+     "Can I use this form to report a content validity index (I-CVI)?",
+     "Yes, with the 1–4 scale. The I-CVI is the share of experts who rate an item 3 or 4 for relevance. One widely cited review treats .78 or higher, with three or more experts, as evidence of good content validity. Say in your Methods section which column you used.",
+     [
+      [
+       "Polit, Beck and Owen (2007), Is the CVI an acceptable indicator of content validity?",
+       "https://pubmed.ncbi.nlm.nih.gov/17654487/"
+      ]
+     ]
+    ],
+    [
+     "Who counts as a subject matter expert for a thesis?",
+     "Someone who can judge the topic or the method: a researcher who has published on the construct, a clinician or teacher who works with that population, or a specialist in measurement. Report each expert's field and years of experience, because readers judge the panel as much as the number.",
+     []
+    ],
+    [
+     "Should I include people from the target population?",
+     "It helps. Experts judge whether the items cover the construct, but only the people who will answer can tell you whether they understand the wording. Run a short round of interviews with them and report it separately from the expert panel.",
+     []
+    ]
    ]
   },
   "pt": {
@@ -1055,6 +1077,33 @@
      "Se você aplica um teste estatístico, escreva as duas hipóteses: H₀ (não há diferença ou relação) e H₁ (há). Lembre que nunca se «aceita» H₀; diz-se que não foi rejeitada.",
      []
     ]
+   ],
+   "/herramientas/formato-juicio-expertos-word/": [
+    [
+     "Como calculo o IVC com esta ficha?",
+     "Use a escala de 1 a 4. O índice de validade de conteúdo de cada item é a proporção de juízes que deram nota 3 ou 4. Explique no método qual critério você usou, por exemplo a Relevância, e qual ponto de corte adotou.",
+     [
+      [
+       "Alexandre e Coluci (2011), Validade de conteúdo",
+       "https://www.redalyc.org/pdf/630/63019107006.pdf"
+      ]
+     ]
+    ],
+    [
+     "Onde encontro juízes especialistas no Brasil?",
+     "Muita gente procura pelo Currículo Lattes, filtrando por formação, produção e experiência no tema. Escreva no trabalho os critérios que usou para escolher cada juiz e quantos convites enviou.",
+     [
+      [
+       "Alexandre e Coluci (2011), Validade de conteúdo",
+       "https://www.redalyc.org/pdf/630/63019107006.pdf"
+      ]
+     ]
+    ],
+    [
+     "Preciso do TCLE para os juízes?",
+     "Pergunte ao CEP da sua instituição antes de enviar a carta. Quando os juízes são considerados participantes da pesquisa, eles também assinam o termo de consentimento. A declaração que você baixa aqui registra a avaliação; ela não substitui o TCLE.",
+     []
+    ]
    ]
   },
   "fr": {
@@ -1563,6 +1612,33 @@
       [
        "Revue des sciences de l’éducation (2009) : p, taille de l’effet et puissance",
        "https://www.erudit.org/fr/revues/rse/2009-v35-n1-rse2955/029931ar.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/formato-juicio-expertos-word/": [
+    [
+     "Dit-on « juges », « experts » ou « comité d'experts » ?",
+     "Les trois expressions se rencontrent. « Comité d'experts » s'emploie surtout quand les personnes discutent ensemble, par exemple pour adapter un questionnaire d'une autre langue. Ici, chaque expert note seul, sans voir les réponses des autres : précisez-le dans la méthode.",
+     []
+    ],
+    [
+     "Faut-il aussi tester le questionnaire auprès du public visé ?",
+     "Oui, c'est une étape différente. Les experts jugent si les items couvrent le sujet ; un pré-test auprès de quelques personnes du public visé montre si les questions sont bien comprises. Présentez les deux étapes séparément.",
+     [
+      [
+       "Concevoir, traduire et valider un questionnaire (HAL)",
+       "https://hal-lara.archives-ouvertes.fr/hal-01420163/document"
+      ]
+     ]
+    ],
+    [
+     "Puis-je calculer un indice de validité de contenu (IVC) avec cette grille ?",
+     "Oui, avec l'échelle de 1 à 4. L'IVC d'un item est la part d'experts qui donnent 3 ou 4 pour la pertinence. Une synthèse souvent citée considère qu'une valeur de 0,78 ou plus, avec au moins trois experts, indique une bonne validité de contenu.",
+     [
+      [
+       "Polit, Beck and Owen (2007), Is the CVI an acceptable indicator of content validity?",
+       "https://pubmed.ncbi.nlm.nih.gov/17654487/"
       ]
      ]
     ]

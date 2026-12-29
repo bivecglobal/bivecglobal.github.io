@@ -788,7 +788,7 @@
 
   var NEXT_STEP_FLOW = {
     "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Próximo passo: Termo de consentimento →" },
-    "/herramientas/consentimiento-informado-tesis/": { href: "/herramientas/formato-juicio-expertos-word/", label: "Próximo passo: Formulário para juízes →" },
+    "/herramientas/consentimiento-informado-tesis/": { href: "/pt/ferramentas/ficha-juizes-especialistas-word/", label: "Próximo passo: Formulário para juízes →" },
     "/herramientas/formato-juicio-expertos-word/": { href: "/pt/ferramentas/v-de-aiken/", label: "Próximo passo: Calcular o V de Aiken →" },
     "/herramientas/v-de-aiken/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Confiabilidade alfa e ômega →" },
     "/herramientas/indice-de-lawshe-cvr/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Confiabilidade alfa e ômega →" },
