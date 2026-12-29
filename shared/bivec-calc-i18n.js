@@ -444,7 +444,7 @@
           kpis: [["W", fmtN(s.W, 4, lang)], ["p", fmtP(s.p, lang)], ["N", String(s.n)], [lang === "pt" ? "Normal?" : lang === "fr" ? "Normale ?" : "Normal?", norm ? T.yes : T.no]],
           verdict: rec, apa: apa,
           headers: lang === "pt" ? ["Estatística", "Valor"] : lang === "fr" ? ["Statistique", "Valeur"] : ["Statistic", "Value"],
-          rows: [["N", String(s.n)], ["Shapiro-Wilk W", fmtN(s.W, 4, lang)], ["p", fmtP(s.p, lang)], ["M / SD", fmtN(s.mean, 2, lang) + " / " + fmtN(s.sd, 2, lang)], ["Mdn / IQR", fmtN(s.median, 2, lang) + " / " + fmtN(s.iqr, 2, lang)], [lang === "pt" ? "Assimetria / Curtose" : lang === "fr" ? "Asymétrie / Aplatissement" : "Skewness / Kurtosis", fmtN(s.skew, 3, lang) + " / " + fmtN(s.kurt, 3, lang)]]
+          rows: [["N", String(s.n)], ["Shapiro-Wilk W", fmtN(s.W, 4, lang)], ["p", fmtP(s.p, lang)], [lang === "pt" ? "M / DP" : lang === "fr" ? "M / ET" : "M / SD", fmtN(s.mean, 2, lang) + " / " + fmtN(s.sd, 2, lang)], [lang === "pt" ? "Mdn / IIQ" : lang === "fr" ? "Mdn / EIQ" : "Mdn / IQR", fmtN(s.median, 2, lang) + " / " + fmtN(s.iqr, 2, lang)], [lang === "pt" ? "Assimetria / Curtose" : lang === "fr" ? "Asymétrie / Aplatissement" : "Skewness / Kurtosis", fmtN(s.skew, 3, lang) + " / " + fmtN(s.kurt, 3, lang)]]
         };
       }
 

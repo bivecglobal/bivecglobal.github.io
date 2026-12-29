@@ -12,9 +12,13 @@ import path from "node:path";
 const ROOT = process.cwd();
 const BASE = "https://somosbivec.com";
 const V = "20261229v372";
+const V_NEW = "20261229v373";
 
 const LOGO_SVG = `<svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg>`;
-const MOON_BTN = `<button type="button" class="bvc-icon-btn" data-bvc-tema aria-label="Alternar tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`;
+function moonBtn(lang) {
+  const lbl = lang === "en" ? "Toggle dark mode" : lang === "fr" ? "Changer de thème" : "Alternar tema";
+  return `<button type="button" class="bvc-icon-btn" data-bvc-tema aria-label="${lbl}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`;
+}
 const MENU_BTN = `<button type="button" class="bvc-icon-btn bvc-mob-toggle" data-menu aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>`;
 
 function esc(s) {
@@ -41,7 +45,7 @@ function buildNav(lang, active) {
           <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpeza</a>
           <a class="bvc-nav-link" href="/">Español</a>
         </nav>
-        <div class="bvc-hdr-actions">${MOON_BTN}${MENU_BTN}</div>
+        <div class="bvc-hdr-actions">${moonBtn("pt")}${MENU_BTN}</div>
       </div></header>
       <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Menu móvel">
         <a class="bvc-mob-a" href="/pt/">Início Brasil</a>
@@ -79,7 +83,7 @@ function buildNav(lang, active) {
           <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
           <a class="bvc-nav-link" href="/">Español</a>
         </nav>
-        <div class="bvc-hdr-actions">${MOON_BTN}${MENU_BTN}</div>
+        <div class="bvc-hdr-actions">${moonBtn("en")}${MENU_BTN}</div>
       </div></header>
       <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Mobile navigation">
         <a class="bvc-mob-a" href="/en/">Home (EN)</a>
@@ -117,7 +121,7 @@ function buildNav(lang, active) {
         <a class="bvc-nav-link" href="/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/">Guide</a>
         <a class="bvc-nav-link" href="/">Español</a>
       </nav>
-      <div class="bvc-hdr-actions">${MOON_BTN}${MENU_BTN}</div>
+      <div class="bvc-hdr-actions">${moonBtn("fr")}${MENU_BTN}</div>
     </div></header>
     <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Menu mobile">
       <a class="bvc-mob-a" href="/fr/">Accueil (FR)</a>
@@ -173,7 +177,7 @@ ${altLinks}
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />${wbCss}
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=${V}" />
+  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=${V_NEW}" />
   <script src="/shared/bivec-chrome.js?v=20261227v367" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v372" defer></script>
   <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
@@ -487,7 +491,7 @@ for (const c of CALCS) {
     const scripts = `
     <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
     <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=${V}" defer></script>
+    <script src="/shared/bivec-calc-i18n.js?v=${V_NEW}" defer></script>
     <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","${c.id}","${lang}");});</script>`;
     writePage(spec.url, renderShell({ lang, htmlLang: M.htmlLang, url: spec.url, title: spec.title, desc: spec.desc, active: "calcs", alternates: alts, jsonLd, bodyHtml, scripts, workbench: true }));
     generatedUrls.push(spec.url);
