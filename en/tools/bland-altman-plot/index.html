@@ -8,10 +8,11 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/bland-altman-plot/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/" />
-  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/grafico-bland-altman/" />
-  <script src="/shared/studio/bivec-idioma.js?v=20261229v377"></script>
+  <script src="/shared/studio/bivec-idioma.js?v=20261229v378"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -20,7 +21,7 @@
   <meta property="og:title" content="Bland-Altman Plot Online: 95% Limits of Agreement &amp; Lin&#x27;s CCC" />
   <meta property="og:description" content="Browser-local Bland-Altman agreement calculator verified against Bland &amp; Altman (1986 Lancet Table I): bias &amp; 95% LoA with CIs, proportional bias test, Lin&#x27;s CCC &amp; 600 DPI TIFF." />
   <meta property="og:url" content="https://somosbivec.com/en/tools/bland-altman-plot/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta property="og:image" content="https://somosbivec.com/en/tools/img/example-bland-altman-plot.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
 {
@@ -155,10 +156,10 @@
   <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-export.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v293" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261229v377" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261229v378" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/example-bland-altman-plot.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
@@ -166,6 +167,7 @@
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
   <script src="/shared/bivec-accion.js?v=20261229v369" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/bland-altman-plot/#webpage", "url": "https://somosbivec.com/en/tools/bland-altman-plot/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/example-bland-altman-plot.webp", "url": "https://somosbivec.com/en/tools/img/example-bland-altman-plot.webp", "width": 1200, "height": 880, "encodingFormat": "image/webp", "caption": "Example: Bland-Altman plot with bias and limits of agreement", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bvc-tool="1" class="bvc-studio-body" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
@@ -204,7 +206,7 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators (8)</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -213,7 +215,7 @@
 <main id="main-content" class="bvc-st-main" data-medida="amplia">
   <div class="bvc-st-top">
     <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your file never leaves your device</span>
-    <details class="bvc-st-idioma"><summary aria-label="Language: English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>English<svg class="fl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="bvc-st-langs"><a class="bvc-st-lang" href="/herramientas/grafico-bland-altman/" hreflang="es">Español</a><a class="bvc-st-lang" href="/pt/ferramentas/grafico-bland-altman/" hreflang="pt">Português</a><a class="bvc-st-lang active" href="/en/tools/bland-altman-plot/" hreflang="en" aria-current="page">English</a></div></details>
+    <details class="bvc-st-idioma"><summary aria-label="Language: English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>English<svg class="fl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="bvc-st-langs"><a class="bvc-st-lang" href="/herramientas/grafico-bland-altman/" hreflang="es">Español</a><a class="bvc-st-lang" href="/pt/ferramentas/grafico-bland-altman/" hreflang="pt">Português</a><a class="bvc-st-lang active" href="/en/tools/bland-altman-plot/" hreflang="en" aria-current="page">English</a><a class="bvc-st-lang" href="/fr/outils/graphique-bland-altman/" hreflang="fr">Français</a></div></details>
   </div>
 
   <nav class="st-mod-nav" aria-label="BIVEC Studio modules"><a class="st-mod-link" href="/en/studio/">Studio</a><a class="st-mod-link" href="/en/tools/table-1-generator/">Table 1</a><a class="st-mod-link" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="st-mod-link" href="/en/tools/roc-curve-delong/">ROC</a><a class="st-mod-link" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="st-mod-link active" href="/en/tools/bland-altman-plot/" aria-current="page">Bland-Altman</a><a class="st-mod-link" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ</a><a class="st-mod-link" href="/en/tools/machine-learning-neural-network-builder/">ML &amp; Neural</a><a class="st-mod-link" href="/en/tools/psychometric-network-analysis/">Psych Networks</a></nav>
@@ -272,6 +274,7 @@
       <p>Yes. Proportional bias regression (difference vs. mean) is shown by default, and Expert Mode lets you switch between Absolute Difference (A − B), Percent Difference (%), and Log10 Ratio.</p>
     </details>
   </section>
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/example-bland-altman-plot.webp" width="1200" height="880" loading="lazy" decoding="async" alt="Example: Bland-Altman plot with bias and limits of agreement" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Bland-Altman plot with bias and limits of agreement. Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 </main>
 
 <!-- BIVEC:FOOTER:START -->

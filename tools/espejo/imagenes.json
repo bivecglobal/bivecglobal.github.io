@@ -1,0 +1,415 @@
+{
+ "/en/tools/bioplot-scientific-graphs/": {
+  "alt": "Example: Scientific graph comparing groups, with statistical tests",
+  "cap": "Scientific graph comparing groups, with statistical tests. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 925,
+  "src": "/en/tools/img/example-bioplot-scientific-graphs.webp",
+  "w": 1200
+ },
+ "/en/tools/bland-altman-plot/": {
+  "alt": "Example: Bland-Altman plot with bias and limits of agreement",
+  "cap": "Bland-Altman plot with bias and limits of agreement. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 880,
+  "src": "/en/tools/img/example-bland-altman-plot.webp",
+  "w": 1200
+ },
+ "/en/tools/effect-size-cohens-d-hedges-g/": {
+  "alt": "Example APA 7 table: Effect size estimates for the difference between two groups (n₁ = 30, n₂ = 28)",
+  "cap": "Effect size estimates for the difference between two groups (n₁ = 30, n₂ = 28). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-effect-size-cohens-d-hedges-g.webp",
+  "w": 1200
+ },
+ "/en/tools/iramuteq-reinert-web/": {
+  "alt": "Example: Word-class dendrogram using the Reinert method",
+  "cap": "Word-class dendrogram using the Reinert method. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 821,
+  "src": "/en/tools/img/example-iramuteq-reinert-web.webp",
+  "w": 1200
+ },
+ "/en/tools/kaplan-meier-survival/": {
+  "alt": "Example: Kaplan-Meier survival curve with number-at-risk table",
+  "cap": "Kaplan-Meier survival curve with number-at-risk table. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 932,
+  "src": "/en/tools/img/example-kaplan-meier-survival.webp",
+  "w": 1200
+ },
+ "/en/tools/kruskal-wallis-dunn-apa7/": {
+  "alt": "Example APA 7 table: Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30)",
+  "cap": "Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp",
+  "w": 1200
+ },
+ "/en/tools/machine-learning-neural-network-builder/": {
+  "alt": "Example: Result of a machine learning model trained in the browser",
+  "cap": "Result of a machine learning model trained in the browser. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/example-machine-learning-neural-network-builder.webp",
+  "w": 1200
+ },
+ "/en/tools/mann-whitney-u-apa7/": {
+  "alt": "Example APA 7 table: Comparison of Day_Shift (n = 10) and Night_Shift (n = 12) using Mann-Whitney U",
+  "cap": "Comparison of Day_Shift (n = 10) and Night_Shift (n = 12) using Mann-Whitney U. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-mann-whitney-u.webp",
+  "w": 1200
+ },
+ "/en/tools/one-way-anova-tukey-apa7/": {
+  "alt": "Example APA 7 table: One-way analysis of variance (ANOVA) (N = 30)",
+  "cap": "One-way analysis of variance (ANOVA) (N = 30). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-one-way-anova-tukey.webp",
+  "w": 1200
+ },
+ "/en/tools/psychometric-network-analysis/": {
+  "alt": "Example: Psychometric network of symptoms and their connections",
+  "cap": "Psychometric network of symptoms and their connections. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 975,
+  "src": "/en/tools/img/example-psychometric-network-analysis.webp",
+  "w": 1200
+ },
+ "/en/tools/roc-curve-delong/": {
+  "alt": "Example: ROC curve with AUC and DeLong comparison",
+  "cap": "ROC curve with AUC and DeLong comparison. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 938,
+  "src": "/en/tools/img/example-roc-curve-delong.webp",
+  "w": 1200
+ },
+ "/en/tools/simple-linear-regression-apa7/": {
+  "alt": "Example APA 7 table: Simple linear regression of Mental_Load as a predictor of Exhaustion (n = 10)",
+  "cap": "Simple linear regression of Mental_Load as a predictor of Exhaustion (n = 10). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-simple-linear-regression.webp",
+  "w": 1200
+ },
+ "/en/tools/student-t-test-apa7/": {
+  "alt": "Example APA 7 table: Comparison of means with Student's and Welch's t test between Intervention and Control (N = 20)",
+  "cap": "Comparison of means with Student's and Welch's t test between Intervention and Control (N = 20). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-student-t-test.webp",
+  "w": 1200
+ },
+ "/en/tools/wilcoxon-signed-rank-apa7/": {
+  "alt": "Example APA 7 table: Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10)",
+  "cap": "Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-wilcoxon-signed-rank.webp",
+  "w": 1200
+ },
+ "/fr/outils/anova-un-facteur-tukey-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Analyse de variance (ANOVA) à un facteur (N = 30)",
+  "cap": "Analyse de variance (ANOVA) à un facteur (N = 30). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-anova-un-facteur-tukey.webp",
+  "w": 1200
+ },
+ "/fr/outils/bioplot-graphiques-scientifiques/": {
+  "alt": "Exemple : Graphique scientifique comparant des groupes, avec tests statistiques",
+  "cap": "Graphique scientifique comparant des groupes, avec tests statistiques. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 926,
+  "src": "/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp",
+  "w": 1200
+ },
+ "/fr/outils/courbe-kaplan-meier/": {
+  "alt": "Exemple : Courbe de survie de Kaplan-Meier avec tableau des sujets à risque",
+  "cap": "Courbe de survie de Kaplan-Meier avec tableau des sujets à risque. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 932,
+  "src": "/fr/outils/img/exemple-courbe-kaplan-meier.webp",
+  "w": 1200
+ },
+ "/fr/outils/courbe-roc-delong/": {
+  "alt": "Exemple : Courbe ROC avec AUC et comparaison de DeLong",
+  "cap": "Courbe ROC avec AUC et comparaison de DeLong. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 937,
+  "src": "/fr/outils/img/exemple-courbe-roc-delong.webp",
+  "w": 1200
+ },
+ "/fr/outils/graphique-bland-altman/": {
+  "alt": "Exemple : Graphique de Bland-Altman avec biais et limites d’agrément",
+  "cap": "Graphique de Bland-Altman avec biais et limites d’agrément. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 880,
+  "src": "/fr/outils/img/exemple-graphique-bland-altman.webp",
+  "w": 1200
+ },
+ "/fr/outils/iramuteq-en-ligne-reinert/": {
+  "alt": "Exemple : Dendrogramme des classes de mots selon la méthode Reinert",
+  "cap": "Dendrogramme des classes de mots selon la méthode Reinert. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 821,
+  "src": "/fr/outils/img/exemple-iramuteq-en-ligne-reinert.webp",
+  "w": 1200
+ },
+ "/fr/outils/kruskal-wallis-dunn-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Statistiques descriptives et rangs moyens du test H de Kruskal-Wallis (N = 30)",
+  "cap": "Statistiques descriptives et rangs moyens du test H de Kruskal-Wallis (N = 30). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-kruskal-wallis-dunn.webp",
+  "w": 1200
+ },
+ "/fr/outils/machine-learning-reseaux-neurones/": {
+  "alt": "Exemple : Résultat d’un modèle de machine learning entraîné dans le navigateur",
+  "cap": "Résultat d’un modèle de machine learning entraîné dans le navigateur. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-machine-learning-reseaux-neurones.webp",
+  "w": 1200
+ },
+ "/fr/outils/psychometrie-reseaux/": {
+  "alt": "Exemple : Réseau psychométrique des symptômes et de leurs liens",
+  "cap": "Réseau psychométrique des symptômes et de leurs liens. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 975,
+  "src": "/fr/outils/img/exemple-psychometrie-reseaux.webp",
+  "w": 1200
+ },
+ "/fr/outils/regression-lineaire-simple-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10)",
+  "cap": "Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-regression-lineaire-simple.webp",
+  "w": 1200
+ },
+ "/fr/outils/taille-effet-d-cohen/": {
+  "alt": "Exemple de tableau APA 7 : Estimation de la taille d'effet entre deux groupes (n₁ = 30, n₂ = 28)",
+  "cap": "Estimation de la taille d'effet entre deux groupes (n₁ = 30, n₂ = 28). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-taille-effet-d-cohen.webp",
+  "w": 1200
+ },
+ "/fr/outils/test-t-student-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Comparaison des moyennes par les tests t de Student et de Welch entre Intervention et Temoin (N = 20)",
+  "cap": "Comparaison des moyennes par les tests t de Student et de Welch entre Intervention et Temoin (N = 20). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-test-t-student.webp",
+  "w": 1200
+ },
+ "/fr/outils/test-u-mann-whitney-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Comparaison de Equipe_Jour (n = 10) et Equipe_Nuit (n = 12) par le U de Mann-Whitney",
+  "cap": "Comparaison de Equipe_Jour (n = 10) et Equipe_Nuit (n = 12) par le U de Mann-Whitney. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-test-u-mann-whitney.webp",
+  "w": 1200
+ },
+ "/fr/outils/test-wilcoxon-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Test des rangs signés de Wilcoxon entre Stress_Avant et Stress_Apres (n = 10)",
+  "cap": "Test des rangs signés de Wilcoxon entre Stress_Avant et Stress_Apres (n = 10). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-test-wilcoxon.webp",
+  "w": 1200
+ },
+ "/herramientas/anova-un-factor-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Análisis de varianza (ANOVA) de un factor (N = 30)",
+  "cap": "Análisis de varianza (ANOVA) de un factor (N = 30). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-anova-un-factor.webp",
+  "w": 1200
+ },
+ "/herramientas/bioplot-graficas-cientificas/": {
+  "alt": "Ejemplo: Gráfico científico que compara grupos, con pruebas estadísticas",
+  "cap": "Gráfico científico que compara grupos, con pruebas estadísticas. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 925,
+  "src": "/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp",
+  "w": 1200
+ },
+ "/herramientas/curva-kaplan-meier/": {
+  "alt": "Ejemplo: Curva de supervivencia de Kaplan-Meier con tabla de personas en riesgo",
+  "cap": "Curva de supervivencia de Kaplan-Meier con tabla de personas en riesgo. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 932,
+  "src": "/herramientas/img/ejemplo-curva-kaplan-meier.webp",
+  "w": 1200
+ },
+ "/herramientas/curva-roc-delong/": {
+  "alt": "Ejemplo: Curva ROC con AUC y comparación de DeLong",
+  "cap": "Curva ROC con AUC y comparación de DeLong. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 937,
+  "src": "/herramientas/img/ejemplo-curva-roc-delong.webp",
+  "w": 1200
+ },
+ "/herramientas/grafico-bland-altman/": {
+  "alt": "Ejemplo: Gráfico de Bland-Altman con sesgo y límites de acuerdo",
+  "cap": "Gráfico de Bland-Altman con sesgo y límites de acuerdo. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 880,
+  "src": "/herramientas/img/ejemplo-grafico-bland-altman.webp",
+  "w": 1200
+ },
+ "/herramientas/iramuteq-web-reinert/": {
+  "alt": "Ejemplo: Dendrograma de clases de palabras con el método Reinert",
+  "cap": "Dendrograma de clases de palabras con el método Reinert. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 821,
+  "src": "/herramientas/img/ejemplo-iramuteq-web-reinert.webp",
+  "w": 1200
+ },
+ "/herramientas/kmo-bartlett-online/": {
+  "alt": "Tabla APA 7 de ejemplo: Pruebas de adecuación muestral KMO y esfericidad de Bartlett (n = 20, p = 6 ítems)",
+  "cap": "Pruebas de adecuación muestral KMO y esfericidad de Bartlett (n = 20, p = 6 ítems). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-kmo-bartlett-online.webp",
+  "w": 1200
+ },
+ "/herramientas/kruskal-wallis-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Descriptivos y rangos promedio de la prueba H de Kruskal-Wallis (N = 30)",
+  "cap": "Descriptivos y rangos promedio de la prueba H de Kruskal-Wallis (N = 30). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-kruskal-wallis.webp",
+  "w": 1200
+ },
+ "/herramientas/machine-learning-redes-neuronales/": {
+  "alt": "Ejemplo: Resultado de un modelo de machine learning entrenado en el navegador",
+  "cap": "Resultado de un modelo de machine learning entrenado en el navegador. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp",
+  "w": 1200
+ },
+ "/herramientas/potencia-estadistica-gpower/": {
+  "alt": "Tabla APA 7 de ejemplo: Análisis de potencia estadística (t de Student para muestras independientes)",
+  "cap": "Análisis de potencia estadística (t de Student para muestras independientes). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-potencia-estadistica-gpower.webp",
+  "w": 1200
+ },
+ "/herramientas/prueba-wilcoxon-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Prueba de rangos con signo de Wilcoxon entre Pre_Estres y Post_Estres (n = 10)",
+  "cap": "Prueba de rangos con signo de Wilcoxon entre Pre_Estres y Post_Estres (n = 10). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-prueba-wilcoxon.webp",
+  "w": 1200
+ },
+ "/herramientas/psicometria-redes/": {
+  "alt": "Ejemplo: Red psicométrica de síntomas con sus conexiones",
+  "cap": "Red psicométrica de síntomas con sus conexiones. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 975,
+  "src": "/herramientas/img/ejemplo-psicometria-redes.webp",
+  "w": 1200
+ },
+ "/herramientas/regresion-lineal-simple-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Regresión lineal simple de Carga_Mental como predictor de Agotamiento (n = 10)",
+  "cap": "Regresión lineal simple de Carga_Mental como predictor de Agotamiento (n = 10). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-regresion-lineal-simple.webp",
+  "w": 1200
+ },
+ "/herramientas/t-de-student-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Comparación de medias mediante prueba t de Student y Welch entre Intervencion y Control (N = 20)",
+  "cap": "Comparación de medias mediante prueba t de Student y Welch entre Intervencion y Control (N = 20). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-t-de-student.webp",
+  "w": 1200
+ },
+ "/herramientas/tabla-descriptivos-correlaciones-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Estadísticos descriptivos, asimetría y curtosis de las variables del estudio",
+  "cap": "Estadísticos descriptivos, asimetría y curtosis de las variables del estudio. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-tabla-descriptivos-correlaciones.webp",
+  "w": 1200
+ },
+ "/herramientas/tamano-efecto-d-cohen/": {
+  "alt": "Tabla APA 7 de ejemplo: Estimación del tamaño del efecto entre dos grupos (n₁ = 30, n₂ = 28)",
+  "cap": "Estimación del tamaño del efecto entre dos grupos (n₁ = 30, n₂ = 28). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-tamano-efecto-d-cohen.webp",
+  "w": 1200
+ },
+ "/herramientas/u-de-mann-whitney-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Comparación de Turno_Diurno (n = 10) y Turno_Nocturno (n = 12) mediante U de Mann-Whitney",
+  "cap": "Comparación de Turno_Diurno (n = 10) y Turno_Nocturno (n = 12) mediante U de Mann-Whitney. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-u-de-mann-whitney.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/anova-um-fator-tukey-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Análise de variância (ANOVA) de um fator (N = 30)",
+  "cap": "Análise de variância (ANOVA) de um fator (N = 30). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-anova-um-fator-tukey.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/bioplot-graficos-cientificos/": {
+  "alt": "Exemplo: Gráfico científico que compara grupos, com testes estatísticos",
+  "cap": "Gráfico científico que compara grupos, com testes estatísticos. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 926,
+  "src": "/pt/ferramentas/img/exemplo-bioplot-graficos-cientificos.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/curva-kaplan-meier/": {
+  "alt": "Exemplo: Curva de sobrevivência de Kaplan-Meier com tabela de pessoas em risco",
+  "cap": "Curva de sobrevivência de Kaplan-Meier com tabela de pessoas em risco. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 932,
+  "src": "/pt/ferramentas/img/exemplo-curva-kaplan-meier.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/curva-roc-delong/": {
+  "alt": "Exemplo: Curva ROC com AUC e comparação de DeLong",
+  "cap": "Curva ROC com AUC e comparação de DeLong. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 937,
+  "src": "/pt/ferramentas/img/exemplo-curva-roc-delong.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/grafico-bland-altman/": {
+  "alt": "Exemplo: Gráfico de Bland-Altman com viés e limites de concordância",
+  "cap": "Gráfico de Bland-Altman com viés e limites de concordância. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 880,
+  "src": "/pt/ferramentas/img/exemplo-grafico-bland-altman.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/iramuteq-online-reinert/": {
+  "alt": "Exemplo: Dendrograma de classes de palavras com o método Reinert",
+  "cap": "Dendrograma de classes de palavras com o método Reinert. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 821,
+  "src": "/pt/ferramentas/img/exemplo-iramuteq-online-reinert.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/kruskal-wallis-dunn-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Descritivas e postos médios do teste H de Kruskal-Wallis (N = 30)",
+  "cap": "Descritivas e postos médios do teste H de Kruskal-Wallis (N = 30). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-kruskal-wallis-dunn.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/machine-learning-redes-neurais/": {
+  "alt": "Exemplo: Resultado de um modelo de machine learning treinado no navegador",
+  "cap": "Resultado de um modelo de machine learning treinado no navegador. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-machine-learning-redes-neurais.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/psicometria-redes/": {
+  "alt": "Exemplo: Rede psicométrica de sintomas e suas conexões",
+  "cap": "Rede psicométrica de sintomas e suas conexões. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 975,
+  "src": "/pt/ferramentas/img/exemplo-psicometria-redes.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/regressao-linear-simples-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Regressão linear simples de Carga_Mental como preditor de Exaustao (n = 10)",
+  "cap": "Regressão linear simples de Carga_Mental como preditor de Exaustao (n = 10). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-regressao-linear-simples.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/tamanho-efeito-d-cohen/": {
+  "alt": "Exemplo de tabela APA 7: Estimativa do tamanho do efeito entre dois grupos (n₁ = 30, n₂ = 28)",
+  "cap": "Estimativa do tamanho do efeito entre dois grupos (n₁ = 30, n₂ = 28). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-efeito-d-cohen.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/teste-t-student-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Comparação de médias pelo teste t de Student e Welch entre Intervencao e Controle (N = 20)",
+  "cap": "Comparação de médias pelo teste t de Student e Welch entre Intervencao e Controle (N = 20). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-teste-t-student.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/teste-wilcoxon-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Teste de postos sinalizados de Wilcoxon entre Pre_Estresse e Pos_Estresse (n = 10)",
+  "cap": "Teste de postos sinalizados de Wilcoxon entre Pre_Estresse e Pos_Estresse (n = 10). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-teste-wilcoxon.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/u-mann-whitney-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Comparação de Turno_Diurno (n = 10) e Turno_Noturno (n = 12) pelo U de Mann-Whitney",
+  "cap": "Comparação de Turno_Diurno (n = 10) e Turno_Noturno (n = 12) pelo U de Mann-Whitney. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-u-mann-whitney.webp",
+  "w": 1200
+ }
+}

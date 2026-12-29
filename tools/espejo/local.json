@@ -1,0 +1,487 @@
+{
+ "titulo": {
+  "en": "Questions students ask in English-speaking programs",
+  "pt": "Dúvidas comuns em TCC, dissertação e tese no Brasil",
+  "fr": "Questions fréquentes pour un mémoire en français"
+ },
+ "fuentes": {
+  "en": "Sources: ",
+  "pt": "Fontes: ",
+  "fr": "Sources : "
+ },
+ "paginas": {
+  "en": {
+   "/herramientas/anova-un-factor-apa7/": [
+    [
+     "Should I write p = 0.034 or p = .034 for an ANOVA in APA 7?",
+     "Write p = .034. APA drops the zero before the decimal point when a statistic cannot be greater than 1, as with p and η². F, t and Cohen's d can go above 1, so they keep it. Give the exact p to two or three decimals, and use p < .001 below that. This calculator already writes the paragraph that way.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ],
+    [
+     "Can I just run three t tests instead of a one-way ANOVA?",
+     "Not a good idea. With three groups you would run three t tests at α = .05, and the chance of at least one false positive climbs well above 5%. Run the ANOVA first and then read the Tukey-Kramer table, which is already adjusted for making several comparisons.",
+     [
+      [
+       "University of Windsor: What Statistical Analysis Method Should I Use?",
+       "https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kruskal-wallis-apa7/": [
+    [
+     "Which effect size should I report with Kruskal-Wallis, and how big is big?",
+     "Epsilon squared (ε²) and eta squared based on H (η²_H) are both common. Labels such as small, medium and large are rough guides rather than rules, so say what the difference means in your own scale as well.",
+     [
+      [
+       "Peres (2026), Effect sizes for nonparametric tests, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701665"
+      ]
+     ]
+    ],
+    [
+     "Kruskal-Wallis or Friedman: how do I tell them apart?",
+     "Ask whether the same people appear in every column. Different people in each group: Kruskal-Wallis. The same people measured three or more times: Friedman. This page covers different people.",
+     [
+      [
+       "University of Windsor: What Statistical Analysis Method Should I Use?",
+       "https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/prueba-wilcoxon-apa7/": [
+    [
+     "Is this the same as the Wilcoxon rank-sum test?",
+     "No, and the names cause a lot of mix-ups. The signed-rank test on this page compares two measurements from the same people. The rank-sum test compares two different groups and is the same test as Mann-Whitney U.",
+     [
+      [
+       "University of Windsor: What Statistical Analysis Method Should I Use?",
+       "https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf"
+      ]
+     ]
+    ],
+    [
+     "What effect size goes with a Wilcoxon signed-rank test?",
+     "The matched-pairs rank-biserial correlation (r_rb) is a clear choice: it shows how lopsided the changes were, from -1 to +1. Report it next to the median and IQR of each measurement, and treat cutoffs as rough guides.",
+     [
+      [
+       "Peres (2026), Effect sizes for nonparametric tests, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701665"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/regresion-lineal-simple-apa7/": [
+    [
+     "Do I drop the leading zero in R² but keep it in B?",
+     "Yes. R² and p cannot be greater than 1, so APA writes R² = .80 and p = .034. B, its standard error and F can, so they keep the zero: B = 0.60. For β, keep it too, because a standardized coefficient can go above 1.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ],
+    [
+     "Can I say X causes Y if the regression is significant?",
+     "Not from the regression alone. It shows that knowing X helps you predict Y. Whether X causes Y depends on how the study was designed, for example random assignment, not on the size of R² or p.",
+     []
+    ]
+   ],
+   "/herramientas/tamano-efecto-d-cohen/": [
+    [
+     "Do I write d = 0.45 or d = .45 in APA 7?",
+     "Write d = 0.45. Cohen's d and Hedges' g can be greater than 1, so APA keeps the zero before the decimal point. It is only dropped for statistics that cannot pass 1, such as p and r.",
+     [
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ],
+    [
+     "My result is not significant. Should I still report the effect size?",
+     "Yes. The effect size and its 95% confidence interval show readers what range of differences your data are compatible with. A wide interval that crosses zero usually means the sample was small, which is worth saying in your discussion.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/t-de-student-apa7/": [
+    [
+     "Equal variances assumed or not assumed: which row do I report?",
+     "SPSS prints both rows and leaves the choice to you. If Levene's test gives p below .05, use the 'not assumed' row, which is Welch's t. Many researchers simply report Welch every time, because it works well even when the variances are equal.",
+     [
+      [
+       "University of Windsor: What Statistical Analysis Method Should I Use?",
+       "https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf"
+      ]
+     ]
+    ],
+    [
+     "How do I write a t test in APA 7?",
+     "Give t with its degrees of freedom, the exact p and an effect size: t(18) = 5.84, p < .001, d = 2.61. Report the mean and SD of each group too. The degrees of freedom of Welch's t usually have decimals, for example t(15.74), and that is correct.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/u-de-mann-whitney-apa7/": [
+    [
+     "Does Mann-Whitney compare medians?",
+     "Not exactly. It checks whether scores in one group tend to be higher than in the other. It only becomes a test of medians when both groups have the same shape. Report the medians and IQRs so readers can see the difference, and use the rank-biserial correlation for its size.",
+     [
+      [
+       "Peres (2026), Effect sizes for nonparametric tests, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701665"
+      ]
+     ]
+    ],
+    [
+     "My data are skewed but I have 200 people. Do I still need Mann-Whitney?",
+     "Often not. With large samples Welch's t copes well with moderate skew. Mann-Whitney is a better fit for ordinal answers, small samples or strong outliers. This page gives you both results, so you can check that they tell the same story.",
+     [
+      [
+       "University of Windsor: What Statistical Analysis Method Should I Use?",
+       "https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  "pt": {
+   "/herramientas/anova-un-factor-apa7/": [
+    [
+     "Meu TCC segue a ABNT. Posso usar esta tabela APA 7?",
+     "Confira primeiro a norma do seu curso. As duas têm muito em comum: título acima e laterais abertas. Na ABNT, que remete às normas tabulares do IBGE, a fonte vem logo abaixo da tabela. No Word, basta trocar a \"Nota\" por \"Fonte: elaboração própria\" e ajustar o título para \"Tabela 1 – ...\".",
+     [
+      [
+       "UFRGS: tabelas em trabalhos acadêmicos",
+       "https://www.ufrgs.br/bibeco/tabelas/"
+      ],
+      [
+       "IBGE (1993), Normas de apresentação tabular",
+       "https://biblioteca.ibge.gov.br/visualizacao/livros/liv23907.pdf"
+      ],
+      [
+       "FURB: ilustrações e tabelas (ABNT NBR 14724:2024)",
+       "https://www10.furb.br/arquivos/assets/files/Ilustracoes-e-Tabelas.pdf"
+      ]
+     ]
+    ],
+    [
+     "Por que não fazer três testes t em vez da ANOVA?",
+     "Porque cada teste t tem 5% de chance de falso positivo, e com três comparações essa chance se acumula. A ANOVA compara todos os grupos de uma vez e o Tukey mostra depois quais pares diferem, já com o ajuste feito.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kruskal-wallis-apa7/": [
+    [
+     "Meus dados são de escala Likert. Uso ANOVA ou Kruskal-Wallis?",
+     "Para um único item Likert (1 a 5), com três ou mais grupos diferentes, o Kruskal-Wallis é a escolha mais segura, porque trabalha com a ordem das respostas. Para a soma de vários itens, a ANOVA também costuma ser aceita se a distribuição for razoável. Combine com seu orientador e justifique no método.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ],
+    [
+     "Como coloco o resultado do Kruskal-Wallis no TCC em ABNT?",
+     "No texto, escreva H, os graus de liberdade, o valor de p e o tamanho do efeito, com vírgula decimal. Na tabela, título acima, laterais abertas e a fonte logo abaixo.",
+     [
+      [
+       "UFRGS: tabelas em trabalhos acadêmicos",
+       "https://www.ufrgs.br/bibeco/tabelas/"
+      ],
+      [
+       "FURB: ilustrações e tabelas (ABNT NBR 14724:2024)",
+       "https://www10.furb.br/arquivos/assets/files/Ilustracoes-e-Tabelas.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/prueba-wilcoxon-apa7/": [
+    [
+     "Wilcoxon e Mann-Whitney são a mesma coisa?",
+     "Não. O Wilcoxon desta página é o pareado: as mesmas pessoas, antes e depois. O Mann-Whitney, que alguns livros chamam de Wilcoxon não pareado, compara dois grupos de pessoas diferentes.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ],
+    [
+     "Deu p > 0,05. Posso escrever que a intervenção não funcionou?",
+     "Melhor não. Um p alto diz que os dados não bastam para afirmar que houve mudança, e isso é diferente de provar que não houve. Relate também a mediana, o IIQ e o r_rb, e comente o tamanho da amostra.",
+     [
+      [
+       "Lins e Strapasson, Teste de significância na Psicologia, SciELO Preprints",
+       "https://doi.org/10.1590/SciELOPreprints.7933"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/regresion-lineal-simple-apa7/": [
+    [
+     "Regressão ou correlação: qual uso no meu TCC?",
+     "Use correlação se só quer saber se duas variáveis andam juntas. Use regressão se quer prever uma a partir da outra, por exemplo a nota a partir das horas de estudo. Com um só preditor, o β da regressão é igual ao r de Pearson.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ],
+    [
+     "R² baixo invalida meu trabalho?",
+     "Não. Em Psicologia, Educação e Saúde é comum que uma só variável explique uma parte pequena do resultado. Relate o valor com o intervalo de confiança e explique o que ele significa na prática, em vez de olhar só para o p.",
+     [
+      [
+       "Lins e Strapasson, Teste de significância na Psicologia, SciELO Preprints",
+       "https://doi.org/10.1590/SciELOPreprints.7933"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/tamano-efecto-d-cohen/": [
+    [
+     "Minha banca pediu o tamanho do efeito. O que eu coloco?",
+     "Para dois grupos, informe d de Cohen ou g de Hedges com o IC de 95%, junto com o valor de p. Com menos de 20 pessoas por grupo, prefira o g. Exemplo: g = 0,91, IC 95% [0,36; 1,46].",
+     [
+      [
+       "Espírito-Santo e Daniel (2015), tamanhos do efeito, RPICS",
+       "https://doi.org/10.7342/ismt.rpics.2015.1.1.14"
+      ]
+     ]
+    ],
+    [
+     "Uso vírgula ou ponto no valor do d?",
+     "Em um texto em português, vírgula: d = 0,45. Deixe o ponto só se a revista pedir o artigo em inglês. Esta página e o arquivo Word já saem com vírgula.",
+     []
+    ]
+   ],
+   "/herramientas/t-de-student-apa7/": [
+    [
+     "Levene deu p < 0,05. O que eu relato no TCC?",
+     "O t de Welch, que no SPSS aparece na linha 'variâncias iguais não assumidas'. Escreva t, os graus de liberdade (que podem ter decimais), o valor de p e o d de Cohen, por exemplo: t(15,74) = 5,84, p < 0,001, d = 2,61.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ],
+    [
+     "Teste t pareado ou independente: como sei qual usar?",
+     "Pergunte se são as mesmas pessoas nas duas colunas. Mesmas pessoas, antes e depois: pareado. Pessoas diferentes, como turma A e turma B: independente. Trocar um pelo outro muda o resultado.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/u-de-mann-whitney-apa7/": [
+    [
+     "O Mann-Whitney compara medianas?",
+     "Não exatamente. Ele verifica se as pontuações de um grupo tendem a ser maiores que as do outro. Mesmo assim, relate a mediana e o IIQ de cada grupo, porque ajudam o leitor a enxergar a diferença.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ],
+    [
+     "Mann-Whitney e Wilcoxon-Mann-Whitney são o mesmo teste?",
+     "Sim, são nomes do mesmo teste para dois grupos independentes. O Wilcoxon pareado, para as mesmas pessoas antes e depois, é outro.",
+     [
+      [
+       "USP: quadro de testes estatísticos por tipo de variável",
+       "https://edisciplinas.usp.br/mod/resource/view.php?id=3222164"
+      ]
+     ]
+    ]
+   ]
+  },
+  "fr": {
+   "/herramientas/anova-un-factor-apa7/": [
+    [
+     "Faut-il une virgule ou un point dans un tableau APA en français ?",
+     "Dans un texte en français, on garde la virgule : F = 55,37 et p = 0,034. Il n'existe pas de traduction française officielle des normes APA : les universités publient leur propre adaptation. Vérifiez donc le guide de la vôtre.",
+     [
+      [
+       "Université Saint-Paul : normes APA 7 en français",
+       "https://ustpaul.ca/wp-content/uploads/2025/12/apa-7-francais-decembre-2025.pdf"
+      ],
+      [
+       "UQO : adaptation en français de la norme APA 7",
+       "https://uqo.ca/sites/default/files/89a477c37c34e65933357e8a436c422298051eadapa-7-sciences-sociales-2023.pdf"
+      ]
+     ]
+    ],
+    [
+     "Mon mémoire de psychologie exige-t-il des tableaux aux normes APA ?",
+     "Souvent, oui. Le règlement du travail d'étude et de recherche de psychologie de l'Université de Reims, par exemple, demande des tableaux et graphiques aux normes APA. Le fichier Word de cette page suit cette mise en forme.",
+     [
+      [
+       "Université de Reims : règlement du TER de psychologie",
+       "https://www.univ-reims.fr/media-files/14100/reglement-ter.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kruskal-wallis-apa7/": [
+    [
+     "Que dire après un Kruskal-Wallis significatif ?",
+     "Que les groupes ne sont pas tous semblables, mais pas encore lesquels diffèrent : c'est le rôle du post-hoc de Dunn. Dans le texte, donnez H, les ddl, la valeur p et ε², puis les paires différentes avec leur p ajustée.",
+     [
+      [
+       "VetAgro Sup : fiche de rédaction et de lecture statistique",
+       "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ]
+     ]
+    ],
+    [
+     "Kruskal-Wallis ou Friedman ?",
+     "Des personnes différentes dans chaque groupe : Kruskal-Wallis. Les mêmes personnes mesurées trois fois ou plus : Friedman. Cette page traite le premier cas.",
+     []
+    ]
+   ],
+   "/herramientas/prueba-wilcoxon-apa7/": [
+    [
+     "Wilcoxon signé ou Wilcoxon-Mann-Whitney : lequel choisir ?",
+     "Les noms prêtent à confusion. Le test de cette page (rangs signés) compare deux mesures chez les mêmes personnes. Le test de Mann-Whitney, aussi appelé test de Wilcoxon de la somme des rangs, compare deux groupes différents.",
+     []
+    ],
+    [
+     "Mon p est supérieur à 0,05 : puis-je conclure à l'absence d'effet ?",
+     "Non. Le résultat ne permet pas de conclure, ce qui n'est pas une preuve d'absence d'effet. Présentez aussi la taille d'effet et parlez de la puissance de votre étude.",
+     [
+      [
+       "Bourque, Blais et Larose (2009), Revue des sciences de l'éducation",
+       "https://doi.org/10.7202/029931ar"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/regresion-lineal-simple-apa7/": [
+    [
+     "Un R² faible est-il un problème dans un mémoire ?",
+     "Pas forcément. En sciences humaines, une seule variable explique souvent une petite part du résultat. Donnez la valeur, son sens concret et l'intervalle de confiance du coefficient, plutôt que la seule valeur p.",
+     [
+      [
+       "Bourque, Blais et Larose (2009), Revue des sciences de l'éducation",
+       "https://doi.org/10.7202/029931ar"
+      ],
+      [
+       "VetAgro Sup : fiche de rédaction et de lecture statistique",
+       "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ]
+     ]
+    ],
+    [
+     "Comment écrire l'équation de la droite en français ?",
+     "Avec la virgule décimale et les unités : par exemple Note = 42,10 + 3,25 × heures d'étude. Dites ensuite ce que cela signifie : une heure de plus correspond en moyenne à 3,25 points de plus.",
+     []
+    ]
+   ],
+   "/herramientas/tamano-efecto-d-cohen/": [
+    [
+     "Pourquoi mon directeur ou ma directrice demande-t-il une taille d'effet en plus de p ?",
+     "Parce que p seule peut tromper : avec beaucoup de participants, une différence minuscule devient significative. La taille d'effet et son intervalle de confiance montrent si la différence compte vraiment.",
+     [
+      [
+       "VetAgro Sup : fiche de rédaction et de lecture statistique",
+       "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ],
+      [
+       "Bourque, Blais et Larose (2009), Revue des sciences de l'éducation",
+       "https://doi.org/10.7202/029931ar"
+      ]
+     ]
+    ],
+    [
+     "Quel indice pour une étude en éducation avec un groupe témoin ?",
+     "Le g de Hedges est courant pour comparer les scores au post-test de deux groupes, notamment dans les méta-analyses en éducation. Il convient bien aux petites classes, car il corrige le biais des petits effectifs.",
+     [
+      [
+       "Roques (2022), Mesure et évaluation en éducation",
+       "https://doi.org/10.7202/1106852ar"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/t-de-student-apa7/": [
+    [
+     "SPSS affiche deux lignes pour le test t : laquelle rapporter ?",
+     "Si le test de Levene donne p < 0,05, prenez la ligne « hypothèse de variances inégales » : c'est le t de Welch. Ses degrés de liberté ont souvent des décimales, par exemple t(15,74), et c'est normal.",
+     []
+    ],
+    [
+     "Test t apparié ou indépendant ?",
+     "Les mêmes personnes dans les deux colonnes, avant et après : test apparié. Des personnes différentes, comme deux classes : test indépendant. Ajoutez toujours la taille d'effet, car p seule ne dit rien de l'ampleur de la différence.",
+     [
+      [
+       "VetAgro Sup : fiche de rédaction et de lecture statistique",
+       "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ],
+      [
+       "Bourque, Blais et Larose (2009), Revue des sciences de l'éducation",
+       "https://doi.org/10.7202/029931ar"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/u-de-mann-whitney-apa7/": [
+    [
+     "Mann-Whitney ou Wilcoxon : est-ce le même test ?",
+     "Le test de Mann-Whitney porte aussi le nom de test de Wilcoxon de la somme des rangs, pour deux groupes indépendants. Le test de Wilcoxon des rangs signés est différent : il sert pour les mêmes personnes avant et après.",
+     []
+    ],
+    [
+     "Faut-il donner la moyenne ou la médiane ?",
+     "La médiane et l'écart interquartile, car le test repose sur les rangs. Ajoutez la corrélation bisériale par rangs pour montrer l'ampleur de la différence, et pas seulement la valeur p.",
+     [
+      [
+       "VetAgro Sup : fiche de rédaction et de lecture statistique",
+       "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+}

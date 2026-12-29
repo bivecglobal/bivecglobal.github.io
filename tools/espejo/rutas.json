@@ -1,0 +1,167 @@
+{
+ "/": {
+  "en": "/en/",
+  "pt": "/pt/",
+  "fr": "/fr/"
+ },
+ "/big-five/": {
+  "pt": "/pt/big-five/"
+ },
+ "/burnout-laboral/": {
+  "pt": "/pt/burnout-laboral/"
+ },
+ "/escala-rosenberg/": {
+  "pt": "/pt/escala-rosenberg/"
+ },
+ "/estandar/": {
+  "en": "/en/bivec-psy/"
+ },
+ "/evaluacion/": {
+  "pt": "/pt/avaliacao/"
+ },
+ "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": {
+  "pt": "/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"
+ },
+ "/guias/iramuteq-error-r-mac-windows-alternativa-online/": {
+  "pt": "/pt/guias/iramuteq-erro-r-none1-pacotes-mac/",
+  "fr": "/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/"
+ },
+ "/herramientas/": {
+  "en": "/en/tools/",
+  "pt": "/pt/ferramentas/",
+  "fr": "/fr/outils/"
+ },
+ "/herramientas/alfa-cronbach-omega/": {
+  "en": "/en/tools/cronbach-alpha-mcdonald-omega/",
+  "pt": "/pt/ferramentas/alfa-cronbach-omega/",
+  "fr": "/fr/outils/alpha-cronbach-omega-mcdonald/"
+ },
+ "/herramientas/anova-un-factor-apa7/": {
+  "en": "/en/tools/one-way-anova-tukey-apa7/",
+  "pt": "/pt/ferramentas/anova-um-fator-tukey-apa7/",
+  "espejo": 1,
+  "fr": "/fr/outils/anova-un-facteur-tukey-apa7/"
+ },
+ "/herramientas/bioplot-graficas-cientificas/": {
+  "en": "/en/tools/bioplot-scientific-graphs/",
+  "pt": "/pt/ferramentas/bioplot-graficos-cientificos/",
+  "fr": "/fr/outils/bioplot-graphiques-scientifiques/"
+ },
+ "/herramientas/calculadora-rci-cambio-clinico/": {
+  "en": "/en/tools/reliable-change-index-rci/",
+  "pt": "/pt/ferramentas/indice-mudanca-confiavel-rci/",
+  "fr": "/fr/outils/indice-changement-fiable-rci/"
+ },
+ "/herramientas/chi-cuadrado-apa7/": {
+  "en": "/en/tools/chi-square-apa7-calculator/",
+  "pt": "/pt/ferramentas/qui-quadrado-apa7/",
+  "fr": "/fr/outils/test-khi-deux-apa7/"
+ },
+ "/herramientas/correlacion-spearman-apa7/": {
+  "pt": "/pt/ferramentas/correlacao-spearman-pearson-apa7/"
+ },
+ "/herramientas/curva-kaplan-meier/": {
+  "en": "/en/tools/kaplan-meier-survival/",
+  "pt": "/pt/ferramentas/curva-kaplan-meier/",
+  "fr": "/fr/outils/courbe-kaplan-meier/"
+ },
+ "/herramientas/curva-roc-delong/": {
+  "en": "/en/tools/roc-curve-delong/",
+  "pt": "/pt/ferramentas/curva-roc-delong/",
+  "fr": "/fr/outils/courbe-roc-delong/"
+ },
+ "/herramientas/grafico-bland-altman/": {
+  "en": "/en/tools/bland-altman-plot/",
+  "pt": "/pt/ferramentas/grafico-bland-altman/",
+  "fr": "/fr/outils/graphique-bland-altman/"
+ },
+ "/herramientas/iramuteq-web-reinert/": {
+  "en": "/en/tools/iramuteq-reinert-web/",
+  "pt": "/pt/ferramentas/iramuteq-online-reinert/",
+  "fr": "/fr/outils/iramuteq-en-ligne-reinert/"
+ },
+ "/herramientas/kappa-cohen-fleiss/": {
+  "pt": "/pt/ferramentas/kappa-cohen-fleiss/"
+ },
+ "/herramientas/kruskal-wallis-apa7/": {
+  "en": "/en/tools/kruskal-wallis-dunn-apa7/",
+  "pt": "/pt/ferramentas/kruskal-wallis-dunn-apa7/",
+  "espejo": 1,
+  "fr": "/fr/outils/kruskal-wallis-dunn-apa7/"
+ },
+ "/herramientas/limpiar-encuestas-excel/": {
+  "en": "/en/survey-data-cleaner/",
+  "pt": "/pt/limpeza-dados-questionario/"
+ },
+ "/herramientas/machine-learning-redes-neuronales/": {
+  "en": "/en/tools/machine-learning-neural-network-builder/",
+  "pt": "/pt/ferramentas/machine-learning-redes-neurais/",
+  "fr": "/fr/outils/machine-learning-reseaux-neurones/"
+ },
+ "/herramientas/prueba-normalidad-shapiro-wilk/": {
+  "en": "/en/tools/shapiro-wilk-normality-test/",
+  "pt": "/pt/ferramentas/teste-normalidade-shapiro-wilk/",
+  "fr": "/fr/outils/test-normalite-shapiro-wilk/"
+ },
+ "/herramientas/prueba-wilcoxon-apa7/": {
+  "en": "/en/tools/wilcoxon-signed-rank-apa7/",
+  "pt": "/pt/ferramentas/teste-wilcoxon-apa7/",
+  "espejo": 1,
+  "fr": "/fr/outils/test-wilcoxon-apa7/"
+ },
+ "/herramientas/psicometria-redes/": {
+  "en": "/en/tools/psychometric-network-analysis/",
+  "pt": "/pt/ferramentas/psicometria-redes/",
+  "fr": "/fr/outils/psychometrie-reseaux/"
+ },
+ "/herramientas/regresion-lineal-simple-apa7/": {
+  "en": "/en/tools/simple-linear-regression-apa7/",
+  "pt": "/pt/ferramentas/regressao-linear-simples-apa7/",
+  "espejo": 1,
+  "fr": "/fr/outils/regression-lineaire-simple-apa7/"
+ },
+ "/herramientas/t-de-student-apa7/": {
+  "en": "/en/tools/student-t-test-apa7/",
+  "pt": "/pt/ferramentas/teste-t-student-apa7/",
+  "fr": "/fr/outils/test-t-student-apa7/",
+  "espejo": 1
+ },
+ "/herramientas/tabla-1-clinica/": {
+  "en": "/en/tools/table-1-generator/",
+  "pt": "/pt/ferramentas/tabela-1-clinica/",
+  "fr": "/fr/outils/generateur-tableau-1/"
+ },
+ "/herramientas/tamano-efecto-d-cohen/": {
+  "en": "/en/tools/effect-size-cohens-d-hedges-g/",
+  "pt": "/pt/ferramentas/tamanho-efeito-d-cohen/",
+  "espejo": 1,
+  "fr": "/fr/outils/taille-effet-d-cohen/"
+ },
+ "/herramientas/tamano-muestral-tesis/": {
+  "en": "/en/tools/sample-size-calculator/",
+  "pt": "/pt/ferramentas/tamanho-amostral-tcc/",
+  "fr": "/fr/outils/calculateur-taille-echantillon/"
+ },
+ "/herramientas/u-de-mann-whitney-apa7/": {
+  "en": "/en/tools/mann-whitney-u-apa7/",
+  "pt": "/pt/ferramentas/u-mann-whitney-apa7/",
+  "fr": "/fr/outils/test-u-mann-whitney-apa7/",
+  "espejo": 1
+ },
+ "/herramientas/v-de-aiken/": {
+  "en": "/en/tools/aikens-v-content-validity/",
+  "pt": "/pt/ferramentas/v-de-aiken/",
+  "fr": "/fr/outils/v-aiken-validite-contenu/"
+ },
+ "/orientacion-vocacional/": {
+  "pt": "/pt/orientacao-vocacional/"
+ },
+ "/phq-gad/": {
+  "pt": "/pt/phq-gad/"
+ },
+ "/studio/": {
+  "en": "/en/studio/",
+  "pt": "/pt/studio/",
+  "fr": "/fr/studio/"
+ }
+}

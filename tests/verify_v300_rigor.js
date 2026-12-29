@@ -110,7 +110,7 @@ check("Zero ?v= cache-buster drift across all CSS and JS assets site-wide", () =
   const versions = new Map();
   for (const f of walkFiles(ROOT, [".html"])) {
     const txt = fs.readFileSync(f, "utf8");
-    const re = /([a-zA-Z0-9._-]+\.(?:js|css))\?v=([a-zA-Z0-9._-]+)/g;
+    const re = /((?:i18n\/(?:en|pt|fr)\/)?[a-zA-Z0-9._-]+\.(?:js|css))\?v=([a-zA-Z0-9._-]+)/g;
     let m;
     while ((m = re.exec(txt))) {
       if (!versions.has(m[1])) versions.set(m[1], new Set());

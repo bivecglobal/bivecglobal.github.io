@@ -42,7 +42,7 @@ const i18nTools = [
 
 check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n tools", () => {
   assert.strictEqual(esTools.length, 35, `Expected 35 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 59, `Expected 59 i18n tools, got ${i18nTools.length}`);
+  assert.strictEqual(i18nTools.length, 74, `Expected 74 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");
@@ -134,7 +134,7 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
   const assets = {
     "bivec-chrome.js": { set: new Set(), want: "20261227v376" },
     "bivec-movil.js": { set: new Set(), want: "20261229v376" },
-    "bivec-studio-ui.js": { set: new Set(), want: "20261229v377" },
+    "bivec-studio-ui.js": { set: new Set(), want: "20261229v378" },
     "bivec-studio-ml-ui.js": { set: new Set(), want: "20261229v367" },
     "bivec-studio-net-ui.js": { set: new Set(), want: "20261229v367" },
     "cleaner-ui.js": { set: new Set(), want: "20261227v367" },
@@ -149,7 +149,7 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
       else if (/\.(html|js)$/.test(ent.name)) {
         const txt = fs.readFileSync(full, "utf8");
         for (const k of Object.keys(assets)) {
-          const re = new RegExp(k.replace(".", "\\.") + "\\?v=([A-Za-z0-9._-]+)", "g");
+          const re = new RegExp("(?<!i18n/(?:en|pt|fr)/)" + k.replace(".", "\\.") + "\\?v=([A-Za-z0-9._-]+)", "g");
           let m;
           while ((m = re.exec(txt))) assets[k].set.add(m[1]);
         }

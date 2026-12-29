@@ -12,11 +12,7 @@
     </image:image>
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
-    </image:image>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/"/>  </url>
+    </image:image>  </url>
   <url>
     <loc>https://somosbivec.com/developers/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -37,6 +33,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/big-five/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/big-five/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/</loc>
@@ -52,6 +51,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/phq-gad/img/informe-pdf-phq9-gad7-bivec.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-gad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-9/</loc>
@@ -94,6 +96,9 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/evaluacion/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/</loc>
@@ -172,6 +177,11 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tamano-muestral-tesis/</loc>
@@ -181,6 +191,11 @@
     <image:image>
       <image:loc>https://somosbivec.com/herramientas/img/formula-tamano-muestral-cochran-apa7.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sample-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/calculateur-taille-echantillon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/v-de-aiken/</loc>
@@ -190,6 +205,11 @@
     <image:image>
       <image:loc>https://somosbivec.com/herramientas/img/formula-v-de-aiken-ic95-criterios.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/aikens-v-content-validity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/v-aiken-validite-contenu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-9/pdf/</loc>
@@ -217,6 +237,11 @@
     <image:image>
       <image:loc>https://somosbivec.com/herramientas/img/tabla-alfa-cronbach-omega-mcdonald.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cronbach-alpha-mcdonald-omega/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/</loc>
@@ -226,6 +251,11 @@
     <image:image>
       <image:loc>https://somosbivec.com/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/reliable-change-index-rci/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/indice-changement-fiable-rci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/calificar-excel-spss-r/</loc>
@@ -278,7 +308,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/"/>
   </url>
   <url>
@@ -292,6 +324,11 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/contraste-hipotesis-apa7/</loc>
@@ -322,6 +359,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/orientacion-vocacional/img/salarios-oficiales-6-paises-bivec.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/orientacion-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/orientacao-vocacional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/orientacion-vocacional/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/adultos/</loc>
@@ -383,6 +423,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-correlacion-spearman-apa7.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/correlacion-spearman-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/correlacion-spearman-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/chi-cuadrado-apa7/</loc>
@@ -390,13 +433,26 @@
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-chi-cuadrado-cramer-apa7.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/chi-square-apa7-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-khi-deux-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-mann-whitney-apa7.webp</image:loc></image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-u-de-mann-whitney.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/mann-whitney-u-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-u-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/calculadora-kr20/</loc>
@@ -421,10 +477,18 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tamano-efecto-d-cohen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp</image:loc></image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tamano-efecto-d-cohen.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/effect-size-cohens-d-hedges-g/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/taille-effet-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kappa-cohen-fleiss/</loc>
@@ -432,6 +496,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-kappa-cohen-fleiss-apa7.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/conversor-tamano-efecto/</loc>
@@ -448,6 +515,9 @@
     <image:image><image:loc>https://somosbivec.com/burnout-laboral/img/arquitectura-3-dimensiones-burnout-cbi19.webp</image:loc></image:image>
     <image:image><image:loc>https://somosbivec.com/burnout-laboral/img/cbi19-vs-maslach-mbi-legal-tesis.webp</image:loc></image:image>
     <image:image><image:loc>https://somosbivec.com/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/burnout-laboral/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/burnout-laboral/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/burnout-laboral/cbi-vs-maslach-mbi/</loc>
@@ -574,21 +644,45 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/t-de-student-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-t-de-student.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-t-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/student-t-test-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-t-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-prueba-wilcoxon.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/wilcoxon-signed-rank-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kruskal-wallis-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-kruskal-wallis.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kmo-bartlett-online/</loc>
@@ -598,15 +692,31 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/anova-un-factor-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-anova-un-factor.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/anova-um-fator-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/one-way-anova-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/anova-un-facteur-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-regresion-lineal-simple.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/regressao-linear-simples-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/simple-linear-regression-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/regression-lineaire-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/potencia-estadistica-gpower/</loc>
@@ -625,6 +735,9 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/escala-rosenberg/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-colombia/</loc>
@@ -644,8 +757,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
@@ -654,8 +767,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
@@ -664,8 +777,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
@@ -692,8 +805,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.97</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/studio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/studio/"/>
   </url>
   <url>
@@ -702,8 +816,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/studio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/studio/"/>
   </url>
   <url>
@@ -712,8 +827,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.97</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/studio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/studio/"/>
   </url>
   <url>
@@ -722,8 +838,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/table-1-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/generateur-tableau-1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
   </url>
   <url>
@@ -732,8 +849,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/table-1-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/generateur-tableau-1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
   </url>
   <url>
@@ -742,158 +860,219 @@
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/table-1-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/generateur-tableau-1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/bioplot-graficas-cientificas/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-bioplot-graficos-cientificos.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/bioplot-scientific-graphs/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-bioplot-scientific-graphs.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/curva-roc-delong/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-curva-roc-delong.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/roc-curve-delong/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/curva-roc-delong/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-curva-roc-delong.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/roc-curve-delong/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/roc-curve-delong/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-roc-curve-delong.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/roc-curve-delong/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-roc-delong/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/curva-kaplan-meier/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-curva-kaplan-meier.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kaplan-meier-survival/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-curva-kaplan-meier.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kaplan-meier-survival/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/kaplan-meier-survival/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-kaplan-meier-survival.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kaplan-meier-survival/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-kaplan-meier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/grafico-bland-altman/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-grafico-bland-altman.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/grafico-bland-altman/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-grafico-bland-altman.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/bland-altman-plot/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-bland-altman-plot.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/iramuteq-web-reinert/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-iramuteq-web-reinert.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/iramuteq-reinert-web/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-iramuteq-online-reinert.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/iramuteq-reinert-web/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/iramuteq-reinert-web/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-iramuteq-reinert-web.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/iramuteq-reinert-web/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
   </url>
   <url>
@@ -901,12 +1080,19 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/</loc>
@@ -919,6 +1105,9 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/</loc>
@@ -926,36 +1115,50 @@
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/machine-learning-redes-neuronales/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-machine-learning-redes-neurais.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/machine-learning-neural-network-builder/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-machine-learning-neural-network-builder.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
   </url>
   <url>
@@ -975,32 +1178,44 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/psicometria-redes/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-psicometria-redes.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/psychometric-network-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/psychometric-network-analysis/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-psychometric-network-analysis.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/psychometric-network-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/psicometria-redes/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-psicometria-redes.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/psychometric-network-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
   </url>
   <url>
@@ -1165,6 +1380,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/"/>
   </url>
   <url>
@@ -1175,6 +1391,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cronbach-alpha-mcdonald-omega/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
   </url>
   <url>
@@ -1185,6 +1402,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cronbach-alpha-mcdonald-omega/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
   </url>
   <url>
@@ -1195,6 +1413,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/aikens-v-content-validity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/v-aiken-validite-contenu/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
   </url>
   <url>
@@ -1205,6 +1424,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/aikens-v-content-validity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/v-aiken-validite-contenu/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
   </url>
   <url>
@@ -1215,6 +1435,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
   </url>
   <url>
@@ -1225,6 +1446,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
   </url>
   <url>
@@ -1235,6 +1457,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sample-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/calculateur-taille-echantillon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
   </url>
   <url>
@@ -1245,6 +1468,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sample-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/calculateur-taille-echantillon/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
   </url>
   <url>
@@ -1255,6 +1479,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/chi-square-apa7-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-khi-deux-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
   </url>
   <url>
@@ -1265,6 +1490,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/chi-square-apa7-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-khi-deux-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
   </url>
   <url>
@@ -1272,9 +1498,13 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-t-student.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-t-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/student-t-test-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-t-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
   </url>
   <url>
@@ -1282,9 +1512,13 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-student-t-test.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-t-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/student-t-test-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-t-student-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
   </url>
   <url>
@@ -1292,9 +1526,13 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-u-mann-whitney.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/mann-whitney-u-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
   </url>
   <url>
@@ -1302,9 +1540,13 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-mann-whitney-u.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/mann-whitney-u-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
   </url>
   <url>
@@ -1315,6 +1557,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/reliable-change-index-rci/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/indice-changement-fiable-rci/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
   </url>
   <url>
@@ -1325,6 +1568,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/reliable-change-index-rci/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/indice-changement-fiable-rci/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
   </url>
   <url>
@@ -1353,6 +1597,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/"/>
   </url>
   <url>
@@ -1363,6 +1608,463 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cronbach-alpha-mcdonald-omega/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/anova-um-fator-tukey-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-anova-um-fator-tukey.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/anova-um-fator-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/one-way-anova-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/anova-un-facteur-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/one-way-anova-tukey-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-one-way-anova-tukey.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/anova-um-fator-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/one-way-anova-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/anova-un-facteur-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/anova-un-facteur-tukey-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-anova-un-facteur-tukey.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/anova-um-fator-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/one-way-anova-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/anova-un-facteur-tukey-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/anova-un-factor-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/indice-changement-fiable-rci/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/reliable-change-index-rci/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/indice-changement-fiable-rci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/test-khi-deux-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/chi-square-apa7-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-khi-deux-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/courbe-kaplan-meier/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-courbe-kaplan-meier.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kaplan-meier-survival/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-kaplan-meier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-kaplan-meier/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/courbe-roc-delong/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-courbe-roc-delong.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/curva-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/roc-curve-delong/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-roc-delong/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/curva-roc-delong/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/graphique-bland-altman/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-graphique-bland-altman.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/grafico-bland-altman/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-iramuteq-en-ligne-reinert.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/iramuteq-reinert-web/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/iramuteq-web-reinert/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kruskal-wallis-dunn.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-kruskal-wallis-dunn.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-machine-learning-reseaux-neurones.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/teste-wilcoxon-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-wilcoxon.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/wilcoxon-signed-rank-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/wilcoxon-signed-rank-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-wilcoxon-signed-rank.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/wilcoxon-signed-rank-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/test-wilcoxon-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-test-wilcoxon.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/wilcoxon-signed-rank-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-wilcoxon-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/psychometrie-reseaux/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-psychometrie-reseaux.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/psychometric-network-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/psicometria-redes/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/regressao-linear-simples-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-regressao-linear-simples.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/regressao-linear-simples-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/simple-linear-regression-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/regression-lineaire-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/simple-linear-regression-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-simple-linear-regression.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/regressao-linear-simples-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/simple-linear-regression-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/regression-lineaire-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/regression-lineaire-simple-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-regression-lineaire-simple.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/regressao-linear-simples-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/simple-linear-regression-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/regression-lineaire-simple-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/test-t-student-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-test-t-student.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-t-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/student-t-test-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-t-student-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/t-de-student-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/generateur-tableau-1/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/table-1-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/generateur-tableau-1/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-1-clinica/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-efeito-d-cohen.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/effect-size-cohens-d-hedges-g/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/taille-effet-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/effect-size-cohens-d-hedges-g/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-effect-size-cohens-d-hedges-g.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/effect-size-cohens-d-hedges-g/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/taille-effet-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/taille-effet-d-cohen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-taille-effet-d-cohen.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/effect-size-cohens-d-hedges-g/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/taille-effet-d-cohen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/calculateur-taille-echantillon/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sample-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/calculateur-taille-echantillon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/test-u-mann-whitney-apa7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-test-u-mann-whitney.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/mann-whitney-u-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-u-mann-whitney-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/v-aiken-validite-contenu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/aikens-v-content-validity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/v-aiken-validite-contenu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/studio/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/studio/"/>
   </url>
 </urlset>

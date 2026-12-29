@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-es="/herramientas/kruskal-wallis-apa7/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kruskal-Wallis Calculator (+ Dunn-Bonferroni) APA 7 | BIVEC</title>
+  <meta name="description" content="Free Kruskal-Wallis H test for 3+ groups (ties, ε², η²_H, mean ranks) with Dunn-Bonferroni/Holm post hoc and an APA 7 Word download." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kruskal-wallis-dunn-apa7/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kruskal-wallis-dunn-apa7/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kruskal-wallis-apa7/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Online Kruskal-Wallis Calculator (+ Dunn-Bonferroni Post Hoc) APA 7 | BIVEC" />
+  <meta property="og:description" content="Free Kruskal-Wallis H test for 3 or more groups (tie correction, ε², η²_H, mean ranks) with Dunn-Bonferroni/Holm multiple comparisons and an APA 7 Word download." />
+  <meta property="og:url" content="https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/" />
+  <meta property="og:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Online Kruskal-Wallis Calculator (+ Dunn-Bonferroni Post Hoc) APA 7 | BIVEC" />
+  <meta name="twitter:description" content="Free Kruskal-Wallis H test for 3 or more groups (tie correction, ε², η²_H, mean ranks) with Dunn-Bonferroni/Holm multiple comparisons and an APA 7 Word download." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Kruskal-Wallis H and Dunn Post Hoc Calculator (APA 7): BIVEC Open Lab", "url": "https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583-621.", "Dunn, O. J. (1964). Multiple comparisons using rank sums. Technometrics, 6(3), 241-252.", "Tomczak, M., & Tomczak, E. (2014). The need to report effect size estimates revisited. Trends in Sport Sciences, 1(21), 19-25."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Kruskal-Wallis (APA 7)", "item": "https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between ε² (epsilon squared) and η²_H in Kruskal-Wallis?", "acceptedAnswer": {"@type": "Answer", "text": "Both measure effect size in Kruskal-Wallis (.01 small, .06 medium, .14 large). Tomczak and Tomczak (2014) recommend ε² = H / (N - 1) because it is less biased, while η²_H = (H - k + 1)/(N - k) is the traditional metric in SPSS and Jamovi. BIVEC reports both."}}, {"@type": "Question", "name": "Should I report Dunn post hoc tests if H was not significant (p ≥ .05)?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dunn multiple comparisons should only be interpreted when the omnibus Kruskal-Wallis test gives p < .05, to keep Type I error under control."}}, {"@type": "Question", "name": "Bonferroni or Holm: which is better for APA 7?", "acceptedAnswer": {"@type": "Answer", "text": "Holm-Bonferroni controls familywise error just as well as Bonferroni but with more statistical power (fewer false negatives). The Word table includes both adjusted values."}}, {"@type": "Question", "name": "Do the groups need to have the same sample size?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can paste columns with a different number of participants in each group; the calculation adjusts automatically for each nⱼ."}}, {"@type": "Question", "name": "Which effect size should I report with Kruskal-Wallis, and how big is big?", "acceptedAnswer": {"@type": "Answer", "text": "Epsilon squared (ε²) and eta squared based on H (η²_H) are both common. Labels such as small, medium and large are rough guides rather than rules, so say what the difference means in your own scale as well."}}, {"@type": "Question", "name": "Kruskal-Wallis or Friedman: how do I tell them apart?", "acceptedAnswer": {"@type": "Answer", "text": "Ask whether the same people appear in every column. Different people in each group: Kruskal-Wallis. The same people measured three or more times: Friedman. This page covers different people."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261229v378" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.3rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.02rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .svg-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.95rem;text-align:center}
+    .svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    @media(max-width:1024px){.kpi-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.kpi-grid-4{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
+  <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/en/bivec-accion.js?v=20261229v378" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/#webpage", "url": "https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30)", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+</head>
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
+<a class="bvc-skip-link" href="#main-content">Skip to main content</a>
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab — English home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <div class="bvc-nav-item" data-dd="studio">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdStudio">Studio <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="BIVEC Studio modules">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Charts and tables</div>
+            <a class="bvc-dd-a" href="/en/tools/table-1-generator/"><strong>Table 1</strong><span>Describe your sample</span></a><a class="bvc-dd-a" href="/en/tools/bioplot-scientific-graphs/"><strong>BioPlot</strong><span>Compare groups in a chart</span></a><a class="bvc-dd-a" href="/en/tools/roc-curve-delong/"><strong>ROC curve</strong><span>How accurate is a test?</span></a><a class="bvc-dd-a" href="/en/tools/kaplan-meier-survival/"><strong>Kaplan-Meier</strong><span>Time until an event</span></a><a class="bvc-dd-a" href="/en/tools/bland-altman-plot/"><strong>Bland-Altman</strong><span>Do two methods agree?</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Text and models</div>
+            <a class="bvc-dd-a" href="/en/tools/iramuteq-reinert-web/"><strong>IRaMuTeQ Web</strong><span>Interviews and open text</span></a><a class="bvc-dd-a" href="/en/tools/machine-learning-neural-network-builder/"><strong>Machine learning</strong><span>Train predictive models</span></a><a class="bvc-dd-a" href="/en/tools/psychometric-network-analysis/"><strong>Network analysis</strong><span>How symptoms connect</span></a><a class="bvc-dd-a bvc-dd-todo" href="/en/studio/"><strong>Open BIVEC Studio Hub →</strong></a>
+          </div>
+        </div>
+      </div>
+      <a class="bvc-nav-link" aria-current="page" href="/en/tools/">Calculators</a>
+      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
+      <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
+      <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
+      <a class="bvc-nav-link" href="/herramientas/kruskal-wallis-apa7/">Español</a>
+    </nav>
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool or calculator — Ctrl K" title="Search tool or calculator — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" class="bvc-tema" data-bvc-tema aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/herramientas/kruskal-wallis-apa7/">Español</a></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Datasets</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
+<main id="main-content" data-medida="amplia">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/en/">Home</a> <span>/</span> <a href="/en/tools/">Calculators</a> <span>/</span> <span>Kruskal-Wallis (APA 7)</span>
+  </nav>
+  <div class="eyebrow">3 or More Groups, Nonparametric · Dunn Post Hoc · APA 7 Word</div>
+  <h1>Kruskal-Wallis (H) and Dunn Post Hoc Calculator with APA 7 Word Table</h1>
+  <p class="bvc-simple">Compare three or more groups when you have few data points or very uneven ones.</p>
+  <p class="lead">Compare three or more groups when your data are not normally distributed, using Kruskal-Wallis and Dunn post hoc tests. Export the results and an APA 7 table to Word.</p>
+  <div class="when-box"><div><strong>When should you use this calculator?</strong> Use it as the nonparametric alternative to <strong>one-way ANOVA</strong> when you compare 3 or more independent groups (e.g., 3 education levels, 4 departments or 3 doses) and your data are ordinal or not normal.</div></div>
+
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Kruskal-Wallis input">
+      <h2>1. Paste 3 or more columns (1 column = 1 group)</h2>
+      <div class="mini-guide">Each column is an independent group. Groups can have a different number of rows (empty cells are ignored automatically).</div>
+      <label for="inData" style="display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;">Groups in columns from Excel</label>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Group_A&#9;Group_B&#9;Group_C&#10;72&#9;64&#9;58&#10;78&#9;68&#9;62"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', runCalc, msg)">Paste from Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Try with 3 groups</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';runCalc();">Clear</button>
+        <span class="st-msg" id="stMsg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section class="card" aria-label="Kruskal-Wallis results">
+      <h2>2. H statistic, mean ranks and Dunn post hoc</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Ready to compare 3 or more groups</strong>
+        <p>Paste at least 3 numeric columns from Excel to get Kruskal-Wallis H, ε², η²_H and Dunn pairwise comparisons with Bonferroni and Holm adjustment.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span>Kruskal-Wallis H</span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>df / p value</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span>Epsilon² (ε²) <button type="button" class="bvc-q-btn" aria-label="Why report Epsilon² (ε²)?" data-bvc-tip="A recommended effect size to report with Kruskal-Wallis (Tomczak &amp; Tomczak): .01 small · .06 medium · .14 large.">?</button></span><strong id="k3">--</strong></div>
+          <div class="kpi"><span>Eta² (η²_H) <button type="button" class="bvc-q-btn" aria-label="How is it different from η²_H?" data-bvc-tip="An alternative effect size based on H. If your advisor asks for η²_H instead of ε², you already have both here.">?</button></span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict"></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;" tabindex="0" role="group" aria-label="Scrollable data table"><table><thead><tr><th>Group</th><th>n</th><th>Median</th><th>IQR</th><th>Mean rank</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <h3 style="font-size:.9rem;margin:.7rem 0 .45rem;color:var(--brand);">Dunn post hoc multiple comparisons (pairs)</h3>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table"><table><thead><tr><th>Comparison</th><th>Rank diff.</th><th>Z</th><th>raw p</th><th>Bonferroni p</th><th>Holm p</th></tr></thead><tbody id="dunnBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ok" onclick="dlDocx()">Download APA 7 Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copy APA 7 paragraph</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copy table</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>APA 7 table example and method guide</h2></summary>
+    <div class="bvc-info-body">
+    
+    <p>When you compare three or more independent groups without normality, the Kruskal-Wallis H test checks whether the distributions come from the same population, using pooled ranks with an exact correction for ties. If the overall result is significant (p &lt; .05), Dunn's post hoc with Bonferroni or Holm correction shows exactly which pairs of groups differ.</p>
+    <div class="formula-box">H = [12 / (N(N+1)) · Σ(Rⱼ²/nⱼ) - 3(N+1)] / [1 - Σ(t³-t)/(N³-N)]  ·  ε² = H / (N - 1)  ·  η²_H = (H - k + 1) / (N - k)</div>
+    <h3>Real sample output in APA 7 format</h3>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table"><table><thead><tr><th>Group</th><th>n</th><th>Median</th><th>IQR</th><th>Mean rank</th><th>H (df)</th><th>p</th><th>ε²</th></tr></thead><tbody><tr><td><strong>Morning shift</strong></td><td>10</td><td>77,50</td><td>6,25</td><td>25,25</td><td rowspan="3">23,82 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,821</td></tr><tr><td><strong>Afternoon shift</strong></td><td>10</td><td>66,50</td><td>4,50</td><td>15,25</td></tr><tr><td><strong>Night shift</strong></td><td>10</td><td>59,50</td><td>4,50</td><td>6,00</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Note.</em> Dunn-Bonferroni post hoc: Morning vs. Night Z = 4.88, p_adj &lt; .001; Morning vs. Afternoon Z = 2.54, p_adj = .034; Afternoon vs. Night Z = 2.35, p_adj = .057.</p>
+
+    <h3>Frequently asked questions</h3>
+    <div class="faq-list">
+      <details><summary>What is the difference between ε² (epsilon squared) and η²_H in Kruskal-Wallis?</summary><div class="faq-a">Both measure effect size in Kruskal-Wallis (.01 small, .06 medium, .14 large). Tomczak and Tomczak (2014) recommend ε² = H / (N - 1) because it is less biased, while η²_H = (H - k + 1)/(N - k) is the traditional metric in SPSS and Jamovi. BIVEC reports both.</div></details>
+      <details><summary>Should I report Dunn post hoc tests if H was not significant (p ≥ .05)?</summary><div class="faq-a">No. Dunn multiple comparisons should only be interpreted when the omnibus Kruskal-Wallis test gives p &lt; .05, to keep Type I error under control.</div></details>
+      <details><summary>Bonferroni or Holm: which is better for APA 7?</summary><div class="faq-a">Holm-Bonferroni controls familywise error just as well as Bonferroni but with more statistical power (fewer false negatives). The Word table includes both adjusted values.</div></details>
+      <details><summary>Do the groups need to have the same sample size?</summary><div class="faq-a">No. You can paste columns with a different number of participants in each group; the calculation adjusts automatically for each nⱼ.</div></details>
+    </div>
+
+    <h3>Related tools for your thesis</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/en/tools/one-way-anova-tukey-apa7/"><strong>One-way ANOVA + Tukey</strong><span>Parametric alternative for 3 or more normal groups</span></a>
+      <a class="cross-card" href="/en/tools/mann-whitney-u-apa7/"><strong>Mann-Whitney U (APA 7)</strong><span>When you only have 2 independent groups</span></a>
+      <a class="cross-card" href="/en/tools/shapiro-wilk-normality-test/"><strong>Shapiro-Wilk and K-S</strong><span>First check whether your groups are normally distributed</span></a>
+    </div>
+  </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Which effect size should I report with Kruskal-Wallis, and how big is big?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Epsilon squared (ε²) and eta squared based on H (η²_H) are both common. Labels such as small, medium and large are rough guides rather than rules, so say what the difference means in your own scale as well.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Kruskal-Wallis or Friedman: how do I tell them apart?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Ask whether the same people appear in every column. Different people in each group: Kruskal-Wallis. The same people measured three or more times: Friedman. This page covers different people.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12701665" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Peres (2026), Effect sizes for nonparametric tests, Biochemia Medica</a>; <a href="https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">University of Windsor: What Statistical Analysis Method Should I Use?</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Example APA 7 table: Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+    <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
+  <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
+    <a class="wb-next-link" href="/en/tools/">See all calculators</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Technical author: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Last reviewed: <time datetime="2026-12-25">Dec 25, 2026</time></span><span>Runs locally in your browser (no data uploaded) · Checked against R and SciPy</span></div>
+</main>
+
+<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
+        <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio &amp; Data</p><a href="/en/studio/">BIVEC Studio Hub</a><a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a href="/en/datasets/">Open Datasets</a><a href="/en/bivec-psy/">BIVEC-PSY AI Safety</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/ferramentas/kruskal-wallis-dunn-apa7/">Português (Brasil)</a><a href="/fr/outils/kruskal-wallis-dunn-apa7/">Français</a><a href="/herramientas/kruskal-wallis-apa7/">Español (ES)</a></div>
+      </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer>
+<script src="/shared/i18n/en/bivec-stats-core.js?v=20261229v378"></script>
+<script>
+(function(){
+  var S = window.BivecStatsCore, LAST = null;
+  var SAMPLE = "Morning_Shift\tAfternoon_Shift\tNight_Shift\n72\t64\t58\n78\t68\t62\n81\t71\t55\n69\t61\t60\n75\t66\t63\n84\t70\t57\n77\t65\t59\n73\t63\t61\n79\t69\t56\n82\t67\t64";
+  window.msg = function(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2500); };
+  window.loadExample = function(){ document.getElementById("inData").value = SAMPLE; window.runCalc(); };
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value || "").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var parsed = S.parseTable(raw);
+    var k = parsed.headers.length;
+    var groups = Array.from({length: k}, function(){ return []; });
+    parsed.rows.forEach(function(r){
+      for (var c = 0; c < k; c++) {
+        var v = S.parseLocalizedNum(r[c]);
+        if (Number.isFinite(v)) groups[c].push(v);
+      }
+    });
+    var validIdx = [];
+    for (var c2 = 0; c2 < k; c2++) if (groups[c2].length > 0) validIdx.push(c2);
+    var gClean = validIdx.map(function(i){ return groups[i]; });
+    var names = validIdx.map(function(i){ return parsed.headers[i]; });
+    var res = S.calcKruskalWallis(gClean, names);
+    if (res.error) {
+      ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+      var v0 = document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+      document.getElementById("resBody").innerHTML=""; document.getElementById("dunnBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+    }
+    document.getElementById("k1").textContent = S.fmt(res.H, 3);
+    document.getElementById("k2").textContent = res.df + " / " + S.fmtP(res.p);
+    document.getElementById("k3").textContent = S.fmt(res.epsilon2, 3);
+    document.getElementById("k4").textContent = S.fmt(res.eta2H, 3);
+    var sig = res.p < 0.05;
+    var v = document.getElementById("verdict");
+    v.className = "verdict " + (sig ? "v-ok" : "v-warn");
+    v.innerHTML = (sig
+      ? "<strong>Significant overall difference (p &lt; .05):</strong> H(" + res.df + ") = " + S.fmt(res.H, 3) + ", p " + (res.p < 0.001 ? "&lt; .001" : "= " + S.fmt(res.p, 3)) + ", ε² = " + S.fmtP0(res.epsilon2, 3) + ". See the significant pairs in the Dunn post hoc table below."
+      : "<strong>No significant overall difference (p ≥ .05):</strong> The " + res.k + " groups do not differ significantly in ranks.");
+    var gRows = res.groups.map(function(g){ return [g.name, String(g.n), S.fmt(g.median, 2), S.fmt(g.iqr, 2), S.fmt(g.meanRank, 2)]; });
+    document.getElementById("resBody").innerHTML = gRows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
+    var dRows = res.dunnPairs.map(function(p){ return [p.a + " vs. " + p.b, S.fmt(p.diffRank, 2), S.fmt(p.z, 3), S.fmtP(p.pRaw), S.fmtP(p.pBonf), S.fmtP(p.pHolm)]; });
+    document.getElementById("dunnBody").innerHTML = dRows.map(function(r, i){
+      var hi = res.dunnPairs[i].pHolm < 0.05 ? ' style="font-weight:700;color:var(--ok)"' : '';
+      return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+S.escH(r[1])+"</td><td>"+S.escH(r[2])+"</td><td>"+S.escH(r[3])+"</td><td"+hi+">"+S.escH(r[4])+"</td><td"+hi+">"+S.escH(r[5])+"</td></tr>";
+    }).join("");
+    var sigPairs = res.dunnPairs.filter(function(p){ return p.pHolm < 0.05; }).map(function(p){ return p.a + " vs. " + p.b + " (p_Holm " + (p.pHolm < 0.001 ? "< .001" : "= " + S.fmtP0(p.pHolm, 3)) + ")"; });
+    var apa = "The Kruskal-Wallis H test compared " + res.k + " independent groups (N = " + res.N + "), finding " + (sig ? "statistically significant differences" : "no significant differences between means") + ", H(" + res.df + ", N = " + res.N + ") = " + S.fmt(res.H, 3) + ", p " + (res.p < 0.001 ? "< .001" : "= " + S.fmtP0(res.p, 3)) + ", with an effect size of ε² = " + S.fmtP0(res.epsilon2, 3) + " (η²_H = " + S.fmtP0(res.eta2H, 3) + "). " + (sig && sigPairs.length ? "Dunn post hoc comparisons with Holm adjustment found differences for: " + sigPairs.join("; ") + ". " : "") + "Computed with BIVEC Open Lab (https://somosbivec.com/en/tools/kruskal-wallis-dunn-apa7/).";
+    document.getElementById("apaOut").textContent = apa;
+    LAST = {
+      filename: "BIVEC_Kruskal_Wallis_Dunn_APA7.docx",
+      tableNumber: "Table 1",
+      tableTitle: "Descriptives and mean ranks for the Kruskal-Wallis H test (N = " + res.N + ")",
+      headers: ["Group", "n", "Median", "IQR", "Mean rank"],
+      rows: gRows,
+      note: "H(" + res.df + ") = " + S.fmt(res.H, 3) + ", p " + (res.p < 0.001 ? "< .001" : "= " + S.fmtP0(res.p, 3)) + ", ε² = " + S.fmtP0(res.epsilon2, 3) + ", η²_H = " + S.fmtP0(res.eta2H, 3) + ".",
+      extraTables: [{ tableNumber: "Table 2", tableTitle: "Dunn post hoc multiple comparisons (Bonferroni and Holm adjustments)", headers: ["Comparison", "Rank diff.", "Z", "raw p", "Bonferroni p", "Holm p"], rows: dRows, note: "Two-tailed comparisons with tie-corrected variance (Dunn, 1964)." }],
+      paragraphs: [apa], toolSlug: "kruskal-wallis-apa7"
+    };
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ APA 7 Word file downloaded"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copied",function(ok){if(ok)msg("✓ APA 7 paragraph copied");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copied",function(ok){if(ok)msg("✓ Table copied");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","kruskal-wallis-apa7"); }, 1200);
+})();
+</script>
+<script src="/shared/i18n/en/bivec-smart-input.js?v=20261229v378" defer></script>
+</body>
+</html>

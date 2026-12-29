@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Espejo: arma la misma página en inglés (en) y portugués de Brasil (pt) a partir de la página en español.
+  python3 tools/espejo/espejo.py saca  ruta/          -> textos que hay que escribir
+  python3 tools/espejo/espejo.py arma                 -> escribe las páginas y dice qué textos faltan
+Los textos viven en tools/espejo/textos/<lang>.json y las rutas en tools/espejo/rutas.json.
+El HTML y los cálculos son los mismos que en español: solo cambian los textos, las direcciones y el formato de los números."""
+import re, sys, json, os, html
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); AQUI = os.path.join(RAIZ, 'tools', 'espejo')
+LINEA = r'strong|em|b|i|a|code|span|sub|sup|br|small|abbr|mark|kbd|time|cite|u|wbr'
+TROZO = re.compile(r'((?:<!--[\s\S]*?-->)|<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<svg\b[\s\S]*?</svg>|</?(?!(?:' + LINEA + r')\b)[a-zA-Z][^>]*>)', re.I)
+LETRA = re.compile(r'[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}')
+CAD = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`(?:[^`\\]|\\.)*`')
+ATR = re.compile(r'\b(placeholder|aria-label|title|alt|data-label|data-tip|data-bvc-tip|content)="([^"]*)"')
+def lee(p): return open(os.path.join(RAIZ, p), encoding='utf8', newline='').read()
+def js(p): return json.load(open(os.path.join(AQUI, p), encoding='utf8')) if os.path.exists(os.path.join(AQUI, p)) else {}
+def limpia(t):
+    a = len(t) - len(t.lstrip()); b = len(t.rstrip()); return t[:a], t[a:b], t[b:]
+def solo_marcas(t): return not LETRA.search(re.sub(r'<[^>]+>|&\w+;', '', t))
+HIJO = re.compile(r'<(' + LINEA + r')\b[^>]*>', re.I)
+def hijos(t):
+    """Si el trozo es solo una fila de etiquetas (sin texto suelto), lo parte para traducir cada una por separado."""
+    out, i = [], 0
+    while i < len(t):
+        m = HIJO.match(t, i)
+        if not m:
+            j = t.find('<', i); j = len(t) if j < 0 else j
+            if j == i: return None
+            if LETRA.search(re.sub(r'&\w+;', '', t[i:j])): return None
+            out.append((0, t[i:j])); i = j; continue
+        g = m.group(1).lower()
+        if g in ('br', 'wbr'): out.append((0, m.group(0))); i = m.end(); continue
+        n, k = 1, m.end()
+        for c in re.compile(r'<(/?)' + g + r'\b[^>]*>', re.I).finditer(t, k):
+            n += -1 if c.group(1) else 1
+            if not n: break
+        else: return None
+        out += [(0, m.group(0)), (1, t[m.end():c.start()]), (0, c.group(0))]; i = c.end()
+    return out
+def frase(t, cambia, c='txt'):
+    if solo_marcas(t): return t
+    a, m, b = limpia(t); h = hijos(m)
+    if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
+    return a + cambia(m, c) + b
+CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
+def es_texto_js(lit):
+    """¿Este literal de código es un texto que lee una persona?"""
+    x = lit[1:-1]
+    if re.match(r'^BIVEC_\w+\.(docx|csv|xlsx|png|svg|txt|json)$', x): return True
+    if 'aria-label="' in x or 'title="' in x or 'placeholder="' in x: return True
+    if CODIGO.search(x) or not (LETRA.search(x) or x in (' y ', ' %', ') y ')): return False
+    if x in (' y ', ' %', ') y '): return True
+    t = re.sub(r'<[^>]*>', '\x00', re.sub(r'<[^>]*$', '\x00', re.sub(r'^[^<>]*>', '\x00', x) if '>' in x and '<' not in x.split('>')[0] else x)).replace('&lt;', '<').replace('\x00', '')
+    if not LETRA.search(t): return False
+    if re.search(r'[áéíóúñÁÉÍÓÚÑ¿¡✓→]', t): return True
+    if x == t and re.match(r'^[a-z][\w-]*( [a-z][\w-]*)*$', t) and ' ' not in t.strip(): return x != x.strip()
+    if re.search(r'\\[tn]\S', x) and re.search(r'[A-Za-z]{3}', x): return True
+    return bool(re.search(r'[A-Za-z]{2,}', t) and (re.search(r'\s', x) or re.match(r'^[A-Z][a-z]{3,}$', x)))
+def partes(s):
+    """Devuelve (cabeza, principal, resto): el menú y el pie vienen de la plantilla del idioma."""
+    i, j = s.index('<main'), s.index('</main>') + 7; return s[:i], s[i:j], s[j:]
+def codigo(t, cambia):
+    f = lambda m: m.group(0)[0] + cambia(m.group(0)[1:-1], 'js' + m.group(0)[0]) + m.group(0)[-1]
+    t = re.sub(r'headers: ?\[[^\]]*\]', lambda h: CAD.sub(lambda m: f(m) if LETRA.search(m.group(0)) and not es_texto_js(m.group(0)) else m.group(0), h.group(0)), t)
+    return CAD.sub(lambda m: f(m) if es_texto_js(m.group(0)) else m.group(0), t)
+def recorre(s, cambia):
+    out = []
+    for k, t in enumerate(TROZO.split(s)):
+        if k % 2:
+            if re.match(r'<script', t, re.I) and 'ld+json' not in t[:80] and ' src=' not in t.split('>')[0]:
+                i = t.index('>') + 1; t = t[:i] + codigo(t[i:], cambia)
+            elif not re.match(r'<(script|style|!--)', t, re.I):
+                t = ATR.sub(lambda m: f'{m.group(1)}="{cambia(m.group(2), "atr")}"' if LETRA.search(m.group(2)) and m.group(1) != 'content' else m.group(0), t)
+            out.append(t); continue
+        if solo_marcas(t): out.append(t); continue
+        out.append(frase(t, cambia))
+    return ''.join(out)
+def cabeza(s):
+    h = s[:s.index('</head>')]; g = lambda r: (re.search(r, h) or [None, ''])[1]
+    return {'title': g(r'<title>([^<]*)'), 'desc': g(r'name="description" content="([^"]*)'), 'ogt': g(r'property="og:title" content="([^"]*)'), 'ogd': g(r'property="og:description" content="([^"]*)')}
+def ld(s): return re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', s)
+CLAVES = {'name', 'headline', 'description', 'text', 'alternativeHeadline', 'abstract', 'about', 'keywords', 'featureList', 'alternateName', 'jobTitle'}
+def ld_cambia(o, f, k=None):
+    if isinstance(o, dict): return {a: ld_cambia(b, f, a) for a, b in o.items()}
+    if isinstance(o, list): return [ld_cambia(b, f, k) for b in o]
+    return f(o, 'ld') if isinstance(o, str) and k in CLAVES and LETRA.search(o) else o
+def final_js(s):
+    r = s[s.index('</main>'):]; return re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*json)[^>]*>[\s\S]*?</script>', r)
+def textos(ruta):
+    s = lee(ruta + 'index.html'); L = []; f = lambda t, c: (L.append((c, t)), t)[1]
+    for v in cabeza(s).values(): v and f(v, 'cab')
+    for x in ld(s): ld_cambia(json.loads(x), f)
+    recorre(partes(s)[1], f)
+    for x in final_js(s):
+        if len(x) > 600: recorre(x, f)
+    vis = {}; [vis.setdefault(t, c) for c, t in L]; return vis
+
+# ---------- textos ----------
+LANGS = {'en': {'html': 'en', 'og': 'en_US', 'home': '/en/'}, 'pt': {'html': 'pt-BR', 'og': 'pt_BR', 'home': '/pt/'}, 'fr': {'html': 'fr', 'og': 'fr_FR', 'home': '/fr/'}}
+def clave(t): return re.sub(r'\s+', ' ', re.sub(r'\\[nt]', ' ', html.unescape(t))).strip()
+def aplica(tr, t):
+    """tr: '=viejo=nuevo' o '~viejo~nuevo' cambian solo esa parte; '=' deja igual; {1}..{n} son las etiquetas del original; {u} su dirección."""
+    if tr == '=': return t
+    if tr[:1] in '=~' and tr.count(tr[0]) >= 2:
+        q = tr[1:].split(tr[0])
+        for a, b in zip(q[::2], q[1::2]): t = t.replace(a, b)
+        return t
+    if '{' in tr:
+        e = re.findall(r'<[^>]+>', t); tr = re.sub(r'\{(\d+)\}', lambda m: e[int(m.group(1)) - 1] if int(m.group(1)) <= len(e) else m.group(0), tr)
+        u = re.search(r'https://[^\s)]+', t); tr = tr.replace('{u}', u.group(0) if u else '{u}')
+    return t[:len(t) - len(t.lstrip())] + tr + t[len(t.rstrip()):]
+def pon(t, tr, c, l=''):
+    if c.startswith('js'): tr = re.sub(r'(?<!\\)' + c[2], lambda m: '\\' + c[2], tr)
+    if tr[:1] == '%' and t[:2] == ' %' and l != 'fr': t = t[1:]
+    x = aplica(tr, t)
+    if c.startswith('js'):
+        return re.sub(r'<(?=[ \d])', '&lt;', x) if '&lt;' in t else x
+    if c == 'ld': return html.unescape(re.sub(r'<[^>]+>', '', x) if '<' in tr and '<' not in t else x)
+    x = re.sub(r'&(?!#?\w+;)', '&amp;', x)
+    if c == 'txt': return re.sub(r'<(?![a-zA-Z/!])', '&lt;', x)
+    return html.unescape(x).replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;').replace('\t', '&#9;').replace('\n', '&#10;')
+class Lengua:
+    def __init__(s, l): s.l, s.d, s.falta = l, js(f'textos/{l}.json'), {}
+    def __call__(s, t, c):
+        if t == ' %': return ' %' if s.l == 'fr' else '%'
+        k = clave(t); tr = s.d.get(t) if t != k and t in s.d else s.d.get(k)
+        if tr is None and k in PROPIOS: return t
+        if tr is None: s.falta.setdefault(k, c); return t
+        return pon(t, tr, c, s.l)
+# ---------- direcciones ----------
+RUTAS = js('rutas.json')
+def ruta(u, l):
+    m = re.match(r'(https://somosbivec\.com)?(/[^?#]*)([?#].*)?$', u)
+    if not m: return u
+    d, p, q = m.group(1) or '', m.group(2), m.group(3) or ''
+    if p in RUTAS and RUTAS[p].get(l): return d + RUTAS[p][l] + q
+    return u
+def enlaces(s, l):
+    s = re.sub(r'\b(href|action)="(/[^"]*|https://somosbivec\.com/[^"]*)"', lambda m: f'{m.group(1)}="{ruta(m.group(2), l)}"' + (' hreflang="es"' if m.group(1) == 'href' and ruta(m.group(2), l) == m.group(2) and re.match(r'(https://somosbivec\.com)?/([a-z0-9-]+/)*([?#].*)?$', m.group(2)) and not re.match(r'(https://somosbivec\.com)?/(en|pt|fr|app|v|shared|datasets)/', m.group(2)) else ''), s)
+    return re.sub(r'https://somosbivec\.com/[a-z0-9/-]*/(?=[)\s\'"<.,])', lambda m: ruta(m.group(0), l), s)
+COMPARTIDOS = ['bivec-stats-core', 'bivec-docx-apa7', 'bivec-smart-input', 'bivec-accion']
+VER = open(os.path.join(AQUI, 'version.txt')).read().strip() if os.path.exists(os.path.join(AQUI, 'version.txt')) else '1'
+def compartidos(s, l):
+    return re.sub(r'/shared/(' + '|'.join(COMPARTIDOS) + r')\.js\?v=[\w.]+', lambda m: f'/shared/i18n/{l}/{m.group(1)}.js?v={VER}', s)
+def numeros(s, l):
+    """Inglés: punto decimal, y sin el cero en p, η², ω², ε², R² y r (APA 7)."""
+    if l != 'en': return s
+    s = re.sub(r'(["\'])((?:&lt;|<|p)? ?)0,(\d+)\1', r'\1\2.\3\1', s)
+    s = s.replace('"< .001" : "= " + S.fmt(', '"< .001" : "= " + S.fmtP0(')
+    return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
+def codigo_pagina(s, l): return numeros(s, l)
+# ---------- imagen de ejemplo y preguntas propias de cada idioma ----------
+IMG = js('imagenes.json'); LOCAL = js('local.json')
+TIT = {'es': 'Así se ve el resultado', 'en': 'What the result looks like', 'pt': 'Como fica o resultado', 'fr': 'À quoi ressemble le résultat'}
+E = lambda t: html.escape(t, quote=True)
+def mete(s, marca, bloque):
+    s = re.sub(r'\n?<!-- ' + marca + r':INI -->[\s\S]*?<!-- ' + marca + r':FIN -->', '', s)
+    if not bloque: return s
+    b = f'\n<!-- {marca}:INI -->{bloque}<!-- {marca}:FIN -->'
+    for m in (r'\s*<aside class="wb-next-strip', r'\s*<div class="bvc-fresh-meta"', r'\s*</main>'):
+        k = re.search(m, s)
+        if k: return s[:k.start()] + b + s[k.start():]
+    return s
+def con_imagen(s, url, l):
+    """Imagen real del resultado: visible en la página, elegida como imagen principal para Google Imágenes y al compartir."""
+    s = re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', s); d = IMG.get(url)
+    if not d: return mete(s, 'BIVEC:EJEMPLO', '')
+    U = 'https://somosbivec.com'; H = 'pt-BR' if l == 'pt' else l
+    s = mete(s, 'BIVEC:EJEMPLO', f'<section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">{TIT[l]}</h2><figure style="margin:0;"><img src="{d["src"]}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" alt="{E(d["alt"])}" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">{E(d["cap"])}</figcaption></figure></section>')
+    im = {'@type': 'ImageObject', 'contentUrl': U + d['src'], 'url': U + d['src'], 'width': d['w'], 'height': d['h'], 'encodingFormat': 'image/webp', 'caption': d['alt'], 'inLanguage': H, 'creditText': 'BIVEC Open Lab', 'creator': {'@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': U + '/'}}
+    x = '<script type="application/ld+json" data-bvc="img">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': U + url + '#webpage', 'url': U + url, 'inLanguage': H, 'primaryImageOfPage': im}, ensure_ascii=False) + '</script>'
+    s = s.replace('</head>', x + '\n</head>', 1)
+    s = re.sub(r'((?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + U + d['src'], s)
+    if 'max-image-preview:large' not in s: s = re.sub(r'(<link rel="canonical")', r'<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />\n  \1', s, count=1) if 'name="robots"' not in s else s
+    return s
+def con_local(s, es, l):
+    q = (LOCAL.get('paginas', {}).get(l) or {}).get(es)
+    if not q: return s
+    v, F = [], []
+    for p, r, f in q: v.append(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">{E(r)}</p>'); F += [x for x in f if x not in F]
+    if F: v.append(f'<p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">{LOCAL["fuentes"][l]}' + '; '.join(f'<a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a>' for t, u in F) + '.</p>')
+    s = mete(s, 'BIVEC:LOCAL', f'<section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">{LOCAL["titulo"][l]}</h2>' + ''.join(v) + '</section>')
+    def faq(m):
+        o = json.loads(m.group(1))
+        for g in (o.get('@graph') or [o]):
+            if g.get('@type') == 'FAQPage': g['mainEntity'] += [{'@type': 'Question', 'name': p, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for p, r, _ in q]
+        return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>'
+    return re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', faq, s)
+# ---------- armado ----------
+def plantilla(l): return open(os.path.join(AQUI, 'plantilla', l + '.html'), encoding='utf8').read().split('<!--MAIN-->')
+def alternos(es):
+    r = RUTAS[es]; U = 'https://somosbivec.com'
+    return ''.join(f'  <link rel="alternate" hreflang="{h}" href="{U}{p}" />\n' for h, p in [('es', es)] + ([('pt-BR', r['pt'])] if r.get('pt') else []) + ([('en', r['en'])] if r.get('en') else []) + ([('fr', r['fr'])] if r.get('fr') else []) + [('x-default', es)])
+def pon_alternos(s, es):
+    s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\r?\n?', '', s)
+    return re.sub(r'([ \t]*<link rel="canonical"[^>]*>)\r?\n', lambda m: m.group(1) + '\n' + alternos(es), s, count=1)
+def arma(es, l, L):
+    s = lee(es[1:] + 'index.html'); cfg = LANGS[l]; cab, main, fin = partes(s); hdr, pie = plantilla(l)
+    head = cab[:cab.index('<body')]; body = re.search(r'<body[^>]*>', cab).group(0)
+    head = re.sub(r'<html lang="[^"]*"', f'<html lang="{cfg["html"]}" data-es="{es}"', head)
+    head = re.sub(r'(<title>)([^<]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'txt'), head)
+    head = re.sub(r'((?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'cab'), head)
+    head = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', lambda m: '<script type="application/ld+json">' + enlaces(json.dumps(ld_lengua(ld_cambia(sin_img(json.loads(m.group(1))), L), cfg['html']), ensure_ascii=False), l) + '</script>', head)
+    head = re.sub(r'[ \t]*<meta property="og:locale:alternate"[^>]*>\r?\n', '', head).replace('content="es_ES"', f'content="{cfg["og"]}"')
+    head = head.replace('../../favicon.svg', '/favicon.svg')
+    U = 'https://somosbivec.com'
+    head = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', lambda m: m.group(1) + U + RUTAS[es][l], head)
+    head = pon_alternos(head, es)
+    main = mete(main, 'BIVEC:EJEMPLO', '')
+    if IMG.get(RUTAS[es][l]): main = re.sub(r'\s*<figure[^>]*>\s*<img src="/herramientas/img/[\s\S]*?</figure>', '', main)
+    head = re.sub(r'<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', head)
+    main = recorre(main, L); scr = fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
+    if 'bivec-i18n-pages.css' not in head: pass
+    o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
+    o = codigo_pagina(compartidos(o, l), l)
+    o = o.replace('href="/">Español', f'href="{es}">Español')
+    for k in LANGS:
+        if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
+    o = con_imagen(con_local(o, es, l), RUTAS[es][l], l)
+    return re.sub(r'<!-- BIVEC:(?:HEADER|FOOTER):(?:START|END) -->\n?', '', o)
+def pon_t(L, t, c): return L(t, 'txt' if c == 'txt' else 'atr') if LETRA.search(t) else t
+def ld_lengua(o, h):
+    if isinstance(o, dict): return {k: (h if k == 'inLanguage' else ld_lengua(v, h)) for k, v in o.items()}
+    return [ld_lengua(x, h) for x in o] if isinstance(o, list) else o
+def sin_img(o):
+    """La infografía en español no describe la página en otro idioma."""
+    if isinstance(o, dict) and '@graph' in o: o['@graph'] = [x for x in o['@graph'] if x.get('@type') != 'ImageObject']
+    if isinstance(o, dict): return {k: sin_img(v) for k, v in o.items() if k not in ('image', 'primaryImageOfPage')}
+    return [sin_img(x) for x in o] if isinstance(o, list) else o
+def mapa():
+    """sitemap.xml: cada página con sus versiones en otros idiomas y su imagen."""
+    s = lee('sitemap.xml'); U = 'https://somosbivec.com'; hoy = __import__('datetime').date.today().isoformat(); nuevas = ''
+    for es, r in RUTAS.items():
+        vs = [('es', es)] + [(h, r[k]) for h, k in (('pt-BR', 'pt'), ('en', 'en'), ('fr', 'fr')) if r.get(k)]
+        alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{U}{p}"/>\n' for h, p in vs + [('x-default', es)])
+        for h, p in vs:
+            m = re.search(r'  <url>\s*<loc>' + re.escape(U + p) + r'</loc>[\s\S]*?</url>\n', s); d = IMG.get(p)
+            b = m.group(0) if m else f'  <url>\n    <loc>{U}{p}</loc>\n    <lastmod>{hoy}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n'
+            c = re.sub(r'\s*<xhtml:link[^>]*/>', '', b)
+            if d and d['src'] not in c: c = c.replace('  </url>', f'    <image:image>\n      <image:loc>{U}{d["src"]}</image:loc>\n    </image:image>\n  </url>'); c = re.sub(r'<lastmod>[^<]*', f'<lastmod>{hoy}', c)
+            c = re.sub(r'\n\s*</url>', '\n' + alt.rstrip('\n') + '\n  </url>', c)
+            if m: s = s.replace(m.group(0), c)
+            else: nuevas += c
+    return escribe('sitemap.xml', s.replace('</urlset>', nuevas + '</urlset>'))
+def compartido(n, l, L):
+    s = lee(f'shared/{n}.js'); f = lambda t, c: pon(t, L.d[clave(t)], c) if clave(t) in L.d and clave(t) not in NOTOCAR else t
+    if n == 'bivec-stats-core':
+        i = s.index('5 - Totalmente de acuerdo') if '5 - Totalmente de acuerdo' in s else 0; i = s.index('\n', i); a, b = s[:i], s[i:]
+        b = CAD.sub(lambda m: m.group(0)[0] + f(m.group(0)[1:-1], 'js' + m.group(0)[0]) + m.group(0)[-1] if es_texto_js(m.group(0)) or m.group(0)[1:-1] in MAGNITUD else m.group(0), b)
+        for k in MAGNITUD: b = b.replace(f'"{k}"', f'"{MAGNITUD[k][l]}"')
+        s = a + b
+        s = s.replace('  function escH(s) {', '  function fmtP0(x, d) { return fmt(x, d)' + ('.replace(/^(-?)0\\./, "$1.")' if l == 'en' else '') + '; }\n\n  function escH(s) {', 1)
+        s = s.replace('fmt: fmt,', 'fmt: fmt, fmtP0: fmtP0,', 1); assert 'fmtP0: fmtP0' in s
+        if l == 'en':
+            s = s.replace('.replace(".", ",");\n  }', ';\n  }', 1).replace('return "< 0,001";', 'return "< .001";').replace('return fmt(p, 3);', 'return fmtP0(p, 3);', 1)
+            s = s.replace('else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1', 'else if (/^-?[1-9]\\d{0,2}(?:,\\d{3})+$/.test(s)) s = s.replace(/,/g, "");\n    else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1', 1)
+    else:
+        s = CAD.sub(lambda m: m.group(0)[0] + f(m.group(0)[1:-1], 'js' + m.group(0)[0]) + m.group(0)[-1] if es_texto_js(m.group(0)) or m.group(0) in ('" de "',) else m.group(0), s)
+        s = re.sub(r'(["\'])(/herramientas/[^"\']*|/evaluacion/|/studio/)\1(?!\s*:)', lambda m: m.group(1) + ruta(m.group(2), l) + m.group(1), s)
+    P = '(document.documentElement.getAttribute("data-es")||location.pathname)'
+    if n == 'bivec-docx-apa7':
+        s = s.replace('"https://somosbivec.com/herramientas/" + toolSlug + "/"', '"https://somosbivec.com" + location.pathname').replace('opts.lang || "es"', f'opts.lang || "{l}"').replace('location.pathname', P).replace('"https://somosbivec.com" + ' + P, '"https://somosbivec.com" + location.pathname')
+    if n == 'bivec-smart-input': s = s.replace('global.location && global.location.pathname || ""', P)
+    if n == 'bivec-accion': s = s.replace('P = location.pathname', 'P = ' + P).replace('/^(No se|El archivo|Tu navegador)/', '/^(The file|O arquivo|Não foi|Le fichier|Impossible)/')
+    return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s
+MAGNITUD = {'grande': {'en': 'large', 'pt': 'grande', 'fr': 'grand'}, 'mediano': {'en': 'medium', 'pt': 'médio', 'fr': 'moyen'}, 'pequeño': {'en': 'small', 'pt': 'pequeno', 'fr': 'petit'}, 'trivial': {'en': 'trivial', 'pt': 'trivial', 'fr': 'négligeable'}}
+NOTOCAR = {'en', 'BIVEC Open Lab'}
+PROPIOS = {'BIVEC Open Lab', 'Jaime Alexander Imbaquingo Castro', 'BIVEC Studio'}
+def escribe(p, s):
+    f = os.path.join(RAIZ, p); os.makedirs(os.path.dirname(f), exist_ok=True)
+    if os.path.exists(f) and open(f, encoding='utf8', newline='').read() == s: return 0
+    open(f, 'w', encoding='utf8', newline='').write(s); return 1
+def todo(rutas=None):
+    n = 0; faltan = {}
+    for l in LANGS:
+        L = Lengua(l)
+        for c in COMPARTIDOS: n += escribe(f'shared/i18n/{l}/{c}.js', compartido(c, l, L))
+        for es, r in RUTAS.items():
+            if r.get('espejo') and r.get(l) and (not rutas or es in rutas):
+                L.falta = {}; n += escribe(r[l][1:] + 'index.html', arma(es, l, L))
+                if L.falta: faltan[f'{l} {es}'] = L.falta
+    for es, r in RUTAS.items():
+        for l, u in [('es', es)] + [(l, r[l]) for l in LANGS if r.get(l) and not r.get('espejo')]:
+            s = lee(u[1:] + 'index.html'); n += escribe(u[1:] + 'index.html', con_imagen(pon_alternos(s, es), u, l))
+    return n + mapa(), faltan
+if __name__ == '__main__':
+    o = sys.argv[1]
+    if o == 'saca':
+        for r in sys.argv[2:]:
+            for t, c in textos(r).items(): print(c + '\t' + t.replace('\n', '\\n'))
+    elif o == 'arma':
+        n, F = todo(sys.argv[2:]); print('archivos escritos:', n)
+        for k, v in F.items(): print(k, len(v)); [print('   ', c, '|', t[:160]) for t, c in v.items()]

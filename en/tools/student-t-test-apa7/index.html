@@ -1,37 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-es="/herramientas/t-de-student-apa7/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student's &amp; Welch's t-Test Calculator (Cohen's d · APA 7 Word) | BIVEC</title>
-  <meta name="description" content="Run independent or paired t-tests with Cohen's d effect size locally in your browser and export ready-to-paste APA 7 Word tables." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Student's t-Test Calculator (Independent &amp; Paired) APA 7 | BIVEC</title>
+  <meta name="description" content="Free Student's t test (independent with Levene and Welch, or paired Pre-Post), Cohen's d, Hedges' g, 95% CI and APA 7 Word download." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/student-t-test-apa7/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/t-de-student-apa7/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-t-student-apa7/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/student-t-test-apa7/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-t-student-apa7/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/t-de-student-apa7/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Student's &amp; Welch's t-Test Calculator (Cohen's d · APA 7 Word) | BIVEC" />
-  <meta property="og:description" content="Run independent or paired t-tests with Cohen's d effect size locally in your browser and export ready-to-paste APA 7 Word tables." />
-  <meta property="og:url" content="https://somosbivec.com/en/tools/student-t-test-apa7/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Student's & Welch's t-Test Calculator","url":"https://somosbivec.com/en/tools/student-t-test-apa7/","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Open Lab","item":"https://somosbivec.com/en/"},{"@type":"ListItem","position":2,"name":"APA 7 Calculators","item":"https://somosbivec.com/en/tools/"},{"@type":"ListItem","position":3,"name":"Student's & Welch's t-Test Calculator","item":"https://somosbivec.com/en/tools/student-t-test-apa7/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Online Student's t-Test Calculator (Independent and Paired) APA 7 | BIVEC" />
+  <meta property="og:description" content="Free Student's t test (independent samples with Levene and Welch, or paired Pre-Post samples), Cohen's d, Hedges' g, 95% CI and APA 7 Word download." />
+  <meta property="og:url" content="https://somosbivec.com/en/tools/student-t-test-apa7/" />
+  <meta property="og:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-student-t-test.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Online Student's t-Test Calculator (Independent and Paired) APA 7 | BIVEC" />
+  <meta name="twitter:description" content="Free Student's t test (independent samples with Levene and Welch, or paired Pre-Post samples), Cohen's d, Hedges' g, 95% CI and APA 7 Word download." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Independent, Welch and Paired t-Test Calculator (APA 7): BIVEC Open Lab", "url": "https://somosbivec.com/en/tools/student-t-test-apa7/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Student. (1908). The probable error of a mean. Biometrika, 6(1), 1-25.", "Welch, B. L. (1947). The generalization of Student's problem when several different population variances are involved. Biometrika, 34(1/2), 28-35.", "Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science. Frontiers in Psychology, 4, 863."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Student's t test (APA 7)", "item": "https://somosbivec.com/en/tools/student-t-test-apa7/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I report Welch's t instead of the classic Student's t?", "acceptedAnswer": {"@type": "Answer", "text": "If Levene's test gives p < .05 (unequal variances) or your two groups have different sample sizes, report Welch's t. In current psychology (Delacre et al., 2017), Welch is the recommended default even without looking at Levene."}}, {"@type": "Question", "name": "What is the difference between Cohen's d and Hedges' g?", "acceptedAnswer": {"@type": "Answer", "text": "Cohen's d slightly overestimates the effect size in small samples (n < 20 per group). Hedges' g applies the exact correction factor J(df) to remove that bias."}}, {"@type": "Question", "name": "What if my data are NOT normally distributed?", "acceptedAnswer": {"@type": "Answer", "text": "If Shapiro-Wilk gives p < .05 and your sample is small or skewed, use the Mann-Whitney U calculator for independent groups or the Wilcoxon test for paired Pre-Post data."}}, {"@type": "Question", "name": "Do the two independent groups need the same sample size?", "acceptedAnswer": {"@type": "Answer", "text": "No. With independent samples you can paste columns of different lengths (for example, 18 rows in one group and 31 in the other). Only in paired samples (Pre-Post) does each row belong to the same person."}}, {"@type": "Question", "name": "Equal variances assumed or not assumed: which row do I report?", "acceptedAnswer": {"@type": "Answer", "text": "SPSS prints both rows and leaves the choice to you. If Levene's test gives p below .05, use the 'not assumed' row, which is Welch's t. Many researchers simply report Welch every time, because it works well even when the variances are equal."}}, {"@type": "Question", "name": "How do I write a t test in APA 7?", "acceptedAnswer": {"@type": "Answer", "text": "Give t with its degrees of freedom, the exact p and an effect size: t(18) = 5.84, p < .001, d = 2.61. Report the mean and SD of each group too. The degrees of freedom of Welch's t usually have decimals, for example t(15.74), and that is correct."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261229v378" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.3rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.02rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .svg-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.95rem;text-align:center}
+    .svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    @media(max-width:1024px){.kpi-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.kpi-grid-4{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-student-t-test.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/en/bivec-accion.js?v=20261229v378" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/student-t-test-apa7/#webpage", "url": "https://somosbivec.com/en/tools/student-t-test-apa7/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-student-t-test.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-student-t-test.webp", "width": 1200, "height": 676, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Comparison of means with Student's and Welch's t test between Intervention and Control (N = 20)", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -54,7 +137,7 @@
       <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
       <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
       <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/t-de-student-apa7/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool or calculator — Ctrl K" title="Search tool or calculator — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -66,35 +149,216 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators (8)</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/herramientas/t-de-student-apa7/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Datasets</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/en/">Home</a> <span>/</span> <a href="/en/tools/">Calculators</a> <span>/</span> <span>Student's t test (APA 7)</span>
+  </nav>
+  <div class="eyebrow">Parametric Comparison · Levene + Welch · APA 7 Word</div>
+  <h1>Online Student's t-Test Calculator (Independent and Paired) with APA 7 Word Table</h1>
+  <p class="bvc-simple">Do two groups have different averages? Find out with your own data.</p>
+  <p class="lead">Compare the means of two independent or related groups with Student's t test, Welch's correction and Cohen's d. Download the table and write-up for your thesis in Word (APA 7).</p>
+  <div class="when-box"><div><strong>When should you use this calculator?</strong> Use it when you are comparing the mean of <strong>2 independent groups</strong> (for example, control vs. experimental) or <strong>the same people before and after</strong> (pre vs. post) and your data are roughly normal according to <a href="/en/tools/shapiro-wilk-normality-test/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Shapiro-Wilk</a>.</div></div>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/en/">BIVEC Open Lab</a><span>›</span><a href="/en/tools/">APA 7 Calculators</a><span>›</span><span>Student's &amp; Welch's t-Test Calculator</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">APA 7 Calculator · 100% Browser-Local · Word .docx</span>
-      <h1>Student's &amp; Welch's t-Test Calculator</h1>
-      <p class="lead">Run independent or paired t-tests with Cohen's d effect size locally in your browser and export ready-to-paste APA 7 Word tables.</p>
-      <div class="bpt-badges"><span>100% local (0 bytes uploaded)</span><span>Exact R / Python parity</span><span>APA 7 Word (.docx) table</span><span>Free · No account</span></div>
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Student's t test input">
+      <h2>1. Choose the design and paste your data from Excel</h2>
+      <div class="mode-pills" role="tablist" aria-label="Type of t test">
+        <button type="button" class="mpill active" id="tabInd" role="tab" aria-selected="true" onclick="setMode('independent')">Independent samples</button>
+        <button type="button" class="mpill" id="tabPair" role="tab" aria-selected="false" onclick="setMode('paired')">Paired samples (Pre-Post)</button>
+      </div>
+      <div class="mini-guide" id="modeHint">Paste 2 columns from Excel (e.g., Group_A and Group_B). They do not need the same number of rows.</div>
+      <label for="inData" style="display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;">Numeric data (2 columns separated by tab, semicolon or space)</label>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Group_A&#9;Group_B&#10;72&#9;64&#10;78&#9;68&#10;81&#9;71"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', runCalc, msg)">Paste from Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Try with an example</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';runCalc();">Clear</button>
+        <span class="st-msg" id="stMsg" role="status" aria-live="polite"></span>
+      </div>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">More APA 7 calculators</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/en/tools/cronbach-alpha-mcdonald-omega/"><h3>Cronbach's Alpha &amp; McDonald's Omega Calculator</h3><p>Free browser-local Cronbach's alpha and McDonald's omega calculator with item-if-deleted stats and 1-click APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/aikens-v-content-validity/"><h3>Aiken's V Content Validity Calculator</h3><p>Compute Aiken's V with Penfield &amp; Giacobbi 95% confidence intervals from expert panel ratings locally in your browser and export an APA 7 Word table.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/shapiro-wilk-normality-test/"><h3>Shapiro-Wilk Normality Test Calculator</h3><p>Exact Royston Shapiro-Wilk W and p-value calculator with skewness, kurtosis, parametric test guidance, and APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/sample-size-calculator/"><h3>Sample Size Calculator (Cochran + Attrition)</h3><p>Calculate minimum sample size for finite or infinite populations with dropout buffer and export an APA 7 Word methodology table.</p><span class="bpt-go">→</span></a>
+    <section class="card" aria-label="Student's t results">
+      <h2>2. Statistical results and APA 7 table</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Ready to run your t test</strong>
+        <p>Paste 2 columns from Excel or load an example to see Student's t, Welch, Levene and Cohen's d, and download the table in Word.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span><em id="k1Lbl" style="font-style:normal;">Student's t</em> <button type="button" class="bvc-q-btn" aria-label="Student's t or Welch's t?" data-bvc-tip="If Levene's test gives p ≥ .05, report the classic Student's t; if p &lt; .05 (different variances), report Welch's t, which is already in your table.">?</button></span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>Two-tailed p value</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span><em id="k3Lbl" style="font-style:normal;">Cohen's d</em> <button type="button" class="bvc-q-btn" aria-label="What is Cohen's d?" data-bvc-tip="Effect size to report in APA 7: 0.20 small · 0.50 medium · 0.80 large. It shows how much the difference matters in practice.">?</button></span><strong id="k3">--</strong></div>
+          <div class="kpi"><span><em id="k4Lbl" style="font-style:normal;">Levene (p)</em> <button type="button" class="bvc-q-btn" aria-label="What does Levene (p) mean?" data-bvc-tip="Checks whether both groups are spread out in a similar way. If p ≥ .05, assume equal variances (Student); if p &lt; .05, Welch's t is used automatically.">?</button></span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict"></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;" tabindex="0" role="group" aria-label="Scrollable data table"><table><thead><tr id="resHead"><th>Group / Measure</th><th>n</th><th>M</th><th>SD</th><th>Statistic</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ok" onclick="dlDocx()">Download APA 7 Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copy APA 7 paragraph</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copy table</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>APA 7 table example and method guide</h2></summary>
+    <div class="bvc-info-body">
+    
+    <p>Student's t test checks whether the difference between two means is larger than you would expect from random sampling. For independent samples, BIVEC automatically runs the Brown-Forsythe / Levene test for homogeneity of variance and computes both the classic equal-variance t and Welch's correction, which is recommended when variances differ or sample sizes are unequal.</p>
+    <div class="formula-box">t_independent = (M₁ - M₂) / (S_p · √(1/n₁ + 1/n₂)) · d = (M₁ - M₂) / S_p · t_paired = M_d / (SD_d / √n)</div>
+    <h3>Real sample output in APA 7 format</h3>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table"><table><thead><tr><th>Group</th><th>n</th><th>M</th><th>SD</th><th>t (df)</th><th>p</th><th>Cohen's d [95% CI]</th></tr></thead><tbody><tr><td><strong>Intervention</strong></td><td>10</td><td>77,00</td><td>4,76</td><td>5,84 (18)</td><td>&lt; 0,001</td><td>2,61 [1,42, 3,80]</td></tr><tr><td><strong>Control</strong></td><td>10</td><td>66,40</td><td>3,20</td><td>Welch: 5.84 (15.74)</td><td>&lt; 0,001</td><td>g = 2,50</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Note.</em> Levene (median) F(1, 18) = 1.49, p = .238 (homogeneous variances). Values checked against scipy.stats.ttest_ind and R t.test().</p>
+
+    <h3>Frequently asked questions</h3>
+    <div class="faq-list">
+      <details><summary>When should I report Welch's t instead of the classic Student's t?</summary><div class="faq-a">If Levene's test gives p &lt; .05 (unequal variances) or your two groups have different sample sizes, report Welch's t. In current psychology (Delacre et al., 2017), Welch is the recommended default even without looking at Levene.</div></details>
+      <details><summary>What is the difference between Cohen's d and Hedges' g?</summary><div class="faq-a">Cohen's d slightly overestimates the effect size in small samples (n &lt; 20 per group). Hedges' g applies the exact correction factor J(df) to remove that bias.</div></details>
+      <details><summary>What if my data are NOT normally distributed?</summary><div class="faq-a">If Shapiro-Wilk gives p &lt; .05 and your sample is small or skewed, use the Mann-Whitney U calculator for independent groups or the Wilcoxon test for paired Pre-Post data.</div></details>
+      <details><summary>Do the two independent groups need the same sample size?</summary><div class="faq-a">No. With independent samples you can paste columns of different lengths (for example, 18 rows in one group and 31 in the other). Only in paired samples (Pre-Post) does each row belong to the same person.</div></details>
     </div>
+
+    <h3>Related tools for your thesis</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/en/tools/mann-whitney-u-apa7/"><strong>Mann-Whitney U (nonparametric)</strong><span>Alternative when 2 independent groups are not normal</span></a>
+      <a class="cross-card" href="/en/tools/wilcoxon-signed-rank-apa7/"><strong>Wilcoxon test (Pre-Post)</strong><span>Nonparametric alternative for paired samples</span></a>
+      <a class="cross-card" href="/en/tools/one-way-anova-tukey-apa7/"><strong>One-way ANOVA + Tukey</strong><span>When you compare 3 or more independent groups</span></a>
+      <a class="cross-card" href="/herramientas/potencia-estadistica-gpower/" hreflang="es"><strong>Statistical power (like G*Power)</strong><span>Check post hoc power or the a priori sample size for your t test</span></a>
+    </div>
+  </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Equal variances assumed or not assumed: which row do I report?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">SPSS prints both rows and leaves the choice to you. If Levene&#x27;s test gives p below .05, use the &#x27;not assumed&#x27; row, which is Welch&#x27;s t. Many researchers simply report Welch every time, because it works well even when the variances are equal.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">How do I write a t test in APA 7?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Give t with its degrees of freedom, the exact p and an effect size: t(18) = 5.84, p &lt; .001, d = 2.61. Report the mean and SD of each group too. The degrees of freedom of Welch&#x27;s t usually have decimals, for example t(15.74), and that is correct.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources: <a href="https://leddy.uwindsor.ca/sites/default/files/files/What%20Statistical%20Analysis%20Should%20I%20Use.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">University of Windsor: What Statistical Analysis Method Should I Use?</a>; <a href="https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">APA Style: Numbers and Statistics Guide (7th ed.)</a>; <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Purdue OWL: Numbers and Statistics, APA 7</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-student-t-test.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Example APA 7 table: Comparison of means with Student&#x27;s and Welch&#x27;s t test between Intervention and Control (N = 20)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Comparison of means with Student&#x27;s and Welch&#x27;s t test between Intervention and Control (N = 20). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+    <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
+  <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
+    <a class="wb-next-link" href="/en/tools/">See all calculators</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Technical author: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Last reviewed: <time datetime="2026-12-25">Dec 25, 2026</time></span><span>Runs locally in your browser (no data uploaded) · Checked against R and SciPy</span></div>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio &amp; Data</p><a href="/en/studio/">BIVEC Studio Hub</a><a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a href="/en/datasets/">Open Datasets</a><a href="/en/bivec-psy/">BIVEC-PSY AI Safety</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/">Português (Brasil)</a><a href="/">Español (ES)</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/ferramentas/teste-t-student-apa7/">Português (Brasil)</a><a href="/fr/outils/test-t-student-apa7/">Français</a><a href="/herramientas/t-de-student-apa7/">Español (ES)</a></div>
       </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer>
-
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","ttest","en");});</script>
+<script src="/shared/i18n/en/bivec-stats-core.js?v=20261229v378"></script>
+<script>
+(function(){
+  var S = window.BivecStatsCore, MODE = "independent", LAST = null;
+  var SAMPLE_IND = "Intervention\tControl\n72\t64\n78\t68\n81\t71\n69\t61\n75\t66\n84\t70\n77\t65\n73\t63\n79\t69\n82\t67";
+  var SAMPLE_PAIR = "Pre_Anxiety\tPost_Anxiety\n18\t13\n21\t15\n16\t14\n24\t18\n19\t15\n22\t16\n17\t13\n25\t19\n20\t14\n23\t17";
+  window.msg = function(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2500); };
+  window.setMode = function(m){
+    MODE = m;
+    document.getElementById("tabInd").classList.toggle("active", m === "independent");
+    document.getElementById("tabInd").setAttribute("aria-selected", m === "independent" ? "true" : "false");
+    document.getElementById("tabPair").classList.toggle("active", m === "paired");
+    document.getElementById("tabPair").setAttribute("aria-selected", m === "paired" ? "true" : "false");
+    document.getElementById("modeHint").textContent = m === "independent"
+      ? "Paste 2 columns from Excel (e.g., Group_A and Group_B). They do not need the same number of rows."
+      : "Paste 2 paired columns (Pre and Post) where each row is the same participant.";
+    if ((document.getElementById("inData").value || "").trim()) window.runCalc();
+  };
+  window.loadExample = function(){ document.getElementById("inData").value = MODE === "paired" ? SAMPLE_PAIR : SAMPLE_IND; window.runCalc(); };
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value || "").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var parsed = S.parseTable(raw);
+    var h1 = (parsed.headers && parsed.headers[0]) || (MODE === "paired" ? "Pre" : "Group 1");
+    var h2 = (parsed.headers && parsed.headers[1]) || (MODE === "paired" ? "Post" : "Group 2");
+    var g1 = [], g2 = [];
+    parsed.rows.forEach(function(r){
+      var v1 = S.parseLocalizedNum(r[0]), v2 = S.parseLocalizedNum(r[1]);
+      if (MODE === "paired") {
+        if (Number.isFinite(v1) && Number.isFinite(v2)) { g1.push(v1); g2.push(v2); }
+      } else {
+        if (Number.isFinite(v1)) g1.push(v1);
+        if (Number.isFinite(v2)) g2.push(v2);
+      }
+    });
+    var res = S.calcStudentT(g1, g2, { mode: MODE });
+    if (res.error) {
+      ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+      var v0 = document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+      document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+    }
+    var v = document.getElementById("verdict");
+    if (MODE === "paired") {
+      document.getElementById("k1Lbl").textContent = "Paired t";
+      document.getElementById("k3Lbl").textContent = "Cohen's d_z";
+      document.getElementById("k4Lbl").textContent = "Pre-Post r";
+      document.getElementById("k1").textContent = S.fmt(res.t, 3);
+      document.getElementById("k2").textContent = S.fmtP(res.p);
+      document.getElementById("k3").textContent = S.fmt(res.dz, 3);
+      document.getElementById("k4").textContent = S.fmt(res.rPair, 3);
+      var sigP = res.p < 0.05;
+      v.className = "verdict " + (sigP ? "v-ok" : "v-warn");
+      v.innerHTML = (sigP
+        ? "<strong>Statistically significant change (p &lt; .05):</strong> Mean difference, Post - Pre = " + S.fmt(res.meanDiff, 2) + " (95% CI [" + S.fmt(res.ciDiff[0], 2) + ", " + S.fmt(res.ciDiff[1], 2) + "]), t(" + res.df + ") = " + S.fmt(res.t, 3) + ", d_z = " + S.fmt(res.dz, 3) + "."
+        : "<strong>No statistically significant change (p ≥ .05):</strong> There is not enough evidence of a difference between " + S.escH(h1) + " and " + S.escH(h2) + ".");
+      var rowsP = [
+        [h1, String(res.n), S.fmt(res.m1, 2), S.fmt(res.sd1, 2), "--"],
+        [h2, String(res.n), S.fmt(res.m2, 2), S.fmt(res.sd2, 2), "--"],
+        ["Difference (" + h2 + " - " + h1 + ")", String(res.n), S.fmt(res.meanDiff, 2), S.fmt(res.sdDiff, 2), "95% CI [" + S.fmt(res.ciDiff[0], 2) + ", " + S.fmt(res.ciDiff[1], 2) + "]"],
+        ["Paired-samples t", "df = " + res.df, S.fmt(res.t, 3), "p " + (res.p < 0.001 ? "< .001" : "= " + S.fmtP0(res.p, 3)), "d_z = " + S.fmt(res.dz, 2) + " · g_z = " + S.fmt(res.gz, 2)]
+      ];
+      document.getElementById("resBody").innerHTML = rowsP.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
+      var apaP = "A paired-samples t test (n = " + res.n + " pairs) compared " + h1 + " (M = " + S.fmt(res.m1, 2) + ", SD = " + S.fmt(res.sd1, 2) + ") with " + h2 + " (M = " + S.fmt(res.m2, 2) + ", SD = " + S.fmt(res.sd2, 2) + "), with a mean difference of " + S.fmt(res.meanDiff, 2) + " (95% CI [" + S.fmt(res.ciDiff[0], 2) + ", " + S.fmt(res.ciDiff[1], 2) + "]), t(" + res.df + ") = " + S.fmt(res.t, 3) + ", p " + (res.p < 0.001 ? "< .001" : "= " + S.fmtP0(res.p, 3)) + ", d_z = " + S.fmt(res.dz, 2) + " (g_z = " + S.fmt(res.gz, 2) + "). " + (sigP ? "The change was statistically significant." : "The change did not reach statistical significance.") + " Computed with BIVEC Open Lab (https://somosbivec.com/en/tools/student-t-test-apa7/).";
+      document.getElementById("apaOut").textContent = apaP;
+      LAST = { filename: "BIVEC_Paired_t_Test_APA7.docx", tableNumber: "Table 1", tableTitle: "Paired-samples Student's t test between " + h1 + " and " + h2 + " (n = " + res.n + ")", headers: ["Measurement / Statistic", "n / df", "M / Value", "SD / p", "95% CI / Effect"], rows: rowsP, note: "Two-tailed test (α = .05). d_z = M_d / SD_d; g_z with Hedges' correction.", paragraphs: [apaP], toolSlug: "t-de-student-apa7" };
+    } else {
+      var useWelch = res.leveneP < 0.05;
+      var tShow = useWelch ? res.tWelch : res.tPool;
+      var pShow = useWelch ? res.pWelch : res.pPool;
+      var dfShow = useWelch ? S.fmt(res.dfWelch, 2) : String(res.dfPool);
+      document.getElementById("k1Lbl").textContent = useWelch ? "Welch's t" : "Student's t";
+      document.getElementById("k3Lbl").textContent = "Cohen's d";
+      document.getElementById("k4Lbl").textContent = "Levene (p)";
+      document.getElementById("k1").textContent = S.fmt(tShow, 3);
+      document.getElementById("k2").textContent = S.fmtP(pShow);
+      document.getElementById("k3").textContent = S.fmt(res.dCohen, 3);
+      document.getElementById("k4").textContent = S.fmtP(res.leveneP);
+      var sigI = pShow < 0.05;
+      v.className = "verdict " + (sigI ? "v-ok" : "v-warn");
+      v.innerHTML = (sigI
+        ? "<strong>Statistically significant difference (p &lt; .05):</strong> " + (useWelch ? "Unequal variances (Levene p &lt; .05), Welch's t is recommended = " : "Homogeneous variances (Levene p ≥ .05), Student's t = ") + S.fmt(tShow, 3) + ", df = " + dfShow + ", d = " + S.fmt(res.dCohen, 2) + "."
+        : "<strong>No statistically significant difference (p ≥ .05):</strong> The means of " + S.escH(h1) + " and " + S.escH(h2) + " do not differ significantly.");
+      var rowsI = [
+        [h1, String(res.n1), S.fmt(res.m1, 2), S.fmt(res.sd1, 2), "SE = " + S.fmt(res.se1, 2)],
+        [h2, String(res.n2), S.fmt(res.m2, 2), S.fmt(res.sd2, 2), "SE = " + S.fmt(res.se2, 2)],
+        ["Student's t (equal variances)", "df = " + res.dfPool, S.fmt(res.tPool, 3), "p " + (res.pPool < 0.001 ? "< .001" : "= " + S.fmtP0(res.pPool, 3)), "95% CI [" + S.fmt(res.ciPool[0], 2) + ", " + S.fmt(res.ciPool[1], 2) + "]"],
+        ["Welch's t (unequal variances)", "df = " + S.fmt(res.dfWelch, 2), S.fmt(res.tWelch, 3), "p " + (res.pWelch < 0.001 ? "< .001" : "= " + S.fmtP0(res.pWelch, 3)), "95% CI [" + S.fmt(res.ciWelch[0], 2) + ", " + S.fmt(res.ciWelch[1], 2) + "]"],
+        ["Homogeneity (Levene, median)", "df = 1, " + res.dfPool, "F = " + S.fmt(res.leveneF, 3), "p " + (res.leveneP < 0.001 ? "< .001" : "= " + S.fmtP0(res.leveneP, 3)), useWelch ? "Use Welch" : "Equal variances"],
+        ["Effect size", "N = " + res.N, "d = " + S.fmt(res.dCohen, 3), "g = " + S.fmt(res.gHedges, 3), "95% CI for d [" + S.fmt(res.ciD[0], 2) + ", " + S.fmt(res.ciD[1], 2) + "]"]
+      ];
+      document.getElementById("resBody").innerHTML = rowsI.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
+      var apaI = "We compared " + h1 + " (n = " + res.n1 + ", M = " + S.fmt(res.m1, 2) + ", SD = " + S.fmt(res.sd1, 2) + ") with " + h2 + " (n = " + res.n2 + ", M = " + S.fmt(res.m2, 2) + ", SD = " + S.fmt(res.sd2, 2) + "). Levene's test (median-centered) showed " + (useWelch ? "unequal variances (F = " + S.fmt(res.leveneF, 2) + ", p " + (res.leveneP < 0.001 ? "< .001" : "= " + S.fmtP0(res.leveneP, 3)) + "), so Welch's t is reported: t(" + S.fmt(res.dfWelch, 2) + ") = " + S.fmt(res.tWelch, 3) + ", p " + (res.pWelch < 0.001 ? "< .001" : "= " + S.fmtP0(res.pWelch, 3)) : "equal variances (F = " + S.fmt(res.leveneF, 2) + ", p = " + S.fmtP0(res.leveneP, 3) + "), with t(" + res.dfPool + ") = " + S.fmt(res.tPool, 3) + ", p " + (res.pPool < 0.001 ? "< .001" : "= " + S.fmtP0(res.pPool, 3))) + ", Cohen's d = " + S.fmt(res.dCohen, 2) + " (Hedges' g = " + S.fmt(res.gHedges, 2) + "). Computed with BIVEC Open Lab (https://somosbivec.com/en/tools/student-t-test-apa7/).";
+      document.getElementById("apaOut").textContent = apaI;
+      LAST = { filename: "BIVEC_Independent_t_Test_APA7.docx", tableNumber: "Table 1", tableTitle: "Comparison of means with Student's and Welch's t test between " + h1 + " and " + h2 + " (N = " + res.N + ")", headers: ["Group / Statistic", "n / df", "M / Value", "SD / p", "SE / 95% CI"], rows: rowsI, note: "Two-tailed test (α = .05). Includes Brown-Forsythe / Levene homogeneity test, Cohen's d and Hedges' g.", paragraphs: [apaI], toolSlug: "t-de-student-apa7" };
+    }
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ APA 7 Word file downloaded"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copied",function(ok){if(ok)msg("✓ APA 7 paragraph copied");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copied",function(ok){if(ok)msg("✓ Table copied");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","t-de-student-apa7"); }, 1200);
+})();
+</script>
+<script src="/shared/i18n/en/bivec-smart-input.js?v=20261229v378" defer></script>
 </body>
 </html>

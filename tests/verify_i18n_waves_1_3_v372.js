@@ -298,7 +298,7 @@ test("All 37 generated HTML pages exist with valid JSON-LD, lang, canonical, SAT
     const html = fs.readFileSync(fp, "utf8");
 
     const expectedLang = u.startsWith("/pt/") ? "pt-BR" : u.startsWith("/en/") ? "en" : "fr";
-    assert(html.includes(`<html lang="${expectedLang}">`), `${u} wrong <html lang>, expected ${expectedLang}`);
+    assert(html.includes(`<html lang="${expectedLang}"`), `${u} wrong <html lang>, expected ${expectedLang}`);
     assert(html.includes(`<link rel="canonical" href="https://somosbivec.com${u}" />`), `${u} missing canonical`);
 
     const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -366,7 +366,7 @@ test("sitemap.xml has all 37 new URLs with 0 duplicates, llms.txt updated, and t
   const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
   assert(llms.includes("https://somosbivec.com/pt/"), "llms.txt missing /pt/");
   assert(llms.includes("https://somosbivec.com/en/tools/"), "llms.txt missing /en/tools/");
-  assert(!/somosbivec\.com\/(fr|de)\//.test(llms + sm), "solo es, en y pt");
+  assert(!/somosbivec\.com\/de\//.test(llms + sm), "sin aleman");
   assert(llms.includes("https://somosbivec.com/developers/#planes-api"), "llms.txt missing /developers/#planes-api");
 
   const dev = fs.readFileSync(path.join(ROOT, "developers/index.html"), "utf8");
