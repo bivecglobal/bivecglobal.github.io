@@ -62,6 +62,20 @@
   "src": "/en/tools/img/example-kaplan-meier-survival.webp",
   "w": 1200
  },
+ "/en/tools/kmo-bartlett-test-calculator/": {
+  "alt": "Example APA 7 table: KMO sampling adequacy and Bartlett's test of sphericity (n = 20, p = 6 items)",
+  "cap": "KMO sampling adequacy and Bartlett's test of sphericity (n = 20, p = 6 items). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-kmo-bartlett-test-calculator.webp",
+  "w": 1200
+ },
+ "/en/tools/kr-20-reliability-calculator/": {
+  "alt": "Example APA 7 table: KR-20 dichotomous reliability analysis by item (n = 12, KR-20 = 0.842)",
+  "cap": "KR-20 dichotomous reliability analysis by item (n = 12, KR-20 = 0.842). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-kr-20-reliability-calculator.webp",
+  "w": 1200
+ },
  "/en/tools/kruskal-wallis-dunn-apa7/": {
   "alt": "Example APA 7 table: Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30)",
   "cap": "Descriptives and mean ranks for the Kruskal-Wallis H test (N = 30). Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -139,6 +153,13 @@
   "src": "/en/tools/img/apa7-table-example-spearman-pearson-correlation.webp",
   "w": 1200
  },
+ "/en/tools/statistical-power-calculator/": {
+  "alt": "Example APA 7 table: Statistical power analysis (Student's t for independent samples)",
+  "cap": "Statistical power analysis (Student's t for independent samples). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-statistical-power-calculator.webp",
+  "w": 1200
+ },
  "/en/tools/student-t-test-apa7/": {
   "alt": "Example APA 7 table: Comparison of means with Student's and Welch's t test between Intervention and Control (N = 20)",
   "cap": "Comparison of means with Student's and Welch's t test between Intervention and Control (N = 20). Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -172,6 +193,13 @@
   "cap": "Graphique scientifique comparant des groupes, avec tests statistiques. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 926,
   "src": "/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp",
+  "w": 1200
+ },
+ "/fr/outils/calcul-kr20-kuder-richardson/": {
+  "alt": "Exemple de tableau APA 7 : Analyse de fidélité dichotomique KR-20 par item (n = 12, KR-20 = 0,842)",
+  "cap": "Analyse de fidélité dichotomique KR-20 par item (n = 12, KR-20 = 0,842). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-calcul-kr20-kuder-richardson.webp",
   "w": 1200
  },
  "/fr/outils/calculateur-taille-echantillon/": {
@@ -230,6 +258,13 @@
   "src": "/fr/outils/img/exemple-tableau-apa7-kappa-cohen-fleiss.webp",
   "w": 1200
  },
+ "/fr/outils/kmo-test-bartlett/": {
+  "alt": "Exemple de tableau APA 7 : Adéquation KMO et test de sphéricité de Bartlett (n = 20, p = 6 items)",
+  "cap": "Adéquation KMO et test de sphéricité de Bartlett (n = 20, p = 6 items). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-kmo-test-bartlett.webp",
+  "w": 1200
+ },
  "/fr/outils/kruskal-wallis-dunn-apa7/": {
   "alt": "Exemple de tableau APA 7 : Statistiques descriptives et rangs moyens du test H de Kruskal-Wallis (N = 30)",
   "cap": "Statistiques descriptives et rangs moyens du test H de Kruskal-Wallis (N = 30). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -249,6 +284,13 @@
   "cap": "Réseau psychométrique des symptômes et de leurs liens. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 975,
   "src": "/fr/outils/img/exemple-psychometrie-reseaux.webp",
+  "w": 1200
+ },
+ "/fr/outils/puissance-statistique-gpower/": {
+  "alt": "Exemple de tableau APA 7 : Analyse de puissance statistique (t de Student pour échantillons indépendants)",
+  "cap": "Analyse de puissance statistique (t de Student pour échantillons indépendants). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-puissance-statistique-gpower.webp",
   "w": 1200
  },
  "/fr/outils/regression-lineaire-simple-apa7/": {
@@ -326,6 +368,13 @@
   "cap": "Gráfico científico que compara grupos, con pruebas estadísticas. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 925,
   "src": "/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp",
+  "w": 1200
+ },
+ "/herramientas/calculadora-kr20/": {
+  "alt": "Tabla APA 7 de ejemplo: Análisis de fiabilidad dicotómica KR-20 por ítem (n = 12, KR-20 = 0,842)",
+  "cap": "Análisis de fiabilidad dicotómica KR-20 por ítem (n = 12, KR-20 = 0,842). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-calculadora-kr20.webp",
   "w": 1200
  },
  "/herramientas/calculadora-rci-cambio-clinico/": {
@@ -503,6 +552,13 @@
   "src": "/pt/ferramentas/img/exemplo-bioplot-graficos-cientificos.webp",
   "w": 1200
  },
+ "/pt/ferramentas/calculadora-kr20/": {
+  "alt": "Exemplo de tabela APA 7: Análise de confiabilidade dicotômica KR-20 por item (n = 12, KR-20 = 0,842)",
+  "cap": "Análise de confiabilidade dicotômica KR-20 por item (n = 12, KR-20 = 0,842). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-calculadora-kr20.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/correlacao-spearman-pearson-apa7/": {
   "alt": "Exemplo de tabela APA 7: Correlação de Spearman e Pearson entre Burnout_CBI e Ansiedade_GAD7 (n = 16)",
   "cap": "Correlação de Spearman e Pearson entre Burnout_CBI e Ansiedade_GAD7 (n = 16). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -552,6 +608,13 @@
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp",
   "w": 1200
  },
+ "/pt/ferramentas/kmo-bartlett/": {
+  "alt": "Exemplo de tabela APA 7: Testes de adequação amostral KMO e esfericidade de Bartlett (n = 20, p = 6 itens)",
+  "cap": "Testes de adequação amostral KMO e esfericidade de Bartlett (n = 20, p = 6 itens). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-kmo-bartlett.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/kruskal-wallis-dunn-apa7/": {
   "alt": "Exemplo de tabela APA 7: Descritivas e postos médios do teste H de Kruskal-Wallis (N = 30)",
   "cap": "Descritivas e postos médios do teste H de Kruskal-Wallis (N = 30). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -564,6 +627,13 @@
   "cap": "Resultado de um modelo de machine learning treinado no navegador. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 675,
   "src": "/pt/ferramentas/img/exemplo-machine-learning-redes-neurais.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/poder-estatistico-gpower/": {
+  "alt": "Exemplo de tabela APA 7: Análise de poder estatístico (t de Student para amostras independentes)",
+  "cap": "Análise de poder estatístico (t de Student para amostras independentes). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp",
   "w": 1200
  },
  "/pt/ferramentas/psicometria-redes/": {

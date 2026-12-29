@@ -48,6 +48,12 @@
   "pt": "/pt/ferramentas/bioplot-graficos-cientificos/",
   "fr": "/fr/outils/bioplot-graphiques-scientifiques/"
  },
+ "/herramientas/calculadora-kr20/": {
+  "en": "/en/tools/kr-20-reliability-calculator/",
+  "pt": "/pt/ferramentas/calculadora-kr20/",
+  "fr": "/fr/outils/calcul-kr20-kuder-richardson/",
+  "espejo": 1
+ },
  "/herramientas/calculadora-rci-cambio-clinico/": {
   "en": "/en/tools/reliable-change-index-rci/",
   "pt": "/pt/ferramentas/indice-mudanca-confiavel-rci/",
@@ -92,6 +98,12 @@
   "fr": "/fr/outils/kappa-cohen-fleiss/",
   "espejo": 1
  },
+ "/herramientas/kmo-bartlett-online/": {
+  "en": "/en/tools/kmo-bartlett-test-calculator/",
+  "pt": "/pt/ferramentas/kmo-bartlett/",
+  "fr": "/fr/outils/kmo-test-bartlett/",
+  "espejo": 1
+ },
  "/herramientas/kruskal-wallis-apa7/": {
   "en": "/en/tools/kruskal-wallis-dunn-apa7/",
   "pt": "/pt/ferramentas/kruskal-wallis-dunn-apa7/",
@@ -106,6 +118,12 @@
   "en": "/en/tools/machine-learning-neural-network-builder/",
   "pt": "/pt/ferramentas/machine-learning-redes-neurais/",
   "fr": "/fr/outils/machine-learning-reseaux-neurones/"
+ },
+ "/herramientas/potencia-estadistica-gpower/": {
+  "en": "/en/tools/statistical-power-calculator/",
+  "pt": "/pt/ferramentas/poder-estatistico-gpower/",
+  "fr": "/fr/outils/puissance-statistique-gpower/",
+  "espejo": 1
  },
  "/herramientas/prueba-normalidad-shapiro-wilk/": {
   "en": "/en/tools/shapiro-wilk-normality-test/",

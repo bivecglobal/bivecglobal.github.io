@@ -564,7 +564,7 @@
     if (!eff || !cS || !cM || !cL) return;
     var note = document.createElement("div");
     note.className = "wb-si-presets";
-    note.innerHTML = '<span class="wb-si-presets-lbl">Not sure about the effect size? Use <strong>Medium (recommended)</strong> , the usual choice for a thesis.</span>';
+    note.innerHTML = '<span class="wb-si-presets-lbl">Not sure about the effect size? Use <strong>Medium (recommended)</strong>, the usual choice for a thesis.</span>';
     if (eff.parentNode) eff.parentNode.insertBefore(note, eff);
   }
 

@@ -41,7 +41,7 @@ def frase(t, cambia, c='txt'):
     a, m, b = limpia(t); h = hijos(m)
     if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
     return a + cambia(m, c) + b
-EXACTOS = {'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
+EXACTOS = {'cuestionable', 'a priori', 'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
 CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
 def es_texto_js(lit):
     """¿Este literal de código es un texto que lee una persona?"""
@@ -160,7 +160,8 @@ def numeros(s, l):
     return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
 LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
 def codigo_pagina(s, l):
-    if l != 'fr': s = re.sub(r'(["\']) %(?= ?["\'(,;)])', r'\1%', s)
+    s = re.sub(r'(</strong>) (?=[,.])', r'\1', s)
+    if l != 'fr': s = re.sub(r'(["\']) %(?= ?["\'(,;)<])', r'\1%', s)
     return numeros(re.sub(r'(toLocale\w*String\(["\'])es(?:-\w+)?(["\'])', lambda m: m.group(1) + LOC[l] + m.group(2), s), l)
 # ---------- imagen de ejemplo y preguntas propias de cada idioma ----------
 IMG = js('imagenes.json'); LOCAL = js('local.json')
@@ -189,6 +190,7 @@ def con_imagen(s, url, l):
 def con_local(s, es, l):
     q = (LOCAL.get('paginas', {}).get(l) or {}).get(es)
     if not q: return s
+    q = [[fija_fr(p), fija_fr(r), f] for p, r, f in q] if l == 'fr' else q
     v, F = [], []
     for p, r, f in q: v.append(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">{E(r)}</p>'); F += [x for x in f if x not in F]
     if F: v.append(f'<p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">{LOCAL["fuentes"][l]}' + '; '.join(f'<a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a>' for t, u in F) + '.</p>')
@@ -275,7 +277,7 @@ def compartido(n, l, L):
     P = '(document.documentElement.getAttribute("data-es")||location.pathname)'
     if n == 'bivec-docx-apa7':
         s = s.replace('"https://somosbivec.com/herramientas/" + toolSlug + "/"', '"https://somosbivec.com" + location.pathname').replace('opts.lang || "es"', f'opts.lang || "{l}"').replace('location.pathname', P).replace('"https://somosbivec.com" + ' + P, '"https://somosbivec.com" + location.pathname')
-    if n == 'bivec-smart-input': s = s.replace('global.location && global.location.pathname || ""', P)
+    if n == 'bivec-smart-input': s = s.replace('</strong> ,', '</strong>,').replace('global.location && global.location.pathname || ""', P)
     if n == 'bivec-accion': s = s.replace('P = location.pathname', 'P = ' + P).replace('/^(No se|El archivo|Tu navegador)/', '/^(The file|O arquivo|Não foi|Le fichier|Impossible)/')
     return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s
 MAGNITUD = {'grande': {'en': 'large', 'pt': 'grande', 'fr': 'grand'}, 'mediano': {'en': 'medium', 'pt': 'médio', 'fr': 'moyen'}, 'pequeño': {'en': 'small', 'pt': 'pequeno', 'fr': 'petit'}, 'trivial': {'en': 'trivial', 'pt': 'trivial', 'fr': 'négligeable'}}

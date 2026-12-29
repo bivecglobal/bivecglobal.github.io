@@ -342,6 +342,75 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/potencia-estadistica-gpower/": [
+    [
+     "Which effect size should I enter if I have no pilot data?",
+     "Start from the smallest effect that would matter in practice, or from the effect reported in studies close to yours. Cohen's medium value is a fallback, not evidence. Write down which of these you used, because reviewers will ask.",
+     [
+      [
+       "Lakens (2022), Sample size justification",
+       "https://lakens.github.io/statistical_inferences/08-samplesizejustification.html"
+      ]
+     ]
+    ],
+    [
+     "Should I report post hoc power after a non-significant result?",
+     "It adds little: once you know p, the observed power is already determined. It is better to report the effect size with its confidence interval, or to say which effect your sample could have detected.",
+     [
+      [
+       "Lakens (2022), Sample size justification",
+       "https://lakens.github.io/statistical_inferences/08-samplesizejustification.html"
+      ],
+      [
+       "Kang (2021), Sample size and power analysis using G*Power",
+       "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8441096/"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kmo-bartlett-online/": [
+    [
+     "Is it 'middling' or 'mediocre'? What do I write in my thesis?",
+     "Kaiser's words are marvelous, meritorious, middling, mediocre, miserable and unacceptable. You do not need them: give the number and say whether it is above the minimum you set, for example KMO = .83.",
+     [
+      [
+       "IBM SPSS: KMO and Bartlett's test",
+       "https://www.ibm.com/support/knowledgecenter/SSLVMB_23.0.0/spss/tutorials/fac_telco_kmo_01.html"
+      ]
+     ]
+    ],
+    [
+     "SPSS shows Sig. = .000 for Bartlett. How do I report it?",
+     "A p value is never exactly zero. SPSS only shows three decimals. Write p < .001, with the chi-square value and its degrees of freedom.",
+     [
+      [
+       "IBM SPSS: KMO and Bartlett's test",
+       "https://www.ibm.com/support/knowledgecenter/SSLVMB_23.0.0/spss/tutorials/fac_telco_kmo_01.html"
+      ],
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-kr20/": [
+    [
+     "Can I use KR-20 for a multiple-choice exam?",
+     "Yes, once each answer is scored right (1) or wrong (0). Do not paste the letters A, B, C or D: score them first against the answer key, and then paste the 0/1 table.",
+     [
+      [
+       "SAGE Encyclopedia of Research Design: KR-20",
+       "https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-research-design-2e/chpt/kr20"
+      ]
+     ]
+    ],
+    [
+     "My KR-20 is negative. What happened?",
+     "Usually the answer key is wrong for one or more questions, or some items are scored backwards. Look for questions with negative discrimination in the table and check them first.",
+     []
+    ]
    ]
   },
   "pt": {
@@ -680,6 +749,75 @@
       [
        "Yoshida (2008), Significância clínica de mudança em psicoterapia breve",
        "https://www.redalyc.org/pdf/3054/305423762008.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/potencia-estadistica-gpower/": [
+    [
+     "O CEP exige cálculo de poder?",
+     "O comitê quer saber de onde saiu o número de participantes. Em estudos que comparam grupos, o cálculo de poder responde a isso. Em pesquisas qualitativas ou pilotos, explique o critério usado no lugar do cálculo.",
+     [
+      [
+       "Miot (2011), Tamanho da amostra em estudos clínicos e experimentais",
+       "https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/"
+      ]
+     ]
+    ],
+    [
+     "É poder estatístico, poder do teste ou potência?",
+     "No Brasil o mais comum é «poder estatístico» ou «poder do teste»; em Portugal também se lê «potência do teste». Os três falam da mesma coisa: a chance de detectar um efeito que existe de verdade.",
+     []
+    ]
+   ],
+   "/herramientas/kmo-bartlett-online/": [
+    [
+     "AFE ou análise de componentes principais: o KMO serve para as duas?",
+     "O KMO e o Bartlett dizem se há correlação suficiente entre os itens, então aparecem nos dois casos. Mas são técnicas diferentes, e o SPSS vem com componentes principais marcado. Para validar um questionário, escolha a análise fatorial.",
+     [
+      [
+       "Damásio (2012), Uso da análise fatorial exploratória em psicologia",
+       "https://dialnet.unirioja.es/descarga/articulo/6674931"
+      ],
+      [
+       "Rogers (2022), Melhores práticas para sua AFE",
+       "https://www.scielo.br/j/rac/a/RL4bNh4w36J9shFHWSvsFDC/?lang=pt"
+      ]
+     ]
+    ],
+    [
+     "KMO bom garante que minha escala é válida?",
+     "Não. Ele só autoriza seguir adiante. Depois você precisa decidir quantos fatores reter, de preferência com análise paralela, interpretar as cargas e calcular a confiabilidade.",
+     [
+      [
+       "Damásio (2012), Uso da análise fatorial exploratória em psicologia",
+       "https://dialnet.unirioja.es/descarga/articulo/6674931"
+      ],
+      [
+       "UFPR: testes usados em análise fatorial",
+       "https://docs.ufpr.br/~soniaisoldi/ce090/TestesAnaliseFatorial.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-kr20/": [
+    [
+     "O KR-20 é a mesma coisa que a TRI do Enem?",
+     "Não. O KR-20 vem da teoria clássica dos testes e resume a prova inteira em um número. A TRI estima a dificuldade e a discriminação de cada item e pede amostras bem maiores. Para a prova de uma turma, o KR-20 basta.",
+     [
+      [
+       "UFV: teoria clássica dos testes e TRI",
+       "https://locus.ufv.br/bitstreams/33f41f13-10c1-41f9-a6b9-98ae02006ff4/download"
+      ]
+     ]
+    ],
+    [
+     "Posso usar com perguntas de múltipla escolha?",
+     "Sim, depois de corrigir cada resposta como certa (1) ou errada (0). Não cole as letras A, B, C ou D: passe primeiro pelo gabarito.",
+     [
+      [
+       "SAGE Encyclopedia of Research Design: KR-20",
+       "https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-research-design-2e/chpt/kr20"
       ]
      ]
     ]
@@ -1022,6 +1160,75 @@
       [
        "Blampied (2022), Reliable change and the reliable change index",
        "https://resolve.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/reliable-change-and-the-reliable-change-index-still-useful-after-all-these-years/75AC9F09E738AC53924DA77AE4C66D7D"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/potencia-estadistica-gpower/": [
+    [
+     "Quelle taille d'effet choisir sans étude pilote ?",
+     "Partez du plus petit effet qui aurait un intérêt pratique, ou de celui rapporté dans des études proches de la vôtre. La valeur moyenne de Cohen n'est qu'un dernier recours. Indiquez votre choix et sa raison dans la méthode.",
+     [
+      [
+       "Pillaud et Roux, Université de Bordeaux : la puissance statistique",
+       "https://power-vendredisquanti-41803c.gitpages.huma-num.fr"
+      ],
+      [
+       "Revue des sciences de l’éducation (2009) : p, taille de l’effet et puissance",
+       "https://www.erudit.org/fr/revues/rse/2009-v35-n1-rse2955/029931ar.pdf"
+      ]
+     ]
+    ],
+    [
+     "Que se passe-t-il si ma puissance est inférieure à 0,80 ?",
+     "Votre étude risque de passer à côté d'un effet réel. Augmentez l'échantillon, utilisez des mesures plus précises ou un plan avant-après, ou reconnaissez cette limite dans la discussion.",
+     [
+      [
+       "Université de Picardie : puissance d’un test",
+       "https://www.lamfa.u-picardie.fr/ducay/Statistiques%2020172018/Cours%2010.pdf"
+      ],
+      [
+       "Pillaud et Roux, Université de Bordeaux : la puissance statistique",
+       "https://power-vendredisquanti-41803c.gitpages.huma-num.fr"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kmo-bartlett-online/": [
+    [
+     "AFE ou ACP : le KMO sert-il pour les deux ?",
+     "Oui, car il indique si les items sont assez corrélés. Mais l'analyse en composantes principales résume les données, alors que l'analyse factorielle cherche ce que les items ont en commun. Pour valider un questionnaire, c'est l'AFE qu'il vous faut.",
+     [
+      [
+       "Giorgi, Aix-Marseille Université : analyse factorielle",
+       "https://sesstim.univ-amu.fr/sites/default/files/ressources_pedagogiques/af-rg.pdf"
+      ]
+     ]
+    ],
+    [
+     "Combien de facteurs garder après un bon KMO ?",
+     "Le KMO ne le dit pas. Regardez l'éboulis des valeurs propres et l'analyse parallèle de Horn, puis vérifiez que les facteurs ont un sens. Le critère de Kaiser utilisé seul garde souvent trop de facteurs.",
+     [
+      [
+       "Giorgi, Aix-Marseille Université : analyse factorielle",
+       "https://sesstim.univ-amu.fr/sites/default/files/ressources_pedagogiques/af-rg.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-kr20/": [
+    [
+     "Fidélité, fiabilité ou cohérence interne : quel mot employer ?",
+     "Le KR-20 mesure la cohérence interne, qui est une forme de fidélité. « Fidélité » est le terme habituel en psychométrie en français ; « fiabilité » se lit aussi. Choisissez-en un et gardez-le.",
+     []
+    ],
+    [
+     "Puis-je l'utiliser pour un QCM ?",
+     "Oui, une fois chaque réponse notée juste (1) ou fausse (0). Ne collez pas les lettres A, B, C ou D : corrigez d'abord avec le corrigé, puis collez le tableau de 0 et de 1.",
+     [
+      [
+       "SAGE Encyclopedia of Research Design: KR-20",
+       "https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-research-design-2e/chpt/kr20"
       ]
      ]
     ]

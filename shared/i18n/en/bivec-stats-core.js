@@ -633,8 +633,8 @@
   /* ── 7. Calculator 4: Kuder-Richardson 20 (KR-20) ── */
   function normalizeBinaryCell(raw) {
     var s = String(raw == null ? "" : raw).trim().toLowerCase();
-    if (s === "1" || s === "si" || s === "sí" || s === "true" || s === "v" || s === "verdadero" || s === "correcto" || s === "acierto") return 1;
-    if (s === "0" || s === "no" || s === "false" || s === "f" || s === "falso" || s === "incorrecto" || s === "error") return 0;
+    if (s === "1" || s === "si" || s === "sí" || s === "true" || s === "v" || s === "verdadero" || s === "correcto" || s === "acierto" || /^(yes|y|t|sim|s|oui|o|vrai|verdadeiro|correct|correto|certo|juste)$/.test(s)) return 1;
+    if (s === "0" || s === "no" || s === "false" || s === "f" || s === "falso" || s === "incorrecto" || s === "error" || /^(n|não|nao|non|faux|incorrect|incorreto|errado|wrong|erro)$/.test(s)) return 0;
     return NaN;
   }
 

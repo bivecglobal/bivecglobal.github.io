@@ -564,7 +564,7 @@
     if (!eff || !cS || !cM || !cL) return;
     var note = document.createElement("div");
     note.className = "wb-si-presets";
-    note.innerHTML = '<span class="wb-si-presets-lbl">Vous ne connaissez pas la taille d’effet ? Prenez <strong>Moyenne (recommandée)</strong> , le choix courant dans un mémoire.</span>';
+    note.innerHTML = '<span class="wb-si-presets-lbl">Vous ne connaissez pas la taille d’effet ? Prenez <strong>Moyenne (recommandée)</strong>, le choix courant dans un mémoire.</span>';
     if (eff.parentNode) eff.parentNode.insertBefore(note, eff);
   }
 
