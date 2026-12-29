@@ -218,11 +218,11 @@ async function step(stage, next, b) {
 }
 function sharePost() {
   const p = s.country && s.country !== "XX" ? PAIS[s.country] : "nuestro país";
-  return `Acabo de colaborar en el estándar abierto BIVEC-PSY (BIVEC Open Lab) para evaluar cómo entienden las IA el español de ${p} ante mensajes de malestar emocional.\n\nRevisé ${s.night.length} casos de urgencia, completé una simulación de apoyo de madrugada y aporté expresiones reales de ${p}.\n\nToma ~8 minutos, es gratis (sin cuenta ni correo) y entrega constancia verificable:\nhttps://somosbivec.com/segunda-mirada/?de=red\n\nConstancia verificable: https://somosbivec.com/v/?c=${s.cert}`;
+  return `Acabo de participar en un ejercicio abierto de 8 min con BIVEC Open Lab (BIVEC-PSY) para comprobar si las IA entienden cómo se habla en ${p} ante mensajes de crisis a las 2:30 a. m.\n\nEs gratis, sin registro y entrega constancia verificable:\nhttps://somosbivec.com/segunda-mirada/?de=red\n\nMi constancia: https://somosbivec.com/v/?c=${s.cert}`;
 }
 function shareWa() {
   const p = s.country && s.country !== "XX" ? PAIS[s.country] : "nuestro país";
-  return `*Acabo de completar un micro-voluntariado de 8 min en BIVEC Open Lab* (estándar abierto BIVEC-PSY).\n\n• Revisé ${s.night.length} mensajes cortos de urgencia\n• Hice una simulación de apoyo por chat de madrugada\n• Aporté expresiones reales de ${p} para comprobar si la IA las entiende\n\nEs gratis, sin crear cuenta ni correo, y al terminar te da constancia verificable para LinkedIn.\n\nTe paso el enlace por si quieres hacerlo tú también:\nhttps://somosbivec.com/segunda-mirada/?de=reto`;
+  return `Oye, acabo de hacer este reto de 8 min donde te llegan mensajes a las 2:30 a. m. para comprobar si la IA entiende cómo hablamos en ${p}.\n\nNo pide registro y al final te da constancia verificable para LinkedIn. A ver cómo te va a ti:\nhttps://somosbivec.com/segunda-mirada/?de=reto`;
 }
 async function image() {
   const c = document.createElement("canvas"); c.width = 1200; c.height = 627; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 1200, 627);
