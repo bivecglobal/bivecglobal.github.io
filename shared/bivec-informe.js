@@ -238,7 +238,7 @@
     return E;
   }
 
-  // ---------- frases listas: se tocan y se añaden; quien firma decide ----------
+  // ---------- frases listas e inteligentes por puntaje: 100 % local, 0 bytes subidos ----------
   var FRASES = [
     [/actitud|presentación/, ["La persona comprendió las instrucciones y respondió sin ayuda.", "Mostró una actitud colaboradora durante la aplicación.", "La aplicación se hizo en un lugar tranquilo y sin interrupciones.", "Necesitó que se le aclararan algunas preguntas.", "Se mostró orientada en persona, tiempo y lugar.", "Hubo interrupciones durante la aplicación, lo que se tuvo en cuenta al interpretar."]],
     [/otras (técnicas|fuentes)/, ["Se complementó con una entrevista individual.", "Se observó a la persona durante la aplicación.", "Se revisaron los antecedentes disponibles.", "No se usaron otras técnicas: este informe se basa solo en el cuestionario."]],
@@ -247,12 +247,99 @@
     [/exige el puesto/, ["El puesto exige trato frecuente con personas.", "El puesto exige orden y cumplimiento de plazos.", "El puesto exige trabajar bajo presión y resolver imprevistos.", "Este perfil se contrastará con la entrevista y la experiencia laboral."]],
     [/momento en que está/, ["Está por terminar el colegio y debe elegir qué estudiar.", "Ya estudia una carrera y duda si continuar.", "Trabaja y quiere cambiar de área.", "Busca confirmar una elección que ya tiene pensada."]],
     [/fortalezas, dudas/, ["Reconoce sus fortalezas y puede dar ejemplos de ellas.", "Cuenta con el apoyo de su familia para estudiar.", "Necesita opciones públicas o con beca.", "Su familia prefiere otra opción, y conviene conversarlo."]],
-    [/pide la evaluación|motivo de consulta|la solicita/, ["La persona solicita la evaluación por iniciativa propia.", "La evaluación se realiza a pedido del centro educativo.", "La evaluación se realiza a pedido de la empresa.", "Se busca contar con un punto de partida antes del acompañamiento."]],
-    [/integración|relación entre los puntajes/, ["Los puntajes coinciden con lo que la persona contó en la entrevista.", "Hay diferencias entre los puntajes y la entrevista que conviene explorar.", "Los resultados se leen junto con la historia y la situación actual de la persona."]],
+    [/pide la evaluación|motivo de consulta|la solicita|solicita la evaluación|proceso, puesto|motiva/, ["La persona solicita la evaluación por iniciativa propia.", "La evaluación se realiza a pedido del centro educativo.", "La evaluación se realiza a pedido de la empresa.", "Se busca contar con un punto de partida antes del acompañamiento."]],
+    [/integración|relación entre los puntajes|contexto/, ["Los puntajes coinciden con lo que la persona contó en la entrevista.", "Hay diferencias entre los puntajes y la entrevista que conviene explorar.", "Los resultados se leen junto con la historia y la situación actual de la persona."]],
     [/conclu|respuesta a la pregunta/, ["Los resultados describen el momento actual y no son un diagnóstico por sí solos.", "Se recomienda ampliar la evaluación antes de tomar una decisión.", "Los resultados aportan información útil para la pregunta que motivó la evaluación."]],
-    [/pasos|plan|medidas|actividades|conviene hacer/, ["Se entregan y explican los resultados a la persona.", "Se acuerda una cita de seguimiento en 30 días.", "Se deriva a un profesional de salud mental para una valoración completa.", "Se repetirá la evaluación en 3 meses para comparar."]]
+    [/pasos|plan|medidas|actividades|conviene hacer|seguimiento/, ["Se entregan y explican los resultados a la persona.", "Se acuerda una cita de seguimiento en 30 días.", "Se deriva a un profesional de salud mental para una valoración completa.", "Se repetirá la evaluación en 3 meses para comparar."]]
   ];
-  function frasesDe(p) { for (var i = 0; i < FRASES.length; i++) if (FRASES[i][0].test(p || "")) return FRASES[i][1]; return null; }
+  function claveSug(p) {
+    p = String(p || "").toLowerCase();
+    if (/pide la evaluación|motivo|la solicita|solicita la evaluación|proceso, puesto|momento en que está/.test(p)) return "motivo";
+    if (/actitud|presentación|contexto|otras (técnicas|fuentes)|exige el puesto|fortalezas/.test(p)) return "obs";
+    if (/integración|relación entre|análisis/.test(p)) return "analisis";
+    if (/conclu|respuesta a la pregunta/.test(p)) return "conclu";
+    if (/pasos|plan|medidas|actividades|conviene hacer|seguimiento/.test(p)) return "rec";
+    return "";
+  }
+  function frasesDe(p, m) {
+    var out = [], seen = {};
+    var add = function (arr) { (arr || []).forEach(function (x) { if (x && !seen[x]) { seen[x] = 1; out.push(x); } }); };
+    if (m && m.sug) { var k = claveSug(p); if (k && m.sug[k]) add(m.sug[k]); }
+    for (var i = 0; i < FRASES.length; i++) if (FRASES[i][0].test(p || "")) { add(FRASES[i][1]); break; }
+    return out.length ? out : null;
+  }
+  /** Quita fondo sólido (blanco o negro) desde el perímetro real de la imagen opaca y recorta transparencia sobrante. */
+  function limpiarFondoCanvas(c, quitarFondo) {
+    var ctx = c.getContext("2d"), w = c.width, h = c.height;
+    if (!w || !h) return c;
+    var im = ctx.getImageData(0, 0, w, h), d = im.data;
+    // 1. Encontrar el rectángulo opaco real del logo dentro del lienzo
+    var bx0 = w, by0 = h, bx1 = -1, by1 = -1;
+    for (var ry = 0; ry < h; ry++) {
+      for (var rx = 0; rx < w; rx++) {
+        if (d[(ry * w + rx) * 4 + 3] > 24) {
+          if (rx < bx0) bx0 = rx; if (rx > bx1) bx1 = rx;
+          if (ry < by0) by0 = ry; if (ry > by1) by1 = ry;
+        }
+      }
+    }
+    if (bx1 <= bx0 || by1 <= by0) return c;
+    if (quitarFondo) {
+      var xL = Math.min(bx1, bx0 + 1), xR = Math.max(bx0, bx1 - 1), yT = Math.min(by1, by0 + 1), yB = Math.max(by0, by1 - 1);
+      var pts = [[xL, yT], [xR, yT], [xL, yB], [xR, yB]];
+      var cr = 0, cg = 0, cb = 0, n = 0;
+      pts.forEach(function (p) { var idx = (p[1] * w + p[0]) * 4; if (d[idx + 3] > 180) { cr += d[idx]; cg += d[idx + 1]; cb += d[idx + 2]; n++; } });
+      if (n >= 3) {
+        cr /= n; cg /= n; cb /= n;
+        var uniform = pts.every(function (p) { var idx = (p[1] * w + p[0]) * 4; if (d[idx + 3] <= 180) return true; return Math.hypot(d[idx] - cr, d[idx + 1] - cg, d[idx + 2] - cb) < 46; });
+        if (uniform) {
+          var vis = new Uint8Array(w * h), q = new Int32Array(w * h), qh = 0, qt = 0;
+          var push = function (x, y) { if (x < bx0 || x > bx1 || y < by0 || y > by1) return; var k = y * w + x; if (vis[k]) return; vis[k] = 1; q[qt++] = k; };
+          for (var x = bx0; x <= bx1; x++) { push(x, by0); push(x, by1); }
+          for (var y = by0; y <= by1; y++) { push(bx0, y); push(bx1, y); }
+          while (qh < qt) {
+            var k = q[qh++], idx = k * 4;
+            if (d[idx + 3] <= 18) continue;
+            var dist = Math.hypot(d[idx] - cr, d[idx + 1] - cg, d[idx + 2] - cb);
+            if (dist > 60) continue;
+            d[idx + 3] = dist < 34 ? 0 : Math.round((dist - 34) / 26 * d[idx + 3]);
+            var px = k % w, py = (k - px) / w;
+            push(px - 1, py); push(px + 1, py); push(px, py - 1); push(px, py + 1);
+          }
+          ctx.putImageData(im, 0, 0);
+        }
+      }
+    }
+    var im2 = ctx.getImageData(0, 0, w, h), d2 = im2.data, minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var yy = 0; yy < h; yy++) {
+      for (var xx = 0; xx < w; xx++) {
+        if (d2[(yy * w + xx) * 4 + 3] > 18) {
+          if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+          if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
+        }
+      }
+    }
+    if (maxX <= minX || maxY <= minY) return c;
+    var pad = 4, sx = Math.max(0, minX - pad), sy = Math.max(0, minY - pad), sw = Math.min(w - sx, maxX - minX + 1 + pad * 2), sh = Math.min(h - sy, maxY - minY + 1 + pad * 2);
+    var out = document.createElement("canvas"); out.width = sw; out.height = sh;
+    out.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+    return out;
+  }
+  /** Genera resumen estrictamente anonimizado (solo puntajes, cero nombre/documento) para pegar en IA externa. */
+  function textoPromptIA(m, E) {
+    var r = resumen(m, E);
+    var F = ficha(m, E), amb = "";
+    F.forEach(function (f) { if (/ámbito/i.test(f[0]) && f[1]) amb = f[1]; });
+    var lineas = [
+      "Actúa como psicólogo evaluador riguroso (sin emitir diagnósticos cerrados).",
+      "Instrumento: " + m.titulo + " (" + m.sub + ").",
+      amb ? "Ámbito: " + amb + "." : "",
+      "Resultados psicométricos anonimizados (sin datos personales):"
+    ];
+    if (r && r.r && r.r.length) r.r.forEach(function (x) { lineas.push("- " + x[0] + ": " + x[1]); });
+    lineas.push("Redacta en español profesional, claro y breve: (1) síntesis interpretativa de 4 líneas, (2) 2 conclusiones prudentes y (3) 3 recomendaciones prácticas para devolución.");
+    return lineas.filter(Boolean).join("\n");
+  }
   /** Lo que lleva el QR: test, fecha, iniciales y puntajes. Nunca el nombre completo ni los textos. */
   function resumen(m, E) {
     var r = []; m.secciones.forEach(function (s) { s.b.forEach(function (b) { if (!GRAF[b.t] || r.length) return; r = (b.filas || []).filter(function (x) { return x && x.n; }).slice(0, 8).map(function (x) { return [String(x.n).replace(/\s*\([A-Z]\)$/, "").slice(0, 28), String(x.txt != null && x.txt !== "" ? x.txt : x.v != null ? x.v : "—").slice(0, 24)]; }); }); });
@@ -262,22 +349,32 @@
   async function sello(m, E) { var d = E.qr && resumen(m, E); if (!d) return null; try { if (!global.BivecSello) await trae("/shared/bivec-sello.js?v=20261229v366"); return await global.BivecSello.crear(d); } catch (e) { return null; } }
   function trae(u) { return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
 
-  // ---------- vista previa editable ----------
-  var CSS = ".bvi{position:fixed;inset:0;z-index:9990;background:#E6EBF1;display:flex;flex-direction:column;font:16px/1.5 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1B2430;color-scheme:light}.bvi *{box-sizing:border-box}"
-    + ".bvi-top{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #DAE1EA;padding:9px 14px}.bvi-top b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-    + ".bvi button,.bvi label.bvi-b{font:600 14.5px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 15px;border-radius:10px;border:1px solid #D7E2EE;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.bvi button.p{background:#142B47;border-color:#142B47;color:#fff}.bvi button:disabled{opacity:.55;cursor:wait}.bvi :focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
-    + ".bvi-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr)}.bvi-lado{background:#fff;border-right:1px solid #DAE1EA;overflow-y:auto;padding:18px}.bvi-lado h3{margin:0 0 4px;font-size:17px}.bvi-lado p{margin:0 0 14px;color:#5C6878;font-size:14.5px}.bvi-lado label.c{display:block;font-weight:600;font-size:14.5px;margin:0 0 12px}.bvi-lado input[type=text],.bvi-lado select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:8px 11px;font:16px inherit;font-family:inherit;background:#fff;color:#1B2430}"
-    + ".bvi-logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.bvi-logo img{max-width:130px;max-height:52px;border:1px solid #DAE1EA;border-radius:6px;padding:4px;background:#fff}.bvi-pro{background:#EEF3F8;border-radius:10px;padding:13px 14px;margin:6px 0 16px;font-size:14.5px}.bvi-pro b{display:block;margin-bottom:3px}.bvi-pro button{width:100%;margin-top:10px}.bvi-ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 12px}.bvi-ck input{width:20px;height:20px;margin:1px 0 0;flex:none}"
-    + ".bvi-hojas{overflow-y:auto;padding:22px 14px 90px}.bvi-hoja{max-width:794px;margin:0 auto;background:#fff;box-shadow:0 2px 14px #0f172a24;padding:46px 58px 54px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}.bvi-run{display:flex;align-items:center;gap:12px;color:#5C6878;font-size:11.5px;border-bottom:1px solid #DAE1EA;padding-bottom:8px;margin-bottom:22px}.bvi-run img{max-height:58px;max-width:210px}.bvi-run span:last-child{margin-left:auto}"
-    + ".bvi-hoja h1{font-size:22px;line-height:1.25;color:#1E3A5F;margin:0 0 3px;letter-spacing:0}.bvi-hoja .sub{color:#5C6878;margin:0 0 16px;font-size:13.5px}.bvi-fi{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;background:#F4F7FA;border:1px solid #DAE1EA;border-radius:6px;padding:10px 16px;margin:0 0 8px}.bvi-fi div{display:flex;gap:7px;padding:4px 0;font-size:13.5px}.bvi-fi b{flex:none;max-width:52%}.bvi-fi span{flex:1;min-width:30px}"
-    + ".bvi-s{position:relative}.bvi-s h2{font-size:15.5px;color:#1E3A5F;margin:26px 0 9px;padding-right:86px;line-height:1.3;letter-spacing:0}.bvi-s .q{position:absolute;right:0;top:-9px;min-height:36px;padding:0 9px;font-size:13px;font-weight:500;border:0;color:#5C6878;background:none;text-decoration:underline;text-underline-offset:3px}.bvi-s.o>*:not(h2):not(.q){display:none}.bvi-s.o h2{color:#8A97A8;text-decoration:line-through}"
-    + ".bvi-ed{border-radius:5px;outline:1px dashed #B8C4D3;outline-offset:5px;margin:8px 0 14px;white-space:pre-wrap;min-height:22px;cursor:text}.bvi-ed:hover{background:#F8FAFC}.bvi-ed:focus{outline:2px solid #2563EB;background:#fff}.bvi-fi .bvi-ed{margin:0;outline-offset:1px;padding-left:4px}.bvi-ed:empty{background:#FFF3C4}.bvi-ed:empty::before{content:attr(data-pide);color:#6B5A16}.bvi-hoja .bvi-fi .bvi-ed:empty{background:none}.bvi-fi .bvi-ed:empty::before{color:#6B7786}"
-    + ".bvi-hoja table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px}.bvi-hoja th{background:#1E3A5F;color:#fff;text-align:left;padding:7px 9px;border:1px solid #1E3A5F}.bvi-hoja td{padding:6px 9px;border:1px solid #DAE1EA;vertical-align:middle;color:#1B2430}.bvi-hoja tbody tr:nth-child(even) td{background:#F4F7FA}.bvi-hoja tr.m td{background:#EEF3F8!important}.bvi-hoja svg{display:block;width:100%;height:auto;margin:10px 0 12px}.bvi-hoja .nota{color:#5C6878;font-size:12.5px;margin:0 0 12px}.bvi-hoja .fijo{margin:0 0 11px}.bvi-firma{text-align:center;margin:64px auto 0;max-width:360px;border-top:1px solid #5C6878;padding-top:8px;font-size:13px;color:#5C6878}.bvi-firma b{display:block;color:#1B2430;font-size:14.5px}"
-    + ".bvi-fr{margin:-4px 0 16px;font-family:Inter,-apple-system,sans-serif}.bvi-fr summary{display:inline-flex;align-items:center;min-height:40px;color:#0F5F59;font-weight:600;font-size:14.5px;cursor:pointer;list-style:none}.bvi-fr summary::-webkit-details-marker{display:none}.bvi-fr summary::before{content:'+';margin-right:8px;font-size:19px}.bvi-fr[open] summary::before{content:'−'}.bvi-fr div{display:flex;flex-wrap:wrap;gap:8px}.bvi .bvi-fr button{min-height:42px;padding:8px 13px;font-size:14px;font-weight:500;text-align:left;justify-content:flex-start;line-height:1.35}.bvi .bvi-fr button[disabled]{opacity:.45;cursor:default}.bvi-qr{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;max-width:360px;border:1px dashed #B8C4D3;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#5C6878;text-align:left}.bvi-ck small{color:#5C6878;font-size:13.5px}"
-    + ".bvi-falta{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);box-shadow:0 8px 24px #0f172a40;border-radius:12px!important;background:#142B47!important;color:#fff!important;white-space:nowrap}.bvi-solo{display:none!important}.bvi-tb{overflow-x:auto}"
-    + "@media(max-width:860px){.bvi button,.bvi label.bvi-b{border-radius:12px}.bvi-top{flex-wrap:wrap}.bvi-top b{order:-1;flex:1 1 60%}.bvi-top .x{order:-1}.bvi-top .g{flex:1;padding:0 8px}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:2;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 90px}.bvi-hoja{padding:22px 16px 40px;font-size:15px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:560px}}";
+  // ---------- vista previa editable unificada (v2: 2 modos claros + recortador de logo en vivo + frases inteligentes) ----------
+  var CSS = ".bvi{position:fixed;inset:0;z-index:9990;background:#E6EBF1;display:flex;flex-direction:column;font:15.5px/1.5 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1B2430;color-scheme:light}.bvi *{box-sizing:border-box}"
+    + ".bvi-top{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #DAE1EA;padding:8px 14px;flex-wrap:wrap}.bvi-top b{flex:1;min-width:140px;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0F172A}"
+    + ".bvi-modo{display:inline-flex;background:#EEF3F8;padding:3px;border-radius:10px;gap:3px;border:1px solid #D7E2EE}.bvi-modo button{min-height:36px!important;padding:0 12px!important;border:0!important;background:transparent!important;color:#475569!important;font-size:13.5px!important;border-radius:7px!important}.bvi-modo button[aria-selected=true]{background:#fff!important;color:#142B47!important;box-shadow:0 1px 3px rgba(15,23,42,.12)}"
+    + ".bvi-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700;background:#CCFBF1;color:#0F766E}"
+    + ".bvi button,.bvi label.bvi-b{font:600 14px/1.2 inherit;font-family:inherit;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #D7E2EE;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.bvi button.p{background:#142B47;border-color:#142B47;color:#fff}.bvi button.teal{background:#0F766E;border-color:#0F766E;color:#fff}.bvi button.sm{min-height:34px;padding:0 10px;font-size:13px}.bvi button:disabled{opacity:.55;cursor:wait}.bvi :focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
+    + ".bvi-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:328px minmax(0,1fr)}.bvi-lado{background:#fff;border-right:1px solid #DAE1EA;overflow-y:auto;padding:16px 18px 28px}.bvi-lado h3{margin:0 0 4px;font-size:15.5px;color:#0F172A}.bvi-lado p{margin:0 0 12px;color:#5C6878;font-size:13.5px;line-height:1.45}.bvi-lado label.c{display:block;font-weight:600;font-size:13.5px;margin:0 0 10px;color:#1E293B}.bvi-lado input[type=text],.bvi-lado select{display:block;width:100%;min-height:40px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:7px 10px;font:15px inherit;font-family:inherit;background:#fff;color:#1B2430}"
+    + ".bvi-logo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.bvi-logo img{max-width:118px;max-height:48px;border:1px solid #DAE1EA;border-radius:6px;padding:4px;background:repeating-conic-gradient(#F1F5F9 0% 25%,#fff 0% 50%) 50%/10px 10px}"
+    + ".bvi-crop{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:11px;margin:6px 0 14px}.bvi-crop-cv{display:block;width:100%;height:112px;border:1px solid #CBD5E1;border-radius:8px;cursor:grab;touch-action:none;background:repeating-conic-gradient(#E2E8F0 0% 25%,#fff 0% 50%) 50%/12px 12px}.bvi-crop-cv:active{cursor:grabbing}.bvi-crop-row{display:flex;gap:5px;margin:8px 0}.bvi-crop-row button{flex:1;min-height:32px;padding:0 6px;font-size:12px}.bvi-crop-row button.on{background:#142B47;color:#fff;border-color:#142B47}.bvi-crop-rng{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#475569;margin:6px 0}.bvi-crop-rng input{flex:1}"
+    + ".bvi-pro{background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:12px 13px;margin:8px 0 14px;font-size:13.5px;color:#134E4A}.bvi-pro b{display:block;margin-bottom:3px;color:#0F766E}.bvi-pro button{width:100%;margin-top:9px}"
+    + ".bvi-ai-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 12px;margin:10px 0 14px}.bvi-ai-box b{display:block;font-size:13.5px;color:#0F172A;margin-bottom:3px}.bvi-ai-box p{margin:0 0 8px;font-size:12.5px}.bvi-ai-box button{width:100%;margin-top:6px}"
+    + ".bvi-ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 11px}.bvi-ck input{width:18px;height:18px;margin:2px 0 0;flex:none}"
+    + ".bvi-hojas{overflow-y:auto;padding:16px 14px 56px}.bvi-ribbon{max-width:794px;margin:0 auto 10px;padding:9px 13px;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.4}"
+    + ".bvi-ribbon.pro{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}.bvi-ribbon.free{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534}.bvi-ribbon.falta{background:#EEF3F8;border:1px solid #CBD5E1;color:#142B47}"
+    + ".bvi-hoja{position:relative;overflow:hidden;max-width:794px;margin:0 auto;background:#fff;box-shadow:0 2px 14px #0f172a24;padding:42px 54px 50px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}"
+    + ".bvi-wm{position:absolute;inset:0;pointer-events:none;user-select:none;z-index:3;display:flex;flex-direction:column;justify-content:space-around;align-items:center;overflow:hidden}.bvi-wm span{transform:rotate(-32deg);font:800 34px/1 Inter,Arial,sans-serif;letter-spacing:.12em;color:rgba(20,43,71,.085);white-space:nowrap;padding:38px 0}"
+    + ".bvi-run{display:flex;align-items:center;gap:12px;color:#5C6878;font-size:11.5px;border-bottom:1px solid #DAE1EA;padding-bottom:8px;margin-bottom:20px}.bvi-run img{max-height:56px;max-width:210px;object-fit:contain}.bvi-run span:last-child{margin-left:auto}"
+    + ".bvi-hoja h1{font-size:21px;line-height:1.25;color:#1E3A5F;margin:0 0 3px;letter-spacing:0}.bvi-hoja .sub{color:#5C6878;margin:0 0 15px;font-size:13.5px}.bvi-fi{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;background:#F4F7FA;border:1px solid #DAE1EA;border-radius:6px;padding:10px 15px;margin:0 0 8px}.bvi-fi div{display:flex;gap:7px;padding:4px 0;font-size:13.5px}.bvi-fi b{flex:none;max-width:52%}.bvi-fi span{flex:1;min-width:30px}"
+    + ".bvi-s{position:relative}.bvi-s h2{font-size:15.5px;color:#1E3A5F;margin:24px 0 8px;padding-right:86px;line-height:1.3;letter-spacing:0}.bvi-s .q{position:absolute;right:0;top:-9px;min-height:36px;padding:0 9px;font-size:13px;font-weight:500;border:0;color:#5C6878;background:none;text-decoration:underline;text-underline-offset:3px}.bvi-s.o>*:not(h2):not(.q){display:none}.bvi-s.o h2{color:#8A97A8;text-decoration:line-through}"
+    + ".bvi-ed{border-radius:5px;outline:1px dashed #B8C4D3;outline-offset:4px;margin:8px 0 13px;white-space:pre-wrap;min-height:22px;cursor:text}.bvi-ed:hover{background:#F8FAFC}.bvi-ed:focus{outline:2px solid #2563EB;background:#fff}.bvi-fi .bvi-ed{margin:0;outline-offset:1px;padding-left:4px}.bvi-ed:empty{background:#FFF3C4}.bvi-ed:empty::before{content:attr(data-pide);color:#6B5A16}.bvi-hoja .bvi-fi .bvi-ed:empty{background:none}.bvi-fi .bvi-ed:empty::before{color:#6B7786}"
+    + ".bvi-hoja table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px}.bvi-hoja th{background:#1E3A5F;color:#fff;text-align:left;padding:7px 9px;border:1px solid #1E3A5F}.bvi-hoja td{padding:6px 9px;border:1px solid #DAE1EA;vertical-align:middle;color:#1B2430}.bvi-hoja tbody tr:nth-child(even) td{background:#F4F7FA}.bvi-hoja tr.m td{background:#EEF3F8!important}.bvi-hoja svg{display:block;width:100%;height:auto;margin:10px 0 12px}.bvi-hoja .nota{color:#5C6878;font-size:12.5px;margin:0 0 12px}.bvi-hoja .fijo{margin:0 0 11px}.bvi-firma{text-align:center;margin:54px auto 0;max-width:360px;border-top:1px solid #5C6878;padding-top:8px;font-size:13px;color:#5C6878}.bvi-firma b{display:block;color:#1B2430;font-size:14.5px}"
+    + ".bvi-fr{margin:-4px 0 15px;font-family:Inter,-apple-system,sans-serif}.bvi-fr summary{display:inline-flex;align-items:center;min-height:38px;color:#0F766E;font-weight:600;font-size:13.5px;cursor:pointer;list-style:none}.bvi-fr summary::-webkit-details-marker{display:none}.bvi-fr summary::before{content:'+';margin-right:7px;font-size:18px}.bvi-fr[open] summary::before{content:'−'}.bvi-fr div{display:flex;flex-wrap:wrap;gap:7px}.bvi .bvi-fr button{min-height:38px;padding:7px 12px;font-size:13.5px;font-weight:500;text-align:left;justify-content:flex-start;line-height:1.35}.bvi .bvi-fr button[disabled]{opacity:.45;cursor:default}.bvi-qr{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;max-width:360px;border:1px dashed #B8C4D3;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#5C6878;text-align:left}.bvi-ck small{color:#5C6878;font-size:12.5px}"
+    + ".bvi-solo{display:none!important}.bvi-tb{overflow-x:auto}"
+    + "@media(max-width:860px){.bvi button,.bvi label.bvi-b{border-radius:12px!important}.bvi-top{gap:7px;padding:8px 10px}.bvi-top b{display:none}.bvi-modo{order:2;width:100%}.bvi-modo button{flex:1}.bvi-top .g{flex:1;padding:0 10px;font-size:13.5px}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:4;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 48px}.bvi-hoja{padding:20px 15px 36px;font-size:14.5px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:520px}.bvi-wm span{font-size:22px}}";
 
-  var CANDADO = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var CANDADO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var act = null, ign = 0;
   function paywallActivo() { var p = document.getElementById("bivecPaywallModal"); return !!(window.__bpwClosing || (p && p.classList.contains("open"))); }
   function cierra(vuelve) { if (!act) return; var a = act; act = null; a.el.remove(); document.documentElement.style.overflow = a.ov; if (vuelve !== false && history.state && history.state.bviInforme) { ign = 1; setTimeout(function () { ign = 0; }, 900); history.back(); } if (a.foco && a.foco.focus) a.foco.focus(); }
@@ -286,32 +383,119 @@
 
   function abrir(m, o) {
     o = o || {}; if (act) cierra(false);
-    if (!document.getElementById("bviCss")) { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
+    var oldCss = document.getElementById("bviCss");
+    if (oldCss) oldCss.textContent = CSS;
+    else { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
     var E = estado(m), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
     try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); if (g) E.sal = g.sal || ""; } catch (e) {}
     if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10);
+    // Modo activo: "pro" si ya tiene plan o ya subió logo; "free" si inicia limpio sin plan.
+    var modo = (pro() || E.logo) ? "pro" : "free";
+    var crop = null; // { src, img, ratio, zoom, dx, dy, stripBg }
     var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Vista previa del informe");
     var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0 })); } catch (e) {} };
     var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
+
+    function renderTop() {
+      var P = pro(), top = el.querySelector(".bvi-top");
+      if (!top) return;
+      var ctas = "";
+      if (P) {
+        ctas = '<button type="button" class="g" data-a="word">Word (.docx)</button><button type="button" class="g p" data-a="pdf">Descargar PDF</button>';
+      } else if (modo === "pro") {
+        ctas = '<button type="button" class="g teal" data-a="pagar">' + CANDADO + 'Desbloquear Word + PDF</button>';
+      } else {
+        ctas = '<button type="button" class="g p" data-a="pdf">Descargar PDF gratis</button>';
+      }
+      top.innerHTML = '<button type="button" class="x" data-a="cerrar">Cerrar</button><b>' + esc(m.corto) + '</b>'
+        + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="Versión del informe"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">PDF Gratis</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">Tu marca + Word<span class="bvi-tag">Pro</span></button></div>')
+        + '<button type="button" class="g bvi-solo" data-a="lado">Logo y firma</button>'
+        + ctas;
+    }
+
+    function cropHtml() {
+      if (!crop) return "";
+      return '<div class="bvi-crop" id="bviCropBox"><strong style="display:block;font-size:13px;margin-bottom:5px;color:#0F172A;">Ajusta y recorta tu logo (arrastra para centrar)</strong>'
+        + '<canvas class="bvi-crop-cv" id="bviCropCv" width="520" height="224"></canvas>'
+        + '<div class="bvi-crop-row"><button type="button" data-crat="free" class="' + (crop.ratio === "free" ? "on" : "") + '">Original</button><button type="button" data-crat="wide" class="' + (crop.ratio === "wide" ? "on" : "") + '">Horizontal</button><button type="button" data-crat="sq" class="' + (crop.ratio === "sq" ? "on" : "") + '">Cuadrado</button></div>'
+        + '<label class="bvi-crop-rng"><span>Zoom</span><input type="range" id="bviCropZoom" min="1" max="2.6" step="0.05" value="' + crop.zoom + '" /></label>'
+        + '<label class="bvi-ck" style="margin:6px 0 8px;font-size:13px;"><input type="checkbox" id="bviCropBg"' + (crop.stripBg ? " checked" : "") + ' /><span>Quitar fondo sólido (blanco o negro)</span></label>'
+        + '<div style="display:flex;gap:6px;"><button type="button" class="sm p" style="flex:1;" data-a="cropok">Aplicar logo</button><button type="button" class="sm" data-a="cropno">Cancelar</button></div></div>';
+    }
+
+    function dibujaCrop(paraExportar) {
+      if (!crop || !crop.img) return null;
+      var W = paraExportar ? 700 : 520;
+      var H = crop.ratio === "sq" ? (paraExportar ? 420 : 224) : (crop.ratio === "wide" ? (paraExportar ? 240 : 180) : (paraExportar ? 320 : 224));
+      var cv = paraExportar ? document.createElement("canvas") : el.querySelector("#bviCropCv");
+      if (!cv) return null;
+      if (paraExportar) { cv.width = W; cv.height = H; }
+      var ctx = cv.getContext("2d"), cw = cv.width, ch = cv.height;
+      ctx.clearRect(0, 0, cw, ch);
+      var iw = crop.img.naturalWidth || crop.img.width, ih = crop.img.naturalHeight || crop.img.height;
+      var baseScale = Math.min(cw / iw, ch / ih);
+      var sc = baseScale * crop.zoom;
+      var dw = iw * sc, dh = ih * sc;
+      var ox = (cw - dw) / 2 + crop.dx * (cw / 260), oy = (ch - dh) / 2 + crop.dy * (ch / 112);
+      ctx.drawImage(crop.img, ox, oy, dw, dh);
+      if (crop.stripBg || paraExportar) {
+        var clean = limpiarFondoCanvas(cv, crop.stripBg);
+        if (paraExportar) return clean.toDataURL("image/png");
+        ctx.clearRect(0, 0, cw, ch);
+        var sc2 = Math.min((cw - 16) / clean.width, (ch - 16) / clean.height);
+        ctx.drawImage(clean, (cw - clean.width * sc2) / 2, (ch - clean.height * sc2) / 2, clean.width * sc2, clean.height * sc2);
+      }
+      return null;
+    }
+
+    function wireCropCanvas() {
+      var cv = el.querySelector("#bviCropCv");
+      if (!cv || !crop) return;
+      dibujaCrop(false);
+      var drag = null;
+      cv.addEventListener("pointerdown", function (ev) { drag = { x: ev.clientX, y: ev.clientY, dx: crop.dx, dy: crop.dy }; cv.setPointerCapture && cv.setPointerCapture(ev.pointerId); });
+      cv.addEventListener("pointermove", function (ev) { if (!drag) return; crop.dx = drag.dx + (ev.clientX - drag.x); crop.dy = drag.dy + (ev.clientY - drag.y); dibujaCrop(false); });
+      cv.addEventListener("pointerup", function () { drag = null; });
+      cv.addEventListener("pointercancel", function () { drag = null; });
+      var zr = el.querySelector("#bviCropZoom");
+      if (zr) zr.addEventListener("input", function () { crop.zoom = Number(zr.value) || 1; dibujaCrop(false); });
+      var bg = el.querySelector("#bviCropBg");
+      if (bg) bg.addEventListener("change", function () { crop.stripBg = bg.checked; dibujaCrop(false); });
+    }
+
     function lado() {
       var P = pro();
-      return '<h3>Quién firma</h3><p>Se queda en este navegador para tus próximos informes.</p><label class="c">Profesional<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="Psic. Ana López"></label><label class="c">País<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">Centro, colegio o empresa<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>'
-        + '<h3>Tu logo</h3><p>' + (P ? "Sale en todos tus informes." : "Se guarda gratis en este navegador.") + '</p><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Tu logo">' : "") + '<label class="bvi-b">' + (E.logo ? "Cambiar" : "Subir logo") + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" data-a="sinlogo">Quitar</button>' : "") + "</div>"
-        + (P ? "" : '<div class="bvi-pro"><b>Así funciona</b>El PDF es gratis y lleva la marca BIVEC. Con un plan sale con tu logo y sin esa marca' + (o.wordLibre ? "." : ", y también en Word.") + ' Puedes ver cómo queda antes de pagar.<button type="button" class="p" data-a="muestra">Ver con mi logo</button></div>')
-        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + "><span>Incluir espacio para la firma</span></label>" + '<label class="bvi-ck"><input type="checkbox" data-qr ' + (E.qr ? "checked" : "") + "><span>Incluir QR para comprobar los puntajes<br><small>BIVEC no recibe el nombre ni los resultados.</small></span></label><p>Toca cualquier texto con borde punteado para cambiarlo. Los puntajes y gráficos no se modifican.</p>" + '<button type="button" class="bvi-solo p" data-a="lado" style="width:100%">Ver el informe</button>';
+      var faltaN = faltan(m, E).length;
+      return '<h3>Tu logo (en vivo)</h3><p>' + (P ? "Sale nítido en tu Word y PDF." : "Súbelo y recórtalo para verlo puesto en la hoja al instante.") + '</p><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Tu logo">' : "") + '<label class="bvi-b">' + (E.logo ? "Cambiar" : "Subir logo") + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">Recortar</button><button type="button" class="sm" data-a="sinlogo">Quitar</button>' : "") + "</div>"
+        + cropHtml()
+        + (P ? "" : (modo === "free"
+            ? '<div class="bvi-pro"><b>Versión Gratis activa</b>Baja el PDF gratis con marca BIVEC. ¿Quieres tu logo y Word editable?<button type="button" class="teal sm" data-modo="pro">Probar con mi marca y Word</button></div>'
+            : '<div class="bvi-pro"><b>Vista previa Marca Blanca</b>Estás viendo cómo queda con tu logo y sin marca BIVEC. Desbloquea para descargar Word (.docx) y PDF limpio.<button type="button" class="teal sm" data-a="pagar">Desbloquear Word + PDF</button></div>'))
+        + '<h3>Quién firma</h3><p>Se guarda solo en este navegador para tus próximos informes.</p><label class="c">Profesional<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="Psic. Ana López"></label><label class="c">País<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">Centro, colegio o empresa<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>'
+        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + "><span>Incluir espacio para la firma</span></label>"
+        + '<label class="bvi-ck"><input type="checkbox" data-qr ' + (E.qr ? "checked" : "") + "><span>Incluir QR verificable<br><small>BIVEC no recibe nombres ni puntajes.</small></span></label>"
+        + '<div class="bvi-ai-box"><b>Asistente local de redacción</b><p>Genera frases según los puntajes reales (100 % privado, 0 datos enviados).</p>'
+        + (faltaN ? '<button type="button" class="sm p" data-a="autollenar">Rellenar ' + faltaN + (faltaN === 1 ? " campo vacío" : " campos vacíos") + '</button>' : '<button type="button" class="sm" data-a="autollenar">Sugerir borrador completo</button>')
+        + '<button type="button" class="sm" data-a="copiaria">Copiar resumen sin datos para IA</button></div>'
+        + '<button type="button" class="bvi-solo p" data-a="lado" style="width:100%">Volver a la hoja</button>';
     }
+
     function hoja() {
-      var P = pro(), n = 0;
-      var h = '<div class="bvi-run">' + (P && E.logo ? '<img src="' + esc(E.logo) + '" alt="">' : "") + "<span>" + esc(cabeza(m, P, E)) + "</span><span>Confidencial</span></div><h1>" + esc(m.titulo) + '</h1><p class="sub">' + esc(m.sub) + '</p><div class="bvi-fi">' + ficha(m, E).map(function (f, i) { return "<div><b>" + esc(f[0]) + ':</b><span class="bvi-ed" contenteditable="true" role="textbox" aria-label="' + esc(f[0]) + '" data-f="' + i + '" data-pide="Completar">' + esc(f[1]) + "</span></div>"; }).join("") + "</div>";
+      var P = pro(), vistaPro = P || modo === "pro", esMuestra = !P && modo === "pro", n = 0;
+      var wm = esMuestra ? '<div class="bvi-wm" aria-hidden="true"><span>VISTA PREVIA · MARCA BLANCA</span><span>VISTA PREVIA · MARCA BLANCA</span><span>VISTA PREVIA · MARCA BLANCA</span></div>' : "";
+      var h = wm + '<div class="bvi-run">' + (vistaPro && E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + "<span>" + esc(cabeza(m, vistaPro, E)) + "</span><span>Confidencial</span></div><h1>" + esc(m.titulo) + '</h1><p class="sub">' + esc(m.sub) + '</p><div class="bvi-fi">' + ficha(m, E).map(function (f, i) { return "<div><b>" + esc(f[0]) + ':</b><span class="bvi-ed" contenteditable="true" role="textbox" aria-label="' + esc(f[0]) + '" data-f="' + i + '" data-pide="Completar">' + esc(f[1]) + "</span></div>"; }).join("") + "</div>";
       var firmado = 0; function firmaH() { firmado = 1;
         if (E.firma) h += '<div class="bvi-firma"><b>' + esc(E.prof || "Nombre del profesional") + "</b>" + esc(regLbl(E.pais)) + ": " + esc(E.registro || "por completar") + (E.centro ? "<br>" + esc(E.centro) : "") + "<br>Fecha de emisión: " + esc(E.emision) + "</div>";
-        if (E.qr && resumen(m, E)) h += '<div class="bvi-qr">Aquí saldrá el QR para comprobar los puntajes. Lo ves en «Ver PDF».</div>';
+        if (E.qr && resumen(m, E)) h += '<div class="bvi-qr">El QR verificable de puntajes se incluye automáticamente al generar el PDF o Word.</div>';
       }
       m.secciones.forEach(function (s, i) {
         if (s.anexo && !firmado) firmaH();
         var oc = E.oculta["s" + i]; if (!oc) n++;
         h += '<section class="bvi-s' + (oc ? " o" : "") + '"><h2>' + (oc ? "" : romano(n) + ". ") + esc(s.h) + '</h2><button type="button" class="q" data-q="' + i + '">' + (oc ? "Mostrar" : "Quitar") + "</button>" + s.b.map(function (b, j) {
-          if (b.t === "texto") return '<div class="bvi-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(s.h) + '" data-t="' + i + "." + j + '" data-pide="Completar: ' + esc(b.pide || "texto") + '">' + esc(E.texto[i + "." + j] != null ? E.texto[i + "." + j] : b.x || "") + "</div>" + (b.pide && frasesDe(b.pide) ? '<details class="bvi-fr"><summary>Frases listas para añadir</summary><div>' + frasesDe(b.pide).map(function (x) { return '<button type="button" data-fr="' + i + "." + j + '">' + esc(x) + "</button>"; }).join("") + "</div></details>" : "");
+          if (b.t === "texto") {
+            var frs = b.pide ? frasesDe(b.pide, m) : null;
+            return '<div class="bvi-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(s.h) + '" data-t="' + i + "." + j + '" data-pide="Completar: ' + esc(b.pide || "texto") + '">' + esc(E.texto[i + "." + j] != null ? E.texto[i + "." + j] : b.x || "") + "</div>" + (frs ? '<details class="bvi-fr"><summary>Frases inteligentes para añadir</summary><div>' + frs.map(function (x) { return '<button type="button" data-fr="' + i + "." + j + '">' + esc(x) + "</button>"; }).join("") + "</div></details>" : "");
+          }
           if (b.t === "fijo") return '<p class="fijo">' + (b.n ? "<b>" + esc(b.n) + "</b> " : "") + esc(b.x) + "</p>";
           if (b.t === "nota") return '<p class="nota">' + esc(b.x) + "</p>"; if (b.t === "salto") return "";
           if (b.t === "tabla") return '<div class="bvi-tb"><table>' + (b.cab ? "<thead><tr>" + b.cab.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead>" : "") + "<tbody>" + b.filas.map(function (f, x) { return "<tr" + (b.marca && b.marca[x] ? ' class="m"' : "") + ">" + f.map(function (c, z) { return "<td" + (b.tono && b.tono[x] && b.tono[x][z] ? ' style="background:#' + b.tono[x][z] + '!important"' : "") + ">" + (b.neg && b.neg.indexOf(z) >= 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
@@ -319,36 +503,105 @@
         }).join("") + "</section>";
       });
       if (!firmado) firmaH();
-      if (!P) h += '<p class="nota" style="margin:34px 0 0;border-top:1px solid #DAE1EA;padding-top:8px">' + esc(m.pie) + "</p>";
+      if (!vistaPro) h += '<p class="nota" style="margin:34px 0 0;border-top:1px solid #DAE1EA;padding-top:8px">' + esc(m.pie) + "</p>";
+      else h += '<p class="nota" style="margin:34px 0 0;border-top:1px solid #DAE1EA;padding-top:8px">' + esc(pie(m, true, E)) + "</p>";
       return h;
     }
-    function pintaHoja() { var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); cuenta(); }
-    function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); }
-    function cuenta() { var n = faltan(m, E).length, b = el.querySelector(".bvi-falta"); b.hidden = !n; b.style.display = n ? "" : "none"; b.textContent = n === 1 ? "Falta 1 texto por completar" : "Faltan " + n + " textos por completar"; }
-    el.innerHTML = '<div class="bvi-top"><button type="button" class="x" data-a="cerrar">Cerrar</button><b>' + esc(m.corto) + '</b><button type="button" class="g bvi-solo" data-a="lado">Firma y logo</button><button type="button" class="g" data-a="word"' + (pro() || o.wordLibre ? "" : ' title="Se descarga con un plan" aria-label="Word, se descarga con un plan"') + ">" + (pro() || o.wordLibre ? "Word" : CANDADO + "Word") + '</button><button type="button" class="g p" data-a="pdf">Ver PDF</button></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><article class="bvi-hoja"></article></div></div><button type="button" class="bvi-falta" data-a="falta"></button>';
+
+    function pintaRibbons() {
+      var box = el.querySelector("#bviRibbons"); if (!box) return;
+      var P = pro(), fn = faltan(m, E).length, html = "";
+      if (!P && modo === "pro") {
+        html += '<div class="bvi-ribbon pro"><span><strong>Vista previa con tu marca:</strong> recorta tu logo y edita textos en vivo. Al desbloquear desaparece la marca de agua y bajas Word (.docx) + PDF limpio.</span></div>';
+      } else if (!P && modo === "free") {
+        html += '<div class="bvi-ribbon free"><span><strong>PDF Gratis:</strong> incluye tus datos, firma y QR con pie BIVEC. Listo para descargar en 1 clic.</span><button type="button" class="sm" data-modo="pro">Ver con mi logo y Word</button></div>';
+      }
+      if (fn > 0) {
+        html += '<div class="bvi-ribbon falta"><span>' + (fn === 1 ? "Falta 1 texto por completar" : "Faltan " + fn + " textos por completar") + ' (opcional).</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="sm p" data-a="autollenar">Completar borrador inteligente</button><button type="button" class="sm" data-a="falta">Ir al siguiente</button></div></div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function pintaHoja() { var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
+    function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); }
+    function pintaTodo() { renderTop(); pintaLado(); pintaHoja(); }
+
+    function abrirRecorte(dataUrl) {
+      var img = new Image();
+      img.onload = function () {
+        crop = { src: dataUrl, img: img, ratio: "free", zoom: 1, dx: 0, dy: 0, stripBg: true };
+        pintaLado();
+      };
+      img.onerror = function () { aviso("No se pudo leer esa imagen. Prueba con PNG o JPG.", true); };
+      img.src = dataUrl;
+    }
+
+    el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div>';
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
-    function paga() { if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; var bw = el.querySelector("[data-a=word]"); if (bw) { bw.textContent = "Word"; bw.removeAttribute("title"); bw.removeAttribute("aria-label"); } pintaLado(); pintaHoja(); } }, 1500); }
-    pintaLado(); pintaHoja(); el.querySelector("[data-a=cerrar]").focus();
+    function paga() { if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
+    pintaTodo(); el.querySelector("[data-a=cerrar]").focus();
     el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f != null) { e.preventDefault(); e.target.blur(); } });
     el.addEventListener("input", function (e) {
       var t = e.target, d = t.dataset;
-      if (d.t || d.f != null) { var v = t.innerText.replace(/\u00A0/g, " ").replace(/\n{3,}/g, "\n\n"); if (!v.trim()) t.textContent = ""; if (d.t) E.texto[d.t] = v.trim() ? v : ""; else E.ficha[d.f] = v.trim(); cuenta(); }
-      else if (d.e) { E[d.e] = t.value.trim(); if (d.e === "pais") el.querySelector("#bviReg").textContent = regLbl(E.pais); pintaHoja(); }
+      if (d.t || d.f != null) { var v = t.innerText.replace(/\u00A0/g, " ").replace(/\n{3,}/g, "\n\n"); if (!v.trim()) t.textContent = ""; if (d.t) E.texto[d.t] = v.trim() ? v : ""; else E.ficha[d.f] = v.trim(); pintaRibbons(); }
+      else if (d.e) { E[d.e] = t.value.trim(); if (d.e === "pais") { var rEl = el.querySelector("#bviReg"); if (rEl) rEl.textContent = regLbl(E.pais); } pintaHoja(); }
       guarda();
     });
     el.addEventListener("change", function (e) {
       if (e.target.dataset.firma != null) { E.firma = e.target.checked; pintaHoja(); }
       if (e.target.dataset.qr != null) { E.qr = e.target.checked; guarda(); pintaHoja(); }
-      if (e.target.dataset.logo != null && e.target.files[0]) { var f = e.target.files[0]; if (f.size > 4e6) return aviso("El logo pesa más de 4 MB. Usa uno más liviano.", true); var r = new FileReader(); r.onload = function () { logoPng(r.result).then(function (L) { if (!L) return aviso("No se pudo leer esa imagen. Prueba con PNG o JPG.", true); E.logo = L.u; try { localStorage.setItem("bivec:report_logo_dataurl", L.u); } catch (x) {} pintaLado(); pintaHoja(); }); }; r.readAsDataURL(f); }
+      if (e.target.dataset.logo != null && e.target.files[0]) {
+        var f = e.target.files[0]; if (f.size > 4e6) return aviso("El logo pesa más de 4 MB. Usa uno más liviano.", true);
+        var r = new FileReader(); r.onload = function () { abrirRecorte(r.result); }; r.readAsDataURL(f);
+      }
     });
     el.addEventListener("click", async function (e) {
       var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.modo) { modo = b.dataset.modo; pintaTodo(); return; }
+      if (b.dataset.crat && crop) { crop.ratio = b.dataset.crat; pintaLado(); return; }
       if (b.dataset.q) { var k = "s" + b.dataset.q; if (E.oculta[k]) delete E.oculta[k]; else E.oculta[k] = 1; guarda(); var s = el.querySelector(".bvi-hojas"), y = s.scrollTop; pintaHoja(); s.scrollTop = y; return; }
+      if (b.dataset.fr) { var kf = b.dataset.fr, ed = el.querySelector('[data-t="' + kf + '"]'), va = ed.innerText.replace(/\u00A0/g, " ").trim(); if (va.indexOf(b.textContent) < 0) { E.texto[kf] = va ? va + " " + b.textContent : b.textContent; ed.textContent = E.texto[kf]; guarda(); pintaRibbons(); } b.disabled = true; return; }
       var a = b.dataset.a;
-      if (b.dataset.fr) { var kf = b.dataset.fr, ed = el.querySelector('[data-t="' + kf + '"]'), va = ed.innerText.replace(/\u00A0/g, " ").trim(); if (va.indexOf(b.textContent) < 0) { E.texto[kf] = va ? va + " " + b.textContent : b.textContent; ed.textContent = E.texto[kf]; guarda(); cuenta(); } b.disabled = true; return; }
-      if (a === "sinlogo") { E.logo = ""; try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch (x) {} pintaLado(); return pintaHoja(); }
+      if (a === "recortar" && E.logo) { abrirRecorte(E.logo); return; }
+      if (a === "cropno") { crop = null; pintaLado(); return; }
+      if (a === "cropok" && crop) {
+        var outUrl = dibujaCrop(true);
+        if (outUrl) {
+          E.logo = outUrl;
+          try { localStorage.setItem("bivec:report_logo_dataurl", outUrl); } catch (x) {}
+          modo = "pro"; crop = null; pintaTodo(); aviso("Logo recortado y aplicado en vivo.");
+        }
+        return;
+      }
+      if (a === "sinlogo") { E.logo = ""; crop = null; try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch (x) {} pintaTodo(); return; }
+      if (a === "autollenar") {
+        var filled = 0;
+        m.secciones.forEach(function (sec, si) {
+          if (E.oculta["s" + si]) return;
+          sec.b.forEach(function (bl, bi) {
+            if (bl.t !== "texto" || !bl.pide) return;
+            var key = si + "." + bi;
+            var cur = (E.texto[key] != null ? E.texto[key] : bl.x || "").trim();
+            if (!cur) {
+              var sugList = frasesDe(bl.pide, m);
+              if (sugList && sugList[0]) { E.texto[key] = sugList[0]; filled++; }
+            }
+          });
+        });
+        guarda(); pintaHoja(); pintaLado();
+        aviso(filled ? ("Borrador completado (" + filled + " campos). Revísalo antes de firmar.") : "Todos los textos ya están completos.");
+        return;
+      }
+      if (a === "copiaria") {
+        var promptTxt = textoPromptIA(m, E);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(promptTxt);
+          aviso("Resumen anonimizado copiado (sin nombre ni cédula). Pégalo en tu IA favorita.");
+        } catch (x) { aviso("No se pudo copiar automáticamente.", true); }
+        return;
+      }
       if (a === "cerrar") return cierra();
       if (a === "lado") return el.classList.toggle("lado");
       if (a === "falta") { el.classList.remove("lado"); var f = el.querySelector('[data-t="' + faltan(m, E)[0] + '"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } return; }
@@ -407,7 +660,16 @@
   function bf(d) {
     var r = d.res, D = r.domains, fuera = D.filter(function (x) { return x.band !== "Promedio"; }), dec = function (v) { return num(v, 1); };
     var ok = function (c) { return c ? "Conforme" : "Revisar"; }, sel = /selecci|labor|organiz|empres/i.test(d.ambito || ""), edu = /educa|escol|docen/i.test(d.ambito || "");
-    return { test: "bf", corto: "Informe de personalidad Big Five", titulo: "Informe de evaluación de la personalidad", sub: "Cinco grandes factores y 30 facetas (BF-ES, IPIP-NEO-120)", cabeza: "BIVEC Open Lab · Test Big Five (BF-ES)", pie: "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI 10.5281/zenodo.25072172", archivo: archivo("Informe_Personalidad", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+    var topNames = fuera.slice(0, 3).map(function (x) { return x.name + " (" + x.band.toLowerCase() + ", T " + dec(x.t) + ")"; }).join(", ");
+    var sug = {
+      motivo: sel ? ["Evaluación psicolaboral orientada a contrastar el perfil conductual con las exigencias del puesto.", "Aplicación solicitada como insumo complementario en proceso de selección o desarrollo interno."] : edu ? ["Evaluación de rasgos de personalidad orientada a fortalecer hábitos de estudio y acompañamiento estudiantil.", "Aplicación solicitada por el equipo de orientación educativa como línea base."] : ["Evaluación de personalidad solicitada como punto de partida para acompañamiento clínico y autoconocimiento.", "Aplicación orientada a identificar recursos personales y áreas de manejo emocional."],
+      conclu: [
+        fuera.length ? ("El perfil destaca variaciones significativas en " + topNames + ", que conviene contrastar con ejemplos concretos de la entrevista.") : "El perfil muestra equilibrio normativo en los cinco factores (rango T 45 a 55), sin polarizaciones marcadas.",
+        r.valid ? "Los indicadores de consistencia y tiempo respaldan la validez interpretativa del protocolo." : "Algunos indicadores de validez solicitan cautela interpretativa y contraste directo en entrevista."
+      ],
+      rec: sel ? ["Explorar mediante preguntas STAR situaciones reales vinculadas a los rasgos destacados.", "Integrar este perfil con entrevista por competencias y referencias antes de tomar una decisión."] : ["Realizar sesión de devolución destacando primero los recursos personales observados.", "Acompañar la interpretación con metas concretas y seguimiento en 30 a 90 días."]
+    };
+    return { test: "bf", corto: "Informe de personalidad Big Five", titulo: "Informe de evaluación de la personalidad", sub: "Cinco grandes factores y 30 facetas (BF-ES, IPIP-NEO-120)", cabeza: "BIVEC Open Lab · Test Big Five (BF-ES)", pie: "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI 10.5281/zenodo.25072172", archivo: archivo("Informe_Personalidad", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais, sug: sug,
       ficha: sel ? comun(d, [["Puesto", ""], ["Empresa o área", ""]]) : comun(d), secciones: [
         { h: "Motivo de la evaluación", b: [T(sel ? "proceso, puesto y qué decisión debe apoyar este informe" : "quién pide la evaluación, para qué y qué pregunta debe responder")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó el Test de Personalidad Big Five en español (BF-ES, 120 ítems, IPIP-NEO-120), que describe cinco factores y 30 facetas de la personalidad. Los puntajes se expresan en escala T (media 50, desviación 10) según la referencia " + r.normLabel + "." }, T("otras técnicas usadas: entrevista, observación, otras pruebas")] },
@@ -432,7 +694,12 @@
     if (r.ads16 == null && r.ads15 != null) F.push({ n: "PHQ-ADS-15. Malestar combinado", v: r.ads15, max: 45, txt: num(r.ads15, r.ads15 % 1 ? 1 : 0) + " de 45 · " + r.ads15_band, corte: 20, tramos: [[10, V], [20, A], [30, N], [45, R]], sub: "Punto de corte orientativo: 20" });
     var alto = (hay && v >= 10) || (r.gad7 != null && r.gad7 >= 10), que = (hay ? (es8 ? "PHQ-8" : "PHQ-9") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "GAD-7" : "");
     var rec = (item9 > 0 ? ["Valorar de forma directa el riesgo suicida en esta misma atención y dejar por escrito las medidas de seguridad y la red de apoyo."] : []).concat(alto || item9 > 0 ? ["Completar con una entrevista clínica diagnóstica (criterios CIE-11 o DSM-5-TR).", "Explorar duración, impacto en la vida diaria, antecedentes de episodios de hipomanía o manía, consumo de sustancias y causas médicas.", "Repetir la escala en 2 a 4 semanas para comparar."] : ["Mantener el seguimiento habitual y repetir la escala si aparecen cambios."]);
-    return { test: "phq", corto: "Informe " + que, titulo: "Informe de tamizaje de " + (hay && r.gad7 != null ? "depresión y ansiedad" : hay ? "depresión" : "ansiedad"), sub: que + ". Síntomas de las últimas dos semanas", cabeza: "BIVEC Open Lab · " + que, pie: "BIVEC Open Lab · somosbivec.com/phq-gad · Evaluación inicial, no diagnóstica", archivo: archivo("Informe_" + que.replace(/ y /, "_").replace(/-/g, ""), d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+    var sug = {
+      motivo: ["Tamizaje emocional inicial solicitado para valorar frecuencia de síntomas en las últimas dos semanas.", "Seguimiento clínico periódico para monitorear evolución sintomática."],
+      conclu: (item9 > 0 ? ["La presencia de respuesta positiva en el ítem 9 exige valoración clínica directa de seguridad y plan de apoyo inmediato."] : []).concat(alto ? ["El tamizaje supera el punto de corte orientativo (10), justificando una entrevista clínica estructurada sin constituir diagnóstico por sí solo."] : ["El tamizaje actual se ubica por debajo del punto de corte clínico (10), indicando baja frecuencia sintomática en las últimas dos semanas."]),
+      rec: rec
+    };
+    return { test: "phq", corto: "Informe " + que, titulo: "Informe de tamizaje de " + (hay && r.gad7 != null ? "depresión y ansiedad" : hay ? "depresión" : "ansiedad"), sub: que + ". Síntomas de las últimas dos semanas", cabeza: "BIVEC Open Lab · " + que, pie: "BIVEC Open Lab · somosbivec.com/phq-gad · Evaluación inicial, no diagnóstica", archivo: archivo("Informe_" + que.replace(/ y /, "_").replace(/-/g, ""), d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais, sug: sug,
       ficha: comun(d), secciones: [
         { h: "Motivo de la evaluación", b: [T("motivo de consulta y quién solicita la evaluación")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó " + (hay ? "el " + (es8 ? "PHQ-8 (8 ítems)" : "PHQ-9 (9 ítems)") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "el GAD-7 (7 ítems)" : "") + ", en español. " + (hay && r.gad7 != null ? "Preguntan" : "Pregunta") + " con qué frecuencia hubo síntomas en las últimas dos semanas, de 0 (ningún día) a 3 (casi todos los días)." }, T("otras técnicas usadas: entrevista clínica, observación, otras escalas")] },
@@ -451,7 +718,12 @@
     var r = d.res, B = [[50, V], [75, A], [100, R]], S = [["PB", "Desgaste personal", "Cansancio físico y emocional en general", 6], ["WB", "Desgaste por el trabajo", "Cansancio que la persona atribuye a su trabajo", 7], ["CB", "Desgaste por atender a personas", "Relacionado con " + (d.publico || "clientes o usuarios"), 6]].filter(function (x) { return !(r[x[0]].omitted); });
     var alto = S.filter(function (x) { return r[x[0]].score != null && r[x[0]].score >= 50; }), nom = function (L) { return L.map(function (x) { return x[1].toLowerCase(); }).join(" y "); };
     var rec = (r.alertPB75 ? ["Ofrecer una valoración voluntaria del estado de ánimo y la ansiedad."] : []).concat(alto.length ? ["Revisar con la persona y la jefatura la carga, los horarios, las pausas y el apoyo disponible. Conviene empezar por cambios en el trabajo antes que pedir a la persona que aguante más.", "Acordar medidas concretas, con responsable y fecha.", "Repetir la evaluación en 3 a 6 meses."] : ["Mantener las condiciones que hoy protegen a la persona.", "Repetir la evaluación una vez al año o si cambia la carga de trabajo."]);
-    return { test: "cbi", corto: "Informe de burnout CBI-19", titulo: "Informe de desgaste ocupacional (burnout)", sub: "Copenhagen Burnout Inventory, versión en español (CBI-19)", cabeza: "BIVEC Open Lab · Test de burnout CBI-19", pie: "BIVEC Open Lab · somosbivec.com/burnout-laboral · Manual BIVEC-MT-04 v2.0", archivo: archivo("Informe_Burnout_CBI19", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+    var sug = {
+      motivo: ["Evaluación preventiva de desgaste ocupacional (burnout) en el puesto actual.", "Valoración solicitada ante indicadores de fatiga laboral o sobrecarga percibida."],
+      conclu: alto.length ? ["Se identifica desgaste en nivel de atención (" + nom(alto) + "), prioritario de abordar mediante ajustes organizacionales y descanso efectivo."] : ["Los niveles de desgaste ocupacional se encuentran en rango bajo en todas las escalas evaluadas."],
+      rec: rec
+    };
+    return { test: "cbi", corto: "Informe de burnout CBI-19", titulo: "Informe de desgaste ocupacional (burnout)", sub: "Copenhagen Burnout Inventory, versión en español (CBI-19)", cabeza: "BIVEC Open Lab · Test de burnout CBI-19", pie: "BIVEC Open Lab · somosbivec.com/burnout-laboral · Manual BIVEC-MT-04 v2.0", archivo: archivo("Informe_Burnout_CBI19", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais, sug: sug,
       ficha: comun(d, [["Puesto o área", d.area || ""], ["Antigüedad", d.antiguedad || ""]]).filter(function (f) { return f[0] !== "Sexo" || f[1]; }), secciones: [
         { h: "Motivo de la evaluación", b: [T("quién la solicita y qué situación laboral la motiva")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó el Copenhagen Burnout Inventory en español (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013). Cada escala va de 0 a 100 y se interpreta por separado: no hay un puntaje total." }, T("otras fuentes: entrevista, observación del puesto, registros")] },
@@ -466,7 +738,13 @@
   /** Vocacional: { areas:[{code,name_es,score}], codigo, plano, carreras:[{n, af, uni, tec}], triaje, fuente, paisLbl, ... } */
   function voc(d) {
     var Q = { R: "Práctico, técnico, manual, trabajo con objetos", I: "Analítico, científico, resolución de problemas", A: "Creativo, expresivo, diseño e innovación", S: "Servicio, enseñanza, salud y acompañamiento", E: "Liderazgo, negociación, ventas y dirección", C: "Organizado, metódico, datos y procesos" }, L = d.areas, top = L.slice(0, 3), niv = function (v) { return v >= 15 ? "Muy alto" : v >= 11 ? "Alto" : v >= 6 ? "Moderado" : "Bajo"; };
-    return { test: "voc", corto: "Informe vocacional (Holland)", titulo: "Informe de orientación vocacional", sub: "Intereses según el modelo de Holland (RIASEC)", cabeza: "BIVEC Open Lab · Orientación vocacional", pie: "BIVEC Open Lab · somosbivec.com/orientacion-vocacional · Manual BIVEC-MT-03 v1.0", archivo: archivo("Informe_Vocacional", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+    var topStr = top.map(function (a) { return a.name_es; }).join(", ");
+    var sug = {
+      motivo: ["Proceso de orientación vocacional para explorar opciones de formación técnica o universitaria.", "Acompañamiento para confirmar o reorientar la elección profesional actual."],
+      conclu: d.plano ? ["El perfil de intereses aún se encuentra indiferenciado; conviene realizar actividades exploratorias antes de decidir una carrera."] : ["Se perfila una orientación predominante hacia las áreas " + topStr + " (código " + d.holland + "), coherente con las familias de carreras sugeridas."],
+      rec: ["Revisar mallas curriculares, duración y empleabilidad de las 3 primeras familias afines.", "Agendar entrevista vocacional con la persona y, si corresponde, su familia para contrastar viabilidad."]
+    };
+    return { test: "voc", corto: "Informe vocacional (Holland)", titulo: "Informe de orientación vocacional", sub: "Intereses según el modelo de Holland (RIASEC)", cabeza: "BIVEC Open Lab · Orientación vocacional", pie: "BIVEC Open Lab · somosbivec.com/orientacion-vocacional · Manual BIVEC-MT-03 v1.0", archivo: archivo("Informe_Vocacional", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais, sug: sug,
       ficha: comun(d, [["Curso o nivel", ""], ["Representante", ""]]).filter(function (f) { return f[0] !== "Ámbito" && f[0] !== "Sexo"; }), secciones: [
         { h: "Motivo de la orientación", b: [T("momento en que está la persona y qué decisión tiene que tomar")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: d.beta ? "Se aplicó el banco exploratorio BIVEC-IP-30 (30 actividades), en fase de calibración y sin baremos propios." : "Se aplicó el O*NET Mini Interest Profiler en español (30 actividades), que ordena los intereses en seis áreas. Mide lo que a la persona le gusta hacer; no mide capacidad ni rendimiento." }, T("otras fuentes: entrevista, notas, conversación con la familia")] },
@@ -499,35 +777,67 @@
   /** MDT-58 (Ecuador), copia personal. El documento que pide la norma es el del grupo, no este. */
   function mdt(d) {
     var r = d.res, D = r.dimensions.slice().sort(function (a, b) { return a.score / a.max - b.score / b.max; }), ojo = D.filter(function (x) { return x.band.key !== "bajo"; }), P = d.acciones || {}, crit = r.protocolAlerts || [];
-    return legal(d, { corto: "Resumen personal MDT-58", titulo: "Resumen personal de riesgo psicosocial", sub: "Cuestionario oficial MDT-58, Ministerio del Trabajo del Ecuador (58 preguntas)", cabeza: "BIVEC Open Lab · MDT-58 Ecuador", pre: "Resumen_Personal_MDT58" }, [
+    var sug = {
+      obs: ["Aplicación individual orientativa con fines de autoconocimiento preventivo.", "Se conversó el contexto de carga laboral y condiciones actuales del puesto."],
+      rec: ojo.length ? ["Priorizar acciones preventivas en " + ojo.slice(0, 2).map(function (x) { return x.name.toLowerCase(); }).join(" y ") + ".", "Realizar evaluación grupal anónima (n >= 5) para construir el Programa de Prevención Psicosocial exigido en el SUT."] : ["Mantener los factores protectores actuales y repetir la evaluación anual según normativa MDT."]
+    };
+    return legal(d, { corto: "Resumen personal MDT-58", titulo: "Resumen personal de riesgo psicosocial", sub: "Cuestionario oficial MDT-58, Ministerio del Trabajo del Ecuador (58 preguntas)", cabeza: "BIVEC Open Lab · MDT-58 Ecuador", pre: "Resumen_Personal_MDT58", sug: sug }, [
       { h: "Resultado general", b: [{ t: "fijo", n: r.total + " de 232 puntos, " + r.band.label.toLowerCase() + ".", x: "En este cuestionario, más puntaje significa menos riesgo." }].concat(crit.length ? [{ t: "fijo", n: "Aviso:", x: "Hay respuestas desfavorables en " + crit.map(function (a) { return a.name.toLowerCase(); }).join(", ") + ". Para pedir protección o una investigación hay que usar el canal confidencial de denuncia de la empresa, porque esta encuesta no recoge la identidad. " + ayuda("EC") }] : []) },
       { h: "Las ocho dimensiones, de mayor a menor riesgo", junto: 100, b: [{ t: "barras", filas: D.map(function (x) { return { n: x.name, v: x.score, max: x.max, txt: x.score + " de " + x.max + " · " + x.band.label, color: x.band.color }; }) }, { t: "nota", x: "Una barra más larga significa mejor situación." }] },
       { h: "Otros puntos importantes", junto: 70, b: [{ t: "tabla", cab: ["Tema", "Puntaje", "Nivel", "Qué corresponde"], an: [34, 14, 18, 34], filas: r.subdimensionsD8.map(function (x) { return [x.name, x.score + " de " + x.max, x.band.label, x.pedvalLevel === "critical" ? "Activar protocolo de acoso" : x.pedvalLevel === "preventive" ? "Reforzar la prevención" : "Seguimiento habitual"]; }), marca: r.subdimensionsD8.map(function (x) { return x.pedvalLevel === "critical"; }), neg: [0] }] }
-    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.code] || {}; return { t: "fijo", n: x.name + ":", x: p.p1 || x.action || "" }; }) }] : []), "El informe técnico que exige el Ministerio del Trabajo se hace con las respuestas anónimas de todo el grupo.");
+    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.code] || {}; return { t: "fijo", n: x.name + ":", x: p.p1 || x.action || "" }; }) }] : [], [{ h: "Observaciones y seguimiento", b: [T("contexto del puesto y observaciones del evaluador"), T("medidas y seguimiento acordado")] }]), "El informe técnico que exige el Ministerio del Trabajo se hace con las respuestas anónimas de todo el grupo.");
   }
   /** NOM-035 (México), copia personal de las Guías II y III. */
   function nom(d) {
     var r = d.res, n = r.guide === "g2" ? 46 : 72, D = r.domains.slice().sort(function (a, b) { return b.score / b.max - a.score / a.max; }), ojo = D.filter(function (x) { return !/^(nulo|bajo)$/.test(x.level); }), P = d.acciones || {};
-    return legal(d, { corto: "Resumen personal NOM-035", titulo: "Resumen personal de riesgo psicosocial", sub: "NOM-035-STPS-2018, Guía de Referencia " + (n === 46 ? "II" : "III") + " (" + n + " preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 México", pre: "Resumen_Personal_NOM035" }, [
+    var sug = {
+      obs: ["Evaluación individual orientativa conforme a la Guía " + (n === 46 ? "II" : "III") + " de la NOM-035-STPS-2018.", "Se revisaron condiciones laborales percibidas sin vincular resultados con sanciones."],
+      rec: ojo.length ? ["Atender de forma prioritaria los dominios en alerta: " + ojo.slice(0, 2).map(function (x) { return x.name.toLowerCase(); }).join(" y ") + ".", "Consolidar resultados grupales anónimos para el Programa de Prevención (Numeral 7.7 NOM-035)."] : ["Conservar las prácticas preventivas vigentes y dar seguimiento en el siguiente ciclo bienal."]
+    };
+    return legal(d, { corto: "Resumen personal NOM-035", titulo: "Resumen personal de riesgo psicosocial", sub: "NOM-035-STPS-2018, Guía de Referencia " + (n === 46 ? "II" : "III") + " (" + n + " preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 México", pre: "Resumen_Personal_NOM035", sug: sug }, [
       { h: "Resultado general", b: [{ t: "fijo", n: r.cFinal + " de " + (r.maxScore || n * 4) + " puntos, nivel " + r.levelLabel.toLowerCase() + ".", x: "En este cuestionario, más puntaje significa más riesgo." }] },
       { h: "Dominios, de mayor a menor puntaje", junto: 110, b: [{ t: "barras", filas: D.map(function (x) { return { n: x.name, v: x.score, max: x.max, txt: x.score + " de " + x.max + " · " + x.levelLabel, color: x.color }; }) }] },
       { h: "Resultados por categoría", junto: 50, b: [{ t: "tabla", cab: ["Categoría", "Puntaje", "Nivel"], an: [56, 22, 22], filas: r.categories.map(function (x) { return [x.name, x.score + " de " + x.max, x.levelLabel]; }), marca: r.categories.map(function (x) { return /alto/.test(x.level); }), neg: [0] }] }
-    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.name] || {}; return { t: "fijo", n: x.name + ":", x: p.n1 || "" }; }).filter(function (x) { return x.x; }) }] : []), "El informe que exige la STPS (numeral 7.7) se hace con las respuestas anónimas de todo el centro de trabajo.");
+    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.name] || {}; return { t: "fijo", n: x.name + ":", x: p.n1 || "" }; }).filter(function (x) { return x.x; }) }] : [], [{ h: "Observaciones y seguimiento", b: [T("contexto del puesto y observaciones del evaluador"), T("medidas y seguimiento acordado")] }]), "El informe que exige la STPS (numeral 7.7) se hace con las respuestas anónimas de todo el centro de trabajo.");
   }
   /** NOM-035 Guía I: acontecimientos traumáticos severos. */
   function ats(d) {
     var r = d.res, S = [["I", "Acontecimiento traumático severo", 6, 1], ["II", "Recuerdos persistentes", 2, 1], ["III", "Evitación", 7, 3], ["IV", "Afectación", 5, 2]], si = r.requiresClinicalReferral;
-    return legal(d, { corto: "Resultado Guía I NOM-035", titulo: "Resultado de la Guía de Referencia I", sub: "NOM-035-STPS-2018, acontecimientos traumáticos severos (20 preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 Guía I", pre: "NOM035_Guia_I" }, [
+    var sug = {
+      obs: ["Aplicación confidencial de la Guía de Referencia I (NOM-035-STPS-2018, Numeral 5.5).", "Se resguarda la confidencialidad clínica conforme a NOM-004-SSA3-2012."],
+      rec: si ? ["Canalizar de inmediato y de forma confidencial a valoración médica o psicológica especializada.", "Documentar acuse de canalización y seguimiento en 15 días sin exponer detalles al área administrativa."] : ["No se requiere canalización clínica en este momento; mantener acceso abierto al canal de apoyo."]
+    };
+    return legal(d, { corto: "Resultado Guía I NOM-035", titulo: "Resultado de la Guía de Referencia I", sub: "NOM-035-STPS-2018, acontecimientos traumáticos severos (20 preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 Guía I", pre: "NOM035_Guia_I", sug: sug }, [
       { h: "Resultado", b: [{ t: "fijo", n: si ? "Requiere valoración clínica." : "No requiere valoración clínica.", x: si ? "Se reportó un acontecimiento traumático y las respuestas superan el umbral de la norma. Corresponde ofrecer atención médica o psicológica de forma confidencial (numeral 5.5)." : r.stoppedEarly ? "No se reportó haber vivido o presenciado un acontecimiento traumático severo en el trabajo." : "Se reportó un acontecimiento, pero las respuestas no superan los umbrales de la norma." }].concat(si ? [{ t: "fijo", n: "Ayuda disponible:", x: ayuda("MX") }] : []) },
       { h: "Respuestas por sección", junto: 55, b: [{ t: "barras", filas: S.map(function (x) { var v = r.sections[x[0]], a = v >= x[3] && (x[0] === "I" || !r.stoppedEarly); return { n: x[0] + ". " + x[1], v: v, max: x[2], txt: v + " de " + x[2] + (a ? " · supera el umbral" : " · bajo el umbral"), color: a ? "B91C1C" : "0F766E", corte: x[3] }; }) }, { t: "nota", x: "La línea vertical marca el umbral de cada sección. En la sección I, una sola respuesta afirmativa abre las demás." }] },
-      { h: "Respuestas a las 20 preguntas", b: [{ t: "tabla", cab: ["Sección", "Pregunta", "Respuesta"], an: [11, 74, 15], z: 8.5, filas: (r.itemized || []).map(function (x) { return [x.section + "." + x.n, x.text, x.yes ? "Sí" : "No"]; }), marca: (r.itemized || []).map(function (x) { return x.yes; }) }] }
+      { h: "Respuestas a las 20 preguntas", b: [{ t: "tabla", cab: ["Sección", "Pregunta", "Respuesta"], an: [11, 74, 15], z: 8.5, filas: (r.itemized || []).map(function (x) { return [x.section + "." + x.n, x.text, x.yes ? "Sí" : "No"]; }), marca: (r.itemized || []).map(function (x) { return x.yes; }) }] },
+      { h: "Observaciones clínicas y canalización", b: [T("observaciones de la entrevista y contexto confidencial"), T("plan de canalización y seguimiento")] }
     ], "La Guía I es un cuestionario de identificación y no un diagnóstico de estrés postraumático. Contiene datos de salud: debe guardarlo solo el servicio médico o psicológico.");
   }
+  /** Escala de Autoestima de Rosenberg (RSES-10): { total, posSum, negSum, lvl, interp, rows, nombre, fecha, pais } */
+  function rses(d) {
+    var tot = Number(d.total || 0), bajo = tot <= 25, medio = tot >= 26 && tot <= 29;
+    var sug = {
+      motivo: ["Evaluación de autoestima global mediante Escala de Rosenberg (RSES-10) como apoyo clínico o educativo.", "Valoración inicial solicitada para identificar fortalezas de autovaloración."],
+      conclu: bajo ? ["La puntuación (" + tot + "/40) se ubica en rango bajo (<= 25), señalando autocrítica elevada o vulnerabilidad en la autovaloración que conviene explorar en entrevista."] : medio ? ["La puntuación (" + tot + "/40) se ubica en rango medio (26–29), con áreas estables y oportunidades de fortalecimiento personal."] : ["La puntuación (" + tot + "/40) se ubica en rango elevado (30–40), reflejando autovaloración positiva y aceptación personal estable."],
+      rec: bajo ? ["Explorar en entrevista factores emocionales asociados (p. ej. PHQ-9 / GAD-7) y red de apoyo.", "Trabajar metas graduadas de autoeficacia y repetir RSES-10 en 4 a 8 semanas."] : ["Reforzar hábitos y vínculos que sostienen la autovaloración actual.", "Contrastar los resultados con el contexto vital en sesión de devolución."]
+    };
+    return { test: "rses", corto: "Informe Autoestima Rosenberg", titulo: "Informe de evaluación de autoestima (RSES-10)", sub: "Escala de Autoestima de Rosenberg en español (10 ítems; Martín-Albo et al., 2007)", cabeza: "BIVEC Open Lab · Autoestima Rosenberg (RSES-10)", pie: "BIVEC Open Lab · somosbivec.com/escala-rosenberg · Validación Martín-Albo et al. (2007)", archivo: archivo("Informe_Autoestima_Rosenberg", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais, sug: sug,
+      ficha: comun(d), secciones: [
+        { h: "Motivo de la evaluación", b: [T("quién solicita la evaluación y qué pregunta busca responder")] },
+        { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó la Escala de Autoestima de Rosenberg en español (RSES-10, 10 ítems, rango 10 a 40; ítems 3, 5, 8, 9 y 10 invertidos). Puntos de corte orientativos: 10–25 baja, 26–29 media, 30–40 elevada." }, T("otras técnicas usadas: entrevista, observación, otras escalas")] },
+        { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Puntaje RSES-10 de 10 a 40", filas: [{ n: "Autoestima global (RSES-10)", v: tot, max: 40, txt: tot + " de 40 · " + (d.lvl || ""), corte: 25, tramos: [[25, R], [29, A], [40, V]], sub: "Ítems directos: " + (d.posSum || 0) + "/20 · Ítems invertidos: " + (d.negSum || 0) + "/20" }] }, { t: "nota", x: "Rojo: baja (<= 25). Amarillo: media (26–29). Verde: elevada (30–40)." }, { t: "fijo", n: "Lectura psicométrica:", x: d.interp || "" }] },
+        { h: "Conclusiones", b: [T("conclusión sobre autovaloración y contexto", sug.conclu[0])] },
+        { h: "Recomendaciones", b: [T("pasos y seguimiento recomendados", sug.rec.join("\n"), 1)] },
+        { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: LIMITE }, { t: "fijo", x: CONF }] },
+        d.rows && d.rows.length ? { anexo: 1, h: "Anexo: respuestas por ítem", b: [{ t: "tabla", cab: ["Reactivo", "Respuesta bruta (1–4)", "Puntaje calificado (1–4)"], an: [56, 22, 22], filas: d.rows, neg: [0] }] } : null
+      ].filter(Boolean) };
+  }
   function legal(d, c, S, nota) {
-    return { test: "legal", firma: false, corto: c.corto, titulo: c.titulo, sub: c.sub, cabeza: c.cabeza, pie: "BIVEC Open Lab · somosbivec.com", archivo: archivo(c.pre, d.folio), centro: d.centro, evaluador: "",
+    return { test: "legal", firma: false, corto: c.corto, titulo: c.titulo, sub: c.sub, cabeza: c.cabeza, pie: "BIVEC Open Lab · somosbivec.com", archivo: archivo(c.pre, d.folio), centro: d.centro, evaluador: "", sug: c.sug || null,
       ficha: [["Persona evaluada", d.nombre || "Anónimo"], ["Fecha de evaluación", d.fecha || ""], ["Folio", d.folio || ""], ["Centro de trabajo", d.centro || ""]],
       secciones: S.concat([{ h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Esta es una copia personal. " + nota }, { t: "fijo", x: "Los resultados individuales son confidenciales y no deben usarse para sancionar ni para decidir sobre un empleo." }] }]) };
   }
 
-  global.BivecInforme = { marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, mdt: mdt, nom: nom, ats: ats }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+  global.BivecInforme = { marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
 })(window);

@@ -1419,7 +1419,7 @@
   }
 
   function downloadExecutiveTeamDocx(analysis, opts) {
-    if (global.BivecInforme && !analysis.overall.suppressed) return global.BivecInforme.abrir(modeloEquipo(analysis, opts), { pro: Boolean(opts && opts.pro), wordLibre: true, alPagar: opts && opts.alPagar, aviso: opts && opts.aviso });
+    if (global.BivecInforme && !analysis.overall.suppressed) return global.BivecInforme.abrir(modeloEquipo(analysis, opts), { pro: Boolean(opts && opts.pro), alPagar: opts && opts.alPagar, aviso: opts && opts.aviso });
     var bytes = buildExecutiveTeamDocxBytes(analysis, opts);
     var orgName = (opts && opts.orgName ? opts.orgName : "Organización Evaluada").trim();
     var safeOrg = orgName.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 32) || "Equipo";

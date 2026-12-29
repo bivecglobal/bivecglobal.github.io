@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261229v367" />
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
   <script src="/shared/bivec-crisis.js?v=20261228p0" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261229v367" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261229v369" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -308,7 +308,7 @@
         "/shared/bivec-local-roster.js?v=" + v,
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v367"
+        "/shared/psicosocial-panel.js?v=20261229v369"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
@@ -954,7 +954,7 @@
       ? 'Tu resultado personal'
       : (isG1 ? (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Evaluación individual') : (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Autoevaluación personal'));
 
-    var html = "", bots = '<button type="button" class="btn" id="btnDlPersonalPdf">Ver informe</button>' + (isG1 ? '<button type="button" class="btn btn-soft" id="btnDlG1Docx">Dictamen en Word</button>' : '') + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>');
+    var html = "", bots = '<button type="button" class="btn" id="btnDlPersonalPdf">Ver informe</button>' + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>');
     document.getElementById("resHero").innerHTML = isG1
       ? heroResultado({ titulo: "Resultado de la Guía I", nivel: res.requiresClinicalReferral ? "Requiere valoración clínica" : "No requiere valoración clínica", bg: res.requiresClinicalReferral ? "#FEE2E2" : "#ECFDF5", color: res.requiresClinicalReferral ? "#991B1B" : "#0F766E", test: "NOM-035, acontecimientos traumáticos severos", meta: badgeTop + '.', botones: bots })
       : heroResultado({ titulo: "Resultado de riesgo psicosocial", nivel: "Nivel " + res.levelLabel.toLowerCase(), bg: res.bg, color: res.color, test: res.guide === "g2" ? "NOM-035, Guía II" : "NOM-035, Guía III", meta: '<strong>' + res.cFinal + ' de ' + (res.maxScore || (res.guide === "g2" ? 184 : 288)) + ' puntos.</strong> Más puntaje significa más riesgo. ' + badgeTop + '.', botones: bots });

@@ -1316,7 +1316,7 @@
   }
   function downloadIndividualDocx() {
     if (!state.lastResult || !window.BivecInforme) return;
-    window.BivecInforme.abrir(modeloInforme(), { pro: isCurrentAccountPaid, wordLibre: true, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast });
+    window.BivecInforme.abrir(modeloInforme(), { pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast });
   }
   async function downloadPdf(btn) {
     if (!state.lastResult || !window.BivecInforme) return;

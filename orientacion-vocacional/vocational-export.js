@@ -939,7 +939,7 @@
   }
 
   function downloadGroupExecutiveDocx(opts) {
-    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGrupo(opts), { pro: Boolean(opts.pro), wordLibre: true, alPagar: opts.alPagar, aviso: opts.aviso });
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGrupo(opts), { pro: Boolean(opts.pro), alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildGroupExecutiveDocxBytes(opts);
     var safeCode = String(opts.courseCode || opts.groupTitle || "Grupo").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 32) || "Grupo";
     triggerDownload(bytes, "Informe_Grupal_Vocacional_" + safeCode + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");

@@ -493,7 +493,16 @@
     // Copia personal: el informe común de BIVEC. El documento del grupo sigue su propio formato legal.
     if (!cfg.isGroup && !cfg.returnBytes && global.BivecInforme && global.BivecInforme.modelos.mdt) {
       var PR = global.BivecPsicoReports || {}, og = cfg.org || {}, B = global.BivecInforme, dd = { res: cfg.res, folio: cfg.folio === "MODO-PRUEBA" ? "" : cfg.folio, nombre: og.workerName, centro: og.name, fecha: cfg.fecha || new Date().toLocaleDateString("es-EC"), acciones: cfg.suite === "mdt58" ? PR.MDT58_DIM_PLAYBOOK : PR.NOM035_DOMAIN_PLAYBOOK };
-      var mod = B.modelos[cfg.suite === "mdt58" ? "mdt" : (cfg.isG1 ? "ats" : "nom")](dd), plan = function () { try { return JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}").plan === "pro"; } catch (e) { return false; } };
+      var mod = B.modelos[cfg.suite === "mdt58" ? "mdt" : (cfg.isG1 ? "ats" : "nom")](dd), plan = function () {
+        if (cfg.pro) return true;
+        try {
+          var rd = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}");
+          if (rd && (rd.plan === "pro" || rd.pro === true)) return true;
+          var ent = JSON.parse(localStorage.getItem("bivec:entitlements") || "{}");
+          if (ent && (ent.pro_active || ent.plan === "pro")) return true;
+        } catch (e) {}
+        return false;
+      };
       // Quien se evalúa por su cuenta puede editar; quien respondió para su empresa solo ve y guarda su copia.
       if (cfg.editar) { B.abrir(mod, { pro: plan, aviso: toast, alPagar: function () { if (global.BivecPaywall) global.BivecPaywall.open({ trigger: "report_logo" }); } }); return null; }
       if (await B.pdf(mod, {})) toast("PDF descargado");

@@ -1470,7 +1470,7 @@
 
   window.downloadCbiDocx = function(){
     if(!ST.lastRes || !window.BivecInforme) return;
-    window.BivecInforme.abrir(cbiModelo(), { pro: cbiEsPro, wordLibre: true, alPagar: function(){ openCbiPaywall("report_logo"); }, aviso: showToast });
+    window.BivecInforme.abrir(cbiModelo(), { pro: cbiEsPro, alPagar: function(){ openCbiPaywall("report_logo"); }, aviso: showToast });
   };
 
   // B2B Executive Team Dashboard Rendering
