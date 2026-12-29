@@ -75,6 +75,7 @@ check("4. shared/bivec-chrome.js intercepts Account triggers inline and lazy-loa
   assert(ch.includes("BivecChromeSyncAuth=Y"), "chrome.js missing BivecChromeSyncAuth export");
   assert(ch.includes("/shared/bivec-auth.js?v=20261229v358"), "chrome.js missing lazy loader for bivec-auth.js");
   assert(ch.includes("#navAccountBtn,#bvcMobAcctLink,.bvm-tabs a[href='/app/']"), "chrome.js missing Account click delegation");
+  assert(ch.includes('hasSess=!!localStorage.getItem("bivec:session")') && ch.includes("if(hasSess)return;"), "chrome.js must let signed-in users navigate straight to /app/");
 });
 
 check("5. shared/bivec-paywall.js mounts Google FedCM button inside guest_auth modal", () => {
