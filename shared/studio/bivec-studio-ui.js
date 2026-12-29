@@ -1852,13 +1852,30 @@
       }
 
       const hasRows = Boolean(this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length);
+      const isDemoNow = Boolean(this.state.activeDatasetId);
+      const demoL = {
+        es: ["Estás viendo un ejemplo de prueba.", "Sube tu propio Excel o SPSS (.sav) para analizar tus datos reales.", "Subir mi archivo"],
+        en: ["You are viewing a sample dataset.", "Upload your own Excel or SPSS (.sav) file to analyze your real data.", "Upload my file"],
+        pt: ["Você está vendo um exemplo de teste.", "Envie seu próprio Excel ou SPSS (.sav) para analisar seus dados reais.", "Enviar meu arquivo"],
+        fr: ["Vous consultez un exemple de démonstration.", "Importez votre propre Excel ou SPSS (.sav) pour analyser vos données.", "Importer mon fichier"],
+        de: ["Sie sehen einen Beispieldatensatz.", "Laden Sie Ihre eigene Excel- oder SPSS-Datei (.sav) für echte Analysen hoch.", "Meine Datei laden"]
+      }[this.lang] || ["You are viewing a sample dataset.", "Upload your own Excel or SPSS (.sav) file to analyze your real data.", "Upload my file"];
+      const demoBannerHtml = isDemoNow
+        ? `<div class="wb-demo-pill" role="status"><div><strong>${esc(demoL[0])}</strong> ${esc(demoL[1])}</div><button type="button" id="stDemoUploadBtn">${esc(demoL[2])}</button></div>`
+        : "";
+      const primaryFreeIsTable = this.moduleId === "table1" || !this.lastSvgInfo;
+      const primaryFreeLbl = primaryFreeIsTable
+        ? ({ es: "Copiar tabla Word (gratis)", en: "Copy Word table (free)", pt: "Copiar tabela Word (grátis)", fr: "Copier tableau Word (gratuit)", de: "Word-Tabelle kopieren (gratis)" }[this.lang] || "Copy Word table (free)")
+        : ({ es: "Descargar PNG gratis", en: "Download free PNG", pt: "Baixar PNG grátis", fr: "Télécharger PNG gratuit", de: "PNG gratis laden" }[this.lang] || "Download free PNG");
+      const moreFormatsLbl = ({ es: "Más formatos", en: "More formats", pt: "Mais formatos", fr: "Plus de formats", de: "Weitere Formate" }[this.lang] || "More formats");
+      const proShortLbl = ({ es: "Kit revista 600 DPI (.zip)", en: "600 DPI Journal Kit (.zip)", pt: "Kit revista 600 DPI (.zip)", fr: "Kit revue 600 DPI (.zip)", de: "Journal-Kit 600 DPI (.zip)" }[this.lang] || "600 DPI Journal Kit (.zip)");
       const chkIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const exportStrip = isErrorState ? "" : `
         <div class="st-export-row">
           <div class="st-export-actions">
-            <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">${esc(t.dlZipPro)}</button>
+            <button type="button" class="st-btn st-btn-primary" id="stPrimaryFreeBtn">${esc(primaryFreeLbl)}</button>
             <details class="st-dl-dd" id="stFreeMenu">
-              <summary class="st-btn">${esc(t.dlFreeMenu || "Free download")} ▾</summary>
+              <summary class="st-btn">${esc(moreFormatsLbl)} ▾</summary>
               <div class="st-dl-menu">
                 ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">${esc(t.dlPngFree)}</button>` : ""}
                 ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">${esc(t.dlSvgFree)}</button>` : ""}
@@ -1867,6 +1884,7 @@
                 <button type="button" id="stProformaBtn">${esc(t.proformaBtn)}</button>
               </div>
             </details>
+            <button type="button" class="st-btn st-btn-pro" id="stDlZipPro" title="${esc(t.dlZipPro)}">${esc(proShortLbl)}</button>
           </div>
           <div class="st-cite-mini">
             <span>${chkIco} ${esc(t.verifiedParity)}</span>
@@ -1874,7 +1892,22 @@
           </div>
         </div>`;
 
-      el.innerHTML = tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
+      el.innerHTML = demoBannerHtml + tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
+
+      const demoUpBtn = el.querySelector("#stDemoUploadBtn");
+      if (demoUpBtn) {
+        demoUpBtn.addEventListener("click", () => {
+          const fi = this.root.querySelector("#stFileInput");
+          if (fi) fi.click();
+        });
+      }
+      const primaryFreeBtn = el.querySelector("#stPrimaryFreeBtn");
+      if (primaryFreeBtn) {
+        primaryFreeBtn.addEventListener("click", () => {
+          if (primaryFreeIsTable) this.copyTableForWord(primaryFreeBtn);
+          else if (this.lastSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastSvgInfo, `bivec_${this.moduleId}_150dpi.png`);
+        });
+      }
 
       const quickQSel = el.querySelector("#stQuickTextCol");
       if (quickQSel) {

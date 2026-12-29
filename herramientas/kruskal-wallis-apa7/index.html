@@ -147,7 +147,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
-  <script src="/shared/bivec-chrome.js?v=20261227v365" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v367" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -225,9 +225,10 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v365" />
-  <script src="/shared/bivec-movil.js?v=20261229v365" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
+  <script src="/shared/bivec-movil.js?v=20261229v367" defer></script>
 </head>
-<body data-bvc-tool="1" data-serie="datos">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
@@ -404,7 +405,7 @@
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">
-      <details open><summary>¿Cuál es la diferencia entre ε² (épsilon cuadrado) y η²_H en Kruskal-Wallis?</summary><div class="faq-a">Ambos miden el tamaño del efecto en Kruskal-Wallis (0,01 pequeño, 0,06 mediano, 0,14 grande). Tomczak y Tomczak (2014) recomiendan ε² = H / (N - 1) por ser menos sesgado, mientras η²_H = (H - k + 1)/(N - k) es la métrica tradicional de SPSS y Jamovi. BIVEC reporta ambos.</div></details>
+      <details><summary>¿Cuál es la diferencia entre ε² (épsilon cuadrado) y η²_H en Kruskal-Wallis?</summary><div class="faq-a">Ambos miden el tamaño del efecto en Kruskal-Wallis (0,01 pequeño, 0,06 mediano, 0,14 grande). Tomczak y Tomczak (2014) recomiendan ε² = H / (N - 1) por ser menos sesgado, mientras η²_H = (H - k + 1)/(N - k) es la métrica tradicional de SPSS y Jamovi. BIVEC reporta ambos.</div></details>
       <details><summary>¿Debo reportar Dunn post-hoc si H no fue significativa (p ≥ 0,05)?</summary><div class="faq-a">No. Las comparaciones múltiples de Dunn solo deben interpretarse cuando la prueba ómnibus de Kruskal-Wallis arroja p &lt; 0,05, para controlar la inflación del error Tipo I.</div></details>
       <details><summary>¿Entre Bonferroni y Holm cuál es más recomendable en APA 7?</summary><div class="faq-a">Holm-Bonferroni mantiene el mismo control del error familiar que Bonferroni pero con mayor potencia estadística (menos falsos negativos). En la tabla Word se incluyen ambos valores ajustados.</div></details>
       <details><summary>¿Los grupos deben tener el mismo tamaño muestral?</summary><div class="faq-a">No. Puedes pegar columnas con distinta cantidad de participantes en cada grupo; el cálculo ajusta automáticamente por cada nⱼ.</div></details>
@@ -419,32 +420,14 @@
   </div>
   </details>
 
-    <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
-    <h2>¿Necesitas recolectar tus datos con un test psicológico gratis y sin registro?</h2>
-    <p class="bvc-br-sub">Aplica cualquiera de nuestros 7 instrumentos abiertos en español en 1 clic (escalas universales hasta 200 casos, Rosenberg local y suites MX/EC) y descarga tu base limpia para SPSS, Jamovi o R:</p>
-    <div class="bvc-br-grid">
-      <a class="bvc-br-card" href="/test-big-five-es/">
-        <strong>Test Big Five (BF-ES) →</strong>
-        <span>Personalidad · 120 ítems · 30 facetas · Manual con DOI Zenodo.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-phq-gad-es/">
-        <strong>Depresión y Ansiedad (PHQ-9 / GAD-7) →</strong>
-        <span>16 ítems · Baremos hispanos N = 275.908 · Seguimiento RCI.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-orientacion-vocacional/">
-        <strong>Orientación Vocacional (Holland) →</strong>
-        <span>30 actividades O*NET · 22 países · Word editable con gráficos.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-burnout-cbi/">
-        <strong>Test de Burnout Laboral (CBI-19) →</strong>
-        <span>Alternativa abierta al Maslach MBI · 3 subescalas · Suite B2B.</span>
-      </a>
-    </div>
-    <div class="bvc-br-foot">
-      <span>¿Usas tu propia encuesta? <a href="/herramientas/limpiar-encuestas-excel/">Limpia tu Excel de Google Forms</a> · <a href="/tesis/">Matriz APA 7 para tesis</a> · <a href="/evaluacion/">Ver los 7 instrumentos</a></span>
-    </div>
-      <p class="bvc-studio-bridge" style="margin:.85rem 0 0;padding-top:.75rem;border-top:1px solid #E2E8F0;font-size:.84rem;color:#475569;line-height:1.5;">¿Quieres llevar tu archivo Excel o SPSS (<code>.sav</code>) a <strong>Tabla 1 Clínica</strong>, gráficas <strong>BioPlot 600 DPI</strong>, curvas <strong>ROC / Kaplan-Meier</strong>, <strong>IRaMuTeQ</strong> o <strong>Psicometría de Redes</strong>? <a href="/studio/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir BIVEC Studio gratis →</a></p>
-</section>
+    <aside class="wb-next-strip bvc-studio-bridge" aria-label="Siguiente paso en BIVEC">
+  <div><strong>¿Trabajas con Excel o SPSS (.sav)?</strong> Limpia tu base o continúa en BIVEC Studio (100 % local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/studio/">Abrir BIVEC Studio →</a>
+    <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/">Limpiar encuesta</a>
+    <a class="wb-next-link" href="/herramientas/">Ver 35 herramientas</a>
+  </div>
+</aside>
 
 <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 </main>
@@ -579,5 +562,6 @@
   setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","kruskal-wallis-apa7"); }, 1200);
 })();
 </script>
+<script src="/shared/bivec-smart-input.js?v=20261229v367" defer></script>
 </body>
 </html>

@@ -95,7 +95,7 @@
   }
   function luz(e) { var s = getComputedStyle(e), m = s.backgroundColor.match(/[\d.]+/g); if (s.backgroundImage !== "none" && !/rgba?\(2[3-5]\d/.test(s.backgroundImage)) return 0; if (!m || (m.length > 3 && +m[3] < .05)) return 1; return (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) / 255; }
   function gris(e) { var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return !m || (m.length > 3 && +m[3] < .05) || Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) < 9; }
-  var sinCajas = test || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(P);
+  var sinCajas = test || (D.body && D.body.getAttribute("data-bvc-workbench") === "1") || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(P);
   function puntos(riel, n) {
     var d = D.createElement("div"); d.className = "bvp-pos no-print"; d.setAttribute("aria-hidden", "true"); for (var i = 0; i < n; i++) d.appendChild(D.createElement("i")); d.firstChild.className = "on";
     riel.addEventListener("scroll", function () { var max = riel.scrollWidth - riel.clientWidth, k = max > 0 ? Math.round(riel.scrollLeft / max * (n - 1)) : 0; Array.prototype.forEach.call(d.children, function (x, i) { x.className = i === k ? "on" : ""; }); }, { passive: true });

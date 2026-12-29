@@ -180,16 +180,17 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
   <style>#caApp{min-height:390px}@media(max-width:680px){#caApp{min-height:520px}}</style>
   <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v344" />
-  <script src="/shared/bivec-chrome.js?v=20261227v365" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v367" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v365" />
-  <script src="/shared/bivec-movil.js?v=20261229v365" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
+  <script src="/shared/bivec-movil.js?v=20261229v367" defer></script>
 </head>
-<body data-bvc-tool="1" data-serie="datos">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 
 <!-- BIVEC:HEADER:START -->
@@ -322,7 +323,10 @@
   </section>
 
   <!-- CONTENIDO ESTÁTICO CLARO PARA PERSONAS, BÚSQUEDA Y IA -->
-  <article class="ca-seo">
+  <details class="wb-seo-fold">
+  <summary>Guía metodológica, validaciones y preguntas frecuentes</summary>
+  <div class="wb-seo-fold-body">
+<article class="ca-seo">
     <h2>Cómo convertir respuestas de Google Forms y Microsoft Forms a números en 3 pasos</h2>
     <div class="ca-capsule">
       Sube tu archivo <code>.xlsx</code> o <code>.csv</code> de <strong>Google Forms, Microsoft Forms, Excel o Qualtrics</strong>: en segundos codifica y transforma respuestas en texto (como <em>"Totalmente de acuerdo"</em>) en <strong>números reales</strong>, invierte ítems negativos, detecta a quienes <strong>respondieron al azar o marcaron todo igual</strong> y te entrega un Excel numérico con Libro de códigos listo para tabular en SPSS, Jamovi o JASP sin error alfabético. Todo ocurre dentro de tu navegador, <strong>sin subir tus datos a internet</strong>.
@@ -370,7 +374,7 @@
 
     <h2>Preguntas frecuentes: codificar Likert, invertir ítems negativos y pasar a SPSS o Jamovi</h2>
     <div class="ca-faq">
-      <details open>
+      <details>
         <summary>¿Cómo pasar las respuestas de Google Forms de texto (letras) a números sin usar Buscar y Reemplazar?</summary>
         <p>Solo arrastra el Excel o CSV exportado desde Google Forms. Al usar Buscar y Reemplazar a mano es muy común dañar la base (por ejemplo, reemplazar "De acuerdo" por 4 corrompe "Totalmente de acuerdo" en "Totalmente 4") o que la recodificación automática de SPSS invierta tu escala por orden alfabético. Aquí el mapeo respeta el orden exacto de la escala (4, 5, 6 o 7 puntos), recupera erratas tipográficas sin voltear el polo y exporta números reales listos para SPSS y Jamovi.</p>
       </details>
@@ -424,32 +428,16 @@
       </a>
     </div>
   </article>
-  <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
-    <h2>¿Prefieres aplicar un test validado que ya entregue el Excel limpio y calificado?</h2>
-    <p class="bvc-br-sub">Nuestros instrumentos abiertos en español aplican la encuesta online sin registro y exportan la matriz numérica lista para SPSS, Jamovi y R (hasta 200 casos gratis):</p>
-    <div class="bvc-br-grid">
-      <a class="bvc-br-card" href="/test-big-five-es/">
-        <strong>Test Big Five (BF-ES) →</strong>
-        <span>Personalidad · 120 ítems · 30 facetas · Manual con DOI Zenodo.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-phq-gad-es/">
-        <strong>Depresión y Ansiedad (PHQ-9 / GAD-7) →</strong>
-        <span>16 ítems · Baremos hispanos N = 275.908 · Seguimiento RCI.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-orientacion-vocacional/">
-        <strong>Orientación Vocacional (Holland) →</strong>
-        <span>30 actividades O*NET · 22 países · Word editable con gráficos.</span>
-      </a>
-      <a class="bvc-br-card" href="/test-burnout-cbi/">
-        <strong>Test de Burnout Laboral (CBI-19) →</strong>
-        <span>Alternativa abierta al Maslach MBI · 3 subescalas · Suite B2B.</span>
-      </a>
-    </div>
-    <div class="bvc-br-foot">
-      <span>¿Tesis, TFG o estudio propio? <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/evaluacion/">Ver los 7 instrumentos</a> · <a href="/herramientas/">Ver las 27 calculadoras</a></span>
-    </div>
-      <p class="bvc-studio-bridge" style="margin:.85rem 0 0;padding-top:.75rem;border-top:1px solid #E2E8F0;font-size:.84rem;color:#475569;line-height:1.5;">¿Quieres llevar tu archivo Excel o SPSS (<code>.sav</code>) a <strong>Tabla 1 Clínica</strong>, gráficas <strong>BioPlot 600 DPI</strong>, curvas <strong>ROC / Kaplan-Meier</strong>, <strong>IRaMuTeQ</strong> o <strong>Psicometría de Redes</strong>? <a href="/studio/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir BIVEC Studio gratis →</a></p>
-</section>
+  </div>
+</details>
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Siguiente paso en BIVEC">
+  <div><strong>¿Trabajas con Excel o SPSS (.sav)?</strong> Limpia tu base o continúa en BIVEC Studio (100 % local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/studio/">Abrir BIVEC Studio →</a>
+    <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/">Limpiar encuesta</a>
+    <a class="wb-next-link" href="/herramientas/">Ver 35 herramientas</a>
+  </div>
+</aside>
 
 </main>
 
@@ -518,6 +506,6 @@
 <!-- BIVEC:FOOTER:END -->
 
 <script src="/shared/bivec-pii-guard.js?v=20261227v294"></script>
-<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=20261227v300"></script>
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=20261227v367"></script>
 </body>
 </html>

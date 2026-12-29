@@ -436,6 +436,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
     const state = {
       demoKey: "clinical_phq_gad_cbi",
       sourceName: "Demo",
+      isDemo: true,
       rawColumns: [],
       rawRows: [], // array of objects { col: val }
       selectedVars: [],
@@ -453,6 +454,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       const demo = NET.buildDemoDataset(key, lang);
       state.demoKey = key;
       state.sourceName = key;
+      state.isDemo = true;
       state.rawColumns = demo.labels.slice();
       state.rawRows = demo.rows.map(r => {
         const obj = {};
@@ -465,6 +467,81 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       state.piiFindings = [];
       state.activeNodeIdx = -1;
       recompute();
+    }
+
+    function saveUserFileToSession(cols, rows, fileName) {
+      try {
+        if (typeof sessionStorage === "undefined") return;
+        const grid = rows.slice(0, 3000).map(r => cols.map(c => (r[c] == null ? "" : r[c])));
+        const raw = JSON.stringify({ fileName, columns: cols, grid, meta: { fileName, source: "psychometric_network" } });
+        if (raw.length <= 4200000) sessionStorage.setItem("bivec:studio_user_file", raw);
+        else sessionStorage.removeItem("bivec:studio_user_file");
+      } catch {}
+    }
+
+    function applyTabularData(cols, rows, sourceName, skipPii) {
+      const numCols = cols.filter(c => {
+        let ok = 0, tot = 0;
+        for (let i = 0; i < Math.min(rows.length, 250); i++) {
+          const v = rows[i][c];
+          if (v === null || v === undefined || v === "") continue;
+          tot++;
+          const num = typeof v === "number" ? v : Number(String(v).replace(",", "."));
+          if (Number.isFinite(num)) ok++;
+        }
+        return tot >= 10 && ok / tot >= 0.7;
+      });
+      if (numCols.length < 3) return false;
+      state.sourceName = sourceName || "User_Dataset";
+      state.isDemo = false;
+      state.rawColumns = numCols;
+      state.rawRows = rows;
+      state.selectedVars = numCols.slice(0, 20);
+      state.commMap = {};
+      numCols.forEach(c => { state.commMap[c] = guessCommunity(c); });
+      state.activeNodeIdx = -1;
+      if (skipPii) {
+        state.piiFindings = [];
+        recompute();
+        return true;
+      }
+      ensurePiiGuard(guard => {
+        if (guard && typeof guard.scanTable === "function") {
+          const sampleRows = rows.slice(0, 120).map(r => cols.map(c => r[c]));
+          const scan = guard.scanTable(cols, sampleRows);
+          state.piiFindings = (scan && scan.findings) ? scan.findings : [];
+        } else {
+          state.piiFindings = [];
+        }
+        recompute();
+      });
+      return true;
+    }
+
+    function tryRestoreSessionFile() {
+      try {
+        if (typeof sessionStorage === "undefined") return false;
+        const raw = sessionStorage.getItem("bivec:studio_user_file");
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.columns) || !parsed.columns.length) return false;
+        let rows = null;
+        if (Array.isArray(parsed.grid) && parsed.grid.length) {
+          const cols = parsed.columns;
+          rows = parsed.grid.map(arr => {
+            const obj = {};
+            for (let i = 0; i < cols.length; i++) obj[cols[i]] = arr[i] == null ? "" : arr[i];
+            return obj;
+          });
+        } else if (Array.isArray(parsed.rows) && parsed.rows.length) {
+          rows = parsed.rows;
+        }
+        if (!rows || !rows.length) return false;
+        const fname = (parsed.meta && parsed.meta.fileName) || parsed.fileName || "Studio_File";
+        return applyTabularData(parsed.columns, rows, fname, false);
+      } catch {
+        return false;
+      }
     }
 
     function recompute() {
@@ -514,37 +591,12 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         const parsed = await global.BivecStudioIO.parseAnyFile(file);
         if (!parsed || !parsed.columns || !parsed.rows || !parsed.rows.length) return;
         const cols = parsed.columns.map(c => (typeof c === "string" ? c : c.name));
-        // Detect numeric columns (>= 70% finite numeric values)
-        const numCols = cols.filter(c => {
-          let ok = 0, tot = 0;
-          for (let i = 0; i < Math.min(parsed.rows.length, 250); i++) {
-            const v = parsed.rows[i][c];
-            if (v === null || v === undefined || v === "") continue;
-            tot++;
-            const num = typeof v === "number" ? v : Number(String(v).replace(",", "."));
-            if (Number.isFinite(num)) ok++;
-          }
-          return tot >= 10 && ok / tot >= 0.7;
-        });
-
-        state.sourceName = file.name;
-        state.rawColumns = numCols;
-        state.rawRows = parsed.rows;
-        state.selectedVars = numCols.slice(0, 20);
-        state.commMap = {};
-        numCols.forEach(c => { state.commMap[c] = guessCommunity(c); });
-        state.activeNodeIdx = -1;
-
-        ensurePiiGuard(guard => {
-          if (guard && typeof guard.scanTable === "function") {
-            const sampleRows = parsed.rows.slice(0, 120).map(r => cols.map(c => r[c]));
-            const scan = guard.scanTable(cols, sampleRows);
-            state.piiFindings = (scan && scan.findings) ? scan.findings : [];
-          } else {
-            state.piiFindings = [];
-          }
-          recompute();
-        });
+        saveUserFileToSession(cols, parsed.rows, file.name);
+        const ok = applyTabularData(cols, parsed.rows, file.name, false);
+        if (!ok) {
+          state.error = ({ es: "Se necesitan al menos 3 columnas numéricas (con >=10 filas válidas) para estimar una red.", en: "At least 3 numeric columns (>=10 valid rows) are required to estimate a network.", pt: "São necessárias pelo menos 3 colunas numéricas (>=10 linhas válidas) para estimar a rede.", fr: "Au moins 3 colonnes numériques (>=10 lignes valides) sont requises pour estimer le réseau.", de: "Mindestens 3 numerische Spalten (>=10 gültige Zeilen) sind für das Netzwerk erforderlich." })[lang];
+          render();
+        }
       } catch (err) {
         state.error = err.message || String(err);
         render();
@@ -752,7 +804,46 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
 
       const isCompact = typeof window !== "undefined" && window.innerWidth <= 1080;
       const cfgNetTitle = ({ es: "Configurar red y nodos", en: "Configure network & nodes", pt: "Configurar rede e nós", fr: "Configurer réseau et nœuds", de: "Netzwerk & Knoten einstellen" })[lang] || "Configurar red y nodos";
-      const cfgNetBrief = res ? `${res.summary.n_nodes || state.selectedCols.length} · ${state.estimator === "ebic_glasso" ? "EBICglasso" : "Partial"} ▾` : "EBICglasso ▾";
+      const cfgNetBrief = res ? `${res.summary.n_nodes || state.selectedVars.length} · ${state.estimator === "ebic_glasso" ? "EBICglasso" : "Partial"} ▾` : "EBICglasso ▾";
+      const advNetTitle = ({ es: "Ajustes avanzados (EBICglasso y γ)", en: "Advanced settings (EBICglasso & γ)", pt: "Configurações avançadas (EBICglasso e γ)", fr: "Paramètres avancés (EBICglasso et γ)", de: "Erweiterte Einstellungen (EBICglasso & γ)" })[lang] || "Advanced settings (EBICglasso & γ)";
+      const demoNetL = {
+        es: ["Estás viendo una red de ejemplo.", "Sube tu archivo Excel o SPSS (.sav) para estimar tu propia red.", "Subir mi archivo"],
+        en: ["You are viewing a sample network.", "Upload your Excel or SPSS (.sav) file to estimate your own network.", "Upload my file"],
+        pt: ["Você está vendo uma rede de exemplo.", "Envie seu Excel ou SPSS (.sav) para estimar sua própria rede.", "Enviar meu arquivo"],
+        fr: ["Vous consultez un réseau d'exemple.", "Importez votre Excel ou SPSS (.sav) pour estimer votre propre réseau.", "Importer mon fichier"],
+        de: ["Sie sehen ein Beispielnetzwerk.", "Laden Sie Ihre Excel- oder SPSS-Datei (.sav) für Ihr eigenes Netzwerk hoch.", "Meine Datei laden"]
+      }[lang] || ["You are viewing a sample network.", "Upload your Excel or SPSS (.sav) file to estimate your own network.", "Upload my file"];
+      const demoBannerHtml = state.isDemo
+        ? `<div class="wb-demo-pill" role="status"><div><strong>${esc(demoNetL[0])}</strong> ${esc(demoNetL[1])}</div><button type="button" id="netDemoUpBtn">${esc(demoNetL[2])}</button></div>`
+        : "";
+      let verdictNetHtml = "";
+      if (res && (topBr || topHub)) {
+        const vHead = topBr
+          ? ({
+              es: `Síntoma puente principal: "${topBr.label}" (conecta ${topBr.community} con otros dominios de la red).`,
+              en: `Primary bridge node: "${topBr.label}" (links ${topBr.community} with other domains in the network).`,
+              pt: `Sintoma ponte principal: "${topBr.label}" (conecta ${topBr.community} a outros domínios da rede).`,
+              fr: `Symptôme pont principal : « ${topBr.label} » (relie ${topBr.community} aux autres domaines du réseau).`,
+              de: `Zentraler Brückenknoten: "${topBr.label}" (verbindet ${topBr.community} mit anderen Domänen).`
+            }[lang])
+          : ({
+              es: `Nodo más central de la red: "${topHub.label}" (explica el ${(topHub.predictability_r2 * 100).toFixed(0)} % de su varianza).`,
+              en: `Most central node: "${topHub.label}" (predictability R² = ${(topHub.predictability_r2 * 100).toFixed(0)}%).`,
+              pt: `Nó mais central da rede: "${topHub.label}" (previsibilidade R² = ${(topHub.predictability_r2 * 100).toFixed(0)}%).`,
+              fr: `Nœud le plus central : « ${topHub.label} » (prédictibilité R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %).`,
+              de: `Zentralster Knoten: "${topHub.label}" (Vorhersagbarkeit R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %).`
+            }[lang]);
+        const vSub = topHub
+          ? ({
+              es: `Eje más influyente: ${topHub.label} (R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %) · Red con ${res.summary.n_edges} conexiones activas en N = ${res.summary.n_complete} casos.`,
+              en: `Most influential hub: ${topHub.label} (R² = ${(topHub.predictability_r2 * 100).toFixed(0)}%) · ${res.summary.n_edges} active edges across N = ${res.summary.n_complete} complete cases.`,
+              pt: `Eixo mais influente: ${topHub.label} (R² = ${(topHub.predictability_r2 * 100).toFixed(0)}%) · ${res.summary.n_edges} arestas ativas em N = ${res.summary.n_complete} casos.`,
+              fr: `Nœud le plus influent : ${topHub.label} (R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %) · ${res.summary.n_edges} liens actifs sur N = ${res.summary.n_complete} cas.`,
+              de: `Einflussreichster Hub: ${topHub.label} (R² = ${(topHub.predictability_r2 * 100).toFixed(0)} %) · ${res.summary.n_edges} aktive Kanten (N = ${res.summary.n_complete}).`
+            }[lang])
+          : "";
+        verdictNetHtml = `<div class="wb-verdict" role="status"><strong>${esc(vHead)}</strong><span>${esc(vSub)}</span></div>`;
+      }
       root.innerHTML = `
         <div class="st-net-shell">
           <aside class="st-net-side" aria-label="Configuración del análisis de red">
@@ -787,21 +878,26 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
                       <option value="pearson" ${state.corrMethod === "pearson" ? "selected" : ""}>${esc(T.corrPearson)}</option>
                     </select>
                   </div>
-                  <div class="st-net-field" style="margin-top:.55rem;">
-                    <label for="netEstSel">${esc(T.estLbl)}</label>
-                    <select id="netEstSel" class="st-net-sel">
-                      <option value="ebic_glasso" ${state.estimator === "ebic_glasso" ? "selected" : ""}>${esc(T.estEbic)}</option>
-                      <option value="partial_corr" ${state.estimator === "partial_corr" ? "selected" : ""}>${esc(T.estPartial)}</option>
-                    </select>
-                  </div>
-                  <div class="st-net-field" style="margin-top:.55rem;">
-                    <label for="netGammaSel">${esc(T.gammaLbl)}: <strong>${state.gamma.toFixed(2)}</strong></label>
-                    <select id="netGammaSel" class="st-net-sel">
-                      <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (más aristas / exploratorio)</option>
-                      <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (equilibrado)</option>
-                      <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (estándar conservador)</option>
-                    </select>
-                  </div>
+                  <details class="wb-adv-fold" id="netAdvFold" style="margin-top:.6rem;">
+                    <summary>${esc(advNetTitle)}</summary>
+                    <div class="wb-adv-fold-body">
+                      <div class="st-net-field">
+                        <label for="netEstSel">${esc(T.estLbl)}</label>
+                        <select id="netEstSel" class="st-net-sel">
+                          <option value="ebic_glasso" ${state.estimator === "ebic_glasso" ? "selected" : ""}>${esc(T.estEbic)}</option>
+                          <option value="partial_corr" ${state.estimator === "partial_corr" ? "selected" : ""}>${esc(T.estPartial)}</option>
+                        </select>
+                      </div>
+                      <div class="st-net-field" style="margin-top:.55rem;">
+                        <label for="netGammaSel">${esc(T.gammaLbl)}: <strong>${state.gamma.toFixed(2)}</strong></label>
+                        <select id="netGammaSel" class="st-net-sel">
+                          <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (más aristas / exploratorio)</option>
+                          <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (equilibrado)</option>
+                          <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (estándar conservador)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </details>
                 </div>
 
                 <div>
@@ -816,7 +912,9 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
           </aside>
 
           <div class="st-net-main">
+            ${demoBannerHtml}
             ${piiHtml}
+            ${verdictNetHtml}
             <div class="st-net-kpis">
               <div class="st-net-kpi is-bridge">
                 <span class="st-net-kpi-lbl">${esc(T.kpiBridge)}</span>
@@ -867,6 +965,9 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
     function bindEvents() {
       const fInp = document.getElementById("netFileInput");
       if (fInp) fInp.addEventListener("change", e => { if (e.target.files[0]) handleFileUpload(e.target.files[0]); });
+
+      const dUpBtn = document.getElementById("netDemoUpBtn");
+      if (dUpBtn) dUpBtn.addEventListener("click", () => { if (fInp) fInp.click(); });
 
       const dSel = document.getElementById("netDemoSel");
       if (dSel) dSel.addEventListener("change", e => loadDemo(e.target.value));
@@ -946,14 +1047,16 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         piiBtn.addEventListener("click", () => {
           const dropSet = new Set(state.piiFindings.map(f => f.column));
           state.rawColumns = state.rawColumns.filter(c => !dropSet.has(c));
-          state.selectedVars = state.selectedVars.filter(c => !dropSet.has(c));
+          state.selectedVars = state.selectedVars.filter(x => !dropSet.has(x));
           state.piiFindings = [];
           recompute();
         });
       }
     }
 
-    loadDemo("clinical_phq_gad_cbi");
+    if (!tryRestoreSessionFile()) {
+      loadDemo("clinical_phq_gad_cbi");
+    }
   }
 
   if (document.readyState === "loading") {

@@ -172,16 +172,17 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
   <style>#caApp{min-height:390px}@media(max-width:680px){#caApp{min-height:520px}}</style>
   <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v344" />
-  <script src="/shared/bivec-chrome.js?v=20261227v365" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v367" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v365" />
-  <script src="/shared/bivec-movil.js?v=20261229v365" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
+  <script src="/shared/bivec-movil.js?v=20261229v367" defer></script>
 </head>
-<body data-bvc-tool="1" data-serie="datos">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 
 <!-- BIVEC:HEADER:START -->
@@ -254,7 +255,10 @@
   </section>
 
   <!-- STATIC VERIFIABLE HTML FOR PEOPLE, SEARCH & AI -->
-  <article class="ca-seo">
+  <details class="wb-seo-fold">
+  <summary>Methodological guide, validation criteria & FAQ</summary>
+  <div class="wb-seo-fold-body">
+<article class="ca-seo">
     <h2>What this tool does in 3 simple steps</h2>
     <div class="ca-capsule">
       Drop your <code>.xlsx</code> or <code>.csv</code> export from <strong>Google Forms, Microsoft Forms, Excel, or Qualtrics</strong>: in seconds it turns text answers (like <em>"Strongly Agree"</em>) into <strong>real numbers</strong>, flags respondents who <strong>clicked randomly or picked the same column</strong>, and exports a clean file ready for Excel, SPSS, Jamovi, or R. Everything runs locally in your browser — <strong>zero bytes uploaded</strong>.
@@ -302,7 +306,7 @@
 
     <h2>Frequently asked questions</h2>
     <div class="ca-faq">
-      <details open>
+      <details>
         <summary>How do I convert Google Forms Likert scale text responses to numbers without writing IFS or VLOOKUP formulas?</summary>
         <p>Drop your Google Forms <code>.xlsx</code> or <code>.csv</code> file above. Manual Find-and-Replace frequently corrupts partial matches (e.g., replacing "Agree" breaks "Strongly Agree"), and SPSS Automatic Recode sorts labels alphabetically, inverting your scale. BIVEC maps standard 4, 5, 6, and 7-point scales in exact ordinal order, recovers minor typos safely under strict polarity verification, and writes native numeric cells ready for SPSS, Jamovi, JASP, and R.</p>
       </details>
@@ -352,6 +356,8 @@
       </a>
     </div>
   </article>
+  </div>
+</details>
 </main>
 
 <!-- BIVEC:FOOTER:START -->
@@ -396,6 +402,6 @@
 <!-- BIVEC:FOOTER:END -->
 
 <script src="/shared/bivec-pii-guard.js?v=20261227v294"></script>
-<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=20261227v300"></script>
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=20261227v367"></script>
 </body>
 </html>

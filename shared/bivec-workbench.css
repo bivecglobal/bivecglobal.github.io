@@ -1,0 +1,908 @@
+/* ==========================================================================
+   BIVEC Open Lab — Calm Workbench Design System (v367)
+   Unified visual craft for all 35 tools (8 Studio + 1 Cleaner + 26 Calcs)
+   Principles: Linear / Jamovi / Apple HIG calm hierarchy, <=20 words above
+   workspace, 3-tier buttons, verdict-first results, zero WhatsApp nags.
+   ========================================================================== */
+
+body[data-bvc-workbench="1"] {
+  --wb-bg: #F8FAFC;
+  --wb-surface: #FFFFFF;
+  --wb-subtle: #F1F5F9;
+  --wb-line: #E2E8F0;
+  --wb-line-strong: #CBD5E1;
+  --wb-ink: #0F172A;
+  --wb-muted: #475569;
+  --wb-subtle-ink: #64748B;
+  --wb-brand: #142B47;
+  --wb-brand-hover: #0F223A;
+  --wb-ok: #0F766E;
+  --wb-ok-bg: #F0FDFA;
+  --wb-ok-line: #99F6E4;
+  --wb-warn: #92400E;
+  --wb-warn-bg: #FFFBEB;
+  --wb-warn-line: #FDE68A;
+  --wb-r-sm: 6px;
+  --wb-r-md: 8px;
+  --wb-r-lg: 12px;
+  background: var(--wb-bg) !important;
+  color: var(--wb-ink);
+}
+
+/* 1. Kill marketing blog gradient & SVG watermark on functional workbenches */
+body[data-bvc-workbench="1"]::before,
+body[data-bvc-workbench="1"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 2. Unified container alignment */
+body[data-bvc-workbench="1"] > main {
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 18px 20px 64px !important;
+  box-sizing: border-box;
+}
+
+/* 3. Calm compact tool header (<= 20 words above workspace) */
+body[data-bvc-workbench="1"] main .bvc-crumb,
+body[data-bvc-workbench="1"] main .crumb {
+  margin: 0 0 6px !important;
+  font-size: 12.5px !important;
+  color: var(--wb-subtle-ink) !important;
+}
+body[data-bvc-workbench="1"] main .eyebrow {
+  display: none !important;
+}
+body[data-bvc-workbench="1"] main h1,
+body[data-bvc-workbench="1"].bvc-studio-body main .bvc-st-h1 {
+  font-size: clamp(1.32rem, 1.05rem + 0.8vw, 1.62rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+  color: var(--wb-ink) !important;
+  margin: 0 0 6px !important;
+  max-width: none !important;
+  text-wrap: balance;
+}
+body[data-bvc-workbench="1"] main .bvc-simple {
+  font-size: 0.94rem !important;
+  line-height: 1.45 !important;
+  font-weight: 450 !important;
+  color: var(--wb-muted) !important;
+  margin: 0 0 16px !important;
+  max-width: 72ch !important;
+}
+/* Hide redundant prose stacked right after .bvc-simple (full SEO stays inside guide accordion) */
+body[data-bvc-workbench="1"] main .bvc-simple + .lead,
+body[data-bvc-workbench="1"] main .bvc-simple + .bvc-st-lead,
+body[data-bvc-workbench="1"] main .bvc-simple + .ca-lead,
+body[data-bvc-workbench="1"] main .when-box,
+body[data-bvc-workbench="1"] main .bvc-when-box,
+body[data-bvc-workbench="1"] main .one-liner,
+body[data-bvc-workbench="1"] main .bvc-mob-pc-tip,
+body[data-bvc-workbench="1"] main #bvcMobPcTip,
+body[data-bvc-workbench="1"] main .ca-mob-bridge {
+  display: none !important;
+}
+
+/* 4. Elevated crisp workbench panels (Calculators, Studio & Cleaner) */
+body[data-bvc-workbench="1"] main .grid-2 {
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+  gap: 18px !important;
+  align-items: start;
+}
+body[data-bvc-workbench="1"] main .card,
+body[data-bvc-workbench="1"] main .bvc-st-panel,
+body[data-bvc-workbench="1"] main .st-net-card,
+body[data-bvc-workbench="1"] main .st-net-side,
+body[data-bvc-workbench="1"] main .ca-drop {
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: var(--wb-r-lg) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+body[data-bvc-workbench="1"] main .ca-lock {
+  border-radius: 10px !important;
+  padding: 9px 12px !important;
+  line-height: 1.45 !important;
+}
+body[data-bvc-workbench="1"] main .card {
+  padding: 20px !important;
+}
+body[data-bvc-workbench="1"] main .card > h2 {
+  font-size: 0.96rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em;
+  color: var(--wb-ink);
+  margin: 0 0 12px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--wb-subtle);
+}
+body[data-bvc-workbench="1"] main .mini-guide {
+  background: var(--wb-bg) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: var(--wb-r-md) !important;
+  padding: 8px 11px !important;
+  font-size: 0.8rem !important;
+  line-height: 1.45 !important;
+  color: var(--wb-muted) !important;
+  margin: 0 0 10px !important;
+}
+body[data-bvc-workbench="1"] main textarea,
+body[data-bvc-workbench="1"] main input[type="number"],
+body[data-bvc-workbench="1"] main input[type="text"],
+body[data-bvc-workbench="1"] main select {
+  border-radius: var(--wb-r-md) !important;
+  border: 1px solid var(--wb-line-strong) !important;
+  background: var(--wb-surface);
+  color: var(--wb-ink);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+body[data-bvc-workbench="1"] main textarea:focus,
+body[data-bvc-workbench="1"] main input:focus,
+body[data-bvc-workbench="1"] main select:focus {
+  outline: none;
+  border-color: var(--wb-brand) !important;
+  box-shadow: 0 0 0 3px rgba(20, 43, 71, 0.1) !important;
+}
+
+/* 5. Strict 3-tier button hierarchy (consistent 8px radius, ONE primary navy) */
+body[data-bvc-workbench="1"] main .btn,
+body[data-bvc-workbench="1"] main .st-btn,
+body[data-bvc-workbench="1"] main .ca-btn,
+body[data-bvc-workbench="1"] main .ca-drop-cta,
+body[data-bvc-workbench="1"] main .st-net-run,
+body[data-bvc-workbench="1"] main .st-net-btn-sm,
+body[data-bvc-workbench="1"] main .bvc-st-btn {
+  border-radius: var(--wb-r-md) !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+  min-height: 38px;
+  letter-spacing: -0.005em;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+body[data-bvc-workbench="1"] main .btn:not(.btn-soft):not(.btn-outline):not(.btn-ghost),
+body[data-bvc-workbench="1"] main .st-btn-primary,
+body[data-bvc-workbench="1"] main .ca-drop-cta,
+body[data-bvc-workbench="1"] main .st-net-run,
+body[data-bvc-workbench="1"] main .bvc-st-btn.primary {
+  background: var(--wb-brand) !important;
+  border: 1px solid var(--wb-brand) !important;
+  color: #FFFFFF !important;
+}
+body[data-bvc-workbench="1"] main .btn:not(.btn-soft):not(.btn-outline):not(.btn-ghost):hover,
+body[data-bvc-workbench="1"] main .st-btn-primary:hover,
+body[data-bvc-workbench="1"] main .ca-drop-cta:hover,
+body[data-bvc-workbench="1"] main .st-net-run:hover {
+  background: var(--wb-brand-hover) !important;
+}
+body[data-bvc-workbench="1"] main .btn-soft,
+body[data-bvc-workbench="1"] main .btn-outline,
+body[data-bvc-workbench="1"] main .st-btn:not(.st-btn-primary):not(.st-btn-pro):not(.st-btn-ok),
+body[data-bvc-workbench="1"] main .ca-btn-soft,
+body[data-bvc-workbench="1"] main .st-net-btn-sm:not(.primary) {
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line-strong) !important;
+  color: var(--wb-ink) !important;
+}
+body[data-bvc-workbench="1"] main .btn-soft:hover,
+body[data-bvc-workbench="1"] main .btn-outline:hover,
+body[data-bvc-workbench="1"] main .st-btn:not(.st-btn-primary):not(.st-btn-pro):not(.st-btn-ok):hover,
+body[data-bvc-workbench="1"] main .ca-btn-soft:hover {
+  background: var(--wb-bg) !important;
+  border-color: #94A3B8 !important;
+}
+/* Honest Pro upgrade button (teal accent, NEVER disguising paywall as sole green CTA) */
+body[data-bvc-workbench="1"] main .st-btn-pro,
+body[data-bvc-workbench="1"] main #stDlZipPro {
+  background: var(--wb-ok-bg) !important;
+  border: 1px solid var(--wb-ok-line) !important;
+  color: var(--wb-ok) !important;
+}
+body[data-bvc-workbench="1"] main .st-btn-pro:hover,
+body[data-bvc-workbench="1"] main #stDlZipPro:hover {
+  background: #CCFBF1 !important;
+  border-color: #5EEAD4 !important;
+}
+/* Calm secondary export buttons in ML (kill purple #7C3AED & black #0F172A circus) */
+body[data-bvc-workbench="1"] main #mlDlJson,
+body[data-bvc-workbench="1"] main #mlDlDocx,
+body[data-bvc-workbench="1"] main #mlDlZip {
+  border-radius: var(--wb-r-md) !important;
+  font-weight: 600 !important;
+}
+body[data-bvc-workbench="1"] main #mlDlDocx {
+  background: var(--wb-brand) !important;
+  border: 1px solid var(--wb-brand) !important;
+  color: #FFFFFF !important;
+}
+body[data-bvc-workbench="1"] main #mlDlJson {
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line-strong) !important;
+  color: var(--wb-ink) !important;
+}
+body[data-bvc-workbench="1"] main #mlDlZip {
+  background: var(--wb-ok-bg) !important;
+  border: 1px solid var(--wb-ok-line) !important;
+  color: var(--wb-ok) !important;
+}
+
+/* 6. Verdict-First Result Ordering across ALL 26 Calculators (Zero engine rewrite) */
+body[data-bvc-workbench="1"] main #resWrap:not([style*="display:none"]):not([style*="display: none"]),
+body[data-bvc-workbench="1"] main #outWrap:not([style*="display:none"]):not([style*="display: none"]),
+body[data-bvc-workbench="1"] main #resBox:not([style*="display:none"]):not([style*="display: none"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px;
+}
+body[data-bvc-workbench="1"] main #resWrap > *,
+body[data-bvc-workbench="1"] main #outWrap > *,
+body[data-bvc-workbench="1"] main #resBox > * {
+  order: 5;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+body[data-bvc-workbench="1"] main #resWrap > .verdict,
+body[data-bvc-workbench="1"] main #resWrap > .rel-verdict,
+body[data-bvc-workbench="1"] main #resWrap > [id*="Verdict"],
+body[data-bvc-workbench="1"] main #resWrap > [id*="verdict"],
+body[data-bvc-workbench="1"] main #outWrap > .verdict,
+body[data-bvc-workbench="1"] main #outWrap > [id*="verdict"] {
+  order: -10 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.48 !important;
+  border-left: 3px solid var(--wb-ok) !important;
+}
+body[data-bvc-workbench="1"] main #resWrap > .alert-inv,
+body[data-bvc-workbench="1"] main #resWrap > .id-note,
+body[data-bvc-workbench="1"] main #resWrap > [role="alert"] {
+  order: -5 !important;
+}
+body[data-bvc-workbench="1"] main #resWrap > .kpi-grid,
+body[data-bvc-workbench="1"] main #outWrap > .kpi-grid {
+  order: 0 !important;
+}
+body[data-bvc-workbench="1"] main .kpi {
+  background: var(--wb-bg) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+}
+body[data-bvc-workbench="1"] main .kpi strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 7. Studio Unified Calm Shell (Core 1–6 + ML #7 + Networks #8) */
+body[data-bvc-workbench="1"] main .bvc-st-top {
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body[data-bvc-workbench="1"] main .bvc-st-trust {
+  font-size: 12px !important;
+  color: var(--wb-subtle-ink) !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+/* Compact single-row calm Studio module switcher */
+body[data-bvc-workbench="1"] main .st-mod-nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  gap: 4px !important;
+  padding: 4px !important;
+  margin: 0 0 12px !important;
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: 10px !important;
+}
+body[data-bvc-workbench="1"] main .st-mod-nav::-webkit-scrollbar { display: none; }
+body[data-bvc-workbench="1"] main .st-mod-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  padding: 6px 11px !important;
+  border-radius: 7px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--wb-muted) !important;
+  text-decoration: none !important;
+}
+body[data-bvc-workbench="1"] main .st-mod-link:hover {
+  background: var(--wb-subtle) !important;
+  color: var(--wb-ink) !important;
+}
+body[data-bvc-workbench="1"] main .st-mod-link.active {
+  background: var(--wb-brand) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+body[data-bvc-workbench="1"] main .bvc-st-hero {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
+/* Clean Studio toolbar & cap noise */
+body[data-bvc-workbench="1"] main .bvc-st-bar {
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+/* Demo honesty banner */
+.wb-demo-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+  border-radius: 9px;
+  background: var(--wb-warn-bg);
+  border: 1px solid var(--wb-warn-line);
+  color: var(--wb-warn);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.wb-demo-pill strong { font-weight: 650; }
+.wb-demo-pill button {
+  background: var(--wb-brand);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font: 600 0.78rem/1.2 inherit;
+  cursor: pointer;
+}
+/* Plain-Spanish Layer-1 Verdict box for Studio ML & Networks */
+.wb-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  background: var(--wb-ok-bg);
+  border: 1px solid var(--wb-ok-line);
+  border-left: 3px solid var(--wb-ok);
+  color: var(--wb-ink);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.wb-verdict strong { color: #0F5132; font-size: 0.92rem; }
+.wb-verdict span { color: var(--wb-muted); font-size: 0.83rem; }
+/* Unified Studio sidebar & Linear underline tabs */
+body[data-bvc-workbench="1"] main .st-grid,
+body[data-bvc-workbench="1"] main .st-net-shell {
+  grid-template-columns: 272px minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+body[data-bvc-workbench="1"] main .st-tabs,
+body[data-bvc-workbench="1"] main .ml-tabs,
+body[data-bvc-workbench="1"] main .st-net-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--wb-line) !important;
+  padding: 0 0 0 0 !important;
+  margin: 0 0 12px !important;
+  background: transparent !important;
+}
+body[data-bvc-workbench="1"] main .st-tab,
+body[data-bvc-workbench="1"] main .ml-tab,
+body[data-bvc-workbench="1"] main .st-net-tab {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--wb-muted) !important;
+  margin-bottom: -1px;
+}
+body[data-bvc-workbench="1"] main .st-tab.active,
+body[data-bvc-workbench="1"] main .ml-tab.active,
+body[data-bvc-workbench="1"] main .st-net-tab.active {
+  color: var(--wb-brand) !important;
+  border-bottom-color: var(--wb-brand) !important;
+  font-weight: 650 !important;
+}
+/* Collapsed PhD / Advanced drawer in ML & Studio */
+.wb-adv-fold {
+  border: 1px solid var(--wb-line);
+  border-radius: 10px;
+  background: var(--wb-bg);
+  margin: 10px 0;
+  overflow: hidden;
+}
+.wb-adv-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 13px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--wb-brand);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wb-adv-fold > summary::-webkit-details-marker { display: none; }
+.wb-adv-fold > summary::after {
+  content: "▾";
+  font-size: 0.85rem;
+  color: var(--wb-subtle-ink);
+  transition: transform 0.15s ease;
+}
+.wb-adv-fold[open] > summary::after { transform: rotate(180deg); }
+.wb-adv-fold-body {
+  padding: 12px 13px 14px;
+  border-top: 1px solid var(--wb-line);
+  background: var(--wb-surface);
+}
+/* Kill ML SVG mobile overflow (500px forced min-width) */
+body[data-bvc-workbench="1"] main .ml-svg-card svg {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+/* Hide noisy #stSmartGuide multi-button jump strip inside banners */
+body[data-bvc-workbench="1"] main #stSmartGuide {
+  display: none !important;
+}
+/* Clean single-line bottom next-step & folded guide */
+body[data-bvc-workbench="1"] main .bvc-info-fold,
+body[data-bvc-workbench="1"] main .st-guide-fold,
+body[data-bvc-workbench="1"] main .wb-seo-fold {
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: 12px !important;
+  margin-top: 18px !important;
+  overflow: hidden;
+}
+body[data-bvc-workbench="1"] main .wb-seo-fold > summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--wb-ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body[data-bvc-workbench="1"] main .wb-seo-fold > summary::-webkit-details-marker { display: none; }
+body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abrir guía ▾"; font-size: 0.78rem; color: var(--wb-subtle-ink); font-weight: 600; }
+body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Ocultar ▴"; }
+html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Open guide ▾"; }
+html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Hide ▴"; }
+html[lang^="pt"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abrir guia ▾"; }
+html[lang^="pt"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Ocultar ▴"; }
+body[data-bvc-workbench="1"] main .wb-seo-fold-body { padding: 0 16px 16px; border-top: 1px solid var(--wb-line); }
+body[data-bvc-workbench="1"] main .wb-next-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 18px 0 6px !important;
+  padding: 12px 16px !important;
+  background: var(--wb-surface) !important;
+  border: 1px solid var(--wb-line) !important;
+  border-radius: 12px !important;
+  font-size: 0.84rem;
+  color: var(--wb-muted);
+  line-height: 1.45;
+}
+body[data-bvc-workbench="1"] main .wb-next-strip strong { color: var(--wb-ink); font-weight: 650; }
+body[data-bvc-workbench="1"] main .wb-next-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body[data-bvc-workbench="1"] main .wb-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--wb-line-strong);
+  background: var(--wb-bg);
+  color: var(--wb-brand) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+body[data-bvc-workbench="1"] main .wb-next-link:hover {
+  background: var(--wb-surface);
+  border-color: var(--wb-brand);
+}
+body[data-bvc-workbench="1"] main .wb-next-link.is-studio {
+  background: var(--wb-ok-bg);
+  border-color: var(--wb-ok-line);
+  color: var(--wb-ok) !important;
+}
+.wb-si-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.wb-si-presets-lbl {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--wb-muted);
+  margin-right: 2px;
+}
+.wb-si-preset-btn {
+  border: 1px solid var(--wb-line-strong);
+  background: var(--wb-surface);
+  color: var(--wb-ink);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font: 600 0.77rem/1.2 inherit;
+  cursor: pointer;
+  min-height: 32px;
+}
+.wb-si-preset-btn:hover,
+.wb-si-preset-btn.is-active {
+  background: var(--wb-brand);
+  border-color: var(--wb-brand);
+  color: #FFFFFF;
+}
+
+/* 8. Smart Guided Input Adapter (shared/bivec-smart-input.js) */
+.wb-si-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.wb-si-tabs {
+  display: inline-flex;
+  background: var(--wb-subtle);
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+}
+.wb-si-tab {
+  border: 0;
+  background: transparent;
+  color: var(--wb-muted);
+  font: 600 0.78rem/1.2 inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 30px;
+}
+.wb-si-tab[aria-pressed="true"] {
+  background: var(--wb-surface);
+  color: var(--wb-brand);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.wb-si-drop {
+  border: 1.5px dashed var(--wb-line-strong);
+  border-radius: 10px;
+  background: var(--wb-bg);
+  padding: 16px 14px;
+  text-align: center;
+  margin-bottom: 10px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.wb-si-drop.is-over {
+  border-color: var(--wb-ok);
+  background: var(--wb-ok-bg);
+}
+.wb-si-drop p {
+  margin: 0 0 10px;
+  font-size: 0.83rem;
+  color: var(--wb-muted);
+}
+.wb-si-drop-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.wb-si-colpick {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--wb-surface);
+  border: 1px solid var(--wb-line);
+  text-align: left;
+  font-size: 0.81rem;
+}
+.wb-si-colchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.wb-si-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--wb-line-strong);
+  background: var(--wb-bg);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.wb-si-chip input { margin: 0; }
+.wb-si-rescue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  margin: 0 0 10px;
+  border-radius: 9px;
+  background: var(--wb-warn-bg);
+  border: 1px solid var(--wb-warn-line);
+  color: var(--wb-warn);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.wb-si-rescue button {
+  background: var(--wb-brand);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: 600 0.77rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wb-si-grid-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--wb-line);
+  border-radius: 9px;
+  background: var(--wb-surface);
+  margin-bottom: 10px;
+}
+.wb-si-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.wb-si-grid th, .wb-si-grid td {
+  border-bottom: 1px solid var(--wb-line);
+  border-right: 1px solid var(--wb-line);
+  padding: 4px;
+}
+.wb-si-grid th {
+  background: var(--wb-bg);
+  font-weight: 600;
+  color: var(--wb-muted);
+  text-align: left;
+  padding: 6px 8px;
+}
+.wb-si-grid input {
+  width: 100%;
+  min-width: 56px;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 6px !important;
+  font: 500 15px/1.2 inherit;
+  color: var(--wb-ink);
+}
+.wb-si-grid-foot {
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+  background: var(--wb-bg);
+}
+.wb-chi-quick {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--wb-bg);
+  border: 1px solid var(--wb-line);
+}
+.wb-chi-quick h3 {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--wb-ink);
+}
+.wb-chi-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+.wb-chi-2x2 input {
+  width: 100%;
+  padding: 7px 8px;
+  min-height: 38px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 9. Mobile Craft <= 960px & <= 680px (Fix specificity, button stretch, step clip & scroll) */
+@media (min-width: 961px) {
+  body[data-bvc-workbench="1"] main details.st-ctrl-wrap[open] > summary.st-ctrl-sum .st-ctrl-brief {
+    display: none !important;
+  }
+}
+/* Unify Studio Networks Pro zip button with Table 1 teal accent */
+body[data-bvc-workbench="1"] main .st-net-act-row button[data-exp="zip"] {
+  background: var(--wb-ok-bg) !important;
+  border: 1px solid var(--wb-ok-line) !important;
+  color: var(--wb-ok) !important;
+}
+body[data-bvc-workbench="1"] main .st-net-act-row button[data-exp="zip"]:hover {
+  background: #CCFBF1 !important;
+  border-color: #5EEAD4 !important;
+}
+body[data-bvc-workbench="1"] main .st-net-act-row button[data-exp="png"] {
+  background: var(--wb-brand) !important;
+  border: 1px solid var(--wb-brand) !important;
+  color: #FFFFFF !important;
+}
+/* Smooth horizontal scroll on wide ML / Studio tables */
+body[data-bvc-workbench="1"] main .ml-tbl-wrap,
+body[data-bvc-workbench="1"] main .st-tbl-wrap,
+body[data-bvc-workbench="1"] main .st-net-tbl-wrap {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  body[data-bvc-workbench="1"] main .grid-2,
+  body[data-bvc-workbench="1"] main .st-grid,
+  body[data-bvc-workbench="1"] main .st-net-shell {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Kill double "Menú" trigger when bottom dock is active */
+  html.bvm-con body[data-bvc-workbench="1"] #mobMenuBtn {
+    display: none !important;
+  }
+  body[data-bvc-workbench="1"] > main {
+    padding: 10px 14px 86px !important;
+  }
+  /* Cleaner 3-step bar wraps cleanly on 390px without clipping step 3 */
+  body[data-bvc-workbench="1"] main .ca-steps {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  body[data-bvc-workbench="1"] main .ca-step {
+    font-size: 0.74rem !important;
+    padding: 5px 8px !important;
+    white-space: normal !important;
+    flex: 1 1 auto !important;
+    text-align: center;
+  }
+  body[data-bvc-workbench="1"] main h1,
+  body[data-bvc-workbench="1"].bvc-studio-body main .bvc-st-h1 {
+    font-size: 1.24rem !important;
+    line-height: 1.22 !important;
+    margin: 0 0 5px !important;
+  }
+  body[data-bvc-workbench="1"] main .bvc-simple {
+    font-size: 0.88rem !important;
+    margin: 0 0 12px !important;
+  }
+  body[data-bvc-workbench="1"] main .card {
+    padding: 15px !important;
+    border: 1px solid var(--wb-line) !important;
+    background: var(--wb-surface) !important;
+    border-radius: 12px !important;
+  }
+  /* Fix 2+1 orphan giant "Limpiar" button bug & ensure equal height stretch */
+  body[data-bvc-workbench="1"] main .btn-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  body[data-bvc-workbench="1"] main .btn-row > :first-child {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-bvc-workbench="1"] main .btn-row > .btn,
+  body[data-bvc-workbench="1"] main .btn-row > button,
+  body[data-bvc-workbench="1"] main .btn-row > a.btn {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex: none !important;
+  }
+  body[data-bvc-workbench="1"] main .btn-row > .st-msg,
+  body[data-bvc-workbench="1"] main .btn-row > span[role="status"] {
+    grid-column: 1 / -1 !important;
+  }
+  /* Protect Studio Descarga gratis dropdown from bivec-movil.css details[class*=st-] stripping */
+  html.bvm-js body[data-bvc-workbench="1"] main details.st-dl-dd {
+    border: 0 !important;
+    border-bottom: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  html.bvm-js body[data-bvc-workbench="1"] main details.st-ctrl-wrap {
+    border: 1px solid var(--wb-line) !important;
+    border-radius: 10px !important;
+    background: var(--wb-surface) !important;
+    padding: 10px 12px !important;
+  }
+  body[data-bvc-workbench="1"] main .st-export-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  body[data-bvc-workbench="1"] main .st-export-actions > :first-child {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-bvc-workbench="1"] main .st-export-actions .st-btn,
+  body[data-bvc-workbench="1"] main .st-export-actions details,
+  body[data-bvc-workbench="1"] main .st-export-actions summary {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+  }
+  /* Protect Studio Networks export bar from 8-button crush */
+  body[data-bvc-workbench="1"] main .st-net-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  body[data-bvc-workbench="1"] main .st-net-act-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+}
+
+/* 10. Dark Theme Parity */
+html[data-theme="dark"] body[data-bvc-workbench="1"] {
+  --wb-bg: #0B1220;
+  --wb-surface: #111B2E;
+  --wb-subtle: #1A263D;
+  --wb-line: #23334F;
+  --wb-line-strong: #33486B;
+  --wb-ink: #F1F5F9;
+  --wb-muted: #CBD5E1;
+  --wb-subtle-ink: #94A3B8;
+  --wb-brand: #2563EB;
+  --wb-brand-hover: #1D4ED8;
+  --wb-ok: #2DD4BF;
+  --wb-ok-bg: rgba(15, 118, 110, 0.18);
+  --wb-ok-line: rgba(45, 212, 191, 0.35);
+  --wb-warn: #FCD34D;
+  --wb-warn-bg: rgba(180, 83, 9, 0.22);
+  --wb-warn-line: rgba(251, 191, 36, 0.35);
+}
+html[data-theme="dark"] body[data-bvc-workbench="1"] .wb-verdict strong {
+  color: #5EEAD4;
+}

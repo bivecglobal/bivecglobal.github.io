@@ -424,9 +424,22 @@
         const raw = sessionStorage.getItem("bivec:studio_user_file");
         if (!raw) return false;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.columns || !parsed.rows || !parsed.rows.length) return false;
-        const ds = global.BivecStudioIO.buildDatasetObject(parsed.columns, parsed.rows, parsed.meta || {});
-        this.applyDataset(ds, parsed.fileName || this.tr("Base_Usuario", "User_Dataset", "Base_Usuario", "Base_Utilisateur", "Benutzerdaten"));
+        if (!parsed || !Array.isArray(parsed.columns) || !parsed.columns.length) return false;
+        let rows = null;
+        if (Array.isArray(parsed.grid) && parsed.grid.length) {
+          const cols = parsed.columns;
+          rows = parsed.grid.map(arr => {
+            const obj = {};
+            for (let i = 0; i < cols.length; i++) obj[cols[i]] = arr[i] == null ? "" : arr[i];
+            return obj;
+          });
+        } else if (Array.isArray(parsed.rows) && parsed.rows.length) {
+          rows = parsed.rows;
+        }
+        if (!rows || !rows.length) return false;
+        const ds = global.BivecStudioIO.buildDatasetObject(parsed.columns, rows, parsed.meta || {});
+        const fname = (parsed.meta && parsed.meta.fileName) || parsed.fileName || this.tr("Base_Usuario", "User_Dataset", "Base_Usuario", "Base_Utilisateur", "Benutzerdaten");
+        this.applyDataset(ds, fname, false);
         return true;
       } catch {
         return false;
@@ -457,10 +470,12 @@
           this.showError(this.tr("El archivo no contiene filas válidas.", "The file contains no valid rows.", "O arquivo não contém linhas válidas.", "Le fichier ne contient aucune ligne valide.", "Die Datei enthält keine gültigen Zeilen."));
           return;
         }
-        this.applyDataset(ds, file.name);
-        // Save for cross-module persistence if <= 4.2MB
+        this.applyDataset(ds, file.name, false);
+        // Save in unified compact grid schema so ALL Studio modules (Core 1-6, ML #7, Networks #8) restore it seamlessly
         try {
-          const payload = JSON.stringify({ fileName: file.name, columns: ds.columns, rows: ds.rows.slice(0, 3000), meta: { sheetName: ds.meta && ds.meta.sheetName } });
+          const cols = ds.columns || [];
+          const grid = ds.rows.slice(0, 3000).map(r => cols.map(c => (r[c] == null ? "" : r[c])));
+          const payload = JSON.stringify({ fileName: file.name, columns: cols, grid, meta: { fileName: file.name, sheetName: ds.meta && ds.meta.sheetName } });
           if (payload.length <= 4200000) sessionStorage.setItem("bivec:studio_user_file", payload);
           else sessionStorage.removeItem("bivec:studio_user_file");
         } catch {}
@@ -479,10 +494,29 @@
       this.predictorCols = sug.predictors || [];
       this.selectedTextCol = sug.textCol || "";
       this.lastNlpRes = null;
+      this.renderDemoBanner();
       this.renderSheetBar();
       this.renderPiiBanner();
       this.renderControls();
       this.runTraining();
+    }
+
+    renderDemoBanner() {
+      const box = this.root.querySelector("#mlDemoBanner");
+      if (!box) return;
+      if (!this.isDemoDataset) {
+        box.innerHTML = "";
+        return;
+      }
+      const head = this.tr("Estás viendo un ejemplo de prueba.", "You are viewing a sample dataset.", "Você está vendo um exemplo de teste.", "Vous consultez un exemple de démonstration.", "Sie sehen einen Beispieldatensatz.");
+      const sub = this.tr("Sube tu propio Excel o SPSS (.sav) para entrenar modelos con tus datos reales.", "Upload your own Excel or SPSS (.sav) file to train models on your real data.", "Envie seu Excel ou SPSS (.sav) para treinar modelos com seus dados reais.", "Importez votre Excel ou SPSS (.sav) pour entraîner vos modèles.", "Laden Sie Ihre eigene Excel- oder SPSS-Datei (.sav) für echte Analysen hoch.");
+      const btnLbl = this.tr("Subir mi archivo", "Upload my file", "Enviar meu arquivo", "Importer mon fichier", "Meine Datei laden");
+      box.innerHTML = `<div class="wb-demo-pill" role="status"><div><strong>${esc(head)}</strong> ${esc(sub)}</div><button type="button" id="mlDemoUpBtn">${esc(btnLbl)}</button></div>`;
+      const btn = box.querySelector("#mlDemoUpBtn");
+      if (btn) btn.addEventListener("click", () => {
+        const fi = this.root.querySelector("#mlFileIn");
+        if (fi) fi.click();
+      });
     }
 
     renderPiiBanner() {
@@ -554,6 +588,7 @@
       const isCompact = typeof window !== "undefined" && window.innerWidth <= 960;
       const cfgLbl = this.tr("Configurar modelo y variables", "Configure model & variables", "Configurar modelo e variáveis", "Configurer modèle et variables", "Modell & Variablen konfigurieren");
       const cfgBrief = this.tr("AutoML + Red Neuronal", "AutoML + Neural Net", "AutoML + Rede Neural", "AutoML + Réseau Neuronal", "AutoML + Neuronales Netz");
+      const advLbl = this.tr("Ajustes avanzados (arquitectura neuronal, capas y k-Fold)", "Advanced settings (neural architecture, layers & k-Fold)", "Configurações avançadas (arquitetura neural, camadas e k-Fold)", "Paramètres avancés (architecture neuronale, couches et k-Fold)", "Erweiterte Einstellungen (Architektur, Schichten & k-Fold)");
       this.root.innerHTML = `
         <div class="bvc-st-panel" style="margin-bottom:12px;">
           <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:0;">
@@ -573,20 +608,16 @@
           <div id="mlPiiWrap" style="margin-top:8px;"></div>
         </div>
 
+        <div id="mlDemoBanner"></div>
+
         <div class="bvc-st-panel st-panel-ctrl" style="margin-bottom:12px;">
           <details id="mlCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
             <summary class="st-ctrl-sum">
               <span>${esc(cfgLbl)}</span>
               <span class="st-ctrl-brief">${esc(cfgBrief)} ▾</span>
             </summary>
-            <div class="ml-level-strip" id="mlLevelStrip">
-              <button type="button" class="ml-level-btn" data-lvl="1"><strong>${esc(t.level1Title)}</strong><span>${esc(t.level1Sub)}</span></button>
-              <button type="button" class="ml-level-btn active" data-lvl="2"><strong>${esc(t.level2Title)}</strong><span>${esc(t.level2Sub)}</span></button>
-              <button type="button" class="ml-level-btn" data-lvl="3"><strong>${esc(t.level3Title)}</strong><span>${esc(t.level3Sub)}</span></button>
-              <button type="button" class="ml-level-btn" data-lvl="4"><strong>${esc(t.level4Title)}</strong><span>${esc(t.level4Sub)}</span></button>
-            </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">
               <div>
                 <div class="st-field">
                   <label for="mlTargetSel">${esc(t.targetLbl)}</label>
@@ -605,37 +636,48 @@
               </div>
 
               <div>
-                <div class="st-field">
-                  <label>${esc(t.nnBuilderTitle)}</label>
-                  <div id="mlLayerBuilder" class="ml-layer-builder"></div>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
-                  <div class="st-field">
-                    <label for="mlActSel">${esc(t.actLbl)}</label>
-                    <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
-                      <option value="relu">ReLU</option>
-                      <option value="gelu">GELU (Transformer)</option>
-                      <option value="leaky_relu">LeakyReLU</option>
-                      <option value="tanh">Tanh</option>
-                      <option value="sigmoid">Sigmoid</option>
-                    </select>
+                <details class="wb-adv-fold" id="mlAdvFold">
+                  <summary>${esc(advLbl)}</summary>
+                  <div class="wb-adv-fold-body">
+                    <div class="ml-level-strip" id="mlLevelStrip" style="margin-top:0;">
+                      <button type="button" class="ml-level-btn" data-lvl="1"><strong>${esc(t.level1Title)}</strong><span>${esc(t.level1Sub)}</span></button>
+                      <button type="button" class="ml-level-btn active" data-lvl="2"><strong>${esc(t.level2Title)}</strong><span>${esc(t.level2Sub)}</span></button>
+                      <button type="button" class="ml-level-btn" data-lvl="3"><strong>${esc(t.level3Title)}</strong><span>${esc(t.level3Sub)}</span></button>
+                      <button type="button" class="ml-level-btn" data-lvl="4"><strong>${esc(t.level4Title)}</strong><span>${esc(t.level4Sub)}</span></button>
+                    </div>
+                    <div class="st-field" style="margin-top:10px;">
+                      <label>${esc(t.nnBuilderTitle)}</label>
+                      <div id="mlLayerBuilder" class="ml-layer-builder"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
+                      <div class="st-field">
+                        <label for="mlActSel">${esc(t.actLbl)}</label>
+                        <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                          <option value="relu">ReLU</option>
+                          <option value="gelu">GELU (Transformer)</option>
+                          <option value="leaky_relu">LeakyReLU</option>
+                          <option value="tanh">Tanh</option>
+                          <option value="sigmoid">Sigmoid</option>
+                        </select>
+                      </div>
+                      <div class="st-field">
+                        <label for="mlDropIn">${esc(t.dropLbl)}: <strong id="mlDropVal">15%</strong></label>
+                        <input id="mlDropIn" type="range" min="0" max="45" step="5" value="15" />
+                      </div>
+                      <div class="st-field">
+                        <label for="mlEpIn">${esc(t.epLbl)}: <strong id="mlEpVal">75</strong></label>
+                        <input id="mlEpIn" type="range" min="25" max="160" step="5" value="75" />
+                      </div>
+                      <div class="st-field">
+                        <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
+                        <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                          <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
+                          <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
+                        </select>
+                      </div>
+                    </div>
                   </div>
-                  <div class="st-field">
-                    <label for="mlDropIn">${esc(t.dropLbl)}: <strong id="mlDropVal">15%</strong></label>
-                    <input id="mlDropIn" type="range" min="0" max="45" step="5" value="15" />
-                  </div>
-                  <div class="st-field">
-                    <label for="mlEpIn">${esc(t.epLbl)}: <strong id="mlEpVal">75</strong></label>
-                    <input id="mlEpIn" type="range" min="25" max="160" step="5" value="75" />
-                  </div>
-                  <div class="st-field">
-                    <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
-                    <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
-                      <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
-                      <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
-                    </select>
-                  </div>
-                </div>
+                </details>
                 <button type="button" id="mlTrainBtn" class="ml-train-cta">${esc(t.trainBtn)}</button>
               </div>
             </div>
@@ -645,6 +687,7 @@
         <div id="mlErrorBox" style="display:none;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:.86rem;margin-bottom:14px;"></div>
 
         <div id="mlOutputArea" class="bvc-st-panel">
+          <div id="mlVerdictBox"></div>
           <div id="mlKpis" class="ml-kpi-grid"></div>
           <div class="ml-tabs" id="mlTabs">
             <button type="button" class="ml-tab active" data-tab="auto">${esc(t.tabAuto)}</button>
@@ -1007,10 +1050,32 @@
 
     renderKpis() {
       const box = this.root.querySelector("#mlKpis");
+      const vBox = this.root.querySelector("#mlVerdictBox");
       const r = this.lastRes;
-      if (!r) { box.innerHTML = ""; return; }
+      if (!r) {
+        if (box) box.innerHTML = "";
+        if (vBox) vBox.innerHTML = "";
+        return;
+      }
       const t = this.t;
       if (r.task === "unsupervised") {
+        if (vBox) {
+          const head = this.tr(
+            `Se identificaron ${r.kmeans.k} grupos naturales (Silhouette = ${r.kmeans.silhouette.toFixed(2)}) y ${r.autoencoder.nAnomalies} casos atípicos.`,
+            `Identified ${r.kmeans.k} natural clusters (Silhouette = ${r.kmeans.silhouette.toFixed(2)}) and ${r.autoencoder.nAnomalies} anomalous cases.`,
+            `Foram identificados ${r.kmeans.k} grupos naturais (Silhouette = ${r.kmeans.silhouette.toFixed(2)}) e ${r.autoencoder.nAnomalies} casos atípicos.`,
+            `${r.kmeans.k} groupes naturels identifiés (Silhouette = ${r.kmeans.silhouette.toFixed(2)}) et ${r.autoencoder.nAnomalies} cas atypiques.`,
+            `${r.kmeans.k} natürliche Cluster identifiziert (Silhouette = ${r.kmeans.silhouette.toFixed(2)}) und ${r.autoencoder.nAnomalies} Ausreißer.`
+          );
+          const sub = this.tr(
+            `Base analizada: n = ${r.nUsed} filas · Procesado 100 % local en tu dispositivo.`,
+            `Analyzed sample: n = ${r.nUsed} rows · Processed 100% locally on your device.`,
+            `Base analisada: n = ${r.nUsed} linhas · Processado 100% localmente no seu dispositivo.`,
+            `Échantillon analysé : n = ${r.nUsed} lignes · Calcul 100 % local.`,
+            `Analysierte Daten: n = ${r.nUsed} Zeilen · 100 % lokal berechnet.`
+          );
+          vBox.innerHTML = `<div class="wb-verdict" role="status"><strong>${esc(head)}</strong><span>${esc(sub)}</span></div>`;
+        }
         box.innerHTML = `
           <div class="ml-kpi accent"><div class="ml-kpi-lbl">${esc(this.tr("K-Means++ Óptimo", "Optimal K-Means++", "K-Means++ Ótimo", "K-Means++ Optimal", "Optimales K-Means++"))}</div><div class="ml-kpi-val">k = ${r.kmeans.k} ${esc(this.tr("clústeres", "clusters", "clusters", "clusters", "Cluster"))}</div><div class="ml-kpi-sub">Silhouette = ${r.kmeans.silhouette.toFixed(3)}</div></div>
           <div class="ml-kpi purple"><div class="ml-kpi-lbl">${esc(this.tr("Autoencoder Profundo", "Deep Autoencoder", "Autoencoder Profundo", "Auto-encodeur Profond", "Tiefer Autoencoder"))}</div><div class="ml-kpi-val">${r.autoencoder.nAnomalies} ${esc(this.tr("anomalías", "anomalies", "anomalias", "anomalies", "Anomalien"))}</div><div class="ml-kpi-sub">${esc(this.tr("Umbral", "Threshold", "Limiar", "Seuil", "Schwelle"))} P95 MSE = ${r.autoencoder.thresholdP95.toFixed(3)}</div></div>
@@ -1022,6 +1087,30 @@
       const w = r.winner;
       const mName = w.metrics.primaryMetricName;
       const nn = r.deepNN;
+      if (vBox) {
+        const scoreVal = w.metrics.primaryMetric;
+        const scorePct = scoreVal <= 1 && scoreVal >= 0 ? `${(scoreVal * 100).toFixed(1)} %` : scoreVal.toFixed(3);
+        const top3 = (r.featureImportance || []).slice(0, 3).map(f => f.feature).filter(Boolean);
+        const topTxt = top3.length ? top3.join(", ") : this.predictorCols.slice(0, 3).join(", ");
+        const winShort = w.label.split("(")[0].trim();
+        const head = this.tr(
+          `Mejor modelo para predecir "${this.targetCol}": ${winShort} (${mName} = ${scorePct}).`,
+          `Best model to predict "${this.targetCol}": ${winShort} (${mName} = ${scorePct}).`,
+          `Melhor modelo para prever "${this.targetCol}": ${winShort} (${mName} = ${scorePct}).`,
+          `Meilleur modèle pour prédire « ${this.targetCol} » : ${winShort} (${mName} = ${scorePct}).`,
+          `Bestes Modell für "${this.targetCol}": ${winShort} (${mName} = ${scorePct}).`
+        );
+        const sub = topTxt
+          ? this.tr(
+              `Variables más influyentes: ${topTxt}. Validado en ${r.kFolds} particiones cruzadas (n = ${r.nUsed}).`,
+              `Most influential predictors: ${topTxt}. Validated with ${r.kFolds}-fold cross-validation (n = ${r.nUsed}).`,
+              `Variáveis mais influentes: ${topTxt}. Validado em ${r.kFolds}-Fold CV (n = ${r.nUsed}).`,
+              `Variables les plus influentes : ${topTxt}. Validation croisée ${r.kFolds}-Fold (n = ${r.nUsed}).`,
+              `Wichtigste Prädiktoren: ${topTxt}. Validiert per ${r.kFolds}-Fold CV (n = ${r.nUsed}).`
+            )
+          : this.tr(`Validado en ${r.kFolds} particiones cruzadas (n = ${r.nUsed}).`, `Validated with ${r.kFolds}-fold CV (n = ${r.nUsed}).`, `Validado em ${r.kFolds}-Fold CV (n = ${r.nUsed}).`, `Validation croisée ${r.kFolds}-Fold (n = ${r.nUsed}).`, `Validiert per ${r.kFolds}-Fold CV (n = ${r.nUsed}).`);
+        vBox.innerHTML = `<div class="wb-verdict" role="status"><strong>${esc(head)}</strong><span>${esc(sub)}</span></div>`;
+      }
       box.innerHTML = `
         <div class="ml-kpi accent"><div class="ml-kpi-lbl">${esc(t.kpiWinner)}</div><div class="ml-kpi-val">${esc(w.label.split("(")[0].trim())}</div><div class="ml-kpi-sub">${mName} = ${w.metrics.primaryMetric.toFixed(3)} ± ${w.foldSd.toFixed(3)}</div></div>
         <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiLift)}</div><div class="ml-kpi-val">+${r.liftOverBaseline.toFixed(3)}</div><div class="ml-kpi-sub">${esc(this.tr("Base", "Baseline", "Base", "Base", "Basis"))}: ${r.baseline.metrics.primaryMetric.toFixed(3)} · ${r.kFolds}-Fold CV</div></div>

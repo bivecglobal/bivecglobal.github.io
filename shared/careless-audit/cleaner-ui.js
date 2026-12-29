@@ -850,15 +850,6 @@ export function mountCarelessCleaner(rootEl) {
       <div class="ca-demo-bar">
         <span>${escHtml(t.demoPrompt)}</span>
         <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDemoBtn">${escHtml(t.demoBtn)}</button>
-      </div>
-      <div class="ca-mob-bridge">
-        <h3>${escHtml(t.mobTitle)}</h3>
-        <p>${escHtml(t.mobSub)}</p>
-        <div class="ca-mob-acts">
-          <button type="button" class="ca-btn ca-btn-soft" id="caMobDemoBtn">${escHtml(t.demoBtn)}</button>
-          <a class="ca-btn ca-btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">${escHtml(t.mobWa)}</a>
-          <button type="button" class="ca-btn ca-btn-soft" id="caMobCopyBtn">${escHtml(t.mobCopy)}</button>
-        </div>
       </div>`;
   }
 
