@@ -1,6 +1,13 @@
 /* BIVEC en el celular. Solo actúa hasta 680 px: en PC no cambia nada. Trabaja junto a bivec-movil.js */
 .bvt-elige,.bvt-mas,.bvm-tabs,.bvt-vs,.bvp-pos{display:none}
 @media (max-width:680px){
+@keyframes bvmver{to{opacity:1}}
+/* Al abrir o recargar: el contenido aparece cuando ya tiene su forma final, sin asomar el diseño de PC.
+   Si algo fallara, se muestra solo al segundo y medio. */
+html.bvm-pre main,html.bvm-pre footer{opacity:0;animation:bvmver 1ms linear 1.5s forwards}
+html.bvm-pre,html.bvm-quieto{scroll-behavior:auto!important}
+html.bvm-pre *,html.bvm-quieto header.bvc-hdr,html.bvm-quieto .bvm-tabs,html.bvm-quieto .mob-sticky,html.bvm-quieto #bvcMobCompass{transition:none!important}
+
 .tbl-hint:has(+.bvt-elige){display:none!important}
 /* ---------- nada se sale de la pantalla ---------- */
 .hero-grid>*,main .dev-hero>*,.bvc-ftr-grid>*,main .grid-2>*,main .grid-3>*{min-width:0}

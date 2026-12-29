@@ -5,7 +5,7 @@
   if (window.BivecMovil) return;
   var D = document, H = D.documentElement, L = (H.lang || "es").slice(0, 2), P = location.pathname, mq = matchMedia("(max-width:680px)");
   var X = { es: ["Inicio", "Tests", "Herramientas", "Buscar", "Cuenta", "Comparar con", "Ver las {n} filas", "Ver menos"], en: ["Home", "Studio", "Tools", "Search", "Account", "Compare with", "Show all {n} rows", "Show less"], pt: ["Início", "Studio", "Ferramentas", "Buscar", "Conta", "Comparar com", "Ver as {n} linhas", "Ver menos"], fr: ["Accueil", "Studio", "Outils", "Chercher", "Compte", "Comparer avec", "Voir les {n} lignes", "Voir moins"], de: ["Start", "Studio", "Tools", "Suche", "Konto", "Vergleichen mit", "Alle {n} Zeilen", "Weniger"] }[L] || null;
-  if (!X) return;
+  if (!X) { H.classList.remove("bvm-pre"); return; }
   H.classList.add("bvm-js");
   var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-[^/]+\/(index\.html)?$/.test(P);
   var GUIA = ".guide-tbl,.ca-tbl,.cmp-tbl,.bf-cmp-tbl,.bvc-g-tbl";
@@ -144,10 +144,13 @@
     nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + it(2, R[2]) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
     D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
-    var y0 = scrollY, ac = 0, tick = 0;
+    var y0 = scrollY, ac = 0, tick = 0, t0 = Date.now();
+    // al recargar a media página el navegador vuelve solo a su sitio: eso no es "bajar leyendo"
+    H.classList.add("bvm-quieto"); if (y0 > 500) H.classList.add("bvm-lejos", "bvm-baja"); setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
     addEventListener("scroll", function () {
       if (tick) return; tick = 1; requestAnimationFrame(function () {
         tick = 0; var y = Math.max(0, scrollY), d = y - y0; y0 = y;
+        if (Date.now() - t0 < 1200 && Math.abs(d) > 400) { H.classList.toggle("bvm-lejos", y > 500); H.classList.toggle("bvm-baja", y > 500); ac = 0; return; }
         if (D.body.style.overflow === "hidden") return;
         ac = d > 0 ? Math.max(0, ac) + d : Math.min(0, ac) + d;
         H.classList.toggle("bvm-lejos", y > 500);
@@ -165,8 +168,16 @@
       h.addEventListener("click", f); h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } });
     });
   }
+  // al recargar o volver atrás, al mismo punto exacto de la página
+  function vuelve() {
+    var k = "bvm:y:" + P, n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], y;
+    try { y = +sessionStorage.getItem(k); sessionStorage.removeItem(k); } catch (e) {}
+    if (mq.matches && y > 80 && n && /reload|back_forward/.test(n.type) && Math.abs(scrollY - y) > 80) scrollTo(0, y);
+    addEventListener("pagehide", function () { try { sessionStorage.setItem(k, Math.round(scrollY)); } catch (e) {} });
+  }
   function ya() {
-    margen(); portada(); cajas(); tablas(); barra(); pie();
+    try { margen(); portada(); cajas(); tablas(); barra(); pie(); } finally { H.classList.remove("bvm-pre"); }
+    vuelve();
     if (mq.addEventListener) mq.addEventListener("change", function () { cajas(); tablas(); });
     var T = 0, m = D.querySelector("main"); if (m && window.MutationObserver) new MutationObserver(function () { clearTimeout(T); T = setTimeout(function () { cajas(); tablas(); }, 180); }).observe(m, { childList: true, subtree: true });
     D.addEventListener("toggle", function () { setTimeout(tablas, 30); }, true); D.addEventListener("click", function () { setTimeout(tablas, 260); }, true);

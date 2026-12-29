@@ -13,4 +13,6 @@ assert.strictEqual((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).len
 (function anda(d) { for (const f of fs.readdirSync(path.join(R, d), { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!/^(\.git|node_modules|portada|segunda-mirada|app|ci_templates)$/.test(f.name)) anda(p); } else if (/\.html$/.test(f.name)) { const h = read(p); if (h.includes("bvc-hdr") && h.includes("</head>")) assert(h.includes("/shared/bivec-movil.js?v="), p); } } })("");
 // Las fichas conservan el significado de tabla para lectores de pantalla.
 assert(/setAttribute\("role", "table"\)/.test(js) && /setAttribute\("role", "row"\)/.test(js) && /setAttribute\("role", "cell"\)/.test(js));
+assert(/html\.bvm-pre main,html\.bvm-pre footer\{opacity:0;animation:bvmver/.test(css) && /finally \{ H\.classList\.remove\("bvm-pre"\)/.test(js));
+for (const f of ["index.html", "big-five/index.html", "estandar/index.html", "test-big-five-es/index.html"]) { const h = read(f), a = h.indexOf("/*bvm*/"), b = h.indexOf("/shared/bivec-movil.css"); assert(a > 0 && a < b, f + ": falta decidir la forma del celular antes de pintar"); }
 console.log("PASS: verify_movil_v350");
