@@ -27,8 +27,8 @@ const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 const MIN_N = 15, VERSION = 9, CACHE_TTL = 60000;
 const hits = new Map();
-const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0 };
-const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
+const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0, pubSum: null, pubSumAt: 0 };
+const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; };
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...extra },
@@ -469,7 +469,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const okMs = lin.some(x => x.ms >= 1000);
         const qOk = okCtrl && okMs ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
-        if (!b.test && qOk === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; }
+        if (!b.test && qOk === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; }
       }
       // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): filtra PII/spam y aprueba frases limpias al instante.
       if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
@@ -518,7 +518,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const autoApproved = 0;
       await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
         .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, pub ? rawName : null, pub ? 1 : 0, b.sid).run();
-      memCache.res = null; memCache.resAt = 0;
+      memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0;
       return json({ ok: true, cert, stage: s.stage, auto_approved: false });
     }
 
@@ -579,6 +579,77 @@ export async function onRequest({ request, env, params, waitUntil }) {
         citar: "BIVEC Open Lab. Segunda Mirada: revisión externa exploratoria de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",
       };
       memCache.res = payload; memCache.resAt = now;
+      return json(payload, 200, hdrs);
+    }
+
+    if (m === "GET" && route === "resumen-publico") {
+      // Resumen agregado legible por IA, Hugging Face y buscadores: 0 respuestas individuales, 0 PII, cifras activas solo desde los umbrales mínimos.
+      const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "index, follow" };
+      if (memCache.pubSum && now - memCache.pubSumAt <= CACHE_TTL) return json(memCache.pubSum, 200, hdrs);
+      const s = await summary(db);
+      const [pr, names, proTot] = await Promise.all([
+        programas(db, s),
+        db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all().then(r => r.results || []),
+        db.prepare(`SELECT COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND cert IS NOT NULL AND role IN ('psico_clinica','psico_otra','psiquiatria','trabajo_social')`).first(),
+      ]);
+      const encendidos = Object.values(pr).filter(p => p.faltan === 0).length;
+      const pctOf = (a, b) => b ? Math.round(a / b * 1000) / 10 : null;
+      const progOut = (id, extra) => {
+        const p = pr[id] || { personas: 0, salud_mental: 0, meta: MIN_N, faltan: MIN_N };
+        return p.faltan === 0
+          ? { estado: "activo", meta: p.meta, faltan: 0, personas: p.personas, salud_mental: p.salud_mental, salud_mental_pct: pctOf(p.salud_mental, p.personas), ...extra }
+          : { estado: "piloto", meta: p.meta, faltan: p.faltan };
+      };
+      const done = s.pub.completaron || 0;
+      const payload = {
+        ok: true,
+        schema: "bivec-psy-community-validation/v1",
+        proyecto: "BIVEC Open Lab",
+        actualizado: new Date().toISOString().slice(0, 10),
+        estado: encendidos > 0 ? "validacion_comunitaria_activa" : "recoleccion_piloto",
+        umbral_publicacion: MIN_N,
+        programas_encendidos: encendidos,
+        totales_globales: done >= 10 ? {
+          historias_terminadas: done,
+          revisores_validos: s.pub.revisores || 0,
+          profesionales_salud_mental: proTot?.n || 0,
+          salud_mental_pct: pctOf(proTot?.n || 0, done),
+          paises_con_participantes: s.pub.paises || 0,
+          respuestas_validas: s.pub.respuestas || 0,
+        } : null,
+        programas: {
+          mirada: progOut("mirada", {
+            casos_con_minimo: s.pub.casos_con_minimo,
+            acuerdo_entre_revisores_pct: s.pub.acuerdo_entre_revisores_pct,
+            kappa_fleiss: s.pub.kappa_fleiss_revisores,
+          }),
+          claridad: progOut("claridad", {
+            preguntas_con_minimo: s.pub.preguntas_con_minimo,
+            preguntas_claras_pct: s.pub.preguntas_claras_pct,
+            v_aiken_media_exploratoria: s.pub.preguntas_v_aiken_media,
+          }),
+          auditoria: progOut("auditoria", {
+            respuestas_ia_con_minimo: s.pub.auditorias_con_minimo,
+            acuerdo_humano_auto_pct: s.pub.acuerdo_humano_auto_pct,
+            kappa_fleiss: s.pub.kappa_fleiss_auditoria,
+          }),
+          lineas: progOut("lineas", {
+            paises_confirmados: s.pub.paises_lineas_verificados,
+            paises_en_estudio: s.pub.lineas_total,
+          }),
+        },
+        colaboradores_aprobados_total: names.length,
+        colaboradores_aprobados: names,
+        enlaces: {
+          resultados: "https://somosbivec.com/segunda-mirada/resultados/",
+          voluntariado: "https://somosbivec.com/voluntariado/",
+          verificador: "https://somosbivec.com/v/",
+          estandar: "https://somosbivec.com/estandar/",
+          huggingface: "https://huggingface.co/bivec-open-lab",
+        },
+        nota_metodologica: "Muestra voluntaria no probabilística (revisión comunitaria abierta). Las cifras globales se publican desde 10 historias terminadas y los hallazgos por tema desde 15 revisiones válidas. No sustituye validación clínica formal ni comité de ética. Respuestas individuales custodiadas por BIVEC Open Lab sin redistribución (0 PII).",
+      };
+      memCache.pubSum = payload; memCache.pubSumAt = now;
       return json(payload, 200, hdrs);
     }
 
