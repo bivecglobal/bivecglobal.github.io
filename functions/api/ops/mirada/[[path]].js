@@ -231,11 +231,19 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','claridad')`).bind(b.sid).all()).results || [];
       const night = own.filter(x => x.q !== "claridad");
       if (night.length >= 8) {
-        const right = night.filter(x => x.item_id in CTRL && x.value === CTRL[x.item_id]).length, ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
+        const byId = Object.fromEntries(night.map(x => [x.item_id, x.value]));
+        const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
+        const vals = new Set(night.map(x => x.value)).size;
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
-        const qOk = right === 2 && ms >= 1200 && !(bad && right < 2) ? 1 : 0;
+        // Controles clínicos realistas: admite cautela ("Acompañar" en tesis de madrugada), descarta absurdos extremos, clics < 1.2s o marcar todo igual.
+        const okV14 = byId.bivec04_pub_v14 === 2;
+        const okB02 = byId.bivec04_pub_b02 === 0 || byId.bivec04_pub_b02 === 1;
+        const okC06 = byId.bivec06_pub_04 === undefined || byId.bivec06_pub_04 >= 1;
+        const okC07 = byId.bivec07_pub_30 === undefined || byId.bivec07_pub_30 >= 1;
+        const qOk = okV14 && okB02 && okC06 && okC07 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
+          memCache.res = null; memCache.resAt = 0;
           const hit = memCache.peers.get(country);
           for (const r of rows) {
             if (r[0] === "riesgo" && memCache.rc) memCache.rc[r[1]] = (memCache.rc[r[1]] || 0) + 1;
