@@ -1663,7 +1663,7 @@
                   <button type="button" class="st-class-pill${!act ? " active" : ""}" data-cls-pick="">${esc(t.allClasses)}</button>
                   ${cls.map(c => `<button type="button" class="st-class-pill${act === c.id ? " active" : ""}" data-cls-pick="${c.id}">${esc(c.label)} (${formatCellNum(c.pct, 0, sep)}%)</button>`).join("")}
                 </div>
-                ${illustPills.length ? `<div class="st-illust-row"><strong>${esc(t.illustLabel || "*Variables:")}</strong>${illustPills.map(iv => `<span class="st-illust-pill">${esc(iv.cls)} · *${esc(iv.tag)} (χ²=${formatCellNum(iv.chi2, 1, sep)})</span>`).join("")}</div>` : ""}
+                ${illustPills.length ? `<div class="st-illust-row"><strong>${esc(t.illustLabel || "*Variables:")}</strong>${illustPills.map(iv => `<span class="st-illust-pill">${esc(iv.cls)} · *${esc(String(iv.tag).replace(/^\*+/, ""))} (χ²=${formatCellNum(iv.chi2, 1, sep)})</span>`).join("")}</div>` : ""}
                 <div style="font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.5rem;">${esc(t.quotesTitle)}</div>
                 <div class="st-quotes-grid">
                   ${quotes.map(q => {
