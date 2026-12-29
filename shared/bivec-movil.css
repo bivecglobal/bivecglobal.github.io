@@ -188,6 +188,7 @@ html.bvm-js main table.bvt-riel>tbody{display:flex!important;flex-direction:row!
 html.bvm-js main table.bvt-riel>tbody::-webkit-scrollbar{display:none}
 html.bvm-js main table.bvt-riel tr{flex:0 0 84%;align-content:start;padding:1.2rem!important;border:0!important;border-radius:20px!important;background:#F3F6F9!important;scroll-snap-align:start}
 html.bvm-js main table.bvt-riel .bvt-t{font-size:1.08rem!important}
+html.bvm-js main table.bvt td>span{white-space:normal!important;max-width:100%}
 html.bvm-js main table.bvt-riel .bvt-t code{background:none!important;border:0!important;padding:0!important;font-family:inherit;font-size:1rem}
 /* comparativa: los nombres van arriba una vez y luego solo las diferencias */
 html.bvm-js main table.bvt-cmp tr{gap:.35rem 1.1rem}

@@ -93,7 +93,9 @@
     H.classList.add("bvm-mide"); H.removeAttribute("data-theme"); S.forEach(function (x) { x.disabled = true; });
     try { f(); } finally { S.forEach(function (x) { x.disabled = false; }); H.setAttribute("data-theme", t); void H.offsetHeight; H.classList.remove("bvm-mide"); }
   }
-  function luz(e) { var s = getComputedStyle(e), m = s.backgroundColor.match(/[\d.]+/g); if (s.backgroundImage !== "none" && !/rgba?\(2[3-5]\d/.test(s.backgroundImage)) return 0; if (!m || (m.length > 3 && +m[3] < .05)) return 1; return (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) / 255; }
+  function luz(e) { var s = getComputedStyle(e), m = s.backgroundColor.match(/[\d.]+/g); if (s.backgroundImage !== "none" && !/rgba?\(2[3-5]\d/.test(s.backgroundImage)) return 0; var a = !m ? 0 : m.length > 3 ? +m[3] : 1, v = m ? (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) / 255 : 1;
+    // un blanco casi transparente sobre un panel azul es oscuro: cuenta también lo que hay detrás
+    return a > .95 ? v : v * a + (e.parentElement && e.parentElement !== D.body ? luz(e.parentElement) : 1) * (1 - a); }
   function gris(e) { var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return !m || (m.length > 3 && +m[3] < .05) || Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) < 9; }
   var sinCajas = test || (D.body && D.body.getAttribute("data-bvc-workbench") === "1") || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(P);
   function puntos(riel, n) {
