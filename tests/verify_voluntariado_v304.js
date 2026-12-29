@@ -16,7 +16,7 @@ function read(rel) {
 const files = [
   "voluntariado/index.html",
   "voluntariado/voluntariado.css",
-  "voluntariado/img/preguntas.svg",
+  "voluntariado/img/elvira.svg",
   "segunda-mirada/index.html",
   "segunda-mirada/app.js",
   "segunda-mirada/resultados/index.html",
