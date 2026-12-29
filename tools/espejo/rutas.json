@@ -43,6 +43,12 @@
   "espejo": 1,
   "fr": "/fr/outils/anova-un-facteur-tukey-apa7/"
  },
+ "/herramientas/ave-fiabilidad-compuesta/": {
+  "en": "/en/tools/ave-composite-reliability-calculator/",
+  "pt": "/pt/ferramentas/ave-confiabilidade-composta/",
+  "fr": "/fr/outils/ave-fidelite-composite/",
+  "espejo": 1
+ },
  "/herramientas/bioplot-graficas-cientificas/": {
   "en": "/en/tools/bioplot-scientific-graphs/",
   "pt": "/pt/ferramentas/bioplot-graficos-cientificos/",
@@ -66,6 +72,12 @@
   "fr": "/fr/outils/test-khi-deux-apa7/",
   "espejo": 1
  },
+ "/herramientas/conversor-tamano-efecto/": {
+  "en": "/en/tools/effect-size-converter/",
+  "pt": "/pt/ferramentas/conversor-tamanho-efeito/",
+  "fr": "/fr/outils/convertisseur-taille-effet/",
+  "espejo": 1
+ },
  "/herramientas/correlacion-spearman-apa7/": {
   "pt": "/pt/ferramentas/correlacao-spearman-pearson-apa7/",
   "en": "/en/tools/spearman-pearson-correlation-apa7/",
@@ -82,10 +94,22 @@
   "pt": "/pt/ferramentas/curva-roc-delong/",
   "fr": "/fr/outils/courbe-roc-delong/"
  },
+ "/herramientas/generador-baremos-percentiles/": {
+  "en": "/en/tools/norms-percentiles-stanines-calculator/",
+  "pt": "/pt/ferramentas/normas-percentis-estaninos/",
+  "fr": "/fr/outils/etalonnage-percentiles-stanines/",
+  "espejo": 1
+ },
  "/herramientas/grafico-bland-altman/": {
   "en": "/en/tools/bland-altman-plot/",
   "pt": "/pt/ferramentas/grafico-bland-altman/",
   "fr": "/fr/outils/graphique-bland-altman/"
+ },
+ "/herramientas/indice-de-lawshe-cvr/": {
+  "en": "/en/tools/lawshe-content-validity-ratio-cvr/",
+  "pt": "/pt/ferramentas/indice-de-lawshe-cvr/",
+  "fr": "/fr/outils/indice-de-lawshe-cvr/",
+  "espejo": 1
  },
  "/herramientas/iramuteq-web-reinert/": {
   "en": "/en/tools/iramuteq-reinert-web/",
@@ -158,6 +182,12 @@
   "en": "/en/tools/table-1-generator/",
   "pt": "/pt/ferramentas/tabela-1-clinica/",
   "fr": "/fr/outils/generateur-tableau-1/"
+ },
+ "/herramientas/tabla-descriptivos-correlaciones-apa7/": {
+  "en": "/en/tools/descriptive-statistics-correlation-table-apa7/",
+  "pt": "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/",
+  "fr": "/fr/outils/tableau-descriptif-correlations-apa7/",
+  "espejo": 1
  },
  "/herramientas/tamano-efecto-d-cohen/": {
   "en": "/en/tools/effect-size-cohens-d-hedges-g/",

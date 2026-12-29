@@ -411,6 +411,113 @@
      "Usually the answer key is wrong for one or more questions, or some items are scored backwards. Look for questions with negative discrimination in the table and check them first.",
      []
     ]
+   ],
+   "/herramientas/ave-fiabilidad-compuesta/": [
+    [
+     "Reviewers ask for HTMT instead of Fornell-Larcker. What is the difference?",
+     "Fornell-Larcker compares √AVE with the correlations between factors. HTMT compares correlations between items of different factors with those of the same factor, and it catches problems that Fornell-Larcker can miss. This page gives the first; SmartPLS and R give the second.",
+     [
+      [
+       "Henseler, Ringle and Sarstedt (2015), HTMT and discriminant validity",
+       "https://link.springer.com/article/10.1007/s11747-014-0403-8"
+      ]
+     ]
+    ],
+    [
+     "Should I delete an item with a loading of .55?",
+     "Not automatically. Items below .40 are usually removed. Between .40 and .70, remove one only if AVE or CR improves clearly and the item is not essential to the meaning of the scale.",
+     [
+      [
+       "Hair et al. (2021), PLS-SEM using R: reflective measurement models",
+       "https://link.springer.com/chapter/10.1007/978-3-030-80519-7_4"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/indice-de-lawshe-cvr/": [
+    [
+     "Lawshe, Wilson or Ayre and Scally: which critical values should I cite?",
+     "Lawshe's 1975 table is the original. Wilson and colleagues recalculated it in 2012, and Ayre and Scally revisited both in 2014. Cite the table you actually used. This page uses Wilson's values and the fixed Tristán-López cut-off.",
+     [
+      [
+       "Wilson, Pan and Schumsky (2012), critical values for Lawshe's CVR",
+       "https://zenodo.org/record/894541/files/article.pdf"
+      ],
+      [
+       "Ayre and Scally (2014), critical values for Lawshe's CVR",
+       "https://core.ac.uk/download/76945771.pdf"
+      ]
+     ]
+    ],
+    [
+     "Is the CVR the same as the I-CVI?",
+     "No. The CVR counts judges who say «essential». The I-CVI is the proportion of judges who rate an item 3 or 4 on a 4-point relevance scale. Check which one your journal expects before you design the form.",
+     [
+      [
+       "Ayre and Scally (2014), critical values for Lawshe's CVR",
+       "https://core.ac.uk/download/76945771.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/conversor-tamano-efecto/": [
+    [
+     "Can I convert an odds ratio to Cohen's d for a meta-analysis?",
+     "Yes. Multiply ln(OR) by √3/π, about 0.551. It is an approximation that assumes the outcome behind the yes/no answer follows a logistic distribution, so say so in your methods.",
+     [
+      [
+       "effectsize for R: converting between r, d and odds ratios",
+       "https://search.r-project.org/CRAN/packages/effectsize/vignettes/convert_r_d_OR.html"
+      ],
+      [
+       "Converting effect measures for synthesis (University of Glasgow)",
+       "https://eprints.gla.ac.uk/391765/1/391765.pdf"
+      ]
+     ]
+    ],
+    [
+     "Is Cohen's d of 0.5 always 'medium'?",
+     "Those labels are general benchmarks, not laws. A d of 0.2 can matter a lot for a cheap intervention given to thousands of people. Compare your value with other studies on the same topic first.",
+     []
+    ]
+   ],
+   "/herramientas/tabla-descriptivos-correlaciones-apa7/": [
+    [
+     "Do I need the leading zero in correlations in APA 7?",
+     "No. A correlation cannot be greater than 1, so APA style writes .45, not 0.45. Means and standard deviations keep the zero, because they can be greater than 1.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ]
+     ]
+    ],
+    [
+     "Should I put means and correlations in one table or two?",
+     "Many journals prefer one table, with M and SD in the first columns next to the matrix. Table 2 on this page already has that format, so you can use it alone if space is short.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/generador-baremos-percentiles/": [
+    [
+     "Percentile or percentage: what is the difference?",
+     "A percentage says how many questions someone got right. A percentile says how many people scored below them. A score of 60% correct can be the 90th percentile if the test was hard.",
+     []
+    ],
+    [
+     "How many people do I need to build norms?",
+     "With 30 people you can describe your group, but not set norms for a population. For norms that others will use, you need a large sample that represents that population. Call yours «local norms» and give the n.",
+     []
+    ]
    ]
   },
   "pt": {
@@ -820,6 +927,99 @@
        "https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-research-design-2e/chpt/kr20"
       ]
      ]
+    ]
+   ],
+   "/herramientas/ave-fiabilidad-compuesta/": [
+    [
+     "AVE ou VME? CC ou CR?",
+     "São os mesmos índices. No Brasil muitos artigos escrevem VME (variância média extraída) e CC (confiabilidade composta); AVE e CR são as siglas em inglês. Escolha um par e explique-o na primeira vez.",
+     [
+      [
+       "Valentini e Damásio (2016), Variância Média Extraída e Confiabilidade Composta",
+       "https://core.ac.uk/download/231214826.pdf"
+      ]
+     ]
+    ],
+    [
+     "A AVE mede mesmo validade convergente?",
+     "É o uso mais comum, mas há debate: autores brasileiros defendem que ela funciona melhor como medida de precisão e criticam pontos de corte fixos. Relate o valor, explique o critério usado e não apoie a validade só nele.",
+     [
+      [
+       "Valentini e Damásio (2016), Variância Média Extraída e Confiabilidade Composta",
+       "https://core.ac.uk/download/231214826.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/indice-de-lawshe-cvr/": [
+    [
+     "IVC, CVR ou V de Aiken: qual usar no Brasil?",
+     "Na área da saúde o mais comum é o IVC, com escala de relevância de 1 a 4. O CVR de Lawshe pede que o juiz diga se o item é essencial. O V de Aiken aproveita toda a escala. Escolha antes de montar a ficha dos juízes.",
+     [
+      [
+       "Alexandre e Coluci (2011), Validade de conteúdo",
+       "https://www.redalyc.org/pdf/630/63019107006.pdf"
+      ]
+     ]
+    ],
+    [
+     "Quantos juízes preciso?",
+     "A literatura fala em geral de cinco a dez, embora varie. Com poucos juízes o CVR clássico exige quase unanimidade. Descreva também a formação e a experiência de cada juiz.",
+     [
+      [
+       "Alexandre e Coluci (2011), Validade de conteúdo",
+       "https://www.redalyc.org/pdf/630/63019107006.pdf"
+      ],
+      [
+       "Wilson, Pan and Schumsky (2012), critical values for Lawshe's CVR",
+       "https://zenodo.org/record/894541/files/article.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/conversor-tamano-efecto/": [
+    [
+     "Posso converter Odds Ratio em d de Cohen para uma metanálise?",
+     "Sim: multiplique ln(OR) por √3/π, cerca de 0,551. É uma aproximação que supõe uma distribuição logística por trás da resposta sim/não, então diga isso no método.",
+     [
+      [
+       "effectsize for R: converting between r, d and odds ratios",
+       "https://search.r-project.org/CRAN/packages/effectsize/vignettes/convert_r_d_OR.html"
+      ],
+      [
+       "Converting effect measures for synthesis (University of Glasgow)",
+       "https://eprints.gla.ac.uk/391765/1/391765.pdf"
+      ]
+     ]
+    ],
+    [
+     "Razão de chances ou Odds Ratio?",
+     "É a mesma medida. Em português se escreve «razão de chances» ou «Odds Ratio (OR)». Não confunda com o risco relativo (RR): só ficam parecidos quando o evento é raro.",
+     []
+    ]
+   ],
+   "/herramientas/tabla-descriptivos-correlaciones-apa7/": [
+    [
+     "Vírgula ou ponto decimal na tabela do TCC?",
+     "Se o trabalho está em português, use vírgula em todo o texto e nas tabelas. Se vai enviar o artigo a uma revista em inglês, troque para ponto; a versão em inglês desta página já faz isso.",
+     []
+    ],
+    [
+     "APA ou ABNT: esta tabela serve para os dois?",
+     "O formato é APA 7. Para a ABNT, siga as normas de apresentação tabular do IBGE: título na parte superior, laterais abertas e a fonte indicada embaixo. Confira o manual da sua universidade.",
+     []
+    ]
+   ],
+   "/herramientas/generador-baremos-percentiles/": [
+    [
+     "Posso usar estas normas para dar um diagnóstico?",
+     "Não. Elas descrevem a posição de cada pessoa dentro do seu grupo. No Brasil, para avaliação psicológica profissional, só se usam testes com parecer favorável no SATEPSI, com as normas do próprio manual.",
+     []
+    ],
+    [
+     "Estanino, percentil ou escore T: qual colocar no relatório?",
+     "Para quem não conhece estatística, o percentil é o mais fácil de entender. O escore T serve para comparar dimensões. O estanino resume em nove faixas. Basta um, bem explicado.",
+     []
     ]
    ]
   },
@@ -1231,6 +1431,89 @@
        "https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-research-design-2e/chpt/kr20"
       ]
      ]
+    ]
+   ],
+   "/herramientas/ave-fiabilidad-compuesta/": [
+    [
+     "Comment traduire AVE et CR dans un mémoire ?",
+     "On écrit « variance moyenne extraite » et « fidélité composite » (ou « fiabilité composite »). Beaucoup d'auteurs gardent les sigles anglais AVE et CR, plus faciles à retrouver dans les logiciels.",
+     []
+    ],
+    [
+     "Mon jury demande le HTMT : est-ce la même chose ?",
+     "Non. Le HTMT est un autre critère de validité discriminante, plus sensible que Fornell-Larcker dans certaines situations. Cette page calcule Fornell-Larcker ; pour le HTMT, utilisez SmartPLS ou R.",
+     [
+      [
+       "Henseler, Ringle and Sarstedt (2015), HTMT and discriminant validity",
+       "https://link.springer.com/article/10.1007/s11747-014-0403-8"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/indice-de-lawshe-cvr/": [
+    [
+     "CVR de Lawshe ou indice de validité de contenu (IVC) ?",
+     "Le CVR compte les juges qui répondent « essentiel ». L'IVC calcule la part de juges qui donnent 3 ou 4 sur une échelle de pertinence de 1 à 4. Le choix se fait avant de préparer la fiche des juges.",
+     [
+      [
+       "Université de Béjaïa : qualités psychométriques d’une échelle",
+       "https://elearning.univ-bejaia.dz/mod/resource/view.php?id=503063"
+      ],
+      [
+       "Ayre and Scally (2014), critical values for Lawshe's CVR",
+       "https://core.ac.uk/download/76945771.pdf"
+      ]
+     ]
+    ],
+    [
+     "Que faire si un item n'atteint pas le seuil ?",
+     "Relisez les commentaires des juges : souvent, l'item est mal formulé, pas inutile. Reformulez-le et faites-le évaluer de nouveau, ou retirez-le, et racontez cette étape dans la méthode.",
+     []
+    ]
+   ],
+   "/herramientas/conversor-tamano-efecto/": [
+    [
+     "Peut-on convertir un odds ratio en d de Cohen pour une méta-analyse ?",
+     "Oui : multipliez ln(OR) par √3/π, soit environ 0,551. C'est une approximation qui suppose une distribution logistique derrière la réponse oui/non ; précisez-le dans la méthode.",
+     [
+      [
+       "effectsize for R: converting between r, d and odds ratios",
+       "https://search.r-project.org/CRAN/packages/effectsize/vignettes/convert_r_d_OR.html"
+      ],
+      [
+       "Converting effect measures for synthesis (University of Glasgow)",
+       "https://eprints.gla.ac.uk/391765/1/391765.pdf"
+      ]
+     ]
+    ],
+    [
+     "Odds ratio, rapport de cotes ou risque relatif ?",
+     "« Rapport de cotes » et « odds ratio » désignent la même mesure. Le risque relatif (RR) est différent : les deux ne se ressemblent que si l'événement est rare.",
+     []
+    ]
+   ],
+   "/herramientas/tabla-descriptivos-correlaciones-apa7/": [
+    [
+     "Écart-type : ET, É.-T. ou SD ?",
+     "En français, on écrit ET ou É.-T. selon les universités. SD est le sigle anglais. Choisissez une forme, définissez-la dans la note du tableau et gardez-la partout.",
+     []
+    ],
+    [
+     "Combien de variables mettre dans une matrice de corrélations ?",
+     "Autant que nécessaire pour répondre à vos questions, sans plus. Au-delà d'une dizaine, le tableau devient difficile à lire sur une page : passez en paysage ou en annexe.",
+     []
+    ]
+   ],
+   "/herramientas/generador-baremos-percentiles/": [
+    [
+     "Étalonnage ou normes : quel terme employer ?",
+     "« Étalonnage » est le terme classique en psychométrie en français : il désigne le tableau qui situe un score brut dans un groupe de référence. « Normes » s'emploie aussi. Précisez toujours quel est ce groupe.",
+     []
+    ],
+    [
+     "Mon échantillon de 30 personnes suffit-il pour étalonner un test ?",
+     "Non, pas pour une population. Il permet de situer chaque personne dans votre groupe. Parlez d'« étalonnage local » et indiquez l'effectif ; un étalonnage général demande un grand échantillon représentatif.",
+     []
     ]
    ]
   }

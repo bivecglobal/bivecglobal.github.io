@@ -6,6 +6,13 @@
   "src": "/en/tools/img/apa7-table-example-aikens-v-content-validity.webp",
   "w": 1200
  },
+ "/en/tools/ave-composite-reliability-calculator/": {
+  "alt": "Example APA 7 table: Convergent validity (AVE) and composite reliability (CR) of Work Burnout (CBI-19)",
+  "cap": "Convergent validity (AVE) and composite reliability (CR) of Work Burnout (CBI-19). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-ave-composite-reliability-calculator.webp",
+  "w": 1200
+ },
  "/en/tools/bioplot-scientific-graphs/": {
   "alt": "Example: Scientific graph comparing groups, with statistical tests",
   "cap": "Scientific graph comparing groups, with statistical tests. Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -41,11 +48,25 @@
   "src": "/en/tools/img/apa7-table-example-cronbach-alpha-mcdonald-omega.webp",
   "w": 1200
  },
+ "/en/tools/descriptive-statistics-correlation-table-apa7/": {
+  "alt": "Example APA 7 table: Descriptive statistics, skewness and kurtosis of the study variables",
+  "cap": "Descriptive statistics, skewness and kurtosis of the study variables. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-descriptive-statistics-correlation-table.webp",
+  "w": 1200
+ },
  "/en/tools/effect-size-cohens-d-hedges-g/": {
   "alt": "Example APA 7 table: Effect size estimates for the difference between two groups (n₁ = 30, n₂ = 28)",
   "cap": "Effect size estimates for the difference between two groups (n₁ = 30, n₂ = 28). Actual output from this tool with its sample data. Yours downloads in this same format.",
   "h": 675,
   "src": "/en/tools/img/apa7-table-example-effect-size-cohens-d-hedges-g.webp",
+  "w": 1200
+ },
+ "/en/tools/effect-size-converter/": {
+  "alt": "Example APA 7 table: Effect size equivalences (size medium)",
+  "cap": "Effect size equivalences (size medium). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-effect-size-converter.webp",
   "w": 1200
  },
  "/en/tools/iramuteq-reinert-web/": {
@@ -83,6 +104,13 @@
   "src": "/en/tools/img/apa7-table-example-kruskal-wallis-dunn.webp",
   "w": 1200
  },
+ "/en/tools/lawshe-content-validity-ratio-cvr/": {
+  "alt": "Example APA 7 table: Lawshe Content Validity Ratio (CVR) and Tristán-López (CVR') by item",
+  "cap": "Lawshe Content Validity Ratio (CVR) and Tristán-López (CVR') by item. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 676,
+  "src": "/en/tools/img/apa7-table-example-lawshe-content-validity-ratio-cvr.webp",
+  "w": 1200
+ },
  "/en/tools/machine-learning-neural-network-builder/": {
   "alt": "Example: Result of a machine learning model trained in the browser",
   "cap": "Result of a machine learning model trained in the browser. Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -95,6 +123,13 @@
   "cap": "Comparison of Day_Shift (n = 10) and Night_Shift (n = 12) using Mann-Whitney U. Actual output from this tool with its sample data. Yours downloads in this same format.",
   "h": 675,
   "src": "/en/tools/img/apa7-table-example-mann-whitney-u.webp",
+  "w": 1200
+ },
+ "/en/tools/norms-percentiles-stanines-calculator/": {
+  "alt": "Example APA 7 table: Norms and distribution of levels for Work Climate (total score) (n = 30)",
+  "cap": "Norms and distribution of levels for Work Climate (total score) (n = 30). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp",
   "w": 1200
  },
  "/en/tools/one-way-anova-tukey-apa7/": {
@@ -188,6 +223,13 @@
   "src": "/fr/outils/img/exemple-tableau-apa7-anova-un-facteur-tukey.webp",
   "w": 1200
  },
+ "/fr/outils/ave-fidelite-composite/": {
+  "alt": "Exemple de tableau APA 7 : Validité convergente (AVE) et fidélité composite (CR) de Burnout au travail (CBI-19)",
+  "cap": "Validité convergente (AVE) et fidélité composite (CR) de Burnout au travail (CBI-19). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-ave-fidelite-composite.webp",
+  "w": 1200
+ },
  "/fr/outils/bioplot-graphiques-scientifiques/": {
   "alt": "Exemple : Graphique scientifique comparant des groupes, avec tests statistiques",
   "cap": "Graphique scientifique comparant des groupes, avec tests statistiques. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -207,6 +249,13 @@
   "cap": "Paramètres et calcul de la taille d'échantillon (formule de Cochran). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 729,
   "src": "/fr/outils/img/exemple-tableau-apa7-calculateur-taille-echantillon.webp",
+  "w": 1200
+ },
+ "/fr/outils/convertisseur-taille-effet/": {
+  "alt": "Exemple de tableau APA 7 : Équivalences de taille d'effet (ampleur moyen)",
+  "cap": "Équivalences de taille d'effet (ampleur moyen). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-convertisseur-taille-effet.webp",
   "w": 1200
  },
  "/fr/outils/correlation-spearman-pearson-apa7/": {
@@ -230,6 +279,13 @@
   "src": "/fr/outils/img/exemple-courbe-roc-delong.webp",
   "w": 1200
  },
+ "/fr/outils/etalonnage-percentiles-stanines/": {
+  "alt": "Exemple de tableau APA 7 : Étalonnage et répartition des niveaux pour Climat de travail (score total) (n = 30)",
+  "cap": "Étalonnage et répartition des niveaux pour Climat de travail (score total) (n = 30). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp",
+  "w": 1200
+ },
  "/fr/outils/graphique-bland-altman/": {
   "alt": "Exemple : Graphique de Bland-Altman avec biais et limites d’agrément",
   "cap": "Graphique de Bland-Altman avec biais et limites d’agrément. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -242,6 +298,13 @@
   "cap": "Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression)). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 834,
   "src": "/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp",
+  "w": 1200
+ },
+ "/fr/outils/indice-de-lawshe-cvr/": {
+  "alt": "Exemple de tableau APA 7 : Ratio de validité de contenu de Lawshe (CVR) et de Tristán-López (CVR') par item",
+  "cap": "Ratio de validité de contenu de Lawshe (CVR) et de Tristán-López (CVR') par item. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 676,
+  "src": "/fr/outils/img/exemple-tableau-apa7-indice-de-lawshe-cvr.webp",
   "w": 1200
  },
  "/fr/outils/iramuteq-en-ligne-reinert/": {
@@ -298,6 +361,13 @@
   "cap": "Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 675,
   "src": "/fr/outils/img/exemple-tableau-apa7-regression-lineaire-simple.webp",
+  "w": 1200
+ },
+ "/fr/outils/tableau-descriptif-correlations-apa7/": {
+  "alt": "Exemple de tableau APA 7 : Statistiques descriptives, asymétrie et aplatissement des variables de l'étude",
+  "cap": "Statistiques descriptives, asymétrie et aplatissement des variables de l'étude. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-tableau-descriptif-correlations.webp",
   "w": 1200
  },
  "/fr/outils/taille-effet-d-cohen/": {
@@ -363,6 +433,13 @@
   "src": "/herramientas/img/ejemplo-tabla-apa7-anova-un-factor.webp",
   "w": 1200
  },
+ "/herramientas/ave-fiabilidad-compuesta/": {
+  "alt": "Tabla APA 7 de ejemplo: Validez convergente (AVE) y fiabilidad compuesta (CR) de Agotamiento Laboral (CBI-19)",
+  "cap": "Validez convergente (AVE) y fiabilidad compuesta (CR) de Agotamiento Laboral (CBI-19). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-ave-fiabilidad-compuesta.webp",
+  "w": 1200
+ },
  "/herramientas/bioplot-graficas-cientificas/": {
   "alt": "Ejemplo: Gráfico científico que compara grupos, con pruebas estadísticas",
   "cap": "Gráfico científico que compara grupos, con pruebas estadísticas. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -391,6 +468,13 @@
   "src": "/herramientas/img/ejemplo-tabla-apa7-chi-cuadrado.webp",
   "w": 1200
  },
+ "/herramientas/conversor-tamano-efecto/": {
+  "alt": "Tabla APA 7 de ejemplo: Equivalencias de tamaño del efecto (magnitud mediano)",
+  "cap": "Equivalencias de tamaño del efecto (magnitud mediano). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-conversor-tamano-efecto.webp",
+  "w": 1200
+ },
  "/herramientas/correlacion-spearman-apa7/": {
   "alt": "Tabla APA 7 de ejemplo: Correlación de Spearman y Pearson entre Burnout_CBI y Ansiedad_GAD7 (n = 16)",
   "cap": "Correlación de Spearman y Pearson entre Burnout_CBI y Ansiedad_GAD7 (n = 16). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -412,11 +496,25 @@
   "src": "/herramientas/img/ejemplo-curva-roc-delong.webp",
   "w": 1200
  },
+ "/herramientas/generador-baremos-percentiles/": {
+  "alt": "Tabla APA 7 de ejemplo: Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30)",
+  "cap": "Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-generador-baremos-percentiles.webp",
+  "w": 1200
+ },
  "/herramientas/grafico-bland-altman/": {
   "alt": "Ejemplo: Gráfico de Bland-Altman con sesgo y límites de acuerdo",
   "cap": "Gráfico de Bland-Altman con sesgo y límites de acuerdo. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 880,
   "src": "/herramientas/img/ejemplo-grafico-bland-altman.webp",
+  "w": 1200
+ },
+ "/herramientas/indice-de-lawshe-cvr/": {
+  "alt": "Tabla APA 7 de ejemplo: Razón de Validez de Contenido de Lawshe (CVR) y Tristán-López (CVR') por ítem",
+  "cap": "Razón de Validez de Contenido de Lawshe (CVR) y Tristán-López (CVR') por ítem. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 676,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-indice-de-lawshe-cvr.webp",
   "w": 1200
  },
  "/herramientas/iramuteq-web-reinert/": {
@@ -545,6 +643,13 @@
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-anova-um-fator-tukey.webp",
   "w": 1200
  },
+ "/pt/ferramentas/ave-confiabilidade-composta/": {
+  "alt": "Exemplo de tabela APA 7: Validade convergente (AVE) e confiabilidade composta (CC) de Burnout no Trabalho (CBI-19)",
+  "cap": "Validade convergente (AVE) e confiabilidade composta (CC) de Burnout no Trabalho (CBI-19). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-ave-confiabilidade-composta.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/bioplot-graficos-cientificos/": {
   "alt": "Exemplo: Gráfico científico que compara grupos, com testes estatísticos",
   "cap": "Gráfico científico que compara grupos, com testes estatísticos. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -557,6 +662,13 @@
   "cap": "Análise de confiabilidade dicotômica KR-20 por item (n = 12, KR-20 = 0,842). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 676,
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-calculadora-kr20.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/conversor-tamanho-efeito/": {
+  "alt": "Exemplo de tabela APA 7: Equivalências de tamanho do efeito (magnitude médio)",
+  "cap": "Equivalências de tamanho do efeito (magnitude médio). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-conversor-tamanho-efeito.webp",
   "w": 1200
  },
  "/pt/ferramentas/correlacao-spearman-pearson-apa7/": {
@@ -585,6 +697,13 @@
   "cap": "Gráfico de Bland-Altman com viés e limites de concordância. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 880,
   "src": "/pt/ferramentas/img/exemplo-grafico-bland-altman.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/indice-de-lawshe-cvr/": {
+  "alt": "Exemplo de tabela APA 7: Razão de Validade de Conteúdo de Lawshe (CVR) e Tristán-López (CVR') por item",
+  "cap": "Razão de Validade de Conteúdo de Lawshe (CVR) e Tristán-López (CVR') por item. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 676,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-indice-de-lawshe-cvr.webp",
   "w": 1200
  },
  "/pt/ferramentas/indice-mudanca-confiavel-rci/": {
@@ -629,6 +748,13 @@
   "src": "/pt/ferramentas/img/exemplo-machine-learning-redes-neurais.webp",
   "w": 1200
  },
+ "/pt/ferramentas/normas-percentis-estaninos/": {
+  "alt": "Exemplo de tabela APA 7: Normas e distribuição de níveis para Clima Organizacional (pontuação total) (n = 30)",
+  "cap": "Normas e distribuição de níveis para Clima Organizacional (pontuação total) (n = 30). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-normas-percentis-estaninos.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/poder-estatistico-gpower/": {
   "alt": "Exemplo de tabela APA 7: Análise de poder estatístico (t de Student para amostras independentes)",
   "cap": "Análise de poder estatístico (t de Student para amostras independentes). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -655,6 +781,13 @@
   "cap": "Regressão linear simples de Carga_Mental como preditor de Exaustao (n = 10). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 675,
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-regressao-linear-simples.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/": {
+  "alt": "Exemplo de tabela APA 7: Estatísticas descritivas, assimetria e curtose das variáveis do estudo",
+  "cap": "Estatísticas descritivas, assimetria e curtose das variáveis do estudo. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-tabela-descritivas-correlacoes.webp",
   "w": 1200
  },
  "/pt/ferramentas/tamanho-amostral-tcc/": {

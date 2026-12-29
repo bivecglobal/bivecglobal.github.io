@@ -796,13 +796,13 @@
     "/herramientas/alfa-cronbach-omega/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Próximo passo: Teste de normalidade →" },
     "/herramientas/calculadora-kr20/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Próximo passo: Teste de normalidade →" },
     "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/pt/ferramentas/correlacao-spearman-pearson-apa7/", label: "Próximo passo: Correlação de Spearman / Pearson →" },
-    "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Próximo passo: Níveis baixo/médio/alto →" },
+    "/herramientas/correlacion-spearman-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Níveis baixo/médio/alto →" },
     "/herramientas/u-de-mann-whitney-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Próximo passo: Tamanho do efeito (d / g) →" },
     "/herramientas/t-de-student-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Próximo passo: Tamanho do efeito (d / g) →" },
-    "/herramientas/prueba-wilcoxon-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Próximo passo: Normas e percentis →" },
-    "/herramientas/anova-un-factor-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
-    "/herramientas/kruskal-wallis-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Próximo passo: Normas e percentis →" },
-    "/herramientas/chi-cuadrado-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
+    "/herramientas/prueba-wilcoxon-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Normas e percentis →" },
+    "/herramientas/anova-un-factor-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
+    "/herramientas/kruskal-wallis-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Normas e percentis →" },
+    "/herramientas/chi-cuadrado-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
     "/herramientas/generador-baremos-percentiles/": { href: "/pt/avaliacao/", label: "Ver os testes gratuitos →" }
   };
 

@@ -796,13 +796,13 @@
     "/herramientas/alfa-cronbach-omega/": { href: "/en/tools/shapiro-wilk-normality-test/", label: "Next step: Normality test →" },
     "/herramientas/calculadora-kr20/": { href: "/en/tools/shapiro-wilk-normality-test/", label: "Next step: Normality test →" },
     "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/en/tools/spearman-pearson-correlation-apa7/", label: "Next step: Spearman / Pearson correlation →" },
-    "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Next step: Low/Medium/High levels →" },
+    "/herramientas/correlacion-spearman-apa7/": { href: "/en/tools/norms-percentiles-stanines-calculator/", label: "Next step: Low/Medium/High levels →" },
     "/herramientas/u-de-mann-whitney-apa7/": { href: "/en/tools/effect-size-cohens-d-hedges-g/", label: "Next step: Effect size (d / g) →" },
     "/herramientas/t-de-student-apa7/": { href: "/en/tools/effect-size-cohens-d-hedges-g/", label: "Next step: Effect size (d / g) →" },
-    "/herramientas/prueba-wilcoxon-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Next step: Norms and percentiles →" },
-    "/herramientas/anova-un-factor-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Next step: APA 7 descriptives table →" },
-    "/herramientas/kruskal-wallis-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Next step: Norms and percentiles →" },
-    "/herramientas/chi-cuadrado-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Next step: APA 7 descriptives table →" },
+    "/herramientas/prueba-wilcoxon-apa7/": { href: "/en/tools/norms-percentiles-stanines-calculator/", label: "Next step: Norms and percentiles →" },
+    "/herramientas/anova-un-factor-apa7/": { href: "/en/tools/descriptive-statistics-correlation-table-apa7/", label: "Next step: APA 7 descriptives table →" },
+    "/herramientas/kruskal-wallis-apa7/": { href: "/en/tools/norms-percentiles-stanines-calculator/", label: "Next step: Norms and percentiles →" },
+    "/herramientas/chi-cuadrado-apa7/": { href: "/en/tools/descriptive-statistics-correlation-table-apa7/", label: "Next step: APA 7 descriptives table →" },
     "/herramientas/generador-baremos-percentiles/": { href: "/evaluacion/", label: "See the free tests →" }
   };
 

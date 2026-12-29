@@ -41,7 +41,7 @@ def frase(t, cambia, c='txt'):
     a, m, b = limpia(t); h = hijos(m)
     if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
     return a + cambia(m, c) + b
-EXACTOS = {'cuestionable', 'a priori', 'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
+EXACTOS = {' y P67 = ', ' y b = ', 'Puntaje_Directo;Frecuencia;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Caso;Puntaje_Directo;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel', 'Baremo_Tabla_BIVEC.csv', 'Casos_Baremados_SPSS_BIVEC.csv', 'cuestionable', 'a priori', 'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
 CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
 def es_texto_js(lit):
     """¿Este literal de código es un texto que lee una persona?"""
@@ -152,14 +152,21 @@ def numeros(s, l):
     """Inglés: punto decimal, y sin el cero en p, η², ω², ε², R² y r (APA 7)."""
     if l != 'en': return s
     s = s.replace('p.toFixed(3).replace(".", ",")', 'p.toFixed(3).replace(/^0/, "")').replace('"= " + fmt(r.p, 3)', '"= " + fmt(r.p, 3).replace(/^0/, "")')
-    s = s.replace('return Number(n).toFixed(2).replace(".", ",");', 'return Number(n).toFixed(2).replace(/^0\\./, ".");')
+    if 'normRows' not in s: s = s.replace('return Number(n).toFixed(2).replace(".", ",");', 'return Number(n).toFixed(2).replace(/^0\\./, ".");')
     s = s.replace('return Number(n).toFixed(d == null ? 3 : d).replace(".", ",");', 'var v = Number(n).toFixed(d == null ? 3 : d); return d == null || d === 3 ? v.replace(/^(-?)0\\./, "$1.") : v;')
+    s = re.sub(r'"(?:-?\d,\d+(?:\\n|(?=")))+"', lambda m: re.sub(r'(\d),(\d)', r'\1.\2', m.group(0)), s)
     s = s.replace('.replace(".", ",")', '').replace('.join(";")', '.join(",")')
     s = re.sub(r'(["\'])((?:&lt;|<|p)? ?)0,(\d+)\1', r'\1\2.\3\1', s)
     s = s.replace('"< .001" : "= " + S.fmt(', '"< .001" : "= " + S.fmtP0(')
     return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
 LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
+PRUEBA = {'en': 'Work Burnout (CBI-19)', 'pt': 'Burnout no Trabalho (CBI-19)', 'fr': 'Burnout au travail (CBI-19)'}
 def codigo_pagina(s, l):
+    s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l])
+    s = re.sub(r'(matHeaders = \[[^\]]*)"DE"', lambda m: m.group(1) + '"' + {'en': 'SD', 'pt': 'DP', 'fr': 'ET'}[l] + '"', s)
+    if l == 'en':
+        s = re.sub(r'([≥≤] ?)(\d+),(\d+)', r'\1\2.\3', s)
+        s = s.replace('.replace(/^0,/, ",").replace(/^-0,/, "-,")', '.replace(/^0\\./, ".").replace(/^-0\\./, "-.")').replace('? "ρ" : "r") + " = " + S.fmt(', '? "ρ" : "r") + " = " + S.fmtP0(')
     s = re.sub(r'href=\\"(/[^"\\]*)\\"', lambda m: 'href=\\"' + ruta(m.group(1), l) + '\\"', s)
     if l != 'fr': s = re.sub(r'(<option[^>]*>)([^<]*)', lambda m: m.group(1) + re.sub(r'(\d) %', r'\1%', re.sub(r'(\d),(\d)', r'\1.\2', m.group(2)) if l == 'en' else m.group(2)), s)
     s = re.sub(r'(</strong>) (?=[,.])', r'\1', s)
@@ -236,6 +243,7 @@ def arma(es, l, L):
     for k in LANGS:
         if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
     o = con_imagen(con_local(o, es, l), RUTAS[es][l], l)
+    if l != 'fr': o = o.replace('«', '“').replace('»', '”')
     return re.sub(r'<!-- BIVEC:(?:HEADER|FOOTER):(?:START|END) -->\n?', '', o)
 def pon_t(L, t, c): return L(t, 'txt' if c == 'txt' else 'atr') if LETRA.search(t) else t
 def ld_lengua(o, h):

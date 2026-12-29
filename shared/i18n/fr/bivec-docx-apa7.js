@@ -796,13 +796,13 @@
     "/herramientas/alfa-cronbach-omega/": { href: "/fr/outils/test-normalite-shapiro-wilk/", label: "Étape suivante : test de normalité →" },
     "/herramientas/calculadora-kr20/": { href: "/fr/outils/test-normalite-shapiro-wilk/", label: "Étape suivante : test de normalité →" },
     "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/fr/outils/correlation-spearman-pearson-apa7/", label: "Étape suivante : corrélation de Spearman / Pearson →" },
-    "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Étape suivante : niveaux bas/moyen/élevé →" },
+    "/herramientas/correlacion-spearman-apa7/": { href: "/fr/outils/etalonnage-percentiles-stanines/", label: "Étape suivante : niveaux bas/moyen/élevé →" },
     "/herramientas/u-de-mann-whitney-apa7/": { href: "/fr/outils/taille-effet-d-cohen/", label: "Étape suivante : taille d'effet (d / g) →" },
     "/herramientas/t-de-student-apa7/": { href: "/fr/outils/taille-effet-d-cohen/", label: "Étape suivante : taille d'effet (d / g) →" },
-    "/herramientas/prueba-wilcoxon-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Étape suivante : normes et percentiles →" },
-    "/herramientas/anova-un-factor-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
-    "/herramientas/kruskal-wallis-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Étape suivante : normes et percentiles →" },
-    "/herramientas/chi-cuadrado-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
+    "/herramientas/prueba-wilcoxon-apa7/": { href: "/fr/outils/etalonnage-percentiles-stanines/", label: "Étape suivante : normes et percentiles →" },
+    "/herramientas/anova-un-factor-apa7/": { href: "/fr/outils/tableau-descriptif-correlations-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
+    "/herramientas/kruskal-wallis-apa7/": { href: "/fr/outils/etalonnage-percentiles-stanines/", label: "Étape suivante : normes et percentiles →" },
+    "/herramientas/chi-cuadrado-apa7/": { href: "/fr/outils/tableau-descriptif-correlations-apa7/", label: "Étape suivante : tableau descriptif APA 7 →" },
     "/herramientas/generador-baremos-percentiles/": { href: "/evaluacion/", label: "Voir les tests gratuits →" }
   };
 
