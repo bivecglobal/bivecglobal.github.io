@@ -518,6 +518,23 @@
      "With 30 people you can describe your group, but not set norms for a population. For norms that others will use, you need a large sample that represents that population. Call yours «local norms» and give the n.",
      []
     ]
+   ],
+   "/herramientas/contraste-hipotesis-apa7/": [
+    [
+     "Can I run a t test on Likert data?",
+     "For a single item, use Mann-Whitney or Wilcoxon. For a total or average of several items, many researchers accept a t test if the groups are large enough and the distribution is reasonable. When in doubt, run both and see if the conclusion changes.",
+     []
+    ],
+    [
+     "Do I choose the test before or after seeing the data?",
+     "Before. Your question and your design decide it: how many groups, whether they are the same people, and what kind of variable you measured. Checking normality only helps you pick between the parametric and the non-parametric version.",
+     [
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ]
    ]
   },
   "pt": {
@@ -1021,6 +1038,23 @@
      "Para quem não conhece estatística, o percentil é o mais fácil de entender. O escore T serve para comparar dimensões. O estanino resume em nove faixas. Basta um, bem explicado.",
      []
     ]
+   ],
+   "/herramientas/contraste-hipotesis-apa7/": [
+    [
+     "A banca perguntou por que não usei teste paramétrico. O que respondo?",
+     "Mostre o resultado do Shapiro-Wilk e diga que os dados não seguiam a distribuição normal, ou que a escala é ordinal. Por isso usou a versão não paramétrica. Uma frase no método já resolve.",
+     [
+      [
+       "UFMG: testes estatísticos no R",
+       "https://www.est.ufmg.br/portal/wp-content/uploads/2023/01/RTE_02_2018.pdf"
+      ]
+     ]
+    ],
+    [
+     "Devo escrever hipótese nula ou só a pergunta de pesquisa?",
+     "Se você aplica um teste estatístico, escreva as duas hipóteses: H₀ (não há diferença ou relação) e H₁ (há). Lembre que nunca se «aceita» H₀; diz-se que não foi rejeitada.",
+     []
+    ]
    ]
   },
   "fr": {
@@ -1514,6 +1548,23 @@
      "Mon échantillon de 30 personnes suffit-il pour étalonner un test ?",
      "Non, pas pour une population. Il permet de situer chaque personne dans votre groupe. Parlez d'« étalonnage local » et indiquez l'effectif ; un étalonnage général demande un grand échantillon représentatif.",
      []
+    ]
+   ],
+   "/herramientas/contraste-hipotesis-apa7/": [
+    [
+     "Quel test pour des données de type Likert ?",
+     "Pour un seul item, prenez Mann-Whitney ou Wilcoxon. Pour un score total sur plusieurs items, le t de Student est souvent accepté si les groupes sont assez grands. En cas de doute, faites les deux et regardez si la conclusion change.",
+     []
+    ],
+    [
+     "Peut-on dire que l'on « accepte » l'hypothèse nulle ?",
+     "Non. On dit qu'elle n'est pas rejetée : les données ne montrent pas de différence, mais elles ne prouvent pas qu'il n'y en a aucune. C'est une remarque fréquente des jurys.",
+     [
+      [
+       "Revue des sciences de l’éducation (2009) : p, taille de l’effet et puissance",
+       "https://www.erudit.org/fr/revues/rse/2009-v35-n1-rse2955/029931ar.pdf"
+      ]
+     ]
     ]
    ]
   }

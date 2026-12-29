@@ -234,24 +234,24 @@
       reasonEqualVar: (p) => `variances homogènes (Levene p = ${p})`,
       fisherReason: (minE) => `Effectif attendu < 5 (min = ${minE})`,
       chi2Reason: (minE) => `Tous les effectifs attendus ≥ 5 (min = ${minE})`
-    },
-    de: {
-      badge: "Automatischer Test-Berater",
-      param: "Parametrisch",
-      nonparam: "Nicht-parametrisch",
-      openCalc: "Spezialrechner öffnen →",
-      reasonNormalOk: (p) => `Normalverteilung erfüllt (Shapiro-Wilk p = ${p})`,
-      reasonNonNormal: (p) => `Keine Normalverteilung (Shapiro-Wilk p = ${p})`,
-      reasonOrdinal: "Diskrete Ordinalskala (Likert)",
-      reasonSmallN: (n) => `Kleine Gruppengröße (n = ${n})`,
-      reasonUnequalVar: (p) => `ungleiche Varianzen (Levene p = ${p}, Welch-Korrektur)`,
-      reasonEqualVar: (p) => `homogene Varianzen (Levene p = ${p})`,
-      fisherReason: (minE) => `Erwartete Zellhäufigkeit < 5 (Min. = ${minE})`,
-      chi2Reason: (minE) => `Alle erwarteten Zellhäufigkeiten ≥ 5 (Min. = ${minE})`
     }
   };
 
+  const NOMBRES = {"en": {"Correlación r de Pearson": "Pearson's correlation (r)", "Correlación Rho de Spearman": "Spearman's rho", "t de Student (Welch)": "Welch's t test", "t de Student independiente": "Independent-samples t test", "U de Mann-Whitney": "Mann-Whitney U test", "t de Student relacionada (pareada)": "Paired-samples t test", "Prueba de rangos de Wilcoxon": "Wilcoxon signed-rank test", "ANOVA de Welch (post-hoc Games-Howell)": "Welch's ANOVA (Games-Howell post hoc)", "ANOVA de un factor (post-hoc Tukey)": "One-way ANOVA (Tukey post hoc)", "Prueba H de Kruskal-Wallis (post-hoc Dunn)": "Kruskal-Wallis H test (Dunn post hoc)", "Prueba exacta de Fisher (2×2)": "Fisher's exact test (2×2)", "Chi-cuadrado de Pearson (χ²)": "Pearson's chi-square (χ²)"}, "pt": {"Correlación r de Pearson": "Correlação r de Pearson", "Correlación Rho de Spearman": "Correlação Rho de Spearman", "t de Student (Welch)": "t de Student (Welch)", "t de Student independiente": "t de Student independente", "U de Mann-Whitney": "U de Mann-Whitney", "t de Student relacionada (pareada)": "t de Student pareado", "Prueba de rangos de Wilcoxon": "Teste de postos de Wilcoxon", "ANOVA de Welch (post-hoc Games-Howell)": "ANOVA de Welch (post-hoc Games-Howell)", "ANOVA de un factor (post-hoc Tukey)": "ANOVA de um fator (post-hoc Tukey)", "Prueba H de Kruskal-Wallis (post-hoc Dunn)": "Teste H de Kruskal-Wallis (post-hoc Dunn)", "Prueba exacta de Fisher (2×2)": "Teste exato de Fisher (2×2)", "Chi-cuadrado de Pearson (χ²)": "Qui-quadrado de Pearson (χ²)"}, "fr": {"Correlación r de Pearson": "Corrélation r de Pearson", "Correlación Rho de Spearman": "Corrélation rho de Spearman", "t de Student (Welch)": "t de Student (Welch)", "t de Student independiente": "t de Student indépendant", "U de Mann-Whitney": "U de Mann-Whitney", "t de Student relacionada (pareada)": "t de Student apparié", "Prueba de rangos de Wilcoxon": "Test des rangs signés de Wilcoxon", "ANOVA de Welch (post-hoc Games-Howell)": "ANOVA de Welch (post-hoc Games-Howell)", "ANOVA de un factor (post-hoc Tukey)": "ANOVA à un facteur (post-hoc de Tukey)", "Prueba H de Kruskal-Wallis (post-hoc Dunn)": "Test H de Kruskal-Wallis (post-hoc de Dunn)", "Prueba exacta de Fisher (2×2)": "Test exact de Fisher (2×2)", "Chi-cuadrado de Pearson (χ²)": "Khi-deux de Pearson (χ²)"}};
+  const RUTAS = {"en": {"/herramientas/correlacion-spearman-apa7/": "/en/tools/spearman-pearson-correlation-apa7/", "/herramientas/t-de-student-apa7/": "/en/tools/student-t-test-apa7/", "/herramientas/u-de-mann-whitney-apa7/": "/en/tools/mann-whitney-u-apa7/", "/herramientas/prueba-wilcoxon-apa7/": "/en/tools/wilcoxon-signed-rank-apa7/", "/herramientas/anova-un-factor-apa7/": "/en/tools/one-way-anova-tukey-apa7/", "/herramientas/kruskal-wallis-apa7/": "/en/tools/kruskal-wallis-dunn-apa7/", "/herramientas/chi-cuadrado-apa7/": "/en/tools/chi-square-apa7-calculator/"}, "pt": {"/herramientas/correlacion-spearman-apa7/": "/pt/ferramentas/correlacao-spearman-pearson-apa7/", "/herramientas/t-de-student-apa7/": "/pt/ferramentas/teste-t-student-apa7/", "/herramientas/u-de-mann-whitney-apa7/": "/pt/ferramentas/u-mann-whitney-apa7/", "/herramientas/prueba-wilcoxon-apa7/": "/pt/ferramentas/teste-wilcoxon-apa7/", "/herramientas/anova-un-factor-apa7/": "/pt/ferramentas/anova-um-fator-tukey-apa7/", "/herramientas/kruskal-wallis-apa7/": "/pt/ferramentas/kruskal-wallis-dunn-apa7/", "/herramientas/chi-cuadrado-apa7/": "/pt/ferramentas/qui-quadrado-apa7/"}, "fr": {"/herramientas/correlacion-spearman-apa7/": "/fr/outils/correlation-spearman-pearson-apa7/", "/herramientas/t-de-student-apa7/": "/fr/outils/test-t-student-apa7/", "/herramientas/u-de-mann-whitney-apa7/": "/fr/outils/test-u-mann-whitney-apa7/", "/herramientas/prueba-wilcoxon-apa7/": "/fr/outils/test-wilcoxon-apa7/", "/herramientas/anova-un-factor-apa7/": "/fr/outils/anova-un-facteur-tukey-apa7/", "/herramientas/kruskal-wallis-apa7/": "/fr/outils/kruskal-wallis-dunn-apa7/", "/herramientas/chi-cuadrado-apa7/": "/fr/outils/test-khi-deux-apa7/"}};
+  const UNE = { en: ["and", "in the Pre-Post differences"], pt: ["e", "nas diferenças Pré-Pós"], fr: ["et", "sur les différences avant-après"] };
+
+  // Nombre de la prueba, enlace y conectores en el idioma de la página
   function recommend(spec) {
+    const r = recommendBase(spec), lang = String((spec || {}).lang || "es").slice(0, 2).toLowerCase();
+    if (!r || !NOMBRES[lang]) return r;
+    r.recommendedTest = NOMBRES[lang][r.recommendedTest] || r.recommendedTest;
+    r.url = RUTAS[lang][r.url] || r.url;
+    r.rationale = r.rationale.replace(") y ", ") " + UNE[lang][0] + " ").replace("en las diferencias Pre-Post", UNE[lang][1]);
+    return r;
+  }
+
+  function recommendBase(spec) {
     const s = spec || {};
     const lang = String(s.lang || "es").slice(0, 2).toLowerCase();
     const L = I18N[lang] || I18N.es;

@@ -162,6 +162,7 @@ def numeros(s, l):
 LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
 PRUEBA = {'en': 'Work Burnout (CBI-19)', 'pt': 'Burnout no Trabalho (CBI-19)', 'fr': 'Burnout au travail (CBI-19)'}
 def codigo_pagina(s, l):
+    s = s.replace('lang: "es"', f'lang: "{l}"').replace('renderPillHtml(rec, "es")', f'renderPillHtml(rec, "{l}")')
     s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l])
     s = re.sub(r'(matHeaders = \[[^\]]*)"DE"', lambda m: m.group(1) + '"' + {'en': 'SD', 'pt': 'DP', 'fr': 'ET'}[l] + '"', s)
     if l == 'en':

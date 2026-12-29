@@ -355,9 +355,17 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/contraste-hipotesis-apa7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-contraste-hipotesis.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qual-teste-estatistico-usar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/which-statistical-test-selector/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/quel-test-statistique-choisir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/permanencia/</loc>
@@ -2614,5 +2622,47 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/descriptive-statistics-correlation-table-apa7/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/tableau-descriptif-correlations-apa7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/qual-teste-estatistico-usar/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-qual-teste-estatistico-usar.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qual-teste-estatistico-usar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/which-statistical-test-selector/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/quel-test-statistique-choisir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/which-statistical-test-selector/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-which-statistical-test-selector.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qual-teste-estatistico-usar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/which-statistical-test-selector/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/quel-test-statistique-choisir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/quel-test-statistique-choisir/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-quel-test-statistique-choisir.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qual-teste-estatistico-usar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/which-statistical-test-selector/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/quel-test-statistique-choisir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
   </url>
 </urlset>

@@ -72,6 +72,12 @@
   "fr": "/fr/outils/test-khi-deux-apa7/",
   "espejo": 1
  },
+ "/herramientas/contraste-hipotesis-apa7/": {
+  "en": "/en/tools/which-statistical-test-selector/",
+  "pt": "/pt/ferramentas/qual-teste-estatistico-usar/",
+  "fr": "/fr/outils/quel-test-statistique-choisir/",
+  "espejo": 1
+ },
  "/herramientas/conversor-tamano-efecto/": {
   "en": "/en/tools/effect-size-converter/",
   "pt": "/pt/ferramentas/conversor-tamanho-efeito/",

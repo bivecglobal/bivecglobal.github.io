@@ -202,6 +202,13 @@
   "src": "/en/tools/img/apa7-table-example-student-t-test.webp",
   "w": 1200
  },
+ "/en/tools/which-statistical-test-selector/": {
+  "alt": "Example APA 7 table: Correlation between Academic_Stress and Performance (n = 15)",
+  "cap": "Correlation between Academic_Stress and Performance (n = 15). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-which-statistical-test-selector.webp",
+  "w": 1200
+ },
  "/en/tools/wilcoxon-signed-rank-apa7/": {
   "alt": "Example APA 7 table: Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10)",
   "cap": "Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10). Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -356,6 +363,13 @@
   "src": "/fr/outils/img/exemple-tableau-apa7-puissance-statistique-gpower.webp",
   "w": 1200
  },
+ "/fr/outils/quel-test-statistique-choisir/": {
+  "alt": "Exemple de tableau APA 7 : Corrélation entre Stress_Academique et Performance (n = 15)",
+  "cap": "Corrélation entre Stress_Academique et Performance (n = 15). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-quel-test-statistique-choisir.webp",
+  "w": 1200
+ },
  "/fr/outils/regression-lineaire-simple-apa7/": {
   "alt": "Exemple de tableau APA 7 : Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10)",
   "cap": "Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -466,6 +480,13 @@
   "cap": "Prueba de independencia Chi-cuadrado de Pearson y V de Cramér (N = 120). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 675,
   "src": "/herramientas/img/ejemplo-tabla-apa7-chi-cuadrado.webp",
+  "w": 1200
+ },
+ "/herramientas/contraste-hipotesis-apa7/": {
+  "alt": "Tabla APA 7 de ejemplo: Correlación entre Estres_Academico y Rendimiento (n = 15)",
+  "cap": "Correlación entre Estres_Academico y Rendimiento (n = 15). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-contraste-hipotesis.webp",
   "w": 1200
  },
  "/herramientas/conversor-tamano-efecto/": {
@@ -767,6 +788,13 @@
   "cap": "Rede psicométrica de sintomas e suas conexões. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 975,
   "src": "/pt/ferramentas/img/exemplo-psicometria-redes.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/qual-teste-estatistico-usar/": {
+  "alt": "Exemplo de tabela APA 7: Correlação entre Estresse_Academico e Rendimento (n = 15)",
+  "cap": "Correlação entre Estresse_Academico e Rendimento (n = 15). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-qual-teste-estatistico-usar.webp",
   "w": 1200
  },
  "/pt/ferramentas/qui-quadrado-apa7/": {
