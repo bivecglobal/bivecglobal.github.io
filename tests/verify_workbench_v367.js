@@ -40,9 +40,9 @@ const i18nTools = [
   "pt/limpeza-dados-questionario/index.html",
 ].filter(exists);
 
-check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 33 i18n tools", () => {
+check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n tools", () => {
   assert.strictEqual(esTools.length, 35, `Expected 35 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 33, `Expected 33 i18n tools, got ${i18nTools.length}`);
+  assert.strictEqual(i18nTools.length, 59, `Expected 59 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");

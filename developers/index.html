@@ -238,9 +238,23 @@
     .wiki-tbl td { color:var(--muted); padding:.72rem 1.1rem; border-bottom:1px solid var(--line); }
     .wiki-tbl tr:last-child th, .wiki-tbl tr:last-child td { border-bottom:none; }
 
+    /* PLANES DE API (PUERTA SEPARADA PARA DESARROLLADORES Y AGENTES IA) */
+    .api-plans-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35rem; margin-top:.4rem; }
+    .api-plan { background:#FFFFFF; border:1px solid var(--line); border-radius:16px; padding:1.55rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 4px 16px -12px rgba(15,23,42,0.12); }
+    .api-plan.featured { border:2px solid var(--brand); box-shadow:0 16px 34px -20px rgba(20,43,71,0.28); position:relative; }
+    .api-plan-kicker { display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ok); margin-bottom:.4rem; }
+    .api-plan h3 { margin:0 0 .35rem; font-size:1.1rem; font-weight:800; color:var(--ink); letter-spacing:-.015em; }
+    .api-plan-price { font-size:1.9rem; font-weight:800; letter-spacing:-.03em; color:var(--brand); line-height:1.1; margin:.35rem 0 .6rem; font-variant-numeric:tabular-nums; }
+    .api-plan-price small { font-size:.82rem; font-weight:600; color:var(--muted); letter-spacing:0; }
+    .api-plan-desc { margin:0 0 .85rem; font-size:.87rem; color:var(--muted); line-height:1.55; }
+    .api-plan-list { margin:0; padding:0 0 0 1.1rem; font-size:.85rem; color:var(--ink); line-height:1.65; }
+    .api-plan-list li { margin-bottom:.32rem; }
+    .api-plan-foot { margin:.55rem 0 0; font-size:.77rem; color:var(--muted); }
+    .api-door-note { margin-top:1.15rem; padding:.9rem 1.15rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:.84rem; color:var(--muted); line-height:1.55; }
+
     @media (max-width:960px) {
       .dev-hero { grid-template-columns:1fr; gap:1.85rem; padding:2.4rem 0 2.75rem; }
-      .tracks-3 { grid-template-columns:1fr; gap:1.25rem; }
+      .tracks-3, .api-plans-grid { grid-template-columns:1fr; gap:1.25rem; }
       .arch-flow { grid-template-columns:1fr; gap:.6rem; }
       .arch-arr { width:28px; height:28px; margin:0 auto; display:inline-flex; align-items:center; justify-content:center; transform:rotate(90deg); font-size:1.1rem; line-height:1; }
     }
@@ -395,6 +409,7 @@
 
       <div class="btn-row">
         <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Probar la API</a>
+        <a class="btn btn-soft" href="#planes-api">Planes API</a>
         <a class="btn btn-soft" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">Ver el código</a>
       </div>
 
@@ -515,6 +530,77 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
 
   <div class="sec-band">
     <div class="wrap">
+  <section id="planes-api" class="sec" aria-labelledby="secApiPlans">
+    <div class="sec-head">
+      <p class="sec-kicker">Planes API REST y MCP · Puerta separada para software</p>
+      <h2 id="secApiPlans">Escala de pruebas gratis a producción comercial</h2>
+      <p class="sec-sub">El paquete Python/R (MIT) y el Sandbox público son gratis siempre. Los planes pagos cubren cuota alta con llave <code>X-API-Key</code>, acuerdos de servicio (SLA) y soporte técnico de integración.</p>
+    </div>
+
+    <div class="api-plans-grid">
+      <article class="api-plan">
+        <div>
+          <span class="api-plan-kicker">Sin tarjeta · Para siempre</span>
+          <h3>Sandbox / Open Source</h3>
+          <div class="api-plan-price">$0 <small>USD / mes</small></div>
+          <p class="api-plan-desc">Para investigación, prototipos, docentes y agentes de IA en prueba.</p>
+          <ul class="api-plan-list">
+            <li><strong>60 req/min</strong> en <code>api.somosbivec.com</code> sin registro</li>
+            <li>Servidor <strong>MCP remoto</strong> y paquete PyPI <code>MIT</code> ilimitado en local</li>
+            <li>Salida <strong>JSON</strong> y <strong>HL7 FHIR R4 / LOINC</strong></li>
+            <li>22 países de alerta Ítem 9 incluidos</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-soft" style="width:100%;" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Probar API ahora ↗</a>
+          <p class="api-plan-foot">Sin llave obligatoria · Uso justo comunitario</p>
+        </div>
+      </article>
+
+      <article class="api-plan featured">
+        <div>
+          <span class="api-plan-kicker">Apps, clínicas y startups</span>
+          <h3>API Comercial (Pro)</h3>
+          <div class="api-plan-price">$39 <small>USD / mes</small></div>
+          <p class="api-plan-desc">Para plataformas de telemedicina, RR. HH., historias clínicas y bots en producción.</p>
+          <ul class="api-plan-list">
+            <li>Llave dedicada <strong><code>X-API-Key</code></strong> con hasta <strong>600 req/min</strong></li>
+            <li><strong>50.000 calificaciones/mes</strong> en Cloudflare Edge</li>
+            <li>Aviso anticipado de cambios de versión y <strong>soporte por correo (&lt; 48 h)</strong></li>
+            <li>Licencia comercial limpia (sin campos <code>CC BY-NC</code>)</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn" style="width:100%;" href="mailto:lab@somosbivec.com?subject=Solicitud%20llave%20API%20Comercial%20BIVEC%20(%2439%2Fmes)&amp;body=Hola%20equipo%20BIVEC%2C%0A%0AQuisiera%20activar%20una%20llave%20X-API-Key%20en%20el%20plan%20API%20Comercial%20(%2439%20USD%2Fmes).%0A%0A-%20Producto%20o%20empresa%3A%20%0A-%20Instrumentos%20a%20integrar%3A%20%0A-%20Volumen%20mensual%20estimado%3A%20">Solicitar llave API ($39/mes)</a>
+          <p class="api-plan-foot">Activación manual en 24 h · Invoice USD · Cancela cuando quieras</p>
+        </div>
+      </article>
+
+      <article class="api-plan">
+        <div>
+          <span class="api-plan-kicker">Alto volumen · Salud / EdTech</span>
+          <h3>Enterprise / SLA</h3>
+          <div class="api-plan-price">A medida <small>contrato anual</small></div>
+          <p class="api-plan-desc">Para aseguradoras, redes hospitalarias, ERPs universitarios y despliegues propios.</p>
+          <ul class="api-plan-list">
+            <li>Cuota personalizada o <strong>despliegue privado (Docker / Cloudflare Worker)</strong></li>
+            <li>Integración <strong>HL7 FHIR R4</strong> y validación con tu equipo de ingeniería</li>
+            <li>Acuerdo de procesamiento de datos (<strong>DPA</strong>) y facturación institucional</li>
+            <li>Revisión dedicada de baremos locales o nuevos instrumentos abiertos</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-soft" style="width:100%;" href="mailto:lab@somosbivec.com?subject=Consulta%20API%20Enterprise%20%2F%20SLA%20BIVEC&amp;body=Hola%20equipo%20BIVEC%2C%0A%0ANecesitamos%20cotizar%20un%20plan%20Enterprise%20%2F%20SLA%20para%20la%20API%20psicom%C3%A9trica.%0A%0A-%20Instituci%C3%B3n%20o%20empresa%3A%20%0A-%20Pa%C3%ADs%3A%20%0A-%20Caso%20de%20uso%20y%20volumen%3A%20">Solicitar cotización Enterprise</a>
+          <p class="api-plan-foot">Proforma PDF disponible · Cero datos personales en servidor</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="api-door-note">
+      <strong>¿Buscas aplicar tests con pacientes, colegios o normativa SST sin programar?</strong> Estos planes son solo para integración por código (API/MCP). Los planes para psicólogos, universidades y empresas están en <a class="u" href="/instituciones/">Planes para Instituciones y Profesionales →</a>.
+    </div>
+  </section>
+
   <section class="sec" aria-labelledby="secManifests">
     <div class="sec-head">
       <h2 id="secManifests">Catálogos legibles por máquina y scripts auditables</h2>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de Normalité Shapiro-Wilk en ligne (Tableau APA 7) | BIVEC</title>
+  <meta name="description" content="Calculez le W de Shapiro-Wilk, la p-valeur, l'asymétrie et l'aplatissement sans serveur avec export Word APA 7 prêt pour votre thèse." />
+  <link rel="canonical" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Test de Normalité Shapiro-Wilk en ligne (Tableau APA 7) | BIVEC" />
+  <meta property="og:description" content="Calculez le W de Shapiro-Wilk, la p-valeur, l'asymétrie et l'aplatissement sans serveur avec export Word APA 7 prêt pour votre thèse." />
+  <meta property="og:url" content="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Test de Normalité de Shapiro-Wilk en ligne","url":"https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/","inLanguage":"fr","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Français","item":"https://somosbivec.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculatrices APA 7","item":"https://somosbivec.com/fr/outils/"},{"@type":"ListItem","position":3,"name":"Test de Normalité de Shapiro-Wilk en ligne","item":"https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/"}]}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v365" />
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
+  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v372" />
+  <script src="/shared/bivec-chrome.js?v=20261227v367" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261229v372" defer></script>
+  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
+
+</head>
+<body class="bpt-page" data-bvc-workbench="1">
+<a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
+<header id="siteHeader" class="bvc-hdr"><div class="bvc-hdr-in">
+      <a class="bvc-brand" href="/fr/" aria-label="BIVEC Open Lab Français"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Français</span></span></a>
+      <nav class="bvc-nav" aria-label="Navigation principale">
+        <a class="bvc-nav-link" href="/fr/studio/">Studio</a>
+        <a class="bvc-nav-link" aria-current="page" href="/fr/outils/">Calculatrices</a>
+        <a class="bvc-nav-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ</a>
+        <a class="bvc-nav-link" href="/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/">Guide</a>
+        <a class="bvc-nav-link" href="/">Español</a>
+      </nav>
+      <div class="bvc-hdr-actions"><button type="button" class="bvc-icon-btn" data-bvc-tema aria-label="Alternar tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" class="bvc-icon-btn bvc-mob-toggle" data-menu aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div>
+    </div></header>
+    <div id="bvcMobDrawer" class="bvc-mob-drawer" hidden><nav class="bvc-mob-list" aria-label="Menu mobile">
+      <a class="bvc-mob-a" href="/fr/">Accueil (FR)</a>
+      <a class="bvc-mob-a" href="/fr/studio/">BIVEC Studio</a>
+      <a class="bvc-mob-a" href="/fr/outils/">Calculatrices APA 7</a>
+      <a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a>
+      <a class="bvc-mob-a" href="/en/">English (EN)</a>
+      <a class="bvc-mob-a" href="/pt/">Português (BR)</a>
+      <a class="bvc-mob-a" href="/">Español</a>
+    </nav></div>
+    <nav class="bvm-tabs no-print" aria-label="Navigation mobile">
+      <a href="/fr/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a>
+      <a href="/fr/outils/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a>
+      <a href="/fr/outils/iramuteq-en-ligne-reinert/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/></svg><span>IRaMuTeQ</span></a>
+      <span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span>
+    </nav>
+<main id="main-content" class="bpt-wrap">
+
+    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/fr/">BIVEC Français</a><span>›</span><a href="/fr/outils/">Calculatrices APA 7</a><span>›</span><span>Test de Normalité de Shapiro-Wilk en ligne</span></nav>
+    <section class="bpt-hero">
+      <span class="bpt-eyebrow">Calculatrice APA 7 · 100 % Locale · Word .docx</span>
+      <h1>Test de Normalité de Shapiro-Wilk en ligne</h1>
+      <p class="lead">Calculez le W de Shapiro-Wilk, la p-valeur, l'asymétrie et l'aplatissement sans serveur avec export Word APA 7 prêt pour votre thèse.</p>
+      <div class="bpt-badges"><span>100 % local (0 octet envoyé)</span><span>Parité R / Python</span><span>Tableau Word (.docx) APA 7</span><span>Gratuit · Sans compte</span></div>
+    </section>
+    <div id="bptCalcRoot"></div>
+    <h2 class="bpt-sec-h">Autres calculatrices APA 7</h2>
+    <div class="bpt-grid">
+      <a class="bpt-tile" href="/fr/outils/alpha-cronbach-omega-mcdonald/"><h3>Calculateur Alpha de Cronbach &amp; Oméga de McDonald</h3><p>Calculez l'alpha de Cronbach et l'oméga de McDonald gratuitement dans votre navigateur avec export tableau Word APA 7 pour mémoire et thèse.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/fr/outils/v-aiken-validite-contenu/"><h3>Calculateur V d'Aiken (Validité de contenu)</h3><p>Calculez le coefficient V d'Aiken et son IC 95 % à partir d'un jury d'experts localement dans votre navigateur avec export Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/fr/outils/calculateur-taille-echantillon/"><h3>Calculateur de Taille d'Échantillon (Mémoire &amp; Thèse)</h3><p>Estimez la taille minimale d'échantillon (population finie ou infinie) avec marge de perte et export Word APA 7 gratuit.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/fr/outils/test-khi-deux-apa7/"><h3>Calculateur Test du Khi-Deux (χ²) &amp; Fisher</h3><p>Calculez le Khi-deux d'indépendance, le test exact de Fisher et le V de Cramér localement avec tableau Word APA 7.</p><span class="bpt-go">→</span></a>
+    </div>
+</main>
+<footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about"><a class="bvc-brand" href="/fr/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Français</span></span></a><p>Laboratoire indépendant de biostatistique, IRaMuTeQ en ligne et calculatrices APA 7 100 % locales dans votre navigateur (0 donnée envoyée · RGPD).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
+      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Calculatrices APA 7</p><a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Alpha de Cronbach &amp; Oméga</a><a href="/fr/outils/v-aiken-validite-contenu/">V d'Aiken</a><a href="/fr/outils/test-normalite-shapiro-wilk/">Shapiro-Wilk</a><a href="/fr/outils/indice-changement-fiable-rci/">RCI Clinique</a><a href="/fr/outils/">Toutes les calculatrices →</a></div>
+      <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio (FR)</p><a href="/fr/studio/">Accueil Studio</a><a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a><a href="/fr/outils/generateur-tableau-1/">Tableau 1 Clinique</a><a href="/fr/outils/psychometrie-reseaux/">Analyse de réseaux</a></div>
+      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Autres éditions</p><a href="/en/">English (EN)</a><a href="/pt/">Português (BR)</a><a href="/">Español (ES)</a><a href="/developers/#planes-api">API REST &amp; MCP</a></div>
+    </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Science ouverte</span><span>0 octet envoyé · Exécution 100 % locale · Licence MIT</span></div></div></footer>
+
+    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
+    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
+    <script src="/shared/bivec-calc-i18n.js?v=20261229v372" defer></script>
+    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","shapiro","fr");});</script>
+</body>
+</html>

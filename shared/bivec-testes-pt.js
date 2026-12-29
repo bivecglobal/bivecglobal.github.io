@@ -1,0 +1,452 @@
+/* BIVEC Open Lab — Motor Unificado dos Testes Psicológicos em Português (Brasil)
+ * 100 % local no navegador (0 PII enviado), integrado a BivecInforme (PDF Grátis + Marca Branca + Word Pro),
+ * exportação CSV (SPSS/Excel/Jamovi), alerta imediato CVV 188 e controle de qualidade de resposta.
+ */
+(function (global) {
+  "use strict";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function num(v, d) { return v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d).replace(".", ","); }
+  function todayBR() { return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }); }
+  function dlCsv(filename, rows) {
+    var csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (c) {
+        var t = String(c == null ? "" : c);
+        if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t;
+        return '"' + t.replace(/"/g, '""') + '"';
+      }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+  function isPro() {
+    try {
+      var s = JSON.parse(localStorage.getItem("bivec:session") || "null");
+      return !!(s && s.workspace && /^(pro|institutional|enterprise)$/i.test(s.workspace.plan || ""));
+    } catch (e) { return false; }
+  }
+  function openUpgrade() {
+    if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
+      global.BivecPaywall.open({ source: "informe_pt", feature: "Relatório Word (.docx) + Marca Branca" });
+    } else {
+      location.href = "/instituciones/#planes";
+    }
+  }
+
+  function calcLongstring(vals) {
+    var maxR = 1, cur = 1;
+    for (var i = 1; i < vals.length; i++) {
+      if (vals[i] === vals[i - 1]) { cur++; if (cur > maxR) maxR = cur; } else cur = 1;
+    }
+    return maxR;
+  }
+  function calcSD(vals) {
+    if (vals.length < 2) return 0;
+    var m = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    var v = vals.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (vals.length - 1);
+    return Math.sqrt(v);
+  }
+
+  var V = "BFE3CF", A = "FBE3A1", N = "F7C08A", R = "F2A7A0", NAVY = "1E3A5F";
+
+  function buildReportModel(testId, spec, state, res) {
+    var nombre = state.meta.name || "Anônimo";
+    var edad = state.meta.age || "";
+    var ambito = state.meta.ambito || "Autoconhecimento / Rastreio";
+    var fichaBase = [
+      ["Pessoa avaliada", nombre],
+      ["Idade", edad ? edad + " anos" : ""],
+      ["Data da avaliação", todayBR()],
+      ["Âmbito", ambito]
+    ];
+    var LIM = "Os resultados referem-se ao momento da aplicação. Um questionário de autorrelato não substitui entrevista clínica, diagnóstico profissional nem testes privativos do SATEPSI/CFP.";
+    var CONF = "Documento confidencial. Deve ser entregue apenas à pessoa avaliada ou a quem ela autorizar.";
+
+    if (testId === "rses") {
+      var tot = res.total, bajo = tot <= 25, medio = tot >= 26 && tot <= 29;
+      var sug = {
+        motivo: ["Rastreio de autoestima global com a Escala de Rosenberg (RSES-10) como apoio clínico, educacional ou de autoconhecimento.", "Avaliação inicial solicitada para identificar recursos de autovalorização."],
+        conclu: bajo ? ["A pontuação (" + tot + "/40) situa-se na faixa baixa (<= 25), indicando autocrítica elevada ou vulnerabilidade na autovalorização que merece investigação em entrevista."] : medio ? ["A pontuação (" + tot + "/40) situa-se na faixa média (26–29), indicando autoestima funcional com oportunidades de fortalecimento."] : ["A pontuação (" + tot + "/40) situa-se na faixa elevada (30–40), sugerindo autovalorização positiva e consistente."],
+        rec: bajo ? ["Explorar fatores emocionais associados (como PHQ-9 / GAD-7) e rede de apoio em entrevista.", "Estabelecer metas graduadas de autoeficácia e reaplicar a RSES-10 em 4 a 8 semanas."] : ["Manter hábitos e vínculos protetores da autovalorização atual.", "Conversar os resultados em devolutiva considerando o contexto de vida recente."]
+      };
+      return {
+        lang: "pt", test: "rses", corto: "Relatório Autoestima Rosenberg",
+        titulo: "Relatório de Avaliação de Autoestima (RSES-10)",
+        sub: "Escala de Autoestima de Rosenberg — versão brasileira (Hutz & Zanon, 2011)",
+        cabeza: "BIVEC Open Lab · Escala de Rosenberg (RSES-10 · PT-BR)",
+        pie: "BIVEC Open Lab · somosbivec.com/pt/escala-rosenberg/ · Hutz & Zanon (2011)",
+        archivo: "Relatorio_Autoestima_Rosenberg_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "BR", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita a avaliação e qual objetivo deseja responder" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicou-se a Escala de Autoestima de Rosenberg em português do Brasil (RSES-10; Hutz & Zanon, 2011; 10 itens, pontuação de 10 a 40; itens 3, 5, 8, 9 e 10 invertidos). Faixas orientativas: 10–25 baixa, 26–29 média, 30–40 elevada." }, { t: "texto", pide: "outras técnicas utilizadas: entrevista, observação, outras escalas" }] },
+          { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuação RSES-10 de 10 a 40", filas: [{ n: "Autoestima global (RSES-10)", v: tot, max: 40, txt: tot + " de 40 · " + res.band, corte: 25, tramos: [[25, R], [29, A], [40, V]], sub: "Itens diretos: " + res.posSum + "/20 · Itens invertidos: " + res.negSum + "/20" }] }, { t: "nota", x: "Vermelho: baixa (<= 25). Amarelo: média (26–29). Verde: elevada (30–40)." }, { t: "fijo", n: "Leitura psicométrica:", x: res.interp }] },
+          { h: "Conclusões", b: [{ t: "texto", pide: "conclusão sobre autovalorização e contexto", x: sug.conclu[0] }] },
+          { h: "Recomendações", b: [{ t: "texto", pide: "passos e acompanhamento recomendados", x: sug.rec.join("\n"), lista: 1 }] },
+          { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: LIM }, { t: "fijo", x: CONF }] },
+          { anexo: 1, h: "Anexo: respostas por item", b: [{ t: "tabla", cab: ["Item", "Resposta bruta (1–4)", "Pontuação (1–4)"], an: [58, 21, 21], filas: res.rows, neg: [0] }] }
+        ]
+      };
+    }
+
+    if (testId === "phq_gad") {
+      var alto = res.phq9 >= 10 || res.gad7 >= 10, item9 = res.item9;
+      var rec = (item9 > 0 ? ["Avaliar diretamente o risco de autolesão/suicídio nesta consulta e pactuar plano de segurança e rede de apoio (Brasil: CVV Ligue 188, 24h gratuito)."] : []).concat(alto || item9 > 0 ? ["Realizar entrevista clínica estruturada (critérios CID-11 / DSM-5-TR).", "Investigar duração dos sintomas, prejuízo funcional, histórico de hipomania/mania e causas médicas.", "Reaplicar PHQ-9 e GAD-7 em 2 a 4 semanas para acompanhar resposta."] : ["Manter acompanhamento preventivo habitual e reaplicar se surgirem novos sintomas."]);
+      var sug = {
+        motivo: ["Rastreio emocional inicial para verificar frequência de sintomas depressivos e ansiosos nas últimas duas semanas.", "Acompanhamento clínico periódico de evolução sintomática."],
+        conclu: (item9 > 0 ? ["A resposta positiva no item 9 requer avaliação direta imediata de segurança e acolhimento clínico."] : []).concat(alto ? ["A pontuação atinge ou supera o ponto de corte orientativo (>= 10), justificando entrevista clínica aprofundada sem constituir diagnóstico isolado."] : ["As pontuações situam-se abaixo do ponto de corte orientativo (10), indicando baixa frequência de sintomas nas últimas duas semanas."]),
+        rec: rec
+      };
+      return {
+        lang: "pt", test: "phq", corto: "Relatório PHQ-9 e GAD-7",
+        titulo: "Relatório de Rastreio — Depressão e Ansiedade",
+        sub: "PHQ-9 (Santos et al., 2013) e GAD-7 (Moreno et al., 2016) · Últimas 2 semanas",
+        cabeza: "BIVEC Open Lab · PHQ-9 e GAD-7 (PT-BR)",
+        pie: "BIVEC Open Lab · somosbivec.com/pt/phq-gad/ · Rastreio não diagnóstico",
+        archivo: "Relatorio_PHQ9_GAD7_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "BR", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Motivo da avaliação", b: [{ t: "texto", pide: "motivo da consulta e quem solicita o rastreio" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, USP/Pelotas) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de domínio público (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
+          { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuações PHQ-9, GAD-7 e PHQ-ADS", filas: [
+            { n: "PHQ-9 · Sintomas depressivos", v: res.phq9, max: 27, txt: res.phq9 + " de 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Ponto de corte orientativo: 10" },
+            { n: "GAD-7 · Sintomas de ansiedade", v: res.gad7, max: 21, txt: res.gad7 + " de 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Ponto de corte orientativo: 10" },
+            { n: "PHQ-ADS · Sofrimento combinado", v: res.ads, max: 48, txt: res.ads + " de 48 · " + res.adsBand, corte: 20, tramos: [[10, V], [20, A], [30, N], [48, R]], sub: "Ponto de corte orientativo: 20" }
+          ] }, { t: "nota", x: "Verde: mínimo. Amarelo: leve. Laranja: moderado. Vermelho: moderadamente grave ou grave." }, { t: "fijo", n: "Item 9 (ideias de morte ou autolesão):", x: spec.options[item9].l + " (" + item9 + " de 3)." + (item9 > 0 ? " Requer avaliação clínica direta." : "") }] },
+          { h: "Análise e integração clínica", b: [{ t: "texto", pide: "integração das pontuações com a entrevista e história clínica", x: sug.conclu[0] }] },
+          { h: "Recomendações e encaminhamento", b: [{ t: "texto", pide: "plano, encaminhamento e data de retorno", x: rec.join("\n"), lista: 1 }].concat(item9 > 0 ? [{ t: "fijo", n: "Apoio imediato no Brasil:", x: "CVV — Centro de Valorização da Vida: Ligue 188 (24 horas, gratuito e sigiloso) ou acesse cvv.org.br. Emergência médica: SAMU 192." }] : []) },
+          { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: "PHQ-9 e GAD-7 são escalas de rastreio de domínio público (Pfizer) e não substituem diagnóstico médico ou psicológico. " + LIM }, { t: "fijo", x: CONF }] },
+          { anexo: 1, h: "Anexo: respostas por item", b: [{ t: "tabla", cab: ["Código", "Sintoma", "Resposta", "Pontos"], an: [12, 52, 24, 12], filas: res.rows, marca: spec.items.map(function (it) { return it.id === "PHQ9" && item9 > 0; }) }] }
+        ]
+      };
+    }
+
+    if (testId === "cbi") {
+      var B = [[50, V], [75, A], [100, R]];
+      var altos = res.dims.filter(function (d) { return d.score >= 50; });
+      var rec = (res.dims[0].score >= 75 ? ["Oferecer avaliação voluntária de sintomas depressivos e ansiosos (ex.: PHQ-9 / GAD-7) e acolhimento psicológico."] : []).concat(altos.length ? ["Revisar carga de trabalho, pausas, horários e autonomia junto à liderança (alinhado à NR-1 / PGR de Riscos Psicossociais).", "Definir medidas organizacionais concretas com responsáveis e prazos.", "Reaplicar o CBI-19 em 3 a 6 meses para monitorar evolução."] : ["Preservar os fatores protetores atuais e monitorar anualmente ou em mudanças de função."]);
+      var sug = {
+        motivo: ["Avaliação preventiva de desgaste ocupacional (burnout) no trabalho atual.", "Rastreio solicitado diante de sinais de fadiga laboral ou sobrecarga percebida."],
+        conclu: altos.length ? ["Identifica-se desgaste em nível de atenção em " + altos.map(function (x) { return x.name.toLowerCase(); }).join(" e ") + " (>= 50), recomendando ajustes organizacionais e recuperação ativa."] : ["As três dimensões de burnout encontram-se na faixa baixa (< 50)."],
+        rec: rec
+      };
+      return {
+        lang: "pt", test: "cbi", corto: "Relatório Burnout CBI-19",
+        titulo: "Relatório de Desgaste Ocupacional (Burnout)",
+        sub: "Copenhagen Burnout Inventory — versão brasileira (Campos, Carlotto & Marôco, 2013)",
+        cabeza: "BIVEC Open Lab · Burnout CBI-19 (PT-BR)",
+        pie: "BIVEC Open Lab · somosbivec.com/pt/burnout-laboral/ · Campos et al. (2013)",
+        archivo: "Relatorio_Burnout_CBI19_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "BR", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita e qual situação de trabalho motiva a avaliação" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicou-se o Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; versão brasileira Campos, Carlotto & Marôco, 2013). Cada dimensão varia de 0 a 100 e é interpretada separadamente." }, { t: "texto", pide: "outras fontes: entrevista, observação do posto de trabalho" }] },
+          { h: "Resultados", junto: 90, b: [{ t: "niveles", alt: "Pontuação CBI-19 de 0 a 100", filas: res.dims.map(function (d) { return { n: d.name, v: d.score, max: 100, txt: num(d.score, 1) + " · " + d.band, corte: 50, tramos: B, sub: d.sub }; }) }, { t: "nota", x: "Abaixo de 50: baixo. De 50 a 74: moderado. A partir de 75: alto. Linha tracejada = ponto de atenção (50)." }, { t: "tabla", cab: ["Dimensão", "Pontuação (0–100)", "Nível"], an: [48, 24, 28], filas: res.dims.map(function (d) { return [d.name, num(d.score, 1), d.band]; }), marca: res.dims.map(function (d) { return d.score >= 50; }), neg: [0] }] },
+          { h: "Análise e conclusões", b: [{ t: "texto", pide: "conclusão sobre o desgaste e sua relação com as condições de trabalho", x: sug.conclu[0] }] },
+          { h: "Recomendações e NR-1", b: [{ t: "texto", pide: "plano de ação e acompanhamento", x: rec.join("\n"), lista: 1 }] },
+          { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: "O burnout é classificado pela CID-11 (QD85) como fenômeno ocupacional, não como diagnóstico psiquiátrico. Para empresas no Brasil, este rastreio individual complementa — mas não substitui isoladamente — o gerenciamento coletivo de riscos psicossociais do PGR (NR-1 / Portaria MTE nº 1.419/2024). " + LIM }, { t: "fijo", x: CONF }] }
+        ]
+      };
+    }
+
+    if (testId === "holland") {
+      var top3 = res.ranked.slice(0, 3);
+      var sug = {
+        motivo: ["Processo de orientação vocacional para explorar opções de graduação ou formação técnica no Brasil.", "Acompanhamento para confirmar ou redirecionar escolhas de carreira."],
+        conclu: ["O perfil evidencia interesses predominantes nas áreas " + top3.map(function (a) { return a.name; }).join(", ") + " (código Holland " + res.code + "), compatíveis com as trilhas de formação sugeridas."],
+        rec: ["Comparar matrizes curriculares (Sisu/Enem, graduação e cursos técnicos SENAI/IFs) das 3 áreas principais.", "Conversar com profissionais atuantes nessas áreas antes da escolha definitiva."]
+      };
+      return {
+        lang: "pt", test: "voc", corto: "Relatório Vocacional Holland",
+        titulo: "Relatório de Orientação Vocacional (RIASEC)",
+        sub: "Interesses profissionais segundo o modelo de Holland (O*NET® Mini-IP · PT-BR)",
+        cabeza: "BIVEC Open Lab · Orientação Vocacional (PT-BR)",
+        pie: "BIVEC Open Lab · somosbivec.com/pt/orientacao-vocacional/ · O*NET® Mini-IP",
+        archivo: "Relatorio_Vocacional_Holland_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "BR", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Motivo da orientação", b: [{ t: "texto", pide: "momento atual e qual decisão de estudo ou carreira deseja apoiar" }] },
+          { h: "Instrumento", b: [{ t: "fijo", x: "Aplicou-se o inventário de 30 atividades baseado no O*NET® Mini Interest Profiler (modelo RIASEC de Holland), adaptado ao português do Brasil. Mede interesses e preferências, não aptidão nem rendimento acadêmico." }] },
+          { h: "Resultados: Hexágono de Holland", junto: 95, b: [{ t: "holland", filas: res.ranked.map(function (a) { return { c: a.code, n: a.name, v: a.score }; }) }, { t: "fijo", n: "Código de Holland: " + res.code + ".", x: "As três áreas principais são " + top3.map(function (a) { return a.name + " (" + a.score + " de 20)"; }).join(", ") + "." }, { t: "tabla", cab: ["Área", "Pontuação", "Nível", "Perfil de interesse"], an: [24, 14, 14, 48], filas: res.ranked.map(function (a) { return [a.name + " (" + a.code + ")", a.score + " de 20", a.band, a.sub]; }), marca: res.ranked.map(function (_, i) { return i < 3; }), neg: [0] }] },
+          { h: "Trilhas de formação no Brasil para explorar", b: [{ t: "tabla", cab: ["Área", "Graduação (Sisu / Universidades)", "Formação técnica / Tecnólogo"], an: [22, 42, 36], filas: top3.map(function (a) { return [a.name + " (" + a.code + ")", a.uni, a.tec]; }), neg: [0] }] },
+          { h: "Conclusões", b: [{ t: "texto", pide: "síntese das opções vocacionais mais promissoras", x: sug.conclu[0] }] },
+          { h: "Plano de ação", b: [{ t: "texto", pide: "passos práticos para pesquisar cursos e carreiras", x: sug.rec.join("\n"), lista: 1 }] },
+          { h: "Alcance ético e créditos", b: [{ t: "fijo", x: "Os interesses evoluem com novas experiências. " + LIM }, { t: "fijo", x: CONF }, { t: "nota", x: "Inclui adaptações das O*NET® Career Exploration Tools (USDOL/ETA) sob a O*NET Tools Developer License." }] }
+        ]
+      };
+    }
+
+    // Big Five PT-BR
+    var fuera = res.domains.filter(function (d) { return d.band !== "Médio"; });
+    var sugBF = {
+      motivo: ["Avaliação exploratória de traços de personalidade (Big Five) para autoconhecimento, pesquisa ou acompanhamento.", "Levantamento de perfil comportamental como apoio complementar à entrevista."],
+      conclu: [fuera.length ? ("O perfil destaca variações em " + fuera.slice(0, 3).map(function (x) { return x.name + " (" + x.band.toLowerCase() + ", T " + num(x.t, 1) + ")"; }).join(", ") + ", que devem ser contextualizadas em entrevista.") : "Os cinco fatores situam-se na faixa média normativa (T 45 a 55), sem polarizações extremas."],
+      rec: ["Realizar devolutiva valorizando primeiro os recursos pessoais observados no perfil.", "Integrar os traços com exemplos concretos de comportamento e história de vida."]
+    };
+    return {
+      lang: "pt", test: "bf", corto: "Relatório Big Five (IPIP-NEO-120)",
+      titulo: "Relatório de Perfil de Personalidade Big Five",
+      sub: "Cinco Grandes Fatores e 30 Facetas (IPIP-NEO-120 · PT-BR)",
+      cabeza: "BIVEC Open Lab · Big Five (IPIP-NEO-120 · PT-BR)",
+      pie: "BIVEC Open Lab · somosbivec.com/pt/big-five/ · Domínio público IPIP",
+      archivo: "Relatorio_BigFive_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+      pais: "BR", sug: sugBF, ficha: fichaBase,
+      secciones: [
+        { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita a avaliação e qual objetivo deseja responder" }] },
+        { h: "Instrumento e qualidade do protocolo", b: [{ t: "fijo", x: "Aplicou-se o inventário público IPIP-NEO-120 adaptado ao português do Brasil (120 itens, 5 fatores e 30 facetas; Goldberg et al., 2006; Johnson, 2014). Escores T provisórios baseados na amostra ibero-americana BIVEC (N = 2.518)." }, { t: "tabla", cab: ["Indicador", "Valor", "Critério", "Status"], an: [42, 18, 22, 18], filas: [["Itens respondidos", "120 de 120", "Completo", "Conforme"], ["Respostas idênticas seguidas", String(res.maxRun), "Menos de 12", res.maxRun < 12 ? "Conforme" : "Revisar"], ["Variabilidade (IRV)", num(res.irv, 2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "Revisar"], ["Duração", res.durStr, "3 min ou mais", res.durSec >= 180 ? "Conforme" : "Rápido"]] }] },
+        { h: "Resultados: Cinco Grandes Fatores", junto: 120, b: [{ t: "perfil", alt: "Perfil dos Cinco Grandes Fatores", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: res.domains.map(function (d) { return { n: d.name + " (" + d.code + ")", izq: d.poleLo, der: d.poleHi, v: d.t, txt: "T " + num(d.t, 1) + " · " + d.band }; }) }, { t: "nota", x: "A faixa sombreada representa o intervalo médio (T 45 a 55)." }, { t: "tabla", cab: ["Fator", "Escore bruto (24–120)", "T", "Faixa"], an: [38, 24, 14, 24], filas: res.domains.map(function (d) { return [d.name + " (" + d.code + ")", String(d.raw), num(d.t, 1), d.band]; }), marca: res.domains.map(function (d) { return d.band !== "Médio"; }), neg: [0] }] },
+        { h: "Interpretação por fator", b: res.domains.map(function (d) { return { t: "texto", x: d.name + " (" + d.band + ", T " + num(d.t, 1) + "): " + d.desc }; }) },
+        { h: "Conclusões", b: [{ t: "texto", pide: "síntese integrativa do perfil", x: sugBF.conclu[0] }] },
+        { h: "Recomendações", b: [{ t: "texto", pide: "passos sugeridos para devolutiva", x: sugBF.rec.join("\n"), lista: 1 }] },
+        { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: LIM }, { t: "fijo", x: CONF }] },
+        { anexo: 1, h: "Anexo: 30 facetas", b: [{ t: "tabla", cab: ["Faceta", "Fator", "Bruto (4–20)", "Nível"], an: [44, 20, 18, 18], filas: res.facets.map(function (f) { return [f.code + " · " + f.name, f.dom, String(f.raw), f.band]; }), marca: res.facets.map(function (f) { return f.band !== "Médio"; }) }] }
+      ]
+    };
+  }
+
+  function scoreTest(testId, spec, ans, durSec) {
+    if (testId === "rses") {
+      var posSum = 0, negSum = 0, rows = [];
+      spec.items.forEach(function (it) {
+        var raw = Number(ans[it.id]);
+        var scored = it.rev ? (5 - raw) : raw;
+        if (it.rev) negSum += scored; else posSum += scored;
+        rows.push([it.id + " · " + it.t, String(raw), String(scored)]);
+      });
+      var total = posSum + negSum;
+      var band = total <= 25 ? "Baixa" : total <= 29 ? "Média" : "Elevada";
+      var color = total <= 25 ? "#B91C1C" : total <= 29 ? "#B45309" : "#0F766E";
+      var interp = total <= 25 ? "Pontuação na faixa baixa (10–25): sugere presença de autocrítica elevada ou fragilidade na autovalorização atual. Recomenda-se acolhimento e investigação em contexto clínico." : total <= 29 ? "Pontuação na faixa média (26–29): indica autoestima funcional e estável, com espaço para fortalecer confiança em áreas específicas." : "Pontuação na faixa elevada (30–40): indica autovalorização positiva, respeito próprio e percepção consistente de competência pessoal.";
+      return { total: total, posSum: posSum, negSum: negSum, band: band, color: color, interp: interp, rows: rows };
+    }
+    if (testId === "phq_gad") {
+      var phq9 = 0, gad7 = 0, rows = [];
+      spec.items.forEach(function (it) {
+        var v = Number(ans[it.id]);
+        if (it.g === "PHQ") phq9 += v; else gad7 += v;
+        rows.push([it.id, it.t, spec.options[v].l, String(v)]);
+      });
+      var ads = phq9 + gad7, item9 = Number(ans.PHQ9 || 0);
+      var phqBand = phq9 <= 4 ? "Mínimo" : phq9 <= 9 ? "Leve" : phq9 <= 14 ? "Moderado" : phq9 <= 19 ? "Moderadamente grave" : "Grave";
+      var gadBand = gad7 <= 4 ? "Mínimo" : gad7 <= 9 ? "Leve" : gad7 <= 14 ? "Moderado" : "Grave";
+      var adsBand = ads <= 9 ? "Mínimo" : ads <= 19 ? "Leve" : ads <= 29 ? "Moderado" : "Grave";
+      return { phq9: phq9, gad7: gad7, ads: ads, item9: item9, phqBand: phqBand, gadBand: gadBand, adsBand: adsBand, rows: rows };
+    }
+    if (testId === "cbi") {
+      var buckets = { PB: [], WB: [], CB: [] };
+      spec.items.forEach(function (it) {
+        var v = Number(ans[it.id]);
+        if (it.rev) v = 100 - v;
+        buckets[it.s].push(v);
+      });
+      var dims = ["PB", "WB", "CB"].map(function (k) {
+        var arr = buckets[k];
+        var sc = arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+        var band = sc < 50 ? "Baixo" : sc < 75 ? "Moderado" : "Alto";
+        var color = sc < 50 ? "#0F766E" : sc < 75 ? "#B45309" : "#B91C1C";
+        return { code: k, name: spec.scales[k].name, sub: spec.scales[k].sub, score: sc, band: band, color: color };
+      });
+      return { dims: dims };
+    }
+    if (testId === "holland") {
+      var sums = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      spec.items.forEach(function (it) { sums[it.c] += Number(ans[it.id]); });
+      var ranked = Object.keys(sums).map(function (c) {
+        var sc = sums[c], a = spec.areas[c];
+        return { code: c, name: a.name, sub: a.sub, uni: a.uni, tec: a.tec, score: sc, band: sc >= 15 ? "Muito alto" : sc >= 11 ? "Alto" : sc >= 6 ? "Moderado" : "Baixo" };
+      }).sort(function (a, b) { return b.score - a.score; });
+      return { ranked: ranked, code: ranked.slice(0, 3).map(function (x) { return x.code; }).join("") };
+    }
+    // big_five
+    var domSums = [0, 0, 0, 0, 0], facSums = {}, rawArr = [];
+    spec.items.forEach(function (it) {
+      var raw = Number(ans[it.id]); rawArr.push(raw);
+      var sc = it.rev ? (6 - raw) : raw;
+      domSums[it.d] += sc;
+      var fk = it.d + "_" + it.f; facSums[fk] = (facSums[fk] || 0) + sc;
+    });
+    var domains = spec.domains.map(function (d, di) {
+      var raw = domSums[di];
+      var t = Math.max(20, Math.min(80, 50 + 10 * ((raw - d.mean) / d.sd)));
+      var band = t < 45 ? "Baixo" : t <= 55 ? "Médio" : "Alto";
+      var desc = t < 45 ? d.descLo : t <= 55 ? d.descMid : d.descHi;
+      return { code: d.code, name: d.name, poleLo: d.poleLo, poleHi: d.poleHi, raw: raw, t: t, band: band, desc: desc };
+    });
+    var facets = [];
+    spec.domains.forEach(function (d, di) {
+      d.facets.forEach(function (fn, fi) {
+        var raw = facSums[di + "_" + fi] || 0;
+        var band = raw <= 10 ? "Baixo" : raw <= 14 ? "Médio" : "Alto";
+        facets.push({ code: d.code + (fi + 1), name: fn, dom: d.name, raw: raw, band: band });
+      });
+    });
+    var m = Math.floor(durSec / 60), s = durSec % 60;
+    return { domains: domains, facets: facets, maxRun: calcLongstring(rawArr), irv: calcSD(rawArr), durSec: durSec, durStr: m + " min " + s + " s" };
+  }
+
+  function mount(rootId, testId) {
+    var root = document.getElementById(rootId);
+    var DATA = global.BIVEC_TESTES_PT_DATA;
+    if (!root || !DATA || !DATA[testId]) return;
+    var spec = DATA[testId];
+    var STORE = "bivec:pt_test_v1:" + testId;
+    var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, startedAt: Date.now(), done: false };
+    try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; } } catch (e) {}
+    var perPage = spec.items.length > 30 ? 20 : spec.items.length;
+    var totalPages = Math.ceil(spec.items.length / perPage);
+
+    function save() { try { localStorage.setItem(STORE, JSON.stringify({ ans: state.ans, meta: state.meta })); } catch (e) {} }
+    function answeredCount() { return spec.items.filter(function (it) { return state.ans[it.id] != null; }).length; }
+
+    function optsFor(it) {
+      if (testId === "cbi") return it.kind === "deg" ? spec.optionsDeg : spec.optionsFreq;
+      return spec.options;
+    }
+
+    function render() {
+      var nAns = answeredCount(), nTot = spec.items.length, pct = Math.round(nAns / nTot * 100);
+      if (state.done && nAns === nTot) { return renderResult(); }
+      var start = state.page * perPage, slice = spec.items.slice(start, start + perPage);
+      var html = '<div class="bpt-card">'
+        + '<div class="bpt-meta-row">'
+        + '<label>Nome ou apelido (opcional · 0 dados enviados)<input type="text" id="bptName" maxlength="60" placeholder="Anônimo" value="' + esc(state.meta.name) + '"></label>'
+        + '<label>Idade (opcional)<input type="number" id="bptAge" min="12" max="110" placeholder="Ex.: 28" value="' + esc(state.meta.age) + '"></label>'
+        + '<label>Âmbito<select id="bptAmb">' + ["Autoconhecimento / Rastreio", "Clínico / Psicoterapia", "Pesquisa / TCC", "Organizacional / RH", "Educacional"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label>'
+        + '</div>'
+        + '<div class="bpt-prog"><div class="bpt-prog-top"><span>Progresso: <strong>' + nAns + ' / ' + nTot + '</strong> (' + pct + ' %)' + (totalPages > 1 ? ' · Bloco ' + (state.page + 1) + ' de ' + totalPages : '') + '</span><button type="button" class="bpt-link-btn" data-act="demo">Preencher exemplo</button></div><div class="bpt-bar"><i style="width:' + pct + '%"></i></div></div>'
+        + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
+        + '<ol class="bpt-list" start="' + (start + 1) + '">';
+      slice.forEach(function (it, idx) {
+        var cur = state.ans[it.id], opts = optsFor(it);
+        html += '<li class="bpt-q' + (cur != null ? ' ok' : '') + '" data-q="' + esc(it.id) + '">'
+          + '<p class="bpt-qt"><span>' + (start + idx + 1) + '.</span> ' + esc(it.t) + '</p>'
+          + '<div class="bpt-opts" role="radiogroup" aria-label="Item ' + (start + idx + 1) + '">';
+        opts.forEach(function (o) {
+          var sel = cur != null && Number(cur) === o.v;
+          html += '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-it="' + esc(it.id) + '" data-v="' + o.v + '">' + esc(o.l) + '</button>';
+        });
+        html += '</div></li>';
+      });
+      html += '</ol><div class="bpt-nav">';
+      if (state.page > 0) html += '<button type="button" class="bpt-btn sec" data-act="prev">← Bloco anterior</button>';
+      if (state.page < totalPages - 1) html += '<button type="button" class="bpt-btn pri" data-act="next">Próximo bloco →</button>';
+      else html += '<button type="button" class="bpt-btn pri" data-act="finish">Calcular resultado e relatório →</button>';
+      html += '</div><p id="bptErr" class="bpt-err" role="alert"></p></div>';
+      root.innerHTML = html;
+      wireForm();
+    }
+
+    function renderResult() {
+      var durSec = Math.max(5, Math.round((Date.now() - state.startedAt) / 1000));
+      var res = scoreTest(testId, spec, state.ans, durSec);
+      var mod = buildReportModel(testId, spec, state, res);
+      var cards = "", extra = "";
+      if (testId === "rses") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Autoestima Global (RSES-10)</span><strong style="color:' + res.color + '">' + res.total + ' / 40 · ' + res.band + '</strong></div><div class="bpt-kpi"><span>Itens diretos / invertidos</span><strong>' + res.posSum + '/20 · ' + res.negSum + '/20</strong></div></div><p class="bpt-interp">' + esc(res.interp) + '</p>';
+      } else if (testId === "phq_gad") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depressão)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div><div class="bpt-kpi"><span>GAD-7 (Ansiedade)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div><div class="bpt-kpi"><span>PHQ-ADS (Combinado)</span><strong>' + res.ads + ' / 48 · ' + res.adsBand + '</strong></div></div>';
+        if (res.item9 > 0) {
+          extra = '<div class="bpt-crisis"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>';
+        }
+      } else if (testId === "cbi") {
+        cards = '<div class="bpt-kpis">' + res.dims.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + '</span><strong style="color:' + d.color + '">' + num(d.score, 1) + ' / 100 · ' + d.band + '</strong></div>'; }).join("") + '</div>';
+        if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis"><strong>Atenção ao esgotamento elevado</strong><p>Se sentir sobrecarga emocional intensa, considere conversar com um profissional de saúde mental. Apoio emocional gratuito 24h no Brasil: <strong>CVV — Ligue 188</strong>.</p></div>';
+      } else if (testId === "holland") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Seu Código de Holland</span><strong style="color:#0F766E;font-size:1.55rem">' + res.code + '</strong></div>' + res.ranked.slice(0, 3).map(function (a, i) { return '<div class="bpt-kpi"><span>' + (i + 1) + 'º · ' + esc(a.name) + ' (' + a.code + ')</span><strong>' + a.score + ' / 20 · ' + a.band + '</strong></div>'; }).join("") + '</div>'
+          + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Área</th><th>Pontos</th><th>Graduação (Brasil)</th><th>Técnico / Tecnólogo</th></tr></thead><tbody>' + res.ranked.slice(0, 3).map(function (a) { return '<tr><td><strong>' + esc(a.name) + ' (' + a.code + ')</strong></td><td>' + a.score + '/20</td><td>' + esc(a.uni) + '</td><td>' + esc(a.tec) + '</td></tr>'; }).join("") + '</tbody></table></div>';
+      } else {
+        cards = '<div class="bpt-kpis">' + res.domains.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + ' (' + d.code + ')</span><strong>T ' + num(d.t, 1) + ' · ' + d.band + '</strong><small>Bruto ' + d.raw + '/120</small></div>'; }).join("") + '</div>'
+          + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Fator</th><th>T</th><th>Faixa</th><th>Síntese interpretativa</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
+      }
+
+      root.innerHTML = '<div class="bpt-card bpt-res">'
+        + '<div class="bpt-res-head"><h2>Resultado — ' + esc(spec.shortTitle) + '</h2><p>Processado 100 % localmente no seu navegador (0 bytes enviados).</p></div>'
+        + extra + cards
+        + '<div class="bpt-actions">'
+        + '<button type="button" class="bpt-btn pri" id="bptOpenReport">Ver relatório (PDF grátis / Word Pro)</button>'
+        + '<button type="button" class="bpt-btn sec" id="bptCsv">Baixar CSV (Excel / SPSS)</button>'
+        + '<button type="button" class="bpt-btn sec" id="bptReset">Refazer teste</button>'
+        + '</div>'
+        + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
+        + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
+        + '<p class="bpt-ref"><strong>Referência científica:</strong> ' + esc(spec.ref) + '</p>'
+        + '</div>';
+
+      document.getElementById("bptOpenReport").addEventListener("click", function () {
+        if (!global.BivecInforme) { document.getElementById("bptToast").textContent = "Carregando módulo de relatório…"; return; }
+        global.BivecInforme.abrir(mod, {
+          pro: isPro,
+          alPagar: openUpgrade,
+          aviso: function (msg) { var el = document.getElementById("bptToast"); if (el) el.textContent = msg; }
+        });
+      });
+      document.getElementById("bptCsv").addEventListener("click", function () {
+        var hdr = ["instrumento", "data", "ambito"].concat(spec.items.map(function (it) { return it.id; }));
+        var vals = [testId, todayBR(), state.meta.ambito].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
+        dlCsv("bivec_" + testId + "_ptbr.csv", [hdr, vals]);
+        document.getElementById("bptToast").textContent = "CSV baixado pronto para Excel, SPSS e Jamovi.";
+      });
+      document.getElementById("bptReset").addEventListener("click", function () {
+        state.ans = {}; state.page = 0; state.done = false; state.startedAt = Date.now();
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function wireForm() {
+      var nm = document.getElementById("bptName"), ag = document.getElementById("bptAge"), am = document.getElementById("bptAmb");
+      if (nm) nm.addEventListener("input", function () { state.meta.name = nm.value.trim(); save(); });
+      if (ag) ag.addEventListener("input", function () { state.meta.age = ag.value.trim(); save(); });
+      if (am) am.addEventListener("change", function () { state.meta.ambito = am.value; save(); });
+
+      root.querySelectorAll(".bpt-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.dataset.it, v = Number(btn.dataset.v);
+          state.ans[id] = v; save();
+          var li = btn.closest(".bpt-q");
+          if (li) {
+            li.classList.add("ok");
+            li.querySelectorAll(".bpt-opt").forEach(function (b2) {
+              var on = b2 === btn; b2.classList.toggle("sel", on); b2.setAttribute("aria-checked", String(on));
+            });
+          }
+          var nAns = answeredCount(), nTot = spec.items.length, pct = Math.round(nAns / nTot * 100);
+          var bar = root.querySelector(".bpt-bar i"), top = root.querySelector(".bpt-prog-top strong");
+          if (bar) bar.style.width = pct + "%";
+          if (top) top.textContent = nAns + " / " + nTot;
+        });
+      });
+
+      root.querySelectorAll("[data-act]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var act = b.dataset.act, err = document.getElementById("bptErr");
+          if (act === "demo") {
+            spec.items.forEach(function (it, i) {
+              var opts = optsFor(it);
+              state.ans[it.id] = opts[(i * 2 + 1) % opts.length].v;
+            });
+            save(); state.done = true; render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return;
+          }
+          if (act === "prev") { state.page = Math.max(0, state.page - 1); render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+          var start = state.page * perPage, slice = spec.items.slice(start, start + perPage);
+          var miss = slice.find(function (it) { return state.ans[it.id] == null; });
+          if (miss) {
+            if (err) err.textContent = "Responda todos os itens deste bloco antes de continuar.";
+            var elMiss = root.querySelector('[data-q="' + miss.id + '"]');
+            if (elMiss) { elMiss.scrollIntoView({ behavior: "smooth", block: "center" }); elMiss.style.outline = "2px solid #DC2626"; setTimeout(function () { elMiss.style.outline = ""; }, 1800); }
+            return;
+          }
+          if (act === "next") { state.page++; render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+          var anyMiss = spec.items.find(function (it) { return state.ans[it.id] == null; });
+          if (anyMiss) { if (err) err.textContent = "Ainda faltam itens sem resposta em blocos anteriores."; return; }
+          state.done = true; render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    render();
+  }
+
+  global.BivecTestesPT = { mount: mount, scoreTest: scoreTest };
+})(window);

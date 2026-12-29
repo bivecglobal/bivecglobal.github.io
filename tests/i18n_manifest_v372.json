@@ -1,0 +1,137 @@
+{
+  "version": "20261229v372",
+  "count": 37,
+  "urls": [
+    "/pt/escala-rosenberg/",
+    "/pt/phq-gad/",
+    "/pt/burnout-laboral/",
+    "/pt/orientacao-vocacional/",
+    "/pt/big-five/",
+    "/pt/avaliacao/",
+    "/pt/",
+    "/pt/ferramentas/alfa-cronbach-omega/",
+    "/en/tools/cronbach-alpha-mcdonald-omega/",
+    "/fr/outils/alpha-cronbach-omega-mcdonald/",
+    "/pt/ferramentas/v-de-aiken/",
+    "/en/tools/aikens-v-content-validity/",
+    "/fr/outils/v-aiken-validite-contenu/",
+    "/pt/ferramentas/teste-normalidade-shapiro-wilk/",
+    "/en/tools/shapiro-wilk-normality-test/",
+    "/fr/outils/test-normalite-shapiro-wilk/",
+    "/pt/ferramentas/tamanho-amostral-tcc/",
+    "/en/tools/sample-size-calculator/",
+    "/fr/outils/calculateur-taille-echantillon/",
+    "/pt/ferramentas/qui-quadrado-apa7/",
+    "/en/tools/chi-square-apa7-calculator/",
+    "/fr/outils/test-khi-deux-apa7/",
+    "/pt/ferramentas/teste-t-student-apa7/",
+    "/en/tools/student-t-test-apa7/",
+    "/fr/outils/test-t-student-apa7/",
+    "/pt/ferramentas/u-mann-whitney-apa7/",
+    "/en/tools/mann-whitney-u-apa7/",
+    "/fr/outils/test-u-mann-whitney-apa7/",
+    "/pt/ferramentas/indice-mudanca-confiavel-rci/",
+    "/en/tools/reliable-change-index-rci/",
+    "/fr/outils/indice-changement-fiable-rci/",
+    "/pt/ferramentas/correlacao-spearman-pearson-apa7/",
+    "/pt/ferramentas/kappa-cohen-fleiss/",
+    "/pt/ferramentas/",
+    "/en/tools/",
+    "/fr/outils/",
+    "/fr/"
+  ],
+  "hreflangMap": [
+    {
+      "es": "/escala-rosenberg/",
+      "pt": "/pt/escala-rosenberg/"
+    },
+    {
+      "es": "/phq-gad/",
+      "pt": "/pt/phq-gad/"
+    },
+    {
+      "es": "/burnout-laboral/",
+      "pt": "/pt/burnout-laboral/"
+    },
+    {
+      "es": "/orientacion-vocacional/",
+      "pt": "/pt/orientacao-vocacional/"
+    },
+    {
+      "es": "/big-five/",
+      "pt": "/pt/big-five/"
+    },
+    {
+      "es": "/evaluacion/",
+      "pt": "/pt/avaliacao/"
+    },
+    {
+      "es": "/",
+      "pt": "/pt/",
+      "en": "/en/",
+      "fr": "/fr/"
+    },
+    {
+      "es": "/herramientas/alfa-cronbach-omega/",
+      "pt": "/pt/ferramentas/alfa-cronbach-omega/",
+      "en": "/en/tools/cronbach-alpha-mcdonald-omega/",
+      "fr": "/fr/outils/alpha-cronbach-omega-mcdonald/"
+    },
+    {
+      "es": "/herramientas/v-de-aiken/",
+      "pt": "/pt/ferramentas/v-de-aiken/",
+      "en": "/en/tools/aikens-v-content-validity/",
+      "fr": "/fr/outils/v-aiken-validite-contenu/"
+    },
+    {
+      "es": "/herramientas/prueba-normalidad-shapiro-wilk/",
+      "pt": "/pt/ferramentas/teste-normalidade-shapiro-wilk/",
+      "en": "/en/tools/shapiro-wilk-normality-test/",
+      "fr": "/fr/outils/test-normalite-shapiro-wilk/"
+    },
+    {
+      "es": "/herramientas/tamano-muestral-tesis/",
+      "pt": "/pt/ferramentas/tamanho-amostral-tcc/",
+      "en": "/en/tools/sample-size-calculator/",
+      "fr": "/fr/outils/calculateur-taille-echantillon/"
+    },
+    {
+      "es": "/herramientas/chi-cuadrado-apa7/",
+      "pt": "/pt/ferramentas/qui-quadrado-apa7/",
+      "en": "/en/tools/chi-square-apa7-calculator/",
+      "fr": "/fr/outils/test-khi-deux-apa7/"
+    },
+    {
+      "es": "/herramientas/t-de-student-apa7/",
+      "pt": "/pt/ferramentas/teste-t-student-apa7/",
+      "en": "/en/tools/student-t-test-apa7/",
+      "fr": "/fr/outils/test-t-student-apa7/"
+    },
+    {
+      "es": "/herramientas/u-de-mann-whitney-apa7/",
+      "pt": "/pt/ferramentas/u-mann-whitney-apa7/",
+      "en": "/en/tools/mann-whitney-u-apa7/",
+      "fr": "/fr/outils/test-u-mann-whitney-apa7/"
+    },
+    {
+      "es": "/herramientas/calculadora-rci-cambio-clinico/",
+      "pt": "/pt/ferramentas/indice-mudanca-confiavel-rci/",
+      "en": "/en/tools/reliable-change-index-rci/",
+      "fr": "/fr/outils/indice-changement-fiable-rci/"
+    },
+    {
+      "es": "/herramientas/correlacion-spearman-apa7/",
+      "pt": "/pt/ferramentas/correlacao-spearman-pearson-apa7/"
+    },
+    {
+      "es": "/herramientas/kappa-cohen-fleiss/",
+      "pt": "/pt/ferramentas/kappa-cohen-fleiss/"
+    },
+    {
+      "es": "/herramientas/",
+      "pt": "/pt/ferramentas/",
+      "en": "/en/tools/",
+      "fr": "/fr/outils/"
+    }
+  ]
+}
