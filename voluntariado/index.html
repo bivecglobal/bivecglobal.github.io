@@ -238,6 +238,7 @@
 <!-- BIVEC:FOOTER:END -->
 
 <script>
+(()=>{const de=new URLSearchParams(location.search).get("de");if(de){const a=document.querySelector('a[href^="/segunda-mirada/"]');if(a)a.href="/segunda-mirada/?de="+encodeURIComponent(de.replace(/[^\w-]/g,"").slice(0,24)||"voluntariado")}})();
 fetch("/api/ops/mirada/resultados").then(r=>r.json()).then(d=>{const r=d.resumen,b=document.getElementById("vpNum");if(!r||r.completaron<5)return;b.innerHTML=[[r.completaron,"personas lo completaron"],[r.paises,r.paises===1?"país":"países"],[r.frases_por_pais,"frases escritas"]].map(x=>"<div><dt>"+x[1]+"</dt><dd>"+Number(x[0])+"</dd></div>").join("");b.hidden=false}).catch(()=>{});
 </script>
 </body>

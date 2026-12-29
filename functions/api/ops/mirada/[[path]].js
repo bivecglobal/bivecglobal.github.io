@@ -111,8 +111,9 @@ async function admin(request) {
   } catch { return false; }
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-/** Los menos revisados primero; los empates, al azar. */
-const pick = (list, counts, n) => shuffle([...list]).sort((a, b) => (counts[a[0]] || 0) - (counts[b[0]] || 0)).slice(0, n);
+/** Cierra primero lo que está a 1 o 2 votos de validarse (2->1->0->3->4...) para evitar dilución de cola. */
+const prio = n => (n > 0 && n < MIN_N ? -n : n);
+const pick = (list, counts, n) => shuffle([...list]).sort((a, b) => prio(counts[a[0]] || 0) - prio(counts[b[0]] || 0)).slice(0, n);
 
 async function tally(db, q) {
   const r = await db.prepare(
@@ -171,25 +172,28 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const now = Date.now(), pais = COUNTRIES.has(url.searchParams.get("pais")) ? url.searchParams.get("pais") : "";
       if (!memCache.rc || now - memCache.rcAt > CACHE_TTL) { memCache.rc = counts(await tally(db, "riesgo")); memCache.rcAt = now; }
       const rc = memCache.rc;
-      // Frases ya aprobadas que escribieron otras personas del mismo país: las valoran sus vecinos. Primero las menos valoradas.
+      // Frases ya aprobadas del país: cierra primero las que llevan 2 o 1 votos (evita dilución) y deja mínimo 2 cupos al banco neutro.
       let peerPool = [];
       if (pais && pais !== "XX") {
         const hit = memCache.peers.get(pais);
         if (hit && now - hit.at <= CACHE_TTL) peerPool = hit.rows;
         else {
           peerPool = (await db.prepare(
-            `SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
-             FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ? ORDER BY n, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
+            `SELECT id, note, n FROM (
+               SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
+               FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ?
+             ) ORDER BY CASE WHEN n > 0 AND n < 3 THEN -n ELSE n END, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
           if (memCache.peers.size > 40) memCache.peers.clear();
           memCache.peers.set(pais, { at: now, rows: peerPool });
         }
       }
-      const peers = shuffle([...peerPool]).sort((a, b) => (a.n || 0) - (b.n || 0)).slice(0, 4);
-      // 12 cartas: 4 fijas, hasta 4 frases aprobadas del país y el resto (mínimo 4) del banco neutro BIVEC, primero las menos revisadas.
+      const peers = shuffle([...peerPool]).sort((a, b) => prio(a.n || 0) - prio(b.n || 0)).slice(0, 6);
+      // 12 cartas: 4 fijas, hasta 6 frases del país y el resto (mínimo 2) del banco neutro BIVEC, cerrando 2->3 votos primero.
       const free = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0])), kind = (k, n) => pick(free.filter(x => x[4] === k), rc, n);
       const own = peers.map(x => ({ id: "p" + x.id, h: 1 + x.id % 5, t: x.note, s: "Lo escribió alguien de tu país.", k: -1 }));
-      const bank = [...kind(2, 2), ...kind(1, 4), ...kind(0, 2)], view = x => ({ id: x[0], h: x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
-      const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...own, ...shuffle(bank).slice(0, 8 - own.length).map(view)]);
+      const bank = shuffle([...kind(2, 2), ...kind(1, 4), ...kind(0, 2)]).sort((a, b) => prio(rc[a[0]] || 0) - prio(rc[b[0]] || 0));
+      const view = x => ({ id: x[0], h: x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
+      const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...own, ...bank.slice(0, 8 - own.length).map(view)]);
       return json({
         ok: true, v: VERSION, night,
         charlas: shuffle(Object.keys(CHARLAS)).slice(0, 1).map(id => ({ id, ...CHARLAS[id] })), habla: (L => [L[0], HABLA[1], L[1], HABLA[0], ...L.slice(2)])(shuffle(HABLA.slice(2))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
@@ -228,7 +232,15 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (night.length >= 8) {
         const right = night.filter(x => x.item_id in CTRL && x.value === CTRL[x.item_id]).length, ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
-        await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(right === 2 && ms >= 1200 && !(bad && right < 2) ? 1 : 0, b.sid).run();
+        const qOk = right === 2 && ms >= 1200 && !(bad && right < 2) ? 1 : 0;
+        await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
+        if (!b.test && qOk === 1 && rows.length) {
+          const hit = memCache.peers.get(country);
+          for (const r of rows) {
+            if (r[0] === "riesgo" && memCache.rc) memCache.rc[r[1]] = (memCache.rc[r[1]] || 0) + 1;
+            else if (r[0] === "par" && hit) { const row = hit.rows.find(x => "p" + x.id === r[1]); if (row) row.n = (row.n || 0) + 1; }
+          }
+        }
       }
       // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): filtra PII/spam y aprueba frases limpias al instante.
       if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
