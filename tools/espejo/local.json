@@ -171,6 +171,57 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/alfa-cronbach-omega/": [
+    [
+     "My committee wants omega. Do I still report alpha?",
+     "Report both, side by side, for each subscale: for example, α = .84, ω = .85. Alpha lets readers compare your scale with older studies, and omega does not assume that every item carries the same weight. This page gives you the two together.",
+     []
+    ],
+    [
+     "Should I run alpha on the whole questionnaire or on each subscale?",
+     "On each subscale. A long questionnaire that mixes several topics can show a high alpha just because it has many items. If you also report a total score, add its own alpha, but never use it in place of the subscale values.",
+     []
+    ]
+   ],
+   "/herramientas/v-de-aiken/": [
+    [
+     "Aiken's V or the content validity index (CVI): which one should I use?",
+     "In nursing the CVI is the usual choice: it counts how many experts rated an item 3 or 4. Aiken's V uses the full rating scale and comes with a confidence interval, so it loses less information. Pick the one your field expects and explain it in the Methods section.",
+     [
+      [
+       "Polit, Beck and Owen (2007), Is the CVI an acceptable indicator of content validity?",
+       "https://pubmed.ncbi.nlm.nih.gov/17654487/"
+      ]
+     ]
+    ],
+    [
+     "Do I need IRB approval for an expert panel?",
+     "It depends on your institution. Many review boards treat experts who only comment on the wording of items differently from research participants. Ask your IRB before you send the form, and keep its answer in writing.",
+     []
+    ]
+   ],
+   "/herramientas/prueba-normalidad-shapiro-wilk/": [
+    [
+     "My sample is large and Shapiro-Wilk is significant. Is my data really not normal?",
+     "With large samples the test picks up tiny departures that hardly matter. With small samples the opposite happens: it often misses real ones. Look at the histogram or Q-Q plot, the skewness and the kurtosis as well, and base your decision on all of them.",
+     [
+      [
+       "Ghasemi and Zahediasl (2012), Normality tests: a guide for non-statisticians",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693611"
+      ]
+     ]
+    ],
+    [
+     "How do I report a normality test in APA 7?",
+     "Give the statistic and the exact p for each variable, for example W = .97, p = .412. One sentence is usually enough, and then say which tests you chose because of it. This page writes that paragraph for you.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ]
+     ]
+    ]
    ]
   },
   "pt": {
@@ -334,6 +385,67 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/alfa-cronbach-omega/": [
+    [
+     "Qual valor mínimo de alfa a banca aceita no TCC?",
+     "O valor mínimo de 0,70 costuma ser considerado satisfatório, mas não há consenso absoluto sobre a interpretação do alfa. Relate também o ômega e o número de itens, porque escalas com muitos itens tendem a ter alfa mais alto.",
+     [
+      [
+       "Souza, Alexandre e Guirardello (2017), Epidemiologia e Serviços de Saúde",
+       "https://www.scielo.br/j/ress/a/v5hs6c54VrhmjvN7yGcYb7b"
+      ]
+     ]
+    ],
+    [
+     "Calculo o alfa do questionário inteiro ou de cada dimensão?",
+     "De cada dimensão. Um questionário longo que mistura temas pode dar alfa alto só por ter muitos itens. Se você também usa uma pontuação total, acrescente o alfa dela, sem substituir os das dimensões.",
+     [
+      [
+       "Souza, Alexandre e Guirardello (2017), Epidemiologia e Serviços de Saúde",
+       "https://www.scielo.br/j/ress/a/v5hs6c54VrhmjvN7yGcYb7b"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/v-de-aiken/": [
+    [
+     "V de Aiken ou Índice de Validade de Conteúdo (IVC)?",
+     "Na enfermagem e na saúde brasileiras o IVC é muito usado: conta quantos juízes deram nota 3 ou 4. O V de Aiken usa toda a escala e traz intervalo de confiança. Os dois são aceitos quando você explica o método e o ponto de corte.",
+     [
+      [
+       "Alexandre e Coluci (2011), Ciência & Saúde Coletiva",
+       "https://doi.org/10.1590/S1413-81232011000800006"
+      ]
+     ]
+    ],
+    [
+     "Preciso passar pelo Comitê de Ética para consultar juízes?",
+     "Confirme com o CEP da sua instituição antes de enviar o formulário. Em geral, se os juízes participam da pesquisa, eles também assinam um termo de consentimento, e o projeto é registrado na Plataforma Brasil.",
+     []
+    ]
+   ],
+   "/herramientas/prueba-normalidad-shapiro-wilk/": [
+    [
+     "Shapiro-Wilk ou Kolmogorov-Smirnov: qual uso no TCC?",
+     "Em uma simulação publicada em revista da UFRGS e do HCPA, com amostras de 10 a 1.000 casos, Shapiro-Francia e Shapiro-Wilk tiveram os melhores acertos, e o Kolmogorov-Smirnov sem correção foi um dos piores. Se puder escolher, relate o Shapiro-Wilk.",
+     [
+      [
+       "Normalidade de variáveis: comparação de testes por simulação, Clinical and Biomedical Research (HCPA/UFRGS)",
+       "https://seer.ufrgs.br/hcpa/article/view/29874"
+      ]
+     ]
+    ],
+    [
+     "Minha amostra é muito pequena. Vale a pena testar a normalidade?",
+     "Com poucos casos o teste quase nunca detecta problemas, mesmo quando existem. O mesmo estudo sugere que, em amostras pequenas, pode ser melhor ir direto para um teste não paramétrico.",
+     [
+      [
+       "Normalidade de variáveis: comparação de testes por simulação, Clinical and Biomedical Research (HCPA/UFRGS)",
+       "https://seer.ufrgs.br/hcpa/article/view/29874"
+      ]
+     ]
+    ]
    ]
   },
   "fr": {
@@ -478,6 +590,80 @@
       [
        "VetAgro Sup : fiche de rédaction et de lecture statistique",
        "https://biostatistique.vetagro-sup.fr/Fiche_redaction_lecture_stat.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/alfa-cronbach-omega/": [
+    [
+     "Alpha ou oméga : que recommandent les chercheurs francophones ?",
+     "Plusieurs auteurs québécois proposent de remplacer l'alpha de Cronbach par l'oméga de McDonald, fondé sur un modèle factoriel. Comme beaucoup de jurys connaissent mieux l'alpha, rapportez les deux : α = 0,84 et ω = 0,85, par exemple.",
+     [
+      [
+       "Béland, Cousineau et Loye (2017), Revue des sciences de l’éducation de McGill",
+       "https://mje.mcgill.ca/article/view/9534"
+      ],
+      [
+       "Béland et Cousineau (2018), Revue de psychoéducation",
+       "https://doi.org/10.7202/1054068ar"
+      ]
+     ]
+    ],
+    [
+     "Faut-il dire « fidélité » ou « fiabilité » ?",
+     "Les deux mots traduisent « reliability ». En psychométrie, surtout au Québec et dans les cours de psychologie, on dit souvent « fidélité » ; en santé, « fiabilité » est courant. Choisissez un terme et gardez-le dans tout le mémoire.",
+     [
+      [
+       "Béland, Cousineau et Loye (2017), Revue des sciences de l’éducation de McGill",
+       "https://mje.mcgill.ca/article/view/9534"
+      ],
+      [
+       "Concevoir, traduire et valider un questionnaire (HAL)",
+       "https://hal-lara.archives-ouvertes.fr/hal-01420163/document"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/v-de-aiken/": [
+    [
+     "Comment décrire le jugement d'experts dans mon mémoire ?",
+     "Indiquez combien d'experts ont répondu, leur métier et leur expérience, l'échelle de notation, puis le V de chaque item avec son intervalle de confiance. Terminez par les items modifiés ou supprimés.",
+     [
+      [
+       "Concevoir, traduire et valider un questionnaire (HAL)",
+       "https://hal-lara.archives-ouvertes.fr/hal-01420163/document"
+      ]
+     ]
+    ],
+    [
+     "V d'Aiken ou indice de validité de contenu (IVC) ?",
+     "L'IVC compte les experts qui ont donné 3 ou 4 ; il est fréquent en soins infirmiers. Le V d'Aiken utilise toute l'échelle et s'accompagne d'un intervalle de confiance. Suivez l'usage de votre discipline et citez la méthode.",
+     [
+      [
+       "Polit, Beck and Owen (2007), Is the CVI an acceptable indicator of content validity?",
+       "https://pubmed.ncbi.nlm.nih.gov/17654487/"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/prueba-normalidad-shapiro-wilk/": [
+    [
+     "Que faire si Shapiro-Wilk est significatif avec un grand échantillon ?",
+     "Avec beaucoup de participants, le test repère de très petits écarts à la loi normale, souvent sans conséquence. Regardez aussi l'histogramme, le diagramme quantile-quantile, l'asymétrie et l'aplatissement avant de changer de test.",
+     [
+      [
+       "Ghasemi and Zahediasl (2012), Normality tests: a guide for non-statisticians",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693611"
+      ]
+     ]
+    ],
+    [
+     "Dit-on que les données « sont normales » quand p > 0,05 ?",
+     "Mieux vaut écrire que rien n'indique un écart à la normalité. Un p élevé ne prouve pas la normalité, surtout avec peu de participants : le test manque alors de puissance.",
+     [
+      [
+       "Ghasemi and Zahediasl (2012), Normality tests: a guide for non-statisticians",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693611"
       ]
      ]
     ]

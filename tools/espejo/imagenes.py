@@ -5,7 +5,7 @@ import sys, os, json, io, html
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import espejo as e
-TABLAS = {'anova-un-factor-apa7': 1, 'kruskal-wallis-apa7': 1, 'prueba-wilcoxon-apa7': 1, 'regresion-lineal-simple-apa7': 1, 'tamano-efecto-d-cohen': 1, 'u-de-mann-whitney-apa7': 1, 'kmo-bartlett-online': 1, 'potencia-estadistica-gpower': 1, 't-de-student-apa7': 1, 'tabla-descriptivos-correlaciones-apa7': 1}
+TABLAS = {'anova-un-factor-apa7': 1, 'kruskal-wallis-apa7': 1, 'prueba-wilcoxon-apa7': 1, 'regresion-lineal-simple-apa7': 1, 'tamano-efecto-d-cohen': 1, 'u-de-mann-whitney-apa7': 1, 'kmo-bartlett-online': 1, 'alfa-cronbach-omega': ('loadLikertSample', 'downloadRelDocx'), 'v-de-aiken': ('loadExample', 'downloadAikenDocx'), 'prueba-normalidad-shapiro-wilk': ('loadNormalSample', 'downloadNormalityDocx'), 'potencia-estadistica-gpower': 1, 't-de-student-apa7': 1, 'tabla-descriptivos-correlaciones-apa7': 1}
 G = {  # gráficos de Studio: título por idioma
  'bioplot-graficas-cientificas': ('#stMainSvgStage svg', {'es': 'Gráfico científico que compara grupos, con pruebas estadísticas', 'en': 'Scientific graph comparing groups, with statistical tests', 'pt': 'Gráfico científico que compara grupos, com testes estatísticos', 'fr': 'Graphique scientifique comparant des groupes, avec tests statistiques'}),
  'curva-kaplan-meier': ('#stMainSvgStage svg', {'es': 'Curva de supervivencia de Kaplan-Meier con tabla de personas en riesgo', 'en': 'Kaplan-Meier survival curve with number-at-risk table', 'pt': 'Curva de sobrevivência de Kaplan-Meier com tabela de pessoas em risco', 'fr': 'Courbe de survie de Kaplan-Meier avec tableau des sujets à risque'}),
@@ -35,7 +35,8 @@ def main(base, solo):
                 c = b.new_context(viewport={'width': 1280, 'height': 900}, device_scale_factor=2); g = c.new_page()
                 g.goto(base + u); g.wait_for_timeout(2600)
                 if slug in TABLAS:
-                    g.evaluate("()=>{BivecDocxApa7.downloadTableDocx=o=>{window.__o=o};if(window.loadExample)loadExample()}"); g.wait_for_timeout(900); g.evaluate("()=>dlDocx()"); g.wait_for_timeout(200)
+                    ej, dl = TABLAS[slug] if TABLAS[slug] != 1 else ('loadExample', 'dlDocx')
+                    g.evaluate("(f)=>{BivecDocxApa7.downloadTableDocx=o=>{window.__o=o};if(window[f])window[f]()}", ej); g.wait_for_timeout(900); g.evaluate("(f)=>window[f]()", dl); g.wait_for_timeout(200)
                     o = g.evaluate("()=>window.__o&&{n:__o.tableNumber,t:__o.tableTitle,h:__o.headers,r:__o.rows,o:__o.note||''}")
                     if not o: print('SIN TABLA', u); c.close(); continue
                     tit = o['t']; w = f'<p class="n">{E(o["n"])}</p><p class="t">{E(tit)}</p><table><tr>' + ''.join(f'<th>{E(x)}</th>' for x in o['h']) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{E(x)}</td>' for x in f) + '</tr>' for f in o['r'][:12]) + '</table>' + (f'<p class="o"><i>{ {"es":"Nota.","en":"Note.","pt":"Nota.","fr":"Note."}[l]}</i> {E(o["o"])}</p>' if o['o'] else ''); pre = PRE[l][0]; alt = ALT[l] + tit

@@ -1,38 +1,107 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-es="/herramientas/prueba-normalidad-shapiro-wilk/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora de Normalidade Shapiro-Wilk Online (APA 7) | BIVEC</title>
-  <meta name="description" content="Calcule W de Shapiro-Wilk, p-valor, assimetria e curtose localmente no navegador com recomendação paramétrico vs não paramétrico e Word APA 7." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Teste de Normalidade Shapiro-Wilk e K-S (APA 7) | BIVEC</title>
+  <meta name="description" content="Calcule grátis Shapiro-Wilk (n ≤ 50) e Kolmogorov-Smirnov Lilliefors (n > 50) do Excel, com decisão paramétrica e tabela Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/shapiro-wilk-normality-test/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/test-normalite-shapiro-wilk/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Calculadora de Normalidade Shapiro-Wilk Online (APA 7) | BIVEC" />
-  <meta property="og:description" content="Calcule W de Shapiro-Wilk, p-valor, assimetria e curtose localmente no navegador com recomendação paramétrico vs não paramétrico e Word APA 7." />
-  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Teste de Normalidade Shapiro-Wilk Online","url":"https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/","inLanguage":"pt-BR","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Brasil","item":"https://somosbivec.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadoras APA 7","item":"https://somosbivec.com/pt/ferramentas/"},{"@type":"ListItem","position":3,"name":"Teste de Normalidade Shapiro-Wilk Online","item":"https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora de Teste de Normalidade: Shapiro-Wilk e Kolmogorov-Smirnov (APA 7)" />
+  <meta property="og:description" content="Cole suas colunas do Excel ou SPSS e obtenha Shapiro-Wilk (Royston AS R94), Kolmogorov-Smirnov (Lilliefors), assimetria, curtose e tabela Word APA 7 sem enviar dados." />
+  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/" />
+  <meta property="og:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-normalidade-shapiro-wilk.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Calculadora de Teste de Normalidade Shapiro-Wilk e Kolmogorov-Smirnov: BIVEC Open Lab", "url": "https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "datePublished": "2026-12-20", "dateModified": "2026-12-26", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://somosbivec.com/pt/ferramentas/"}, {"@type": "ListItem", "position": 3, "name": "Teste de normalidade (Shapiro-Wilk e K-S)", "item": "https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quando usar Shapiro-Wilk e quando Kolmogorov-Smirnov (n < 50 ou n ≥ 50)?", "acceptedAnswer": {"@type": "Answer", "text": "Uma convenção comum entre usuários do SPSS é relatar Shapiro-Wilk (W) em amostras pequenas (n ≤ 50) e Kolmogorov-Smirnov com correção de Lilliefors (D) quando n > 50. Estatisticamente, o Shapiro-Wilk mantém maior poder até n = 2.000; por isso esta calculadora traz os dois e marca o critério habitual."}}, {"@type": "Question", "name": "O que significa o valor de p da normalidade ser maior ou menor que 0,05?", "acceptedAnswer": {"@type": "Answer", "text": "Se p ≥ 0,05, seus dados são compatíveis com uma distribuição normal e você pode usar testes paramétricos (Pearson, t de Student, ANOVA). Se p < 0,05, rejeita-se a normalidade e convém usar testes não paramétricos (Spearman, U de Mann-Whitney, Wilcoxon ou Kruskal-Wallis)."}}, {"@type": "Question", "name": "Faço o teste de normalidade em cada pergunta Likert ou na pontuação total?", "acceptedAnswer": {"@type": "Answer", "text": "Sempre na pontuação total de cada variável ou dimensão (soma ou média dos itens), nunca em itens soltos de 1 a 5."}}, {"@type": "Question", "name": "Os resultados coincidem com o IBM SPSS e o Jamovi?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Shapiro-Wilk usa o algoritmo Royston AS R94 (o mesmo do R e do SPSS) e o Kolmogorov-Smirnov aplica a correção de significância de Lilliefors, com exportação direta para tabela Word APA 7."}}, {"@type": "Question", "name": "Shapiro-Wilk ou Kolmogorov-Smirnov: qual uso no TCC?", "acceptedAnswer": {"@type": "Answer", "text": "Em uma simulação publicada em revista da UFRGS e do HCPA, com amostras de 10 a 1.000 casos, Shapiro-Francia e Shapiro-Wilk tiveram os melhores acertos, e o Kolmogorov-Smirnov sem correção foi um dos piores. Se puder escolher, relate o Shapiro-Wilk."}}, {"@type": "Question", "name": "Minha amostra é muito pequena. Vale a pena testar a normalidade?", "acceptedAnswer": {"@type": "Answer", "text": "Com poucos casos o teste quase nunca detecta problemas, mesmo quando existem. O mesmo estudo sugere que, em amostras pequenas, pode ser melhor ir direto para um teste não paramétrico."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+<script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261229v378" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58}
+    main{max-width:1020px;margin:0 auto;padding:2.4rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.76rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.26rem .72rem;border-radius:999px;margin-bottom:.7rem}
+    h1{font-size:clamp(1.65rem,3.4vw,2.25rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 .65rem}
+    .lead{font-size:.97rem;color:var(--muted);max-width:74ch;margin:0 0 1.4rem}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .85rem;color:var(--ink)}
+    textarea{width:100%;min-height:245px;padding:.72rem .85rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .mini-guide{font-size:.79rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;margin-bottom:.7rem}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.56rem .95rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.83rem;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .verdict{border-radius:12px;padding:.85rem 1rem;font-size:.87rem;margin-bottom:1rem;border:1px solid var(--line)}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:1rem}
+    table{width:100%;border-collapse:collapse;font-size:.82rem}
+    caption{text-align:left;padding:.55rem .75rem;font-size:.78rem;color:var(--muted);background:var(--subtle);border-bottom:1px solid var(--line);font-weight:600}
+    th{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9;text-align:center;white-space:nowrap}
+    td{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.15rem .52rem;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:.74rem}
+    .pill-warn{display:inline-block;padding:.15rem .52rem;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:.74rem}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B}
+    .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
+    .info-sec{margin-top:2.4rem;max-width:840px}
+    .info-sec h2{font-size:1.25rem;margin:1.6rem 0 .5rem;color:var(--brand)}
+    .info-sec p,.info-sec li{font-size:.93rem;color:#334155}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.8rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:42ch;line-height:1.54}
+    @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+  
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box strong{color:#142B47;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
+    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+  </style>
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-normalidade-shapiro-wilk.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/pt/bivec-accion.js?v=20261229v378" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/#webpage", "url": "https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-normalidade-shapiro-wilk.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-teste-normalidade-shapiro-wilk.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Testes de normalidade das variáveis do estudo", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -54,7 +123,7 @@
       <a class="bvc-nav-link" href="/pt/avaliacao/">Testes</a>
       <a class="bvc-nav-link" aria-current="page" href="/pt/ferramentas/">Calculadoras</a>
       <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpeza</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/prueba-normalidad-shapiro-wilk/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar ferramenta ou dúvida — Ctrl K" title="Buscar ferramenta ou dúvida — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -66,35 +135,509 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Navegação principal do celular"><a href="/pt/avaliacao/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Testes</span></a><a href="/pt/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/pt/ferramentas/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="bvc-crumb" aria-label="Trilha de navegação">
+    <a href="/pt/ferramentas/">← Ferramentas grátis</a><span>/</span><span aria-current="page">Teste de normalidade</span>
+  </nav>
+  <h1>Teste de Normalidade (Shapiro-Wilk e Kolmogorov-Smirnov)</h1>
+  <p class="bvc-simple">Seus dados têm forma de sino? Disso depende qual teste usar depois.</p>
+  <p class="lead" style="margin:0 0 1.25rem;">Cole uma ou várias colunas de números do Excel e um semáforo mostra na hora se seus dados são normais e qual teste estatístico usar.</p>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/pt/">BIVEC Brasil</a><span>›</span><a href="/pt/ferramentas/">Calculadoras APA 7</a><span>›</span><span>Teste de Normalidade Shapiro-Wilk Online</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">Calculadora APA 7 · 100 % Local · Word .docx</span>
-      <h1>Teste de Normalidade Shapiro-Wilk Online</h1>
-      <p class="lead">Calcule W de Shapiro-Wilk, p-valor, assimetria e curtose localmente no navegador com recomendação paramétrico vs não paramétrico e Word APA 7.</p>
-      <div class="bpt-badges"><span>100 % local (0 bytes enviados)</span><span>Paridade R / Python</span><span>Tabela Word (.docx) APA 7</span><span>Grátis · Sem cadastro</span></div>
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada de variáveis">
+      <h2>1. Cole suas colunas do Excel</h2>
+      <div class="mini-guide">Você pode colar 1 ou várias colunas de pontuações (com ou sem título na primeira linha). Seus dados nunca saem do seu dispositivo. Seu questionário está em texto? <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Limpe e transforme em números aqui →</a></div>
+      <textarea id="normInput" oninput="calcNormality()" spellcheck="false" placeholder="Copie suas colunas no Excel e cole aqui. Exemplo:&#10;Estres   Satisfaccion&#10;42       68&#10;48       61&#10;53       55&#10;59       49" aria-label="Copie suas colunas no Excel e cole aqui. Exemplo:&#10;Estres   Satisfaccion&#10;42       68&#10;48       61&#10;53       55&#10;59       49"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="pasteNormClipboard()">Colar do Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Testar com um exemplo</button>
+        <button type="button" class="btn btn-soft" onclick="loadSkewedSample()">Exemplo não normal</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('normInput').value='';calcNormality()">Limpar</button>
+      </div>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">Outras calculadoras APA 7</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/pt/ferramentas/alfa-cronbach-omega/"><h3>Calculadora de Alfa de Cronbach e Ômega de McDonald</h3><p>Calcule Alfa de Cronbach, Ômega de McDonald e tabela se item excluído direto do Excel/CSV no navegador, com tabela Word APA 7 pronta para TCC.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/v-de-aiken/"><h3>Calculadora de V de Aiken (Validade de Conteúdo)</h3><p>Calcule o coeficiente V de Aiken com intervalo de confiança de 95% (Penfield &amp; Giacobbi) para avaliação por juízes no TCC e baixe tabela Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/tamanho-amostral-tcc/"><h3>Calculadora de Tamanho Amostral (TCC e Pesquisa)</h3><p>Estime o tamanho mínimo da amostra para população finita ou infinita com ajuste de perdas e baixe o resumo metodológico em Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/qui-quadrado-apa7/"><h3>Calculadora de Qui-Quadrado (χ²) e Exato de Fisher</h3><p>Calcule Qui-Quadrado, teste exato de Fisher 2×2 e V de Cramér direto no navegador com tabela e redação APA 7 em Word (.docx).</p><span class="bpt-go">→</span></a>
+
+    <section class="card" aria-label="Resultados de normalidade">
+      <h2>2. Semáforo de decisão e tabela Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Seus resultados aparecerão aqui na hora</strong>
+        <p>Copie suas colunas de pontuações no Excel e toque em <strong>Colar do Excel</strong>, ou veja um exemplo pronto em 1 clique.</p>
+        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Ver um exemplo agora →</button>
+      </div>
+
+      <div id="resWrap" style="display:none;">
+        <div id="normVerdict" class="verdict v-ok"></div>
+
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabela de dados rolável">
+          <table>
+            <caption>Tabela 1. Teste de normalidade por variável</caption>
+            <thead>
+              <tr>
+                <th>Variável</th><th>n</th><th>Teste usado</th><th>Valor</th><th>p</th><th>Assimetria</th><th>O que usar</th>
+              </tr>
+            </thead>
+            <tbody id="normBody"></tbody>
+          </table>
+        </div>
+
+        <div id="apaNormalityOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadNormalityDocx()">Baixar em Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormalityApa(this)">Copiar parágrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormalityTsv(this)">Copiar tabela</button>
+          <span id="nStatus" class="st-msg" role="status"></span>
+        </div>
+
+        <div class="bridge">
+          <strong>Próximo passo:</strong> leve estes mesmos dados em 1 clique para calcular a correlação ou comparar seus grupos:
+          <div style="margin:0.55rem 0 0.3rem;"><button type="button" class="btn" style="min-height:38px;" onclick="sendNormToHyp()">Analisar correlação ou grupos com estes dados →</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Regra prática de decisão para bancas (SPSS / Jamovi / R)</h2></summary>
+    <div class="bvc-info-body">
+    
+    <ul>
+      <li><strong>Regra do tamanho da amostra:</strong> quando <em>n ≤ 50</em> relata-se <strong>Shapiro-Wilk (W)</strong>; quando <em>n > 50</em> relata-se <strong>Kolmogorov-Smirnov com correção de Lilliefors (D)</strong> (critério habitual no SPSS). Esta calculadora mostra a estatística principal conforme o seu <em>n</em> e inclui as duas no relatório.</li>
+      <li><strong>Se p ≥ 0,05 (distribuição normal):</strong> mantém-se a hipótese nula de normalidade → use testes <strong>paramétricos</strong> (<em>r de Pearson</em>, <em>t de Student</em>, <em>ANOVA</em>) e relate média (M) e desvio-padrão (DP).</li>
+      <li><strong>Se p &lt; 0,05 (distribuição não normal):</strong> rejeita-se a hipótese de normalidade → use testes <strong>não paramétricos</strong> (<em>rho de Spearman</em>, <em>U de Mann-Whitney</em>, <em>Wilcoxon</em>, <em>Kruskal-Wallis</em>) e relate mediana (Md) e intervalo interquartil (IIQ).</li>
+    </ul>
+    <h3 style="margin:1.35rem 0 .6rem;font-size:1.05rem;color:var(--brand);">Perguntas frequentes: Shapiro-Wilk vs. Kolmogorov-Smirnov</h3>
+    <div style="display:grid;gap:.55rem;">
+      <details style="border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.87rem;color:var(--ink);">Quando usar Shapiro-Wilk e quando Kolmogorov-Smirnov (n &lt; 50 ou n ≥ 50)?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.56;">Uma convenção comum entre usuários do SPSS é relatar <strong>Shapiro-Wilk (W)</strong> em amostras pequenas (<em>n ≤ 50</em>) e <strong>Kolmogorov-Smirnov com correção de Lilliefors (D)</strong> quando <em>n > 50</em>. Estatisticamente, o Shapiro-Wilk mantém maior poder até n = 2.000; por isso esta calculadora traz os dois e marca o critério habitual.</p></details>
+      <details style="border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.87rem;color:var(--ink);">O que significa o valor de p da normalidade ser maior ou menor que 0,05?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.56;">Se <strong>p ≥ 0,05</strong>, seus dados são compatíveis com uma distribuição normal e você pode usar testes paramétricos (Pearson, <a href="/pt/ferramentas/teste-t-student-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">t de Student</a>, <a href="/pt/ferramentas/anova-um-fator-tukey-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA</a>). Se <strong>p &lt; 0,05</strong>, rejeita-se a normalidade e convém usar testes não paramétricos (<a href="/pt/ferramentas/correlacao-spearman-pearson-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman</a>, <a href="/pt/ferramentas/u-mann-whitney-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-Whitney</a>, <a href="/pt/ferramentas/teste-wilcoxon-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon</a> ou <a href="/pt/ferramentas/kruskal-wallis-dunn-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a>).</p></details>
+      <details style="border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.87rem;color:var(--ink);">Faço o teste de normalidade em cada pergunta Likert ou na pontuação total?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.56;">Sempre na <strong>pontuação total de cada variável ou dimensão</strong> (soma ou média dos itens), nunca em itens soltos de 1 a 5.</p></details>
+      <details style="border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.87rem;color:var(--ink);">Os resultados coincidem com o IBM SPSS e o Jamovi?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.56;">Sim. O Shapiro-Wilk usa o algoritmo Royston AS R94 (o mesmo do R e do SPSS) e o Kolmogorov-Smirnov aplica a correção de significância de Lilliefors, com exportação direta para tabela Word APA 7.</p></details>
     </div>
+    <p style="margin-top:1.3rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Autoria metodológica: <a href="/nosotros/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
+  </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Shapiro-Wilk ou Kolmogorov-Smirnov: qual uso no TCC?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Em uma simulação publicada em revista da UFRGS e do HCPA, com amostras de 10 a 1.000 casos, Shapiro-Francia e Shapiro-Wilk tiveram os melhores acertos, e o Kolmogorov-Smirnov sem correção foi um dos piores. Se puder escolher, relate o Shapiro-Wilk.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Minha amostra é muito pequena. Vale a pena testar a normalidade?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Com poucos casos o teste quase nunca detecta problemas, mesmo quando existem. O mesmo estudo sugere que, em amostras pequenas, pode ser melhor ir direto para um teste não paramétrico.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Fontes: <a href="https://seer.ufrgs.br/hcpa/article/view/29874" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Normalidade de variáveis: comparação de testes por simulação, Clinical and Biomedical Research (HCPA/UFRGS)</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-teste-normalidade-shapiro-wilk.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Testes de normalidade das variáveis do estudo" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Testes de normalidade das variáveis do estudo. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
+  <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/pt/studio/">Abrir o BIVEC Studio →</a>
+    <a class="wb-next-link" href="/pt/limpeza-dados-questionario/">Limpar questionário</a>
+    <a class="wb-next-link" href="/pt/ferramentas/">Ver todas as calculadoras</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoria técnica: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisão: <time datetime="2026-12-25">25 dez. 2026</time></span><span>Cálculo local no seu navegador (sem enviar dados) · Conferido com R e SciPy</span></div>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/pt/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Brasil</span></span></a><p>Laboratório independente de psicometria aberta e bioestatística 100 % local no navegador (0 bytes enviados · LGPD · licença aberta).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">Testes Gratuitos (PT-BR)</p><a href="/pt/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a><a href="/pt/phq-gad/">PHQ-9 e GAD-7</a><a href="/pt/burnout-laboral/">Burnout CBI-19</a><a href="/pt/orientacao-vocacional/">Orientação Vocacional (Holland)</a><a href="/pt/big-five/">Personalidade Big Five</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">TCC, Studio e Calculadoras</p><a href="/pt/ferramentas/">Calculadoras APA 7 (PT-BR)</a><a href="/pt/studio/">BIVEC Studio 600 DPI</a><a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/">Español (ES)</a><a href="/en/">English (EN)</a><a href="/fr/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/herramientas/prueba-normalidad-shapiro-wilk/">Español (ES)</a><a href="/en/tools/shapiro-wilk-normality-test/">English (EN)</a><a href="/fr/outils/test-normalite-shapiro-wilk/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
       </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Ciência aberta em Português</span><span>0 bytes enviados · LGPD · Fontes primárias citadas</span></div></div></footer>
 
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","shapiro","pt");});</script>
+<script>
+/* Exact Royston (1992/1995) AS R94 Shapiro-Wilk + Lilliefors (Dallal-Wilkinson / Molin-Abdi) K-S in Pure Browser JS */
+(function () {
+  "use strict";
+  function erf(x) {
+    var sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return sign * y;
+  }
+  function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+  function poly(cc, nord, x) {
+    var ret = cc[0];
+    if (nord > 1) {
+      var p = x * cc[nord - 1];
+      for (var j = nord - 2; j >= 1; j--) p = (p + cc[j]) * x;
+      ret += p;
+    }
+    return ret;
+  }
+  // Beasley-Springer-Moro / AS 241 exact inverse normal quantile (ppnd)
+  function ppnd(p) {
+    var q = p - 0.5, r;
+    if (Math.abs(q) <= 0.425) {
+      r = 0.180625 - q * q;
+      return q * (((((((2.5090809287301226727e3 * r + 3.3430575583588128105e4) * r + 6.7265770927008700853e4) * r + 4.5921953931549871457e4) * r + 1.3731693765509461125e4) * r + 1.9715909503065514427e3) * r + 1.3314166789178437745e2) * r + 3.3871328727963666080) /
+        (((((((5.2264952788528545610e3 * r + 2.8729085735721942674e4) * r + 3.9307895800092710610e4) * r + 2.1213794301586595867e4) * r + 5.3941960214247511077e3) * r + 6.8718700749205790830e2) * r + 4.2313330701600911252e1) * r + 1.0);
+    }
+    r = q < 0 ? p : 1 - p;
+    r = Math.sqrt(-Math.log(r));
+    var val;
+    if (r <= 5.0) {
+      r -= 1.6;
+      val = (((((((7.74545014278341407640e-4 * r + 2.27238449892691845833e-2) * r + 2.41780725177450611770e-1) * r + 1.27045825245236838258) * r + 3.64784832476320460504) * r + 5.76949722146069140550) * r + 4.63033784615654529590) * r + 1.42343711074968357734) /
+        (((((((1.05075007164441684324e-9 * r + 5.47593808499534494600e-4) * r + 1.51986665636164571966e-2) * r + 1.48103976427480074590e-1) * r + 6.89767334985100004550e-1) * r + 1.67638483018380384940) * r + 2.05319162663775882187) * r + 1.0);
+    } else {
+      r -= 5.0;
+      val = (((((((2.01033439929228813265e-7 * r + 2.71155556874348757815e-5) * r + 1.24266094738807843860e-3) * r + 2.65321895265761230930e-2) * r + 2.96560571828504891230e-1) * r + 1.78482653991729133580) * r + 5.46378491116411436990) * r + 6.65790464350110377720) /
+        (((((((2.04426310338993978564e-15 * r + 1.42151175831644588870e-7) * r + 1.84631831751005468180e-5) * r + 7.86869131145613259100e-4) * r + 1.48753612908506148525e-2) * r + 1.36929880922735805310e-1) * r + 5.99832206555887937690e-1) * r + 1.0);
+    }
+    return q < 0 ? -val : val;
+  }
+
+  // Royston AS R94 Shapiro-Wilk exact implementation (matches R shapiro.test & scipy.stats.shapiro)
+  function shapiroWilk(raw) {
+    var x = raw.slice().sort(function (a, b) { return a - b; });
+    var n = x.length;
+    if (n < 3) return { w: NaN, p: NaN };
+    var range = x[n - 1] - x[0];
+    if (range < 1e-12) return { w: NaN, p: 0, constant: true };
+
+    var nn2 = Math.floor(n / 2);
+    var a = new Array(nn2 + 1).fill(0);
+    var c1 = [0, 0.221157, -0.147981, -2.07119, 4.434685, -2.706056];
+    var c2 = [0, 0.042981, -0.293762, -1.752461, 5.682633, -3.582633];
+    var c3 = [0.5440, -0.39978, 0.025054, -0.0006714];
+    var c4 = [1.3822, -0.77857, 0.062767, -0.0020322];
+    var c5 = [-1.5861, -0.31082, -0.083751, 0.0038915];
+    var c6 = [-0.4803, -0.082676, 0.0030302];
+    var g = [-2.273, 0.459];
+
+    var summ2 = 0;
+    for (var i = 1; i <= nn2; i++) {
+      var m = ppnd((i - 0.375) / (n + 0.25));
+      a[i] = m;
+      summ2 += m * m;
+    }
+    summ2 *= 2;
+    var ssumm2 = Math.sqrt(summ2);
+    var rsn = 1 / Math.sqrt(n);
+    if (n === 3) {
+      a[1] = Math.SQRT1_2;
+    } else {
+      var a1 = poly(c1, 6, rsn) - a[1] / ssumm2;
+      var fac, i1;
+      if (n > 5) {
+        i1 = 3;
+        var a2 = -a[2] / ssumm2 + poly(c2, 6, rsn);
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1] - 2 * a[2] * a[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2));
+        a[2] = a2;
+      } else {
+        i1 = 2;
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1]) / (1 - 2 * a1 * a1));
+      }
+      a[1] = a1;
+      for (var j = i1; j <= nn2; j++) a[j] = -a[j] / fac;
+    }
+
+    // Normalize x for numerical stability
+    var xMean = x.reduce(function (s, v) { return s + v; }, 0) / n;
+    var ssx = 0;
+    for (var k = 0; k < n; k++) ssx += (x[k] - xMean) * (x[k] - xMean);
+    if (ssx < 1e-12) return { w: NaN, p: 0, constant: true };
+    var sa = 0;
+    for (var k2 = 1; k2 <= nn2; k2++) sa += a[k2] * (x[n - k2] - x[k2 - 1]);
+    var w = Math.min(1, Math.max(0, (sa * sa) / ssx));
+
+    var pw;
+    if (n === 3) {
+      var sqrth = Math.SQRT1_2;
+      var th = 0.0006714;
+      pw = (6 / Math.PI) * (Math.asin(Math.sqrt(w)) - Math.asin(Math.sqrt(0.75)));
+      pw = Math.max(0, Math.min(1, pw));
+    } else {
+      var y = Math.log(Math.max(1e-16, 1 - w));
+      var an = n;
+      var w1;
+      if (n <= 11) {
+        var gamma = poly(g, 2, an);
+        if (y >= gamma) {
+          pw = 1e-19;
+        } else {
+          y = -Math.log(gamma - y);
+          var mu = poly(c3, 4, an);
+          var sigma = Math.exp(poly(c4, 4, an));
+          pw = 1 - normCdf((y - mu) / sigma);
+        }
+      } else {
+        var xx = Math.log(an);
+        var mu2 = poly(c5, 4, xx);
+        var sigma2 = Math.exp(poly(c6, 3, xx));
+        pw = 1 - normCdf((y - mu2) / sigma2);
+      }
+    }
+    return { w: w, p: Math.max(0, Math.min(1, pw)) };
+  }
+
+  // Kolmogorov-Smirnov with Lilliefors correction (Dallal-Wilkinson / Molin-Abdi)
+  function ksLilliefors(raw) {
+    var x = raw.slice().sort(function (a, b) { return a - b; });
+    var n = x.length;
+    if (n < 5) return { d: NaN, p: NaN };
+    var mean = x.reduce(function (s, v) { return s + v; }, 0) / n;
+    var sd = Math.sqrt(x.reduce(function (s, v) { return s + (v - mean) * (v - mean); }, 0) / (n - 1));
+    if (sd < 1e-12) return { d: 1, p: 0 };
+    var dMax = 0;
+    for (var i = 0; i < n; i++) {
+      var f = normCdf((x[i] - mean) / sd);
+      var d1 = Math.abs((i + 1) / n - f);
+      var d2 = Math.abs(f - i / n);
+      if (d1 > dMax) dMax = d1;
+      if (d2 > dMax) dMax = d2;
+    }
+    // Dallal & Wilkinson (1986) / R nortest::lillie.test exact Lilliefors p-value formula
+    var k = dMax;
+    var nEff = n;
+    if (n > 100) {
+      k = k * Math.pow(n / 100, 0.49);
+      nEff = 100;
+    }
+    var pval = Math.exp(-7.01256 * k * k * (nEff + 2.78019) + 2.99587 * k * Math.sqrt(nEff + 2.78019) - 0.122119 + 0.974598 / Math.sqrt(nEff) + 1.67997 / nEff);
+    if (pval > 0.1) {
+      var kk = (Math.sqrt(n) - 0.01 + 0.85 / Math.sqrt(n)) * dMax;
+      if (kk <= 0.302) pval = 1.0;
+      else if (kk <= 0.5) pval = 2.76773 - 19.828315 * kk + 80.709644 * kk * kk - 138.55152 * Math.pow(kk, 3) + 81.218052 * Math.pow(kk, 4);
+      else if (kk <= 0.9) pval = -4.901232 + 40.662806 * kk - 97.490286 * kk * kk + 94.029866 * Math.pow(kk, 3) - 32.355711 * Math.pow(kk, 4);
+      else if (kk <= 1.31) pval = 6.198765 - 19.558097 * kk + 23.186922 * kk * kk - 12.234627 * Math.pow(kk, 3) + 2.423045 * Math.pow(kk, 4);
+      else pval = 0.0;
+    }
+    return { d: dMax, p: Math.max(0, Math.min(1, pval)) };
+  }
+
+  function parseLocNum(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+    else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+    else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+    else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+    if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+    var v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  function parseColumns(raw) {
+    var lines = raw.split(/\r?\n/).map(function (s) { return s.replace(/\r$/, ""); }).filter(function (s) { return s.trim() !== ""; });
+    if (!lines.length) return [];
+    var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
+    var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
+    var sep = /\s+/;
+    if (hasTab) sep = "\t";
+    else if (hasSemi) sep = ";";
+    else {
+      var dataSample = lines.length > 1 ? lines.slice(1, Math.min(6, lines.length)) : lines.slice(0, 1);
+      var looksSpaceDec = dataSample.every(function (l) {
+        var ws = l.trim().split(/\s+/);
+        return ws.length >= 2 && ws.some(function (t) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(t); });
+      }) && !dataSample.some(function (l) { return /,\s/.test(l); });
+      if (!looksSpaceDec && lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && !Number.isFinite(parseLocNum(lines[0]))) sep = ",";
+    }
+    if (sep instanceof RegExp) lines = lines.map(function (s) { return s.trim(); });
+    var firstTokens = lines[0].split(sep).map(function (t) { return t.trim().replace(/^"|"$/g, ""); });
+    var hasHeader = firstTokens.some(function (t) { return !Number.isFinite(parseLocNum(t)); });
+    var startRow = hasHeader ? 1 : 0;
+    var colCount = firstTokens.length;
+    var names = [];
+    for (var c = 0; c < colCount; c++) {
+      names.push(hasHeader && firstTokens[c] ? firstTokens[c] : ("Variável " + (c + 1)));
+    }
+    var cols = names.map(function () { return []; });
+    for (var r = startRow; r < lines.length; r++) {
+      var toks = lines[r].split(sep).map(function (t) { return t.trim().replace(/^"|"$/g, ""); });
+      for (var c2 = 0; c2 < colCount; c2++) {
+        if (toks[c2] !== undefined && toks[c2] !== "") {
+          var v = parseLocNum(toks[c2]);
+          if (Number.isFinite(v)) cols[c2].push(v);
+        }
+      }
+    }
+    var parsed = names.map(function (nm, i) { return { name: nm, vals: cols[i] }; }).filter(function (x) { return x.vals.length >= 3; });
+    // Auto-strip leading ID / sequential participant column when >= 2 columns exist
+    if (parsed.length >= 2) {
+      var c0 = parsed[0];
+      var idRe = /^(?:id|id[_\s-].*|#|n[º°o]\.?|num|n[uú]mero|participante|sujeto|caso|folio|c[oó]digo|encuestado|respondent|subject|participant|case|registro|obs)$/i;
+      var v0 = c0.vals;
+      var isSeq = v0.length >= 4 && (v0[0] === 0 || v0[0] === 1) && v0.every(function (v, idx) { return Math.floor(v) === v && v === v0[0] + idx; });
+      if ((hasHeader && idRe.test(c0.name)) || (parsed.length >= 3 && isSeq)) {
+        parsed = parsed.slice(1);
+      }
+    }
+    return parsed;
+  }
+
+  function fmt(x, d) { return Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "--"; }
+  function fmtP(p) { return !Number.isFinite(p) ? "--" : (p < 0.001 ? "< 0,001" : p.toFixed(3).replace(".", ",")); }
+
+  var _lastResults = [];
+
+  window.calcNormality = function () {
+    var rawTxt = document.getElementById("normInput").value || "";
+    var emptyEl = document.getElementById("emptyReady");
+    var wrapEl = document.getElementById("resWrap");
+    if (!rawTxt.trim()) {
+      if (emptyEl) emptyEl.style.display = "block";
+      if (wrapEl) wrapEl.style.display = "none";
+      _lastResults = [];
+      return;
+    }
+    if (emptyEl) emptyEl.style.display = "none";
+    if (wrapEl) wrapEl.style.display = "block";
+    var cols = parseColumns(rawTxt);
+    var tbody = document.getElementById("normBody");
+    var verd = document.getElementById("normVerdict");
+    var apa = document.getElementById("apaNormalityOut");
+    if (!cols.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Cole pelo menos 1 coluna com 3 ou mais valores numéricos.</td></tr>';
+      verd.className = "verdict v-warn";
+      verd.textContent = "Aguardando dados numéricos (mínimo de 3 casos por variável).";
+      apa.textContent = "";
+      _lastResults = [];
+      return;
+    }
+
+    var results = cols.map(function (col) {
+      var x = col.vals, n = x.length;
+      var mean = x.reduce(function (a, b) { return a + b; }, 0) / n;
+      var m2 = 0, m3 = 0, m4 = 0;
+      for (var i = 0; i < n; i++) {
+        var d = x[i] - mean;
+        m2 += d * d; m3 += d * d * d; m4 += d * d * d * d;
+      }
+      var sd = Math.sqrt(m2 / (n - 1));
+      var skew = (n > 2 && sd > 0) ? (n / ((n - 1) * (n - 2))) * (m3 / Math.pow(sd, 3)) : 0;
+      // Guard Royston AS R94 Shapiro-Wilk strictly to n <= 5000 (standard R/SPSS limit)
+      var sw = n <= 5000 ? shapiroWilk(x) : { w: NaN, p: NaN };
+      var ks = ksLilliefors(x);
+      var useSw = n <= 50;
+      var stat = useSw ? sw.w : ks.d;
+      var pVal = useSw ? sw.p : ks.p;
+      var isNormal = Number.isFinite(pVal) && pVal >= 0.05;
+      return {
+        name: col.name, n: n, mean: mean, sd: sd, skew: skew,
+        useSw: useSw, testName: useSw ? "Shapiro-Wilk (W)" : "Kolmogorov-Smirnov (D)",
+        stat: stat, p: pVal, sw: sw, ks: ks, isNormal: isNormal
+      };
+    });
+    _lastResults = results;
+
+    var allNormal = results.every(function (r) { return r.isNormal; });
+    if (allNormal) {
+      verd.className = "verdict v-ok";
+      verd.innerHTML = "<strong>Semáforo VERDE: distribuição normal (p ≥ 0,05):</strong> todas as variáveis cumprem o pressuposto de normalidade. Você pode usar <strong>testes paramétricos</strong> (<em>r de Pearson</em>, <em>t de Student</em>, <em>ANOVA</em>).";
+    } else {
+      verd.className = "verdict v-warn";
+      verd.innerHTML = "<strong>Semáforo AMARELO: distribuição NÃO normal (p &lt; 0,05):</strong> pelo menos uma variável se afasta da normalidade. Recomenda-se usar <strong>testes não paramétricos</strong> (<em>rho de Spearman</em>, <em>U de Mann-Whitney</em>, <em>Wilcoxon</em> ou <em>Kruskal-Wallis</em>).";
+    }
+
+    tbody.innerHTML = results.map(function (r) {
+      var escN = r.name.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return "<tr><td><strong>" + escN + "</strong></td><td>" + r.n + "</td><td>" + r.testName + "</td><td><strong>" + fmt(r.stat, 3) + "</strong></td><td><strong>" + fmtP(r.p) + "</strong></td><td>" + fmt(r.skew, 2) + "</td><td>" +
+        (r.isNormal ? '<span class="pill-ok">Normal (Paramétrico)</span>' : '<span class="pill-warn">Não normal (Não param.)</span>') + "</td></tr>";
+    }).join("");
+
+    var details = results.map(function (r) {
+      return r.name + " (n = " + r.n + ", " + (r.useSw ? "W" : "D") + " = " + fmt(r.stat, 3) + ", p " + (r.p < 0.001 ? "< 0,001" : "= " + fmt(r.p, 3)) + ", g₁ = " + fmt(r.skew, 2) + ")";
+    }).join("; ");
+    var allSw = results.every(function (r) { return r.useSw; });
+    var allKs = results.every(function (r) { return !r.useSw; });
+    var mainRule = allSw
+      ? "o teste de Shapiro-Wilk (n ≤ 50)"
+      : (allKs
+        ? "o teste de Kolmogorov-Smirnov com correção de Lilliefors (n > 50)"
+        : "o teste de Shapiro-Wilk para variáveis com n ≤ 50 e Kolmogorov-Smirnov com correção de Lilliefors para variáveis com n > 50");
+    var concl = allNormal
+      ? "Em todos os casos obteve-se p ≥ 0,05, o que indica distribuição compatível com a normalidade; portanto, as hipóteses foram testadas com estatística paramétrica."
+      : "Como houve valores de p < 0,05, rejeitou-se a hipótese de normalidade; portanto, as hipóteses foram testadas com estatística não paramétrica.";
+
+    apa.textContent = "Teste de normalidade (APA 7)\n"
+      + "Para definir o tipo de estatística inferencial adequado, avaliou-se o pressuposto de normalidade com " + mainRule + " com nível de significância α = 0,05 (calculado com o BIVEC Open Lab, https://somosbivec.com/pt/ferramentas/teste-normalidade-shapiro-wilk/). "
+      + "Os resultados foram: " + details + ". " + concl;
+  };
+
+  window.loadNormalSample = function () {
+    document.getElementById("normInput").value = "Estresse_Laboral\tSatisfacao\n42\t68\n45\t64\n48\t61\n50\t59\n51\t58\n52\t57\n53\t55\n54\t56\n55\t54\n56\t52\n57\t53\n58\t50\n59\t49\n60\t48\n61\t46\n63\t44\n65\t42\n66\t41\n69\t39\n72\t36\n49\t60\n53\t54\n56\t51\n58\t47\n62\t45";
+    window.calcNormality();
+  };
+
+  window.pasteNormClipboard = function () {
+    if (window.bvcPasteTo) {
+      window.bvcPasteTo("normInput", window.calcNormality, showNMsg);
+      return;
+    }
+    var el = document.getElementById("normInput");
+    if (!el) return;
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (txt) {
+        if (txt && txt.trim()) { el.value = txt; window.calcNormality(); showNMsg("✓ Dados colados da área de transferência"); }
+        else { el.focus(); showNMsg("Copie suas colunas no Excel primeiro (Ctrl+C)."); }
+      }).catch(function () { el.focus(); el.select(); showNMsg("Pressione Ctrl+V (ou segure → Colar) na caixa."); });
+    } else { el.focus(); showNMsg("Pressione Ctrl+V (ou segure → Colar) na caixa."); }
+  };
+
+  window.sendNormToHyp = function () {
+    try {
+      var raw = document.getElementById("normInput").value || "";
+      var allNormal = _lastResults.length ? _lastResults.every(function (r) { return r.isNormal; }) : false;
+      sessionStorage.setItem("bivec:norm_to_hyp", JSON.stringify({
+        raw: raw,
+        allNormal: allNormal,
+        colCount: _lastResults.length,
+        at: Date.now()
+      }));
+    } catch (e) {}
+    window.location.href = "/herramientas/contraste-hipotesis-apa7/?from=normalidad";
+  };
+
+  window.loadSkewedSample = function () {
+    var rows = ["Ansiedade_Pontos"];
+    var base = [0,0,0,1,1,1,1,2,2,2,2,3,3,3,4,4,4,5,5,6,6,7,8,9,10,12,14,16,19,21];
+    base.concat(base).forEach(function (v) { rows.push(String(v)); });
+    document.getElementById("normInput").value = rows.join("\n");
+    window.calcNormality();
+  };
+
+  function showNMsg(t) { var e = document.getElementById("nStatus"); e.textContent = t; setTimeout(function () { e.textContent = ""; }, 2400); }
+  window.copyNormalityApa = function (btn) {
+    var txt = document.getElementById("apaNormalityOut").textContent;
+    if (!txt) return;
+    if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showNMsg("✓ Parágrafo APA 7 copiado"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { showNMsg("✓ Parágrafo APA 7 copiado"); });
+  };
+  window.copyNormalityTsv = function (btn) {
+    if (!_lastResults.length) return;
+    var tsv = "Variável\tn\tTeste\tEstatística\tp\tAssimetria\tDistribuição\n" + _lastResults.map(function (r) {
+      return [r.name, r.n, r.testName, fmt(r.stat, 3), fmtP(r.p), fmt(r.skew, 2), r.isNormal ? "Normal" : "Não normal"].join("\t");
+    }).join("\n");
+    if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabela copiada", function (ok) { if (ok) showNMsg("✓ Tabela copiada"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(tsv).then(function () { showNMsg("✓ Tabela copiada"); });
+  };
+  window.downloadNormalityDocx = function () {
+    if (!_lastResults.length || !window.BivecDocxApa7) return;
+    var rows = _lastResults.map(function (r) {
+      return [r.name, String(r.n), r.testName, fmt(r.stat, 3), fmtP(r.p), fmt(r.skew, 2), r.isNormal ? "Normal (p ≥ 0,05)" : "Não normal (p < 0,05)"];
+    });
+    var apaTxt = (document.getElementById("apaNormalityOut").textContent || "").replace(/^Prueba de normalidad \(APA 7\)\n/, "");
+    window.BivecDocxApa7.downloadTableDocx({
+      filename: "BIVEC_Teste_Normalidade_APA7.docx",
+      tableNumber: "Tabela 1",
+      tableTitle: "Testes de normalidade das variáveis do estudo",
+      headers: ["Variável", "n", "Teste", "Estatística", "p", "g₁", "Decisão"],
+      rows: rows,
+      note: "Nível de significância α = 0,05. Aplicou-se Shapiro-Wilk (algoritmo Royston AS R94) para n ≤ 50 e Kolmogorov-Smirnov com correção de Lilliefors para n > 50.",
+      paragraphs: [apaTxt],
+      references: [
+        "Royston, P. (1995). Remark AS R94: A remark on algorithm AS 181: The W-test for normality. Applied Statistics, 44(4), 547–551.",
+        "Shapiro, S. S., & Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). Biometrika, 52(3–4), 591–611."
+      ],
+      toolSlug: "prueba-normalidad-shapiro-wilk"
+    });
+    showNMsg("✓ Tabela Word APA 7 (.docx) baixada");
+  };
+
+  window.calcNormality();
+  setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "prueba-normalidad-shapiro-wilk"); }, 1200);
+})();
+</script>
+<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261229v378" defer></script>
 </body>
 </html>

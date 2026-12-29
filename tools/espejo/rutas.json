@@ -34,7 +34,8 @@
  "/herramientas/alfa-cronbach-omega/": {
   "en": "/en/tools/cronbach-alpha-mcdonald-omega/",
   "pt": "/pt/ferramentas/alfa-cronbach-omega/",
-  "fr": "/fr/outils/alpha-cronbach-omega-mcdonald/"
+  "fr": "/fr/outils/alpha-cronbach-omega-mcdonald/",
+  "espejo": 1
  },
  "/herramientas/anova-un-factor-apa7/": {
   "en": "/en/tools/one-way-anova-tukey-apa7/",
@@ -101,7 +102,8 @@
  "/herramientas/prueba-normalidad-shapiro-wilk/": {
   "en": "/en/tools/shapiro-wilk-normality-test/",
   "pt": "/pt/ferramentas/teste-normalidade-shapiro-wilk/",
-  "fr": "/fr/outils/test-normalite-shapiro-wilk/"
+  "fr": "/fr/outils/test-normalite-shapiro-wilk/",
+  "espejo": 1
  },
  "/herramientas/prueba-wilcoxon-apa7/": {
   "en": "/en/tools/wilcoxon-signed-rank-apa7/",
@@ -151,7 +153,8 @@
  "/herramientas/v-de-aiken/": {
   "en": "/en/tools/aikens-v-content-validity/",
   "pt": "/pt/ferramentas/v-de-aiken/",
-  "fr": "/fr/outils/v-aiken-validite-contenu/"
+  "fr": "/fr/outils/v-aiken-validite-contenu/",
+  "espejo": 1
  },
  "/orientacion-vocacional/": {
   "pt": "/pt/orientacao-vocacional/"

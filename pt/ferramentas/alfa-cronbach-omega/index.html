@@ -1,38 +1,145 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-es="/herramientas/alfa-cronbach-omega/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora de Alfa de Cronbach e Ômega de McDonald Online (APA 7) | BIVEC</title>
-  <meta name="description" content="Calcule Alfa de Cronbach, Ômega de McDonald e tabela se item excluído direto do Excel/CSV no navegador, com tabela Word APA 7 pronta para TCC." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora Alfa de Cronbach e Ômega Grátis (Excel) | BIVEC</title>
+  <meta name="description" content="Calcule grátis o alfa de Cronbach (α) e o ômega de McDonald (ω) colando do Excel ou CSV. Detecta itens invertidos e exporta tabela Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cronbach-alpha-mcdonald-omega/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/alpha-cronbach-omega-mcdonald/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Calculadora de Alfa de Cronbach e Ômega de McDonald Online (APA 7) | BIVEC" />
-  <meta property="og:description" content="Calcule Alfa de Cronbach, Ômega de McDonald e tabela se item excluído direto do Excel/CSV no navegador, com tabela Word APA 7 pronta para TCC." />
-  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Calculadora de Alfa de Cronbach e Ômega de McDonald","url":"https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/","inLanguage":"pt-BR","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Brasil","item":"https://somosbivec.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadoras APA 7","item":"https://somosbivec.com/pt/ferramentas/"},{"@type":"ListItem","position":3,"name":"Calculadora de Alfa de Cronbach e Ômega de McDonald","item":"https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora Alfa de Cronbach e Ômega de McDonald Grátis (Detecta Itens Invertidos)" />
+  <meta property="og:description" content="Cole sua matriz do Excel: calcula α de Cronbach, ω de McDonald, correlação item-total, alfa se o item for excluído e alerta automático de itens não invertidos." />
+  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/" />
+  <meta property="og:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Calculadora de Alfa de Cronbach e Ômega de McDonald: BIVEC Open Lab", "url": "https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "datePublished": "2026-12-16", "dateModified": "2026-12-18", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297-334.", "McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum Associates.", "Dunn, T. J., Baguley, T., & Brunsden, V. (2014). From alpha to omega: A practical solution to the pervasive problem of internal consistency estimation. British Journal of Psychology, 105(3), 399-412.", "Ventura-León, J. L., & Caycho-Rodríguez, T. (2017). El coeficiente Omega: un método alternativo para la estimación de la fiabilidad. Revista Latinoamericana de Ciencias Sociales, Niñez y Juventud, 15(1), 625-627."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://somosbivec.com/pt/ferramentas/"}, {"@type": "ListItem", "position": 3, "name": "Alfa de Cronbach e Ômega de McDonald", "item": "https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Por que meu alfa de Cronbach deu negativo?", "acceptedAnswer": {"@type": "Answer", "text": "O alfa negativo quase sempre se deve a itens redigidos em sentido inverso que não foram recodificados antes de somar a escala. Esta calculadora verifica cada coluna e destaca em amarelo os itens com correlação item-total negativa, para você saber exatamente qual inverter."}}, {"@type": "Question", "name": "Quando relatar o ômega de McDonald (ω) em vez do alfa de Cronbach (α)?", "acceptedAnswer": {"@type": "Answer", "text": "O ideal é relatar os dois (α e ω). O alfa exige tau-equivalência (que todos os itens contribuam com o mesmo peso para o construto), enquanto o ômega trabalha com cargas fatoriais diferentes e é mais preciso em escalas ordinais do tipo Likert."}}, {"@type": "Question", "name": "De quantos participantes preciso, no mínimo, para calcular a confiabilidade no piloto?", "acceptedAnswer": {"@type": "Answer", "text": "Para um teste piloto costuma-se recomendar pelo menos 30 a 50 participantes (ou de 5 a 10 pessoas por item se depois você fizer análise fatorial). Evite calcular α em uma só matriz que misture subescalas independentes: calcule para cada fator ou dimensão separadamente."}}, {"@type": "Question", "name": "Meus dados do Excel são enviados para algum servidor?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os cálculos rodam dentro do seu navegador. Se você fechar a aba, nenhum dado fica guardado na internet."}}, {"@type": "Question", "name": "Qual valor mínimo de alfa a banca aceita no TCC?", "acceptedAnswer": {"@type": "Answer", "text": "O valor mínimo de 0,70 costuma ser considerado satisfatório, mas não há consenso absoluto sobre a interpretação do alfa. Relate também o ômega e o número de itens, porque escalas com muitos itens tendem a ter alfa mais alto."}}, {"@type": "Question", "name": "Calculo o alfa do questionário inteiro ou de cada dimensão?", "acceptedAnswer": {"@type": "Answer", "text": "De cada dimensão. Um questionário longo que mistura temas pode dar alfa alto só por ter muitos itens. Se você também usa uma pontuação total, acrescente o alfa dela, sem substituir os das dimensões."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+<script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261229v378" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root {
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --warn:#92400E; --warn-soft:#FFFBEB; --err:#991B1B; --err-soft:#FEF2F2;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:1020px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.85rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .mini-guide { font-size:0.76rem; color:var(--muted); background:#EEF3F9; border-radius:8px; padding:0.45rem 0.7rem; margin-bottom:0.5rem; }
+    .id-note { display:none; font-size:0.78rem; color:#0F766E; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:0.48rem 0.72rem; margin-bottom:0.75rem; }
+    .rel-verdict { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; border-radius:10px; padding:0.58rem 0.85rem; margin-bottom:0.85rem; font-size:0.82rem; font-weight:600; border:1px solid var(--line); background:#F8FAFC; color:var(--ink); }
+    .rel-verdict.ok { background:var(--ok-soft); border-color:#A7F3D0; color:var(--ok); }
+    .rel-verdict.warn { background:var(--warn-soft); border-color:#FDE68A; color:var(--warn); }
+    .rel-verdict.err { background:var(--err-soft); border-color:#FECACA; color:var(--err); }
+    .adv-card { margin-top:1.35rem; background:#fff; border:1px solid var(--line); border-radius:15px; padding:1rem 1.3rem; }
+    .adv-card summary { font-size:0.95rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-card[open] summary { margin-bottom:0.75rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
+    .field { margin-bottom:0.85rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
+    .field textarea { width:100%; min-height:200px; padding:0.65rem 0.75rem; border:1px solid var(--line-strong); border-radius:9px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.82rem; line-height:1.48; resize:vertical; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.6rem; margin-bottom:0.95rem; }
+    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.7rem 0.8rem; }
+    .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
+    .kpi strong { display:block; font-size:1.28rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .alert-inv { display:none; margin-bottom:0.9rem; background:var(--warn-soft); border:1px solid #FDE68A; border-left:4px solid #D97706; border-radius:10px; padding:0.8rem 0.95rem; font-size:0.83rem; color:var(--warn); line-height:1.5; }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin-bottom:0.95rem; max-height:290px; overflow-y:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.81rem; font-variant-numeric:tabular-nums; }
+    th, td { padding:0.5rem 0.6rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:var(--subtle); font-weight:600; position:sticky; top:0; }
+    .pill-ok { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:600; font-size:0.71rem; }
+    .pill-err { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--err-soft); color:var(--err); font-weight:600; font-size:0.71rem; }
+    .pill-warn { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:600; font-size:0.71rem; }
+    .apa-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1rem; font-size:0.82rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:0.5rem 1rem; line-height:1.3; text-align:center; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; }
+    .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
+    .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
+    .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
+    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
+    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
+  
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box strong{color:#142B47;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
+    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+  </style>
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/pt/bivec-accion.js?v=20261229v378" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/#webpage", "url": "https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -54,7 +161,7 @@
       <a class="bvc-nav-link" href="/pt/avaliacao/">Testes</a>
       <a class="bvc-nav-link" aria-current="page" href="/pt/ferramentas/">Calculadoras</a>
       <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpeza</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/alfa-cronbach-omega/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar ferramenta ou dúvida — Ctrl K" title="Buscar ferramenta ou dúvida — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -66,35 +173,679 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Navegação principal do celular"><a href="/pt/avaliacao/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Testes</span></a><a href="/pt/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/pt/ferramentas/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="bvc-crumb" aria-label="Trilha de navegação"><a href="/pt/ferramentas/">← Ferramentas grátis</a><span aria-hidden="true">/</span><span aria-current="page">Alfa de Cronbach e ômega</span></nav>
+  <h1>Calculadora de Alfa de Cronbach (α) e Ômega de McDonald (ω) APA 7</h1>
+  <p class="bvc-simple">Dá para confiar no seu questionário? Veja se as perguntas vão na mesma direção.</p>
+  <p class="lead" style="margin:0 0 1.25rem;">Cole as respostas do seu questionário do Excel para saber se ele é confiável, detectar perguntas invertidas e baixar sua tabela em Word (APA 7).</p>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/pt/">BIVEC Brasil</a><span>›</span><a href="/pt/ferramentas/">Calculadoras APA 7</a><span>›</span><span>Calculadora de Alfa de Cronbach e Ômega de McDonald</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">Calculadora APA 7 · 100 % Local · Word .docx</span>
-      <h1>Calculadora de Alfa de Cronbach e Ômega de McDonald</h1>
-      <p class="lead">Calcule Alfa de Cronbach, Ômega de McDonald e tabela se item excluído direto do Excel/CSV no navegador, com tabela Word APA 7 pronta para TCC.</p>
-      <div class="bpt-badges"><span>100 % local (0 bytes enviados)</span><span>Paridade R / Python</span><span>Tabela Word (.docx) APA 7</span><span>Grátis · Sem cadastro</span></div>
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada de dados Likert">
+      <h2>1. Cole as respostas do seu questionário</h2>
+      <div class="field">
+        <div class="mini-guide">1 linha = 1 pessoa · 1 coluna = 1 pergunta (com ou sem títulos). Se a primeira coluna for um código ou número da pessoa, ela é ignorada sozinha. Seu Google Forms está em texto ("Concordo")? <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Transforme em números aqui →</a></div>
+        <textarea id="inData" oninput="calcRel()" spellcheck="false" placeholder="Copie suas células no Excel e cole aqui. Exemplo:&#10;Pergunta1   Pergunta2   Pergunta3   Pergunta4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2" aria-label="Copie suas células no Excel e cole aqui. Exemplo:&#10;Pergunta1   Pergunta2   Pergunta3   Pergunta4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', calcRel, showRelMsg)">Colar do Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Testar com um exemplo</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';calcRel()">Limpar</button>
+      </div>
+      <details style="margin-top:0.75rem;font-size:0.8rem;color:var(--muted);">
+        <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Mais opções: enviar arquivo CSV ou testar outros exemplos</summary>
+        <div class="btn-row" style="margin-top:0.55rem;">
+          <label class="btn btn-soft" style="cursor:pointer;height:34px;font-size:0.78rem;">Enviar arquivo CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadReverseDemo()">Exemplo com pergunta invertida</button>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadKr20Sample()">Exemplo Sim/Não (0 e 1 · KR-20)</button>
+        </div>
+      </details>
+      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Seus dados nunca saem do seu dispositivo. Tem um arquivo Excel completo? Use o <a href="/colaborar/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor de Excel</a>.</p>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">Outras calculadoras APA 7</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/pt/ferramentas/v-de-aiken/"><h3>Calculadora de V de Aiken (Validade de Conteúdo)</h3><p>Calcule o coeficiente V de Aiken com intervalo de confiança de 95% (Penfield &amp; Giacobbi) para avaliação por juízes no TCC e baixe tabela Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/teste-normalidade-shapiro-wilk/"><h3>Teste de Normalidade Shapiro-Wilk Online</h3><p>Calcule W de Shapiro-Wilk, p-valor, assimetria e curtose localmente no navegador com recomendação paramétrico vs não paramétrico e Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/tamanho-amostral-tcc/"><h3>Calculadora de Tamanho Amostral (TCC e Pesquisa)</h3><p>Estime o tamanho mínimo da amostra para população finita ou infinita com ajuste de perdas e baixe o resumo metodológico em Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/qui-quadrado-apa7/"><h3>Calculadora de Qui-Quadrado (χ²) e Exato de Fisher</h3><p>Calcule Qui-Quadrado, teste exato de Fisher 2×2 e V de Cramér direto no navegador com tabela e redação APA 7 em Word (.docx).</p><span class="bpt-go">→</span></a>
+
+    <section class="card" aria-label="Resultados de confiabilidade">
+      <h2>2. Resultado e tabela para Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Seus resultados aparecerão aqui na hora</strong>
+        <p>Copie as colunas de respostas no Excel e toque em <strong>Colar do Excel</strong> ou teste com dados de exemplo.</p>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Ver um exemplo agora →</button>
+      </div>
+
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Alfa (α) <button type="button" class="bvc-q-btn" aria-label="Alfa de Cronbach ou ômega de McDonald?" data-bvc-tip="Os dois medem se suas perguntas apontam para o mesmo tema (≥ 0,70 aceitável · ≥ 0,80 bom). Hoje convém relatar alfa e ômega juntos.">?</button></span><strong id="kAlpha">--</strong></div>
+          <div class="kpi"><span>Ômega (ω) <button type="button" class="bvc-q-btn" aria-label="Por que as bancas pedem o ômega de McDonald?" data-bvc-tip="É mais preciso que o alfa de Cronbach quando as perguntas não têm todas o mesmo peso ou quando você usa escalas Likert.">?</button></span><strong id="kOmega">--</strong></div>
+          <div class="kpi"><span>Pessoas (n)</span><strong id="kN">--</strong></div>
+          <div class="kpi"><span>Perguntas (k)</span><strong id="kK">--</strong></div>
+        </div>
+
+        <div id="relVerdict" class="rel-verdict" role="status">Veredito: aguardando dados...</div>
+        <div id="idDropNote" class="id-note" role="status"></div>
+        <div id="invAlert" class="alert-inv" role="alert"></div>
+
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabela de dados rolável">
+          <table>
+            <caption>Detalhe pergunta por pergunta</caption>
+            <thead><tr><th scope="col">Pergunta</th><th scope="col">Média</th><th scope="col">DP</th><th scope="col">Relação com o total</th><th scope="col">α se for retirada</th><th scope="col">Situação</th></tr></thead>
+            <tbody id="relBody"></tbody>
+          </table>
+        </div>
+
+        <div id="apaRel" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadRelDocx()">Baixar em Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApaRel(this)">Copiar parágrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsvRel(this)">Copiar tabela</button>
+          <span id="relMsg" class="st-msg" role="status"></span>
+        </div>
+
+        <div class="bridge"><strong>Próximo passo para qualquer questionário ou TCC:</strong> verifique se suas pontuações têm distribuição normal no <a href="/pt/ferramentas/teste-normalidade-shapiro-wilk/">teste de normalidade (Shapiro-Wilk / K-S) →</a> ou limpe sua base completa sem enviá-la à internet no <a href="/colaborar/" hreflang="es">Auditor de Excel gratuito →</a>.</div>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;" aria-label="Calculadoras de confiabilidade, limpeza Likert e AFC">
+    <a href="/pt/limpeza-dados-questionario/" style="display:block;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
+      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alfa negativo ou muito baixo (&lt; 0,70)? →</strong>
+      <span style="font-size:.82rem;color:#78350F;">Inverta itens negativos, converta texto do Google Forms em 1–5 e detecte respostas ao acaso antes de calcular α e ω.</span>
+    </a>
+    <a href="/herramientas/calculadora-kr20/" hreflang="es" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Sua prova é Sim/Não ou 0/1? Use a calculadora KR-20 →</strong>
+      <span style="font-size:.82rem;color:#475569;">Página própria para Kuder-Richardson 20 (KR-20), KR-21, dificuldade pⱼ e Word APA 7.</span>
+    </a>
+    <a href="/herramientas/ave-fiabilidad-compuesta/" hreflang="es" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Tem cargas de AFC? Use a calculadora AVE e CR →</strong>
+      <span style="font-size:.82rem;color:#475569;">Calcule a variância média extraída (AVE), √AVE (Fornell-Larcker) e a confiabilidade composta (CR / ω).</span>
+    </a>
+  </section>
+
+  <details class="adv-card" aria-label="Cálculo rápido de ômega AFC e AVE">
+    <summary>Opção avançada: calcular ômega (ω) e AVE se você já tem cargas fatoriais</summary>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Se você já fez análise fatorial no Jamovi, JASP, R ou AMOS, cole aqui suas cargas fatoriais separadas por vírgula:</p>
+    <div class="afc-grid" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0.9rem;align-items:start;">
+      <textarea id="afcLoads" rows="3" placeholder="Exemplo: 0.78, 0.82, 0.74, 0.69, 0.85" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()" aria-label="Exemplo: 0.78, 0.82, 0.74, 0.69, 0.85"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+        <div class="kpi"><span>Ômega AFC (ω)</span><strong id="kAfcOmega">--</strong></div>
+        <div class="kpi"><span>AVE <button type="button" class="bvc-q-btn" aria-label="O que é AVE (variância média extraída)?" data-bvc-tip="Na análise fatorial confirmatória (AFC), mede se o seu fator explica pelo menos 50% (≥ 0,50) da variância dos itens.">?</button></span><strong id="kAfcAve">--</strong></div>
+      </div>
     </div>
+    <div class="btn-row" style="margin-top:0.65rem;">
+      <button type="button" class="btn btn-soft" onclick="document.getElementById('afcLoads').value='0.78, 0.82, 0.74, 0.69, 0.85';calcAfcOmega()">Testar exemplo</button>
+      <button type="button" class="btn btn-soft" onclick="copyAfcApa(this)">Copiar texto APA 7</button>
+    </div>
+  </details>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Guia técnico: como interpretar o alfa de Cronbach (α) e o ômega de McDonald (ω) no seu TCC</h2></summary>
+    <div class="bvc-info-body">
+
+    
+    <p>A <strong>consistência interna</strong> estima até que ponto os itens de uma escala ou subescala medem de forma coerente o mesmo construto psicológico. Embora o <strong>alfa de Cronbach</strong> ainda seja o coeficiente mais pedido em TCCs, os padrões psicométricos atuais (Dunn et al., 2014; McNeish, 2018) recomendam relatar o <strong>ômega de McDonald (ω)</strong> junto com o α.</p>
+
+    <div class="formula-box">α = [k / (k − 1)] · [1 − (Σ sᵢ² / sₜ²)] &nbsp;&nbsp;|&nbsp;&nbsp; ω = (Σ λᵢ)² / [(Σ λᵢ)² + Σ (1 − λᵢ²)]</div>
+
+    <p>Em que <em>k</em> é o número de itens, <em>sᵢ²</em> a variância de cada item, <em>sₜ²</em> a variância da pontuação total e <em>λᵢ</em> a carga fatorial padronizada de cada item no fator unidimensional (estimada aqui a partir da matriz de correlações, sem software externo).</p>
+
+    <h3>Tabela de pontos de corte para relatar confiabilidade (APA 7)</h3>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Tabela de dados rolável">
+      <table class="guide-tbl">
+        <caption>Faixas de interpretação do alfa de Cronbach (α) e do ômega de McDonald (ω) segundo Nunnally &amp; Bernstein e George &amp; Mallery</caption>
+        <thead><tr><th scope="col">Faixa de α ou ω</th><th scope="col">Interpretação habitual</th><th scope="col">Recomendação prática para TCC ou pesquisa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>≥ 0,90</strong></td><td>Excelente</td><td>Confiabilidade muito alta, adequada até para decisões individuais. Se passar de 0,95, veja se há itens redundantes quase idênticos.</td></tr>
+          <tr><td><strong>0,80 – 0,89</strong></td><td>Boa</td><td>Faixa ideal para escalas consolidadas em saúde, educação, clima organizacional e psicologia.</td></tr>
+          <tr><td><strong>0,70 – 0,79</strong></td><td>Aceitável</td><td>Padrão mínimo recomendado por Nunnally e Bernstein (1994) para pesquisa básica e trabalhos acadêmicos.</td></tr>
+          <tr><td><strong>0,60 – 0,69</strong></td><td>Questionável / Piloto</td><td>Tolerável apenas em subescalas muito curtas (3–4 itens) ou estudos exploratórios; veja a coluna <em>α se o item for excluído</em>.</td></tr>
+          <tr><td><strong>&lt; 0,60 ou negativo</strong></td><td>Inaceitável / Erro de chave</td><td>Verifique primeiro se você esqueceu de recodificar <strong>itens invertidos</strong> ou se misturou duas dimensões diferentes em uma mesma soma.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Uso do alfa de Cronbach e do ômega em diferentes cursos</h3>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Tabela de dados rolável">
+      <table class="guide-tbl">
+        <caption>Exemplos de questionários que exigem consistência interna por área</caption>
+        <thead><tr><th scope="col">Curso / Área</th><th scope="col">Questionário ou escala habitual</th><th scope="col">Piloto mínimo sugerido</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Psicologia e Educação</strong></td><td>Escalas de ansiedade, estresse acadêmico, motivação ou desempenho docente</td><td>n = 30–50 participantes</td></tr>
+          <tr><td><strong>Enfermagem e Medicina</strong></td><td>Qualidade do cuidado, adesão ao tratamento, satisfação do paciente</td><td>n = 30–50 pacientes / profissionais</td></tr>
+          <tr><td><strong>Administração e RH</strong></td><td>Clima organizacional, liderança, engajamento e SERVQUAL</td><td>n = 30–50 funcionários / clientes</td></tr>
+          <tr><td><strong>Ciências Sociais</strong></td><td>Atitudes dos cidadãos, percepção de risco e questionários tipo Likert</td><td>n = 30–50 respondentes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Por que o alfa de Cronbach dá negativo e como resolver no SPSS e no Excel?</h2>
+    <p>Um <strong>alfa de Cronbach negativo</strong> ocorre quando há itens redigidos em sentido inverso que não foram recodificados antes de calcular a confiabilidade (ou quando se misturam subescalas opostas), o que deixa a variância total menor que a soma das variâncias individuais. Para corrigir, inverta os itens negativos e confira se toda correlação item-total é positiva.</p>
+    <ul>
+      <li><strong>Fórmula de inversão no Excel / Planilhas:</strong> <code>=(Máximo + Mínimo) - B2</code> (em Likert 1–5 use <code>=6-B2</code>; em 0–3 use <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copiada')">Copiar =6-B2</button></li>
+      <li><strong>Fórmula do alfa de Cronbach no Excel:</strong> calcule a variância de cada coluna com <code>=VAR.A(B2:B51)</code>, some todas, calcule a variância da coluna Total com <code>=VAR.A(G2:G51)</code> e aplique <code>=(k/(k-1))*(1-(SomaVarItens/VarTotal))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SOMA(B52:F52)/G52))', this, '✓ Copiada')">Copiar exemplo de 5 itens</button></li>
+      <li><strong>Regra de ouro da coluna <em>r item-total</em>:</strong> se um item tem <em>r &lt; 0,00</em>, quase com certeza é um item invertido sem recodificar; se tem <em>r</em> entre 0,00 e 0,20 e, ao excluí-lo, o α sobe bastante, pense em retirá-lo ou revisá-lo no piloto.</li>
+    </ul>
+
+    <h3>Perguntas frequentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>Por que meu alfa de Cronbach deu negativo?</summary>
+        <div class="faq-a">O alfa negativo quase sempre se deve a itens redigidos em sentido inverso que não foram recodificados antes de somar a escala. Esta calculadora verifica cada coluna e destaca em amarelo os itens com correlação item-total negativa, para você saber exatamente qual inverter.</div>
+      </details>
+      <details>
+        <summary>Quando relatar o ômega de McDonald (ω) em vez do alfa de Cronbach (α)?</summary>
+        <div class="faq-a">O ideal é relatar os dois (α e ω). O alfa exige tau-equivalência (que todos os itens contribuam com o mesmo peso para o construto), enquanto o ômega trabalha com cargas fatoriais diferentes e é mais preciso em escalas ordinais do tipo Likert.</div>
+      </details>
+      <details>
+        <summary>De quantos participantes preciso, no mínimo, para calcular a confiabilidade no piloto?</summary>
+        <div class="faq-a">Para um teste piloto costuma-se recomendar pelo menos <strong>30 a 50 participantes</strong> (ou de 5 a 10 pessoas por item se depois você fizer análise fatorial). Evite calcular α em uma só matriz que misture subescalas independentes: calcule para cada fator ou dimensão separadamente.</div>
+      </details>
+      <details>
+        <summary>Meus dados do Excel são enviados para algum servidor?</summary>
+        <div class="faq-a">Não. Todos os cálculos rodam dentro do seu navegador. Se você fechar a aba, nenhum dado fica guardado na internet.</div>
+      </details>
+    </div>
+
+    <h3>Ferramentas e guias relacionados</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/pt/ferramentas/teste-normalidade-shapiro-wilk/"><strong>Próximo passo: teste de normalidade</strong><span>Veja o Shapiro-Wilk ou K-S para escolher Spearman/Pearson ou U/t.</span></a>
+      <a class="cross-card" href="/herramientas/contraste-hipotesis-apa7/" hreflang="es"><strong>Teste de hipóteses APA 7</strong><span>Rode Spearman, Pearson, Qui², Mann-Whitney ou Wilcoxon com Word .docx.</span></a>
+      <a class="cross-card" href="/herramientas/generador-baremos-percentiles/" hreflang="es"><strong>Gerador de normas e percentis</strong><span>Crie pontos de corte Baixo/Médio/Alto, Z, T e estaninos para sua escala.</span></a>
+    </div>
+    </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Qual valor mínimo de alfa a banca aceita no TCC?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">O valor mínimo de 0,70 costuma ser considerado satisfatório, mas não há consenso absoluto sobre a interpretação do alfa. Relate também o ômega e o número de itens, porque escalas com muitos itens tendem a ter alfa mais alto.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Calculo o alfa do questionário inteiro ou de cada dimensão?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">De cada dimensão. Um questionário longo que mistura temas pode dar alfa alto só por ter muitos itens. Se você também usa uma pontuação total, acrescente o alfa dela, sem substituir os das dimensões.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.scielo.br/j/ress/a/v5hs6c54VrhmjvN7yGcYb7b" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Souza, Alexandre e Guirardello (2017), Epidemiologia e Serviços de Saúde</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
+  <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/pt/studio/">Abrir o BIVEC Studio →</a>
+    <a class="wb-next-link" href="/pt/limpeza-dados-questionario/">Limpar questionário</a>
+    <a class="wb-next-link" href="/pt/ferramentas/">Ver todas as calculadoras</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoria técnica: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisão: <time datetime="2026-12-25">25 dez. 2026</time></span><span>Cálculo local no seu navegador (sem enviar dados) · Conferido com R e SciPy</span></div>
+
+  <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Próximos passos recomendados">
+    <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Próximas ferramentas recomendadas no BIVEC</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
+      <a href="/herramientas/kmo-bartlett-online/" hreflang="es" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO e esfericidade de Bartlett →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Valide a adequação amostral para AFE antes da confiabilidade</span></a>
+      <a href="/herramientas/calculadora-kr20/" hreflang="es" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Calculadora KR-20 (Sim/Não · 0/1) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Confiabilidade exata para provas dicotômicas com dificuldade por item</span></a>
+      <a href="/herramientas/tabla-descriptivos-correlaciones-apa7/" hreflang="es" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Descritivas + Matriz APA 7 →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exporte a Tabela 1 e a Tabela 2 de resultados em um só Word</span></a>
+    </div>
+  </section>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/pt/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Brasil</span></span></a><p>Laboratório independente de psicometria aberta e bioestatística 100 % local no navegador (0 bytes enviados · LGPD · licença aberta).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">Testes Gratuitos (PT-BR)</p><a href="/pt/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a><a href="/pt/phq-gad/">PHQ-9 e GAD-7</a><a href="/pt/burnout-laboral/">Burnout CBI-19</a><a href="/pt/orientacao-vocacional/">Orientação Vocacional (Holland)</a><a href="/pt/big-five/">Personalidade Big Five</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">TCC, Studio e Calculadoras</p><a href="/pt/ferramentas/">Calculadoras APA 7 (PT-BR)</a><a href="/pt/studio/">BIVEC Studio 600 DPI</a><a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/">Español (ES)</a><a href="/en/">English (EN)</a><a href="/fr/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/herramientas/alfa-cronbach-omega/">Español (ES)</a><a href="/en/tools/cronbach-alpha-mcdonald-omega/">English (EN)</a><a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
       </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Ciência aberta em Português</span><span>0 bytes enviados · LGPD · Fontes primárias citadas</span></div></div></footer>
 
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","cronbach","pt");});</script>
+<script>
+var _lastRelItems = [];
+function fmt(n, d) { return Number(n).toFixed(d == null ? 3 : d).replace(".", ","); }
+function loadLikertSample() {
+  document.getElementById("inData").value = "Pergunta1\tPergunta2\tPergunta3\tPergunta4\tPergunta5\n5\t4\t5\t4\t5\n4\t4\t4\t3\t4\n2\t2\t1\t2\t2\n3\t3\t3\t4\t3\n5\t5\t4\t5\t5\n1\t2\t2\t1\t2\n4\t3\t4\t4\t4\n3\t2\t3\t3\t2\n5\t4\t5\t5\t4\n2\t1\t2\t2\t1\n4\t4\t5\t4\t4\n3\t3\t2\t3\t3";
+  calcRel();
+}
+function loadReverseDemo() {
+  document.getElementById("inData").value = "P1\tP2\tP3_Invertido\tP4\tP5\n5\t4\t1\t5\t5\n4\t4\t2\t4\t4\n2\t2\t4\t2\t2\n3\t3\t3\t3\t3\n5\t5\t1\t5\t4\n1\t2\t5\t1\t2\n4\t3\t2\t4\t4\n2\t1\t5\t2\t1\n5\t4\t1\t5\t4\n3\t3\t3\t2\t3";
+  calcRel();
+}
+function loadCsvFile(input) {
+  var f = input.files && input.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    document.getElementById("inData").value = String(r.result || "");
+    calcRel();
+  };
+  r.readAsText(f);
+}
+function parseLocNum(raw) {
+  var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+  else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+  else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+  else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+  if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+  var v = Number(s);
+  return Number.isFinite(v) ? v : NaN;
+}
+function parseMatrix(raw) {
+  var lines = raw.trim().split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+  if (lines.length < 3) return null;
+  var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
+  var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
+  var sep = /\s+/;
+  if (hasTab) sep = "\t";
+  else if (hasSemi) sep = ";";
+  else {
+    var dataSample = lines.slice(1, Math.min(6, lines.length));
+    var looksSpaceDec = dataSample.every(function (l) {
+      var ws = l.split(/\s+/);
+      return ws.length >= 2 && ws.some(function (t) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(t); });
+    }) && !dataSample.some(function (l) { return /,\s/.test(l); });
+    if (!looksSpaceDec && lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1) sep = ",";
+  }
+  var _likertMap = {
+    "totalmente en desacuerdo": 1, "muy en desacuerdo": 1, "completamente en desacuerdo": 1, "strongly disagree": 1, "discordo totalmente": 1,
+    "en desacuerdo": 2, "algo en desacuerdo": 2, "disagree": 2, "discordo": 2,
+    "ni de acuerdo ni en desacuerdo": 3, "neutral": 3, "indeciso": 3, "neither agree nor disagree": 3, "nem concordo nem discordo": 3, "neutro": 3,
+    "de acuerdo": 4, "algo de acuerdo": 4, "agree": 4, "concordo": 4,
+    "totalmente de acuerdo": 5, "muy de acuerdo": 5, "completamente de acuerdo": 5, "strongly agree": 5, "concordo totalmente": 5,
+    "nunca": 1, "jamas": 1, "never": 1, "casi nunca": 2, "rara vez": 2, "rarely": 2,
+    "a veces": 3, "algunas veces": 3, "sometimes": 3, "casi siempre": 4, "frecuentemente": 4, "often": 4, "siempre": 5, "always": 5,
+    "nada": 0, "varios dias": 1, "mas de la mitad de los dias": 2, "casi todos los dias": 3
+  };
+  function parseCellOrLikert(c) {
+    var n = parseLocNum(c);
+    if (Number.isFinite(n)) return n;
+    var s = String(c == null ? "" : c).trim().replace(/^"|"$/g, "");
+    var pref = /^([0-9])\s*[-–—.):]\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]/i.exec(s);
+    if (pref) return Number(pref[1]);
+    var k = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+    return Object.prototype.hasOwnProperty.call(_likertMap, k) ? _likertMap[k] : NaN;
+  }
+  var splitRow = function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); };
+  var first = splitRow(lines[0]);
+  var isNum = function (c) { return Number.isFinite(parseCellOrLikert(c)); };
+  var firstNums = first.filter(isNum).length;
+  var hasHeader = firstNums < Math.ceil(first.length * 0.6);
+  var headers = hasHeader ? first.slice() : first.map(function (_, i) { return "Item " + (i + 1); });
+  var start = hasHeader ? 1 : 0;
+  var rawRows = [];
+  for (var i = start; i < lines.length; i++) {
+    var cols = splitRow(lines[i]);
+    if (cols.length >= headers.length) rawRows.push(cols.slice(0, headers.length));
+  }
+  if (rawRows.length < 3) return null;
+
+  // Auto-detect & drop participant ID column (col 0) if non-numeric OR sequential 1..N IDs
+  var droppedIdCol = "";
+  if (headers.length >= 3) {
+    var col0NonNum = rawRows.filter(function (r) { return !isNum(r[0]); }).length;
+    var hdr0 = String(headers[0] || "").trim().toLowerCase();
+    var looksIdHdr = /^(id|sujeto|participante|caso|c[oó]digo|encuestado|persona|no\.?|num|n[uú]mero|#)$/.test(hdr0);
+    if (col0NonNum >= Math.ceil(rawRows.length * 0.5)) {
+      droppedIdCol = headers[0] || "Coluna 1";
+      headers = headers.slice(1);
+      rawRows = rawRows.map(function (r) { return r.slice(1); });
+    } else if (rawRows.every(function (r) { return Number.isFinite(parseLocNum(r[0])); })) {
+      var c0Vals = rawRows.map(function (r) { return parseLocNum(r[0]); });
+      var isStrictlySeq = c0Vals.every(function (v, idx) { return idx === 0 || v === c0Vals[idx - 1] + 1; });
+      var otherMax = -Infinity;
+      rawRows.forEach(function (r) {
+        for (var c = 1; c < r.length; c++) {
+          var v = parseCellOrLikert(r[c]);
+          if (Number.isFinite(v) && v > otherMax) otherMax = v;
+        }
+      });
+      var c0Max = Math.max.apply(null, c0Vals);
+      if (looksIdHdr || (isStrictlySeq && (c0Max > otherMax + 1 || rawRows.length >= 6))) {
+        droppedIdCol = headers[0] || "Coluna 1";
+        headers = headers.slice(1);
+        rawRows = rawRows.map(function (r) { return r.slice(1); });
+      }
+    }
+  }
+
+  var recodedLikertCells = 0;
+  var rows = [];
+  for (var j = 0; j < rawRows.length; j++) {
+    var nums = rawRows[j].map(function (c) {
+      var direct = parseLocNum(c);
+      if (Number.isFinite(direct)) return direct;
+      var lk = parseCellOrLikert(c);
+      if (Number.isFinite(lk)) recodedLikertCells++;
+      return lk;
+    });
+    if (nums.length === headers.length && nums.every(function (v) { return Number.isFinite(v); })) rows.push(nums);
+  }
+  return { headers: headers, rows: rows, droppedIdCol: droppedIdCol, recodedLikertCells: recodedLikertCells };
+}
+function cronbachAlpha(rows, colsIdx) {
+  var n = rows.length, k = colsIdx.length;
+  if (n < 2 || k < 2) return NaN;
+  var sumItemVar = 0;
+  for (var c = 0; c < k; c++) {
+    var ci = colsIdx[c], mean = 0;
+    for (var r = 0; r < n; r++) mean += rows[r][ci];
+    mean /= n;
+    var ss = 0;
+    for (var r = 0; r < n; r++) ss += Math.pow(rows[r][ci] - mean, 2);
+    sumItemVar += ss / (n - 1);
+  }
+  var totals = rows.map(function (row) { var s = 0; for (var c = 0; c < k; c++) s += row[colsIdx[c]]; return s; });
+  var tMean = totals.reduce(function (a, b) { return a + b; }, 0) / n;
+  var tVar = totals.reduce(function (a, b) { return a + Math.pow(b - tMean, 2); }, 0) / (n - 1);
+  if (tVar <= 1e-12) return 0;
+  return (k / (k - 1)) * (1 - (sumItemVar / tVar));
+}
+function mcdonaldOmega(cov) {
+  var k = cov.length;
+  if (k < 2) return NaN;
+  var totalCov = 0;
+  for (var i = 0; i < k; i++) for (var j = 0; j < k; j++) totalCov += cov[i][j];
+  if (totalCov <= 1e-12) return 0;
+  // Iterative 1-factor principal axis extraction on covariance matrix with strict convergence (<= 200 iters, maxDelta < 1e-7)
+  var h2 = cov.map(function (row, i) {
+    var maxOff = 0;
+    for (var j = 0; j < k; j++) if (i !== j) maxOff = Math.max(maxOff, Math.abs(row[j]));
+    return Math.min(row[i] * 0.95, Math.max(row[i] * 0.2, maxOff));
+  });
+  var lambdas = new Array(k).fill(0);
+  for (var iter = 0; iter < 200; iter++) {
+    var R = cov.map(function (row, i) { return row.map(function (val, j) { return i === j ? h2[i] : val; }); });
+    var v = new Array(k).fill(1 / Math.sqrt(k));
+    var eig = 0;
+    for (var p = 0; p < 40; p++) {
+      var nv = new Array(k).fill(0);
+      for (var i2 = 0; i2 < k; i2++) for (var j2 = 0; j2 < k; j2++) nv[i2] += R[i2][j2] * v[j2];
+      var norm = Math.sqrt(nv.reduce(function (a, b) { return a + b * b; }, 0));
+      if (norm < 1e-12) break;
+      var ray = 0;
+      for (var ri = 0; ri < k; ri++) ray += v[ri] * nv[ri];
+      eig = ray;
+      var nextV = nv.map(function (x) { return x / norm; });
+      var vDiff = 0;
+      for (var vi = 0; vi < k; vi++) vDiff = Math.max(vDiff, Math.abs(nextV[vi] - v[vi]));
+      v = nextV;
+      if (vDiff < 1e-9) break;
+    }
+    if (eig <= 0) eig = 0;
+    var sumSign = v.reduce(function (a, b) { return a + b; }, 0);
+    if (sumSign < 0) v = v.map(function (x) { return -x; });
+    var scale = Math.sqrt(Math.max(0, eig));
+    lambdas = v.map(function (x, i3) {
+      var l = x * scale;
+      var maxL = Math.sqrt(Math.max(0, cov[i3][i3]));
+      return Math.max(-maxL, Math.min(maxL, l));
+    });
+    var nextH2 = lambdas.map(function (l, i4) { return Math.min(cov[i4][i4] * 0.99, l * l); });
+    var maxDelta = 0;
+    for (var d = 0; d < k; d++) maxDelta = Math.max(maxDelta, Math.abs(nextH2[d] - h2[d]));
+    h2 = nextH2;
+    if (maxDelta < 1e-7) break;
+  }
+  var sumL = lambdas.reduce(function (a, b) { return a + b; }, 0);
+  var sumErr = lambdas.reduce(function (a, l, i5) { return a + Math.max(0, cov[i5][i5] - l * l); }, 0);
+  var denom = (sumL * sumL) + sumErr;
+  if (denom <= 1e-12) return 0;
+  return Math.max(0, Math.min(1, (sumL * sumL) / denom));
+}
+function calcRel() {
+  var raw = document.getElementById("inData").value || "";
+  var emptyEl = document.getElementById("emptyReady");
+  var wrapEl = document.getElementById("resWrap");
+  if (!raw.trim()) {
+    if (emptyEl) emptyEl.style.display = "block";
+    if (wrapEl) wrapEl.style.display = "none";
+    _lastRelItems = [];
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = "none";
+  if (wrapEl) wrapEl.style.display = "block";
+  var parsed = parseMatrix(raw);
+  var tbody = document.getElementById("relBody");
+  var invBox = document.getElementById("invAlert");
+  if (!parsed || parsed.rows.length < 3 || parsed.headers.length < 2) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:#64748B;">Cole pelo menos 3 linhas de participantes e 2 colunas de itens numéricos.</td></tr>';
+    document.getElementById("kAlpha").textContent = "--";
+    document.getElementById("kOmega").textContent = "--";
+    document.getElementById("kN").textContent = "--";
+    document.getElementById("kK").textContent = "--";
+    document.getElementById("apaRel").textContent = "";
+    var vb0 = document.getElementById("relVerdict");
+    if (vb0) { vb0.className = "rel-verdict"; vb0.textContent = "Veredito: aguardando pelo menos 3 participantes e 2 itens numéricos."; }
+    var idn0 = document.getElementById("idDropNote");
+    if (idn0) idn0.style.display = "none";
+    invBox.style.display = "none";
+    _lastRelItems = [];
+    return;
+  }
+  var rows = parsed.rows, n = rows.length, k = parsed.headers.length;
+  var allIdx = parsed.headers.map(function (_, i) { return i; });
+  var isBinary = rows.every(function (r) { return r.every(function (v) { return v === 0 || v === 1; }); });
+  var alpha = cronbachAlpha(rows, allIdx);
+  var means = allIdx.map(function (c) { return rows.reduce(function (a, r) { return a + r[c]; }, 0) / n; });
+  var cov = allIdx.map(function (i) {
+    return allIdx.map(function (j) {
+      var s = 0;
+      for (var r = 0; r < n; r++) s += (rows[r][i] - means[i]) * (rows[r][j] - means[j]);
+      return s / (n - 1);
+    });
+  });
+  var omega = mcdonaldOmega(cov);
+  var totals = rows.map(function (r) { return r.reduce(function (a, b) { return a + b; }, 0); });
+
+  var items = [];
+  var negItems = [];
+  var negIdx = [];
+  for (var c = 0; c < k; c++) {
+    var sd = Math.sqrt(Math.max(0, cov[c][c]));
+    var rest = rows.map(function (r, idx) { return totals[idx] - r[c]; });
+    var restM = rest.reduce(function (a, b) { return a + b; }, 0) / n;
+    var num = 0, d1 = 0, d2 = 0;
+    for (var r = 0; r < n; r++) {
+      var dx = rows[r][c] - means[c], dy = rest[r] - restM;
+      num += dx * dy; d1 += dx * dx; d2 += dy * dy;
+    }
+    var rit = (d1 > 1e-12 && d2 > 1e-12) ? (num / Math.sqrt(d1 * d2)) : 0;
+    var without = allIdx.filter(function (x) { return x !== c; });
+    var aDel = k > 2 ? cronbachAlpha(rows, without) : NaN;
+    if (rit < 0) { negItems.push(parsed.headers[c]); negIdx.push(c); }
+    items.push({ name: parsed.headers[c], mean: means[c], sd: sd, rit: rit, aDel: aDel });
+  }
+  _lastRelItems = items;
+
+  document.getElementById("kAlpha").textContent = fmt(alpha, 3);
+  document.getElementById("kOmega").textContent = fmt(omega, 3);
+  document.getElementById("kN").textContent = String(n);
+  document.getElementById("kK").textContent = String(k);
+
+  var idNote = document.getElementById("idDropNote");
+  if (idNote) {
+    var cleanBits = [];
+    if (parsed.droppedIdCol) cleanBits.push("a coluna 1 foi omitida automaticamente (" + parsed.droppedIdCol + ") por ser um ID de participante");
+    if (parsed.recodedLikertCells > 0) cleanBits.push("foram recodificadas automaticamente " + parsed.recodedLikertCells + " células de texto Likert para valores numéricos");
+    if (cleanBits.length) {
+      idNote.style.display = "block";
+      idNote.textContent = "✓ Limpeza automática BIVEC: " + cleanBits.join(" e ") + ".";
+    } else {
+      idNote.style.display = "none";
+    }
+  }
+
+  var vBox = document.getElementById("relVerdict");
+  if (vBox) {
+    if (alpha >= 0.90) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade excelente (α ≥ 0,90), pronta para relatar no TCC."; }
+    else if (alpha >= 0.80) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade boa (0,80–0,89), nível sólido para o seu estudo."; }
+    else if (alpha >= 0.70) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade aceitável (0,70–0,79), cumpre o mínimo habitual."; }
+    else if (alpha >= 0.60) { vBox.className = "rel-verdict warn"; vBox.innerHTML = 'Veredito: confiabilidade questionável (0,60–0,69): veja a coluna “α se for retirada” ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">procure respostas ao acaso e itens invertidos no seu Excel →</a>'; }
+    else { vBox.className = "rel-verdict err"; vBox.innerHTML = 'Veredito: confiabilidade baixa ou negativa (&lt; 0,60): veja se há itens invertidos sem recodificar ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">limpe seu questionário Likert aqui →</a>'; }
+  }
+
+  window._lastNegRel = { negIdx: negIdx, parsed: parsed };
+  if (negItems.length) {
+    var simNegSet = {};
+    negIdx.forEach(function (idx) { simNegSet[idx] = true; });
+    var simBounds = parsed.headers.map(function (_h, ci) {
+      var mn = Infinity, mx = -Infinity;
+      for (var r0 = 0; r0 < rows.length; r0++) {
+        var v0 = rows[r0][ci];
+        if (v0 < mn) mn = v0;
+        if (v0 > mx) mx = v0;
+      }
+      if (mn >= 1 && mx <= 5 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 6;
+      if (mn >= 1 && mx <= 7 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 8;
+      if (mn >= 0 && mx <= 3 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 3;
+      if (mn >= 0 && mx <= 4 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 4;
+      return mn + mx;
+    });
+    var simRows = rows.map(function (row) {
+      return row.map(function (v, ci) { return simNegSet[ci] ? (simBounds[ci] - v) : v; });
+    });
+    var alphaAfter = cronbachAlpha(simRows, allIdx);
+    var gainTxt = (Number.isFinite(alphaAfter) && alphaAfter > alpha + 0.005)
+      ? (" (α sobe de " + fmt(alpha, 2) + " a " + fmt(alphaAfter, 2) + ")")
+      : "";
+    var btnLbl = "Inverter " + negItems.length + (negItems.length === 1 ? " item negativo" : " itens negativos") + " em 1 clique" + gainTxt;
+    invBox.style.display = "block";
+    invBox.innerHTML = "<strong>Alerta de item(ns) invertidos sem recodificar:</strong> " + negItems.map(function (s) { return "<code>" + s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code>"; }).join(", ") + " : correlação item-total negativa (<em>r &lt; 0</em>). Inverta esses itens antes de relatar a confiabilidade."
+      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/pt/limpeza-dados-questionario/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">Ou limpe seu Excel completo (itens invertidos + acaso) →</a></div>';
+  } else {
+    invBox.style.display = "none";
+  }
+
+  tbody.innerHTML = items.map(function (it) {
+    var st = it.rit < 0
+      ? '<span class="pill-err">Inverter / Revisar</span>'
+      : (it.rit < 0.20 ? '<span class="pill-warn">r baixa (&lt; 0,20)</span>' : '<span class="pill-ok">Adequado</span>');
+    var escN = it.name.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return "<tr><td><strong>" + escN + "</strong></td><td>" + fmt(it.mean, 2) + "</td><td>" + fmt(it.sd, 2) + "</td><td>" + fmt(it.rit, 3) + "</td><td>" + (Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "--") + "</td><td>" + st + "</td></tr>";
+  }).join("");
+
+  var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "boa" : (alpha >= 0.70 ? "aceitável" : "baixa (revisar itens)"));
+  window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
+  if (isBinary && vBox) {
+    vBox.innerHTML = '✓ Matriz dicotômica (0/1) detectada: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/herramientas/calculadora-kr20/" hreflang="es" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir a calculadora KR-20 →</a>';
+  }
+  var coefLabel = isBinary
+    ? "um coeficiente de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (equivalente a α em itens dicotômicos 0/1) e ω de McDonald = " + fmt(omega, 3)
+    : "um coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " e um coeficiente ômega total de McDonald (PFA de 1 fator) de ω = " + fmt(omega, 3);
+  document.getElementById("apaRel").textContent = "Confiabilidade por consistência interna" + (isBinary ? " (KR-20)" : "") + "\n"
+    + "Na amostra analisada (n = " + n + ", " + k + " itens), o instrumento mostrou consistência interna " + qual
+    + " com " + coefLabel + " (calculados com o BIVEC Open Lab, https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/)."
+    + (negItems.length ? " Nota metodológica: foram detectadas correlações item-total negativas em " + negItems.join(", ") + ", portanto recomenda-se verificar a chave ou a inversão de itens antes do relato final." : "");
+}
+function showRelMsg(t) { var el = document.getElementById("relMsg"); el.textContent = t; setTimeout(function () { el.textContent = ""; }, 2200); }
+function copyApaRel(btn) {
+  var txt = document.getElementById("apaRel").textContent;
+  if (!txt) return;
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showRelMsg("✓ Parágrafo APA 7 copiado"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showRelMsg("✓ Parágrafo APA 7 copiado"); });
+}
+function copyTsvRel(btn) {
+  if (!_lastRelItems.length) return;
+  var tsv = "Item\tMédia\tDP\tr item-total\tα se excluído\n" + _lastRelItems.map(function (it) {
+    return [it.name, fmt(it.mean, 2), fmt(it.sd, 2), fmt(it.rit, 3), Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "--"].join("\t");
+  }).join("\n");
+  if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabela copiada", function (ok) { if (ok) showRelMsg("✓ Tabela copiada para Word/Excel"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showRelMsg("✓ Tabela copiada para Word/Excel"); });
+}
+function copyAfcApa(btn) {
+  var om = (document.getElementById("kAfcOmega") || {}).textContent || "--";
+  var av = (document.getElementById("kAfcAve") || {}).textContent || "--";
+  if (om === "--") return;
+  var txt = "A partir das cargas fatoriais padronizadas da análise fatorial confirmatória, a confiabilidade composta de McDonald foi ω = " + om + " e a variância média extraída foi AVE = " + av + " (calculado com o BIVEC Open Lab, https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/).";
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado");
+}
+function invertNegativeItems() {
+  var st = window._lastNegRel;
+  if (!st || !st.negIdx || !st.negIdx.length || !st.parsed || !st.parsed.rows.length) return;
+  var rows = st.parsed.rows, headers = st.parsed.headers;
+  // Compute per-item min/max bounds so mixed-scale batteries (e.g. 1-5 + 1-7) are never distorted
+  var colSumBound = headers.map(function (_, ci) {
+    var mn = Infinity, mx = -Infinity;
+    for (var r = 0; r < rows.length; r++) {
+      var val = rows[r][ci];
+      if (val < mn) mn = val;
+      if (val > mx) mx = val;
+    }
+    return { min: mn, max: mx, sum: mn + mx };
+  });
+  var negSet = {};
+  st.negIdx.forEach(function (i) { negSet[i] = true; });
+  var outHeaders = headers.map(function (h, i) { return negSet[i] ? (h.replace(/_inv$/i, "") + "_inv") : h; });
+  var outLines = [outHeaders.join("\t")];
+  for (var r2 = 0; r2 < rows.length; r2++) {
+    outLines.push(rows[r2].map(function (v, ci) {
+      if (!negSet[ci]) return String(v);
+      var nv = colSumBound[ci].sum - v;
+      return Math.abs(nv - Math.round(nv)) < 1e-9 ? String(Math.round(nv)) : String(Number(nv.toFixed(4)));
+    }).join("\t"));
+  }
+  document.getElementById("inData").value = outLines.join("\n");
+  calcRel();
+  showRelMsg("✓ Itens negativos invertidos segundo a faixa de cada item");
+}
+function calcAfcOmega() {
+  var raw = ((document.getElementById("afcLoads") || {}).value || "").trim();
+  var vals = [];
+  if (window.BivecStatsCore && typeof window.BivecStatsCore.parseLoadingsList === "function") {
+    vals = window.BivecStatsCore.parseLoadingsList(raw);
+  } else {
+    var usesDotDec = /\d\.\d|^\.\d|\s\.\d/.test(raw);
+    if (usesDotDec) {
+      vals = raw.split(/[\s,;\t]+/).map(parseLocNum).filter(Number.isFinite);
+    } else {
+      raw.split(/(?:[\r\n;\t]+|,\s+|\s+)/).forEach(function (ch) {
+        var tok = ch.trim().replace(/^,+|,+$/g, "");
+        if (!tok) return;
+        if ((tok.match(/,/g) || []).length >= 2) {
+          (tok.match(/[+-]?(?:\d+,\d+|,\d+|\d+)/g) || []).forEach(function (m) {
+            var n2 = parseLocNum(m);
+            if (Number.isFinite(n2)) vals.push(n2);
+          });
+        } else {
+          var n3 = parseLocNum(tok);
+          if (Number.isFinite(n3)) vals.push(n3);
+        }
+      });
+    }
+  }
+  var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
+  if (!oEl || !aEl) return;
+  if (vals.some(function (x) { return Math.abs(x) > 1; })) {
+    oEl.textContent = "Heywood (|λ|>1)";
+    aEl.textContent = "Revisar";
+    return;
+  }
+  if (vals.length < 2) { oEl.textContent = "--"; aEl.textContent = "--"; return; }
+  var sumL = vals.reduce(function (a, x) { return a + x; }, 0);
+  var sumErr = vals.reduce(function (a, x) { return a + Math.max(0, 1 - x * x); }, 0);
+  var sumL2 = vals.reduce(function (a, x) { return a + x * x; }, 0);
+  var omega = (sumL * sumL) / ((sumL * sumL) + sumErr);
+  var ave = sumL2 / vals.length;
+  oEl.textContent = fmt(omega, 3);
+  aEl.textContent = fmt(ave, 3);
+}
+function loadKr20Sample() {
+  document.getElementById("inData").value = "P1\tP2\tP3\tP4\tP5\tP6\n1\t1\t1\t1\t1\t1\n1\t1\t1\t1\t0\t1\n1\t1\t0\t1\t1\t0\n0\t0\t0\t0\t0\t0\n0\t1\t0\t0\t0\t0\n1\t1\t1\t0\t1\t1\n0\t0\t1\t0\t0\t0\n1\t1\t1\t1\t1\t0\n0\t0\t0\t1\t0\t0\n1\t0\t1\t1\t1\t1\n0\t0\t0\t0\t1\t0\n1\t1\t1\t1\t1\t1";
+  calcRel();
+}
+function downloadRelDocx() {
+  if (!_lastRelItems.length || !window.BivecDocxApa7) return;
+  var m = window._lastRelMeta || {};
+  var coefName = m.isBinary ? "KR-20" : "α de Cronbach";
+  var rows = _lastRelItems.map(function (it) {
+    var st = it.rit < 0 ? "Inverter / Revisar" : (it.rit < 0.20 ? "r baixa (< 0,20)" : "Adequado");
+    return [it.name, fmt(it.mean, 2), fmt(it.sd, 2), fmt(it.rit, 3), Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "--", st];
+  });
+  var apaTxt = (document.getElementById("apaRel").textContent || "").replace(/^Fiabilidad[^\n]+\n/, "");
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: m.isBinary ? "BIVEC_Confiabilidade_KR20_APA7.docx" : "BIVEC_Alfa_Cronbach_Omega_APA7.docx",
+    tableNumber: "Tabela 1",
+    tableTitle: "Análise de confiabilidade por item (" + coefName + " = " + fmt(m.alpha, 3) + "; ω = " + fmt(m.omega, 3) + "; n = " + m.n + ")",
+    headers: ["Item", m.isBinary ? "Dificuldade (p)" : "Média", "DP", "r item-total", coefName + " se excluído", "Situação"],
+    rows: rows,
+    note: "n = " + m.n + ", k = " + m.k + " itens. " + coefName + " = " + fmt(m.alpha, 3) + "; ω de McDonald = " + fmt(m.omega, 3) + ". Calculado localmente sem enviar dados.",
+    paragraphs: [apaTxt],
+    toolSlug: "alfa-cronbach-omega"
+  });
+  showRelMsg("✓ Tabela Word APA 7 (.docx) baixada");
+}
+calcRel();
+calcAfcOmega();
+setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "alfa-cronbach-omega"); }, 1200);
+</script>
+<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261229v378" defer></script>
 </body>
 </html>

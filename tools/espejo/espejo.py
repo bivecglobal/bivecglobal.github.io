@@ -41,15 +41,17 @@ def frase(t, cambia, c='txt'):
     a, m, b = limpia(t); h = hijos(m)
     if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
     return a + cambia(m, c) + b
+EXACTOS = {'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
 CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
 def es_texto_js(lit):
     """¿Este literal de código es un texto que lee una persona?"""
     x = lit[1:-1]
+    if x in EXACTOS: return True
     if re.match(r'^BIVEC_\w+\.(docx|csv|xlsx|png|svg|txt|json)$', x): return True
     if 'aria-label="' in x or 'title="' in x or 'placeholder="' in x: return True
-    if CODIGO.search(x) or not (LETRA.search(x) or x in (' y ', ' %', ') y ')): return False
-    if x in (' y ', ' %', ') y '): return True
-    t = re.sub(r'<[^>]*>', '\x00', re.sub(r'<[^>]*$', '\x00', re.sub(r'^[^<>]*>', '\x00', x) if '>' in x and '<' not in x.split('>')[0] else x)).replace('&lt;', '<').replace('\x00', '')
+    if CODIGO.search(x) or not (LETRA.search(x) or x in (' y ', ' %', ') y ', ' a ', ' de ')): return False
+    if x in (' y ', ' %', ') y ', ' a ', ' de '): return True
+    t = re.sub(r'<[^>]*>', '\x00', re.sub(r'<[^>]*$', '\x00', re.sub(r'^[^<>]*["\'/]>', '\x00', x))).replace('&lt;', '<').replace('\x00', '')
     if not LETRA.search(t): return False
     if re.search(r'[áéíóúñÁÉÍÓÚÑ¿¡✓→]', t): return True
     if x == t and re.match(r'^[a-z][\w-]*( [a-z][\w-]*)*$', t) and ' ' not in t.strip(): return x != x.strip()
@@ -70,6 +72,7 @@ def recorre(s, cambia):
                 i = t.index('>') + 1; t = t[:i] + codigo(t[i:], cambia)
             elif not re.match(r'<(script|style|!--)', t, re.I):
                 t = ATR.sub(lambda m: f'{m.group(1)}="{cambia(m.group(2), "atr")}"' if LETRA.search(m.group(2)) and m.group(1) != 'content' else m.group(0), t)
+                t = re.sub(r'\b(onclick|onchange)="([^"]*)"', lambda m: f'{m.group(1)}="{codigo(m.group(2), cambia)}"', t)
             out.append(t); continue
         if solo_marcas(t): out.append(t); continue
         out.append(frase(t, cambia))
@@ -144,6 +147,10 @@ def compartidos(s, l):
 def numeros(s, l):
     """Inglés: punto decimal, y sin el cero en p, η², ω², ε², R² y r (APA 7)."""
     if l != 'en': return s
+    s = s.replace('p.toFixed(3).replace(".", ",")', 'p.toFixed(3).replace(/^0/, "")').replace('"= " + fmt(r.p, 3)', '"= " + fmt(r.p, 3).replace(/^0/, "")')
+    s = s.replace('return Number(n).toFixed(2).replace(".", ",");', 'return Number(n).toFixed(2).replace(/^0\\./, ".");')
+    s = s.replace('return Number(n).toFixed(d == null ? 3 : d).replace(".", ",");', 'var v = Number(n).toFixed(d == null ? 3 : d); return d == null || d === 3 ? v.replace(/^(-?)0\\./, "$1.") : v;')
+    s = s.replace('.replace(".", ",")', '').replace('.join(";")', '.join(",")')
     s = re.sub(r'(["\'])((?:&lt;|<|p)? ?)0,(\d+)\1', r'\1\2.\3\1', s)
     s = s.replace('"< .001" : "= " + S.fmt(', '"< .001" : "= " + S.fmtP0(')
     return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
@@ -208,7 +215,9 @@ def arma(es, l, L):
     main = mete(main, 'BIVEC:EJEMPLO', '')
     if IMG.get(RUTAS[es][l]): main = re.sub(r'\s*<figure[^>]*>\s*<img src="/herramientas/img/[\s\S]*?</figure>', '', main)
     head = re.sub(r'<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', head)
-    main = recorre(main, L); scr = fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
+    main = recorre(main, L)
+    main = re.sub(r'href="\.\./([^"]*)"', r'href="/herramientas/\1"', main)
+    scr = fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
     if 'bivec-i18n-pages.css' not in head: pass
     o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
     o = codigo_pagina(compartidos(o, l), l)
@@ -264,7 +273,7 @@ def compartido(n, l, L):
     return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s
 MAGNITUD = {'grande': {'en': 'large', 'pt': 'grande', 'fr': 'grand'}, 'mediano': {'en': 'medium', 'pt': 'médio', 'fr': 'moyen'}, 'pequeño': {'en': 'small', 'pt': 'pequeno', 'fr': 'petit'}, 'trivial': {'en': 'trivial', 'pt': 'trivial', 'fr': 'négligeable'}}
 NOTOCAR = {'en', 'BIVEC Open Lab'}
-PROPIOS = {'BIVEC Open Lab', 'Jaime Alexander Imbaquingo Castro', 'BIVEC Studio'}
+PROPIOS = {'BIVEC Open Lab', 'Jaime Alexander Imbaquingo Castro', 'BIVEC Studio', 'Heywood (|λ|>1)'}
 def escribe(p, s):
     f = os.path.join(RAIZ, p); os.makedirs(os.path.dirname(f), exist_ok=True)
     if os.path.exists(f) and open(f, encoding='utf8', newline='').read() == s: return 0

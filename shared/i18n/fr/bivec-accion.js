@@ -151,7 +151,7 @@
       r = $("#rsesRes"); var it = $$(".rses-item", l), falta = it.filter(function (x) { return !$("[aria-checked=true]", x); }), ver = $("[onclick*='checkRsesResult']"), w = $("[onclick*='dlRsesDocx']");
       if (hay(w)) return ve(w) ? null : ["Télécharger Word", BAJA, function () { w.click(); }];
       if (!falta.length) return ve(ver) ? null : ["Voir mon résultat", "", function () { ver.click(); }];
-      if (falta.some(ve)) return null; n = it.length - falta.length; return [n ? "Continuer : " + n + " de " + it.length : "Passer le test gratuitement", "", function () { falta[0].scrollIntoView({ block: "center", behavior: "smooth" }); }];
+      if (falta.some(ve)) return null; n = it.length - falta.length; return [n ? "Continuer : " + n + " sur " + it.length : "Passer le test gratuitement", "", function () { falta[0].scrollIntoView({ block: "center", behavior: "smooth" }); }];
     }
     if ((i = $(FI))) { l = i.closest("label") || i.parentNode; if (usado || ve(l)) return null; return [SUBE, FLECHA, function () { i.click(); }]; }
     if (P === "/fr/studio/" && bSube) return scrollY < 200 || ve(bSube) ? null : [SUBE, FLECHA, function () { bSube.click(); }];
