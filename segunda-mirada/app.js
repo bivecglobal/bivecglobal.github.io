@@ -62,7 +62,9 @@ const isQ = t => /[?¿]/.test(t) || /^(y )?(que|como|cuando|cuanto|donde|quien|d
 /** Qué hizo la persona en este mensaje; se acumula por personaje para el resumen. */
 const readMove = t => { const x = plain(t), all = Object.keys(MOVES).filter(k => MOVES[k].test(x)), d = s.did[s.charla.id] ||= {}; if (isQ(t)) d.e = 1; all.forEach(k => d[k] = 1); return all; };
 const bars = n => `<div class="stg" role="img" aria-label="Etapa ${n} de 3">${[1,2,3].map(x => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div>`;
-const opts = (L, k = "a") => L.map((a, j) => `<button class="k${j} up" style="animation-delay:${j * .09}s" data-${k}="${j}">${a[0]}<small>${a[1]}</small></button>`).join("");
+// La mitad de las personas ve las opciones al revés, para que la primera no gane por estar arriba. Sale del código de la partida.
+const orden = L => parseInt(s.sid[0], 16) % 2 ? L.reverse() : L;
+const opts = (L, k = "a") => orden(L.map((a, j) => `<button class="k${j} up" style="animation-delay:${j * .09}s" data-${k}="${j}">${a[0]}<small>${a[1]}</small></button>`)).join("");
 const legend = L => `<div class="key">${L.map((a, j) => `<span><i style="background:${K[j]}"></i>${a[0]}</span>`).join("")}</div>`;
 const say = t => `${t.split(" ").slice(0, 7).join(" ").replace(/[.,]$/, "")}${t.split(" ").length > 7 ? "…" : ""}`;
 function bubble(t, em) { const w = t.split(" "); ui.querySelector(".msg").className = "msg up" + (t.length > 95 ? " long" : ""); ui.querySelector(".msg").innerHTML = (em ? `<em>${esc(em)}</em>` : "") + w.map((x, j) => `<span style="animation-delay:${j * .05}s">${esc(x)} </span>`).join(""); return w.length * 50 + 200; }

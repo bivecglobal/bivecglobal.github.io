@@ -601,7 +601,7 @@
               var el=document.getElementById("estVolStatus");
               var r=d&&d.ok&&d.resumen;
               if(!el||!r||r.completaron<5)return;
-              var parts=["<strong>"+Number(r.completaron)+" personas completaron el voluntariado</strong> en "+Number(r.paises)+(r.paises===1?" país":" países")];
+              var parts=["<strong>"+Number(r.completaron)+" historias de voluntariado terminadas</strong> en "+Number(r.paises)+(r.paises===1?" país":" países")];
               if(r.frases_por_pais)parts.push(Number(r.frases_por_pais)+" frases de habla local");
               if(r.acuerdo_entre_revisores_pct!=null)parts.push("acuerdo entre revisores: "+String(r.acuerdo_entre_revisores_pct).replace(".",",")+" %");
               el.innerHTML=parts.join(" · ")+". <a class=\"u\" href=\"/segunda-mirada/resultados/\">Ver resultados y colaboradores</a>.";

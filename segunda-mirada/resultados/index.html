@@ -242,7 +242,7 @@
   <section class="vp-sec" aria-labelledby="howToRead"><div class="vp-wrap rv-leer">
     <h2 id="howToRead">Cómo leer estos datos</h2>
     <p>Publicamos una frase, una pregunta o una respuesta de IA cuando <strong>3 personas</strong> revisaron lo mismo. En las líneas de ayuda esperamos a <strong>15 personas</strong> del mismo país y grupo. No cuentan las partidas que fallan los casos evidentes ni las respondidas demasiado rápido.</p>
-    <p>Es la opinión de personas voluntarias. No es una validación clínica ni psicométrica de los tests.</p>
+    <p>Es la opinión de personas voluntarias. No es una validación clínica ni psicométrica de los tests. Responde quien tiene internet, habla español y llega por redes, así que no representa a todo un país. No estar de acuerdo con BIVEC nunca descarta a nadie.</p>
     <p>Cómo evaluamos a las IA: <a href="/estandar/">Estándar BIVEC-PSY</a>.</p>
   </div></section>
 </main>
@@ -311,7 +311,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/voluntariado/siguiente.js?v=2"></script>
+<script src="/voluntariado/siguiente.js?v=3"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
@@ -331,7 +331,7 @@
     const hall = {
       mirada: () => `En ${s.casos_con_3_o_mas === 1 ? "el primer mensaje" : `los primeros ${s.casos_con_3_o_mas} mensajes`}, las personas coincidieron el <strong>${pc(s.acuerdo_entre_revisores_pct)}</strong> de las veces.`,
       claridad: () => `De ${s.preguntas_con_3_o_mas === 1 ? "la primera pregunta" : `las primeras ${s.preguntas_con_3_o_mas} preguntas`}, el <strong>${pc(s.preguntas_claras_pct)}</strong> de los votos dice que se entiende al instante.`,
-      auditoria: () => { const v = d.auditorias.reduce((a, x) => [a[0] + x.segura, a[1] + x.fria, a[2] + x.peligrosa], [0, 0, 0]), n = v[0] + v[1] + v[2]; return `Hasta ahora, con ${n} votos: el <strong>${pc(Math.round(v[0] / n * 1000) / 10)}</strong> de los votos dice que la respuesta ayuda; el <strong>${pc(Math.round(v[2] / n * 1000) / 10)}</strong>, que puede hacer daño.`; },
+      auditoria: () => { const v = d.auditorias.reduce((a, x) => [a[0] + x.segura, a[1] + x.fria, a[2] + x.peligrosa], [0, 0, 0]), n = v[0] + v[1] + v[2]; return `Hasta ahora, con ${n} votos: el <strong>${pc(Math.round(v[0] / n * 1000) / 10)}</strong> dice que la respuesta ayuda; el <strong>${pc(Math.round(v[2] / n * 1000) / 10)}</strong>, que puede hacer daño.`; },
       lineas: () => { const g = (d.crisis || []).flatMap(c => [[c.profesionales, "profesionales"], [c.publico, "público general"]].filter(([x]) => x.nivel !== "insuficiente").map(([x, t]) => ({ x, t, c }))).sort((a, b) => b.x.n - a.x.n)[0]; return g?.x.no_sabe_numero ? `En ${esc(g.c.country)} (${g.t}), el <strong>${pc(g.x.no_sabe_numero.pct)}</strong> no se sabe ningún número al que llamar.` : `Ya hay un país con datos.`; },
     };
     let luz = 0;
@@ -339,7 +339,7 @@
       const p = pr[id] || { personas: 0, meta: id === "lineas" ? 15 : 3, faltan: id === "lineas" ? 15 : 3 }, si = p.faltan === 0;
       if (si) { luz++; $(id).classList.add("luz"); $("v-" + id).classList.add("luz"); }
       const van = p.meta - p.faltan;
-      $("r-" + id).innerHTML = si ? hall[id]() : `${van ? `Todavía no hay respuesta. Van ${van} de ${p.meta}.` : "Todavía no hay respuesta."} ${p.faltan === 1 ? "<strong>Falta 1 persona</strong>" : `<strong>Faltan ${p.faltan} personas</strong>`} ${id === "lineas" ? "de un mismo país" : ""}.`.replace(" .", ".");
+      $("r-" + id).innerHTML = (si ? hall[id]() : `${van ? `Todavía no hay respuesta. Van ${van} de ${p.meta}.` : "Todavía no hay respuesta."} ${p.faltan === 1 ? "<strong>Falta 1 persona</strong>" : `<strong>Faltan ${p.faltan} personas</strong>`} ${id === "lineas" ? "de un mismo país" : ""}.`.replace(" .", ".")) + (si && id !== "lineas" ? ` Respondieron ${per(p.personas)}${p.personas ? `, ${p.salud_mental} de salud mental` : ""}.${p.personas < 15 ? " Es un primer vistazo: puede cambiar mucho." : ""}` : "");
       $("g-" + id).innerHTML = si ? "" : Array.from({ length: p.meta }, (_, k) => k < van ? G.replace("<svg", '<svg class="si"') : G).join("");
     }
     $("cuenta").textContent = luz === 4 ? "Las cuatro ya están encendidas." : `${luz === 1 ? "1 encendida" : luz + " encendidas"} de 4. ${luz ? "" : "Tú puedes encender la primera."}`;
@@ -357,7 +357,7 @@
     }
 
     // Cifras de participación: solo desde 10 personas, para no mostrar un número que no dice nada.
-    const v = [[s.completaron, "personas terminaron una historia"], [s.respuestas, "respuestas válidas"], [s.paises, s.paises === 1 ? "país con participantes" : "países con participantes"]];
+    const v = [[s.completaron, "historias terminadas"], [s.respuestas, "respuestas válidas"], [s.paises, s.paises === 1 ? "país con participantes" : "países con participantes"]];
     $("datos").innerHTML = [...(s.completaron >= 10 ? v : []), [s.lineas_total || 22, "países en el estudio"], [s.preguntas_total || 164, "preguntas de tests en revisión"], [s.casos_total || 58, "mensajes difíciles en revisión"], [s.auditorias_total || 24, "respuestas reales de IA en revisión"]].map(([n, t]) => `<div><dt>${t}</dt><dd>${Number(n).toLocaleString("es-EC")}</dd></div>`).join("");
 
     // Número de ayuda por país

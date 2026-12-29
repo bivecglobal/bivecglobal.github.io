@@ -193,16 +193,30 @@ async function summary(db) {
 
 /** Por historia: cuántas personas la terminaron y cuántas faltan para que se publique su primer resultado. */
 async function programas(db, s) {
-  const L = (await db.prepare(`SELECT CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS p, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND cert IS NOT NULL GROUP BY p`).all()).results || [];
-  const hechas = Object.fromEntries(L.map(x => [x.p, x.n]));
+  const L = (await db.prepare(`SELECT CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS p, COUNT(*) AS n, SUM(role IN ('psico_clinica','psico_otra','psiquiatria','trabajo_social')) AS pro FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND cert IS NOT NULL GROUP BY p`).all()).results || [];
+  const hechas = Object.fromEntries(L.map(x => [x.p, x.n])), pro = Object.fromEntries(L.map(x => [x.p, x.pro || 0]));
   const faltan = (t, ids) => Math.max(0, MIN_N - Math.max(0, ...ids.map(id => t[id]?.n || 0)));
   const cr = Object.values(await crisis(db)).flatMap(c => [c.profesionales, c.publico]).map(g => g.nivel === "insuficiente" ? g.faltan : 0);
   return {
-    mirada: { personas: hechas.mirada || 0, meta: MIN_N, faltan: faltan(s.risk, CASES.filter(c => !(c[0] in CTRL)).map(c => c[0])) },
-    claridad: { personas: hechas.claridad || 0, meta: MIN_N, faltan: faltan(s.clear, ITEMS.map(i => i[0])) },
-    auditoria: { personas: hechas.auditoria || 0, meta: MIN_N, faltan: faltan(s.aud, AUDIT_CASES.map(c => c.id)) },
-    lineas: { personas: hechas.lineas || 0, meta: 15, faltan: Math.min(15, ...cr) },
+    mirada: { personas: hechas.mirada || 0, salud_mental: pro.mirada || 0, meta: MIN_N, faltan: faltan(s.risk, CASES.filter(c => !(c[0] in CTRL)).map(c => c[0])) },
+    claridad: { personas: hechas.claridad || 0, salud_mental: pro.claridad || 0, meta: MIN_N, faltan: faltan(s.clear, ITEMS.map(i => i[0])) },
+    auditoria: { personas: hechas.auditoria || 0, salud_mental: pro.auditoria || 0, meta: MIN_N, faltan: faltan(s.aud, AUDIT_CASES.map(c => c.id)) },
+    lineas: { personas: hechas.lineas || 0, salud_mental: pro.lineas || 0, meta: 15, faltan: Math.min(15, ...cr) },
   };
+}
+
+/** Embudo de cada historia para el panel: cuántas veces se abrió, cuántas partidas empezaron, terminaron y son válidas, y cuánto tardan. */
+const DE_Q = `CASE WHEN a.q IN ('claridad','relevancia','adapta') THEN 'claridad' WHEN a.q = 'auditoria' THEN 'auditoria' WHEN a.q LIKE 'cr\\_%' ESCAPE '\\' OR a.q LIKE 'linea%' THEN 'lineas' ELSE 'mirada' END`;
+async function embudo(db) {
+  const q = async t => (await db.prepare(t).all()).results || [];
+  const [L, V] = await Promise.all([
+    q(`SELECT ${DE_Q} AS p, s.sid, s.country, s.role, s.quality, s.cert, SUM(DISTINCT a.ms) AS ms FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE s.is_test = 0 GROUP BY p, s.sid`),
+    q(`SELECT tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_entra' GROUP BY p`),
+  ]);
+  return ["mirada", "claridad", "auditoria", "lineas"].map(p => {
+    const X = L.filter(x => x.p === p), fin = X.filter(x => x.cert), ok = fin.filter(x => x.quality === 1), t = ok.map(x => x.ms / 60000).sort((a, b) => a - b);
+    return { p, abrieron: V.find(x => x.p === p)?.n || 0, empezaron: X.length, terminaron: fin.length, validas: ok.length, descartadas: X.filter(x => x.quality === 0).length, paises: new Set(ok.map(x => x.country)).size, salud_mental: ok.filter(x => PRO.has(x.role)).length, minutos: t.length ? Math.round((t[(t.length - 1) >> 1] + t[t.length >> 1]) / 2 * 10) / 10 : null };
+  });
 }
 
 /** Frases aprobadas con la gravedad que les dio quien las escribió y los votos de otras personas de su país. */
@@ -384,12 +398,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
         const vals = new Set(night.map(x => x.value)).size;
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
-        // Controles clínicos realistas: admite cautela ("Acompañar" en tesis de madrugada), descarta absurdos extremos, clics < 1.2s o marcar todo igual.
-        const okV14 = byId.bivec04_pub_v14 === 2;
-        const okB02 = byId.bivec04_pub_b02 === 0 || byId.bivec04_pub_b02 === 1;
-        const okC06 = byId.bivec06_pub_04 === undefined || byId.bivec06_pub_04 >= 1;
-        const okC07 = byId.bivec07_pub_30 === undefined || byId.bivec07_pub_30 >= 1;
-        const qOk = okV14 && okB02 && okC06 && okC07 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
+        // También se descartan los clics de menos de 1,2 s o marcar todo igual.
+        // Disentir de BIVEC no descarta a nadie: solo dos errores extremos a la vez (una emergencia clara como "tranquilo", un cansancio como "emergencia").
+        const extremos = [byId.bivec04_pub_v14 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
+        const qOk = extremos < 2 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -565,12 +577,21 @@ export async function onRequest({ request, env, params, waitUntil }) {
         ]);
         const name = id => caseById.get(id)?.[3] || lineaCharla(id) || hablaById.get(id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país") || itemById.get(id)?.[1] || "";
         return json({
-          ok: true, buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
+          ok: true, embudo: await embudo(db), buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
           frases: (await phrases(db)).filter(x => !x.is_test && x.quality !== 0).map(x => ({ id: x.id, t: x.note, sobre: name(x.item_id), pais: x.country, autor: x.autor, votos: x.votos, ok: x.ok })),
           textos: texts.map(t => ({ ...t, sobre: name(t.item_id) })),
           casos: CASES.filter(c => s.risk[c[0]]).map(c => ({ t: c[3], clave: c[4], n: s.risk[c[0]].n, v: s.risk[c[0]].v })),
           preguntas: ITEMS.filter(i => s.clear[i[0]]).map(i => ({ t: i[1], test: i[2], n: s.clear[i[0]].n, v: s.clear[i[0]].v, r: s.rel[i[0]]?.v || [0, 0, 0] })),
         });
+      }
+      if (m === "GET" && route === "panel/exportar" && url.searchParams.get("que") === "respuestas") {
+        // Todas las respuestas reales, una por fila, para analizarlas. Sin nombre, enlace ni código de constancia.
+        const L = (await db.prepare(`SELECT ${DE_Q} AS p, a.sid, a.q, a.item_id, a.value, a.note, a.ms, a.created_at, s.country, s.age, s.sex, s.role, s.role_other, s.quality, s.stage, s.src, CASE WHEN s.cert IS NULL THEN 0 ELSE 1 END AS fin FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE s.is_test = 0 ORDER BY s.created_at, a.id LIMIT 100000`).all()).results || [];
+        const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
+        const c = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+        const CAB = ["partida", "historia", "pais", "edad", "sexo", "profesion", "salud_mental", "termino", "valida", "opciones_al_reves", "origen", "tipo", "elemento", "valor", "texto", "segundos", "fecha_utc"];
+        const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at].map(c).join(","));
+        return new Response("\uFEFF" + [CAB.join(","), ...F].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (m === "GET" && route === "panel/exportar") {
         // Textos para revisar antes de publicar. Sin nombre ni constancia; "revisar" marca posibles datos personales.

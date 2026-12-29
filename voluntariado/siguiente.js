@@ -58,9 +58,9 @@
       const l = document.querySelector(".vp-lead"); if (l && ya.length) l.textContent = (ya.length < 4 ? `Llevas ${ya.length} de 4. ` : "Hiciste las cuatro. Gracias, de verdad. ") + fraseInv(await invitados());
       try {
         const d = await (await fetch("/api/ops/mirada/resultados")).json(), r = d.resumen, el = document.getElementById("vpVan"); if (!el) return;
-        // El total solo se muestra desde 10 personas. Antes, se dice a cuál le falta poco: nunca un número inflado.
+        // El total solo se muestra desde 10 historias terminadas. Antes, se dice a cuál le falta poco: nunca un número inflado.
         const cerca = IDS.filter(id => !o.hechos[id] && d.programas?.[id]?.faltan > 0 && d.programas[id].faltan < d.programas[id].meta && d.programas[id].faltan <= 3).sort((a, b) => d.programas[a].faltan - d.programas[b].faltan)[0];
-        const total = r.completaron >= 10 ? `Ya ayudaron <strong>${r.completaron} personas</strong> de ${r.paises === 1 ? "un país" : r.paises + " países"}. ` : "";
+        const total = r.completaron >= 10 ? `Ya se terminaron <strong>${r.completaron} historias</strong> en ${r.paises === 1 ? "un país" : r.paises + " países"}. ` : "";
         const falta = cerca ? `A <a href="${H[cerca].u}?de=falta">${H[cerca].t}</a> ${d.programas[cerca].faltan === 1 ? "le falta <strong>1 persona</strong>" : `le faltan <strong>${d.programas[cerca].faltan} personas</strong>`} para su primer resultado.` : "";
         if (total || falta) { el.innerHTML = total + falta; el.hidden = false; }
       } catch {}

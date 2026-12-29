@@ -492,7 +492,7 @@
       fetch("/api/ops/mirada/resultados").then(function(r){return r.ok?r.json():null;}).then(function(d){
         var el=document.getElementById("miradaImpactSub"), r=d&&d.ok&&d.resumen;
         if(!el||!r||r.completaron<5)return;
-        el.textContent=Number(r.completaron)+" personas participaron desde "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" frases de cada país.";
+        el.textContent=Number(r.completaron)+" historias terminadas desde "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" frases de cada país.";
       }).catch(function(){});
     })();
   </script>
@@ -561,6 +561,7 @@
     <h2 id="trBit">3. ¿Qué hemos corregido?</h2>
     <p class="tr-lead">Lista de errores arreglados y cambios importantes, del más reciente al más antiguo. Diciembre de 2026.</p>
     <ol class="tr-log card">
+      <li><time>29 dic</time><div><strong>Menos sesgo en el voluntariado</strong><p>La mitad de la gente ve las opciones en el orden contrario, una pregunta que empujaba al “sí” quedó neutral y no coincidir con BIVEC ya no descarta una partida.</p></div></li>
       <li><time>29 dic</time><div><strong>El faro donde no hay mar</strong><p>Bolivia y Paraguay no tienen costa y el juego les mostraba una. Ahora ven un lago entre montañas y un río.</p></div></li>
       <li><time>29 dic</time><div><strong>Datos del voluntariado</strong><p>Los resultados se ven en la página, pero ya no se descargan: los custodia BIVEC. El total de personas aparece solo desde 10; antes decimos cuántas faltan.</p></div></li>
       <li><time>29 dic</time><div><strong>Seis máscaras y resultados del voluntariado</strong><p>No se entendía quién escribía, quién contestaba ni qué había que decidir. Ahora es un chat: una persona escribe, una IA contesta y tú dices si ayuda o hace daño. La página de resultados muestra cuatro preguntas y cuántas personas faltan para responder cada una.</p></div></li>

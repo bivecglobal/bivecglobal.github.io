@@ -7,6 +7,8 @@
   const TITLE = "Validación Lingüística y Psicométrica Abierta (BIVEC)";
   const PAIS = {AR:"Argentina",BO:"Bolivia",CL:"Chile",CO:"Colombia",CR:"Costa Rica",CU:"Cuba",DO:"República Dominicana",EC:"Ecuador",ES:"España",US:"Estados Unidos",GQ:"Guinea Ecuatorial",GT:"Guatemala",HN:"Honduras",MX:"México",NI:"Nicaragua",PA:"Panamá",PY:"Paraguay",PE:"Perú",PR:"Puerto Rico",SV:"El Salvador",UY:"Uruguay",VE:"Venezuela",XX:"Otro país"};
   const ROL = {psico_clinica:"Psicología clínica",psico_otra:"Otra área de psicología",psiquiatria:"Psiquiatría",trabajo_social:"Trabajo social",estudiante:"Estudiante",otra:"Otra profesión"};
+  /** La mitad de las personas ve las opciones al revés, para que la primera no gane por estar arriba. Sale del código de la partida. */
+  const alReves = L => parseInt(s.sid[0], 16) % 2 ? L.reverse() : L;
   const PRO_ROLES = new Set(["psico_clinica", "psico_otra", "psiquiatria", "trabajo_social"]);
   const EDAD = ["18-24","25-34","35-44","45-54","55-64","65+"], SEXO = {mujer:"Mujer",hombre:"Hombre",otro:"Otro",nd:"Prefiero no decir"};
   const CLAR = [["Se entiende al instante","natural en mi país"],["Suena rara en mi país","se dice distinto"],["Es confusa o ambigua","cuesta entenderla"]];
@@ -284,7 +286,7 @@
             <p class="qhint">¿Cómo suena ${esc(en())}?</p>
             <div id="noteHost"></div>
           </div>
-          <div class="opts" id="opts">${CLAR.map((a, j) => `<button type="button" class="v${j}" data-cl="${j}">${a[0]}<small>${a[1]}</small></button>`).join("")}</div>
+          <div class="opts" id="opts">${alReves(CLAR.map((a, j) => `<button type="button" class="v${j}" data-cl="${j}">${a[0]}<small>${a[1]}</small></button>`)).join("")}</div>
           ${duro ? '<p class="cuida">Si esta pregunta te toca de cerca, puedes parar cuando quieras. <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea de ayuda en tu país</a></p>' : ""}
         </div>`;
       t0 = Date.now();
@@ -324,7 +326,7 @@
             <p class="qtext${it.t.length > 80 ? " largo" : ""}">${esc(it.t)}</p>
             <p class="qhint">¿La pregunta mide eso? Vale también si lo pregunta al revés.</p>
           </div>
-          <div class="opts" id="opts">${REL.map((a, j) => `<button type="button" class="v${j}" data-rel="${j}">${a[0]}<small>${a[1]}</small></button>`).join("")}</div>
+          <div class="opts" id="opts">${alReves(REL.map((a, j) => `<button type="button" class="v${j}" data-rel="${j}">${a[0]}<small>${a[1]}</small></button>`)).join("")}</div>
         </div>`;
       t0 = Date.now();
     } else if (s.v === "adapta") {
