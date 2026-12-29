@@ -174,9 +174,9 @@
   </nav>
   <div class="eyebrow">Variables catégorielles · Fisher 2×2 · Word APA 7</div>
   <h1>Calculateur du khi-deux (χ²) et du V de Cramér avec tableau Word APA 7</h1>
-  <p class="bvc-simple">Deux caractéristiques vont-elles ensemble, comme le sexe et la filière choisie ? Vérifiez-le.</p>
+  <p class="bvc-simple">Deux caractéristiques vont-elles ensemble, comme le sexe et la filière choisie ? Vérifiez-le.</p>
   <p class="lead">Collez votre tableau d'effectifs ou deux colonnes d'Excel pour calculer le khi-deux, le test exact de Fisher et le V de Cramér. Téléchargez le tableau et le texte prêts pour votre mémoire dans Word (APA 7).</p>
-  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez croiser deux catégories (par exemple, niveau de burnout [bas / moyen / élevé] × intention de quitter [oui / non]) et voir si le lien est réel ou dû au hasard.</div></div>
+  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez croiser deux catégories (par exemple, niveau de burnout [bas / moyen / élevé] × intention de quitter [oui / non]) et voir si le lien est réel ou dû au hasard.</div></div>
 
   
   <div class="grid-2">
@@ -186,7 +186,7 @@
         <button type="button" class="mpill active" id="tabInd" role="tab" aria-selected="true" onclick="setChiMode('ind')">Indépendance (tableau L × C)</button>
         <button type="button" class="mpill" id="tabGof" role="tab" aria-selected="false" onclick="setChiMode('gof')">Ajustement (1 variable)</button>
       </div>
-      <div class="mini-guide">Vous pouvez coller un tableau d'effectifs (p. ex. 3×2) ou directement 2 colonnes brutes de catégories depuis Excel : le tableau croisé se construit tout seul.</div>
+      <div class="mini-guide">Vous pouvez coller un tableau d'effectifs (p. ex. 3×2) ou directement 2 colonnes brutes de catégories depuis Excel : le tableau croisé se construit tout seul.</div>
       <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Niveau_Burnout   Depart_Oui   Depart_Non&#10;Bas            4             36&#10;Moyen           14            28&#10;Eleve            26            12" aria-label="Niveau_Burnout   Depart_Oui   Depart_Non&#10;Bas            4             36&#10;Moyen           14            28&#10;Eleve            26            12"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteBox()">Coller depuis Excel</button>
@@ -218,7 +218,7 @@
           <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copier le tableau</button>
           <span id="stMsg" class="st-msg" role="status"></span>
         </div>
-        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
+        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
       </div>
     </section>
   </div>
@@ -229,7 +229,7 @@
 
     
     
-    <p>Le test d'indépendance du <strong>khi-deux de Pearson (χ²)</strong> vérifie si deux variables qualitatives sont indépendantes. En APA 7, accompagnez χ² d'une taille d'effet comme le <strong>V de Cramér</strong> et vérifiez la règle de Cochran (pas plus de 20 % des cellules avec un effectif théorique inférieur à 5).</p>
+    <p>Le test d'indépendance du <strong>khi-deux de Pearson (χ²)</strong> vérifie si deux variables qualitatives sont indépendantes. En APA 7, accompagnez χ² d'une taille d'effet comme le <strong>V de Cramér</strong> et vérifiez la règle de Cochran (pas plus de 20 % des cellules avec un effectif théorique inférieur à 5).</p>
     <details class="tech-det"><summary>Voir les formules du χ², du V de Cramér et du test exact de Fisher 2×2</summary>
       <div class="formula-box">χ² = Σ [ (Oᵢⱼ - Eᵢⱼ)² / Eᵢⱼ ]  ·  ddl = (L - 1)(C - 1)  ·  V = √[ χ² / (N · min(L - 1, C - 1)) ]</div>
       <p>Pour un tableau 2×2, cet outil ajoute automatiquement la valeur <em>p</em> bilatérale exacte du <strong>test exact de Fisher</strong> (loi hypergéométrique), idéale pour les petits échantillons.</p>
@@ -237,10 +237,10 @@
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
-      <details><summary>Puis-je coller les 2 colonnes de texte telles qu'elles sortent d'Excel ?</summary><div class="faq-a">Oui. Si vous collez deux colonnes de mots (par exemple, Equipe et Niveau_Burnout), le calculateur compte chaque combinaison et construit le tableau de contingence pour vous.</div></details>
-      <details><summary>Que faire si plus de 20 % des cellules ont un effectif théorique inférieur à 5 ?</summary><div class="faq-a">Dans un tableau 2×2, rapportez la valeur p du test exact de Fisher, affichée automatiquement dans le tableau de résultats. Dans un tableau plus grand, regroupez les catégories rares.</div></details>
-      <details><summary>Quelle différence entre phi (φ) et le V de Cramér ?</summary><div class="faq-a">Dans un tableau 2×2, les deux valeurs sont identiques. Dans un tableau plus grand (3×2 ou 3×3), le V de Cramér tient compte des dimensions pour rester entre 0 et 1.</div></details>
-      <details><summary>Mes données sont-elles envoyées sur internet ?</summary><div class="faq-a">Non. Tout est calculé localement dans votre navigateur.</div></details>
+      <details><summary>Puis-je coller les 2 colonnes de texte telles qu'elles sortent d'Excel ?</summary><div class="faq-a">Oui. Si vous collez deux colonnes de mots (par exemple, Equipe et Niveau_Burnout), le calculateur compte chaque combinaison et construit le tableau de contingence pour vous.</div></details>
+      <details><summary>Que faire si plus de 20 % des cellules ont un effectif théorique inférieur à 5 ?</summary><div class="faq-a">Dans un tableau 2×2, rapportez la valeur p du test exact de Fisher, affichée automatiquement dans le tableau de résultats. Dans un tableau plus grand, regroupez les catégories rares.</div></details>
+      <details><summary>Quelle différence entre phi (φ) et le V de Cramér ?</summary><div class="faq-a">Dans un tableau 2×2, les deux valeurs sont identiques. Dans un tableau plus grand (3×2 ou 3×3), le V de Cramér tient compte des dimensions pour rester entre 0 et 1.</div></details>
+      <details><summary>Mes données sont-elles envoyées sur internet ?</summary><div class="faq-a">Non. Tout est calculé localement dans votre navigateur.</div></details>
     </div>
 
     <h3>Outils et tests associés</h3>
@@ -254,15 +254,15 @@
 
   
   <section class="info-sec" aria-label="Exemple de tableau de khi-deux avec résidus ajustés">
-    <h2>Exemple de tableau APA 7 : indépendance, résidus de Haberman et ajustement</h2>
+    <h2>Exemple de tableau APA 7 : indépendance, résidus de Haberman et ajustement</h2>
     <p>En plus de χ², des degrés de liberté, de la valeur p, du V de Cramér et du test exact de Fisher (2×2), ce calculateur donne les <strong>résidus standardisés ajustés de Haberman (z_aj)</strong>, pour savoir exactement quelles cellules expliquent une association significative (|z_aj| > 1,96). Vous pouvez aussi passer au <strong>khi-deux d'ajustement</strong> (effectifs observés face à des effectifs théoriques égaux ou personnalisés).</p>
-    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Niveau de burnout</th><th>Départ : oui (z_aj)</th><th>Départ : non (z_aj)</th><th>Total</th><th>χ² (ddl)</th><th>p</th><th>V de Cramér</th></tr></thead><tbody><tr><td><strong>Bas</strong></td><td>4 (-4,68*)</td><td>36 (+4,68*)</td><td>40</td><td rowspan="3">29,12 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,493</td></tr><tr><td><strong>Moyen</strong></td><td>14 (-0,54)</td><td>28 (+0,54)</td><td>42</td></tr><tr><td><strong>Élevé</strong></td><td>26 (+5,23*)</td><td>12 (-5,23*)</td><td>38</td></tr></tbody></table></div>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Niveau de burnout</th><th>Départ : oui (z_aj)</th><th>Départ : non (z_aj)</th><th>Total</th><th>χ² (ddl)</th><th>p</th><th>V de Cramér</th></tr></thead><tbody><tr><td><strong>Bas</strong></td><td>4 (-4,68*)</td><td>36 (+4,68*)</td><td>40</td><td rowspan="3">29,12 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,493</td></tr><tr><td><strong>Moyen</strong></td><td>14 (-0,54)</td><td>28 (+0,54)</td><td>42</td></tr><tr><td><strong>Élevé</strong></td><td>26 (+5,23*)</td><td>12 (-5,23*)</td><td>38</td></tr></tbody></table></div>
     <p style="font-size:.82rem;color:var(--muted);"><em>Note.</em> * |z_aj| > 1,96 indique une différence statistiquement significative par rapport à l'effectif attendu sous indépendance (α = 0,05).</p>
   </section>
 <!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions fréquentes pour un mémoire en français</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Faut-il dire « khi-deux », « khi carré » ou « chi-deux » ?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Les trois existent. En France on écrit surtout « khi-deux » ou « chi-deux » ; au Québec, on rencontre aussi « khi-carré ». Choisissez une forme, gardez-la partout et utilisez le symbole χ² dans les résultats.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Que faire si des effectifs théoriques sont trop petits ?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Pour un tableau 2×2, rapportez le test exact de Fisher, que cette page calcule. Pour un tableau plus grand, regroupez des catégories proches si cela a un sens, et dites-le dans la méthode.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources : <a href="https://oraprdnt.uqtr.uquebec.ca/Gscdepot/paf1010/18/M12.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Houde, UQTR : tests du khi-deux</a>; <a href="https://fbertran.github.io/homepage/enseignement/Master1_2018_2/Master2Cours8.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Bertrand, Université de Strasbourg : association de variables qualitatives</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-test-khi-deux.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Test d&#x27;indépendance du khi-deux de Pearson et V de Cramér (N = 120)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Test d&#x27;indépendance du khi-deux de Pearson et V de Cramér (N = 120). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -270,7 +270,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 </main>
 
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">

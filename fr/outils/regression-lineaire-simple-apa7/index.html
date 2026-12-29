@@ -157,15 +157,15 @@
     <a href="/fr/">Accueil</a> <span>/</span> <a href="/fr/outils/">Calculateurs</a> <span>/</span> <span>Régression linéaire simple (APA 7)</span>
   </nav>
   <div class="eyebrow">Modèle prédictif MCO · R² + β + SVG · Word APA 7</div>
-  <h1>Calculateur de régression linéaire simple (R², β, IC à 95 %) avec tableau Word APA 7</h1>
-  <p class="bvc-simple">Une chose aide-t-elle à en prédire une autre ? Mesurez à quel point.</p>
+  <h1>Calculateur de régression linéaire simple (R², β, IC à 95 %) avec tableau Word APA 7</h1>
+  <p class="bvc-simple">Une chose aide-t-elle à en prédire une autre ? Mesurez à quel point.</p>
   <p class="lead">Voyez dans quelle mesure une variable X prédit une variable Y avec la régression linéaire simple (R², F, bêta et droite ajustée). Téléchargez le tableau et le texte APA 7 dans Word.</p>
-  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez vérifier si une variable quantitative <strong>X prédit ou explique</strong> une variable dépendante <strong>Y</strong> (par exemple, si la surcharge de travail prédit le score de burnout ou la réussite universitaire).</div></div>
+  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez vérifier si une variable quantitative <strong>X prédit ou explique</strong> une variable dépendante <strong>Y</strong> (par exemple, si la surcharge de travail prédit le score de burnout ou la réussite universitaire).</div></div>
 
   
   <div class="grid-2">
     <section class="card" aria-label="Saisie de la régression linéaire simple">
-      <h2>1. Collez 2 colonnes : X (prédicteur) et Y (critère)</h2>
+      <h2>1. Collez 2 colonnes : X (prédicteur) et Y (critère)</h2>
       <div class="mini-guide">Colonne 1 = variable indépendante (X). Colonne 2 = variable dépendante (Y). Au moins 4 paires numériques valides.</div>
       <label for="inData" style="display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;">Paires (X, Y) depuis Excel</label>
       <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Heures_Etude&#9;Note&#10;4&#9;64&#10;6&#9;71&#10;8&#9;78"></textarea>
@@ -180,7 +180,7 @@
       <h2>2. Équation, ajustement R², coefficients et graphique</h2>
       <div id="emptyReady" class="empty-ready">
         <strong>Prêt à estimer votre modèle de régression</strong>
-        <p>Collez X et Y depuis Excel pour voir R², R² ajusté, F, les coefficients B et β avec IC à 95 %, Durbin-Watson et le nuage de points avec la droite ajustée.</p>
+        <p>Collez X et Y depuis Excel pour voir R², R² ajusté, F, les coefficients B et β avec IC à 95 %, Durbin-Watson et le nuage de points avec la droite ajustée.</p>
         <button type="button" class="btn btn-soft" onclick="loadExample()">Voir un exemple →</button>
       </div>
       <div id="resWrap" style="display:none;">
@@ -192,7 +192,7 @@
         </div>
         <div id="verdict" class="verdict"></div>
         <div id="scatterBox" class="svg-box" aria-label="Nuage de points et droite de régression"></div>
-        <div class="tbl-wrap" style="margin-bottom:.55rem;" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Effet</th><th>B</th><th>ES</th><th>IC à 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Effet</th><th>B</th><th>ES</th><th>IC à 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-ok" onclick="dlDocx()">Télécharger Word APA 7 (.docx) ↓</button>
@@ -210,15 +210,15 @@
     <p>La régression linéaire simple par les moindres carrés ordinaires (MCO) ajuste la droite Ŷ = B₀ + B₁X qui minimise la somme des carrés des erreurs. Le coefficient de détermination R² exprime le pourcentage de variance de Y expliqué par X, et le coefficient standardisé β est égal au r de Pearson quand il n'y a qu'un seul prédicteur.</p>
     <div class="formula-box">Ŷ = B₀ + B₁X  ·  B₁ = S_xy / S_xx  ·  R²_aj = 1 - (1 - R²)(n - 1)/(n - 2)  ·  DW = Σ(eᵢ - eᵢ₋₁)² / Σeᵢ²</div>
     <h3>Exemple réel de sortie au format APA 7</h3>
-    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Prédicteur</th><th>B</th><th>ES</th><th>IC à 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody><tr><td><strong>Constante (ordonnée à l'origine)</strong></td><td>19,97</td><td>8,16</td><td>[1,17, 38,78]</td><td>--</td><td>2,449</td><td>0,040</td></tr><tr><td><strong>X (prédicteur)</strong></td><td>0,60</td><td>0,11</td><td>[0,36, 0,85]</td><td>0,896</td><td>5,704</td><td>&lt; 0,001</td></tr></tbody></table></div>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Prédicteur</th><th>B</th><th>ES</th><th>IC à 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody><tr><td><strong>Constante (ordonnée à l'origine)</strong></td><td>19,97</td><td>8,16</td><td>[1,17, 38,78]</td><td>--</td><td>2,449</td><td>0,040</td></tr><tr><td><strong>X (prédicteur)</strong></td><td>0,60</td><td>0,11</td><td>[0,36, 0,85]</td><td>0,896</td><td>5,704</td><td>&lt; 0,001</td></tr></tbody></table></div>
     <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Note.</em> R² = 0,803, R² ajusté = 0,778, F(1, 8) = 32,53, p &lt; 0,001, erreur standard de l'estimation = 1,51. Même résultat que scipy.stats.linregress.</p>
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
-      <details><summary>Quelle différence entre R² et R² ajusté dans un mémoire ?</summary><div class="faq-a">R² indique la part de variance de Y expliquée par X dans votre échantillon (p. ex. 0,803 = 80,3 %). Le R² ajusté pénalise selon l'effectif ; c'est l'indicateur à privilégier en APA 7 quand n est petit.</div></details>
-      <details><summary>Comment interpréter la statistique de Durbin-Watson ?</summary><div class="faq-a">Elle évalue l'indépendance des résidus (absence d'autocorrélation). Une valeur proche de 2,00 (en pratique entre 1,50 et 2,50) va dans le sens de l'indépendance.</div></details>
-      <details><summary>Quelle différence entre B (non standardisé) et β (standardisé) ?</summary><div class="faq-a">B indique de combien Y change, dans son unité d'origine, quand X augmente de 1 unité. Le bêta (β) est exprimé en écarts-types et permet de comparer la force prédictive entre des échelles différentes.</div></details>
-      <details><summary>Si X et Y sont seulement liées, sans direction causale, que faut-il utiliser ?</summary><div class="faq-a">Si vous voulez uniquement mesurer l'association entre les deux variables, sans prédire l'une à partir de l'autre, utilisez notre calculateur de corrélation de Spearman et de Pearson.</div></details>
+      <details><summary>Quelle différence entre R² et R² ajusté dans un mémoire ?</summary><div class="faq-a">R² indique la part de variance de Y expliquée par X dans votre échantillon (p. ex. 0,803 = 80,3 %). Le R² ajusté pénalise selon l'effectif ; c'est l'indicateur à privilégier en APA 7 quand n est petit.</div></details>
+      <details><summary>Comment interpréter la statistique de Durbin-Watson ?</summary><div class="faq-a">Elle évalue l'indépendance des résidus (absence d'autocorrélation). Une valeur proche de 2,00 (en pratique entre 1,50 et 2,50) va dans le sens de l'indépendance.</div></details>
+      <details><summary>Quelle différence entre B (non standardisé) et β (standardisé) ?</summary><div class="faq-a">B indique de combien Y change, dans son unité d'origine, quand X augmente de 1 unité. Le bêta (β) est exprimé en écarts-types et permet de comparer la force prédictive entre des échelles différentes.</div></details>
+      <details><summary>Si X et Y sont seulement liées, sans direction causale, que faut-il utiliser ?</summary><div class="faq-a">Si vous voulez uniquement mesurer l'association entre les deux variables, sans prédire l'une à partir de l'autre, utilisez notre calculateur de corrélation de Spearman et de Pearson.</div></details>
     </div>
 
     <h3>Outils associés pour votre mémoire</h3>
@@ -233,7 +233,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-regression-lineaire-simple.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Régression linéaire simple de Charge_Mentale comme prédicteur de Epuisement (n = 10). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 
     <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -241,7 +241,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 </main>
 
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">

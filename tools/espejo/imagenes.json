@@ -97,11 +97,25 @@
   "src": "/en/tools/img/example-psychometric-network-analysis.webp",
   "w": 1200
  },
+ "/en/tools/reliable-change-index-rci/": {
+  "alt": "Example APA 7 table: Reliable clinical change (RCI) between T1 and T2 (PHQ-9 (Depression))",
+  "cap": "Reliable clinical change (RCI) between T1 and T2 (PHQ-9 (Depression)). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 834,
+  "src": "/en/tools/img/apa7-table-example-reliable-change-index-rci.webp",
+  "w": 1200
+ },
  "/en/tools/roc-curve-delong/": {
   "alt": "Example: ROC curve with AUC and DeLong comparison",
   "cap": "ROC curve with AUC and DeLong comparison. Actual output from this tool with its sample data. Yours downloads in this same format.",
   "h": 938,
   "src": "/en/tools/img/example-roc-curve-delong.webp",
+  "w": 1200
+ },
+ "/en/tools/sample-size-calculator/": {
+  "alt": "Example APA 7 table: Parameters and sample size calculation (Cochran's formula)",
+  "cap": "Parameters and sample size calculation (Cochran's formula). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 729,
+  "src": "/en/tools/img/apa7-table-example-sample-size-calculator.webp",
   "w": 1200
  },
  "/en/tools/shapiro-wilk-normality-test/": {
@@ -160,6 +174,13 @@
   "src": "/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp",
   "w": 1200
  },
+ "/fr/outils/calculateur-taille-echantillon/": {
+  "alt": "Exemple de tableau APA 7 : Paramètres et calcul de la taille d'échantillon (formule de Cochran)",
+  "cap": "Paramètres et calcul de la taille d'échantillon (formule de Cochran). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 729,
+  "src": "/fr/outils/img/exemple-tableau-apa7-calculateur-taille-echantillon.webp",
+  "w": 1200
+ },
  "/fr/outils/correlation-spearman-pearson-apa7/": {
   "alt": "Exemple de tableau APA 7 : Corrélation de Spearman et de Pearson entre Burnout_CBI et Anxiete_GAD7 (n = 16)",
   "cap": "Corrélation de Spearman et de Pearson entre Burnout_CBI et Anxiete_GAD7 (n = 16). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
@@ -186,6 +207,13 @@
   "cap": "Graphique de Bland-Altman avec biais et limites d’agrément. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 880,
   "src": "/fr/outils/img/exemple-graphique-bland-altman.webp",
+  "w": 1200
+ },
+ "/fr/outils/indice-changement-fiable-rci/": {
+  "alt": "Exemple de tableau APA 7 : Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression))",
+  "cap": "Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression)). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 834,
+  "src": "/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp",
   "w": 1200
  },
  "/fr/outils/iramuteq-en-ligne-reinert/": {
@@ -298,6 +326,13 @@
   "cap": "Gráfico científico que compara grupos, con pruebas estadísticas. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 925,
   "src": "/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp",
+  "w": 1200
+ },
+ "/herramientas/calculadora-rci-cambio-clinico/": {
+  "alt": "Tabla APA 7 de ejemplo: Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión))",
+  "cap": "Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión)). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 834,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp",
   "w": 1200
  },
  "/herramientas/chi-cuadrado-apa7/": {
@@ -426,6 +461,13 @@
   "src": "/herramientas/img/ejemplo-tabla-apa7-tamano-efecto-d-cohen.webp",
   "w": 1200
  },
+ "/herramientas/tamano-muestral-tesis/": {
+  "alt": "Tabla APA 7 de ejemplo: Parámetros y cálculo del tamaño muestral (fórmula de Cochran)",
+  "cap": "Parámetros y cálculo del tamaño muestral (fórmula de Cochran). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 729,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-tamano-muestral-tesis.webp",
+  "w": 1200
+ },
  "/herramientas/u-de-mann-whitney-apa7/": {
   "alt": "Tabla APA 7 de ejemplo: Comparación de Turno_Diurno (n = 10) y Turno_Nocturno (n = 12) mediante U de Mann-Whitney",
   "cap": "Comparación de Turno_Diurno (n = 10) y Turno_Nocturno (n = 12) mediante U de Mann-Whitney. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -489,6 +531,13 @@
   "src": "/pt/ferramentas/img/exemplo-grafico-bland-altman.webp",
   "w": 1200
  },
+ "/pt/ferramentas/indice-mudanca-confiavel-rci/": {
+  "alt": "Exemplo de tabela APA 7: Avaliação de mudança clínica confiável (RCI) entre T1 e T2 (PHQ-9 (Depressão))",
+  "cap": "Avaliação de mudança clínica confiável (RCI) entre T1 e T2 (PHQ-9 (Depressão)). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 834,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-indice-mudanca-confiavel-rci.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/iramuteq-online-reinert/": {
   "alt": "Exemplo: Dendrograma de classes de palavras com o método Reinert",
   "cap": "Dendrograma de classes de palavras com o método Reinert. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -536,6 +585,13 @@
   "cap": "Regressão linear simples de Carga_Mental como preditor de Exaustao (n = 10). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
   "h": 675,
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-regressao-linear-simples.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/tamanho-amostral-tcc/": {
+  "alt": "Exemplo de tabela APA 7: Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran)",
+  "cap": "Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 758,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp",
   "w": 1200
  },
  "/pt/ferramentas/tamanho-efeito-d-cohen/": {

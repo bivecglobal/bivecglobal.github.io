@@ -394,7 +394,7 @@
     var rows = [
       ["Pearson's chi-square (χ²)", S.fmt(res.chi2, 3), String(res.df), S.fmtP(res.p)],
       ["Cramér's V (effect size)", S.fmt(res.cramerV, 3), "--", res.cramerV >= 0.30 ? "Medium/large effect" : (res.cramerV >= 0.10 ? "Small effect" : "Trivial")],
-      ["Cells with expected < 5 (Cochran)", res.lowExp + " / " + (res.R * res.C) + " (" + S.fmt(res.lowPct, 1) + " %)", "--", res.lowPct <= 20 ? "Met (≤ 20%)" : "Use Fisher / merge categories"]
+      ["Cells with expected < 5 (Cochran)", res.lowExp + " / " + (res.R * res.C) + " (" + S.fmt(res.lowPct, 1) + "%)", "--", res.lowPct <= 20 ? "Met (≤ 20%)" : "Use Fisher / merge categories"]
     ];
     if (Number.isFinite(res.pFisher)) rows.splice(1, 0, ["Fisher's exact test (2×2)", "Exact, two-tailed", "--", S.fmtP(res.pFisher)]);
     document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");

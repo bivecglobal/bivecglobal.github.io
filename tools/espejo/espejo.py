@@ -121,6 +121,9 @@ def pon(t, tr, c, l=''):
     x = re.sub(r'&(?!#?\w+;)', '&amp;', x)
     if c == 'txt': return re.sub(r'<(?![a-zA-Z/!])', '&lt;', x)
     return html.unescape(x).replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;').replace('\t', '&#9;').replace('\n', '&#10;')
+def fija_fr(x):
+    """Francés: espacio que no se corta antes de : ; ? ! % » y después de «."""
+    return ''.join(p if p[:1] == '<' else re.sub(r'« ', '«\u00a0', re.sub(r'(?<=\S) (?=[:;?!%»](?:\W|$))', '\u00a0', p)) for p in re.split(r'(<[^>]+>)', x))
 class Lengua:
     def __init__(s, l): s.l, s.d, s.falta = l, js(f'textos/{l}.json'), {}
     def __call__(s, t, c):
@@ -128,7 +131,8 @@ class Lengua:
         k = clave(t); tr = s.d.get(t) if t != k and t in s.d else s.d.get(k)
         if tr is None and k in PROPIOS: return t
         if tr is None: s.falta.setdefault(k, c); return t
-        return pon(t, tr, c, s.l)
+        x = pon(t, tr, c, s.l)
+        return fija_fr(x) if s.l == 'fr' and c == 'txt' else x
 # ---------- direcciones ----------
 RUTAS = js('rutas.json')
 def ruta(u, l):
@@ -154,7 +158,10 @@ def numeros(s, l):
     s = re.sub(r'(["\'])((?:&lt;|<|p)? ?)0,(\d+)\1', r'\1\2.\3\1', s)
     s = s.replace('"< .001" : "= " + S.fmt(', '"< .001" : "= " + S.fmtP0(')
     return re.sub(r'((?:[ηωε]²(?:_H)?|R²|r_rb|\bp(?:_\w+)?|\br) = " \+ S\.fmt)\(', r'\1P0(', s)
-def codigo_pagina(s, l): return numeros(s, l)
+LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
+def codigo_pagina(s, l):
+    if l != 'fr': s = re.sub(r'(["\']) %(?= ?["\'(,;)])', r'\1%', s)
+    return numeros(re.sub(r'(toLocale\w*String\(["\'])es(?:-\w+)?(["\'])', lambda m: m.group(1) + LOC[l] + m.group(2), s), l)
 # ---------- imagen de ejemplo y preguntas propias de cada idioma ----------
 IMG = js('imagenes.json'); LOCAL = js('local.json')
 TIT = {'es': 'Así se ve el resultado', 'en': 'What the result looks like', 'pt': 'Como fica o resultado', 'fr': 'À quoi ressemble le résultat'}
@@ -217,7 +224,7 @@ def arma(es, l, L):
     head = re.sub(r'<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', head)
     main = recorre(main, L)
     main = re.sub(r'href="\.\./([^"]*)"', r'href="/herramientas/\1"', main)
-    scr = fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
+    medio = ''.join(re.findall(r'<script\b[\s\S]*?</script>\n?', fin[:fin.index('<footer')])) if '<footer' in fin else ''; scr = medio + fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
     if 'bivec-i18n-pages.css' not in head: pass
     o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
     o = codigo_pagina(compartidos(o, l), l)

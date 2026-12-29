@@ -173,10 +173,10 @@
     <a href="/fr/">Accueil</a> <span>/</span> <a href="/fr/outils/">Calculateurs</a> <span>/</span> <span>Kappa de Cohen et de Fleiss</span>
   </nav>
   <div class="eyebrow">Accord inter-juges · 2 ou 3+ juges · Word APA 7</div>
-  <h1>Calculateur d'accord : kappa de Cohen (2 juges) et de Fleiss (3+)</h1>
-  <p class="bvc-simple">Deux personnes ou plus notent-elles pareil ? Mesurez leur accord réel.</p>
+  <h1>Calculateur d'accord : kappa de Cohen (2 juges) et de Fleiss (3+)</h1>
+  <p class="bvc-simple">Deux personnes ou plus notent-elles pareil ? Mesurez leur accord réel.</p>
   <p class="lead">Mesurez l'accord réel entre évaluateurs (sans les coïncidences dues au hasard) en collant vos données depuis Excel, avec l'interprétation de Landis et Koch et un téléchargement Word APA 7.</p>
-  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Dans une revue systématique PRISMA (2 ou 3 relecteurs qui décident d'inclure ou d'exclure des articles), pour l'accord d'un diagnostic clinique ou quand plusieurs juges notent une grille.</div></div>
+  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Dans une revue systématique PRISMA (2 ou 3 relecteurs qui décident d'inclure ou d'exclure des articles), pour l'accord d'un diagnostic clinique ou quand plusieurs juges notent une grille.</div></div>
 
   
   <div class="grid-2">
@@ -195,7 +195,7 @@
       </div>
     </section>
     <section class="card" aria-label="Résultats du kappa APA 7">
-      <h2>2. Accord, IC à 95 % et tableau Word (APA 7)</h2>
+      <h2>2. Accord, IC à 95 % et tableau Word (APA 7)</h2>
       <div id="emptyReady" class="empty-ready">
         <strong>Votre coefficient kappa s'affichera ici aussitôt</strong>
         <p>Collez les classements de 2 juges (Cohen simple et pondéré) ou de 3 juges ou plus (Fleiss, détaillé par catégorie) et téléchargez votre tableau APA 7.</p>
@@ -217,7 +217,7 @@
           <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copier le tableau</button>
           <span id="stMsg" class="st-msg" role="status"></span>
         </div>
-        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
+        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
       </div>
     </section>
   </div>
@@ -228,18 +228,18 @@
 
     
     
-    <p>Le pourcentage brut d'accord est trompeur : deux juges peuvent coïncider par pur hasard. Le <strong>coefficient kappa (κ)</strong> corrige l'accord observé en retirant l'accord attendu par hasard.</p>
+    <p>Le pourcentage brut d'accord est trompeur : deux juges peuvent coïncider par pur hasard. Le <strong>coefficient kappa (κ)</strong> corrige l'accord observé en retirant l'accord attendu par hasard.</p>
     <details class="tech-det"><summary>Voir les formules de Cohen (1960), de Fleiss (1971) et l'échelle de Landis et Koch (1977)</summary>
       <div class="formula-box">κ = (Pₒ - Pₑ) / (1 - Pₑ) · Erreur standard asymptotique de Fleiss, Cohen et Everitt (1969) / Fleiss, Nee et Landis (1979)</div>
-      <p><strong>Pondéré (linéaire ou quadratique) :</strong> quand 2 juges notent sur 3 niveaux ordonnés ou plus (p. ex. Léger / Modéré / Sévère), le kappa pondéré pénalise davantage un désaccord Léger-Sévère qu'un désaccord Léger-Modéré.</p>
+      <p><strong>Pondéré (linéaire ou quadratique) :</strong> quand 2 juges notent sur 3 niveaux ordonnés ou plus (p. ex. Léger / Modéré / Sévère), le kappa pondéré pénalise davantage un désaccord Léger-Sévère qu'un désaccord Léger-Modéré.</p>
     </details>
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
-      <details><summary>Quelle valeur de kappa attend-on dans une revue systématique PRISMA ?</summary><div class="faq-a">PRISMA ne fixe pas de minimum. En pratique, on vise souvent κ ≥ 0,61 (accord fort selon Landis et Koch) ou, idéalement, κ ≥ 0,80 (presque parfait) avant le tri indépendant.</div></details>
-      <details><summary>Puis-je coller des catégories écrites en mots depuis Excel ?</summary><div class="faq-a">Oui. Avec 2 juges (2 colonnes : juge 1 et juge 2) comme avec Fleiss (3 colonnes ou plus : juge 1, juge 2, juge 3...), les mots et les nombres sont lus automatiquement.</div></details>
-      <details><summary>Quand utiliser le kappa de Fleiss plutôt que celui de Cohen ?</summary><div class="faq-a">Le kappa de Cohen ne sert que pour exactement 2 évaluateurs. Si 3, 4 ou 5 évaluateurs classent les mêmes cas, utilisez le kappa de Fleiss.</div></details>
-      <details><summary>Quelle différence entre le kappa et le V d'Aiken / Lawshe ?</summary><div class="faq-a">Le kappa mesure si plusieurs évaluateurs classent les cas dans la même catégorie (accord) ; le V d'Aiken et Lawshe indiquent si des experts approuvent la validité de contenu des questions d'un test.</div></details>
+      <details><summary>Quelle valeur de kappa attend-on dans une revue systématique PRISMA ?</summary><div class="faq-a">PRISMA ne fixe pas de minimum. En pratique, on vise souvent κ ≥ 0,61 (accord fort selon Landis et Koch) ou, idéalement, κ ≥ 0,80 (presque parfait) avant le tri indépendant.</div></details>
+      <details><summary>Puis-je coller des catégories écrites en mots depuis Excel ?</summary><div class="faq-a">Oui. Avec 2 juges (2 colonnes : juge 1 et juge 2) comme avec Fleiss (3 colonnes ou plus : juge 1, juge 2, juge 3...), les mots et les nombres sont lus automatiquement.</div></details>
+      <details><summary>Quand utiliser le kappa de Fleiss plutôt que celui de Cohen ?</summary><div class="faq-a">Le kappa de Cohen ne sert que pour exactement 2 évaluateurs. Si 3, 4 ou 5 évaluateurs classent les mêmes cas, utilisez le kappa de Fleiss.</div></details>
+      <details><summary>Quelle différence entre le kappa et le V d'Aiken / Lawshe ?</summary><div class="faq-a">Le kappa mesure si plusieurs évaluateurs classent les cas dans la même catégorie (accord) ; le V d'Aiken et Lawshe indiquent si des experts approuvent la validité de contenu des questions d'un test.</div></details>
     </div>
 
     <h3>Outils et tests associés</h3>
@@ -254,7 +254,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-kappa-cohen-fleiss.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Accord inter-juges par le kappa de Cohen (N = 67, 3 catégories)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Accord inter-juges par le kappa de Cohen (N = 67, 3 catégories). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -262,7 +262,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 </main>
 
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">

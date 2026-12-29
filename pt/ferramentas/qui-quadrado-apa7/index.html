@@ -393,7 +393,7 @@
     var rows = [
       ["Qui-quadrado de Pearson (χ²)", S.fmt(res.chi2, 3), String(res.df), S.fmtP(res.p)],
       ["V de Cramér (tamanho do efeito)", S.fmt(res.cramerV, 3), "--", res.cramerV >= 0.30 ? "Efeito médio/grande" : (res.cramerV >= 0.10 ? "Efeito pequeno" : "Trivial")],
-      ["Células com esperado < 5 (Cochran)", res.lowExp + " / " + (res.R * res.C) + " (" + S.fmt(res.lowPct, 1) + " %)", "--", res.lowPct <= 20 ? "Cumpre (≤ 20%)" : "Usar Fisher / agrupar"]
+      ["Células com esperado < 5 (Cochran)", res.lowExp + " / " + (res.R * res.C) + " (" + S.fmt(res.lowPct, 1) + "%)", "--", res.lowPct <= 20 ? "Cumpre (≤ 20%)" : "Usar Fisher / agrupar"]
     ];
     if (Number.isFinite(res.pFisher)) rows.splice(1, 0, ["Teste exato de Fisher (2×2)", "Exato bilateral", "--", S.fmtP(res.pFisher)]);
     document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");

@@ -1,38 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-es="/herramientas/calculadora-rci-cambio-clinico/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reliable Change Index (RCI) Calculator — Jacobson &amp; Truax (APA 7) | BIVEC</title>
-  <meta name="description" content="Compute Jacobson &amp; Truax (1991) RCI, SE_diff, and clinical recovery status locally in your browser with APA 7 Word export." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reliable Change Index Calculator (Jacobson-Truax) | BIVEC</title>
+  <meta name="description" content="Free Reliable Change Index (Jacobson &amp; Truax RCI) and clinically significant change calculator, T1→T2, for the PHQ-9, GAD-7 or any psychological test." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/reliable-change-index-rci/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/reliable-change-index-rci/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/indice-changement-fiable-rci/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Reliable Change Index (RCI) Calculator — Jacobson &amp; Truax (APA 7) | BIVEC" />
-  <meta property="og:description" content="Compute Jacobson &amp; Truax (1991) RCI, SE_diff, and clinical recovery status locally in your browser with APA 7 Word export." />
-  <meta property="og:url" content="https://somosbivec.com/en/tools/reliable-change-index-rci/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Reliable Change Index (RCI) Calculator","url":"https://somosbivec.com/en/tools/reliable-change-index-rci/","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Open Lab","item":"https://somosbivec.com/en/"},{"@type":"ListItem","position":2,"name":"APA 7 Calculators","item":"https://somosbivec.com/en/tools/"},{"@type":"ListItem","position":3,"name":"Reliable Change Index (RCI) Calculator","item":"https://somosbivec.com/en/tools/reliable-change-index-rci/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="RCI Calculator: Reliable Change Index and Clinically Significant Change" />
+  <meta property="og:description" content="Check whether the improvement or worsening between two sessions (T1 vs. T2) is larger than measurement error, following Jacobson &amp; Truax (1991). PHQ-9 and GAD-7 values already loaded." />
+  <meta property="og:url" content="https://somosbivec.com/en/tools/reliable-change-index-rci/" />
+  <meta property="og:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-reliable-change-index-rci.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Reliable Change Index (RCI) Calculator: BIVEC Open Lab", "url": "https://somosbivec.com/en/tools/reliable-change-index-rci/", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-16", "dateModified": "2026-12-18", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12-19.", "Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale (PHQ-ADS): Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716-727."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Reliable Change Index (RCI)", "item": "https://somosbivec.com/en/tools/reliable-change-index-rci/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between RCI, MCID and a 50% response?", "acceptedAnswer": {"@type": "Answer", "text": "The RCI measures psychometric precision (that the change is not measurement noise). The MCID ( Minimal Clinically Important Difference , for example 5 points on the PHQ-9 or 4 on the GAD-7) reflects the smallest change the patient feels as useful. Clinical response is usually defined in trials as a reduction of ≥ 50% from T1. Reporting RCI + clinical cut-off is the most rigorous standard."}}, {"@type": "Question", "name": "Which reliability (r) should I enter for another scale such as the BDI-II, BAI or CORE-OM?", "acceptedAnswer": {"@type": "Answer", "text": "The best choice is the test-retest reliability reported for a population like yours; when there is none or the interval is long, Jacobson and Truax and the routine outcome monitoring literature accept Cronbach's alpha (α) or McDonald's omega (ω) together with the SD of the normative or baseline sample."}}, {"@type": "Question", "name": "How often should the PHQ-9 and GAD-7 be repeated?", "acceptedAnswer": {"@type": "Answer", "text": "Both ask about how often symptoms occurred over the last 2 weeks , so the best clinical follow-up interval is every 2 to 4 weeks (or at the start, middle and end of therapy)."}}, {"@type": "Question", "name": "Is my patients' data stored on this page?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculations and the chart are made locally in your browser, and no score or patient name is sent over the internet."}}, {"@type": "Question", "name": "How much does a PHQ-9 or GAD-7 score have to drop to count as reliable improvement?", "acceptedAnswer": {"@type": "Answer", "text": "NHS Talking Therapies uses 6 points on the PHQ-9 and 4 on the GAD-7. This page works it out from the SD and reliability you enter, and with the preloaded values it gives about 5.6 and 4.6 points. State which rule you followed."}}, {"@type": "Question", "name": "What is the difference between reliable change and clinically significant change?", "acceptedAnswer": {"@type": "Answer", "text": "Reliable change means the difference is larger than the test's error. Clinically significant change also needs the score to move from the clinical range to the usual range. A person can improve reliably and still need treatment."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root {
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --warn:#92400E; --warn-soft:#FFFBEB; --err:#991B1B; --err-soft:#FEF2F2;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:980px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.05fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.85rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.75rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem; }
+    .pill { height:35px; padding:0 0.78rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; }
+    .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .field { margin-bottom:0.85rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.28rem; }
+    .field input, .field select { width:100%; height:41px; padding:0 0.75rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:15px; color:var(--ink); background:#fff; }
+    .verdict { border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem; border:1px solid var(--line); background:var(--subtle); }
+    .verdict.ok { background:var(--ok-soft); border-color:rgba(15,118,110,0.28); color:#065F46; }
+    .verdict.warn { background:var(--warn-soft); border-color:#FDE68A; color:#92400E; }
+    .verdict.err { background:var(--err-soft); border-color:#FECACA; color:#991B1B; }
+    .verdict-title { font-size:1.15rem; font-weight:700; margin:0 0 0.2rem; }
+    .kpi-row { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.6rem; margin-bottom:1rem; }
+    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:0.7rem 0.8rem; }
+    .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
+    .kpi strong { display:block; font-size:1.22rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .chart-box { background:#fff; border:1px solid var(--line); border-radius:11px; padding:0.75rem; margin-bottom:0.95rem; text-align:center; }
+    .note-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1rem; font-size:0.83rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:0.5rem 1rem; line-height:1.3; text-align:center; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--brand-soft); border:1px solid #D6E2F0; font-size:0.84rem; color:#1E293B; }
+    .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
+    .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:500px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
+  
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box strong{color:#142B47;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
+    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+  </style>
+  <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261229v381" defer></script>
+  <meta property="og:locale" content="en_US" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-reliable-change-index-rci.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/en/bivec-accion.js?v=20261229v381" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/reliable-change-index-rci/#webpage", "url": "https://somosbivec.com/en/tools/reliable-change-index-rci/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-reliable-change-index-rci.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-reliable-change-index-rci.webp", "width": 1200, "height": 834, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Reliable clinical change (RCI) between T1 and T2 (PHQ-9 (Depression))", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -55,7 +153,7 @@
       <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
       <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
       <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/calculadora-rci-cambio-clinico/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool or calculator — Ctrl K" title="Search tool or calculator — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -67,35 +165,371 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Datasets</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="bvc-crumb" aria-label="Breadcrumb"><a href="/en/tools/">← Free tools</a><span aria-hidden="true">/</span><span aria-current="page">Change between sessions (RCI)</span></nav>
+  <h1>Clinical change calculator for two sessions (RCI)</h1>
+  <p class="bvc-simple">Did your patient really improve, or was it chance? Compare two scores.</p>
+  <p class="lead" style="margin:0 0 1.25rem;">Compare the score before and after to see at once whether your patient really improved or whether the change is within the test's normal margin.</p>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/en/">BIVEC Open Lab</a><span>›</span><a href="/en/tools/">APA 7 Calculators</a><span>›</span><span>Reliable Change Index (RCI) Calculator</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">APA 7 Calculator · 100% Browser-Local · Word .docx</span>
-      <h1>Reliable Change Index (RCI) Calculator</h1>
-      <p class="lead">Compute Jacobson &amp; Truax (1991) RCI, SE_diff, and clinical recovery status locally in your browser with APA 7 Word export.</p>
-      <div class="bpt-badges"><span>100% local (0 bytes uploaded)</span><span>Exact R / Python parity</span><span>APA 7 Word (.docx) table</span><span>Free · No account</span></div>
+  <div class="grid-2">
+    <section class="card" aria-label="RCI parameters">
+      <h2>1. Choose the test and type both scores</h2>
+      <div class="preset-row" id="presetPills">
+        <button type="button" class="pill active" onclick="applyPreset('phq9', this)">PHQ-9 (Depression)</button>
+        <button type="button" class="pill" onclick="applyPreset('gad7', this)">GAD-7 (Anxiety)</button>
+        <button type="button" class="pill" onclick="applyPreset('phqads', this)">PHQ-ADS (Combined)</button>
+        <button type="button" class="pill" onclick="applyPreset('cbi_pb', this)">CBI-19 Personal Burnout</button>
+        <button type="button" class="pill" onclick="applyPreset('cbi_wb', this)">CBI-19 Work Burnout</button>
+        <button type="button" class="pill" onclick="applyPreset('custom', this)">Other test</button>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="inT1">Score, 1st session (Before)</label>
+          <input id="inT1" type="number" step="0.1" value="16" oninput="calcRci()" />
+        </div>
+        <div class="field">
+          <label for="inT2">Score, 2nd session (After)</label>
+          <input id="inT2" type="number" step="0.1" value="8" oninput="calcRci()" />
+        </div>
+      </div>
+
+      <details id="rciAdvDetails" class="adv-opt">
+        <summary>Technical settings for the test (SD, reliability and cut-off)</summary>
+        <div class="row-2">
+          <div class="field">
+            <label for="inSd">Standard deviation (SD)</label>
+            <input id="inSd" type="number" step="0.01" min="0.1" value="5.40" oninput="calcRci()" />
+          </div>
+          <div class="field">
+            <label for="inRel">Reliability (0 to 0.99)</label>
+            <input id="inRel" type="number" step="0.01" min="0.05" max="0.99" value="0.86" oninput="calcRci()" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="inCut">Clinical cut-off score</label>
+            <input id="inCut" type="number" step="0.1" value="10" oninput="calcRci()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="inDir">What does improving mean?</label>
+            <select id="inDir" onchange="calcRci()">
+              <option value="lower" selected>The score goes down (symptoms)</option>
+              <option value="higher">The score goes up (well-being)</option>
+            </select>
+          </div>
+        </div>
+      </details>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">More APA 7 calculators</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/en/tools/cronbach-alpha-mcdonald-omega/"><h3>Cronbach's Alpha &amp; McDonald's Omega Calculator</h3><p>Free browser-local Cronbach's alpha and McDonald's omega calculator with item-if-deleted stats and 1-click APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/aikens-v-content-validity/"><h3>Aiken's V Content Validity Calculator</h3><p>Compute Aiken's V with Penfield &amp; Giacobbi 95% confidence intervals from expert panel ratings locally in your browser and export an APA 7 Word table.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/shapiro-wilk-normality-test/"><h3>Shapiro-Wilk Normality Test Calculator</h3><p>Exact Royston Shapiro-Wilk W and p-value calculator with skewness, kurtosis, parametric test guidance, and APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/sample-size-calculator/"><h3>Sample Size Calculator (Cochran + Attrition)</h3><p>Calculate minimum sample size for finite or infinite populations with dropout buffer and export an APA 7 Word methodology table.</p><span class="bpt-go">→</span></a>
+
+    <section class="card" aria-label="Reliable change result">
+      <h2>2. Result and note ready to copy or for Word</h2>
+      <div id="verdictBox" class="verdict ok">
+        <div id="verdictTitle" class="verdict-title">Clinical recovery (preloaded PHQ-9 example)</div>
+        <div id="verdictDesc" style="font-size:0.84rem;">The score fell by 8.0 points (from 16 to 8), more than the minimum reliable change (± 5.60 pts), and dropped below the clinical cut-off (&lt; 10).</div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><span>Point difference</span><strong id="kDiff">-8.0 pts</strong></div>
+        <div class="kpi"><span>RCI</span><strong id="kRci">-2,80</strong></div>
+        <div class="kpi"><span>Minimum real change</span><strong id="kThresh">± 5.60 pts</strong></div>
+      </div>
+
+      <div class="chart-box" id="chartBox"></div>
+
+      <div id="noteOut" class="note-box">Worked PHQ-9 example (SD = 5.40; α = 0.86): SE_M = 2.02; S_diff = 2.86; RCI = (8 − 16) / 2.86 = −2.80 (|RCI| ≥ 1.96, p &lt; .05). Jacobson and Truax (1991) category: Clinical recovery (crosses the cut-off &lt; 10).</div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="exportRciDocx()">Download as Word (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyRciNote(this)">Copy clinical note</button>
+        <span id="rciMsg" style="font-size:0.8rem;color:var(--ok);font-weight:600;" role="status"></span>
+      </div>
+
+      <div class="bridge">
+        <strong>Following a patient over several sessions?</strong> Always compare with the first session, use the same test and the same version, and keep the Word note from each comparison. That way you can show <strong>when the change became larger than measurement error</strong>.
+      </div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Clinical guide: how to calculate the Reliable Change Index (RCI) and clinically significant change</h2></summary>
+    <div class="bvc-info-body">
+
+    
+    <p>The <strong>Reliable Change Index (RCI)</strong>, proposed by <strong>Jacobson and Truax (1991)</strong>, lets you check in psychotherapy, controlled trials and clinical theses whether the difference between pretest (T1) and posttest (T2) is larger than the test's measurement error (|RCI| ≥ 1.96) and reaches a <strong>clinically significant change</strong> by crossing the normative cut-off.</p>
+
+    <div class="formula-box">SE_M = SD · √(1 − r) | S_diff = √(2 · SE_M²) | RCI = (T2 − T1) / S_diff</div>
+
+    <p>When <strong>|RCI| ≥ 1.96</strong> (<em>p &lt; .05</em>, two-tailed), the difference is larger than the instrument's margin of error with 95% confidence. Multiplying <code>1.96 × S_diff</code> gives the <strong>minimum change in raw points</strong>.</p>
+
+    <h3>The 4 clinical categories of Jacobson and Truax (1991)</h3>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table">
+      <table class="guide-tbl">
+        <caption>Categories of clinically significant change according to Jacobson and Truax (1991)</caption>
+        <thead><tr><th scope="col">Category</th><th scope="col">Statistical criterion (RCI)</th><th scope="col">Clinical criterion (Cut-off)</th><th scope="col">Meaning for clinical notes or a thesis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Clinical recovery</strong></td><td>Reliable improvement (|RCI| ≥ 1.96)</td><td>Drops below the clinical cut-off</td><td>Both criteria met: symptoms fell by more than measurement error and the patient is back in the normative/subclinical range.</td></tr>
+          <tr><td><strong>Reliable improvement</strong></td><td>Reliable improvement (|RCI| ≥ 1.96)</td><td>Stays above the clinical cut-off</td><td>Real, solid progress (for example, PHQ-9 from 22 to 14), although continuing active treatment is still advisable.</td></tr>
+          <tr><td><strong>No reliable change</strong></td><td>|RCI| &lt; 1,96</td><td>Either side</td><td>The variation is within the instrument's expected error; consider reviewing adherence, the therapeutic alliance or the treatment plan.</td></tr>
+          <tr><td><strong>Reliable deterioration</strong></td><td>Worsening (|RCI| ≥ 1.96)</td><td>Severity increases</td><td>Statistically significant worsening: a priority alert to reassess stressors, risk (Item 9) and referral.</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <h3>Preloaded reference values (PHQ-9, GAD-7 and PHQ-ADS)</h3>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table">
+      <table class="guide-tbl">
+        <caption>Preloaded normative values for RCI / MCID on the PHQ-9, GAD-7 and PHQ-ADS</caption>
+        <thead><tr><th scope="col">Scale</th><th scope="col">Range</th><th scope="col">SD / Reliability (r)</th><th scope="col">Approx. RCI threshold</th><th scope="col">Clinical MCID</th><th scope="col">Remission cut-off</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PHQ-9</strong> (Depression)</td><td>0–27</td><td>SD = 5.40 · α = 0.86</td><td>± 5.6 points</td><td>≥ 5 points (or ↓ 50%)</td><td>&lt; 10 (strict remission &lt; 5)</td></tr>
+          <tr><td><strong>GAD-7</strong> (Anxiety)</td><td>0–21</td><td>SD = 4.80 · α = 0.88</td><td>± 4.6 points</td><td>≥ 4 points</td><td>&lt; 8 (standard cut-off &lt; 10)</td></tr>
+          <tr><td><strong>PHQ-ADS</strong> (Combined)</td><td>0–48</td><td>SD = 9.20 · α = 0.91</td><td>± 7.6 points</td><td>≥ 3–4 points (Kroenke, 2016)</td><td>&lt; 10 (mild–moderate &lt; 20)</td></tr>
+          <tr><td><strong>CBI-19 PB</strong> (Personal Burnout)</td><td>0–100</td><td>SD = 18.60 · α = 0.908 (REGEMA)</td><td>± 15.6 pts <small style="color:var(--muted);">(±16.3 with α=0.90 Molinero)</small></td><td>≥ 5–10 points (Borritz, 2006)</td><td>&lt; 50 (moderate–high risk ≥ 50)</td></tr>
+          <tr><td><strong>CBI-19 WB</strong> (Work Burnout)</td><td>0–100</td><td>SD = 17.10 · α = 0.873 (REGEMA)</td><td>± 16.9 pts <small style="color:var(--muted);">(±19.5 with α=0.83 Molinero)</small></td><td>≥ 5–10 points (Borritz, 2006)</td><td>&lt; 50 (moderate–high risk ≥ 50)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Frequently asked questions about the RCI and therapy follow-up</h3>
+    <div class="faq-list">
+      <details>
+        <summary>What is the difference between RCI, MCID and a 50% response?</summary>
+        <div class="faq-a">The <strong>RCI</strong> measures psychometric precision (that the change is not measurement noise). The <strong>MCID</strong> (<em>Minimal Clinically Important Difference</em>, for example 5 points on the PHQ-9 or 4 on the GAD-7) reflects the smallest change the patient feels as useful. <strong>Clinical response</strong> is usually defined in trials as a reduction of ≥ 50% from T1. Reporting RCI + clinical cut-off is the most rigorous standard.</div>
+      </details>
+      <details>
+        <summary>Which reliability (r) should I enter for another scale such as the BDI-II, BAI or CORE-OM?</summary>
+        <div class="faq-a">The best choice is the <strong>test-retest reliability</strong> reported for a population like yours; when there is none or the interval is long, Jacobson and Truax and the routine outcome monitoring literature accept <strong>Cronbach's alpha (α)</strong> or <strong>McDonald's omega (ω)</strong> together with the SD of the normative or baseline sample.</div>
+      </details>
+      <details>
+        <summary>How often should the PHQ-9 and GAD-7 be repeated?</summary>
+        <div class="faq-a">Both ask about how often symptoms occurred over <strong>the last 2 weeks</strong>, so the best clinical follow-up interval is every <strong>2 to 4 weeks</strong> (or at the start, middle and end of therapy).</div>
+      </details>
+      <details>
+        <summary>Is my patients' data stored on this page?</summary>
+        <div class="faq-a">No. The calculations and the chart are made locally in your browser, and no score or patient name is sent over the internet.</div>
+      </details>
+    </div>
+
+    <h3>Related guides and scales</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/phq-gad/" hreflang="es"><strong>Reading the PHQ-9 and GAD-7 together (in Spanish)</strong><span>2×2 comorbidity matrix, PHQ-ADS scale and norms (N = 275,908).</span></a>
+      <a class="cross-card" href="/phq-9/" hreflang="es"><strong>PHQ-9 guide and norms (depression) (in Spanish)</strong><span>Cut-offs, Item 9 protocol and percentiles.</span></a>
+      <a class="cross-card" href="/gad-7/" hreflang="es"><strong>GAD-7 guide and norms (anxiety) (in Spanish)</strong><span>Scoring 0–21, PROMIS T equivalence and clinical change criteria.</span></a>
+      <a class="cross-card" href="/phq-gad/calificar-excel-spss-r/" hreflang="es"><strong>Report format and Excel/SPSS (in Spanish)</strong><span>How to write up T1→T2 results and score data in SPSS and R.</span></a>
+      <a class="cross-card" href="/test-phq-gad-es/" hreflang="es"><strong>Give the PHQ-9 and GAD-7 for free (in Spanish)</strong><span>Online questionnaire with an A4 PDF report in 2 minutes.</span></a>
+    </div>
+    </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">How much does a PHQ-9 or GAD-7 score have to drop to count as reliable improvement?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">NHS Talking Therapies uses 6 points on the PHQ-9 and 4 on the GAD-7. This page works it out from the SD and reliability you enter, and with the preloaded values it gives about 5.6 and 4.6 points. State which rule you followed.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">What is the difference between reliable change and clinically significant change?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Reliable change means the difference is larger than the test&#x27;s error. Clinically significant change also needs the score to move from the clinical range to the usual range. A person can improve reliably and still need treatment.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources: <a href="https://www.england.nhs.uk/wp-content/uploads/2018/06/nhs-talking-therapies-manual-v8.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">NHS Talking Therapies manual (v8)</a>; <a href="https://opus.lib.uts.edu.au/bitstream/10453/195941/2/Minimal%20detectable%20change%20of%20the%20Patient%20Health%20Questionnaire-9%2c%20Patient%20Health%20Questionnaire-8%2c%20and%20Patient%20Health%20Questionnaire-2%20individual%20patient%20data%20meta-analysis.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Minimal detectable change of the PHQ-9 (meta-analysis)</a>; <a href="https://resolve.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/reliable-change-and-the-reliable-change-index-still-useful-after-all-these-years/75AC9F09E738AC53924DA77AE4C66D7D" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Blampied (2022), Reliable change and the reliable change index</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-reliable-change-index-rci.webp" width="1200" height="834" loading="lazy" decoding="async" alt="Example APA 7 table: Reliable clinical change (RCI) between T1 and T2 (PHQ-9 (Depression))" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Reliable clinical change (RCI) between T1 and T2 (PHQ-9 (Depression)). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
+  <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
+    <a class="wb-next-link" href="/en/tools/">See all calculators</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Technical author: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Last reviewed: <time datetime="2026-12-25">Dec 25, 2026</time></span><span>Runs locally in your browser (no data uploaded) · Checked against R and SciPy</span></div>
+
+  <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Recommended next steps">
+    <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Recommended next tools in BIVEC</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
+      <a href="/en/tools/wilcoxon-signed-rank-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Wilcoxon test (Pre-Post) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Group Pre-Post change without normality, with biserial r</span></a>
+      <a href="/en/tools/student-t-test-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Paired Student's t →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Parametric Pre-Post test with Cohen's d_z and 95% CI</span></a>
+      <a href="/phq-gad/" hreflang="es" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">PHQ-9 and GAD-7 (+ clinical template in Word) (in Spanish) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Clinical norms and an adult clinical report template</span></a>
+    </div>
+  </section>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio &amp; Data</p><a href="/en/studio/">BIVEC Studio Hub</a><a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a href="/en/datasets/">Open Datasets</a><a href="/en/bivec-psy/">BIVEC-PSY AI Safety</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/">Português (Brasil)</a><a href="/fr/">Français</a><a href="/">Español (ES)</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/ferramentas/indice-mudanca-confiavel-rci/">Português (Brasil)</a><a href="/fr/outils/indice-changement-fiable-rci/">Français</a><a href="/herramientas/calculadora-rci-cambio-clinico/">Español (ES)</a></div>
       </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer>
 
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","rci","en");});</script>
+<script>
+var PRESETS = {
+  phq9:   { name: "PHQ-9 (Depression)", sd: 5.40, rel: 0.86, cut: 10, max: 27, dir: "lower", t1: 16, t2: 8 },
+  gad7:   { name: "GAD-7 (Anxiety)", sd: 4.80, rel: 0.88, cut: 8, max: 21, dir: "lower", t1: 14, t2: 6 },
+  phqads: { name: "PHQ-ADS (Depression + Anxiety)", sd: 9.20, rel: 0.91, cut: 10, max: 48, dir: "lower", t1: 24, t2: 9 },
+  cbi_pb: { name: "CBI-19 Personal Burnout (PB)", sd: 18.60, rel: 0.908, cut: 50, max: 100, dir: "lower", t1: 66.7, t2: 41.7 },
+  cbi_wb: { name: "CBI-19 Work Burnout (WB)", sd: 17.10, rel: 0.873, cut: 50, max: 100, dir: "lower", t1: 64.3, t2: 39.3 },
+  custom: { name: "Custom scale", sd: 10.0, rel: 0.85, cut: 50, max: 100, dir: "lower", t1: 62, t2: 46 }
+};
+var _activePreset = "phq9";
+function fmt(n, d) { return Number(n).toFixed(d == null ? 2 : d); }
+function applyPreset(key, btn) {
+  _activePreset = key;
+  document.querySelectorAll("#presetPills .pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+  var p = PRESETS[key];
+  document.getElementById("inSd").value = p.sd;
+  document.getElementById("inRel").value = p.rel;
+  document.getElementById("inCut").value = p.cut;
+  document.getElementById("inDir").value = p.dir;
+  document.getElementById("inT1").value = p.t1;
+  document.getElementById("inT2").value = p.t2;
+  var adv = document.getElementById("rciAdvDetails");
+  if (adv) adv.open = (key === "custom");
+  calcRci();
+}
+var _lastRciRes = null;
+function parseRciNum(v) {
+  var s = String(v == null ? "" : v).trim().replace(/\u00A0/g, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+  else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1) s = s.replace(",", ".");
+  return parseFloat(s);
+}
+function calcRci() {
+  var t1 = parseRciNum(document.getElementById("inT1").value);
+  var t2 = parseRciNum(document.getElementById("inT2").value);
+  var sd = parseRciNum(document.getElementById("inSd").value);
+  var rel = parseRciNum(document.getElementById("inRel").value);
+  var cut = parseRciNum(document.getElementById("inCut").value);
+  var dir = document.getElementById("inDir").value;
+  if (![t1, t2, sd, rel].every(Number.isFinite) || sd <= 0 || rel <= 0 || rel >= 1) {
+    _lastRciRes = null;
+    var vb0 = document.getElementById("verdictBox");
+    if (vb0) vb0.className = "verdict warn";
+    document.getElementById("verdictTitle").textContent = "Fill in the numbers";
+    document.getElementById("verdictDesc").textContent = "Enter T1, T2, an SD > 0 and a reliability between 0.01 and 0.99.";
+    document.getElementById("kDiff").textContent = "--";
+    document.getElementById("kRci").textContent = "--";
+    document.getElementById("kThresh").textContent = "--";
+    document.getElementById("noteOut").textContent = "";
+    return;
+  }
+
+  var sem = sd * Math.sqrt(1 - rel);
+  var sdiff = Math.sqrt(2 * sem * sem);
+  var diff = t2 - t1;
+  var rci = diff / sdiff;
+  var thresh = 1.96 * sdiff;
+  var improvedDir = dir === "lower" ? (diff < 0) : (diff > 0);
+  var reliable = Math.abs(rci) >= 1.96;
+  var crossedCut = Number.isFinite(cut) && (dir === "lower" ? (t1 >= cut && t2 < cut) : (t1 <= cut && t2 > cut));
+
+  var cls = "warn", title = "No reliable change (Stable)", desc = "The difference (" + fmt(diff, 1) + " pts) is within the measurement error (you need ±" + fmt(thresh, 1) + " pts for 95% confidence).";
+  if (reliable && improvedDir && crossedCut) {
+    cls = "ok";
+    title = "Clinically significant recovery";
+    desc = "Statistically reliable change (|RCI| ≥ 1.96) that moves the score " + (dir === "lower" ? "below" : "above") + " the clinical cut-off (" + fmt(cut, 1) + ").";
+  } else if (reliable && improvedDir) {
+    var alreadyFunc = Number.isFinite(cut) && (dir === "lower" ? (t1 < cut) : (t1 > cut));
+    cls = "ok";
+    title = "Statistically reliable improvement";
+    desc = !Number.isFinite(cut)
+      ? "The change is larger than the measurement error (|RCI| ≥ 1.96) and goes in the direction of improvement."
+      : (alreadyFunc
+          ? "The change is larger than the measurement error (|RCI| ≥ 1.96) and goes in the direction of improvement; the first score was already in the functional range (" + (dir === "lower" ? "< " : "> ") + fmt(cut, 1) + ")."
+          : "The change is larger than the measurement error (|RCI| ≥ 1.96) and goes in the direction of improvement, although it does not cross the clinical cut-off yet (" + fmt(cut, 1) + ").");
+  } else if (reliable && !improvedDir) {
+    cls = "err";
+    title = "Statistically reliable deterioration";
+    desc = "The worsening is larger than the measurement error (|RCI| ≥ 1.96). A priority clinical review is recommended.";
+  }
+
+  var vb = document.getElementById("verdictBox");
+  vb.className = "verdict " + cls;
+  document.getElementById("verdictTitle").textContent = title;
+  document.getElementById("verdictDesc").textContent = desc;
+  document.getElementById("kDiff").textContent = (diff > 0 ? "+" : "") + fmt(diff, 1);
+  document.getElementById("kRci").textContent = (rci > 0 ? "+" : "") + fmt(rci, 2);
+  document.getElementById("kThresh").textContent = "±" + fmt(thresh, 1) + " pts";
+
+  var maxV = Math.max(PRESETS[_activePreset].max || 27, t1, t2, Number.isFinite(cut) ? cut : 0, 1);
+  var yMap = function (v) { return 115 - (Math.max(0, v) / maxV) * 90; };
+  var y1 = yMap(t1), y2 = yMap(t2), yCut = Number.isFinite(cut) ? yMap(cut) : null;
+  var col = cls === "ok" ? "#0F766E" : (cls === "err" ? "#991B1B" : "#142B47");
+  document.getElementById("chartBox").innerHTML =
+    '<svg viewBox="0 0 360 135" style="width:100%;max-width:360px;height:auto;" role="img" aria-label="Chart of change from T1 to T2">'
+    + (yCut !== null ? '<line x1="40" y1="' + yCut.toFixed(1) + '" x2="325" y2="' + yCut.toFixed(1) + '" stroke="#94A3B8" stroke-dasharray="5 4" stroke-width="1.5"/><text x="325" y="' + (yCut - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748B">Corte (' + cut + ')</text>' : '')
+    + '<line x1="95" y1="' + y1.toFixed(1) + '" x2="265" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>'
+    + '<circle cx="95" cy="' + y1.toFixed(1) + '" r="6" fill="' + col + '"/><text x="95" y="' + (y1 - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">' + t1 + '</text>'
+    + '<circle cx="265" cy="' + y2.toFixed(1) + '" r="6" fill="' + col + '"/><text x="265" y="' + (y2 - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">' + t2 + '</text>'
+    + '<text x="95" y="130" text-anchor="middle" font-size="11" fill="#475569">Sesión T1</text>'
+    + '<text x="265" y="130" text-anchor="middle" font-size="11" fill="#475569">Sesión T2</text>'
+    + '</svg>';
+
+  var pName = PRESETS[_activePreset].name;
+  var noteTxt = "Between baseline (T1 = " + t1 + ") and follow-up (T2 = " + t2 + "), the change was Δ = " + (diff > 0 ? "+" : "") + fmt(diff, 1)
+    + " points (SEm = " + fmt(sem, 2) + "; Sdiff = " + fmt(sdiff, 2) + "; RCI = " + (rci > 0 ? "+" : "") + fmt(rci, 2) + ", 95% threshold = ±" + fmt(thresh, 1)
+    + " pts), classified according to Jacobson and Truax (1991) as: " + title + ".";
+  document.getElementById("noteOut").textContent = "Psychometric follow-up (" + pName + ")\n" + noteTxt;
+  _lastRciRes = { pName: pName, t1: t1, t2: t2, sd: sd, rel: rel, cut: cut, sem: sem, sdiff: sdiff, diff: diff, rci: rci, thresh: thresh, title: title, noteTxt: noteTxt };
+}
+function copyRciNote(btn) {
+  var txt = document.getElementById("noteOut").textContent;
+  var m = document.getElementById("rciMsg");
+  if (window.BivecCopy) {
+    window.BivecCopy(txt, btn, "✓ Copied", function (ok) {
+      if (m) { m.textContent = ok ? "✓ Note copied" : "Select and copy by hand"; setTimeout(function () { m.textContent = ""; }, 2200); }
+    });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      if (m) { m.textContent = "✓ Note copied"; setTimeout(function () { m.textContent = ""; }, 2200); }
+    });
+  }
+}
+function exportRciDocx() {
+  if (!_lastRciRes) calcRci();
+  if (!_lastRciRes || !window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) return;
+  var r = _lastRciRes;
+  var rows = [
+    ["Instrument / Scale", r.pName],
+    ["Baseline score (T1)", fmt(r.t1, 1)],
+    ["Follow-up score (T2)", fmt(r.t2, 1)],
+    ["Raw change (Δ = T2 − T1)", (r.diff > 0 ? "+" : "") + fmt(r.diff, 1)],
+    ["Normative values (SD · r)", "SD = " + fmt(r.sd, 2) + " · r = " + fmt(r.rel, 2)],
+    ["Standard error (SEm / Sdiff)", "SEm = " + fmt(r.sem, 2) + " · Sdiff = " + fmt(r.sdiff, 2)],
+    ["Reliable Change Index (RCI)", (r.rci > 0 ? "+" : "") + fmt(r.rci, 2) + " (95% threshold = ±" + fmt(r.thresh, 1) + " pts)"],
+    ["Clinical cut-off", Number.isFinite(r.cut) ? fmt(r.cut, 1) : "Not specified"],
+    ["Category (Jacobson & Truax, 1991)", r.title]
+  ];
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Reliable_Change_RCI_APA7.docx",
+    tableNumber: "Table 1",
+    tableTitle: "Reliable clinical change (RCI) between T1 and T2 (" + r.pName + ")",
+    headers: ["Psychometric indicator", "Result"],
+    rows: rows,
+    alignments: ["left", "right"],
+    note: "An |RCI| ≥ 1.96 (p < .05, two-tailed) means the change is statistically larger than the instrument's measurement error.",
+    paragraphs: [r.noteTxt],
+    references: [
+      "Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. *Journal of Consulting and Clinical Psychology*, *59*(1), 12–19. https://doi.org/10.1037/0022-006X.59.1.12"
+    ],
+    toolSlug: "calculadora-rci-cambio-clinico",
+    toolUrl: "https://somosbivec.com/en/tools/reliable-change-index-rci/"
+  });
+}
+(function applyRciParams() {
+  try {
+    var sp = new URLSearchParams(location.search);
+    var sc = (sp.get("scale") || "").toLowerCase();
+    if (sc && PRESETS[sc]) {
+      var idx = ["phq9", "gad7", "phqads", "cbi_pb", "cbi_wb", "custom"].indexOf(sc);
+      var btn = document.querySelectorAll("#presetPills .pill")[idx];
+      if (btn) applyPreset(sc, btn);
+    }
+    if (sp.has("sd")) document.getElementById("inSd").value = sp.get("sd");
+    if (sp.has("rel")) document.getElementById("inRel").value = sp.get("rel");
+    if (sp.has("cut")) document.getElementById("inCut").value = sp.get("cut");
+    if (sp.has("t1")) document.getElementById("inT1").value = sp.get("t1");
+    if (sp.has("t2")) document.getElementById("inT2").value = sp.get("t2");
+  } catch (e) {}
+  calcRci();
+})();
+</script>
+<script src="/shared/i18n/en/bivec-smart-input.js?v=20261229v381" defer></script>
 </body>
 </html>

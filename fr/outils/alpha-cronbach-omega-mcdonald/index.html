@@ -180,14 +180,14 @@
 <main id="main-content" data-medida="amplia">
   <nav class="bvc-crumb" aria-label="Fil d'Ariane"><a href="/fr/outils/">← Outils gratuits</a><span aria-hidden="true">/</span><span aria-current="page">Alpha de Cronbach et oméga</span></nav>
   <h1>Calculateur alpha de Cronbach (α) et oméga de McDonald (ω) APA 7</h1>
-  <p class="bvc-simple">Pouvez-vous vous fier à votre questionnaire ? Voyez si ses questions vont dans le même sens.</p>
+  <p class="bvc-simple">Pouvez-vous vous fier à votre questionnaire ? Voyez si ses questions vont dans le même sens.</p>
   <p class="lead" style="margin:0 0 1.25rem;">Collez les réponses de votre questionnaire depuis Excel pour savoir s'il est fiable, repérer les questions inversées et télécharger votre tableau dans Word (APA 7).</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Saisie des données de Likert">
       <h2>1. Collez les réponses de votre questionnaire</h2>
       <div class="field">
-        <div class="mini-guide">1 ligne = 1 personne · 1 colonne = 1 question (avec ou sans titres). Si la première colonne est un code ou un numéro de personne, elle est ignorée. Vos réponses Google Forms sont en texte (« D'accord ») ? <a href="/herramientas/limpiar-encuestas-excel/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Convertissez-les en nombres ici →</a></div>
+        <div class="mini-guide">1 ligne = 1 personne · 1 colonne = 1 question (avec ou sans titres). Si la première colonne est un code ou un numéro de personne, elle est ignorée. Vos réponses Google Forms sont en texte (« D'accord ») ? <a href="/herramientas/limpiar-encuestas-excel/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Convertissez-les en nombres ici →</a></div>
         <textarea id="inData" oninput="calcRel()" spellcheck="false" placeholder="Copiez vos cellules dans Excel et collez-les ici. Exemple :&#10;Question1   Question2   Question3   Question4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2" aria-label="Copiez vos cellules dans Excel et collez-les ici. Exemple :&#10;Question1   Question2   Question3   Question4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2"></textarea>
       </div>
       <div class="btn-row">
@@ -196,14 +196,14 @@
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';calcRel()">Effacer</button>
       </div>
       <details style="margin-top:0.75rem;font-size:0.8rem;color:var(--muted);">
-        <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Plus d'options : importer un CSV ou essayer d'autres exemples</summary>
+        <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Plus d'options : importer un CSV ou essayer d'autres exemples</summary>
         <div class="btn-row" style="margin-top:0.55rem;">
           <label class="btn btn-soft" style="cursor:pointer;height:34px;font-size:0.78rem;">Importer un fichier CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
           <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadReverseDemo()">Exemple avec une question inversée</button>
           <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadKr20Sample()">Exemple Oui/Non (0 et 1 · KR-20)</button>
         </div>
       </details>
-      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Vos données ne quittent jamais votre appareil. Vous avez un fichier Excel complet ? Utilisez le <a href="/colaborar/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;">vérificateur Excel</a>.</p>
+      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Vos données ne quittent jamais votre appareil. Vous avez un fichier Excel complet ? Utilisez le <a href="/colaborar/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;">vérificateur Excel</a>.</p>
     </section>
 
     <section class="card" aria-label="Résultats de fidélité">
@@ -222,7 +222,7 @@
           <div class="kpi"><span>Questions (k)</span><strong id="kK">--</strong></div>
         </div>
 
-        <div id="relVerdict" class="rel-verdict" role="status">Verdict : en attente de données...</div>
+        <div id="relVerdict" class="rel-verdict" role="status">Verdict : en attente de données...</div>
         <div id="idDropNote" class="id-note" role="status"></div>
         <div id="invAlert" class="alert-inv" role="alert"></div>
 
@@ -242,29 +242,29 @@
           <span id="relMsg" class="st-msg" role="status"></span>
         </div>
 
-        <div class="bridge"><strong>Étape suivante pour tout questionnaire ou mémoire :</strong> vérifiez si vos scores suivent une loi normale avec le <a href="/fr/outils/test-normalite-shapiro-wilk/">test de normalité (Shapiro-Wilk / K-S) →</a>, ou nettoyez toute votre base sans l'envoyer en ligne avec le <a href="/colaborar/" hreflang="es">vérificateur Excel gratuit →</a>.</div>
+        <div class="bridge"><strong>Étape suivante pour tout questionnaire ou mémoire :</strong> vérifiez si vos scores suivent une loi normale avec le <a href="/fr/outils/test-normalite-shapiro-wilk/">test de normalité (Shapiro-Wilk / K-S) →</a>, ou nettoyez toute votre base sans l'envoyer en ligne avec le <a href="/colaborar/" hreflang="es">vérificateur Excel gratuit →</a>.</div>
       </div>
     </section>
   </div>
 
   <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;" aria-label="Calculateurs de fidélité, nettoyage de Likert et AFC">
     <a href="/herramientas/limpiar-encuestas-excel/" hreflang="es" style="display:block;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alpha négatif ou très bas (&lt; 0,70) ? →</strong>
+      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alpha négatif ou très bas (&lt; 0,70) ? →</strong>
       <span style="font-size:.82rem;color:#78350F;">Inversez les items négatifs, convertissez le texte de Google Forms en 1–5 et repérez les réponses au hasard avant de calculer α et ω.</span>
     </a>
     <a href="/herramientas/calculadora-kr20/" hreflang="es" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Votre test est Oui/Non ou 0/1 ? Utilisez le calculateur KR-20 →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Votre test est Oui/Non ou 0/1 ? Utilisez le calculateur KR-20 →</strong>
       <span style="font-size:.82rem;color:#475569;">Une page dédiée au Kuder-Richardson 20 (KR-20), au KR-21, à la difficulté pⱼ et au Word APA 7.</span>
     </a>
     <a href="/herramientas/ave-fiabilidad-compuesta/" hreflang="es" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Vous avez des saturations d'AFC ? Utilisez le calculateur AVE et CR →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Vous avez des saturations d'AFC ? Utilisez le calculateur AVE et CR →</strong>
       <span style="font-size:.82rem;color:#475569;">Variance moyenne extraite (AVE), √AVE (Fornell-Larcker) et fiabilité composite (CR / ω).</span>
     </a>
   </section>
 
   <details class="adv-card" aria-label="Calcul rapide de l'oméga d'AFC et de l'AVE">
-    <summary>Avancé : calculer l'oméga (ω) et l'AVE si vous avez déjà des saturations factorielles</summary>
-    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si vous avez déjà fait une analyse factorielle dans Jamovi, JASP, R ou AMOS, collez ici vos saturations séparées par des virgules :</p>
+    <summary>Avancé : calculer l'oméga (ω) et l'AVE si vous avez déjà des saturations factorielles</summary>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si vous avez déjà fait une analyse factorielle dans Jamovi, JASP, R ou AMOS, collez ici vos saturations séparées par des virgules :</p>
     <div class="afc-grid" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0.9rem;align-items:start;">
       <textarea id="afcLoads" rows="3" placeholder="Exemple : 0.78, 0.82, 0.74, 0.69, 0.85" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()" aria-label="Exemple : 0.78, 0.82, 0.74, 0.69, 0.85"></textarea>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
@@ -279,11 +279,11 @@
   </details>
 
   <details class="info-sec bvc-info-fold">
-    <summary><h2>Guide technique : interpréter l'alpha de Cronbach (α) et l'oméga de McDonald (ω) dans votre mémoire</h2></summary>
+    <summary><h2>Guide technique : interpréter l'alpha de Cronbach (α) et l'oméga de McDonald (ω) dans votre mémoire</h2></summary>
     <div class="bvc-info-body">
 
     
-    <p>La <strong>cohérence interne</strong> estime à quel point les items d'une échelle ou d'une sous-échelle mesurent le même construit psychologique. L'<strong>alpha de Cronbach</strong> reste le coefficient le plus demandé dans les mémoires, mais les standards psychométriques actuels (Dunn et al., 2014 ; McNeish, 2018) recommandent de rapporter l'<strong>oméga de McDonald (ω)</strong> avec α.</p>
+    <p>La <strong>cohérence interne</strong> estime à quel point les items d'une échelle ou d'une sous-échelle mesurent le même construit psychologique. L'<strong>alpha de Cronbach</strong> reste le coefficient le plus demandé dans les mémoires, mais les standards psychométriques actuels (Dunn et al., 2014 ; McNeish, 2018) recommandent de rapporter l'<strong>oméga de McDonald (ω)</strong> avec α.</p>
 
     <div class="formula-box">α = [k / (k − 1)] · [1 − (Σ sᵢ² / sₜ²)] &nbsp;&nbsp;|&nbsp;&nbsp; ω = (Σ λᵢ)² / [(Σ λᵢ)² + Σ (1 − λᵢ²)]</div>
 
@@ -298,7 +298,7 @@
           <tr><td><strong>≥ 0,90</strong></td><td>Excellente</td><td>Fidélité très élevée, adaptée même à des décisions individuelles. Au-delà de 0,95, vérifiez s'il y a des items redondants presque identiques.</td></tr>
           <tr><td><strong>0,80 – 0,89</strong></td><td>Bonne</td><td>Plage idéale pour des échelles établies en santé, éducation, climat de travail et psychologie.</td></tr>
           <tr><td><strong>0,70 – 0,79</strong></td><td>Acceptable</td><td>Seuil minimal recommandé par Nunnally et Bernstein (1994) pour la recherche fondamentale et les mémoires.</td></tr>
-          <tr><td><strong>0,60 – 0,69</strong></td><td>Discutable / Pilote</td><td>Tolérable seulement pour des sous-échelles très courtes (3–4 items) ou des études exploratoires ; regardez la colonne <em>α si l'item est supprimé</em>.</td></tr>
+          <tr><td><strong>0,60 – 0,69</strong></td><td>Discutable / Pilote</td><td>Tolérable seulement pour des sous-échelles très courtes (3–4 items) ou des études exploratoires ; regardez la colonne <em>α si l'item est supprimé</em>.</td></tr>
           <tr><td><strong>&lt; 0,60 ou négatif</strong></td><td>Inacceptable / Erreur de cotation</td><td>Vérifiez d'abord si vous avez oublié de recoder des <strong>items inversés</strong> ou mélangé deux dimensions différentes dans une même somme.</td></tr>
         </tbody>
       </table>
@@ -318,37 +318,37 @@
       </table>
     </div>
 
-    <h2>Pourquoi obtient-on un alpha de Cronbach négatif, et comment le corriger dans SPSS et Excel ?</h2>
-    <p>Un <strong>alpha de Cronbach négatif</strong> apparaît quand des items formulés à l'envers n'ont pas été recodés avant le calcul (ou quand on mélange des sous-échelles opposées) : la variance totale devient plus petite que la somme des variances des items. Pour corriger, inversez les items négatifs et vérifiez que toutes les corrélations item-total sont positives.</p>
+    <h2>Pourquoi obtient-on un alpha de Cronbach négatif, et comment le corriger dans SPSS et Excel ?</h2>
+    <p>Un <strong>alpha de Cronbach négatif</strong> apparaît quand des items formulés à l'envers n'ont pas été recodés avant le calcul (ou quand on mélange des sous-échelles opposées) : la variance totale devient plus petite que la somme des variances des items. Pour corriger, inversez les items négatifs et vérifiez que toutes les corrélations item-total sont positives.</p>
     <ul>
-      <li><strong>Formule d'inversion dans Excel / Sheets :</strong> <code>=(Maximum + Minimum) - B2</code> (pour une échelle de Likert 1–5, utilisez <code>=6-B2</code> ; pour 0–3, <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copié')">Copier =6-B2</button></li>
-      <li><strong>Formule de l'alpha de Cronbach dans Excel :</strong> calculez la variance de chaque colonne avec <code>=VAR.S(B2:B51)</code>, additionnez-les, calculez la variance de la colonne Total avec <code>=VAR.S(G2:G51)</code>, puis appliquez <code>=(k/(k-1))*(1-(SommeVarItems/VarTotale))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SOMME(B52:F52)/G52))', this, '✓ Copié')">Copier l'exemple à 5 items</button></li>
-      <li><strong>Règle d'or de la colonne <em>r item-total</em> :</strong> si un item a <em>r &lt; 0,00</em>, c'est presque sûrement un item inversé non recodé ; si <em>r</em> est entre 0,00 et 0,20 et que α monte nettement sans lui, envisagez de le retirer ou de le reformuler lors du pilote.</li>
+      <li><strong>Formule d'inversion dans Excel / Sheets :</strong> <code>=(Maximum + Minimum) - B2</code> (pour une échelle de Likert 1–5, utilisez <code>=6-B2</code> ; pour 0–3, <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copié')">Copier =6-B2</button></li>
+      <li><strong>Formule de l'alpha de Cronbach dans Excel :</strong> calculez la variance de chaque colonne avec <code>=VAR.S(B2:B51)</code>, additionnez-les, calculez la variance de la colonne Total avec <code>=VAR.S(G2:G51)</code>, puis appliquez <code>=(k/(k-1))*(1-(SommeVarItems/VarTotale))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SOMME(B52:F52)/G52))', this, '✓ Copié')">Copier l'exemple à 5 items</button></li>
+      <li><strong>Règle d'or de la colonne <em>r item-total</em> :</strong> si un item a <em>r &lt; 0,00</em>, c'est presque sûrement un item inversé non recodé ; si <em>r</em> est entre 0,00 et 0,20 et que α monte nettement sans lui, envisagez de le retirer ou de le reformuler lors du pilote.</li>
     </ul>
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
       <details>
-        <summary>Pourquoi mon alpha de Cronbach est-il négatif ?</summary>
-        <div class="faq-a">Un alpha négatif vient presque toujours d'items formulés à l'envers qui n'ont pas été recodés avant d'additionner l'échelle. Ce calculateur examine chaque colonne et surligne en jaune les items dont la corrélation item-total est négative : vous savez exactement lequel inverser.</div>
+        <summary>Pourquoi mon alpha de Cronbach est-il négatif ?</summary>
+        <div class="faq-a">Un alpha négatif vient presque toujours d'items formulés à l'envers qui n'ont pas été recodés avant d'additionner l'échelle. Ce calculateur examine chaque colonne et surligne en jaune les items dont la corrélation item-total est négative : vous savez exactement lequel inverser.</div>
       </details>
       <details>
-        <summary>Quand rapporter l'oméga de McDonald (ω) plutôt que l'alpha de Cronbach (α) ?</summary>
+        <summary>Quand rapporter l'oméga de McDonald (ω) plutôt que l'alpha de Cronbach (α) ?</summary>
         <div class="faq-a">L'idéal est de rapporter les deux (α et ω). L'alpha suppose la tau-équivalence (tous les items pèsent autant sur le construit), alors que l'oméga accepte des saturations différentes et se révèle plus précis pour des échelles ordinales de type Likert.</div>
       </details>
       <details>
-        <summary>Combien de participants faut-il au minimum pour calculer la fidélité d'un pilote ?</summary>
-        <div class="faq-a">Pour un test pilote, on recommande en général au moins <strong>30 à 50 participants</strong> (ou 5 à 10 personnes par item si vous faites ensuite une analyse factorielle). Évitez de calculer α sur une seule matrice qui mélange des sous-échelles distinctes : calculez-le pour chaque facteur ou dimension.</div>
+        <summary>Combien de participants faut-il au minimum pour calculer la fidélité d'un pilote ?</summary>
+        <div class="faq-a">Pour un test pilote, on recommande en général au moins <strong>30 à 50 participants</strong> (ou 5 à 10 personnes par item si vous faites ensuite une analyse factorielle). Évitez de calculer α sur une seule matrice qui mélange des sous-échelles distinctes : calculez-le pour chaque facteur ou dimension.</div>
       </details>
       <details>
-        <summary>Mes données Excel sont-elles envoyées à un serveur ?</summary>
+        <summary>Mes données Excel sont-elles envoyées à un serveur ?</summary>
         <div class="faq-a">Non. Tous les calculs se font dans votre navigateur. Si vous fermez l'onglet, rien ne reste sur internet.</div>
       </details>
     </div>
 
     <h3>Outils et guides associés</h3>
     <div class="cross-grid">
-      <a class="cross-card" href="/fr/outils/test-normalite-shapiro-wilk/"><strong>Étape suivante : test de normalité</strong><span>Vérifiez Shapiro-Wilk ou K-S pour choisir Spearman/Pearson ou U/t.</span></a>
+      <a class="cross-card" href="/fr/outils/test-normalite-shapiro-wilk/"><strong>Étape suivante : test de normalité</strong><span>Vérifiez Shapiro-Wilk ou K-S pour choisir Spearman/Pearson ou U/t.</span></a>
       <a class="cross-card" href="/herramientas/contraste-hipotesis-apa7/" hreflang="es"><strong>Tests d'hypothèses APA 7</strong><span>Lancez Spearman, Pearson, Khi², Mann-Whitney ou Wilcoxon avec Word .docx.</span></a>
       <a class="cross-card" href="/herramientas/generador-baremos-percentiles/" hreflang="es"><strong>Générateur de normes et percentiles</strong><span>Créez des seuils Bas/Moyen/Élevé, Z, T et stanines pour votre échelle.</span></a>
     </div>
@@ -358,7 +358,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-alpha-cronbach-omega-mcdonald.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Analyse de fidélité par item (α de Cronbach = 0,966; ω = 0,967; n = 12)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Analyse de fidélité par item (α de Cronbach = 0,966; ω = 0,967; n = 12). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -366,7 +366,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 
   <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Étapes suivantes conseillées">
     <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Outils suivants conseillés dans BIVEC</h2>

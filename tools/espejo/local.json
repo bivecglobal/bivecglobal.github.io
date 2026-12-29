@@ -290,6 +290,58 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/tamano-muestral-tesis/": [
+    [
+     "Why do I keep seeing 384 or 385 people?",
+     "With 95% confidence, a 5% margin and p = .50, Cochran's formula gives 384.16. You cannot survey 0.16 of a person, so this page rounds up to 385. Some books round down to 384; either is recognised if you cite the formula.",
+     [
+      [
+       "Israel, University of Florida: Determining sample size",
+       "https://ask.ifas.ufl.edu/publication/PD006"
+      ]
+     ]
+    ],
+    [
+     "Should I use Cochran, Slovin or the Krejcie and Morgan table?",
+     "All three answer the same question: how many people you need to survey from a known population. Cochran lets you choose the confidence level and the expected proportion, and Krejcie and Morgan is a ready-made table for 95% and 5%. Check whether your department names one.",
+     [
+      [
+       "Siegle, University of Connecticut: Determining sample size",
+       "https://researchbasics.education.uconn.edu/sample-size/"
+      ],
+      [
+       "University of Southampton Library: Sample sizes",
+       "https://library.soton.ac.uk/sample-sizes"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-rci-cambio-clinico/": [
+    [
+     "How much does a PHQ-9 or GAD-7 score have to drop to count as reliable improvement?",
+     "NHS Talking Therapies uses 6 points on the PHQ-9 and 4 on the GAD-7. This page works it out from the SD and reliability you enter, and with the preloaded values it gives about 5.6 and 4.6 points. State which rule you followed.",
+     [
+      [
+       "NHS Talking Therapies manual (v8)",
+       "https://www.england.nhs.uk/wp-content/uploads/2018/06/nhs-talking-therapies-manual-v8.pdf"
+      ],
+      [
+       "Minimal detectable change of the PHQ-9 (meta-analysis)",
+       "https://opus.lib.uts.edu.au/bitstream/10453/195941/2/Minimal%20detectable%20change%20of%20the%20Patient%20Health%20Questionnaire-9%2c%20Patient%20Health%20Questionnaire-8%2c%20and%20Patient%20Health%20Questionnaire-2%20individual%20patient%20data%20meta-analysis.pdf"
+      ]
+     ]
+    ],
+    [
+     "What is the difference between reliable change and clinically significant change?",
+     "Reliable change means the difference is larger than the test's error. Clinically significant change also needs the score to move from the clinical range to the usual range. A person can improve reliably and still need treatment.",
+     [
+      [
+       "Blampied (2022), Reliable change and the reliable change index",
+       "https://resolve.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/reliable-change-and-the-reliable-change-index-still-useful-after-all-these-years/75AC9F09E738AC53924DA77AE4C66D7D"
+      ]
+     ]
+    ]
    ]
   },
   "pt": {
@@ -578,6 +630,58 @@
      "Preciso de kappa na revisão sistemática ou integrativa do TCC?",
      "Nem todo programa exige, mas informar o kappa entre os dois revisores na triagem dá mais transparência. Se vocês resolveram as divergências com um terceiro revisor, conte isso também.",
      []
+    ]
+   ],
+   "/herramientas/tamano-muestral-tesis/": [
+    [
+     "Preciso de cálculo amostral no TCC?",
+     "Se você quer generalizar o resultado para uma população, sim: a banca vai perguntar de onde saiu o número. Se a pesquisa é qualitativa ou exploratória, explique o critério de escolha dos participantes em vez de usar a fórmula.",
+     [
+      [
+       "Miot (2011), Tamanho da amostra em estudos clínicos e experimentais",
+       "https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/"
+      ]
+     ]
+    ],
+    [
+     "E se eu não alcançar o número calculado?",
+     "Não invente respostas. Informe quantas pessoas responderam, calcule a margem de erro que realmente obteve e escreva isso nas limitações. Uma amostra menor e bem explicada vale mais que um número que ninguém entende.",
+     [
+      [
+       "UFMG: manual Easy Sample Size",
+       "https://www.est.ufmg.br/lst/Manual-EasySampleSizeApp.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-rci-cambio-clinico/": [
+    [
+     "O que é o Método JT?",
+     "É o nome que muitos artigos brasileiros dão à proposta de Jacobson e Truax: primeiro se verifica se a mudança é confiável, depois se é clinicamente significativa. As contas são as mesmas desta página.",
+     [
+      [
+       "Del Prette e Del Prette (2008), Significância clínica e mudança confiável",
+       "https://scielo.br/j/ptp/a/TSfzbdFGkPfyQn5Kk6N35hK/abstract/?lang=en"
+      ],
+      [
+       "Yoshida (2008), Significância clínica de mudança em psicoterapia breve",
+       "https://www.redalyc.org/pdf/3054/305423762008.pdf"
+      ]
+     ]
+    ],
+    [
+     "Posso usar o RCI com um único paciente?",
+     "Sim, ele foi criado para isso: mostra se a mudança daquela pessoa é maior que o erro do teste. Não prova que a terapia causou a melhora; para isso é preciso um desenho de pesquisa com controle.",
+     [
+      [
+       "Del Prette e Del Prette (2008), Significância clínica e mudança confiável",
+       "https://scielo.br/j/ptp/a/TSfzbdFGkPfyQn5Kk6N35hK/abstract/?lang=en"
+      ],
+      [
+       "Yoshida (2008), Significância clínica de mudança em psicoterapia breve",
+       "https://www.redalyc.org/pdf/3054/305423762008.pdf"
+      ]
+     ]
     ]
    ]
   },
@@ -875,6 +979,49 @@
       [
        "Hallgren (2012), Computing inter-rater reliability for observational data",
        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3402032"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/tamano-muestral-tesis/": [
+    [
+     "Quelle taille d'échantillon pour un mémoire de master ?",
+     "Il n'existe pas de nombre unique. Pour une enquête descriptive sur une grande population, 385 réponses donnent une marge de 5 % avec 95 % de confiance. Pour une promotion de 200 étudiants, 132 suffisent. Pour comparer des groupes, calculez plutôt la puissance statistique.",
+     [
+      [
+       "Statistique Canada : Méthodes et pratiques d’enquête",
+       "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-fra.htm"
+      ],
+      [
+       "Israel, University of Florida: Determining sample size",
+       "https://ask.ifas.ufl.edu/publication/PD006"
+      ]
+     ]
+    ],
+    [
+     "Mon échantillon de convenance est-il représentatif ?",
+     "Pas au sens statistique : la formule suppose un tirage au hasard. Vous pouvez tout de même utiliser ces réponses, à condition de le dire, de décrire les personnes interrogées et de ne pas généraliser à toute la population.",
+     [
+      [
+       "Statistique Canada : Échantillonnage",
+       "https://www150.statcan.gc.ca/edu/power-pouvoir/ch13/sample-echantillon/5214900-fra.htm"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/calculadora-rci-cambio-clinico/": [
+    [
+     "Comment traduire « reliable change index » en français ?",
+     "On trouve « indice de changement fiable » et l'abréviation anglaise RCI. Écrivez la forme française la première fois, avec RCI entre parenthèses, puis utilisez RCI dans le reste du texte.",
+     []
+    ],
+    [
+     "Un changement fiable veut-il dire que le patient est guéri ?",
+     "Non. Il veut dire que la différence dépasse l'erreur du test. Pour parler de rétablissement clinique, le score doit aussi repasser du côté habituel du seuil, et l'entretien clinique reste indispensable.",
+     [
+      [
+       "Blampied (2022), Reliable change and the reliable change index",
+       "https://resolve.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/reliable-change-and-the-reliable-change-index-still-useful-after-all-these-years/75AC9F09E738AC53924DA77AE4C66D7D"
       ]
      ]
     ]

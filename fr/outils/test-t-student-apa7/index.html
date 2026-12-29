@@ -158,9 +158,9 @@
   </nav>
   <div class="eyebrow">Comparaison paramétrique · Levene + Welch · Word APA 7</div>
   <h1>Calculateur t de Student en ligne (indépendant et apparié) avec tableau Word APA 7</h1>
-  <p class="bvc-simple">Deux groupes ont-ils des moyennes différentes ? Vérifiez-le avec vos données.</p>
+  <p class="bvc-simple">Deux groupes ont-ils des moyennes différentes ? Vérifiez-le avec vos données.</p>
   <p class="lead">Comparez les moyennes de deux groupes indépendants ou appariés avec le test t de Student, la correction de Welch et le d de Cohen. Téléchargez le tableau et le texte prêts pour votre mémoire dans Word (APA 7).</p>
-  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous comparez la moyenne de <strong>2 groupes indépendants</strong> (par exemple, témoin et expérimental) ou <strong>des mêmes personnes avant et après</strong>, et que vos données sont à peu près normales selon <a href="/fr/outils/test-normalite-shapiro-wilk/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Shapiro-Wilk</a>.</div></div>
+  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous comparez la moyenne de <strong>2 groupes indépendants</strong> (par exemple, témoin et expérimental) ou <strong>des mêmes personnes avant et après</strong>, et que vos données sont à peu près normales selon <a href="/fr/outils/test-normalite-shapiro-wilk/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Shapiro-Wilk</a>.</div></div>
 
   
   <div class="grid-2">
@@ -213,15 +213,15 @@
     <p>Le test t de Student évalue si la différence entre deux moyennes dépasse l'erreur attendue par le hasard de l'échantillonnage. Pour des échantillons indépendants, BIVEC effectue automatiquement le test d'homogénéité de Brown-Forsythe / Levene et calcule à la fois le t classique à variances égales et la correction de Welch, recommandée quand les variances diffèrent ou que les effectifs sont inégaux.</p>
     <div class="formula-box">t_indépendant = (M₁ - M₂) / (S_p · √(1/n₁ + 1/n₂)) · d = (M₁ - M₂) / S_p · t_apparié = M_d / (ET_d / √n)</div>
     <h3>Exemple réel de sortie au format APA 7</h3>
-    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Groupe</th><th>n</th><th>M</th><th>ET</th><th>t (ddl)</th><th>p</th><th>d de Cohen [IC à 95 %]</th></tr></thead><tbody><tr><td><strong>Intervention</strong></td><td>10</td><td>77,00</td><td>4,76</td><td>5,84 (18)</td><td>&lt; 0,001</td><td>2,61 [1,42, 3,80]</td></tr><tr><td><strong>Témoin</strong></td><td>10</td><td>66,40</td><td>3,20</td><td>Welch : 5,84 (15,74)</td><td>&lt; 0,001</td><td>g = 2,50</td></tr></tbody></table></div>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Groupe</th><th>n</th><th>M</th><th>ET</th><th>t (ddl)</th><th>p</th><th>d de Cohen [IC à 95 %]</th></tr></thead><tbody><tr><td><strong>Intervention</strong></td><td>10</td><td>77,00</td><td>4,76</td><td>5,84 (18)</td><td>&lt; 0,001</td><td>2,61 [1,42, 3,80]</td></tr><tr><td><strong>Témoin</strong></td><td>10</td><td>66,40</td><td>3,20</td><td>Welch : 5,84 (15,74)</td><td>&lt; 0,001</td><td>g = 2,50</td></tr></tbody></table></div>
     <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Note.</em> Levene (médiane) F(1, 18) = 1,49, p = 0,238 (variances homogènes). Valeurs vérifiées avec scipy.stats.ttest_ind et R t.test().</p>
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
-      <details><summary>Quand rapporter le t de Welch plutôt que le t de Student classique ?</summary><div class="faq-a">Si le test de Levene donne p &lt; 0,05 (variances inégales) ou si vos deux groupes ont des effectifs différents, rapportez le t de Welch. En psychologie actuelle (Delacre et al., 2017), Welch est le choix par défaut recommandé, même sans regarder Levene.</div></details>
-      <details><summary>Quelle différence entre le d de Cohen et le g de Hedges ?</summary><div class="faq-a">Le d de Cohen surestime légèrement la taille d'effet dans les petits échantillons (n &lt; 20 par groupe). Le g de Hedges applique le facteur de correction exact J(ddl) pour supprimer ce biais.</div></details>
-      <details><summary>Que faire si mes données ne suivent PAS une loi normale ?</summary><div class="faq-a">Si Shapiro-Wilk donne p &lt; 0,05 et que votre échantillon est petit ou asymétrique, utilisez le calculateur U de Mann-Whitney pour des groupes indépendants, ou le test de Wilcoxon pour des données appariées avant-après.</div></details>
-      <details><summary>Les deux groupes indépendants doivent-ils avoir le même effectif ?</summary><div class="faq-a">Non. Avec des échantillons indépendants, vous pouvez coller des colonnes de longueur différente (par exemple, 18 lignes dans un groupe et 31 dans l'autre). C'est seulement pour des échantillons appariés (avant-après) que chaque ligne correspond à la même personne.</div></details>
+      <details><summary>Quand rapporter le t de Welch plutôt que le t de Student classique ?</summary><div class="faq-a">Si le test de Levene donne p &lt; 0,05 (variances inégales) ou si vos deux groupes ont des effectifs différents, rapportez le t de Welch. En psychologie actuelle (Delacre et al., 2017), Welch est le choix par défaut recommandé, même sans regarder Levene.</div></details>
+      <details><summary>Quelle différence entre le d de Cohen et le g de Hedges ?</summary><div class="faq-a">Le d de Cohen surestime légèrement la taille d'effet dans les petits échantillons (n &lt; 20 par groupe). Le g de Hedges applique le facteur de correction exact J(ddl) pour supprimer ce biais.</div></details>
+      <details><summary>Que faire si mes données ne suivent PAS une loi normale ?</summary><div class="faq-a">Si Shapiro-Wilk donne p &lt; 0,05 et que votre échantillon est petit ou asymétrique, utilisez le calculateur U de Mann-Whitney pour des groupes indépendants, ou le test de Wilcoxon pour des données appariées avant-après.</div></details>
+      <details><summary>Les deux groupes indépendants doivent-ils avoir le même effectif ?</summary><div class="faq-a">Non. Avec des échantillons indépendants, vous pouvez coller des colonnes de longueur différente (par exemple, 18 lignes dans un groupe et 31 dans l'autre). C'est seulement pour des échantillons appariés (avant-après) que chaque ligne correspond à la même personne.</div></details>
     </div>
 
     <h3>Outils associés pour votre mémoire</h3>
@@ -237,7 +237,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-test-t-student.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Comparaison des moyennes par les tests t de Student et de Welch entre Intervention et Temoin (N = 20)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Comparaison des moyennes par les tests t de Student et de Welch entre Intervention et Temoin (N = 20). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 
     <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -245,7 +245,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 </main>
 
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">

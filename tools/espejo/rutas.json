@@ -51,7 +51,8 @@
  "/herramientas/calculadora-rci-cambio-clinico/": {
   "en": "/en/tools/reliable-change-index-rci/",
   "pt": "/pt/ferramentas/indice-mudanca-confiavel-rci/",
-  "fr": "/fr/outils/indice-changement-fiable-rci/"
+  "fr": "/fr/outils/indice-changement-fiable-rci/",
+  "espejo": 1
  },
  "/herramientas/chi-cuadrado-apa7/": {
   "en": "/en/tools/chi-square-apa7-calculator/",
@@ -149,7 +150,8 @@
  "/herramientas/tamano-muestral-tesis/": {
   "en": "/en/tools/sample-size-calculator/",
   "pt": "/pt/ferramentas/tamanho-amostral-tcc/",
-  "fr": "/fr/outils/calculateur-taille-echantillon/"
+  "fr": "/fr/outils/calculateur-taille-echantillon/",
+  "espejo": 1
  },
  "/herramientas/u-de-mann-whitney-apa7/": {
   "en": "/en/tools/mann-whitney-u-apa7/",

@@ -174,15 +174,15 @@
   </nav>
   <div class="eyebrow">Corrélation · Échelles de Likert · Word APA 7 · aucune donnée personnelle</div>
   <h1>Calculateur de corrélation de Spearman (rho) et de Pearson en Word APA 7</h1>
-  <p class="bvc-simple">Quand une chose augmente, l'autre augmente-t-elle aussi ? Vérifiez-le avec deux colonnes d'Excel.</p>
+  <p class="bvc-simple">Quand une chose augmente, l'autre augmente-t-elle aussi ? Vérifiez-le avec deux colonnes d'Excel.</p>
   <p class="lead">Collez 2 colonnes depuis Excel pour voir si deux variables montent ou descendent ensemble, avec une explication simple et un téléchargement direct dans Word.</p>
-  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez savoir si deux scores sont liés (par exemple, plus de burnout au CBI-19 va-t-il avec plus d'anxiété au GAD-7 ?) et que vos données viennent d'échelles de Likert ou ne sont pas normales.</div></div>
+  <div class="when-box"><div><strong>Quand utiliser ce calculateur ?</strong> Quand vous voulez savoir si deux scores sont liés (par exemple, plus de burnout au CBI-19 va-t-il avec plus d'anxiété au GAD-7 ?) et que vos données viennent d'échelles de Likert ou ne sont pas normales.</div></div>
 
   
   <div class="grid-2">
     <section class="card" aria-label="Saisie des données de Spearman">
       <h2>1. Collez vos 2 colonnes depuis Excel</h2>
-      <div class="mini-guide">Chaque ligne est une personne : colonne 1 = variable X, colonne 2 = variable Y (avec ou sans titres). La virgule et le point décimal sont acceptés. Votre questionnaire est encore en texte de Likert ? <a href="/herramientas/limpiar-encuestas-excel/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Convertissez-le en nombres ici →</a></div>
+      <div class="mini-guide">Chaque ligne est une personne : colonne 1 = variable X, colonne 2 = variable Y (avec ou sans titres). La virgule et le point décimal sont acceptés. Votre questionnaire est encore en texte de Likert ? <a href="/herramientas/limpiar-encuestas-excel/" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Convertissez-le en nombres ici →</a></div>
       <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Burnout_CBI   Anxiete_GAD7&#10;75            16&#10;62,5          13&#10;50            10&#10;25            5" aria-label="Burnout_CBI   Anxiete_GAD7&#10;75            16&#10;62,5          13&#10;50            10&#10;25            5"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteBox()">Coller depuis Excel</button>
@@ -205,7 +205,7 @@
           <div class="kpi"><span>Variance partagée (ρ²)</span><strong id="k3">--</strong></div>
         </div>
         <div id="verdict" class="verdict" role="status"></div>
-        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Test</th><th>n</th><th>Coefficient</th><th>IC à 95 %</th><th>Sig. (p)</th><th>r² / ρ²</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>Test</th><th>n</th><th>Coefficient</th><th>IC à 95 %</th><th>Sig. (p)</th><th>r² / ρ²</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn" onclick="dlDocx()">Télécharger en Word (.docx) ↓</button>
@@ -213,7 +213,7 @@
           <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copier le tableau</button>
           <span id="stMsg" class="st-msg" role="status"></span>
         </div>
-        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
+        <div class="bridge"><strong>Vous recueillez encore vos réponses avec Google Forms ?</strong> Faites passer gratuitement (jusqu'à 200 personnes) le <a href="/burnout-laboral/" hreflang="es">Burnout CBI-19</a>, le <a href="/phq-gad/" hreflang="es">PHQ-9 et le GAD-7</a> ou le <a href="/big-five/" hreflang="es">Big Five</a>, puis téléchargez un Excel propre, prêt à coller ici. Votre étude dépasse 200 cas, ou il vous faut votre logo et une attestation vérifiable ? Voyez le <a href="/instituciones/#planes" hreflang="es">Pass Étude (29 $ US)</a>.</div>
       </div>
     </section>
   </div>
@@ -226,10 +226,10 @@
     
     <p>Le <strong>rho de Spearman (ρ)</strong> mesure la force et le sens de la relation monotone entre deux variables sans exiger la normalité. C'est pourquoi il est si courant avec les questionnaires de Likert en psychologie, santé, éducation et gestion.</p>
     <details class="tech-det"><summary>Voir la formule exacte et les critères d'ampleur</summary>
-      <div class="formula-box">ρ = corrélation de Pearson sur les rangs moyens (corrigée des ex æquo) · t = ρ · √[(n - 2) / (1 - ρ²)] · IC à 95 % par transformation z de Fisher (Bonett et Wright, 2000)</div>
+      <div class="formula-box">ρ = corrélation de Pearson sur les rangs moyens (corrigée des ex æquo) · t = ρ · √[(n - 2) / (1 - ρ²)] · IC à 95 % par transformation z de Fisher (Bonett et Wright, 2000)</div>
       <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tableau de données défilant"><table><thead><tr><th>|ρ|</th><th>Ampleur</th><th>Signification pratique</th></tr></thead><tbody>
         <tr><td><strong>0,00 a 0,19</strong></td><td>Très faible / nulle</td><td>Relation pratiquement absente.</td></tr>
-        <tr><td><strong>0,20 a 0,39</strong></td><td>Faible</td><td>Relation faible ; courante dans le comportement humain.</td></tr>
+        <tr><td><strong>0,20 a 0,39</strong></td><td>Faible</td><td>Relation faible ; courante dans le comportement humain.</td></tr>
         <tr><td><strong>0,40 a 0,69</strong></td><td>Modérée</td><td>Relation nette et utile pour votre discussion.</td></tr>
         <tr><td><strong>≥ 0,70</strong></td><td>Forte à très forte</td><td>Forte association directe (+) ou inverse (-).</td></tr>
       </tbody></table></div>
@@ -237,15 +237,15 @@
 
     <h3>Questions fréquentes</h3>
     <div class="faq-list">
-      <details><summary>Quand choisir le rho de Spearman plutôt que le r de Pearson ?</summary><div class="faq-a">Choisissez Spearman quand vos variables viennent d'échelles ordinales (Likert), qu'il y a des valeurs extrêmes ou que Shapiro-Wilk/K-S donne p &lt; 0,05. Si les deux variables sont continues et normales (p ≥ 0,05), vous pouvez rapporter le r de Pearson.</div></details>
-      <details><summary>Que signifie un rho de Spearman négatif ?</summary><div class="faq-a">Une relation inverse : quand une variable augmente, l'autre tend à diminuer (par exemple, plus de soutien social, moins d'épuisement). La force s'évalue avec la valeur absolue |ρ|.</div></details>
-      <details><summary>Comment rapporter Spearman en APA 7 ?</summary><div class="faq-a">Indiquez l'effectif ou les degrés de liberté, le coefficient avec deux ou trois décimales, la valeur p exacte (ou p &lt; 0,001) et l'intervalle de confiance à 95 %. Le bouton Word rédige ce paragraphe pour vous.</div></details>
-      <details><summary>Que se passe-t-il s'il y a des ex æquo dans mes données ?</summary><div class="faq-a">Ce calculateur attribue des rangs moyens exacts et calcule la corrélation sur les rangs, comme SPSS, Jamovi et SciPy.</div></details>
+      <details><summary>Quand choisir le rho de Spearman plutôt que le r de Pearson ?</summary><div class="faq-a">Choisissez Spearman quand vos variables viennent d'échelles ordinales (Likert), qu'il y a des valeurs extrêmes ou que Shapiro-Wilk/K-S donne p &lt; 0,05. Si les deux variables sont continues et normales (p ≥ 0,05), vous pouvez rapporter le r de Pearson.</div></details>
+      <details><summary>Que signifie un rho de Spearman négatif ?</summary><div class="faq-a">Une relation inverse : quand une variable augmente, l'autre tend à diminuer (par exemple, plus de soutien social, moins d'épuisement). La force s'évalue avec la valeur absolue |ρ|.</div></details>
+      <details><summary>Comment rapporter Spearman en APA 7 ?</summary><div class="faq-a">Indiquez l'effectif ou les degrés de liberté, le coefficient avec deux ou trois décimales, la valeur p exacte (ou p &lt; 0,001) et l'intervalle de confiance à 95 %. Le bouton Word rédige ce paragraphe pour vous.</div></details>
+      <details><summary>Que se passe-t-il s'il y a des ex æquo dans mes données ?</summary><div class="faq-a">Ce calculateur attribue des rangs moyens exacts et calcule la corrélation sur les rangs, comme SPSS, Jamovi et SciPy.</div></details>
     </div>
 
     <h3>Outils et tests associés</h3>
     <div class="cross-grid">
-      <a class="cross-card" href="/fr/outils/test-normalite-shapiro-wilk/"><strong>Avant : test de normalité</strong><span>Vérifiez Shapiro-Wilk ou K-S pour confirmer Spearman ou Pearson.</span></a>
+      <a class="cross-card" href="/fr/outils/test-normalite-shapiro-wilk/"><strong>Avant : test de normalité</strong><span>Vérifiez Shapiro-Wilk ou K-S pour confirmer Spearman ou Pearson.</span></a>
       <a class="cross-card" href="/fr/outils/regression-lineaire-simple-apa7/"><strong>Régression linéaire simple (R² et β)</strong><span>Si vous voulez aussi prédire Y à partir de X, avec tableau APA 7.</span></a>
       <a class="cross-card" href="/fr/outils/test-u-mann-whitney-apa7/"><strong>Comparer 2 groupes (Mann-Whitney)</strong><span>Si vous devez comparer deux groupes plutôt que relier des variables.</span></a>
       <a class="cross-card" href="/herramientas/contraste-hipotesis-apa7/" hreflang="es"><strong>Sélecteur de tests APA 7</strong><span>Donne aussi accès à Wilcoxon (avant-après) et à Kruskal-Wallis (3 groupes ou plus).</span></a>
@@ -256,7 +256,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">À quoi ressemble le résultat</h2><figure style="margin:0;"><img src="/fr/outils/img/exemple-tableau-apa7-correlation-spearman-pearson.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemple de tableau APA 7 : Corrélation de Spearman et de Pearson entre Burnout_CBI et Anxiete_GAD7 (n = 16)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Corrélation de Spearman et de Pearson entre Burnout_CBI et Anxiete_GAD7 (n = 16). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
-  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
+  <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
     <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
     <a class="wb-next-link" href="/herramientas/limpiar-encuestas-excel/" hreflang="es">Nettoyer un questionnaire</a>
@@ -264,7 +264,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Auteur technique : <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Dernière révision : <time datetime="2026-12-25">25 déc. 2026</time></span><span>Calcul local dans votre navigateur (aucune donnée envoyée) · Vérifié avec R et SciPy</span></div>
 </main>
 
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">

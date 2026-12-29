@@ -1,38 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-es="/herramientas/tamano-muestral-tesis/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sample Size Calculator (Finite/Infinite + Attrition · APA 7) | BIVEC</title>
-  <meta name="description" content="Calculate minimum sample size for finite or infinite populations with dropout buffer and export an APA 7 Word methodology table." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sample Size Calculator for a Thesis or Survey (APA 7) | BIVEC</title>
+  <meta name="description" content="Free sample size calculator for your dissertation, thesis or survey (finite or infinite population), with Cochran's formula and an APA 7 paragraph for Word." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/sample-size-calculator/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sample-size-calculator/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/calculateur-taille-echantillon/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sample Size Calculator (Finite/Infinite + Attrition · APA 7) | BIVEC" />
-  <meta property="og:description" content="Calculate minimum sample size for finite or infinite populations with dropout buffer and export an APA 7 Word methodology table." />
-  <meta property="og:url" content="https://somosbivec.com/en/tools/sample-size-calculator/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Sample Size Calculator (Cochran + Attrition)","url":"https://somosbivec.com/en/tools/sample-size-calculator/","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Open Lab","item":"https://somosbivec.com/en/"},{"@type":"ListItem","position":2,"name":"APA 7 Calculators","item":"https://somosbivec.com/en/tools/"},{"@type":"ListItem","position":3,"name":"Sample Size Calculator (Cochran + Attrition)","item":"https://somosbivec.com/en/tools/sample-size-calculator/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Free Sample Size Calculator for a Thesis (with APA 7 paragraph)" />
+  <meta property="og:description" content="Work out n for a finite or infinite population (Cochran), adjust for non-response and copy the exact wording for your Methods chapter." />
+  <meta property="og:url" content="https://somosbivec.com/en/tools/sample-size-calculator/" />
+  <meta property="og:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-sample-size-calculator.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Sample Size Calculator for a Thesis (APA 7): BIVEC Open Lab", "url": "https://somosbivec.com/en/tools/sample-size-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-16", "dateModified": "2026-12-18", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.", "Hernández-Sampieri, R., & Mendoza, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Sample Size for a Thesis", "item": "https://somosbivec.com/en/tools/sample-size-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use a finite population and when an infinite one?", "acceptedAnswer": {"@type": "Answer", "text": "Use a finite population when you know the exact headcount (for example, 420 students in a degree programme). Use an infinite population when you do not know the exact number or it is above 100,000 people (from there on the result settles at 385 for 95% / 5%)."}}, {"@type": "Question", "name": "Why is p set at 0.50 (50%) when there is no previous data?", "acceptedAnswer": {"@type": "Answer", "text": "Because p = 0.50 gives the largest possible variance ( p · q = 0.25 ), so you get the safest sample size and never underestimate how many participants you need."}}, {"@type": "Question", "name": "How do I give my questionnaires to that sample without copying errors?", "acceptedAnswer": {"@type": "Answer", "text": "If you run your own survey in Google Forms or Microsoft Forms, download the answers as an Excel or CSV file once data collection closes. Do not retype anything by hand: copy the columns and paste them directly. In our survey data cleaner you can remove careless rows for free, and in the reliability calculator you can check internal consistency before you run any test."}}, {"@type": "Question", "name": "Which Z value goes with each confidence level?", "acceptedAnswer": {"@type": "Answer", "text": "90% corresponds to Z = 1.645 , 95% (the standard in social and health sciences) to Z = 1.96 and 99% to Z = 2.576 ."}}, {"@type": "Question", "name": "Why do I keep seeing 384 or 385 people?", "acceptedAnswer": {"@type": "Answer", "text": "With 95% confidence, a 5% margin and p = .50, Cochran's formula gives 384.16. You cannot survey 0.16 of a person, so this page rounds up to 385. Some books round down to 384; either is recognised if you cite the formula."}}, {"@type": "Question", "name": "Should I use Cochran, Slovin or the Krejcie and Morgan table?", "acceptedAnswer": {"@type": "Answer", "text": "All three answer the same question: how many people you need to survey from a known population. Cochran lets you choose the confidence level and the expected proportion, and Krejcie and Morgan is a ready-made table for 95% and 5%. Check whether your department names one."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root {
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:920px; margin:0 auto; padding:2.8rem 1.25rem 4.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.35rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:64ch; margin:0 0 1.75rem; }
+    .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.75rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
+    .field { margin-bottom:0.95rem; }
+    .field label { display:block; font-size:0.82rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
+    .field small { display:block; font-size:0.75rem; color:var(--muted-2); margin-top:0.24rem; }
+    .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .pill { height:36px; padding:0 0.8rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .res-hero { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; text-align:center; margin-bottom:1rem; }
+    .res-lbl { font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-2); }
+    .res-num { font-size:2.6rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
+    .res-sub { font-size:0.82rem; color:var(--muted); }
+    .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.95rem 1rem; font-size:0.84rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; min-height:42px; padding:0.52rem 1.05rem; line-height:1.3; text-align:center; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .bridge { margin-top:1.1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; line-height:1.52; }
+    .bridge strong { display:block; margin-bottom:0.25rem; color:#0F766E; }
+    .bridge a { display:inline-block; margin-top:0.55rem; font-weight:700; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
+    .info-sec { margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:74ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-variant-numeric:tabular-nums; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
+    @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
+  
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box strong{color:#142B47;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
+    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+  </style>
+  <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261229v381" defer></script>
+  <meta property="og:locale" content="en_US" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-sample-size-calculator.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/en/bivec-accion.js?v=20261229v381" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/sample-size-calculator/#webpage", "url": "https://somosbivec.com/en/tools/sample-size-calculator/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-sample-size-calculator.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-sample-size-calculator.webp", "width": 1200, "height": 729, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Parameters and sample size calculation (Cochran's formula)", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -55,7 +150,7 @@
       <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey cleaner</a>
       <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
       <a class="bvc-nav-link" href="/developers/#planes-api">API</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/tamano-muestral-tesis/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search tool or calculator — Ctrl K" title="Search tool or calculator — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -67,35 +162,331 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><a class="bvc-mob-a" href="/en/">Home (EN)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Charts and tables</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network analysis</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio Hub →</a></div></details><a class="bvc-mob-a" href="/en/tools/">APA 7 Calculators</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a class="bvc-mob-a" href="/en/datasets/">Open Datasets</a><a class="bvc-mob-a" href="/developers/#planes-api">REST API & MCP</a><a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/en/datasets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Datasets</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="bvc-crumb" aria-label="Breadcrumb"><a href="/en/tools/">← Free tools</a><span aria-hidden="true">/</span><span aria-current="page">Sample size</span></nav>
+  <h1>Sample size calculator for a thesis or survey</h1>
+  <p class="bvc-simple">How many people do you need to survey? Type the total and we'll tell you.</p>
+  <p class="lead" style="margin:0 0 1.25rem;">Find out in one click how many people to survey, and download your table and paragraph ready for Word (APA 7).</p>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/en/">BIVEC Open Lab</a><span>›</span><a href="/en/tools/">APA 7 Calculators</a><span>›</span><span>Sample Size Calculator (Cochran + Attrition)</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">APA 7 Calculator · 100% Browser-Local · Word .docx</span>
-      <h1>Sample Size Calculator (Cochran + Attrition)</h1>
-      <p class="lead">Calculate minimum sample size for finite or infinite populations with dropout buffer and export an APA 7 Word methodology table.</p>
-      <div class="bpt-badges"><span>100% local (0 bytes uploaded)</span><span>Exact R / Python parity</span><span>APA 7 Word (.docx) table</span><span>Free · No account</span></div>
+  <div class="calc-grid">
+    <section class="card" aria-label="Sampling parameters">
+      <h2>1. Your study</h2>
+      <div class="field">
+        <label>Do you know how many people there are in total?</label>
+        <div class="pill-row" id="popTypePills">
+          <button type="button" class="pill active" data-v="finite" onclick="setPopType('finite', this)">Yes, I know the total</button>
+          <button type="button" class="pill" data-v="infinite" onclick="setPopType('infinite', this)">I don't know / It's very large</button>
+        </div>
+      </div>
+
+      <div class="field" id="fieldPopN">
+        <label for="inN">Total number of people (N)</label>
+        <input id="inN" type="number" min="10" max="100000000" value="400" oninput="recalc()" />
+        <small>Example: total enrolled students, patients seen or employees in the company.</small>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label for="inLoss">Extra margin for incomplete questionnaires (optional)</label>
+        <select id="inLoss" onchange="recalc()">
+          <option value="0" selected>No extra margin (0%)</option>
+          <option value="0.10">+10% recommended to be safe</option>
+          <option value="0.15">+15% recommended for online surveys</option>
+          <option value="0.20">+20% extra margin</option>
+        </select>
+      </div>
+
+      <details class="adv-opt">
+        <summary>Technical options (95% confidence · 5% margin of error)</summary>
+        <div class="field">
+          <label for="inConf">Confidence level <button type="button" class="bvc-q-btn" aria-label="Which confidence level should I choose?" data-bvc-tip="95% (Z = 1.96) is the near-universal standard in theses, surveys and scientific papers. Only go up to 99% in medical studies that need high precision.">?</button></label>
+          <select id="inConf" onchange="recalc()">
+            <option value="1.645|90">90 % (Z = 1,645)</option>
+            <option value="1.96|95" selected>95% (University standard)</option>
+            <option value="2.576|99">99% (High precision)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inErr">Maximum margin of error <button type="button" class="bvc-q-btn" aria-label="Which margin of error should I use?" data-bvc-tip="±5% is the standard for theses. Going down to ±3% gives a finer result but almost triples the number of questionnaires you will have to collect.">?</button></label>
+          <select id="inErr" onchange="recalc()">
+            <option value="0.03">3% (High precision)</option>
+            <option value="0.05" selected>5% (University standard)</option>
+            <option value="0.07">7% (Exploratory study)</option>
+            <option value="0.10">10% (Short pilot)</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="inP">Expected proportion (p) <button type="button" class="bvc-q-btn" aria-label="Why is it left at 50% (0.50)?" data-bvc-tip="If no previous study gives you the exact percentage, 50% is the most conservative value: it guarantees a large enough sample in any scenario.">?</button></label>
+          <select id="inP" onchange="recalc()">
+            <option value="0.5" selected>50% (Safest standard)</option>
+            <option value="0.3">30 % (p = 0,30)</option>
+            <option value="0.2">20 % (p = 0,20)</option>
+          </select>
+        </div>
+      </details>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">More APA 7 calculators</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/en/tools/cronbach-alpha-mcdonald-omega/"><h3>Cronbach's Alpha &amp; McDonald's Omega Calculator</h3><p>Free browser-local Cronbach's alpha and McDonald's omega calculator with item-if-deleted stats and 1-click APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/aikens-v-content-validity/"><h3>Aiken's V Content Validity Calculator</h3><p>Compute Aiken's V with Penfield &amp; Giacobbi 95% confidence intervals from expert panel ratings locally in your browser and export an APA 7 Word table.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/shapiro-wilk-normality-test/"><h3>Shapiro-Wilk Normality Test Calculator</h3><p>Exact Royston Shapiro-Wilk W and p-value calculator with skewness, kurtosis, parametric test guidance, and APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/en/tools/chi-square-apa7-calculator/"><h3>Chi-Square (χ²) &amp; Fisher's Exact Calculator</h3><p>Compute Pearson chi-square, 2×2 Fisher's exact p-value, and Cramér's V locally in your browser with instant APA 7 Word (.docx) table export.</p><span class="bpt-go">→</span></a>
+
+    <section class="card" aria-label="Result and APA 7 wording">
+      <h2>2. People to survey and text for Word</h2>
+      <div class="res-hero">
+        <div class="res-lbl">You need to survey at least</div>
+        <div id="outN" class="res-num">197</div>
+        <div id="outSub" class="res-sub">participants minimum (Cochran's formula for N = 400)</div>
+      </div>
+
+      <div id="apaOut" class="apa-box"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="exportSampleDocx()">Download as Word (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copy APA 7 paragraph</button>
+        <span id="copySt" class="status-msg" role="status"></span>
+      </div>
+
+      <div id="bivecBridge" class="bridge"></div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Methods guide: Cochran's formula for finite and infinite populations</h2></summary>
+    <div class="bvc-info-body">
+
+    
+    <p>To justify your sample size to an examining committee or an ethics board (IRB / REC), this tool applies <strong>Cochran's (1977)</strong> standard formula, also found in classic research methods textbooks such as <strong>Hernández-Sampieri and Mendoza (2018)</strong>, for both an <strong>infinite population</strong> and a <strong>finite population</strong>. It always rounds up to the next whole number, so you never fall below the precision you state.</p>
+
+    <div class="formula-box">Infinite: n₀ = (Z² · p · q) / e² | Finite: n = n₀ / [1 + (n₀ − 1) / N] | With attrition (r): n_adj = ⌈n / (1 − r)⌉</div>
+
+    <h2>Quick sample size table (finite and infinite population, 95% / 5%)</h2>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table">
+      <table class="guide-tbl">
+        <caption>Minimum sample size by population N (95% confidence, p = 0.50, Cochran's formula)</caption>
+        <thead><tr><th scope="col">Population size (N)</th><th scope="col">Margin e = 5%</th><th scope="col">With +15% online attrition</th><th scope="col">Margin e = 3%</th></tr></thead>
+        <tbody>
+          <tr><td><strong>100</strong> people</td><td>80</td><td>95</td><td>92</td></tr>
+          <tr><td><strong>250</strong> people</td><td>152</td><td>179</td><td>203</td></tr>
+          <tr><td><strong>500</strong> people</td><td>218</td><td>257</td><td>341</td></tr>
+          <tr><td><strong>1,000</strong> people</td><td>278</td><td>328</td><td>517</td></tr>
+          <tr><td><strong>5,000</strong> people</td><td>357</td><td>420</td><td>880</td></tr>
+          <tr><td><strong>Infinite / unknown</strong></td><td>385</td><td>453</td><td>1.068</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <h3>Sample size examples by field of study</h3>
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Scrollable data table">
+      <table class="guide-tbl">
+        <caption>Typical sample sizes (Cochran's formula at 95% / 5%) by faculty</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">Usual population (N)</th><th scope="col">Recommended sample (n)</th><th scope="col">Practical note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nursing and Medicine</strong></td><td>Outpatients (N = 320)</td><td>n = 175 (+10 % = 195)</td><td>If N &lt; 100, it usually makes sense to survey everyone (a full census).</td></tr>
+          <tr><td><strong>Psychology and Education</strong></td><td>Students at one institution (N = 650)</td><td>n = 242 (+15 % = 285)</td><td>Allow for people who do not give consent or who answer at random.</td></tr>
+          <tr><td><strong>Business and Marketing</strong></td><td>Consumers in a city (N > 100,000)</td><td>n = 385 (+10 % = 428)</td><td>Use an infinite population, stratified by age or area.</td></tr>
+          <tr><td><strong>Social Sciences</strong></td><td>Households in a municipality (N = 4,500)</td><td>n = 355</td><td>Combine cluster sampling with the finite formula.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Practical tips to avoid comments from your committee</h3>
+    <ul>
+      <li><strong>Say whether your sampling is probability or non-probability:</strong> Cochran gives the best size under simple random sampling. If you collect by convenience or snowball, say so openly in the <em>Participants</em> section and present the calculated sample as a minimum target.</li>
+      <li><strong>Plan for quality-control exclusions:</strong> online surveys often lose between 10% and 15% to incomplete answers or careless patterns (such as answering "3" to everything). Build in that cushion from the start.</li>
+      <li><strong>Cochran vs. statistical power (G*Power):</strong> use Cochran for descriptive, prevalence or institutional surveys; for hypothesis tests with small effect sizes (<em>r</em>, Cohen's <em>d</em> or multiple regression), also state the statistical power you want (1 − β ≥ 0.80).</li>
+    </ul>
+
+    <h3>Frequently asked questions</h3>
+    <div class="faq-list">
+      <details>
+        <summary>When should I use a finite population and when an infinite one?</summary>
+        <div class="faq-a">Use a <strong>finite population</strong> when you know the exact headcount (for example, 420 students in a degree programme). Use an <strong>infinite population</strong> when you do not know the exact number or it is above 100,000 people (from there on the result settles at 385 for 95% / 5%).</div>
+      </details>
+      <details>
+        <summary>Why is p set at 0.50 (50%) when there is no previous data?</summary>
+        <div class="faq-a">Because <em>p = 0.50</em> gives the largest possible variance (<em>p · q = 0.25</em>), so you get the safest sample size and never underestimate how many participants you need.</div>
+      </details>
+      <details>
+        <summary>How do I give my questionnaires to that sample without copying errors?</summary>
+        <div class="faq-a">If you run your own survey in Google Forms or Microsoft Forms, download the answers as an Excel or CSV file once data collection closes. Do not retype anything by hand: copy the columns and paste them directly. In our <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;">survey data cleaner</a> you can remove careless rows for free, and in the <a href="/en/tools/cronbach-alpha-mcdonald-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">reliability calculator</a> you can check internal consistency before you run any test.</div>
+      </details>
+      <details>
+        <summary>Which Z value goes with each confidence level?</summary>
+        <div class="faq-a">90% corresponds to <code>Z = 1.645</code>, 95% (the standard in social and health sciences) to <code>Z = 1.96</code> and 99% to <code>Z = 2.576</code>.</div>
+      </details>
+    </div>
+
+    <h3>Next steps in your method</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/potencia-estadistica-gpower/" hreflang="es"><strong>Statistical power (like G*Power)</strong><span>Work out the minimum n from the effect size (d, r, f) and power 1−β.</span></a>
+      <a class="cross-card" href="/en/tools/aikens-v-content-validity/"><strong>Aiken's V Calculator (95% CI)</strong><span>Validate your items with expert judges and copy your APA 7 table.</span></a>
+      <a class="cross-card" href="/en/tools/cronbach-alpha-mcdonald-omega/"><strong>Cronbach's alpha and omega (ω)</strong><span>Check the reliability of your pilot and spot reversed items.</span></a>
+      <a class="cross-card" href="/herramientas/consentimiento-informado-tesis/" hreflang="es"><strong>Informed Consent (22 countries, in Spanish)</strong><span>Create an editable consent form in Word (.docx) and PDF based on your country's law.</span></a>
+    </div>
+    </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Why do I keep seeing 384 or 385 people?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">With 95% confidence, a 5% margin and p = .50, Cochran&#x27;s formula gives 384.16. You cannot survey 0.16 of a person, so this page rounds up to 385. Some books round down to 384; either is recognised if you cite the formula.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Should I use Cochran, Slovin or the Krejcie and Morgan table?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">All three answer the same question: how many people you need to survey from a known population. Cochran lets you choose the confidence level and the expected proportion, and Krejcie and Morgan is a ready-made table for 95% and 5%. Check whether your department names one.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources: <a href="https://ask.ifas.ufl.edu/publication/PD006" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Israel, University of Florida: Determining sample size</a>; <a href="https://researchbasics.education.uconn.edu/sample-size/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Siegle, University of Connecticut: Determining sample size</a>; <a href="https://library.soton.ac.uk/sample-sizes" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">University of Southampton Library: Sample sizes</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-sample-size-calculator.webp" width="1200" height="729" loading="lazy" decoding="async" alt="Example APA 7 table: Parameters and sample size calculation (Cochran&#x27;s formula)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Parameters and sample size calculation (Cochran&#x27;s formula). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
+  <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
+    <a class="wb-next-link" href="/en/tools/">See all calculators</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Technical author: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Last reviewed: <time datetime="2026-12-25">Dec 25, 2026</time></span><span>Runs locally in your browser (no data uploaded) · Checked against R and SciPy</span></div>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/en/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Independent open-science biostatistics, APA 7 calculators, and 600 DPI scientific figures running 100% locally in your browser (0 bytes uploaded).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">APA 7 Calculators</p><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's Alpha &amp; Omega</a><a href="/en/tools/aikens-v-content-validity/">Aiken's V Content Validity</a><a href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk Normality</a><a href="/en/tools/reliable-change-index-rci/">Clinical RCI</a><a href="/en/tools/">All EN Calculators →</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio &amp; Data</p><a href="/en/studio/">BIVEC Studio Hub</a><a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a href="/en/survey-data-cleaner/">Survey Data Cleaner</a><a href="/en/datasets/">Open Datasets</a><a href="/en/bivec-psy/">BIVEC-PSY AI Safety</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/">Português (Brasil)</a><a href="/fr/">Français</a><a href="/">Español (ES)</a></div>
-      </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">API &amp; Editions</p><a href="/developers/#planes-api">REST API &amp; MCP Plans</a><a href="/pt/ferramentas/tamanho-amostral-tcc/">Português (Brasil)</a><a href="/fr/outils/calculateur-taille-echantillon/">Français</a><a href="/herramientas/tamano-muestral-tesis/">Español (ES)</a></div>
+      </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Open Science</span><span>0 bytes uploaded · Local browser engine · MIT License</span></div></div></footer><script>
+var _popType = "finite";
+function setPopType(t, btn) {
+  _popType = t;
+  document.querySelectorAll("#popTypePills .pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+  document.getElementById("fieldPopN").style.display = (t === "finite") ? "block" : "none";
+  recalc();
+}
+var _lastSampleRes = null;
+function parseSampleNum(v, fallback) {
+  var s = String(v == null ? "" : v).trim().replace(/\s+/g, "");
+  if (!s) return fallback;
+  if (s.indexOf(",") >= 0 && s.indexOf(".") === -1) s = s.replace(",", ".");
+  var n = parseFloat(s);
+  return Number.isFinite(n) ? n : fallback;
+}
+function recalc() {
+  var rawN = String(document.getElementById("inN").value || "400").trim();
+  var cleanN = rawN.replace(/[.\s,](?=\d{3}(?:\b|\D))/g, "").replace(/[^\d]/g, "");
+  var N = Math.max(10, parseInt(cleanN || "400", 10) || 400);
+  var confParts = (document.getElementById("inConf").value || "1.96|95").split("|");
+  var Z = parseSampleNum(confParts[0], 1.96);
+  var confPct = confParts[1] || "95";
+  var eRaw = parseSampleNum(document.getElementById("inErr").value, 0.05);
+  var e = Math.max(0.005, Math.min(0.49, eRaw > 1 ? eRaw / 100 : eRaw));
+  var pRaw = parseSampleNum(document.getElementById("inP").value, 0.5);
+  var p = Math.max(0.01, Math.min(0.99, pRaw > 1 ? pRaw / 100 : pRaw));
+  var lossRaw = parseSampleNum(document.getElementById("inLoss").value, 0);
+  var loss = Math.max(0, Math.min(0.95, lossRaw >= 1 ? lossRaw / 100 : lossRaw));
 
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","sample_size","en");});</script>
+  var n0 = (Z * Z * p * (1 - p)) / (e * e);
+  var nBase = (_popType === "finite") ? Math.ceil(n0 / (1 + (n0 - 1) / N)) : Math.ceil(n0);
+  var nFinalRaw = loss > 0 ? Math.ceil(nBase / (1 - loss)) : nBase;
+  var cappedAtN = (_popType === "finite" && nFinalRaw > N);
+  var nFinal = cappedAtN ? N : nFinalRaw;
+
+  document.getElementById("outN").textContent = nFinal.toLocaleString("en-US");
+  document.getElementById("outSub").textContent = cappedAtN
+    ? "participants (full census: the +" + Math.round(loss * 100) + "% on n = " + nBase.toLocaleString("en-US") + " exceeds N = " + N.toLocaleString("en-US") + ")"
+    : (loss > 0
+      ? "participants (base n = " + nBase.toLocaleString("en-US") + " + a " + Math.round(loss * 100) + "% allowance for attrition)"
+      : (_popType === "finite"
+          ? "participants minimum (Cochran's formula for N = " + N.toLocaleString("en-US") + ")"
+          : "participants minimum (Cochran's formula for an infinite population)"));
+
+  var ePct = Math.round(e * 1000) / 10;
+  var pPct = Math.round(p * 100);
+  var popTxt = _popType === "finite"
+    ? "a finite population of N = " + N.toLocaleString("en-US") + " people"
+    : "an infinite population or one of unknown size";
+  var lossTxt = cappedAtN
+    ? " With an expected non-response rate of " + Math.round(loss * 100) + "% (which would exceed the available population), the full census was surveyed, N = " + N.toLocaleString("en-US") + " participants."
+    : (loss > 0
+      ? " Assuming an estimated non-response or quality-control exclusion rate of " + Math.round(loss * 100) + "%, the final recruitment target was set at n = " + nFinal.toLocaleString("en-US") + " participants."
+      : "");
+
+  var apa = "Participants and sample size\n"
+    + "Sample size was determined with Cochran's formula (1977; cf. Hernández-Sampieri & Mendoza, 2018) for " + popTxt
+    + ", assuming a confidence level of " + confPct + "% (Z = " + Z.toString()
+    + "), a maximum margin of error of " + String(ePct) + "% and a conservative expected proportion of p = " + (p.toFixed(2))
+    + " (" + pPct + "%), which gave a required minimum of n = " + nBase.toLocaleString("en-US") + " participants (computed with BIVEC Open Lab, https://somosbivec.com/en/tools/sample-size-calculator/)." + lossTxt
+    + "\n\nReferences:\nCochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.\nHernández-Sampieri, R., & Mendoza, C. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill.";
+  document.getElementById("apaOut").textContent = apa;
+
+  _lastSampleRes = {
+    popType: _popType, N: N, Z: Z, confPct: confPct, ePct: ePct, p: p, lossPct: Math.round(loss * 100),
+    nBase: nBase, nFinal: nFinal, cappedAtN: cappedAtN,
+    narrative: "Sample size was determined with Cochran's formula (1977; cf. Hernández-Sampieri & Mendoza, 2018) for " + popTxt
+      + ", assuming a confidence level of " + confPct + "% (Z = " + Z.toString()
+      + "), a maximum margin of error of " + String(ePct) + "% and an expected proportion of p = " + (p.toFixed(2))
+      + " (" + pPct + "%), giving a minimum of n = " + nBase.toLocaleString("en-US") + " participants." + lossTxt
+  };
+
+  var bridge = document.getElementById("bivecBridge");
+  bridge.innerHTML = "<strong>Next step for your sample of n = " + nFinal.toLocaleString("en-US") + " people (any field or survey)</strong>"
+    + "Create your consent form in 30 seconds or have experts review the questions of your own questionnaire."
+    + "<br><a href=\"/herramientas/consentimiento-informado-tesis/\">Create an informed consent form (Word/PDF, in Spanish) →</a> · <a href=\"/herramientas/v-de-aiken/\">Validate a questionnaire with Aiken's V →</a>"
+    + "<span style=\"display:block;margin-top:0.45rem;font-size:0.77rem;color:#475569;font-weight:400;\">Does your questionnaire measure something with several questions, such as burnout, motivation or satisfaction? Check first that its items work together with the <a href=\"/en/tools/cronbach-alpha-mcdonald-omega/\" style=\"margin-top:0;font-weight:600;\">Cronbach's alpha and omega calculator</a>.</span>";
+}
+function copyApa(btn) {
+  var txt = document.getElementById("apaOut").textContent;
+  var st = document.getElementById("copySt");
+  if (window.BivecCopy) {
+    window.BivecCopy(txt, btn, "✓ Copied", function (ok) {
+      if (st) { st.textContent = ok ? "✓ Copied" : "Select and copy by hand"; setTimeout(function () { st.textContent = ""; }, 2200); }
+    });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      if (st) { st.textContent = "✓ Copied"; setTimeout(function () { st.textContent = ""; }, 2200); }
+    });
+  }
+}
+function exportSampleDocx() {
+  if (!_lastSampleRes) recalc();
+  if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) return;
+  var r = _lastSampleRes;
+  var rows = [
+    ["Type of population", r.popType === "finite" ? "Finite (N = " + r.N.toLocaleString("en-US") + ")" : "Infinite / unknown"],
+    ["Confidence level (1 − α)", r.confPct + "% (Z = " + r.Z.toString() + ")"],
+    ["Maximum margin of error (e)", r.ePct + "%"],
+    ["Expected proportion (p)", r.p.toFixed(2) + " (q = " + (1 - r.p).toFixed(2) + ")"],
+    ["Minimum sample size (n)", String(r.nBase.toLocaleString("en-US"))],
+    ["Allowance for attrition / non-response", r.lossPct > 0 ? ("+" + r.lossPct + "%" + (r.cappedAtN ? " (capped at census N)" : "")) : "0% (no adjustment)"],
+    ["Recommended final target", String(r.nFinal.toLocaleString("en-US")) + " participants"]
+  ];
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Sample_Size_Cochran_APA7.docx",
+    tableNumber: "Table 1",
+    tableTitle: "Parameters and sample size calculation (Cochran's formula)",
+    headers: ["Statistical parameter", "Value used"],
+    rows: rows,
+    alignments: ["left", "right"],
+    note: "Computed with Cochran's (1977) formula, rounded up to the next whole number to guarantee the stated precision.",
+    paragraphs: [r.narrative],
+    references: [
+      "Cochran, W. G. (1977). *Sampling techniques* (3rd ed.). John Wiley & Sons.",
+      "Hernández-Sampieri, R., & Mendoza, C. (2018). *Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta*. McGraw-Hill."
+    ],
+    toolSlug: "tamano-muestral-tesis",
+    toolUrl: "https://somosbivec.com/en/tools/sample-size-calculator/"
+  });
+}
+(function applyUrlParams() {
+  try {
+    var sp = new URLSearchParams(location.search);
+    if (sp.has("N") || sp.has("n")) document.getElementById("inN").value = sp.get("N") || sp.get("n");
+    if (sp.has("e")) { var elE = document.getElementById("inErr"); if (elE) elE.value = sp.get("e"); }
+    if (sp.has("p")) { var elP = document.getElementById("inP"); if (elP) elP.value = sp.get("p"); }
+    if (sp.has("loss")) { var elL = document.getElementById("inLoss"); if (elL) elL.value = sp.get("loss"); }
+    if (sp.has("conf")) {
+      var cm = { "90": "1.645|90", "95": "1.96|95", "99": "2.576|99" }[sp.get("conf")];
+      if (cm) document.getElementById("inConf").value = cm;
+    }
+    if ((sp.get("type") || "").toLowerCase() === "infinite") {
+      var infBtn = document.querySelectorAll("#popTypePills .pill")[1];
+      if (infBtn) { setPopType("infinite", infBtn); return; }
+    }
+  } catch (e) {}
+  recalc();
+})();
+</script>
+
+<script src="/shared/i18n/en/bivec-smart-input.js?v=20261229v381" defer></script>
 </body>
 </html>
