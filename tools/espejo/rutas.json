@@ -2,7 +2,8 @@
  "/": {
   "en": "/en/",
   "pt": "/pt/",
-  "fr": "/fr/"
+  "fr": "/fr/",
+  "espejo": 1
  },
  "/big-five/": {
   "pt": "/pt/big-five/"
@@ -229,5 +230,11 @@
   "en": "/en/studio/",
   "pt": "/pt/studio/",
   "fr": "/fr/studio/"
+ },
+ "/voluntariado/": {
+  "en": "/en/volunteering/",
+  "pt": "/pt/voluntariado/",
+  "fr": "/fr/benevolat/",
+  "espejo": 1
  }
 }

@@ -31,7 +31,7 @@ const allHtmlFiles = walkHtml(ROOT).sort();
 console.log(`=== verify_i18n_identity_v374 (${i18nFiles.length} i18n / ${allHtmlFiles.length} total HTML) ===`);
 
 check("1. All 80 international pages share exact canonical header, Studio 2-col dropdown, Ctrl+K, dual theme, drawer, backdrop & dock", () => {
-  assert.strictEqual(i18nFiles.length, 126, `Expected 126 i18n pages, found ${i18nFiles.length}`);
+  assert.strictEqual(i18nFiles.length, 129, `Expected 129 i18n pages, found ${i18nFiles.length}`);
   const required = [
     'id="siteHeader"',
     'class="bvc-hdr"',

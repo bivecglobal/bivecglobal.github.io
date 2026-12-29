@@ -88,8 +88,17 @@ def ld_cambia(o, f, k=None):
     return f(o, 'ld') if isinstance(o, str) and k in CLAVES and LETRA.search(o) else o
 def final_js(s):
     r = s[s.index('</main>'):]; return re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*json)[^>]*>[\s\S]*?</script>', r)
+# Lo que cambia en una página antes de traducirla (lo que no existe o no aplica fuera del español).
+def previo(es, s):
+    s = s.replace('="./', '="/').replace(', ./img/', ', /img/')
+    if es == '/':
+        s = re.sub(r'\s*<li><div><div class="ini-t-row"><strong>Riesgo laboral en (?:Ecuador|México)[\s\S]*?</li>', '', s)
+        s = s.replace('href="/tesis/">\n        <span class="ini-art', 'href="/herramientas/contraste-hipotesis-apa7/">\n        <span class="ini-art').replace('href="/instituciones/#sst"', 'href="/herramientas/iramuteq-web-reinert/"')
+        for a, b in (('MDT-58 · NOM-035 · 6 países', 'Entrevistas · IRaMuTeQ'), ('Evaluar mi empresa', 'Analizar entrevistas'), ('Riesgo psicosocial laboral con informe Word y Excel.', 'Agrupa los temas de tus textos sin instalar R.'), ('Ver normativa →', 'Abrir análisis de texto →'), ('Citas · Baremos · Word', '5 tipos de análisis · Word'), ('Qué test elegir, cómo citarlo y 27 calculadoras APA 7.', 'Di qué quieres comparar y te indicamos la prueba.'), ('Ver guía de tesis →', 'Elegir mi prueba →'), ('Avanzar mi tesis', 'Elegir prueba estadística'), ('6 suites laborales SST, ', ''), ('7 tests', '5 tests'), ('7 escalas', '5 escalas'), ('27 calculadoras', '24 calculadoras')): s = s.replace(a, b)
+    return s
+ALIAS = {'pt': {'/test-big-five-es/': '/pt/big-five/', '/test-phq-gad-es/': '/pt/phq-gad/', '/test-orientacion-vocacional/': '/pt/orientacao-vocacional/', '/test-burnout-cbi/': '/pt/burnout-laboral/'}, 'en': {}, 'fr': {}}
 def textos(ruta):
-    s = lee(ruta + 'index.html'); L = []; f = lambda t, c: (L.append((c, t)), t)[1]
+    s = previo('/' + ruta, lee(ruta + 'index.html')); L = []; f = lambda t, c: (L.append((c, t)), t)[1]
     for v in cabeza(s).values(): v and f(v, 'cab')
     for x in ld(s): ld_cambia(json.loads(x), f)
     recorre(partes(s)[1], f)
@@ -139,6 +148,7 @@ def ruta(u, l):
     m = re.match(r'(https://somosbivec\.com)?(/[^?#]*)([?#].*)?$', u)
     if not m: return u
     d, p, q = m.group(1) or '', m.group(2), m.group(3) or ''
+    if p in ALIAS[l]: return d + ALIAS[l][p] + q
     if p in RUTAS and RUTAS[p].get(l): return d + RUTAS[p][l] + q
     return u
 def enlaces(s, l):
@@ -220,7 +230,7 @@ def pon_alternos(s, es):
     s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\r?\n?', '', s)
     return re.sub(r'([ \t]*<link rel="canonical"[^>]*>)\r?\n', lambda m: m.group(1) + '\n' + alternos(es), s, count=1)
 def arma(es, l, L):
-    s = lee(es[1:] + 'index.html'); cfg = LANGS[l]; cab, main, fin = partes(s); hdr, pie = plantilla(l)
+    s = previo(es, lee(es[1:] + 'index.html')); cfg = LANGS[l]; cab, main, fin = partes(s); hdr, pie = plantilla(l)
     head = cab[:cab.index('<body')]; body = re.search(r'<body[^>]*>', cab).group(0)
     head = re.sub(r'<html lang="[^"]*"', f'<html lang="{cfg["html"]}" data-es="{es}"', head)
     head = re.sub(r'(<title>)([^<]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'txt'), head)
@@ -238,6 +248,13 @@ def arma(es, l, L):
     main = re.sub(r'href="\.\./([^"]*)"', r'href="/herramientas/\1"', main)
     medio = ''.join(re.findall(r'<script\b[\s\S]*?</script>\n?', fin[:fin.index('<footer')])) if '<footer' in fin else ''; scr = medio + fin[fin.index('</footer>') + 9:]; scr = recorre(scr, L)
     if 'bivec-i18n-pages.css' not in head: pass
+    ex = os.path.join(AQUI, 'extra', f'{l}-inicio.html')
+    if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
+    if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
+    if es == '/' and l != 'pt':  # fuera del español y el portugués, lo primero son las calculadoras (los tests están en español)
+        main = main.replace('class="ini-b" href="/evaluacion/"', 'class="ini-b" href="@@"').replace('<p class="hero-sublink">', '<p class="hero-sublink" data-x>', 1)
+        main = re.sub(r'(data-x>[\s\S]*?href=")/herramientas/', r'\1/evaluacion/', main, count=1).replace(' data-x', '').replace('@@', '/herramientas/')
+    main = main.replace('font-weight:600;color:#475569;">', 'font-weight:600;color:#475569;white-space:nowrap;">')
     o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
     o = codigo_pagina(compartidos(o, l), l)
     o = o.replace('href="/">Español', f'href="{es}">Español')

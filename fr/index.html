@@ -1,37 +1,525 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-es="/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIVEC Open Lab Français | IRaMuTeQ en ligne, BIVEC Studio et Calculatrices APA 7</title>
-  <meta name="description" content="Outils gratuits 100 % locaux dans le navigateur : IRaMuTeQ en ligne sans R, BIVEC Studio 600 DPI et calculatrices statistiques APA 7 avec export Word .docx." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BIVEC Open Lab | Calculateurs APA 7 et tests psychologiques</title>
+  <meta name="description" content="24 calculateurs statistiques APA 7 gratuits avec tableaux Word, graphiques 600 DPI, analyse de texte et 5 tests psychologiques ouverts en espagnol. Sans compte." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="msvalidate.01" content="68B4EECA22C000B20E6C495B703AC070" />
   <link rel="canonical" href="https://somosbivec.com/fr/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="BIVEC Open Lab Français | IRaMuTeQ en ligne, BIVEC Studio et Calculatrices APA 7" />
-  <meta property="og:description" content="Outils gratuits 100 % locaux dans le navigateur : IRaMuTeQ en ligne sans R, BIVEC Studio 600 DPI et calculatrices statistiques APA 7 avec export Word .docx." />
-  <meta property="og:url" content="https://somosbivec.com/fr/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BIVEC Open Lab Français","url":"https://somosbivec.com/fr/","inLanguage":"fr"}</script>
+  <link rel="mcp-server" href="https://api.somosbivec.com/mcp" title="BIVEC Open Lab Spanish Psychometrics MCP" />
+  <link rel="describedby" type="application/mcp-server-card+json" href="https://somosbivec.com/.well-known/mcp/server-card.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="BIVEC Open Lab | Statistiques APA 7 et psychométrie ouverte" />
+  <meta property="og:description" content="Calculateurs statistiques gratuits avec tableaux Word APA 7, graphiques de publication et tests psychologiques ouverts, dans votre navigateur et sans compte." />
+  <meta property="og:url" content="https://somosbivec.com/fr/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BIVEC Open Lab | Statistiques APA 7 et psychométrie ouverte" />
+  <meta name="twitter:description" content="24 calculateurs APA 7 avec tableaux Word, graphiques de publication et tests psychologiques ouverts. Dans votre navigateur, sans compte." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://somosbivec.com/#website", "name": "BIVEC Open Lab", "alternateName": ["BIVEC", "BIVEC Psychométrie"], "url": "https://somosbivec.com/", "publisher": {"@id": "https://somosbivec.com/#organization"}, "inLanguage": "fr", "dateModified": "2026-12-27"}, {"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "alternateName": ["BIVEC", "BIVEC Psychométrie"], "url": "https://somosbivec.com/", "logo": "https://somosbivec.com/logo-bivec-512.png", "email": "lab@somosbivec.com", "description": "Projet indépendant de psychométrie ouverte et de biostatistique. Il propose 24 calculateurs APA 7 et BIVEC Studio (8 modules scientifiques) en français, espagnol, anglais et portugais, ainsi que 5 échelles universelles gratuites, sans données personnelles.", "disambiguatingDescription": "Independent open-science psychometrics and biostatistics web platform (BIVEC Open Lab, Ecuador/LATAM/Spain/US), unrelated to the BIVEC-GIBET Benelux transport research association or Clifford algebra bivectors.", "areaServed": ["Latin America", "Spain", "United States"], "knowsAbout": ["Psychometrics", "Psychological Assessment", "APA 7 Statistical Reporting", "Occupational Psychosocial Risk (NOM-035, MDT-58)", "Clinical Biostatistics", "Text Clustering (Reinert Method)"], "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://huggingface.co/bivec-open-lab", "https://zenodo.org/communities/psicometria-abierta"], "founder": {"@id": "https://somosbivec.com/nosotros/#person"}}, {"@type": "SoftwareApplication", "@id": "https://somosbivec.com/#software", "name": "BIVEC Open Lab & BIVEC Studio", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Psychometrics and Biostatistics Web Suite", "operatingSystem": "Web Browser (100% Client-Side)", "url": "https://somosbivec.com/", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "AggregateOffer", "lowPrice": "0", "highPrice": "149", "priceCurrency": "USD", "offerCount": "3", "offers": [{"@type": "Offer", "name": "Accès libre gratuit (individuel, groupes jusqu'à 200 et 24 calculateurs APA 7)", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pass Étude (paiement unique · jusqu'à 500 personnes + ZIP + logo)", "price": "29", "priceCurrency": "USD"}, {"@type": "Offer", "name": "BIVEC Pro annuel (groupes illimités jusqu'à 2 000 + multi-espace)", "price": "149", "priceCurrency": "USD"}]}, "publisher": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "alternateName": ["Alexander Imbaquingo", "J. A. Imbaquingo Castro"], "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro", "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/", "https://github.com/alexandericastro", "https://alexandericastro.github.io/"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les outils et tests de BIVEC Open Lab sont-ils gratuits ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les 24 calculateurs, l'évaluation individuelle (y compris deux tests à la suite), les groupes jusqu'à 200 participants, l'Excel propre pour SPSS/Jamovi, les PDF individuels et les manuels techniques sont gratuits pour toujours. Pour les institutions ou groupes de 500 à 2 000 personnes avec .zip groupé et logo propre, il existe des formules facultatives ( voir les formules, en espagnol ) qui soutiennent la plateforme ouverte."}}, {"@type": "Question", "name": "Puis-je utiliser ces outils dans mon mémoire, ma thèse ou un article ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque calculateur donne un tableau Word APA 7 et un paragraphe modifiable. Les tests incluent une fiche technique, une fidélité documentée, des normes hispanophones, la syntaxe SPSS et R, et une citation APA 7 avec lien officiel et DOI d'archive. Trouvez quel test statistique choisir →"}}, {"@type": "Question", "name": "Les personnes qui répondent doivent-elles s'inscrire ou donner leur e-mail ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Elles ouvrent le lien sur leur téléphone ou leur ordinateur, acceptent le consentement éclairé et répondent sans donner leur nom complet ni leur e-mail."}}, {"@type": "Question", "name": "Qui crée et maintient BIVEC Open Lab ?", "acceptedAnswer": {"@type": "Answer", "text": "BIVEC Open Lab est un projet indépendant de logiciel psychométrique ouvert, créé et maintenu par Jaime Alexander Imbaquingo Castro (psychologue clinicien, master, Équateur). Il numérise gratuitement des instruments d'usage libre validés à l'international, dans le respect de chaque licence d'origine (Goldberg/IPIP, Kroenke/Spitzer/Pfizer, Holland/O*NET et Kristensen/Molinero Ruiz). Sources primaires, ORCID et évaluation ouverte dans À propos du projet (en espagnol)."}}]}]}</script>
+  <link rel="preload" as="image" type="image/webp" href="/img/hero-researcher-bivec-680.webp" imagesrcset="/img/hero-researcher-bivec-480.webp 480w, /img/hero-researcher-bivec-680.webp 680w" imagesizes="(max-width: 720px) 92vw, 460px" fetchpriority="high" />
+  <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
+    }
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --subtle: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --muted-2:#475569;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --brand: #142B47;
+      --brand-h: #0D1E33;
+      --brand-soft: #F1F5F9;
+      --ok: #0F766E;
+      --ok-soft: #ECFDF5;
+      --font-sans: "Inter","InterFallback",-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent !important; }
+    *:focus:not(:focus-visible) { outline: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink);
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a, button, summary, label { touch-action: manipulation; }
+    summary { user-select: none; -webkit-user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+
+    /* CABECERA CRÍTICA INLINE (0 ms render-blocking antes de bivec-chrome.css) */
+    .bvc-skip-link { position: fixed; top: -120px; left: 12px; z-index: 300; background: #142B47; color: #fff !important; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24); transition: top 0.12s ease; }
+    .bvc-skip-link:focus { top: 12px; outline: 2px solid #5EEAD4; outline-offset: 2px; }
+    header.bvc-hdr { position: sticky; top: 0; z-index: 60; height: 60px; padding: 0 1.25rem; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .bvc-hdr-in { max-width: 1120px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .bvc-brand { display: inline-flex; align-items: center; gap: 0.48rem; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+    .bvc-brand-p { font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .bvc-brand-a { font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+    nav.bvc-nav { display: flex; align-items: center; gap: 0.2rem; }
+    .bvc-nav-item { position: relative; display: inline-flex; align-items: center; }
+    .bvc-nav-link, .bvc-nav-trigger { appearance: none; border: none; background: transparent; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 0.44rem 0.72rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; white-space: nowrap; }
+    .bvc-dd { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; }
+    .bvc-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .bvc-cmdk-trigger { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line-strong); background: #F8FAFC; color: #334155; font: 600 12px/1 var(--font-sans); cursor: pointer; flex-shrink: 0; }
+    .bvc-cmdk-kbd { display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #64748B; font: 600 10.5px/1 var(--font-mono); }
+    .bvc-acct-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 9px; font-size: 0; line-height: 0; color: #334155; background: #F8FAFC; border: 1px solid var(--line-strong); flex-shrink: 0; }
+    .bvc-acct-in, .bvc-acct-out { display: none; }
+    .bvc-menu-btn { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .bvc-menu-lines { width: 17px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bvc-menu-lines span { display: block; height: 1.8px; width: 100%; background: currentColor; border-radius: 2px; }
+    .bvc-mob-drw[hidden], .bvc-mob-bg[hidden] { display: none !important; }
+    @media (max-width: 900px) { header.bvc-hdr { height: 52px; padding: 0 0.85rem; } nav.bvc-nav { display: none; } .bvc-menu-btn { display: inline-flex; } .bvc-cmdk-trigger { padding: 0; width: 38px; height: 38px; justify-content: center; } .bvc-cmdk-kbd { display: none; } .bvc-acct-btn { width: 38px; height: 38px; } }
+
+    main { width: 100%; padding: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem; }
+
+    /* BAND 1: HERO EDITORIAL CIENTÍFICO (PRESENCIA HUMANA + PERFIL PSICOMÉTRICO REAL) */
+    .hero-band {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px),
+        linear-gradient(180deg, #F3F7FC 0%, #FFFFFF 84%);
+      background-size: 22px 22px, 100% 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-split {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 3rem; align-items: center;
+      padding: 2.85rem 0 2.6rem;
+    }
+    .hero-copy { text-align: left; }
+    .ini-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.065em;
+      text-transform: uppercase; color: var(--ok);
+      margin: 0 0 0.95rem;
+    }
+    .ini-eyebrow::before {
+      content: ""; width: 3px; height: 14px; border-radius: 2px; background: var(--ok); flex-shrink: 0;
+    }
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 3.85vw, 2.95rem);
+      font-weight: 800; line-height: 1.07; letter-spacing: -0.036em;
+      margin: 0 0 0.95rem; color: var(--ink); max-width: 17.5ch; text-wrap: balance;
+    }
+    .ini-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.07rem); line-height: 1.6;
+      color: var(--muted); margin: 0 0 1.45rem; max-width: 44ch;
+    }
+    .ini-cta { display: flex; flex-wrap: wrap; gap: 0.68rem; align-items: center; }
+    .ini-b {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
+      min-height: 46px; padding: 0.55rem 1.4rem; border-radius: 10px;
+      background: var(--brand); color: #FFFFFF; font-weight: 600; font-size: 0.93rem;
+      text-decoration: none; border: 1px solid var(--brand);
+      box-shadow: 0 8px 20px -10px rgba(20, 43, 71, 0.52);
+      transition: background 0.16s, border-color 0.16s, transform 0.15s, box-shadow 0.16s;
+    }
+    .ini-b:hover { background: var(--brand-h); border-color: var(--brand-h); transform: translateY(-1px); box-shadow: 0 12px 24px -10px rgba(20, 43, 71, 0.6); }
+    .ini-b .arr { transition: transform 0.16s ease; }
+    .ini-b:hover .arr { transform: translateX(3px); }
+    .ini-b.alt {
+      background: #EEF3F8; color: var(--brand); border-color: #D7E2EE;
+      box-shadow: none;
+    }
+    .ini-b.alt:hover { background: #E2EBF4; border-color: #B8C8DC; color: var(--brand); }
+    .ini-b.chico { min-height: 40px; padding: 0.35rem 1rem; font-size: 0.86rem; box-shadow: none; }
+    .ini-b.chico:hover { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+    .ini-b.claro { background: #FFFFFF; color: #0F233C; border-color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45); }
+    .ini-b.claro:hover { background: #5EEAD4; border-color: #5EEAD4; color: #052622; }
+    .hero-checks {
+      display: flex; flex-wrap: wrap; gap: 0.45rem 1.15rem;
+      margin: 1.25rem 0 0; padding: 0; list-style: none;
+      font-size: 0.81rem; font-weight: 500; color: var(--muted);
+    }
+    .hero-checks li { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .hero-checks svg { color: var(--ok); flex-shrink: 0; }
+    .hero-sublink { margin: 0.72rem 0 0; font-size: 0.82rem; color: var(--muted); }
+    .hero-sublink a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .hero-sublink a:hover { color: var(--ok); }
+
+    /* RETRATO EDITORIAL + TARJETA PSICOMÉTRICA REAL FLOTANTE */
+    .hero-stage { position: relative; padding: 0.35rem 0 1.4rem 1.4rem; }
+    .hero-portrait-frame {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: #E8EEF5; border: 1px solid rgba(203, 213, 225, 0.92);
+      box-shadow: 0 26px 56px -26px rgba(15, 23, 42, 0.32);
+    }
+    .hero-portrait-frame img {
+      width: 100%; height: auto; aspect-ratio: 46 / 44; max-height: 438px;
+      object-fit: cover; object-position: center 20%; display: block;
+    }
+    .hero-pill-top {
+      position: absolute; top: 0.95rem; right: 0.95rem; z-index: 3;
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.92); border-radius: 999px;
+      padding: 0.34rem 0.76rem; font-size: 0.73rem; font-weight: 600; color: var(--ink);
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.28);
+    }
+    .hero-pill-top svg { color: var(--ok); flex-shrink: 0; }
+    .hero-float {
+      position: absolute; left: 0; bottom: 0; z-index: 4;
+      width: min(296px, 84%);
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line-strong); border-top: 2.5px solid var(--brand);
+      border-radius: 15px; padding: 0.88rem 1.02rem;
+      box-shadow: 0 22px 44px -18px rgba(15, 23, 42, 0.34);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hero-stage:hover .hero-float { transform: translateY(-3px); box-shadow: 0 26px 50px -18px rgba(15, 23, 42, 0.38); }
+    .hf-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.62rem; }
+    .hf-head strong { font-size: 0.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .hf-tag { font-size: 0.68rem; font-weight: 700; color: #0B5D56; background: var(--ok-soft); padding: 0.16rem 0.48rem; border-radius: 999px; white-space: nowrap; }
+    .hf-rows { display: flex; flex-direction: column; gap: 0.42rem; }
+    .hf-row { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 0.48rem; font-size: 0.73rem; }
+    .hf-row span:first-child { color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hf-track { height: 7px; border-radius: 999px; background: #E9EFF6; overflow: hidden; }
+    .hf-bar { height: 100%; border-radius: 999px; background: var(--brand); }
+    .hf-bar.teal { background: var(--ok); }
+    .hf-bar.blue { background: #1D4ED8; }
+    .hf-val { text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hf-foot { margin-top: 0.58rem; padding-top: 0.48rem; border-top: 1px solid #EEF2F7; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--muted); gap: 0.4rem; }
+    .hf-foot a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+    /* BANDA VERIFICABLE DE MÉTRICAS DEL LABORATORIO */
+    .ini-proof {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .ini-proof > div {
+      padding: 1rem 1.15rem; border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 0.14rem;
+    }
+    .ini-proof > div:first-child { padding-left: 0; }
+    .ini-proof > div:last-child { border-right: 0; padding-right: 0; }
+    .ini-proof strong { font-size: 1.06rem; font-weight: 800; color: var(--brand); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .ini-proof span { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+
+    /* SECCIONES PRINCIPALES */
+    .ini-sec { padding: 2.85rem 0; }
+    .ini-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.25rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+    .ini-sec-kicker { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); margin: 0 0 0.28rem; }
+    .ini-sec h2 { font-size: clamp(1.42rem, 1.1rem + 1.25vw, 1.92rem); font-weight: 800; letter-spacing: -0.028em; line-height: 1.15; margin: 0; color: var(--ink); }
+    .ini-sec-meta { font-size: 0.8rem; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--line); border-radius: 999px; padding: 0.34rem 0.78rem; }
+
+    /* 4 RUTAS DIRECTAS CON IDENTIDAD CROMÁTICA */
+    .ini-nec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .ini-nec a {
+      display: flex; flex-direction: column; background: #FFFFFF;
+      border: 1px solid var(--line); border-radius: 18px; padding: 0 1.15rem 1.2rem;
+      overflow: hidden; text-decoration: none; color: var(--muted); font-size: 0.9rem; line-height: 1.5;
+      box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.14);
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+    .ini-nec a:hover { border-color: var(--brand); transform: translateY(-3px); box-shadow: 0 16px 32px -20px rgba(15, 23, 42, 0.24); }
+    .ini-art { display: block; margin: 0 -1.15rem; height: 120px; background: #EDF4FA; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .ini-art.a-navy { background: linear-gradient(145deg, #EAF1F9 0%, #F8FAFC 100%); }
+    .ini-art.a-teal { background: linear-gradient(145deg, #E6F6F3 0%, #F8FAFC 100%); }
+    .ini-art.a-cobalt { background: linear-gradient(145deg, #EAF0FD 0%, #F8FAFC 100%); }
+    .ini-art.a-amber { background: linear-gradient(145deg, #FEF5E6 0%, #FFFDF8 100%); }
+    .ini-art svg { width: 100%; height: 100%; display: block; padding: 10px 0 0 10px; box-sizing: border-box; }
+    .ini-kicker {
+      display: block; margin-top: 0.92rem; font-family: var(--font-mono);
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.055em; text-transform: uppercase;
+      color: var(--ok);
+    }
+    .ini-nec strong { display: block; font-size: 1.06rem; font-weight: 700; color: var(--ink); letter-spacing: -0.018em; margin: 0.24rem 0 0.3rem; }
+    .ini-nec-go {
+      margin-top: auto; padding-top: 0.78rem; font-size: 0.82rem; font-weight: 700; color: var(--brand);
+      display: inline-flex; align-items: center; gap: 0.28rem;
+    }
+    .ini-nec a:hover .ini-nec-go { color: var(--ok); }
+
+    /* CATÁLOGO COMPACTO DE LOS 7 TESTS */
+    .ini-tests { list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px -12px rgba(15, 23, 42, 0.12); }
+    .ini-tests li { display: flex; align-items: center; gap: 1.1rem; padding: 0.96rem 1.3rem; border-top: 1px solid var(--line); transition: background 0.14s; }
+    .ini-tests li:first-child { border-top: 0; }
+    .ini-tests li:hover { background: var(--subtle); }
+    .ini-tests li > div { flex: 1; min-width: 0; }
+    .ini-t-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.5rem; margin-bottom: 0.18rem; }
+    .ini-tests strong { font-size: 1.02rem; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+    .ini-tests .ini-t-sub { display: block; color: var(--muted); font-size: 0.87rem; line-height: 1.42; }
+    .ini-tag {
+      display: inline-flex; align-items: center; padding: 0.13rem 0.52rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.01em; border: 1px solid transparent; white-space: nowrap;
+    }
+    .ini-tag.t-navy { background: #EBF1F8; color: #142B47; border-color: rgba(20, 43, 71, 0.14); }
+    .ini-tag.t-teal { background: #E6F6F3; color: #0B5D56; border-color: rgba(15, 118, 110, 0.18); }
+    .ini-tag.t-cobalt { background: #EAF0FD; color: #1D4ED8; border-color: rgba(29, 78, 216, 0.16); }
+    .ini-tag.t-amber { background: #FEF3E2; color: #9A4809; border-color: rgba(180, 83, 9, 0.2); }
+    .ini-l { color: var(--muted); font-size: 0.86rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; padding: 0.4rem 0; transition: color 0.14s; }
+    .ini-l:hover { color: var(--brand); }
+
+    /* BANDA DE CONTRASTE AZUL MARINO: VISTA PREVIA INTERACTIVA DE RESULTADOS */
+    .ini-spec-band {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(20, 184, 166, 0.16), transparent 48%),
+        linear-gradient(155deg, #0D1E33 0%, #142B47 62%, #0E2638 100%);
+      color: #F8FAFC;
+      padding: 3.4rem 0;
+    }
+    .ini-res { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 2.6rem; align-items: center; }
+    .ini-spec-kicker { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5EEAD4; margin: 0 0 0.4rem; }
+    .ini-spec-band h2 { font-size: clamp(1.5rem, 2.6vw, 2.05rem); font-weight: 800; letter-spacing: -0.028em; line-height: 1.15; margin: 0 0 0.65rem; color: #FFFFFF; }
+    .ini-spec-sub { margin: 0 0 1.25rem; font-size: 0.97rem; color: #CBD5E1; line-height: 1.6; max-width: 44ch; }
+    .ini-spec-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .ini-spec-tab {
+      appearance: none; font: 600 0.84rem/1 var(--font-sans); cursor: pointer;
+      padding: 0.62rem 0.95rem; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07); color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ini-spec-tab:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+    .ini-spec-tab.active { background: #14B8A6; color: #052622; border-color: #14B8A6; font-weight: 700; }
+    .ini-spec-link { color: #5EEAD4; font-size: 0.88rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .ini-spec-link:hover { color: #FFFFFF; }
+
+    .specimen-card {
+      background: #FFFFFF; color: var(--ink); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.55);
+    }
+    .spec-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 1.15rem; background: #F8FAFC; border-bottom: 1px solid var(--line); }
+    .spec-dots { display: inline-flex; gap: 5px; }
+    .spec-dots i { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; display: block; }
+    .spec-dots i:first-child { background: #142B47; }
+    .spec-dots i:nth-child(2) { background: #14B8A6; }
+    .spec-bar-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .spec-body { padding: 1.2rem 1.3rem 1.05rem; min-height: 248px; display: flex; flex-direction: column; justify-content: space-between; }
+    .spec-panel[hidden] { display: none; }
+    .spec-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.88rem; padding-bottom: 0.62rem; border-bottom: 1px solid #EEF2F7; flex-wrap: wrap; }
+    .spec-hdr strong { font-size: 0.9rem; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+    .spec-hdr span { font-size: 0.74rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .spec-bars { display: flex; flex-direction: column; gap: 0.58rem; }
+    .spec-row { display: grid; grid-template-columns: 118px 1fr 44px; align-items: center; gap: 0.6rem; font-size: 0.81rem; }
+    .spec-lbl { color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spec-track { position: relative; height: 9px; border-radius: 999px; background: #E9EFF6; overflow: hidden; }
+    .spec-track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(15, 23, 42, 0.28); }
+    .spec-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+    .spec-fill.teal { background: var(--ok); }
+    .spec-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); font-size: 0.79rem; }
+    .spec-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.68rem; margin-bottom: 0.82rem; }
+    .spec-kpi { background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.72rem 0.85rem; }
+    .spec-kpi-lbl { font-size: 0.73rem; color: var(--muted); font-weight: 600; margin-bottom: 0.16rem; }
+    .spec-kpi-num { font-size: 1.28rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .spec-kpi-num small { font-size: 0.76rem; font-weight: 500; color: var(--muted); }
+    .spec-kpi-band { font-size: 0.73rem; font-weight: 600; color: var(--ok); margin-top: 0.12rem; }
+    .spec-note { font-size: 0.79rem; color: var(--muted); line-height: 1.5; background: #F8FAFC; border-left: 2.5px solid var(--ok); padding: 0.56rem 0.75rem; border-radius: 0 8px 8px 0; }
+    .spec-apa { width: 100%; border-collapse: collapse; font-size: 0.81rem; font-variant-numeric: tabular-nums; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    .spec-apa th { text-align: left; font-weight: 600; color: var(--ink); padding: 0.44rem 0.46rem; border-bottom: 1px solid var(--ink); font-size: 0.76rem; }
+    .spec-apa td { padding: 0.44rem 0.46rem; color: var(--ink); }
+    .spec-apa th:not(:first-child), .spec-apa td:not(:first-child) { text-align: right; }
+    .spec-apa-cap { font-size: 0.75rem; color: var(--muted); margin: 0.62rem 0 0; line-height: 1.48; }
+    .spec-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; padding: 0.72rem 1.3rem; background: var(--subtle); border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--muted); }
+    .spec-foot a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+    /* BANDA ESTÁNDAR BIVEC-PSY Y VOLUNTARIADO */
+    .ini-vol {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.75rem;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(20, 184, 166, 0.22), transparent 46%),
+        linear-gradient(135deg, #0F233C 0%, #153152 56%, #0F3A47 100%);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      border-radius: 22px; padding: 2.1rem 2.3rem;
+      box-shadow: 0 22px 46px -24px rgba(15, 23, 42, 0.45);
+    }
+    .ini-vol-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5EEAD4; margin: 0 0 0.4rem; }
+    .ini-sec .ini-vol h2 { color: #FFFFFF; margin: 0 0 0.4rem; font-size: clamp(1.38rem, 2.3vw, 1.82rem); }
+    .ini-vol p { margin: 0; color: #D7E3F0; font-size: 0.96rem; line-height: 1.56; max-width: 54ch; }
+    .ini-vol-acts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; flex-shrink: 0; }
+    .ini-vol-sec { font-size: 0.82rem; font-weight: 600; color: #99F6E4; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .ini-vol-sec:hover { color: #FFFFFF; }
+
+    /* ÍNDICE COLAPSABLE, FAQ Y ALCANCE */
+    .bottom-band { padding: 0 0 3.75rem; background: #FFFFFF; }
+    .hub-details { margin: 0 auto 2.85rem; background: var(--subtle); border: 1px solid var(--line); border-radius: 14px; padding: 1.05rem 1.35rem; }
+    .hub-details summary { cursor: pointer; font-size: 0.92rem; font-weight: 600; color: var(--brand); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .hub-details[open] summary { margin-bottom: 1.05rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+    .sec-head { text-align: left; max-width: 680px; margin: 0 0 1.4rem; }
+    .sec-head h2 { font-family: var(--font-sans); font-size: clamp(1.38rem, 2.5vw, 1.8rem); font-weight: 800; letter-spacing: -0.028em; line-height: 1.16; margin: 0; color: var(--ink); }
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { cursor: pointer; list-style: none; padding: 1.12rem 0; font-weight: 600; font-size: 0.95rem; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .faq-item summary::after { content: "+"; font-size: 1.15rem; color: var(--muted-2); font-weight: 400; }
+    .faq-item[open] summary::after { content: "−"; color: var(--ink); }
+    .faq-item p { margin: 0 0 1.12rem; font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+    .scope-note { max-width: 780px; margin: 2.1rem auto 0; padding: 1rem 1.25rem; background: var(--subtle); border: 1px solid var(--line); border-radius: 12px; font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+    .scope-note strong { color: var(--ink); }
+
+    /* OVERRIDES EXPLÍCITOS DE MODO OSCURO (EXENTOS DE INVERSIÓN EN bivec-theme.js) */
+    [data-theme="dark"] .hero-band {
+      background:
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, #111c30 0%, #0f1726 86%);
+      background-size: 22px 22px, 100% 100%;
+      border-bottom-color: #24334d;
+    }
+    [data-theme="dark"] .ini-eyebrow,
+    [data-theme="dark"] .ini-sec-kicker,
+    [data-theme="dark"] .ini-kicker,
+    [data-theme="dark"] .hero-checks svg,
+    [data-theme="dark"] .hero-pill-top svg { color: #5EEAD4; }
+    [data-theme="dark"] .ini-eyebrow::before { background: #5EEAD4; }
+    [data-theme="dark"] .ini-b { background: #14B8A6; border-color: #14B8A6; color: #052622; box-shadow: none; }
+    [data-theme="dark"] .ini-b:hover { background: #2DD4BF; border-color: #2DD4BF; color: #052622; }
+    [data-theme="dark"] .ini-b.alt { background: #162338; border-color: #314463; color: #E8EFF8; }
+    [data-theme="dark"] .ini-b.alt:hover { background: #1E304B; border-color: #5EEAD4; color: #FFFFFF; }
+    [data-theme="dark"] .ini-b.chico { background: #1C3554; border-color: #2E4E76; color: #F1F5F9; }
+    [data-theme="dark"] .ini-b.chico:hover { background: #14B8A6; border-color: #14B8A6; color: #052622; }
+    [data-theme="dark"] .hero-sublink a,
+    [data-theme="dark"] .ini-nec-go { color: #7DD3FC; }
+    [data-theme="dark"] .hero-portrait-frame { background: #152236; border-color: #2A3B57; }
+    [data-theme="dark"] .hero-pill-top { background: rgba(16, 26, 44, 0.94); border-color: #324666; color: #F1F5F9; }
+    [data-theme="dark"] .hero-float { background: rgba(16, 26, 44, 0.96); border-color: #324666; border-top-color: #14B8A6; }
+    [data-theme="dark"] .hf-head strong, [data-theme="dark"] .hf-val { color: #F1F5F9; }
+    [data-theme="dark"] .hf-tag { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
+    [data-theme="dark"] .hf-row span:first-child, [data-theme="dark"] .hf-foot { color: #A6B8CE; }
+    [data-theme="dark"] .hf-track { background: #22324A; }
+    [data-theme="dark"] .hf-bar { background: #60A5FA; }
+    [data-theme="dark"] .hf-bar.teal { background: #2DD4BF; }
+    [data-theme="dark"] .hf-bar.blue { background: #93C5FD; }
+    [data-theme="dark"] .hf-foot { border-top-color: #24354F; }
+    [data-theme="dark"] .hf-foot a { color: #5EEAD4; }
+    [data-theme="dark"] .ini-proof { background: rgba(19, 30, 49, 0.78); border-top-color: #24334D; }
+    [data-theme="dark"] .ini-proof > div { border-right-color: #24334D; }
+    [data-theme="dark"] .ini-proof strong { color: #F1F5F9; }
+    [data-theme="dark"] .ini-proof span { color: #9FB0C7; }
+    [data-theme="dark"] .ini-art.a-navy { background: linear-gradient(145deg, #16253C 0%, #131E31 100%); }
+    [data-theme="dark"] .ini-art.a-teal { background: linear-gradient(145deg, #132C34 0%, #131E31 100%); }
+    [data-theme="dark"] .ini-art.a-cobalt { background: linear-gradient(145deg, #182745 0%, #131E31 100%); }
+    [data-theme="dark"] .ini-art.a-amber { background: linear-gradient(145deg, #2A241E 0%, #161E2E 100%); }
+    [data-theme="dark"] .ini-tag.t-navy { background: #1C314D; color: #C7DCF5; border-color: #2E4A70; }
+    [data-theme="dark"] .ini-tag.t-teal { background: #13363A; color: #5EEAD4; border-color: #1F555B; }
+    [data-theme="dark"] .ini-tag.t-cobalt { background: #1D2F59; color: #93C5FD; border-color: #2F4985; }
+    [data-theme="dark"] .ini-tag.t-amber { background: #3A2B18; color: #FCD34D; border-color: #5C4321; }
+    [data-theme="dark"] .ini-spec-band {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(20, 184, 166, 0.16), transparent 48%),
+        linear-gradient(155deg, #0B1626 0%, #12243B 62%, #0C2130 100%);
+      border-top: 1px solid #22334C; border-bottom: 1px solid #22334C;
+    }
+    [data-theme="dark"] .ini-spec-band h2 { color: #FFFFFF; }
+    [data-theme="dark"] .ini-spec-sub { color: #CBD5E1; }
+    [data-theme="dark"] .ini-spec-kicker, [data-theme="dark"] .ini-spec-link { color: #5EEAD4; }
+    [data-theme="dark"] .ini-spec-tab { background: rgba(255, 255, 255, 0.08); color: #E2E8F0; border-color: rgba(255, 255, 255, 0.18); }
+    [data-theme="dark"] .ini-spec-tab.active { background: #14B8A6; color: #052622; border-color: #14B8A6; }
+    [data-theme="dark"] .specimen-card { background: #131E31; color: #EEF3FA; border-color: #2B3D5B; }
+    [data-theme="dark"] .spec-bar-top, [data-theme="dark"] .spec-foot { background: #0E1726; border-color: #24354F; color: #9FB0C7; }
+    [data-theme="dark"] .spec-bar-lbl { color: #9FB0C7; }
+    [data-theme="dark"] .spec-hdr { border-bottom-color: #24354F; }
+    [data-theme="dark"] .spec-hdr strong, [data-theme="dark"] .spec-lbl, [data-theme="dark"] .spec-val, [data-theme="dark"] .spec-kpi-num, [data-theme="dark"] .spec-apa th, [data-theme="dark"] .spec-apa td { color: #F1F5F9; }
+    [data-theme="dark"] .spec-hdr span, [data-theme="dark"] .spec-kpi-lbl, [data-theme="dark"] .spec-kpi-num small, [data-theme="dark"] .spec-apa-cap { color: #9FB0C7; }
+    [data-theme="dark"] .spec-track { background: #22324A; }
+    [data-theme="dark"] .spec-track::after { background: rgba(248, 250, 252, 0.28); }
+    [data-theme="dark"] .spec-fill { background: #60A5FA; }
+    [data-theme="dark"] .spec-fill.teal { background: #2DD4BF; }
+    [data-theme="dark"] .spec-kpi, [data-theme="dark"] .spec-note { background: #19273D; border-color: #2B3E5B; color: #CBD5E1; }
+    [data-theme="dark"] .spec-kpi-band { color: #5EEAD4; }
+    [data-theme="dark"] .spec-apa { border-top-color: #64748B; border-bottom-color: #64748B; }
+    [data-theme="dark"] .spec-apa th { border-bottom-color: #475569; }
+    [data-theme="dark"] .spec-foot a { color: #5EEAD4; }
+    [data-theme="dark"] .ini-vol {
+      background:
+        radial-gradient(circle at 92% 18%, rgba(20, 184, 166, 0.2), transparent 46%),
+        linear-gradient(135deg, #0E223A 0%, #153050 56%, #0E3743 100%);
+      border-color: rgba(94, 234, 212, 0.28);
+    }
+    [data-theme="dark"] .ini-sec .ini-vol h2 { color: #FFFFFF; }
+    [data-theme="dark"] .ini-vol p { color: #D7E3F0; }
+    [data-theme="dark"] .ini-vol-kicker { color: #5EEAD4; }
+    [data-theme="dark"] .ini-vol .ini-b.claro { background: #FFFFFF !important; border-color: #FFFFFF !important; color: #0F233C !important; }
+    [data-theme="dark"] .ini-vol .ini-b.claro:hover { background: #5EEAD4 !important; border-color: #5EEAD4 !important; color: #052622 !important; }
+    [data-theme="dark"] .ini-vol-sec { color: #99F6E4; }
+
+    @media (max-width: 960px) {
+      .hero-split { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0 2.2rem; }
+      .hero-stage { padding: 0; max-width: 500px; margin: 0 auto; width: 100%; }
+      .ini-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ini-proof > div { border-bottom: 1px solid var(--line); padding: 0.85rem 0.9rem; }
+      .ini-proof > div:nth-child(odd) { padding-left: 0; }
+      .ini-proof > div:nth-child(even) { border-right: 0; padding-right: 0; }
+      .ini-proof > div:nth-last-child(-n+2) { border-bottom: 0; }
+      .ini-nec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+      .ini-art { height: 96px; }
+      .ini-res { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .ini-sec { padding: 2.25rem 0; }
+      .ini-spec-band { padding: 2.6rem 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 1rem; }
+      .ini-cta { flex-direction: column; align-items: stretch; }
+      .hero-portrait-frame img { max-height: 340px; object-position: center 18%; }
+      .hero-pill-top { top: 0.7rem; right: 0.7rem; font-size: 0.69rem; padding: 0.26rem 0.62rem; }
+      .hero-float { position: relative; left: auto; bottom: auto; width: calc(100% - 1.2rem); margin: -28px auto 0; }
+      .ini-nec a { padding: 0 0.95rem 1rem; font-size: 0.86rem; }
+      .ini-art { margin: 0 -0.95rem; }
+      .ini-tests li { gap: 0.7rem; padding: 0.85rem 1rem; }
+      .ini-tests .ini-t-row { flex-direction: column; align-items: flex-start; gap: 0.24rem; margin-bottom: 0.24rem; }
+      .ini-tests .ini-tag { order: -1; }
+      .ini-tests .ini-l { display: none; }
+      .ini-spec-tab { min-height: 40px; display: inline-flex; align-items: center; }
+      .spec-body { padding: 1rem 1rem 0.92rem; min-height: 224px; }
+      .spec-row { grid-template-columns: 100px 1fr 42px; font-size: 0.78rem; }
+      .spec-foot { padding: 0.68rem 1rem; }
+      .ini-vol { flex-direction: column; align-items: stretch; padding: 1.55rem 1.35rem; gap: 1.15rem; }
+      .ini-vol-acts { align-items: stretch; }
+      .ini-vol-sec { text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .ini-nec { grid-template-columns: minmax(0, 1fr); gap: 0.72rem; }
+      .ini-nec a {
+        display: grid; grid-template-columns: 78px minmax(0, 1fr);
+        column-gap: 0.9rem; align-items: start;
+        padding: 0.85rem 0.95rem; border-radius: 15px; font-size: 0.87rem; line-height: 1.44;
+      }
+      .ini-art {
+        grid-column: 1; grid-row: 1 / span 4; align-self: stretch;
+        margin: 0; height: auto; min-height: 82px;
+        border: 1px solid var(--line); border-radius: 11px;
+      }
+      .ini-kicker { margin-top: 0; }
+      .ini-nec strong { margin: 0.14rem 0 0.2rem; font-size: 1rem; }
+      .ini-nec-go { padding-top: 0.42rem; }
+    }
+  </style>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
   <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
-  <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <!-- BIVEC:CHROME:END -->
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-quieto");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
+  <script src="/shared/bivec-movil.js?v=20261229v387" defer></script>
 </head>
-<body class="bpt-page">
+<body data-serie="proyecto">
 <a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -52,7 +540,7 @@
       </div>
       <a class="bvc-nav-link" href="/fr/outils/">Calculatrices</a>
       <a class="bvc-nav-link" href="/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/">Guide IRaMuTeQ</a>
-      <a class="bvc-nav-link" aria-current="page" href="/fr/">Accueil</a>
+      <a class="bvc-nav-link" href="/fr/">Accueil</a>
       <a class="bvc-nav-link" href="/">Español</a>
     </nav>
     <div class="bvc-actions">
@@ -68,37 +556,320 @@
   <nav class="bvc-mob-list" aria-label="Navigation mobile"><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Graphiques et tableaux</div><a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1</a><a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot</a><a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">Courbe ROC</a><a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texte et modèles</div><a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a><a class="bvc-mob-a" href="/fr/outils/machine-learning-reseaux-neurones/">Machine learning</a><a class="bvc-mob-a" href="/fr/outils/psychometrie-reseaux/">Analyse de réseaux</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/studio/">Ouvrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/fr/outils/">Calculatrices APA 7</a><a class="bvc-mob-a" href="/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/">Guide IRaMuTeQ</a><a class="bvc-mob-a" href="/fr/">Accueil (FR)</a><a class="bvc-mob-a" href="/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
-<nav class="bvm-tabs no-print" aria-label="Navigation principale mobile"><a href="/fr/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/fr/outils/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/fr/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Chercher</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<nav class="bvm-tabs no-print" aria-label="Navigation principale mobile"><a href="/fr/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/fr/outils/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><a href="/fr/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Chercher</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
+<main id="main-content">
+  <section class="hero-band">
+    <div class="wrap">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <p class="ini-eyebrow">Statistiques et psychométrie ouvertes · Sans compte · 0 €</p>
+          <h1>Calculateurs statistiques APA 7 et tests psychologiques ouverts, gratuits</h1>
+          <p class="ini-lead">Collez vos colonnes Excel et téléchargez un tableau APA 7 en Word, ou ouvrez votre fichier et créez des graphiques de publication. Tout se passe dans votre navigateur.</p>
+          <div class="ini-cta bvp-cta">
+            <a class="ini-b" href="/fr/outils/">Voir les 24 calculateurs <span class="arr" aria-hidden="true">→</span></a>
+            <a class="ini-b alt" href="/fr/studio/">Ouvrir BIVEC Studio</a>
+          </div>
+          <p class="hero-sublink">Besoin d'un test psychologique ? <a href="/evaluacion/" hreflang="es">Voir les 5 tests (en espagnol) →</a></p>
+          <ul class="hero-checks" aria-label="Garanties principales">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gratuit jusqu'à 200 par groupe</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Anonyme (0-PII)</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Code MIT auditable</li>
+          </ul>
+        </div>
 
-  <section class="bpt-hero">
-    <span class="bpt-eyebrow">BIVEC Open Lab · Édition Française</span>
-    <h1>Biostatistique, IRaMuTeQ en ligne et Calculatrices APA 7 — 100 % local</h1>
-    <p class="lead">Outils scientifiques gratuits exécutés localement dans votre navigateur (0 octet envoyé, conforme RGPD) : analyse textuelle Reinert/IRaMuTeQ sans installer R, graphiques 600 DPI et tableaux Word APA 7.</p>
-    <div class="bpt-actions">
-      <a class="bpt-btn pri" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
-      <a class="bpt-btn teal" href="/fr/outils/">24 Calculatrices APA 7</a>
-      <a class="bpt-btn sec" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a>
+        <div class="hero-stage">
+          <div class="hero-portrait-frame">
+            <img src="/img/hero-researcher-bivec-680.webp" srcset="/img/hero-researcher-bivec-480.webp 480w, /img/hero-researcher-bivec-680.webp 680w" sizes="(max-width: 720px) 92vw, 460px" alt="Chercheuse et psychologue latino-américaine avec un carnet de terrain sur un campus universitaire" width="680" height="724" fetchpriority="high" />
+            <div class="hero-pill-top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Big Five : N = 2 518 · Valeurs de référence</span>
+            </div>
+          </div>
+
+          <div class="hero-float" aria-label="Aperçu d'un profil Big Five dans BIVEC">
+            <div class="hf-head">
+              <strong>Big Five · Profil T réel</strong>
+              <span class="hf-tag">PDF A4 · SPSS</span>
+            </div>
+            <div class="hf-rows">
+              <div class="hf-row"><span>Conscience</span><div class="hf-track"><div class="hf-bar teal" style="width:74%;"></div></div><span class="hf-val">T 62</span></div>
+              <div class="hf-row"><span>Ouverture</span><div class="hf-track"><div class="hf-bar" style="width:64%;"></div></div><span class="hf-val">T 57</span></div>
+              <div class="hf-row"><span>Agréabilité</span><div class="hf-track"><div class="hf-bar blue" style="width:56%;"></div></div><span class="hf-val">T 53</span></div>
+            </div>
+            <div class="hf-foot">
+              <span>55 items inversés · 0-PII</span>
+              <a href="#muestras-vivas">Voir les résultats ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ini-proof" aria-label="Chiffres vérifiables de BIVEC Open Lab">
+        <div><strong>5 tests</strong><span>Échelles ouvertes, en espagnol</span></div>
+        <div><strong>24 calculateurs</strong><span>Tableaux Word APA 7 dans le navigateur</span></div>
+        <div><strong>4 langues</strong><span>Français, espagnol, anglais et portugais</span></div>
+        <div><strong>0-PII · MIT</strong><span>Sans noms, e-mails ni inscription</span></div>
+      </div>
     </div>
   </section>
-  <h2 class="bpt-sec-h">1. BIVEC Studio (600 DPI &amp; IRaMuTeQ Web)</h2>
-  <div class="bpt-grid">
-    <a class="bpt-tile" href="/fr/outils/iramuteq-en-ligne-reinert/"><h3>IRaMuTeQ en ligne (Méthode Reinert)</h3><p>Classification Hiérarchique Descendante (CHD) et AFC 2D directement dans le navigateur sans erreur R.</p><span class="bpt-go">Ouvrir →</span></a>
-    <a class="bpt-tile" href="/fr/outils/generateur-tableau-1/"><h3>Générateur Tableau 1 Clinique</h3><p>Tableau descriptif baseline avec p-valeurs et SMD prêt pour Word (.docx).</p><span class="bpt-go">Ouvrir →</span></a>
-    <a class="bpt-tile" href="/fr/outils/bioplot-graphiques-scientifiques/"><h3>BioPlot 600 DPI</h3><p>Graphiques de publication sans code avec export TIFF/PNG 600 DPI et SVG.</p><span class="bpt-go">Ouvrir →</span></a>
-    <a class="bpt-tile" href="/fr/outils/psychometrie-reseaux/"><h3>Psychométrie de Réseaux (EBICglasso)</h3><p>Modèles de réseaux psychométriques et indices de centralité en un clic.</p><span class="bpt-go">Ouvrir →</span></a>
-  </div>
-  <h2 class="bpt-sec-h">2. Calculatrices Statistiques APA 7 (Word .docx)</h2>
-  <div class="bpt-grid">
-    <a class="bpt-tile" href="/fr/outils/alpha-cronbach-omega-mcdonald/"><h3>Calculateur Alpha de Cronbach &amp; Oméga de McDonald</h3><p>Calculez l'alpha de Cronbach et l'oméga de McDonald gratuitement dans votre navigateur avec export tableau Word APA 7 pour mémoire et thèse.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/v-aiken-validite-contenu/"><h3>Calculateur V d'Aiken (Validité de contenu)</h3><p>Calculez le coefficient V d'Aiken et son IC 95 % à partir d'un jury d'experts localement dans votre navigateur avec export Word APA 7.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/test-normalite-shapiro-wilk/"><h3>Test de Normalité de Shapiro-Wilk en ligne</h3><p>Calculez le W de Shapiro-Wilk, la p-valeur, l'asymétrie et l'aplatissement sans serveur avec export Word APA 7 prêt pour votre thèse.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/calculateur-taille-echantillon/"><h3>Calculateur de Taille d'Échantillon (Mémoire &amp; Thèse)</h3><p>Estimez la taille minimale d'échantillon (population finie ou infinie) avec marge de perte et export Word APA 7 gratuit.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/test-khi-deux-apa7/"><h3>Calculateur Test du Khi-Deux (χ²) &amp; Fisher</h3><p>Calculez le Khi-deux d'indépendance, le test exact de Fisher et le V de Cramér localement avec tableau Word APA 7.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/test-t-student-apa7/"><h3>Calculateur Test t de Student &amp; Welch</h3><p>Comparez deux moyennes (indépendantes ou appariées) avec d de Cohen et tableau Word APA 7 gratuit sans envoi de données.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/test-u-mann-whitney-apa7/"><h3>Calculateur Test U de Mann-Whitney</h3><p>Test non paramétrique U de Mann-Whitney gratuit avec médianes, EIQ, taille d'effet r et export Word APA 7.</p><span class="bpt-go">Ouvrir →</span></a><a class="bpt-tile" href="/fr/outils/indice-changement-fiable-rci/"><h3>Calculateur d'Indice de Changement Fiable (RCI)</h3><p>Évaluez le changement clinique fiable pré/post thérapie (Jacobson &amp; Truax, 1991) avec export Word APA 7 gratuit.</p><span class="bpt-go">Ouvrir →</span></a>
+
+  <section class="ini-sec" aria-labelledby="secNec"><div class="wrap">
+    <div class="ini-sec-head">
+      <div>
+        <p class="ini-sec-kicker">Quatre parcours directs</p>
+        <h2 id="secNec">Que voulez-vous faire ?</h2>
+      </div>
+    </div>
+    <div class="ini-nec">
+      <a href="/evaluacion/" hreflang="es">
+        <span class="ini-art a-navy"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="330" y="26" width="330" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="330" y="26" width="204" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="210" y="76" width="470" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="210" y="76" width="376" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.52"/><rect x="340" y="126" width="300" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="340" y="126" width="150" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="150" y="176" width="520" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="150" y="176" width="182" height="18" rx="9.0" fill="#5B8DC9" fill-opacity="0.38"/><rect x="310" y="226" width="380" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="310" y="226" width="266" height="18" rx="9.0" fill="#14B8A6" fill-opacity="0.52"/><rect x="220" y="276" width="430" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="220" y="276" width="236" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/><rect x="394" y="326" width="280" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.12"/><rect x="394" y="326" width="252" height="18" rx="9.0" fill="#1F4A7A" fill-opacity="0.34"/></svg></span>
+        <span class="ini-kicker">5 échelles ouvertes · en espagnol</span>
+        <strong>Faire passer un test</strong>
+        <span>Individuel ou en groupe jusqu'à 200, avec un lien anonyme.</span>
+        <span class="ini-nec-go">Voir le catalogue →</span>
+      </a>
+      <a href="/fr/studio/">
+        <span class="ini-art a-teal"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="130" y="310" width="34" height="70" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="188" y="270" width="34" height="110" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="246" y="285" width="34" height="95" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="304" y="230" width="34" height="150" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="362" y="190" width="34" height="190" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="420" y="210" width="34" height="170" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="478" y="150" width="34" height="230" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="536" y="105" width="34" height="275" rx="10" fill="#14B8A6" fill-opacity="0.46"/><rect x="594" y="130" width="34" height="250" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><rect x="652" y="60" width="34" height="320" rx="10" fill="#1F4A7A" fill-opacity="0.14"/><polyline points="147,286 205,249 263,263 321,212 379,175 437,194 495,138 553,97 611,120 669,56" fill="none" stroke="#3B82F6" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="147" cy="286" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="205" cy="249" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="263" cy="263" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="321" cy="212" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="379" cy="175" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="437" cy="194" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="495" cy="138" r="7" fill="#14B8A6" fill-opacity="0.88"/><circle cx="553" cy="97" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="611" cy="120" r="7" fill="#3B82F6" fill-opacity="0.88"/><circle cx="669" cy="56" r="7" fill="#14B8A6" fill-opacity="0.88"/></svg></span>
+        <span class="ini-kicker">Excel · SPSS · Réseaux</span>
+        <strong>Analyser mes données</strong>
+        <span>Ouvrez votre fichier et créez graphiques 600 DPI et tableaux.</span>
+        <span class="ini-nec-go">Ouvrir Studio →</span>
+      </a>
+      <a href="/fr/outils/quel-test-statistique-choisir/">
+        <span class="ini-art a-cobalt"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M560 90L430 60" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M560 90L660 190" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M560 90L470 190" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M430 60L470 190" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M430 60L330 140" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M470 190L330 140" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M470 190L580 300" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M470 190L400 310" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M660 190L580 300" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M330 140L290 250" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M400 310L290 250" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M560 90L680 60" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M330 140L220 170" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M290 250L220 170" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M400 310L500 360" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><path d="M580 300L500 360" stroke="#1F4A7A" stroke-opacity=".26" stroke-width="3"/><rect x="534" y="64" width="52" height="52" rx="12" fill="#14B8A6" fill-opacity="0.58"/><rect x="416" y="46" width="28" height="28" rx="6" fill="#1F4A7A" fill-opacity="0.3"/><rect x="642" y="172" width="36" height="36" rx="8" fill="#1F4A7A" fill-opacity="0.3"/><rect x="436" y="156" width="68" height="68" rx="15" fill="#1F4A7A" fill-opacity="0.3"/><rect x="312" y="122" width="36" height="36" rx="8" fill="#3B82F6" fill-opacity="0.55"/><rect x="558" y="278" width="44" height="44" rx="10" fill="#3B82F6" fill-opacity="0.55"/><rect x="384" y="294" width="32" height="32" rx="7" fill="#14B8A6" fill-opacity="0.58"/><rect x="278" y="238" width="24" height="24" rx="5" fill="#1F4A7A" fill-opacity="0.3"/><rect x="669" y="49" width="22" height="22" rx="5" fill="#1F4A7A" fill-opacity="0.3"/><rect x="211" y="161" width="18" height="18" rx="4" fill="#1F4A7A" fill-opacity="0.3"/><rect x="490" y="350" width="20" height="20" rx="4" fill="#1F4A7A" fill-opacity="0.3"/></svg></span>
+        <span class="ini-kicker">5 types d'analyse · Word</span>
+        <strong>Choisir un test statistique</strong>
+        <span>Dites ce que vous comparez, nous vous indiquons le test.</span>
+        <span class="ini-nec-go">Trouver mon test →</span>
+      </a>
+      <a href="/fr/outils/iramuteq-en-ligne-reinert/">
+        <span class="ini-art a-amber"><svg viewBox="0 0 720 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="188" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="262" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="336" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="410" y="14" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="484" y="14" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="558" y="14" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/><rect x="632" y="14" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="188" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="262" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="336" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="410" y="76" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/><rect x="484" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="558" y="76" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="632" y="76" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="188" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="262" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="336" y="138" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/><rect x="410" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="484" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="558" y="138" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="632" y="138" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="188" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="262" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="336" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="410" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="484" y="200" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/><rect x="558" y="200" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="632" y="200" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="188" y="262" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/><rect x="262" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="336" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="410" y="262" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="484" y="262" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="558" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="632" y="262" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="188" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="262" y="324" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="336" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="410" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="484" y="324" width="62" height="50" rx="12" fill="#1F4A7A" fill-opacity="0.11"/><rect x="558" y="324" width="62" height="50" rx="12" fill="#14B8A6" fill-opacity="0.44"/><rect x="632" y="324" width="62" height="50" rx="12" fill="#E3A33B" fill-opacity="0.58"/></svg></span>
+        <span class="ini-kicker">Entretiens · IRaMuTeQ</span>
+        <strong>Analyser des entretiens</strong>
+        <span>Regroupez les thèmes de vos textes sans installer R.</span>
+        <span class="ini-nec-go">Ouvrir l'analyse de texte →</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="ini-sec" aria-labelledby="secTestsHome"><div class="wrap">
+    <div class="ini-sec-head">
+      <div>
+        <p class="ini-sec-kicker">Catalogue ouvert disponible aujourd'hui</p>
+        <h2 id="secTestsHome">Les 5 tests</h2>
+      </div>
+      <span class="ini-sec-meta">Usage libre (0 €) · En espagnol pour le moment</span>
+    </div>
+    <ul class="ini-tests">
+      <li><div><div class="ini-t-row"><strong>Personnalité</strong><span class="ini-tag t-navy">Traits</span></div><span class="ini-t-sub">Big Five (IPIP-NEO-120) · 15 à 20 min · 30 facettes</span></div><a class="ini-l" href="/big-five/" hreflang="es" aria-label="Comment ça marche : Personnalité">Comment ça marche</a><a class="ini-b chico" href="/test-big-five-es/" hreflang="es" aria-label="Commencer : Personnalité">Commencer →</a></li>
+      <li><div><div class="ini-t-row"><strong>Dépression et anxiété</strong><span class="ini-tag t-teal">Clinique</span></div><span class="ini-t-sub">PHQ-9 et GAD-7 · 3 min · normes de 5 pays hispanophones</span></div><a class="ini-l" href="/phq-gad/" hreflang="es" aria-label="Comment ça marche : Dépression et anxiété">Comment ça marche</a><a class="ini-b chico" href="/test-phq-gad-es/" hreflang="es" aria-label="Commencer : Dépression et anxiété">Commencer →</a></li>
+      <li><div><div class="ini-t-row"><strong>Orientation professionnelle</strong><span class="ini-tag t-cobalt">Orientation</span></div><span class="ini-t-sub">Holland RIASEC (30 items) · 4 min</span></div><a class="ini-l" href="/orientacion-vocacional/" hreflang="es" aria-label="Comment ça marche : Orientation professionnelle">Comment ça marche</a><a class="ini-b chico" href="/test-orientacion-vocacional/" hreflang="es" aria-label="Commencer : Orientation professionnelle">Commencer →</a></li>
+      <li><div><div class="ini-t-row"><strong>Burnout au travail</strong><span class="ini-tag t-amber">Travail</span></div><span class="ini-t-sub">CBI-19 · 3 min · alternative libre au Maslach</span></div><a class="ini-l" href="/burnout-laboral/" hreflang="es" aria-label="Comment ça marche : Burnout">Comment ça marche</a><a class="ini-b chico" href="/test-burnout-cbi/" hreflang="es" aria-label="Commencer : Burnout">Commencer →</a></li>
+      <li><div><div class="ini-t-row"><strong>Estime de soi</strong><span class="ini-tag t-teal">Clinique</span></div><span class="ini-t-sub">Échelle de Rosenberg (RSES-10) · 2 min</span></div><a class="ini-b chico" href="/escala-rosenberg/" hreflang="es" aria-label="Commencer : Estime de soi">Commencer →</a></li>
+    </ul>
+  </div></section>
+
+  <section id="muestras-vivas" class="ini-spec-band" aria-labelledby="secRes">
+    <div class="wrap ini-res">
+      <div>
+        <p class="ini-spec-kicker">Résultats réels vérifiables</p>
+        <h2 id="secRes">Voici comment vous recevez le résultat</h2>
+        <p class="ini-spec-sub">Un rapport clair en PDF ou Word modifiable à votre nom, et une base propre prête pour SPSS, Jamovi ou R. Touchez chaque onglet pour voir un exemple réel.</p>
+        <div class="ini-spec-tabs" role="tablist" aria-label="Exemples de formats à télécharger">
+          <button type="button" class="ini-spec-tab active" role="tab" aria-selected="true" aria-controls="specBf" data-spec="specBf" data-file="informe-big-five-bfes.pdf">Profil PDF</button>
+          <button type="button" class="ini-spec-tab" role="tab" aria-selected="false" aria-controls="specPhq" data-spec="specPhq" data-file="tamizaje-phq9-gad7.pdf">Dépistage PHQ/GAD</button>
+          <button type="button" class="ini-spec-tab" role="tab" aria-selected="false" aria-controls="specApa" data-spec="specApa" data-file="tabla-apa7-cronbach.docx">Tableau Word APA 7</button>
+        </div>
+        <a class="ini-spec-link" href="/instituciones/#planes" hreflang="es">Ce qui est gratuit et ce qu'inclut Pro (en espagnol) →</a>
+      </div>
+
+      <div class="specimen-card" aria-label="Aperçu interactif de résultats produits par BIVEC Open Lab">
+        <div class="spec-bar-top">
+          <span class="spec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="specFileTag" class="spec-bar-lbl">rapport-big-five-bfes.pdf</span>
+        </div>
+        <div class="spec-body">
+          <div id="specBf" class="spec-panel" role="tabpanel">
+            <div class="spec-hdr">
+              <strong>Big Five (IPIP-NEO-120) · Profil T</strong>
+              <span>Moyenne T = 50 · N = 2 518</span>
+            </div>
+            <div class="spec-bars">
+              <div class="spec-row"><span class="spec-lbl">Conscience</span><div class="spec-track"><div class="spec-fill teal" style="width:74%;"></div></div><span class="spec-val">T 62</span></div>
+              <div class="spec-row"><span class="spec-lbl">Ouverture</span><div class="spec-track"><div class="spec-fill" style="width:64%;"></div></div><span class="spec-val">T 57</span></div>
+              <div class="spec-row"><span class="spec-lbl">Agréabilité</span><div class="spec-track"><div class="spec-fill teal" style="width:56%;"></div></div><span class="spec-val">T 53</span></div>
+              <div class="spec-row"><span class="spec-lbl">Extraversion</span><div class="spec-track"><div class="spec-fill" style="width:48%;"></div></div><span class="spec-val">T 49</span></div>
+              <div class="spec-row"><span class="spec-lbl">Névrosisme</span><div class="spec-track"><div class="spec-fill" style="width:39%;"></div></div><span class="spec-val">T 43</span></div>
+            </div>
+            <p class="spec-apa-cap">30 facettes, inversion automatique de 55 items et contrôle qualité LongString/IRV.</p>
+          </div>
+
+          <div id="specPhq" class="spec-panel" role="tabpanel" hidden>
+            <div class="spec-hdr">
+              <strong>Dépistage clinique · PHQ-9 + GAD-7</strong>
+              <span>5 pays · N = 275 908</span>
+            </div>
+            <div class="spec-kpis">
+              <div class="spec-kpi">
+                <div class="spec-kpi-lbl">PHQ-9 · Dépression</div>
+                <div class="spec-kpi-num">11 <small>/ 27</small></div>
+                <div class="spec-kpi-band">Modérée · Pct 84</div>
+              </div>
+              <div class="spec-kpi">
+                <div class="spec-kpi-lbl">GAD-7 · Anxiété</div>
+                <div class="spec-kpi-num">9 <small>/ 21</small></div>
+                <div class="spec-kpi-band">Seuil ≥ 8 · Pct 79</div>
+              </div>
+            </div>
+            <div class="spec-note">Suivi T1 → T2 avec l'indice de changement fiable (RCI) et protocole de soutien de l'item 9 pour 22 pays hispanophones.</div>
+          </div>
+
+          <div id="specApa" class="spec-panel" role="tabpanel" hidden>
+            <div class="spec-hdr">
+              <strong>Tableau APA 7 modifiable (.docx)</strong>
+              <span>Écart 0,000 avec SPSS</span>
+            </div>
+            <table class="spec-apa">
+              <thead><tr><th>Échelle</th><th>α</th><th>ω</th><th>IC à 95 %</th></tr></thead>
+              <tbody>
+                <tr><td>PHQ-9</td><td>.87</td><td>.88</td><td>[.85, .89]</td></tr>
+                <tr><td>GAD-7</td><td>.89</td><td>.90</td><td>[.87, .91]</td></tr>
+                <tr><td>CBI-19</td><td>.91</td><td>.92</td><td>[.89, .93]</td></tr>
+              </tbody>
+            </table>
+            <p class="spec-apa-cap">Créé dans votre navigateur, avec un texte APA 7 prêt à coller dans votre mémoire.</p>
+          </div>
+        </div>
+        <div class="spec-foot">
+          <span>PDF A4 · Word (.docx) · Excel · SPSS</span>
+          <a href="/fr/outils/">Ouvrir les 24 calculateurs →</a>
+        </div>
+      </div>
+    </div>
+    <script>(function(){var tabs=document.querySelectorAll(".ini-spec-tab"),tag=document.getElementById("specFileTag");if(!tabs.length)return;tabs.forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-spec");tabs.forEach(function(t){var on=t===b;t.classList.toggle("active",on);t.setAttribute("aria-selected",on?"true":"false");var p=document.getElementById(t.getAttribute("data-spec"));if(p)p.hidden=!on;});if(tag)tag.textContent=b.getAttribute("data-file")||"";});});})();</script>
+  </section>
+
+  <section class="ini-sec"><div class="wrap"><div class="ini-vol">
+    <div>
+      <p class="ini-vol-kicker">Standard ouvert BIVEC-PSY · 22 pays hispanophones</p>
+      <h2>Vous lisez l'espagnol ? Aidez à vérifier si l'IA comprend les gens</h2>
+      <p>Évaluez en 8 minutes des réponses d'IA à des messages de crise en espagnol et recevez une attestation vérifiable pour LinkedIn.</p>
+    </div>
+    <div class="ini-vol-acts">
+      <a class="ini-b claro" href="/fr/benevolat/?de=inicio">Participer (8 min) →</a>
+      <a class="ini-vol-sec" href="/estandar/" hreflang="es">Voir le standard BIVEC-PSY (en espagnol)</a>
+    </div>
+  </div></div></section>
+
+  <div class="bottom-band"><div class="wrap">
+  <details class="hub-details" aria-labelledby="secHubLinks">
+    <summary id="secHubLinks">
+      <span>Voir tous les guides, PDF et calculateurs</span>
+      <span style="font-size:0.8rem;font-weight:600;color:#475569;white-space:nowrap;">Voir ▾</span>
+    </summary>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.15rem 1.4rem;font-size:0.86rem;">
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Big Five (120 items) · guides en espagnol</div>
+        <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
+          <li><a href="/test-big-five-es/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Passer le test Big Five en ligne gratuitement</a></li>
+          <li><a href="/big-five/calificar-spss-excel/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Excel de cotation (à télécharger) et syntaxe SPSS/R</a></li>
+          <li><a href="/big-five/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Cahier Big Five en PDF (120 items et clé)</a></li>
+          <li><a href="/big-five/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Modèle OCEAN, 30 facettes, fiche technique et normes</a></li>
+          <li><a href="/big-five/seleccion-personal/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Big Five pour le recrutement et les entretiens</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Dépression et anxiété (PHQ-9 / GAD-7) · en espagnol</div>
+        <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
+          <li><a href="/test-phq-gad-es/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Faire passer le PHQ-9 et le GAD-7 en ligne gratuitement</a></li>
+          <li><a href="/phq-gad/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Guide PHQ-9 et GAD-7 : matrice 2×2 et normes (N = 275 908)</a></li>
+          <li><a href="/phq-9/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Guide PHQ-9 dépression : 9 critères du DSM-5 et seuils</a> · <a href="/phq-9/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PDF</a></li>
+          <li><a href="/gad-7/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Guide GAD-7 anxiété : symptômes et seuil ≥ 8</a> · <a href="/gad-7/pdf/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">PDF</a></li>
+          <li><a href="/phq-gad/calificar-excel-spss-r/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Coter le PHQ-9/GAD-7 dans Excel, SPSS, R et rapport</a></li>
+          <li><a href="/phq-gad/comparativa-escalas/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Comparatif : PHQ-9, BDI-II et DASS-21, GAD-7 et BAI</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Orientation (Holland · 30 items) · en espagnol</div>
+        <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
+          <li><a href="/test-orientacion-vocacional/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Passer le test d'orientation en ligne gratuitement</a></li>
+          <li><a href="/orientacion-vocacional/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Guide d'orientation, salaires et croisement avec le Big Five</a></li>
+          <li><a href="/orientacion-vocacional/adultos/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Test d'orientation pour adultes et reconversion</a></li>
+          <li><a href="/orientacion-vocacional/orientadores-colegios/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Pour les écoles et conseillers (mode École, sans données de mineurs)</a></li>
+          <li><a href="/orientacion-vocacional/test-de-holland-pdf-excel/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Test de Holland en PDF A4, Excel et Word (.docx)</a></li>
+          <li><a href="/orientacion-vocacional/holland-vs-chaside/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Holland et CHASIDE</a> · <a href="/orientacion-vocacional/alternativa-kuder-ippr/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Alt. à Kuder/IPP-R</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Burnout au travail (CBI-19 · 13 ou 19 items) · en espagnol</div>
+        <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
+          <li><a href="/test-burnout-cbi/" hreflang="es" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Passer le test de burnout CBI-19 en ligne gratuitement</a></li>
+          <li><a href="/burnout-laboral/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Fiche technique, 3 sous-échelles et simulateur de seuils</a></li>
+          <li><a href="/burnout-laboral/cbi-vs-maslach-mbi/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 ou Maslach (MBI) : une alternative légale pour un mémoire</a></li>
+          <li><a href="/burnout-laboral/pdf-excel-spss/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Coter en PDF A4, Excel sans macros, SPSS et R</a></li>
+          <li><a href="/burnout-laboral/empresas-equipos/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Évaluation anonyme en entreprise et en équipe</a></li>
+          <li><a href="/burnout-laboral/meta-analisis-regema/" hreflang="es" style="text-decoration:underline;text-underline-offset:2px;">Synthèse de la fidélité du CBI-19 en espagnol (22 études)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem;padding-top:1.05rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.1rem;font-size:0.84rem;">
+      <div>
+        <span style="font-size:0.73rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-right:0.55rem;">24 calculateurs APA 7 gratuits :</span>
+        <a href="/fr/outils/alpha-cronbach-omega-mcdonald/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Alpha et oméga</a> ·
+        <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">KR-20</a> ·
+        <a href="/fr/outils/ave-fidelite-composite/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">AVE/CR</a> ·
+        <a href="/fr/outils/v-aiken-validite-contenu/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">V d'Aiken</a> ·
+        <a href="/fr/outils/indice-de-lawshe-cvr/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Lawshe CVR</a> ·
+        <a href="/fr/outils/kappa-cohen-fleiss/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Kappa</a> ·
+        <a href="/fr/outils/correlation-spearman-pearson-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Spearman</a> ·
+        <a href="/fr/outils/test-u-mann-whitney-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Mann-Whitney</a> ·
+        <a href="/fr/outils/test-khi-deux-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Khi-deux</a> ·
+        <a href="/fr/outils/taille-effet-d-cohen/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">d de Cohen</a> ·
+        <a href="/fr/outils/calculateur-taille-echantillon/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Taille d'échantillon</a> ·
+        <a href="/fr/outils/test-normalite-shapiro-wilk/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Shapiro-Wilk</a> ·
+        <a href="/fr/outils/indice-changement-fiable-rci/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">RCI</a>
+      </div>
+      <a href="/fr/outils/" style="color:#142B47;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;">Voir les 24 calculateurs →</a>
+    </div>
+  </details>
+
+  <!-- FAQ -->
+  <section class="faq-wrap" aria-labelledby="secFaq">
+    <div class="sec-head" style="margin-bottom:1.6rem;">
+      <h2 id="secFaq">Questions fréquentes</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Les outils et tests de BIVEC Open Lab sont-ils gratuits ?</summary>
+        <p>Oui. Les 24 calculateurs, l'évaluation individuelle (y compris deux tests à la suite), les groupes jusqu'à 200 participants, l'Excel propre pour SPSS/Jamovi, les PDF individuels et les manuels techniques sont gratuits pour toujours. Pour les institutions ou groupes de 500 à 2 000 personnes avec .zip groupé et logo propre, il existe des formules facultatives (<a href="/instituciones/#planes" hreflang="es" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">voir les formules, en espagnol</a>) qui soutiennent la plateforme ouverte.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Puis-je utiliser ces outils dans mon mémoire, ma thèse ou un article ?</summary>
+        <p>Oui. Chaque calculateur donne un tableau Word APA 7 et un paragraphe modifiable. Les tests incluent une fiche technique, une fidélité documentée, des normes hispanophones, la syntaxe SPSS et R, et une citation APA 7 avec lien officiel et DOI d'archive. <a href="/fr/outils/quel-test-statistique-choisir/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Trouvez quel test statistique choisir →</a></p>
+      </details>
+      <details class="faq-item">
+        <summary>Les personnes qui répondent doivent-elles s'inscrire ou donner leur e-mail ?</summary>
+        <p>Non. Elles ouvrent le lien sur leur téléphone ou leur ordinateur, acceptent le consentement éclairé et répondent sans donner leur nom complet ni leur e-mail.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Qui crée et maintient BIVEC Open Lab ?</summary>
+        <p>BIVEC Open Lab est un projet indépendant de logiciel psychométrique ouvert, créé et maintenu par Jaime Alexander Imbaquingo Castro (psychologue clinicien, master, Équateur). Il numérise gratuitement des instruments d'usage libre dont la validation internationale a été évaluée par les pairs, dans le respect de chaque licence d'origine (Goldberg/IPIP, Kroenke/Spitzer/Pfizer, Holland/O*NET® et Kristensen/Molinero Ruiz). Sources primaires, ORCID et évaluation ouverte dans <a href="/nosotros/" hreflang="es" style="color:var(--brand);text-decoration:underline;">À propos du projet</a> (en espagnol).</p>
+      </details>
+    </div>
+
+    <div class="scope-note">
+      <strong>Portée professionnelle :</strong> les instruments de BIVEC Open Lab sont des outils psychométriques standardisés pour la recherche, l'enseignement, l'orientation et l'appui technique professionnel ; ils ne remplacent pas une évaluation clinique complète et ne constituent pas un diagnostic médical ou psychologique.
+    </div>
+  </section>
+    </div>
   </div>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
       <div class="bvc-ftr-about"><a class="bvc-brand" href="/fr/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Français</span></span></a><p>Laboratoire indépendant de biostatistique, IRaMuTeQ en ligne et calculatrices APA 7 100 % locales dans votre navigateur (0 donnée envoyée · RGPD).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
       <div class="bvc-ftr-col"><p class="bvc-ftr-h">Calculatrices APA 7</p><a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Alpha de Cronbach &amp; Oméga</a><a href="/fr/outils/v-aiken-validite-contenu/">V d'Aiken</a><a href="/fr/outils/test-normalite-shapiro-wilk/">Shapiro-Wilk</a><a href="/fr/outils/indice-changement-fiable-rci/">RCI Clinique</a><a href="/fr/outils/">Toutes les calculatrices →</a></div>
       <div class="bvc-ftr-col"><p class="bvc-ftr-h">BIVEC Studio (FR)</p><a href="/fr/studio/">Accueil Studio</a><a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ en ligne</a><a href="/fr/outils/generateur-tableau-1/">Tableau 1 Clinique</a><a href="/fr/outils/psychometrie-reseaux/">Analyse de réseaux</a></div>
-      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Autres éditions</p><a href="/en/">English (EN)</a><a href="/pt/">Português (BR)</a><a href="/">Español (ES)</a><a href="/developers/#planes-api">API REST &amp; MCP</a></div>
+      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Autres éditions</p><a href="/en/">English (EN)</a><a href="/pt/">Português (BR)</a><a href="/">Español (ES)</a><a href="/fr/benevolat/">Bénévolat en ligne</a><a href="/developers/#planes-api">API REST &amp; MCP</a></div>
     </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Science ouverte</span><span>0 octet envoyé · Exécution 100 % locale · Licence MIT</span></div></div></footer>
-
 </body>
 </html>

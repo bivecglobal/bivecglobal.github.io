@@ -97,7 +97,7 @@
     // un blanco casi transparente sobre un panel azul es oscuro: cuenta también lo que hay detrás
     return a > .95 ? v : v * a + (e.parentElement && e.parentElement !== D.body ? luz(e.parentElement) : 1) * (1 - a); }
   function gris(e) { var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return !m || (m.length > 3 && +m[3] < .05) || Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) < 9; }
-  var sinCajas = test || (D.body && D.body.getAttribute("data-bvc-workbench") === "1") || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(P);
+  var sinCajas = test || (D.body && D.body.getAttribute("data-bvc-workbench") === "1") || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(H.getAttribute("data-es") || P);
   function puntos(riel, n) {
     var d = D.createElement("div"); d.className = "bvp-pos no-print"; d.setAttribute("aria-hidden", "true"); for (var i = 0; i < n; i++) d.appendChild(D.createElement("i")); d.firstChild.className = "on";
     riel.addEventListener("scroll", function () { var max = riel.scrollWidth - riel.clientWidth, k = max > 0 ? Math.round(riel.scrollLeft / max * (n - 1)) : 0; Array.prototype.forEach.call(d.children, function (x, i) { x.className = i === k ? "on" : ""; }); }, { passive: true });
@@ -235,7 +235,7 @@
   function barras() { Array.prototype.forEach.call(D.querySelectorAll("main .hero-card"), function (c) { var x = 0; Array.prototype.forEach.call(c.querySelectorAll(".mini-val"), function (v) { x = Math.max(x, txt(v).length); }); if (x) c.style.setProperty("--mv", Math.max(46, Math.min(110, x * 7.6 + 4)) + "px"); }); }
   // índice de la página: un botón quieto debajo de la portada que abre la lista de temas
   function indice() {
-    var c = D.getElementById("bvcMobCompass"), l = D.querySelectorAll("#bvcCpList .bvc-cp-item"), m = D.querySelector("main"); if (!c || l.length < 4 || H.scrollHeight < 6500 || !H.classList.contains("bvm-con") || /^\/(|evaluacion\/|herramientas\/|instituciones\/|studio\/)$/.test(P)) return;
+    var c = D.getElementById("bvcMobCompass"), l = D.querySelectorAll("#bvcCpList .bvc-cp-item"), m = D.querySelector("main"); if (!c || l.length < 4 || H.scrollHeight < 6500 || !H.classList.contains("bvm-con") || /^\/(|evaluacion\/|herramientas\/|instituciones\/|studio\/)$/.test(H.getAttribute("data-es") || P)) return;
     var h = Array.prototype.filter.call(m.querySelectorAll("h2"), function (x) { return x.offsetParent && x.getBoundingClientRect().top + scrollY > 260; })[0]; if (!h) return;
     var w = m; if (m.children.length === 1) w = m.children[0]; while (h.parentElement !== w && h.parentElement !== m) h = h.parentElement;
     if (h.matches("article,.tool-group") || h.querySelector(":scope>.wrap")) { h = h.querySelector(":scope>.wrap>*") || h; }

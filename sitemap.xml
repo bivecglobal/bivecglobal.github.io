@@ -1338,6 +1338,11 @@
     <image:image>
       <image:loc>https://somosbivec.com/voluntariado/img/faro.svg</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/claridad/</loc>
@@ -2664,5 +2669,38 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/which-statistical-test-selector/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/quel-test-statistique-choisir/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/voluntariado/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/volunteering/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/benevolat/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
   </url>
 </urlset>
