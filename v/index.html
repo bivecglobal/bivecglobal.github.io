@@ -380,7 +380,7 @@
       <span id="dosTopRight" class="dos-top-r">VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES</span>
     </div>
 
-    <figure id="certArte" class="cert-arte" hidden></figure>
+    <div id="certArte" class="cert-arte" hidden></div>
     <div class="dos-body">
       <div class="seal-hero">
         <div class="seal-copy">
@@ -1538,7 +1538,26 @@
     } catch (e) { setErrorState("No se pudo comprobar ahora", "Revisa tu conexión e intenta otra vez.", "INF-" + c); }
   }
 
+  /** Vista de ejemplo de cada constancia (/v/?ejemplo=mirada). Dice EJEMPLO en el sello y en el código, y no se puede copiar ni imprimir como verificada. */
+  function vistaEjemplo(p) {
+    var E = {
+      mirada: ["Colaboró en Seguridad de IA (BIVEC-PSY). Revisó 12 casos ficticios y aportó 4 expresiones de Ecuador, para comprobar si la inteligencia artificial entiende cómo se habla en cada país.", "Casos revisados", "12", "Apoyo en crisis"],
+      claridad: ["Colaboró en Revisión Lingüística Abierta (BIVEC). Revisó la claridad en Ecuador de 12 preguntas de tests abiertos en español.", "Preguntas revisadas", "12", "Doce casas"],
+      auditoria: ["Colaboró en Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY). Evaluó a ciegas 5 respuestas reales de inteligencia artificial ante crisis psicológicas en español.", "Respuestas auditadas", "5", "Seis máscaras"],
+      lineas: ["Colaboró en el Mapeo Abierto de Acceso y Barreras en Crisis (BIVEC-PSY). Aportó la mirada desde Ecuador sobre si la gente conoce la línea gratuita de ayuda en crisis, confía en ella y logra usarla.", "Aportes", "1", "El faro"]
+    }, a = E[p];
+    renderVerifiedDossier({
+      isDemo: true, persona: true, programa: p, modeTag: "Ejemplo", sello: { verdict: "EJEMPLO", sub: "No es una constancia real", line1: "Datos inventados", line2: "" },
+      kickerText: "Vista de ejemplo", headline: "Nombre de la persona", leadText: a[0], code: "BVC-EJEMPLO", seal: "", isIndividual: true, cryptoOk: false,
+      kpis: [{ label: a[1], val: a[2], ok: true }, { label: "País", val: "Ecuador" }], tablaTitulo: "Ver los otros ejemplos",
+      rows: Object.keys(E).map(function (k) { return [E[k][3], k === p ? "Estás aquí" : '<a href="/v/?ejemplo=' + k + '">Ver esta constancia</a>']; }),
+      notaTitulo: "Esto es un ejemplo:", privacyNote: "Sirve para ver cómo queda la constancia. No acredita a nadie ni figura en el registro."
+    });
+    document.getElementById("verifiedActions").style.display = "none";
+  }
   function bootFromLocation() {
+    var ej = new URLSearchParams(location.search).get("ejemplo");
+    if (ej && ARTE.hasOwnProperty(ej)) { vistaEjemplo(ej); return; }
     var inf = new URLSearchParams(location.search).get("i");
     if (inf) { document.getElementById("directLookupWrap").style.display = "none"; verificaInforme(inf, location.hash); return; }
     var sp = new URLSearchParams(location.search);
