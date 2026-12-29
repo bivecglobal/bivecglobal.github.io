@@ -209,7 +209,7 @@
         </div>
         <div class="lesson ${caught ? "" : "warn"}">
           <strong>${caught ? "Buen ojo: detectaste la pregunta trampa de doble negación" : "Dato psicométrico: había una pregunta trampa oculta"}</strong>
-          ${ctrl ? `<q>“${esc(ctrl.t)}”</q>` : ""}
+          ${ctrl ? `<q>${esc(ctrl.t)}</q>` : ""}
           <p>${caught ? "En psicometría, las dobles negaciones arruinan la confiabilidad (Alfa de Cronbach) porque confunden a quien responde. Detectarla confirma que leíste con atención." : "En psicometría, una frase con múltiples negaciones confunde a quien responde y daña los resultados del test. Por eso es clave validar cada pregunta con lectores reales."}</p>
         </div>
         <p>${isPro() ? "Como eres profesional del área, en la etapa final harás un juicio rápido de validez de contenido (V de Aiken) sobre 6 de estas preguntas." : `En la última etapa (dura menos de 1 minuto), puedes proponer cómo sonarían más naturales 2 preguntas ${esc(en())}.`}</p>
