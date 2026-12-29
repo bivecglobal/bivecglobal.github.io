@@ -142,6 +142,6 @@ function initMobUx(){
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initMobUx);}else{initMobUx();}
 })();
 /* Modo oscuro listo de antemano: se prepara con la página en reposo, y al tocar el botón solo se enciende. */
-;(function(d,w){var u="/shared/bivec-theme.js?v=20261229v363",y;function trae(){if(y||w.BivecTema)return;y=1;var s=d.createElement("script");s.src=u;s.onload=function(){w.BivecTema&&BivecTema.prepara&&BivecTema.prepara()};d.head.appendChild(s)}
+;(function(d,w){var u="/shared/bivec-theme.js?v=20261229v364",y;function trae(){if(y||w.BivecTema)return;y=1;var s=d.createElement("script");s.src=u;s.onload=function(){w.BivecTema&&BivecTema.prepara&&BivecTema.prepara()};d.head.appendChild(s)}
 ["pointerover","touchstart","focusin"].forEach(function(e){d.addEventListener(e,function(x){x.target.closest&&x.target.closest("[data-bvc-tema]")&&trae()},{passive:true})});
 if(matchMedia("(min-width:901px)").matches&&d.querySelector("[data-bvc-tema]")){var f=function(){setTimeout(function(){(w.requestIdleCallback||setTimeout)(trae)},900)};d.readyState==="complete"?f():w.addEventListener("load",f)}})(document,window);
