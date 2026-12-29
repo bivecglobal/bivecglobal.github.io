@@ -220,6 +220,13 @@
       .act-grid{grid-template-columns:1fr}
       .input-row .btn{width:100%}
     }
+    /* Constancia del voluntariado */
+    .es-persona .dos-title{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.35rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+    .es-persona .dos-sub{font-size:1.02rem;line-height:1.6}.es-persona .dos-wm strong{font-weight:600}
+    .es-persona .seal-kicker,.es-persona .dos-top-r{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600}
+    .es-persona .bvc-arch-sub,.es-persona .bvc-arch-meta{font-family:inherit;font-size:.78rem;font-weight:600;word-break:normal}
+    .es-persona .kpi-lbl,.es-persona .sec-h,.es-persona .id-item>span{text-transform:none;letter-spacing:0;font-size:.86rem}.es-persona .kpi-val{font-size:1.2rem;font-weight:700}.es-persona .kpi-note:empty{display:none}
+    @media(max-width:760px){.es-persona .bvc-arch-body{align-items:stretch}.es-persona .bvc-arch-mob-meta{padding-top:.55rem;padding-bottom:.55rem}.es-persona .reg-tbl td:first-child{text-transform:none!important;letter-spacing:0!important;font-size:.84rem!important}}
     @media print{
       header,#bvcMobDrawer,#bvcMobBackdrop,footer,.no-print{display:none !important}
       body{background:#fff}
@@ -377,7 +384,7 @@
       <div id="verifiedActions" class="act-grid no-print" style="display:none;">
         <button type="button" class="btn" onclick="window.print()">Imprimir / Guardar respaldo PDF</button>
         <button type="button" class="btn btn-soft" id="copyMinutesBtn" onclick="copyTribunalSummary(this)">Copiar resumen de verificación</button>
-        <button type="button" class="btn btn-soft" id="copyVerifyLinkBtn" onclick="copyVerifyLink(this)">Copiar enlace /v/</button>
+        <button type="button" class="btn btn-soft" id="copyVerifyLinkBtn" onclick="copyVerifyLink(this)">Copiar enlace</button>
         <button type="button" class="btn btn-soft" id="copySealBtn" style="display:none;" onclick="copyVerifiedSeal(this)">Copiar código / sello</button>
       </div>
     </div>
@@ -544,9 +551,22 @@
 
   function fmtUtc(ts) {
     if (!ts) return "Sin registros aún";
-    if (typeof ts === "string" && ts.indexOf("T") > 0) return ts.replace("T", " ").slice(0, 16) + " UTC";
+    if (typeof ts === "string" && /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/.test(ts)) return ts.replace("T", " ").slice(0, 16) + " UTC";
     try { return new Date(Number(ts) * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
     catch (e) { return "--"; }
+  }
+
+  // Constancias del voluntariado: fecha y país como los diría una persona
+  function fechaClara(ts, conHora) {
+    var d = new Date(String(ts || "").replace(" ", "T").slice(0, 19) + "Z");
+    if (isNaN(d)) return "Sin fecha";
+    var o = { day: "numeric", month: "long", year: "numeric", timeZone: "America/Guayaquil" };
+    var f = d.toLocaleDateString("es-EC", o);
+    return conHora ? f + ", " + d.toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Guayaquil" }) + " (hora de Ecuador)" : f;
+  }
+  function paisClaro(c) {
+    if (!c || c === "XX") return "Otro país";
+    try { return new Intl.DisplayNames(["es"], { type: "region" }).of(c) || c; } catch (e) { return c; }
   }
 
   function fmtShortDate(ts) {
@@ -628,14 +648,14 @@
 
   function renderVerifiedDossier(rec) {
     var card = document.getElementById("dossierCard");
-    card.className = "dossier state-ok";
+    card.className = "dossier state-ok" + (rec.persona ? " es-persona" : "");
     document.getElementById("dosTopRight").textContent = rec.modeTag || "VERIFICADO · ECDSA P-256";
-    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("ok", {
+    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("ok", Object.assign({
       verdict: "VERIFICADO",
       sub: rec.stampSub || (rec.cryptoOk ? "ECDSA P-256 · 0 PII" : "SERVIDOR OFICIAL · 0 PII"),
       line1: rec.seal ? ("SELLO: " + String(rec.seal).slice(0, 16)) : ("CÓDIGO: " + String(rec.code || "").slice(0, 16)),
       line2: rec.cutShort ? ("CORTE: " + rec.cutShort + " UTC") : "Sin datos personales"
-    });
+    }, rec.sello || {}));
     document.getElementById("certKicker").className = "seal-kicker ok";
     document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> ' + esc(rec.kickerText || "Emisión Oficial Verificada");
     document.getElementById("certHeadline").textContent = rec.headline || "Emisión Oficial Verificada";
@@ -659,12 +679,12 @@
       document.getElementById("kpiStripHost").innerHTML = "";
     }
 
-    var tblHtml = '<div class="sec-h">Registro Técnico Verificado (No Editable)</div>' +
+    var tblHtml = '<div class="sec-h">' + esc(rec.tablaTitulo || "Registro Técnico Verificado (No Editable)") + '</div>' +
       '<table class="reg-tbl">' + rec.rows.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>';
       }).join("") + '</table>' +
       (rec.extraHtml || '') +
-      '<div class="privacy-callout"><strong>Alcance exacto y privacidad (0 PII):</strong> ' + (rec.privacyNote || 'Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.') + '</div>';
+      '<div class="privacy-callout"><strong>' + esc(rec.notaTitulo || "Alcance exacto y privacidad (0 PII):") + '</strong> ' + (rec.privacyNote || 'Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.') + '</div>';
     document.getElementById("certDetails").innerHTML = tblHtml;
 
     document.getElementById("verifiedActions").style.display = "grid";
@@ -867,28 +887,30 @@
         var sTarget = "?c=" + encodeURIComponent(sc.cert);
         if (location.search !== sTarget) { try { history.pushState({ bvcView: "live" }, "", location.pathname + sTarget); } catch (e) {} }
         var smRoles = { psico_clinica: "Psicología clínica", psico_otra: "Psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante", otra: "Participante" };
+        var frases = Number(sc.frases || sc.charla || 0), pais = paisClaro(sc.country), dia = fechaClara(sc.created_at);
         renderVerifiedDossier({
-          modeTag: "VERIFICADO EN VIVO · BIVEC-PSY", stampSub: "SERVIDOR DE BIVEC",
-          kickerText: "Constancia verificada · Estándar BIVEC-PSY",
-          headline: "Colaboración en Seguridad de IA (BIVEC-PSY)",
-          leadText: "Este código confirma una contribución verificada al estándar abierto BIVEC-PSY sobre casos y personajes ficticios en español. Acredita participación en revisión de casos y expresiones locales, no competencia clínica ni atención a personas reales.",
+          persona: true, modeTag: "Voluntariado",
+          sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
+          kickerText: "Constancia de colaboración",
+          headline: sc.name || "Colaboración en Seguridad de IA",
+          leadText: (sc.name ? "Colaboró en Seguridad de IA (BIVEC-PSY). " : "") + "Revisó " + sc.casos + " casos ficticios" + (frases ? " y aportó " + frases + " expresiones de " + pais : "") + ", para comprobar si la inteligencia artificial entiende cómo se habla en cada país.",
           code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Colaboración en Seguridad de IA (BIVEC-PSY)", instrument: "Colaboración en Seguridad de IA (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
           kpis: [
-            { label: "Casos revisados", val: String(sc.casos), note: "Casos ficticios", ok: true },
-            { label: "Expresiones", val: String(sc.frases || sc.charla), note: "Aporte local", ok: true },
-            { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
-            { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
+            { label: "Casos revisados", val: String(sc.casos), ok: true },
+            { label: "Expresiones", val: String(frases), ok: true },
+            { label: "País", val: pais },
+            { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
           ],
+          tablaTitulo: "Detalle",
           rows: [
-            ["Programa", "<strong>Colaboración en Seguridad de IA (BIVEC-PSY)</strong>"],
-            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "No publicado (constancia anónima)") + "</strong>"],
+            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
             ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 3</strong>"],
-            ["Código verificable", "<strong>" + esc(sc.cert) + "</strong>"],
-            ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
+            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
-          privacyNote: "Esta constancia confirma la contribución abierta al estándar BIVEC-PSY y sus fechas. El nombre solo aparece si la persona eligió publicarlo y quedó confirmado.",
-          summaryLine: "Constancia verificada en vivo · Colaboración en Seguridad de IA (BIVEC-PSY)"
+          notaTitulo: "Qué acredita:",
+          privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
+          summaryLine: "Constancia verificada · " + dia
         });
         return;
       }
