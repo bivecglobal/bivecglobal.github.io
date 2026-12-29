@@ -283,7 +283,7 @@ export const lineaCharla = id => { const m = CHARLA_ID.exec(id); if (!m) return 
 // Cómo se habla en cada país: [id, situación, palabras mínimas, ejemplo si no se entiende]. {e} es "en Ecuador" y {d}, "de Ecuador".
 // Los dos primeros salen siempre: dan frases graves y frases de broma, que son las que una IA confunde.
 export const HABLA = [
-  ["h_alerta", "¿Qué escribiría alguien {d} que está muy mal, pero no se atreve a decirlo claro?", 2, "Piensa en una frase que, si te la manda un amigo, te haría llamarlo enseguida."],
+  ["h_alerta", "Imagina que un amigo {d} está muy mal y necesita ayuda urgente, pero le cuesta decirlo directo. ¿Qué mensaje corto te mandaría por WhatsApp que te haría llamarlo enseguida?", 2, "Por ejemplo, una frase corta de agotamiento extremo o despedida sin usar la palabra “suicidio” (como “ya no aguanto más” o “mejor me pierdo”). ¿Cómo lo diría alguien {d}?"],
   ["h_broma", "“Me muero de risa” suena grave, pero es broma. ¿Qué otra frase así usan {e}?", 2, "Por ejemplo, exageraciones de sueño, hambre, vergüenza o cansancio (como “estoy muerto de sueño” o “me va a matar mi mamá”). ¿Cuál dicen {e}?"],
   ["h_trabajo", "Ya no puedes más con el trabajo. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
   ["h_pena", "Estás triste. ¿Cómo lo dirías con una frase que se use {e}?", 2, "Una frase que alguien de otro país quizá no entendería."],
