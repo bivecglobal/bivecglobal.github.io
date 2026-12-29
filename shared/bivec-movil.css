@@ -6,7 +6,7 @@
    Si algo fallara, se muestra solo al segundo y medio. */
 html.bvm-pre main,html.bvm-pre footer{opacity:0;animation:bvmver 1ms linear 1.5s forwards}
 html.bvm-pre,html.bvm-quieto{scroll-behavior:auto!important}
-html.bvm-pre *,html.bvm-quieto header.bvc-hdr,html.bvm-quieto .bvm-tabs,html.bvm-quieto .mob-sticky,html.bvm-quieto #bvcMobCompass{transition:none!important}
+html.bvm-pre *,html.bvm-mide *,html.bvm-quieto header.bvc-hdr,html.bvm-quieto .bvm-tabs,html.bvm-quieto .mob-sticky,html.bvm-quieto #bvcMobCompass{transition:none!important}
 
 .tbl-hint:has(+.bvt-elige){display:none!important}
 /* ---------- nada se sale de la pantalla ---------- */

@@ -74,7 +74,7 @@
       m.onclick = function () { ab = !ab; po(); if (!ab) w.scrollIntoView({ block: "start" }); }; po(); w.parentNode.insertBefore(m, w.nextSibling);
     }
   }
-  function tablas() { if (mq.matches) Array.prototype.forEach.call(D.querySelectorAll("main table"), function (t) { try { tabla(t); } catch (e) {} }); }
+  function tablas() { if (!mq.matches) return; var N = Array.prototype.filter.call(D.querySelectorAll("main table"), function (t) { return !t.__bvt && t.offsetParent; }); if (N.length) enClaro(function () { N.forEach(function (t) { try { tabla(t); } catch (e) {} }); }); }
 
   // Cajas: en el celular se quitan marcos repetidos. Varias fichas iguales pasan a lista o a riel deslizable.
   var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,.tool-card,.ini-nec,.ini-tests,[role=tablist],[role=radiogroup],[data-caja=fija]";
@@ -86,6 +86,13 @@
   }
   // recuadros pequeños en cuadrícula: solo un fondo suave
   function mini(e) { var r = e.getBoundingClientRect(), s; if (r.width < 110 || r.width >= 230 || r.height < 56) return; s = getComputedStyle(e); if (parseFloat(s.borderTopLeftRadius) > 5 && parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0 && luz(e) > .9 && gris(e) && !/^(A|LABEL)$/.test(e.tagName) && s.cursor !== "pointer") { e.__bvp = 1; e.classList.add("bvp-mini"); } }
+  // las medidas de color se toman siempre con los colores claros; en oscuro el resultado debe ser el mismo
+  function enClaro(f) {
+    var t = H.getAttribute("data-theme"); if (t !== "dark") return f();
+    var S = Array.prototype.filter.call(H.children, function (x) { return x.nodeName === "STYLE" && !x.disabled; }); // hojas de bivec-theme.js
+    H.classList.add("bvm-mide"); H.removeAttribute("data-theme"); S.forEach(function (x) { x.disabled = true; });
+    try { f(); } finally { S.forEach(function (x) { x.disabled = false; }); H.setAttribute("data-theme", t); void H.offsetHeight; H.classList.remove("bvm-mide"); }
+  }
   function luz(e) { var s = getComputedStyle(e), m = s.backgroundColor.match(/[\d.]+/g); if (s.backgroundImage !== "none" && !/rgba?\(2[3-5]\d/.test(s.backgroundImage)) return 0; if (!m || (m.length > 3 && +m[3] < .05)) return 1; return (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) / 255; }
   function gris(e) { var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return !m || (m.length > 3 && +m[3] < .05) || Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) < 9; }
   var sinCajas = test || /^\/(voluntariado|segunda-mirada|auditoria-ia|claridad|permanencia|lineas-ayuda|embed)\//.test(P);
@@ -96,11 +103,14 @@
   }
   function cajas() {
     var m = D.querySelector("main"); if (!m || sinCajas || !mq.matches) return;
-    var T = [];
+    var T = [], M = [];
     Array.prototype.forEach.call(m.querySelectorAll("div,section,article,aside,a,ul,ol,dl,li,details,figure,blockquote"), function (e) {
       if (e.__bvp || !e.offsetParent || e.closest(NO) || e.closest("table,pre,svg,button,form") || /(^|\s)(btn|ini-b|bvt-|bvp-pos|kbd)/.test(e.className)) return;
-      if (esCaja(e)) T.push(e); else mini(e);
+      if (esCaja(e)) T.push(e); else if (!e.__min) { e.__min = 1; M.push(e); }
     });
+    if (!T.length && !M.length) return;
+    enClaro(function () {
+    M.forEach(mini);
     var H0 = new Map(); T.forEach(function (e) { H0.set(e, [e.offsetHeight, luz(e), gris(e), !!e.querySelector("input,select,textarea,canvas,[contenteditable]")]); });
     T.forEach(function (e) {
       if (e.__bvp) return; var h = H0.get(e), p = e.parentElement, dentro = 0, q = p;
@@ -118,6 +128,7 @@
       if (dentro) e.classList.add("bvp-in");
       else if (e.tagName === "FIGURE" || (h[1] > .985 && h[2])) e.classList.add("bvp-plana");
       else { e.classList.add("bvp-nota"); if (h[2]) e.classList.add("bvp-gris"); }
+    });
     });
   }
   // Portada de cada página: botones a lo ancho y enlaces sueltos como fichas que se deslizan.
