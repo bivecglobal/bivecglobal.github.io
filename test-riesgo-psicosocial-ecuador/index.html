@@ -29,6 +29,9 @@
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261227v293" />
   <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261227v293" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v347" />
+  <script src="/shared/bivec-crisis.js?v=20261228p0" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261229v347" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -229,6 +232,7 @@
   <!-- 4. RESULTADOS (MODO PRUEBA O PARTICIPANTE CON show_results=true) -->
   <section id="scrResult" class="screen stage-wide">
     <div id="receiptBanner" class="study-banner"></div>
+    <div id="resHero"></div>
     <div class="rep-card" id="resMainCard"></div>
 
     <div class="rep-card no-print" id="resExportCard"></div>
@@ -238,7 +242,7 @@
       <p>El resultado anterior es una <strong>autoevaluación personal (n = 1)</strong>. Para obtener la <strong>Carpeta SUT 2026 (.zip)</strong> con el Documento Maestro Unificado en Word (Informe Técnico + Plan Anual SUT 3 niveles + 1 bloque de 5 firmas), Excel con fórmulas SUT, Mapa de Calor por Área (con supresión LOPDP k &lt; 5) y Cartel QR imprimible, crea tu estudio grupal anónimo (1 a 9 trabajadores gratis en tu primer piloto; hasta 500 por $29 USD pago único).</p>
       <div class="btn-row">
         <a class="btn" href="/app/?view=grupos&amp;inst=mdt58&amp;mode=register" rel="nofollow">Crear enlace grupal anónimo →</a>
-        <a class="btn btn-soft" href="/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx" download>Descargar ejemplo real (60 empleados, Word)</a>
+        <a class="btn btn-soft" href="/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx" download>Ver ejemplo en Word (60 empleados simulados)</a>
       </div>
     </div>
   </section>
@@ -277,7 +281,7 @@
         "/shared/bivec-paywall.js?v=" + v,
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v343"
+        "/shared/psicosocial-panel.js?v=20261229v347"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
@@ -762,6 +766,10 @@
     });
   }
 
+  /** Cabecera del resultado: la misma línea del informe Big Five. */
+  function heroResultado(o) {
+    return '<div class="inf-hero"><h2>' + esc(o.titulo) + '</h2><div class="inf-est"><span class="inf-pill" style="background:' + o.bg + ';color:' + o.color + '">' + esc(o.nivel) + '</span><span>' + esc(o.test) + '</span></div><p class="inf-meta">' + o.meta + '</p><div class="inf-bar no-print">' + o.botones + '</div></div>';
+  }
   function renderStandaloneOrEmployeeResult(res) {
     var isStudy = Boolean(ST.studyCode);
     var rb = document.getElementById("receiptBanner");
@@ -784,8 +792,8 @@
     }
 
     var badgeTop = isStudy
-      ? 'RESULTADO PERSONAL (DEVOLUCIÓN INDIVIDUAL)'
-      : (ST.isDemoSim ? 'SIMULACIÓN RÁPIDA SST/TH · MODO PRUEBA (n = 1)' : 'MODO PRUEBA / AUTOEVALUACIÓN PERSONAL (n = 1)');
+      ? 'Tu resultado personal'
+      : (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Autoevaluación personal');
 
     var prevAlerts = (res.preventivePedvalAlerts || []);
     var alertsHtml = (res.protocolAlerts && res.protocolAlerts.length)
@@ -808,29 +816,15 @@
       return '<tr><td>' + esc(s.name) + '</td><td>' + s.score + ' / ' + s.max + '</td><td><span class="badge-pill" style="background:' + s.band.bg + ';color:' + s.band.color + ';">' + s.band.label + '</span></td><td>' + pedHtml + '</td></tr>';
     }).join("");
 
+    document.getElementById("resHero").innerHTML = heroResultado({ titulo: "Resultado de riesgo psicosocial", nivel: res.band.label, bg: res.band.bg, color: res.band.color, test: "Cuestionario oficial MDT-58", meta: '<strong>' + res.total + ' de 232 puntos.</strong> Más puntaje significa menos riesgo. ' + badgeTop + '.',
+      botones: '<button type="button" class="btn" id="btnDlPersonalPdf">Descargar PDF</button>' + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>') });
     document.getElementById("resMainCard").innerHTML =
-      '<div class="eyebrow"><span class="eyebrow-dot"></span> ' + badgeTop + '</div>' +
-      '<div class="band-hero" style="background:' + res.band.bg + ';border-color:' + res.band.color + ';">' +
-        '<div><div style="font-size:0.78rem;font-weight:700;color:' + res.band.color + ';">PUNTAJE PERSONAL MDT-58 (MAYOR = MENOR RIESGO)</div>' +
-        '<div class="band-score" style="color:var(--ink);">' + res.total + ' <span style="font-size:0.95rem;font-weight:600;color:var(--muted);">/ 232</span></div></div>' +
-        '<span class="badge-pill" style="background:' + res.band.color + ';color:#fff;">' + esc(res.band.label) + '</span>' +
-      '</div>' +
       alertsHtml +
-      '<h3 style="font-size:1rem;color:var(--accent);margin:1rem 0 0.45rem;">Perfil en las 8 Dimensiones Oficiales MDT</h3>' + dimBars +
-      '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Subdimensiones de la Dimensión 8 (Bloque PEDVAL)</h3>' +
+      '<h3 style="font-size:1rem;color:var(--accent);margin:1rem 0 0.45rem;">Perfil en las 8 dimensiones</h3>' + dimBars +
+      '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Otros puntos importantes (dimensión 8)</h3>' +
       '<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Subdimensión</th><th>Puntaje</th><th>Nivel</th><th>MDT-2025-102</th></tr></thead><tbody>' + subRows + '</tbody></table></div>';
 
-    // Export card (ZERO admin RUC/Firmas on n=1 or employees!)
-    var expCard = document.getElementById("resExportCard");
-    expCard.innerHTML =
-      '<h3 style="margin:0 0 0.4rem;font-size:1rem;color:var(--accent);">Resumen personal MDT-58</h3>' +
-      '<p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem;">' +
-        (isStudy ? 'Puedes conservar una copia de tu perfil personal en PDF A4.' : 'Descarga tu resumen personal en PDF A4. El Documento Maestro Unificado SUT (Informe Técnico + Plan Anual + 5 firmas) se emite únicamente para estudios colectivos anónimos.') +
-      '</p>' +
-      '<div class="btn-row">' +
-        '<button type="button" class="btn btn-soft" id="btnDlPersonalPdf">Descargar resumen personal (PDF A4)</button>' +
-        (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Aplicar nuevamente</button>') +
-      '</div>';
+    document.getElementById("resExportCard").style.display = "none";
 
     document.getElementById("btnDlPersonalPdf").addEventListener("click", function () {
       ensurePsicoPanelAssets().then(function () { if (window.BivecPsicoPanel && window.BivecPsicoPanel.generateVectorPdf) window.BivecPsicoPanel.generateVectorPdf({ suite: "mdt58", res: res, isGroup: false, isG1: false, folio: ST.receiptCode || "MODO-PRUEBA", st: { title: "Autoevaluación personal MDT-58 (Ecuador)", instrument_id: "mdt-rps-58-ec-1.0" } }); else window.print(); }).catch(function () { window.print(); });

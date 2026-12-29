@@ -12,9 +12,15 @@ const phq = i9 => M.phq({ res: { phq9: 12, phq9_band: "Moderada", gad7: null, ad
 // Con el ítem 9 marcado, el informe pide valorar el riesgo y da una línea de ayuda; sin marcarlo, no.
 assert(/Valorar de forma directa el riesgo/.test(txt(phq(1))) && /Ayuda inmediata/.test(txt(phq(1))));
 assert(!/Ayuda inmediata/.test(txt(phq(0))));
+// Ítem 9 marcado con total bajo: nunca "seguimiento habitual".
+const bajo = txt(M.phq({ res: { phq9: 3, phq9_band: "Mínima", gad7: null, ads16: null }, preguntas: [], respuestas: { PHQ9: 1 }, opciones: ["Ningún día", "Varios días"] }));
+assert(!/seguimiento habitual/.test(bajo) && /sea cual sea el puntaje total/.test(bajo));
 const e = v => ({ score: v, answered: 6, band: { lbl: "x" } }), cbi = v => txt(M.cbi({ res: { PB: e(v), WB: e(20), CB: { omitted: true }, alertPB75: v >= 75 } }));
 assert(/Ayuda disponible/.test(cbi(80)) && !/Ayuda disponible/.test(cbi(30)));
 assert(/no reemplazan un diagnóstico/.test(txt(phq(0))));
 // Sin plan se conserva la marca; el borrador es propio de cada resultado; nada se envía.
 assert(/return pro \? \(E\.centro/.test(src) && /huella\(JSON\.stringify/.test(src) && !/fetch\(|sendBeacon|XMLHttpRequest/.test(src));
+// Los dos legales (México y Ecuador) también usan la línea común para la copia personal; el documento del grupo no se toca.
+for (const d of ["test-nom-035", "test-riesgo-psicosocial-ecuador"]) { const h = read(d + "/index.html"); assert(h.includes("heroResultado(") && h.includes("/shared/bivec-informe.js?v=") && !/ejemplo real/i.test(h), d); }
+assert(/!cfg\.isGroup && !cfg\.returnBytes && global\.BivecInforme/.test(read("shared/psicosocial-panel.js")) && M.mdt && M.nom && M.ats);
 console.log("PASS: verify_informe_v346");

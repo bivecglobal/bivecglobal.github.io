@@ -490,6 +490,13 @@
 
   // Executive Vector PDF A4 (honest executive summary; returns Uint8Array when returnBytes=true for .zip bundling!)
   async function generateVectorPdf(cfg) {
+    // Copia personal: el informe común de BIVEC. El documento del grupo sigue su propio formato legal.
+    if (!cfg.isGroup && !cfg.returnBytes && global.BivecInforme && global.BivecInforme.modelos.mdt) {
+      var PR = global.BivecPsicoReports || {}, og = cfg.org || {}, B = global.BivecInforme, dd = { res: cfg.res, folio: cfg.folio === "MODO-PRUEBA" ? "" : cfg.folio, nombre: og.workerName, centro: og.name, fecha: cfg.fecha || new Date().toLocaleDateString("es-EC"), acciones: cfg.suite === "mdt58" ? PR.MDT58_DIM_PLAYBOOK : PR.NOM035_DOMAIN_PLAYBOOK };
+      await B.pdf(B.modelos[cfg.suite === "mdt58" ? "mdt" : (cfg.isG1 ? "ats" : "nom")](dd), {});
+      toast("PDF descargado");
+      return null;
+    }
     var jsPDF;
     try { jsPDF = await ensureJsPdf(); }
     catch (e) { if (!cfg.returnBytes) window.print(); return null; }
@@ -1058,7 +1065,7 @@
       var bPrt = document.getElementById("ppIndPrint");
       if (bPrt) bPrt.addEventListener("click", function () {
         withBusy(bPrt, "Generando PDF...", function () {
-          return generateVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
+          return generateVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio, fecha: fmtDate(item.raw.created_at) });
         });
       });
       var bConInd = document.getElementById("ppIndConsent");

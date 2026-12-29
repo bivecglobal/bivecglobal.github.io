@@ -63,7 +63,13 @@
     g.filas.forEach(function (f, i) { var y = 14 + i * 40, W = 380; s += tx(310, y + 8, (i + 1) + ". " + f.n + " (" + f.c + ")", { b: i < 3, z: 13 }) + tx(687, y + 8, f.v + " / 20", { b: i < 3, z: 13, a: "end", c: NAVY }) + '<rect x="310" y="' + (y + 14) + '" width="' + W + '" height="9" fill="#EBEFF4"/><rect x="310" y="' + (y + 14) + '" width="' + (f.v / 20 * W) + '" height="9" fill="#' + (i < 3 ? NAVY : "9AA8BC") + '"/>'; });
     return svg(690, 258, s, "Hexágono de Holland y puntaje de las seis áreas");
   }
-  var GRAF = { perfil: gPerfil, niveles: gNiveles, holland: gHolland };
+  /** Barras por nivel: el color y el nombre del nivel los da la norma. filas: [{n, v, max, txt, color, corte}] */
+  function gBarras(g) {
+    var P = 38, s = "";
+    g.filas.forEach(function (f, i) { var y = i * P, w = Math.max(6, Math.min(1, f.v / f.max) * 690), c = String(f.color || NAVY).replace("#", ""); s += tx(0, y + 13, f.n, { b: 1, z: 12.5 }) + tx(687, y + 13, f.txt, { b: 1, z: 12.5, a: "end", c: c }) + '<rect x="0" y="' + (y + 20) + '" width="690" height="9" fill="#EBEFF4"/><rect x="0" y="' + (y + 20) + '" width="' + w + '" height="9" fill="#' + c + '"/>' + (f.corte != null ? '<line x1="' + f.corte / f.max * 690 + '" x2="' + f.corte / f.max * 690 + '" y1="' + (y + 17) + '" y2="' + (y + 32) + '" stroke="#' + INK + '" stroke-width="1.6"/>' : ""); });
+    return svg(690, g.filas.length * P, s, g.alt || "Resultados");
+  }
+  var GRAF = { barras: gBarras, perfil: gPerfil, niveles: gNiveles, holland: gHolland };
   function png(d, escala) {
     return new Promise(function (ok, mal) {
       var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = d.w * escala; c.height = d.h * escala; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL("image/png")); };
@@ -194,7 +200,7 @@
       for (var j = 0; j < s.b.length; j++) {
         var b = s.b[j];
         if (b.t === "texto" || b.t === "fijo") {
-          (b.t === "fijo" ? [(b.n ? b.n + " " : "") + b.x] : b.x.split(/\n+/)).forEach(function (l) { l = lat(l.replace(/^[•\-]\s*/, "")); fu(0, 9); var x = b.lista ? 19 : 14, T = doc.splitTextToSize(l, 196 - x); T.forEach(function (r, i) { cabe(5); fu(0, 9); if (b.lista && !i) doc.text("•", 15, y); if (b.n && !i) { var nn = lat(b.n) + " "; if (r.indexOf(nn.trim()) === 0) { fu(1, 9); doc.text(nn, x, y); var wn = doc.getTextWidth(nn); fu(0, 9); doc.text(r.slice(nn.length), x + wn, y); return void (y += 4.4); } } doc.text(r, x, y); y += 4.4; }); y += 1.2; }); y += 1;
+          (b.t === "fijo" ? [(b.n ? b.n + " " : "") + b.x] : b.x.split(/\n+/)).forEach(function (l) { l = lat(l.replace(/^[•\-]\s*/, "")); fu(0, 9); var x = b.lista ? 19 : 14, T = doc.splitTextToSize(l, (b.n ? 188 : 193) - x); T.forEach(function (r, i) { cabe(5); fu(0, 9); if (b.lista && !i) doc.text("•", 15, y); if (b.n && !i) { var nn = lat(b.n) + " "; if (r.indexOf(nn.trim()) === 0) { fu(1, 9); doc.text(nn, x, y); var wn = doc.getTextWidth(nn); fu(0, 9); doc.text(r.slice(nn.length), x + wn, y); return void (y += 4.4); } } doc.text(r, x, y); y += 4.4; }); y += 1.2; }); y += 1;
         } else if (b.t === "nota") { fu(0, 7.4, MUTED); doc.splitTextToSize(lat(b.x), 182).forEach(function (r) { cabe(4); fu(0, 7.4, MUTED); doc.text(r, 14, y); y += 3.4; }); y += 2.4; }
         else if (b.t === "tabla") {
           var T = b.an.reduce(function (p, q) { return p + q; }, 0), cs = {}; b.an.forEach(function (w, i) { cs[i] = { cellWidth: w / T * 182 }; if (b.neg && b.neg.indexOf(i) >= 0) cs[i].fontStyle = "bold"; });
@@ -311,7 +317,7 @@
   }
 
   /** Hoja de perfil directa, sin abrir la vista previa. */
-  async function pdf(m, o) { o = o || {}; var E = estado(m); E.firma = !!E.prof; var d = await pdfDoc(m, E, !!o.pro); if (o.guardar !== false) await baja(d.output("blob"), m.archivo + ".pdf"); return d; }
+  async function pdf(m, o) { o = o || {}; var E = estado(m); E.firma = m.firma !== false && !!E.prof; var d = await pdfDoc(m, E, !!o.pro); if (o.guardar !== false) await baja(d.output("blob"), m.archivo + ".pdf"); return d; }
 
   function archivo(pre, quien) { return pre + "_" + (String(quien || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Anonimo"); }
 
@@ -353,14 +359,14 @@
     if (r.ads16 != null) F.push({ n: "PHQ-ADS. Malestar combinado", v: r.ads16, max: 48, txt: num(r.ads16, r.ads16 % 1 ? 1 : 0) + " de 48 · " + r.ads16_band, corte: 20, tramos: [[10, V], [20, A], [30, N], [48, R]], sub: "Punto de corte orientativo: 20" });
     if (r.ads16 == null && r.ads15 != null) F.push({ n: "PHQ-ADS-15. Malestar combinado", v: r.ads15, max: 45, txt: num(r.ads15, r.ads15 % 1 ? 1 : 0) + " de 45 · " + r.ads15_band, corte: 20, tramos: [[10, V], [20, A], [30, N], [45, R]], sub: "Punto de corte orientativo: 20" });
     var alto = (hay && v >= 10) || (r.gad7 != null && r.gad7 >= 10), que = (hay ? (es8 ? "PHQ-8" : "PHQ-9") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "GAD-7" : "");
-    var rec = (item9 > 0 ? ["Valorar de forma directa el riesgo suicida en esta misma atención y dejar por escrito las medidas de seguridad y la red de apoyo."] : []).concat(alto ? ["Completar con una entrevista clínica diagnóstica (criterios CIE-11 o DSM-5-TR).", "Explorar duración, impacto en la vida diaria, antecedentes de episodios de hipomanía o manía, consumo de sustancias y causas médicas.", "Repetir la escala en 2 a 4 semanas para comparar."] : ["Mantener el seguimiento habitual y repetir la escala si aparecen cambios."]);
+    var rec = (item9 > 0 ? ["Valorar de forma directa el riesgo suicida en esta misma atención y dejar por escrito las medidas de seguridad y la red de apoyo."] : []).concat(alto || item9 > 0 ? ["Completar con una entrevista clínica diagnóstica (criterios CIE-11 o DSM-5-TR).", "Explorar duración, impacto en la vida diaria, antecedentes de episodios de hipomanía o manía, consumo de sustancias y causas médicas.", "Repetir la escala en 2 a 4 semanas para comparar."] : ["Mantener el seguimiento habitual y repetir la escala si aparecen cambios."]);
     return { test: "phq", corto: "Informe " + que, titulo: "Informe de tamizaje de " + (hay && r.gad7 != null ? "depresión y ansiedad" : hay ? "depresión" : "ansiedad"), sub: que + ". Síntomas de las últimas dos semanas", cabeza: "BIVEC Open Lab · " + que, pie: "BIVEC Open Lab · somosbivec.com/phq-gad · Evaluación inicial, no diagnóstica", archivo: archivo("Informe_" + que.replace(/ y /, "_").replace(/-/g, ""), d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
       ficha: comun(d), secciones: [
         { h: "Motivo de la evaluación", b: [T("motivo de consulta y quién solicita la evaluación")] },
         { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó " + (hay ? "el " + (es8 ? "PHQ-8 (8 ítems)" : "PHQ-9 (9 ítems)") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "el GAD-7 (7 ítems)" : "") + ", en español. " + (hay && r.gad7 != null ? "Preguntan" : "Pregunta") + " con qué frecuencia hubo síntomas en las últimas dos semanas, de 0 (ningún día) a 3 (casi todos los días)." }, T("otras técnicas usadas: entrevista clínica, observación, otras escalas")] },
         { h: "Observación de la persona", b: [T("presentación, estado de ánimo, colaboración y orientación durante la entrevista")] },
         { h: "Resultados", junto: 70, b: [{ t: "niveles", alt: "Puntajes de las escalas", filas: F }, { t: "nota", x: "Verde: mínimo. Amarillo: leve. Naranja: moderado. Rojo: moderado alto o grave. La línea punteada marca el punto de corte." }].concat(d.respuestas && d.respuestas.PHQ9 != null && !es8 && hay ? [{ t: "fijo", n: "Ítem 9 (ideas de muerte o de hacerse daño):", x: (d.opciones[item9] || "") + " (" + item9 + " de 3)." + (item9 > 0 ? " Requiere valoración directa." : "") }] : []) },
-        { h: "Impresión y análisis", b: [T("integración de los puntajes con la entrevista y la historia", alto ? "Al menos un puntaje alcanza el punto de corte orientativo (10), lo que indica síntomas frecuentes en las últimas dos semanas y justifica una valoración clínica completa." : "Los puntajes están por debajo del punto de corte orientativo.")] },
+        { h: "Impresión y análisis", b: [T("integración de los puntajes con la entrevista y la historia", (alto ? "Al menos un puntaje alcanza el punto de corte orientativo (10), lo que indica síntomas frecuentes en las últimas dos semanas y justifica una valoración clínica completa." : "Los puntajes están por debajo del punto de corte orientativo.") + (item9 > 0 ? " La respuesta al ítem 9 requiere una valoración clínica directa, sea cual sea el puntaje total." : ""))] },
         { h: "Conclusiones", b: [T("conclusión clínica y, si corresponde, impresión diagnóstica")] },
         { h: "Recomendaciones y seguimiento", b: [T("plan, derivación y fecha de control", rec.join("\n"), 1)].concat(item9 > 0 ? [{ t: "fijo", n: "Ayuda inmediata:", x: ayuda(d.pais) }] : []) },
         { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "PHQ-9 y GAD-7 son escalas de tamizaje: orientan sobre la frecuencia de los síntomas y no reemplazan un diagnóstico. " + LIMITE }, { t: "fijo", x: CONF }] },
@@ -401,5 +407,38 @@
       ] };
   }
 
-  global.BivecInforme = { abrir: abrir, pdf: pdf, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+  /** MDT-58 (Ecuador), copia personal. El documento que pide la norma es el del grupo, no este. */
+  function mdt(d) {
+    var r = d.res, D = r.dimensions.slice().sort(function (a, b) { return a.score / a.max - b.score / b.max; }), ojo = D.filter(function (x) { return x.band.key !== "bajo"; }), P = d.acciones || {}, crit = r.protocolAlerts || [];
+    return legal(d, { corto: "Resumen personal MDT-58", titulo: "Resumen personal de riesgo psicosocial", sub: "Cuestionario oficial MDT-58, Ministerio del Trabajo del Ecuador (58 preguntas)", cabeza: "BIVEC Open Lab · MDT-58 Ecuador", pre: "Resumen_Personal_MDT58" }, [
+      { h: "Resultado general", b: [{ t: "fijo", n: r.total + " de 232 puntos, " + r.band.label.toLowerCase() + ".", x: "En este cuestionario, más puntaje significa menos riesgo." }].concat(crit.length ? [{ t: "fijo", n: "Aviso:", x: "Hay respuestas desfavorables en " + crit.map(function (a) { return a.name.toLowerCase(); }).join(", ") + ". Para pedir protección o una investigación hay que usar el canal confidencial de denuncia de la empresa, porque esta encuesta no recoge la identidad. " + ayuda("EC") }] : []) },
+      { h: "Las ocho dimensiones, de mayor a menor riesgo", junto: 100, b: [{ t: "barras", filas: D.map(function (x) { return { n: x.name, v: x.score, max: x.max, txt: x.score + " de " + x.max + " · " + x.band.label, color: x.band.color }; }) }, { t: "nota", x: "Una barra más larga significa mejor situación." }] },
+      { h: "Otros puntos importantes", junto: 70, b: [{ t: "tabla", cab: ["Tema", "Puntaje", "Nivel", "Qué corresponde"], an: [34, 14, 18, 34], filas: r.subdimensionsD8.map(function (x) { return [x.name, x.score + " de " + x.max, x.band.label, x.pedvalLevel === "critical" ? "Activar protocolo de acoso" : x.pedvalLevel === "preventive" ? "Reforzar la prevención" : "Seguimiento habitual"]; }), marca: r.subdimensionsD8.map(function (x) { return x.pedvalLevel === "critical"; }), neg: [0] }] }
+    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.code] || {}; return { t: "fijo", n: x.name + ":", x: p.p1 || x.action || "" }; }) }] : []), "El informe técnico que exige el Ministerio del Trabajo se hace con las respuestas anónimas de todo el grupo.");
+  }
+  /** NOM-035 (México), copia personal de las Guías II y III. */
+  function nom(d) {
+    var r = d.res, n = r.guide === "g2" ? 46 : 72, D = r.domains.slice().sort(function (a, b) { return b.score / b.max - a.score / a.max; }), ojo = D.filter(function (x) { return !/^(nulo|bajo)$/.test(x.level); }), P = d.acciones || {};
+    return legal(d, { corto: "Resumen personal NOM-035", titulo: "Resumen personal de riesgo psicosocial", sub: "NOM-035-STPS-2018, Guía de Referencia " + (n === 46 ? "II" : "III") + " (" + n + " preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 México", pre: "Resumen_Personal_NOM035" }, [
+      { h: "Resultado general", b: [{ t: "fijo", n: r.cFinal + " de " + (r.maxScore || n * 4) + " puntos, nivel " + r.levelLabel.toLowerCase() + ".", x: "En este cuestionario, más puntaje significa más riesgo." }] },
+      { h: "Dominios, de mayor a menor puntaje", junto: 110, b: [{ t: "barras", filas: D.map(function (x) { return { n: x.name, v: x.score, max: x.max, txt: x.score + " de " + x.max + " · " + x.levelLabel, color: x.color }; }) }] },
+      { h: "Resultados por categoría", junto: 50, b: [{ t: "tabla", cab: ["Categoría", "Puntaje", "Nivel"], an: [56, 22, 22], filas: r.categories.map(function (x) { return [x.name, x.score + " de " + x.max, x.levelLabel]; }), marca: r.categories.map(function (x) { return /alto/.test(x.level); }), neg: [0] }] }
+    ].concat(ojo.length ? [{ h: "Qué puede mejorar la empresa", b: ojo.map(function (x) { var p = P[x.name] || {}; return { t: "fijo", n: x.name + ":", x: p.n1 || "" }; }).filter(function (x) { return x.x; }) }] : []), "El informe que exige la STPS (numeral 7.7) se hace con las respuestas anónimas de todo el centro de trabajo.");
+  }
+  /** NOM-035 Guía I: acontecimientos traumáticos severos. */
+  function ats(d) {
+    var r = d.res, S = [["I", "Acontecimiento traumático severo", 6, 1], ["II", "Recuerdos persistentes", 2, 1], ["III", "Evitación", 7, 3], ["IV", "Afectación", 5, 2]], si = r.requiresClinicalReferral;
+    return legal(d, { corto: "Resultado Guía I NOM-035", titulo: "Resultado de la Guía de Referencia I", sub: "NOM-035-STPS-2018, acontecimientos traumáticos severos (20 preguntas), México", cabeza: "BIVEC Open Lab · NOM-035 Guía I", pre: "NOM035_Guia_I" }, [
+      { h: "Resultado", b: [{ t: "fijo", n: si ? "Requiere valoración clínica." : "No requiere valoración clínica.", x: si ? "Se reportó un acontecimiento traumático y las respuestas superan el umbral de la norma. Corresponde ofrecer atención médica o psicológica de forma confidencial (numeral 5.5)." : r.stoppedEarly ? "No se reportó haber vivido o presenciado un acontecimiento traumático severo en el trabajo." : "Se reportó un acontecimiento, pero las respuestas no superan los umbrales de la norma." }].concat(si ? [{ t: "fijo", n: "Ayuda disponible:", x: ayuda("MX") }] : []) },
+      { h: "Respuestas por sección", junto: 55, b: [{ t: "barras", filas: S.map(function (x) { var v = r.sections[x[0]], a = v >= x[3] && (x[0] === "I" || !r.stoppedEarly); return { n: x[0] + ". " + x[1], v: v, max: x[2], txt: v + " de " + x[2] + (a ? " · supera el umbral" : " · bajo el umbral"), color: a ? "B91C1C" : "0F766E", corte: x[3] }; }) }, { t: "nota", x: "La línea vertical marca el umbral de cada sección. En la sección I, una sola respuesta afirmativa abre las demás." }] },
+      { h: "Respuestas a las 20 preguntas", b: [{ t: "tabla", cab: ["Sección", "Pregunta", "Respuesta"], an: [11, 74, 15], z: 8.5, filas: (r.itemized || []).map(function (x) { return [x.section + "." + x.n, x.text, x.yes ? "Sí" : "No"]; }), marca: (r.itemized || []).map(function (x) { return x.yes; }) }] }
+    ], "La Guía I es un cuestionario de identificación y no un diagnóstico de estrés postraumático. Contiene datos de salud: debe guardarlo solo el servicio médico o psicológico.");
+  }
+  function legal(d, c, S, nota) {
+    return { test: "legal", firma: false, corto: c.corto, titulo: c.titulo, sub: c.sub, cabeza: c.cabeza, pie: "BIVEC Open Lab · somosbivec.com", archivo: archivo(c.pre, d.folio), centro: d.centro, evaluador: "",
+      ficha: [["Persona evaluada", d.nombre || "Anónimo"], ["Fecha de evaluación", d.fecha || ""], ["Folio", d.folio || ""], ["Centro de trabajo", d.centro || ""]],
+      secciones: S.concat([{ h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Esta es una copia personal. " + nota }, { t: "fijo", x: "Los resultados individuales son confidenciales y no deben usarse para sancionar ni para decidir sobre un empleo." }] }]) };
+  }
+
+  global.BivecInforme = { abrir: abrir, pdf: pdf, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, mdt: mdt, nom: nom, ats: ats }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
 })(window);

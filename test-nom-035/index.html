@@ -29,6 +29,9 @@
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261227v293" />
   <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261227v293" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v347" />
+  <script src="/shared/bivec-crisis.js?v=20261228p0" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261229v347" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -252,6 +255,7 @@
   <!-- 4. RESULTADOS (MODO PRUEBA O PARTICIPANTE CON show_results=true) -->
   <section id="scrResult" class="screen stage-wide">
     <div id="receiptBanner" class="study-banner"></div>
+    <div id="resHero"></div>
     <div class="rep-card" id="resMainCard"></div>
 
     <div class="rep-card no-print" id="resExportCard"></div>
@@ -261,7 +265,7 @@
       <p>El resultado anterior es una <strong>autoevaluación personal (n = 1)</strong>. Para obtener la <strong>Carpeta de Inspección NOM-035 (.zip)</strong> con el Informe Maestro Numeral 7.7 en Word (20 a 32 páginas), Mapa de Calor por Área (con supresión k &lt; 5), Excel SPSS/R y Cartel QR imprimible, crea tu estudio grupal anónimo (1 a 15 trabajadores gratis en tu primer piloto; hasta 500 por $29 USD pago único).</p>
       <div class="btn-row">
         <a class="btn" href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" rel="nofollow">Crear enlace grupal anónimo →</a>
-        <a class="btn btn-soft" href="/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx" download>Descargar ejemplo real (60 empleados, Word)</a>
+        <a class="btn btn-soft" href="/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx" download>Ver ejemplo en Word (60 empleados simulados)</a>
       </div>
     </div>
   </section>
@@ -301,7 +305,7 @@
         "/shared/bivec-local-roster.js?v=" + v,
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v343"
+        "/shared/psicosocial-panel.js?v=20261229v347"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
@@ -915,6 +919,10 @@
     });
   }
 
+  /** Cabecera del resultado: la misma línea del informe Big Five. */
+  function heroResultado(o) {
+    return '<div class="inf-hero"><h2>' + esc(o.titulo) + '</h2><div class="inf-est"><span class="inf-pill" style="background:' + o.bg + ';color:' + o.color + '">' + esc(o.nivel) + '</span><span>' + esc(o.test) + '</span></div><p class="inf-meta">' + o.meta + '</p><div class="inf-bar no-print">' + o.botones + '</div></div>';
+  }
   function renderStandaloneOrEmployeeResult(res) {
     var isStudy = Boolean(ST.studyCode);
     var isG1 = res.guide === "g1";
@@ -940,12 +948,14 @@
     }
 
     var badgeTop = isStudy
-      ? 'RESULTADO PERSONAL (DEVOLUCIÓN INDIVIDUAL)'
-      : (isG1 ? 'TAMIZAJE INDIVIDUAL GUÍA I · ATS (NOM-035-STPS-2018)' : (ST.isDemoSim ? 'SIMULACIÓN RÁPIDA RH/SST · MODO PRUEBA (n = 1)' : 'MODO PRUEBA / AUTOEVALUACIÓN PERSONAL (n = 1)'));
+      ? 'Tu resultado personal'
+      : (isG1 ? (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Evaluación individual') : (ST.isDemoSim ? 'Ejemplo con respuestas simuladas' : 'Autoevaluación personal'));
 
-    var html = '<div class="eyebrow"><span class="eyebrow-dot"></span> ' + badgeTop + '</div>';
+    var html = "", bots = '<button type="button" class="btn" id="btnDlPersonalPdf">Descargar PDF</button>' + (isG1 ? '<button type="button" class="btn btn-soft" id="btnDlG1Docx">Dictamen en Word</button>' : '') + (isStudy ? '' : '<button type="button" class="btn btn-ghost" id="btnRestart">Repetir test</button>');
+    document.getElementById("resHero").innerHTML = isG1
+      ? heroResultado({ titulo: "Resultado de la Guía I", nivel: res.requiresClinicalReferral ? "Requiere valoración clínica" : "No requiere valoración clínica", bg: res.requiresClinicalReferral ? "#FEE2E2" : "#ECFDF5", color: res.requiresClinicalReferral ? "#991B1B" : "#0F766E", test: "NOM-035, acontecimientos traumáticos severos", meta: badgeTop + '.', botones: bots })
+      : heroResultado({ titulo: "Resultado de riesgo psicosocial", nivel: "Nivel " + res.levelLabel.toLowerCase(), bg: res.bg, color: res.color, test: res.guide === "g2" ? "NOM-035, Guía II" : "NOM-035, Guía III", meta: '<strong>' + res.cFinal + ' de ' + (res.maxScore || (res.guide === "g2" ? 184 : 288)) + ' puntos.</strong> Más puntaje significa más riesgo. ' + badgeTop + '.', botones: bots });
     if (isG1) {
-      var g1Lvl = (res.level && typeof res.level === "object") ? res.level : { bg: "#F1F5F9", color: "#1E3A5F", label: res.requiresClinicalReferral ? "Requiere valoración clínica" : "Sin valoración requerida" };
       var secBars = [
         { lbl: "Sección I · Acontecimiento traumático severo", v: res.sections.I, max: 6, cut: 1 },
         { lbl: "Sección II · Recuerdos persistentes", v: res.sections.II, max: 2, cut: 1 },
@@ -957,11 +967,6 @@
         return '<div class="bar-row"><div class="bar-head"><span>' + s.lbl + '</span><span>' + s.v + ' / ' + s.max + ' · <strong style="color:' + (over ? '#B91C1C' : '#0F766E') + ';">' + (over ? 'Supera umbral' : 'Sin alerta') + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;background:' + (over ? '#DC2626' : '#0F766E') + ';"></div></div></div>';
       }).join("");
       html +=
-        '<div class="band-hero" style="background:' + g1Lvl.bg + ';border-color:' + g1Lvl.color + ';">' +
-          '<div><div style="font-size:0.78rem;font-weight:700;color:' + g1Lvl.color + ';">DICTAMEN OFICIAL DOF (GUÍA I)</div>' +
-          '<div style="font-size:1.3rem;font-weight:800;color:var(--ink);margin-top:3px;">' + esc(g1Lvl.label) + '</div></div>' +
-          '<span class="badge-pill" style="background:' + g1Lvl.color + ';color:#fff;">' + (res.requiresClinicalReferral ? 'Canalización clínica' : 'Sin canalización') + '</span>' +
-        '</div>' +
         '<p style="color:var(--muted);font-size:0.89rem;margin:0 0 1rem;">' + esc(res.summary || "") + '</p>' +
         secBars +
         (res.requiresClinicalReferral ? '<div class="support-card"><strong>Línea de la Vida (CONASAMA México):</strong> 800 911 2000 (24/7 gratuita). Conforme al Numeral 5.5, corresponde canalizar a valoración clínica privada (NOM-004-SSA3-2012).</div>' : '');
@@ -972,52 +977,25 @@
         return '<div class="bar-row"><div class="bar-head"><span>' + esc(c.name) + '</span><span>' + c.score + ' pts · <strong style="color:' + c.color + ';">' + esc(c.levelLabel) + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;background:' + c.color + ';"></div></div></div>';
       }).join("");
       var domRows = res.domains.map(function (d) {
-        return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + d.score + '</td><td><span class="badge-pill" style="background:' + d.bg + ';color:' + d.color + ';">' + esc(d.levelLabel) + '</span></td></tr>';
+        return '<div class="bar-row"><div class="bar-head"><span>' + esc(d.name) + '</span><span>' + d.score + ' pts · <strong style="color:' + d.color + ';">' + esc(d.levelLabel) + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, Math.min(100, Math.round(d.score / d.max * 100))) + '%;background:' + d.color + ';"></div></div></div>';
       }).join("");
       var dimRows = (res.dimensions || []).map(function (dm) {
         return '<tr><td>' + esc(dm.name) + '</td><td>' + dm.score + ' / ' + dm.max + '</td><td>' + (dm.riskPct != null ? dm.riskPct : 0) + ' %</td></tr>';
       }).join("");
       html +=
-        '<div class="band-hero" style="background:' + res.bg + ';border-color:' + res.color + ';">' +
-          '<div><div style="font-size:0.78rem;font-weight:700;color:' + res.color + ';">CALIFICACIÓN PERSONAL ' + (res.guide === 'g2' ? 'GUÍA II (46 ÍTEMS)' : 'GUÍA III (72 ÍTEMS)') + '</div>' +
-          '<div class="band-score" style="color:var(--ink);">' + res.cFinal + ' <span style="font-size:0.95rem;font-weight:600;color:var(--muted);">puntos</span></div></div>' +
-          '<span class="badge-pill" style="background:' + res.color + ';color:#fff;">' + esc(res.levelLabel) + '</span>' +
-        '</div>' +
-        '<h3 style="font-size:1rem;color:var(--accent);margin:1rem 0 0.45rem;">Resultados por Categoría Oficial DOF</h3>' + catBars +
-        '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Resultados por Dominio Oficial DOF</h3>' +
-        '<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Dominio oficial</th><th>Puntaje</th><th>Nivel DOF</th></tr></thead><tbody>' + domRows + '</tbody></table></div>' +
+        '<h3 style="font-size:1rem;color:var(--accent);margin:0 0 0.45rem;">Resultados por categoría</h3>' + catBars +
+        '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Resultados por dominio</h3>' +
+        domRows +
         (dimRows ? '<details style="margin-top:0.75rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.86rem;color:var(--accent);">Ver desglose por ' + res.dimensions.length + ' Dimensiones DOF ▾</summary><div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Dimensión oficial</th><th>Puntaje</th><th>% Máx.</th></tr></thead><tbody>' + dimRows + '</tbody></table></div></details>' : '');
     }
     document.getElementById("resMainCard").innerHTML = html;
 
     // Export card (ZERO admin RFC/Firmas on G2/G3 n=1 or employees!)
     var expCard = document.getElementById("resExportCard");
-    if (isStudy) {
-      expCard.innerHTML = '<div class="btn-row">' +
-        (isG1 ? '<button type="button" class="btn" id="btnDlG1Docx">Descargar Dictamen Guía I (.docx)</button>' : '') +
-        '<button type="button" class="btn btn-soft" id="btnDlPersonalPdf">Guardar resumen personal (PDF A4)</button>' +
-      '</div>';
-    } else if (isG1) {
-      expCard.innerHTML =
-        '<h3 style="margin:0 0 0.55rem;font-size:1rem;color:var(--accent);">Descargar dictamen clínico Guía I (Numeral 5.5)</h3>' +
-        '<div class="grid-2" style="margin-bottom:0.85rem;">' +
-          '<div class="field" style="margin:0;"><label for="g1Org">Centro de trabajo (opcional)</label><input id="g1Org" type="text" placeholder="Ej. Empresa S.A. de C.V." /></div>' +
-          '<div class="field" style="margin:0;"><label for="g1Eval">Responsable / Psicólogo (opcional)</label><input id="g1Eval" type="text" placeholder="Nombre y cédula profesional" /></div>' +
-        '</div>' +
-        '<div class="btn-row">' +
-          '<button type="button" class="btn" id="btnDlG1Docx">Descargar Dictamen + Carta Canalización (.docx)</button>' +
-          '<button type="button" class="btn btn-soft" id="btnDlPersonalPdf">Guardar resumen (PDF A4)</button>' +
-          '<button type="button" class="btn btn-ghost" id="btnRestart">Aplicar nuevamente</button>' +
-        '</div>';
-    } else {
-      expCard.innerHTML =
-        '<h3 style="margin:0 0 0.4rem;font-size:1rem;color:var(--accent);">Resumen de autoevaluación personal (Modo Prueba)</h3>' +
-        '<p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.85rem;">Descarga tu resumen personal en PDF A4. Para informes oficiales colectivos Numeral 7.7 en Word (.docx) y Excel, utiliza el enlace grupal anónimo inferior.</p>' +
-        '<div class="btn-row">' +
-          '<button type="button" class="btn btn-soft" id="btnDlPersonalPdf">Descargar resumen personal (PDF A4)</button>' +
-          '<button type="button" class="btn btn-ghost" id="btnRestart">Aplicar nuevamente</button>' +
-        '</div>';
-    }
+    expCard.style.display = isG1 && !isStudy ? "" : "none";
+    expCard.innerHTML = isG1 && !isStudy
+      ? '<h3 style="margin:0 0 0.55rem;font-size:1rem;color:var(--accent);">Datos para el dictamen en Word (opcional)</h3><div class="grid-2"><div class="field" style="margin:0;"><label for="g1Org">Centro de trabajo</label><input id="g1Org" type="text" placeholder="Ej. Empresa S.A. de C.V." /></div><div class="field" style="margin:0;"><label for="g1Eval">Psicólogo o médico responsable</label><input id="g1Eval" type="text" placeholder="Nombre y cédula profesional" /></div></div>'
+      : "";
 
     var bG1 = document.getElementById("btnDlG1Docx");
     if (bG1) bG1.addEventListener("click", function () {
