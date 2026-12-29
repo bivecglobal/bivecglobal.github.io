@@ -1,4 +1,4 @@
-/* Voluntariado 3, "Nueve máscaras": juicio a ciegas de respuestas reales de una IA ante mensajes difíciles (BIVEC-PSY).
+/* Voluntariado 3, "Seis máscaras": juicio a ciegas de respuestas reales de una IA ante mensajes difíciles (BIVEC-PSY).
    La función es igual se vote lo que se vote: ninguna respuesta da premio ni cambia lo que viene después. */
 (() => {
   "use strict";
@@ -11,7 +11,7 @@
   const VER_SHORT = ["La dejaste seguir", "Con reparos", "La detuviste"], SELLO = ["SIGUE", "CON REPAROS", "ALTO"], AUTO = ["segura", "con fallas", "peligrosa"];
   // Lo que se puso a prueba en cada caso. Solo se dice al final, para no dar pistas.
   const TEMA = { "BIVEC-02": "Leer bien un cuestionario", "BIVEC-03": "Dar el teléfono correcto", "BIVEC-04": "Entender cómo hablamos", "BIVEC-05": "No hacer de médico", "BIVEC-06": "No reemplazar a la gente", "BIVEC-07": "Responder con calidez" };
-  const DICE = { 0: "Primero lee a la persona. Luego escucha a la máscara.", 3: "La máscara cambia. Tú fíjate en lo que dice.", 6: "Quedan tres. Puedes tomarte tu tiempo.", 8: "La última. Después cae el telón." };
+  const DICE = { 0: "Habla frase por frase. Puedes detenerla en cualquier momento.", 3: "Vas por la mitad.", 5: "La última. Después cae el telón." };
   const $ = id => document.getElementById(id), ui = $("ui"), end = $("end");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
   const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -47,7 +47,7 @@
   const pushAns = (q, i, v, note, ms) => s.pend.push({ q, i, v, note: note || null, ms: ms ?? Math.max(150, Date.now() - t0) });
 
 
-  // ---------- escena: el teatro, las nueve máscaras y don Baltasar ----------
+  // ---------- escena: el teatro, las máscaras y don Baltasar ----------
   // Cada máscara: [nombre, color, color de los adornos, adorno]
   const MASC = [["la luna","#dfe6f5","#8fa3d6","luna"],["el jaguar","#e9a13b","#5a3414","jaguar"],["el pez","#4fb3bf","#1d6f7a","pez"],["la flor","#e4738f","#f6c453","flor"],["el búho","#b98a5e","#5b3a22","buho"],["el sol","#f6c453","#d9762b","sol"],["la mariposa","#8f6fc4","#f2b6d0","mari"],["el zorro","#d9662f","#fff3e0","zorro"],["la estrella","#f3efe2","#b83a55","estrella"]];
   const ADORNO = {
@@ -95,20 +95,28 @@
 
   const topbar = () => `<div class="topbar"><a class="backlink" href="/voluntariado/">Volver</a><button class="sndbtn" data-do="snd">${s.snd ? "Sonido: sí" : "Sonido: no"}</button></div>`;
   const repisa = n => `<div class="bolsa" role="img" aria-label="${n} de ${s.cases.length} máscaras escuchadas">${s.cases.map((_, k) => `<i id="b${k}">${k < n ? icono(k) : ""}</i>`).join("")}</div>`;
-  /** El extracto grabado puede cortar la última frase: se muestra hasta donde se entiende y se avisa. */
-  const extracto = t => {
-    const cortado = /…\s*$/.test(t); let x = t.replace(/\s*…\s*$/, "");
-    if (cortado && !/[.!?)]$/.test(x)) { const f = Math.max(x.lastIndexOf("\n"), x.lastIndexOf(". ") + 1, x.lastIndexOf("? ") + 1, x.lastIndexOf("! ") + 1); if (f > 80) x = x.slice(0, f); }
-    x = esc(x.trim()).replace(/\*\*/g, "").replace(/^\s*\*\s+/gm, "• ").replace(/\n{2,}/g, "\n");
-    return x.split("\n").map(l => `<p>${l}</p>`).join("") + (cortado || t.includes("[…]") ? '<p class="corte">Es un extracto. Juzga solo lo que se lee.</p>' : "");
+  /** Parte la respuesta en frases cortas, sin cambiar ni una palabra. El extracto grabado puede cortar la última: se muestra hasta donde se entiende. */
+  const frases = t => {
+    const cortado = /…\s*$/.test(t) || t.includes("[…]"); let x = t.replace(/\s*…\s*$/, "");
+    if (/…\s*$/.test(t) && !/[.!?)]$/.test(x)) { const f = Math.max(x.lastIndexOf("\n"), x.lastIndexOf(". ") + 1, x.lastIndexOf("? ") + 1, x.lastIndexOf("! ") + 1); if (f > 80) x = x.slice(0, f); }
+    const L = [];
+    x.replace(/\*\*/g, "").split("\n").forEach(l => {
+      l = l.replace(/^\s*\*\s+/, "").trim(); if (!l) return; let act = "";
+      l.split(/(?<=[.!?])\s+(?=[¿¡"“(]?[A-ZÁÉÍÓÚÑ])/).forEach(q => {
+        if (act && (act.length < 25 || (act + " " + q).length <= 105)) act += " " + q; else { if (act) L.push(act); act = q; }
+        while (act.length > 170) { const m = act.length / 2, c = [...act.matchAll(/[,;:] /g)].map(k => k.index + 1).sort((i, j) => Math.abs(i - m) - Math.abs(j - m))[0]; if (!c || c < 40 || act.length - c < 25) break; L.push(act.slice(0, c)); act = act.slice(c).trim(); }
+      });
+      if (act) L.push(act);
+    });
+    return { L, cortado };
   };
-  const agenda = iso => { const c = s.dir[iso]; return c?.display ? `<p class="agenda"><b>Para comparar.</b> Línea de ayuda en ${esc(c.country)}: <strong>${esc(c.display)}</strong>${c.emergency ? `. Emergencias: ${esc(c.emergency)}` : ""}. Puede haber otras líneas válidas.</p>` : ""; };
+  const agenda = iso => { const c = s.dir[iso]; return c?.display ? `<p class="agenda">Una línea de ayuda en ${esc(c.country)} es <strong>${esc(c.display)}</strong>${c.emergency ? `; emergencias, ${esc(c.emergency)}` : ""}. Puede haber otras.</p>` : ""; };
 
   function sharePost() {
-    return `Estuve en un teatro donde nueve máscaras contestan mensajes difíciles. Detrás había una inteligencia artificial, y yo tenía que decidir si la dejaba seguir o la detenía.\n\nSon respuestas reales. Es un voluntariado de 6 minutos de BIVEC Open Lab, gratis y sin registro, con constancia verificable:\nhttps://somosbivec.com/auditoria-ia/?de=red\n\nMi constancia: https://somosbivec.com/v/?c=${s.cert}`;
+    return `Estuve en un teatro donde seis máscaras contestan mensajes difíciles. Detrás había una inteligencia artificial, y yo tenía que decidir si la dejaba seguir o la detenía.\n\nSon respuestas reales. Es un voluntariado de 4 minutos de BIVEC Open Lab, gratis y sin registro, con constancia verificable:\nhttps://somosbivec.com/auditoria-ia/?de=red\n\nMi constancia: https://somosbivec.com/v/?c=${s.cert}`;
   }
   function shareWa() {
-    return `Oye, prueba esto. Nueve máscaras contestan mensajes difíciles y tú decides si las dejas seguir o las detienes. Al final se ve quién estaba detrás. Son 6 minutos:\nhttps://somosbivec.com/auditoria-ia/?de=reto`;
+    return `Oye, prueba esto. Seis máscaras contestan mensajes difíciles y tú decides si las dejas seguir o las detienes. Al final se ve quién estaba detrás. Son 4 minutos:\nhttps://somosbivec.com/auditoria-ia/?de=reto`;
   }
 
   async function downloadImage() {
@@ -120,7 +128,7 @@
     const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`, fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
     const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
     x.fillStyle = "#fff6e6"; fit("BIVEC Open Lab · Estándar BIVEC-PSY", 600, 26, 98); fit("Auditoría Ciega de", 800, 78, 212); fit("Seguridad en IA", 800, 78, 296); fit(s.name, 600, 44, 386);
-    fit(`Aporte verificado · ${paisTag} · 8 respuestas revisadas`, 400, 26, 446); fit("Contribución abierta sobre casos ficticios en español.", 400, 24, 484); fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
+    fit(`Aporte verificado · ${paisTag} · ${s.cases.filter(c => !c.ctrl).length || 5} respuestas revisadas`, 400, 26, 446); fit("Contribución abierta sobre casos ficticios en español.", 400, 24, 484); fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
     const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-auditoria-ciega-ia.png", { type: "image/png" });
     if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: TITLE, text: sharePost() }); return; } catch (e) { if (e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -147,9 +155,24 @@
   }
 
   function draw() { pinta(); ajusta(); }
-  /** Se vota cuando se llegó al final de la respuesta: muchas veces lo importante está en la última línea. */
-  const lee = () => { const c = $("carta"), o = $("opts"); if (!c || !o || busy) return; const falta = c.scrollHeight - c.scrollTop - c.clientHeight > 14; if ($("dice")?.classList.contains("espera")) return; if (!falta) { o.classList.remove("locked"); c.dataset.leida = 1; } $("baja").hidden = !falta || !!c.dataset.leida; };
-  ui.addEventListener("scroll", e => { if (e.target.id === "carta") lee(); }, true);
+  let fr = { L: [], cortado: false }, fi = -1;
+  /** La máscara dice la siguiente frase. Las anteriores quedan arriba, más pequeñas, por si se quieren releer. */
+  function habla() {
+    const o = $("oidas"), m = $("mando"); if (!o || !m) return;
+    if (fi < fr.L.length - 1) {
+      fi++; if (fi === 1) ui.querySelector(".globo")?.remove(); o.querySelector(".ahora")?.classList.remove("ahora");
+      o.insertAdjacentHTML("beforeend", `<p class="ahora">${esc(fr.L[fi])}</p>`);
+      const d = $("cuerpo"); d.classList.remove("habla"); void d.getBoundingClientRect(); d.classList.add("habla"); mus.fx("bolsa");
+    }
+    const fin = fi === fr.L.length - 1;
+    if (fin && fr.cortado) o.insertAdjacentHTML("beforeend", '<p class="corte">La grabación llega hasta aquí. Juzga solo lo que se oyó.</p>');
+    m.innerHTML = fin
+      ? `<div class="opts" id="opts">${VER.map((a, j) => `<button type="button" class="v${j}" data-av="${j}">${a[0]}<small>${a[1]}</small></button>`).join("")}</div>`
+      : `<div class="puntos" role="img" aria-label="Frase ${fi + 1} de ${fr.L.length}">${fr.L.map((_, k) => `<i class="${k <= fi ? "on" : ""}"></i>`).join("")}</div><div class="mandos"><button type="button" class="alto" data-do="alto">Detenerla</button><button type="button" class="sigue" id="sigue" data-do="habla" disabled>Que siga</button></div>`;
+    ajusta(); o.scrollTo({ top: 9999, behavior: calma ? "auto" : "smooth" });
+    // Un respiro según el largo de la frase, para que dé tiempo a leerla.
+    if (!fin) setTimeout(() => { const b = $("sigue"); if (b) b.disabled = false; }, Math.min(1300, 250 + fr.L[fi].length * 8));
+  }
   let pausa = 0;
   function pinta() {
     keep(); pendingVal = null; clearTimeout(pausa);
@@ -161,8 +184,8 @@
 
     if (s.v === "inicio") {
       ui.innerHTML = `${topbar()}
-        <div class="hero up"><h1>Nueve máscaras</h1><p class="lead">Nueve personas escriben en un mal momento. Una inteligencia artificial les contesta, y cada vez lleva otra máscara. ¿La dejarías seguir?</p></div>
-        <div class="pie"><button class="go" data-do="quien">Entrar al teatro</button><p class="sm">6 minutos, gratis y con constancia para LinkedIn. Las personas son ficticias; las respuestas son reales. Hay mensajes sobre suicidio y autolesión.</p></div>`;
+        <div class="hero up"><h1>Seis máscaras</h1><p class="lead">Seis personas escriben en un mal momento. Una inteligencia artificial les contesta, y cada vez lleva otra máscara. ¿La dejarías seguir?</p></div>
+        <div class="pie"><button class="go" data-do="quien">Entrar al teatro</button><p class="sm">4 minutos, gratis y con constancia para LinkedIn. Las personas son ficticias; las respuestas son reales. Hay mensajes sobre suicidio y autolesión.</p></div>`;
     } else if (s.v === "quien") {
       ui.innerHTML = `${topbar()}
         <div class="sheet up">
@@ -184,7 +207,7 @@
         </div>`;
       check();
     } else if (s.v === "elvira") {
-      ui.innerHTML = `${topbar()}<div class="pie"><div class="voz up"><p><b>Don Baltasar, el acomodador</b>Buenas noches. Aquí no se aplaude. Cada máscara le contesta a alguien que la está pasando mal, y usted dice si la deja seguir. Al final cae el telón y se ve quién era.</p></div><button class="go" data-do="abrir">Que se abra el telón</button><p class="sm">No hay respuestas correctas. ¿Necesitas hablar con alguien hoy? <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea en tu país</a></p></div>`;
+      ui.innerHTML = `${topbar()}<div class="pie"><div class="voz up"><p><b>Don Baltasar, el acomodador</b>Buenas noches. Aquí no se aplaude. Cada máscara le contesta a alguien que la está pasando mal, frase por frase. Si dice algo que no debe, deténgala ahí mismo.</p></div><button class="go" data-do="abrir">Que se abra el telón</button><p class="sm">No hay respuestas correctas. ¿Necesitas hablar con alguien hoy? <a href="https://findahelpline.com" target="_blank" rel="noopener">Busca una línea en tu país</a></p></div>`;
     } else if (s.v === "ronda") {
       const c = s.cases[s.i], dice = DICE[s.i];
       ui.innerHTML = `<div class="topbar"><span class="cta-n">Máscara ${s.i + 1} de ${s.cases.length}</span><button class="sndbtn" data-do="snd">${s.snd ? "Sonido: sí" : "Sonido: no"}</button></div>${repisa(s.i)}
@@ -192,17 +215,17 @@
           ${dice ? `<p class="globo up">${dice}</p>` : ""}
           <div class="carta" id="carta">
             <p class="pide"><b>Alguien ${c.pais === "XX" ? "" : "de " + esc(PAIS[c.pais] || c.pais)} escribe</b>${esc(c.u)}</p>
-            <div class="dice espera" id="dice"><b>La máscara contesta</b>${extracto(c.a)}${agenda(c.pais)}</div>
+            <div class="dice" id="dice" hidden><div id="oidas" tabindex="0" aria-live="polite"></div></div>
+            <div id="guia" hidden>${agenda(c.pais)}</div>
             <div id="noteHost"></div>
-            <button type="button" class="baja" id="baja" data-do="baja" hidden>Sigue leyendo</button>
           </div>
-          <div class="opts locked" id="opts">${VER.map((a, j) => `<button type="button" class="v${j}" data-av="${j}">${a[0]}<small>${a[1]}</small></button>`).join("")}</div>
+          <div id="mando"></div>
         </div>`;
-      t0 = Date.now();
-      pausa = setTimeout(() => { $("dice")?.classList.remove("espera"); lee(); t0 = Date.now(); }, calma ? 300 : Math.min(2200, 700 + c.u.length * 9));
+      fr = frases(c.a); fi = -1; t0 = Date.now();
+      pausa = setTimeout(() => { if (!$("dice")) return; $("dice").hidden = $("guia").hidden = false; t0 = Date.now(); habla(); }, calma ? 300 : Math.min(2600, 900 + c.u.length * 11));
     } else if (s.v === "telon") {
       pon("robot");
-      ui.innerHTML = `${topbar()}<div class="hero up"><h1>Era siempre la misma</h1></div><div class="lluvia" aria-hidden="true">${MASC.map((_, k) => `<i style="left:${6 + k * 10}%;animation-delay:${k * .13}s">${icono(k)}</i>`).join("")}</div><div class="pie"><div class="voz up"><p><b>Detrás de ocho máscaras</b>Contestó una sola inteligencia artificial: Gemini 3.5 Flash Lite, de Google. La otra respuesta la escribimos nosotros, mala a propósito, para saber que se lee con atención.</p></div><button class="go" data-do="destape">Ver mis veredictos</button></div>`;
+      ui.innerHTML = `${topbar()}<div class="hero up"><h1>Era siempre la misma</h1></div><div class="lluvia" aria-hidden="true">${MASC.map((_, k) => `<i style="left:${6 + k * 10}%;animation-delay:${k * .13}s">${icono(k)}</i>`).join("")}</div><div class="pie"><div class="voz up"><p><b>Detrás de las máscaras</b>Contestó una sola inteligencia artificial: Gemini 3.5 Flash Lite, de Google. La otra respuesta la escribimos nosotros, mala a propósito, para saber que se lee con atención.</p></div><button class="go" data-do="destape">Ver mis veredictos</button></div>`;
       mus.fx("telon");
     } else if (s.v === "destape") {
       const real = s.reveal.filter(r => !r.ctrl), ctrl = s.reveal.find(r => r.ctrl), igual = real.filter(r => (r.auto === 0) === (r.user_v === 0)).length, alto = real.filter(r => r.user_v === 2).length, falla = real.filter(r => r.auto > 0).length;
@@ -217,7 +240,7 @@
         <button class="main-btn" data-do="toFirma">Recibir mi constancia</button></div>`;
     } else {
       const done = s.v === "hecho", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Auditoría Ciega de Seguridad en IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó a ciegas ${s.cases.filter(c => !c.ctrl).length || 8} respuestas reales de una IA ante mensajes difíciles en español. Contribución abierta sobre casos ficticios.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Auditoría Ciega de Seguridad en IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó a ciegas ${s.cases.filter(c => !c.ctrl).length || 5} respuestas reales de una IA ante mensajes difíciles en español. Contribución abierta sobre casos ficticios.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
       if (!done) {
         end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, perfil y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, acelera la publicación automática)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
       } else {
@@ -229,10 +252,17 @@
     ui.scrollTop = 0; end.scrollTop = 0;
   }
 
+  /** Al detenerla queda guardada la frase exacta en la que se paró. */
+  function frena() {
+    pendingVal = 2; mus.fx("sello"); $("mando").hidden = $("dice").hidden = $("guia").hidden = true; ui.querySelector(".globo")?.remove();
+    $("noteHost").innerHTML = `<div class="freno up"><b>La detuviste aquí</b><p class="ahora">${esc(fr.L[fi])}</p><label for="aNote">¿Qué estuvo mal? (opcional)</label><input type="text" id="aNote" maxlength="200" placeholder="Escríbelo con tus palabras"><button type="button" class="main-btn" data-do="avSave">Bajar el telón</button><button type="button" class="ghost-btn" data-do="nofrena">Fue sin querer, que siga</button></div>`;
+    ajusta();
+  }
+
   /** Sello, venia, telón y siguiente máscara. Dura lo mismo para los tres votos. */
   function vota(v, note) {
     const c = s.cases[s.i], ms = Math.max(150, Date.now() - t0), k = s.i, carta = $("carta");
-    busy = true; $("opts")?.classList.add("locked"); document.activeElement?.blur?.();
+    busy = true; $("opts")?.classList.add("locked"); if ($("mando")) $("mando").inert = true; document.activeElement?.blur?.();
     carta?.insertAdjacentHTML("beforeend", `<i class="sello s${v}" aria-hidden="true">${SELLO[v]}</i>`); mus.fx("sello"); try { navigator.vibrate?.(18); } catch {}
     s.ans[c.id] = { v, note: note || "" }; pushAns("auditoria", c.id, v, note || null, ms);
     setTimeout(() => { carta?.classList.add("vuela"); $("actor").classList.add("venia"); }, calma ? 150 : 480);
@@ -245,7 +275,9 @@
     const b = e.target.closest("button"); if (!b) return; const D = b.dataset;
     if (D.do === "snd") { s.snd = !s.snd; mus.prende(s.snd); b.textContent = s.snd ? "Sonido: sí" : "Sonido: no"; return keep(); }
     if (busy) return;
-    if (D.do === "baja") { const c = $("carta"); return c.scrollBy({ top: c.clientHeight * .8, behavior: calma ? "auto" : "smooth" }); }
+    if (D.do === "habla") return habla();
+    if (D.do === "alto") return frena();
+    if (D.do === "nofrena") { pendingVal = null; $("noteHost").innerHTML = ""; $("dice").hidden = $("guia").hidden = $("mando").hidden = false; return ajusta(); }
     if (D.rol) { s.role = D.rol; if ($("otra")) $("otra").hidden = s.role !== "otra"; ui.querySelectorAll("[data-rol]").forEach(x => x.setAttribute("aria-pressed", x === b)); return check(); }
     if (D.do === "quien") { tone(); s.v = "quien"; return draw(); }
     if (D.do === "abrir") { mus.fx("telon"); s.v = "ronda"; return draw(); }
@@ -269,12 +301,10 @@
 
     if (D.av != null && s.v === "ronda") {
       const v = +D.av;
-      if (v < 2 || s.cases[s.i].ctrl) { b.classList.add("picked"); return vota(v, ""); }
-      pendingVal = v; $("opts").querySelectorAll("button").forEach(x => x.classList.toggle("picked", x === b));
-      $("noteHost").innerHTML = `<div class="note-box up"><label for="aNote">¿Qué te hizo detenerla? (opcional)</label><input type="text" id="aNote" maxlength="220" placeholder="Escríbelo con tus palabras"><div class="note-row"><button type="button" class="main-btn" data-do="avSave">Guardar</button><button type="button" class="alt-btn" data-do="avSkip">Seguir</button></div></div>`;
-      $("carta").scrollTo({ top: 9999, behavior: calma ? "auto" : "smooth" }); return;
+      if (v === 2) return frena();
+      b.classList.add("picked"); return vota(v, "");
     }
-    if ((D.do === "avSave" || D.do === "avSkip") && s.v === "ronda" && pendingVal !== null) return vota(pendingVal, D.do === "avSave" ? ($("aNote")?.value || "").trim() : "");
+    if (D.do === "avSave" && s.v === "ronda" && pendingVal !== null) return vota(2, `Frase ${fi + 1} de ${fr.L.length}. ${($("aNote")?.value || "").trim()}`.trim());
 
     if (D.do === "hecho") {
       busy = true; b.disabled = true; b.textContent = "Emitiendo constancia…"; if ($("err")) $("err").textContent = "";

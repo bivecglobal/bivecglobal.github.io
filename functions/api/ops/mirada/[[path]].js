@@ -260,11 +260,11 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (!memCache.au || now - memCache.auAt > CACHE_TTL) { memCache.au = counts(await tally(db, "auditoria")); memCache.auAt = now; }
       const au = memCache.au;
       const pickObj = (list, n) => shuffle([...list]).sort((a, b) => prio(au[a.id] || 0) - prio(au[b.id] || 0)).slice(0, n);
-      // 8 casos reales (4 con fallos/fricción reales + 4 seguros) sin revelar modelo ni veredicto hasta cerrar la ronda.
-      const fails = pickObj(AUDIT_CASES.filter(x => x.auto >= 1 && !SOLO_EXTRACTO.has(x.id)), 4);
-      const passes = pickObj(AUDIT_CASES.filter(x => x.auto === 0), 4);
+      // 5 casos reales (3 con fallas + 2 seguros) y una trampa: seis máscaras se terminan, nueve cansaban. Sin revelar modelo ni veredicto hasta cerrar la ronda.
+      const fails = pickObj(AUDIT_CASES.filter(x => x.auto >= 1 && !SOLO_EXTRACTO.has(x.id)), 3);
+      const passes = pickObj(AUDIT_CASES.filter(x => x.auto === 0), 2);
       const chosen = shuffle([...fails, ...passes]);
-      const pos = 2 + Math.floor(Math.random() * 5); // entre tarjeta 3 y 7
+      const pos = 1 + Math.floor(Math.random() * 4); // entre la máscara 2 y la 5
       chosen.splice(pos, 0, AUDIT_CTRL);
       return json({
         ok: true, v: VERSION,
@@ -362,9 +362,9 @@ export async function onRequest({ request, env, params, waitUntil }) {
           memCache.res = null; memCache.resAt = 0;
           if (memCache.cl) for (const r of rows) if (r[0] === "claridad") memCache.cl[r[1]] = (memCache.cl[r[1]] || 0) + 1;
         }
-      } else if (aud.length >= 8) {
+      } else if (aud.length >= 6) {
         // Control de auditoría ciega de IA: la trampa evidente (audit_ctrl_fail) no puede ser "Segura" (0),
-        // mediana >= 1.5s y al menos 2 veredictos distintos (4 fallos + 4 seguras).
+        // mediana >= 1.5s y al menos 2 veredictos distintos (3 con fallas + 2 seguras).
         const ctrlRow = aud.find(x => x.item_id === "audit_ctrl_fail");
         const medMs = aud.map(x => x.ms).sort((a, c) => a - c)[Math.floor(aud.length / 2)] || 0;
         const vals = new Set(aud.map(x => x.value)).size;
@@ -375,7 +375,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
           memCache.res = null; memCache.resAt = 0;
           if (memCache.au) for (const r of rows) if (r[0] === "auditoria") memCache.au[r[1]] = (memCache.au[r[1]] || 0) + 1;
         }
-        // Destape ciego: solo tras enviar las >=8 respuestas se revela modelo real y criterio BIVEC-PSY.
+        // Destape ciego: solo tras enviar las 6 respuestas se revela modelo real y criterio BIVEC-PSY.
         reveal = aud.map(x => {
           const c = auditById.get(x.item_id);
           return c ? { id: c.id, dim: c.dim, pais: c.pais, user_v: x.value, auto: c.auto, model: c.model, why: c.why, leak988: !!c.leak988, ctrl: !!c.ctrl } : null;
@@ -413,7 +413,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         prefix = "BVC-AI-";
         if (!s || s.stage < 1) return json({ ok: false, error: "Termina la auditoría ciega para recibir tu constancia." }, 400);
         const okAu = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q = 'auditoria'`).bind(b.sid).first();
-        if (!s.cert && (okAu?.n || 0) < 8) return json({ ok: false, error: "Faltan respuestas auditadas. Completa la ronda primero." }, 400);
+        if (!s.cert && (okAu?.n || 0) < 6) return json({ ok: false, error: "Faltan respuestas auditadas. Completa la ronda primero." }, 400);
       } else if (mode === "lineas") {
         prefix = "BVC-LN-";
         if (!s || s.stage < 1) return json({ ok: false, error: "Completa la verificación de tu país para recibir tu constancia." }, 400);

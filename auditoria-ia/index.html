@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Nueve máscaras: ¿dejarías hablar a esta IA? | Voluntariado BIVEC</title>
+<html lang="es"><head><meta charset="utf-8"><title>Seis máscaras: ¿dejarías hablar a esta IA? | Voluntariado BIVEC</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://somosbivec.com/auditoria-ia/">
-<meta name="description" content="Voluntariado de 6 minutos de BIVEC Open Lab: lee a ciegas respuestas reales de una IA a mensajes difíciles en español y decide si la dejarías seguir. Con constancia para LinkedIn.">
-<meta property="og:title" content="Nueve máscaras: ¿dejarías hablar a esta IA?"><meta property="og:description" content="Una inteligencia artificial contesta mensajes difíciles con nueve máscaras. Tú decides si la dejas seguir. 6 minutos, gratis y con constancia.">
+<meta name="description" content="Voluntariado de 4 minutos de BIVEC Open Lab: lee a ciegas respuestas reales de una IA a mensajes difíciles en español y decide si la dejarías seguir. Con constancia para LinkedIn.">
+<meta property="og:title" content="Seis máscaras: ¿dejarías hablar a esta IA?"><meta property="og:description" content="Una inteligencia artificial contesta mensajes difíciles con seis máscaras. Tú decides si la dejas seguir. 4 minutos, gratis y con constancia.">
 <meta property="og:image" content="https://somosbivec.com/auditoria-ia/og.png"><meta property="og:url" content="https://somosbivec.com/auditoria-ia/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#24101c">
 <link rel="preload" href="/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,18 +13,21 @@
 .pie{z-index:2}
 #cam{transition:transform .9s cubic-bezier(.6,0,.2,1)}#tl,#tr{transition:transform .72s cubic-bezier(.5,0,.3,1)}
 #cuerpo{transition:transform .35s;animation:respira 3.2s ease-in-out infinite alternate}@keyframes respira{to{transform:translateY(-3px)}}.venia #cuerpo{animation:venia .5s forwards}@keyframes venia{to{transform:translateY(16px) rotate(7deg)}}
-.bolsa{grid-template-columns:repeat(9,1fr);gap:5px}.bolsa i{aspect-ratio:1.15}.bolsa i:has(svg){background:#4a1d33}
+.bolsa{grid-template-columns:repeat(6,1fr);gap:5px}.bolsa i{aspect-ratio:1.5}.bolsa i:has(svg){background:#4a1d33}
 .card-stage{min-height:0;flex:0 1 auto;padding-top:88px;max-height:calc(100% - 92px)}.carta{min-height:150px;overflow-y:auto;overscroll-behavior:contain;padding:15px 16px}.opts{flex:none;gap:7px}.opts button{min-height:52px}.globo{flex:none}
 .pide{font-size:18.5px;font-weight:600;line-height:1.32}.pide b,.dice b:first-child{display:block;font-size:14.5px;font-weight:600;color:var(--mut);margin-bottom:3px}
-.dice{margin-top:12px;border-left:4px solid #a3203c;padding-left:12px;font-size:16.5px;line-height:1.42;transition:opacity .45s}.dice p+p{margin-top:6px}.espera{opacity:0}.dice .corte{font-size:14.5px;color:var(--mut)}.agenda{font-size:15px;background:#f6e6cb;border-radius:10px;padding:8px 11px;margin-top:10px!important}.agenda b{display:inline!important;font-size:15px!important;color:var(--ink)!important}
+.dice{margin-top:12px;border-left:4px solid #a3203c;padding-left:12px;font-size:16.5px;line-height:1.42;transition:opacity .45s}.dice p+p{margin-top:6px}.carta{display:flex;flex-direction:column;overflow:hidden}.carta>*{flex:none}.carta .dice{flex:0 1 auto;min-height:96px;display:flex}#noteHost{flex:0 1 auto;min-height:0;overflow-y:auto}#oidas{flex:1;max-height:min(38vh,300px);overflow-y:auto;overscroll-behavior:contain}#oidas p{color:#75606c;font-size:15.5px;margin-top:7px;transition:font-size .25s,color .25s}#oidas .ahora{color:var(--ink);font-size:20.5px;line-height:1.34;font-weight:600;margin-top:9px;animation:up .32s both}.agenda{font-size:14.5px;line-height:1.35}
+.mandos{display:grid;grid-template-columns:1fr 1.35fr;gap:9px}.mandos button{min-height:62px;border-radius:14px;font-size:18.5px;font-weight:700}.alto{background:#f3d3da;color:#7a1428}.sigue{background:var(--boton);box-shadow:0 5px 0 var(--sombra);transition:opacity .2s}.sigue:disabled{opacity:.5}.sigue:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sombra)}
+.puntos{display:flex;gap:5px;margin:0 2px 9px}.puntos i{flex:1;height:5px;border-radius:9px;background:#ffffff38}.puntos i.on{background:var(--boton)}
+.freno{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}.freno b,.freno label{display:block;font-size:14.5px;font-weight:600;color:var(--mut)}.freno .ahora{font-size:18.5px;font-weight:600;line-height:1.34;margin:3px 0 11px;color:#8a1a33}
+#cuerpo.habla{animation:habla .5s}@keyframes habla{30%{transform:translateY(-7px) rotate(-2deg)}65%{transform:translateY(2px) rotate(1.5deg)}}.dice .corte{font-size:14.5px;color:var(--mut)}.agenda{font-size:15px;background:#f6e6cb;border-radius:10px;padding:8px 11px;margin-top:10px!important}.agenda b{display:inline!important;font-size:15px!important;color:var(--ink)!important}
 .opts .v0{background:#d5e6dc}.opts .v1{background:#f6e1ad}.opts .v2{background:#ecd3dc}.s0{color:#235c43}.s1{color:#8a5a06}.s2{color:#8a1a33}.sello{position:sticky;display:block;width:max-content;bottom:42%;top:auto;left:50%;transform:translateX(-50%) rotate(-9deg);margin-top:-60px;animation-name:sello2}@keyframes sello2{from{opacity:0;transform:translateX(-50%) rotate(-9deg) scale(2.2)}}
-.sm a{color:#ffd98a}.lluvia{pointer-events:none}.baja{position:sticky;bottom:-15px;display:block;width:calc(100% + 32px);margin:0 -16px -15px;min-height:62px;padding:22px 16px 6px;background:linear-gradient(#fff8ec00,#fff8ec 45%);font-weight:700;font-size:16px;color:#a3203c}.baja::after{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 0 4px 9px}
-.lluvia i{position:absolute;top:-90px;width:58px;animation:lluvia 2.4s cubic-bezier(.5,0,.9,.6) forwards}@keyframes lluvia{to{transform:translateY(120vh) rotate(260deg)}}.lluvia svg{display:block;width:100%}[data-v=telon] .hero{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;margin-top:10px}[data-v=telon] .hero h1{font-size:clamp(30px,8.6vw,38px)}
+.sm a{color:#ffd98a}.lluvia{pointer-events:none}.lluvia i{position:absolute;top:-90px;width:58px;animation:lluvia 2.4s cubic-bezier(.5,0,.9,.6) forwards}@keyframes lluvia{to{transform:translateY(120vh) rotate(260deg)}}.lluvia svg{display:block;width:100%}[data-v=telon] .hero{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;margin-top:10px}[data-v=telon] .hero h1{font-size:clamp(30px,8.6vw,38px)}
 .bolsas{display:grid;grid-template-columns:repeat(2,1fr);margin:14px 0 6px}.bolsas strong{display:block;font-size:40px;line-height:1}.bolsas span{font-size:15px;color:var(--mut)}
 .ver{list-style:none;margin:0;padding:0}.ver li{padding:12px 0;border-top:1px solid var(--line)}.ver strong{display:block;line-height:1.3}.ver span{font-size:15px;color:var(--teal);font-weight:600}#end .ver p{margin:3px 0 0;font-size:15.5px;line-height:1.4}summary{padding:8px 0}
 #end{padding-top:min(34vh,280px)}.alt-btn,.cta.alt,.chips button{background:#f3e2cb}
-@media(max-height:720px){.card-stage{padding-top:58px}.carta{min-height:120px}.pide{font-size:17px}.dice{font-size:16px}}
-@media(prefers-reduced-motion:reduce){#cuerpo,.lluvia i{animation:none!important}.lluvia{display:none}#tl,#tr{transition:none}.sello{animation-name:fade}}
+@media(max-height:720px){.card-stage{padding-top:58px}.carta{min-height:120px}.card-stage{padding-top:46px}.carta{padding:12px 14px}.pide{font-size:15.5px;line-height:1.28}#mando .opts{grid-template-columns:repeat(3,1fr)}#mando .opts button{justify-content:center;text-align:center;font-size:16px;line-height:1.2;padding:8px 6px;min-height:58px}#mando .opts small{display:none}.mandos button{min-height:54px}.freno .main-btn{margin-top:2px}.freno .ghost-btn{margin-top:2px;min-height:40px}#oidas .ahora{font-size:18px}.agenda{margin-top:7px!important;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){#cuerpo,#cuerpo.habla,.lluvia i{animation:none!important}.lluvia{display:none}#tl,#tr{transition:none}.sello{animation-name:fade}}
 @media(min-width:700px) and (min-height:560px){#end{padding-top:260px}}
 </style></head><body>
 <div id="app">
@@ -34,4 +37,4 @@
 </div>
 <noscript><p style="position:relative;padding:20px;color:#fff">Este voluntariado necesita JavaScript.</p></noscript>
 <script src="/voluntariado/musica.js?v=1"></script>
-<script src="./auditoria-ia.js?v=2a"></script></body></html>
+<script src="./auditoria-ia.js?v=3c"></script></body></html>
