@@ -41,7 +41,7 @@ def frase(t, cambia, c='txt'):
     a, m, b = limpia(t); h = hijos(m)
     if h: return a + ''.join(frase(x, cambia, c) if k else ATR.sub(lambda q: f'{q.group(1)}="{cambia(q.group(2), "atr")}"' if q.group(1) != 'content' and LETRA.search(q.group(2)) else q.group(0), x) for k, x in h) + b
     return a + cambia(m, c) + b
-EXACTOS = {'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
+EXACTOS = {'baja', 'moderada', 'alta', 'muy alta', 'Ansiedad_Puntaje', 'excelente', 'buena', 'aceptable', 'Juez_', 'n_Jueces', 'Resultados_V_de_Aiken_BIVEC.csv', '=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', '=(5/(5-1))*(1-(SUMA(B52:F52)/G52))'}
 CODIGO = re.compile(r'^[.#\[]\w|^(use strict|https?://)|^[\w./#-]+\.(js|css|png|svg)|^(verdict |v-ok|btn |wb-|st-|bva-|bvc-|translate|rotate|rgba?\()|^[a-z]+\[|\bfill="|\bcx="|\bx1?="|^" (cy|width|height|stroke|x|y|r)="')
 def es_texto_js(lit):
     """¿Este literal de código es un texto que lee una persona?"""

@@ -795,7 +795,7 @@
     "/herramientas/limpiar-encuestas-excel/": { href: "/en/tools/cronbach-alpha-mcdonald-omega/", label: "Next step: Alpha and omega →" },
     "/herramientas/alfa-cronbach-omega/": { href: "/en/tools/shapiro-wilk-normality-test/", label: "Next step: Normality test →" },
     "/herramientas/calculadora-kr20/": { href: "/en/tools/shapiro-wilk-normality-test/", label: "Next step: Normality test →" },
-    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/herramientas/correlacion-spearman-apa7/", label: "Next step: Spearman / Pearson correlation →" },
+    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/en/tools/spearman-pearson-correlation-apa7/", label: "Next step: Spearman / Pearson correlation →" },
     "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Next step: Low/Medium/High levels →" },
     "/herramientas/u-de-mann-whitney-apa7/": { href: "/en/tools/effect-size-cohens-d-hedges-g/", label: "Next step: Effect size (d / g) →" },
     "/herramientas/t-de-student-apa7/": { href: "/en/tools/effect-size-cohens-d-hedges-g/", label: "Next step: Effect size (d / g) →" },

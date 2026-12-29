@@ -795,7 +795,7 @@
     "/herramientas/limpiar-encuestas-excel/": { href: "/fr/outils/alpha-cronbach-omega-mcdonald/", label: "Étape suivante : calculer alpha et oméga →" },
     "/herramientas/alfa-cronbach-omega/": { href: "/fr/outils/test-normalite-shapiro-wilk/", label: "Étape suivante : test de normalité →" },
     "/herramientas/calculadora-kr20/": { href: "/fr/outils/test-normalite-shapiro-wilk/", label: "Étape suivante : test de normalité →" },
-    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/herramientas/correlacion-spearman-apa7/", label: "Étape suivante : corrélation de Spearman / Pearson →" },
+    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/fr/outils/correlation-spearman-pearson-apa7/", label: "Étape suivante : corrélation de Spearman / Pearson →" },
     "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Étape suivante : niveaux bas/moyen/élevé →" },
     "/herramientas/u-de-mann-whitney-apa7/": { href: "/fr/outils/taille-effet-d-cohen/", label: "Étape suivante : taille d'effet (d / g) →" },
     "/herramientas/t-de-student-apa7/": { href: "/fr/outils/taille-effet-d-cohen/", label: "Étape suivante : taille d'effet (d / g) →" },

@@ -1,36 +1,136 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-es="/herramientas/kappa-cohen-fleiss/">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora de Kappa de Cohen e Fleiss Online (Landis &amp; Koch · APA 7) | BIVEC</title>
-  <meta name="description" content="Avalie concordância entre 2 ou mais avaliadores com Kappa de Cohen e Fleiss, erro padrão, p-valor e tabela Word APA 7." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kappa de Cohen e Fleiss Online: Calculadora (APA 7) | BIVEC</title>
+  <meta name="description" content="Calcule grátis o kappa de Cohen simples e ponderado (linear/quadrático) para 2 avaliadores e o kappa de Fleiss para 3 ou mais, com IC 95%, p e tabela Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/cohens-kappa-fleiss-kappa/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/kappa-cohen-fleiss/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Calculadora de Kappa de Cohen e Fleiss Online (Landis &amp; Koch · APA 7) | BIVEC" />
-  <meta property="og:description" content="Avalie concordância entre 2 ou mais avaliadores com Kappa de Cohen e Fleiss, erro padrão, p-valor e tabela Word APA 7." />
-  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Calculadora de Kappa de Cohen e Fleiss","url":"https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/","inLanguage":"pt-BR","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Brasil","item":"https://somosbivec.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadoras APA 7","item":"https://somosbivec.com/pt/ferramentas/"},{"@type":"ListItem","position":3,"name":"Calculadora de Kappa de Cohen e Fleiss","item":"https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"}]}]}</script>
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Kappa de Cohen e Fleiss Online: Calculadora (APA 7) | BIVEC" />
+  <meta property="og:description" content="Calcule grátis o kappa de Cohen simples e ponderado (linear/quadrático) para 2 avaliadores e o kappa de Fleiss para 3 ou mais, com IC 95%, p e tabela Word APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/" />
+  <meta property="og:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Calculadora de Concordância Kappa de Cohen (Simples/Ponderado) e Fleiss: BIVEC Open Lab", "url": "https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37-46.", "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378-382.", "Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1), 159-174."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://somosbivec.com/pt/ferramentas/"}, {"@type": "ListItem", "position": 3, "name": "Kappa de Cohen e Fleiss", "item": "https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que valor de kappa se exige em uma revisão sistemática PRISMA?", "acceptedAnswer": {"@type": "Answer", "text": "O PRISMA não fixa um mínimo. Na prática, costuma-se buscar κ ≥ 0,61 (concordância substancial segundo Landis e Koch) ou, de preferência, κ ≥ 0,80 (quase perfeita) antes da triagem independente."}}, {"@type": "Question", "name": "Posso colar as categorias escritas com palavras do Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Tanto com 2 avaliadores (2 colunas: Juiz 1 e Juiz 2) quanto com Fleiss (3 ou mais colunas: Juiz 1, Juiz 2, Juiz 3...), textos e números são lidos automaticamente."}}, {"@type": "Question", "name": "Quando usar o kappa de Fleiss em vez do kappa de Cohen?", "acceptedAnswer": {"@type": "Answer", "text": "O kappa de Cohen só serve para exatamente 2 avaliadores. Se você tem 3, 4 ou 5 avaliadores classificando os mesmos casos, use o kappa de Fleiss."}}, {"@type": "Question", "name": "Qual é a diferença entre kappa e V de Aiken / Lawshe?", "acceptedAnswer": {"@type": "Answer", "text": "O kappa mede se vários avaliadores classificam os casos na mesma categoria (concordância); o V de Aiken e o Lawshe avaliam se especialistas aprovam a validade de conteúdo das perguntas de um teste."}}, {"@type": "Question", "name": "Posso usar correlação em vez de kappa para medir concordância?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A correlação mostra se as notas sobem e descem juntas, mas dois avaliadores podem ter correlação perfeita e nunca dar a mesma nota. Para categorias, a escolha clássica é o kappa."}}, {"@type": "Question", "name": "Preciso de kappa na revisão sistemática ou integrativa do TCC?", "acceptedAnswer": {"@type": "Answer", "text": "Nem todo programa exige, mas informar o kappa entre os dois revisores na triagem dá mais transparência. Se vocês resolveram as divergências com um terceiro revisor, conte isso também."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
+  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+<script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261229v381" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B;line-height:1.55}
+    .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.32rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.05rem;font-weight:700;margin:1.5rem 0 .55rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .tech-det{margin:1rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+    .tech-det summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--brand)}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .byline{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+    .byline a{color:var(--brand);font-weight:600;text-decoration:underline}
+    @media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.kpi-grid-4,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}
+  
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box strong{color:#142B47;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
+    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+  </style>
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261229v377" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
-  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
-
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <script src="/shared/i18n/pt/bivec-accion.js?v=20261229v381" defer></script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/#webpage", "url": "https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Concordância entre avaliadores pelo kappa de Cohen (N = 67, 3 categorias)", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
-<body class="bpt-page" data-bvc-workbench="1">
+<body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -52,7 +152,7 @@
       <a class="bvc-nav-link" href="/pt/avaliacao/">Testes</a>
       <a class="bvc-nav-link" aria-current="page" href="/pt/ferramentas/">Calculadoras</a>
       <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpeza</a>
-      <a class="bvc-nav-link" href="/">Español</a>
+      <a class="bvc-nav-link" href="/herramientas/kappa-cohen-fleiss/">Español</a>
     </nav>
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar ferramenta ou dúvida — Ctrl K" title="Buscar ferramenta ou dúvida — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
@@ -64,35 +164,243 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/">Español</a></nav>
+  <nav class="bvc-mob-list" aria-label="Navegação móvel"><a class="bvc-mob-a" href="/pt/">Início (Brasil)</a><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Gráficos e tabelas</div><a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a><a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-roc-delong/">Curva ROC</a><a class="bvc-mob-a" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texto e modelos</div><a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a class="bvc-mob-a" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a><a class="bvc-mob-a" href="/pt/ferramentas/psicometria-redes/">Análise de redes</a><a class="bvc-mob-a bvc-dd-todo" href="/pt/studio/">Abrir BIVEC Studio →</a></div></details><a class="bvc-mob-a" href="/pt/avaliacao/">Testes Psicológicos (5)</a><a class="bvc-mob-a" href="/pt/ferramentas/">Calculadoras APA 7 (10)</a><a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a><a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Español</a></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <nav class="bvm-tabs no-print" aria-label="Navegação principal do celular"><a href="/pt/avaliacao/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Testes</span></a><a href="/pt/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/pt/ferramentas/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-<main id="main-content" class="bpt-wrap">
+<main id="main-content" data-medida="amplia">
+  <nav class="crumb" aria-label="Trilha de navegação">
+    <a href="/pt/">Início</a> <span>/</span> <a href="/pt/ferramentas/">Calculadoras</a> <span>/</span> <span>Kappa de Cohen e Fleiss</span>
+  </nav>
+  <div class="eyebrow">Concordância entre Avaliadores · 2 ou 3+ Juízes · Word APA 7</div>
+  <h1>Calculadora de Concordância Kappa de Cohen (2 Avaliadores) e Fleiss (3+)</h1>
+  <p class="bvc-simple">Duas ou mais pessoas avaliam igual? Meça quanto elas realmente concordam.</p>
+  <p class="lead">Meça a concordância real entre avaliadores (descontando coincidências ao acaso) colando seus dados do Excel, com interpretação de Landis e Koch e download em Word APA 7.</p>
+  <div class="when-box"><div><strong>Quando usar esta calculadora?</strong> Use em revisões sistemáticas PRISMA (2 ou 3 revisores decidindo incluir/excluir artigos), concordância diagnóstica clínica ou avaliação de rubricas por vários juízes.</div></div>
 
-    <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/pt/">BIVEC Brasil</a><span>›</span><a href="/pt/ferramentas/">Calculadoras APA 7</a><span>›</span><span>Calculadora de Kappa de Cohen e Fleiss</span></nav>
-    <section class="bpt-hero">
-      <span class="bpt-eyebrow">Calculadora APA 7 · 100 % Local · Word .docx</span>
-      <h1>Calculadora de Kappa de Cohen e Fleiss</h1>
-      <p class="lead">Avalie concordância entre 2 ou mais avaliadores com Kappa de Cohen e Fleiss, erro padrão, p-valor e tabela Word APA 7.</p>
-      <div class="bpt-badges"><span>100 % local (0 bytes enviados)</span><span>Paridade R / Python</span><span>Tabela Word (.docx) APA 7</span><span>Grátis · Sem cadastro</span></div>
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada kappa de Cohen e Fleiss">
+      <h2>1. Escolha o número de avaliadores</h2>
+      <div class="mode-pills">
+        <button type="button" class="mpill active" id="mCohen" onclick="setMode('cohen')">2 avaliadores (kappa de Cohen)</button>
+        <button type="button" class="mpill" id="mFleiss" onclick="setMode('fleiss')">3 ou mais avaliadores (kappa de Fleiss)</button>
+      </div>
+      <div id="inGuide" class="mini-guide">Cole 2 colunas brutas (Juiz 1 e Juiz 2, ex.: Incluir / Excluir) ou diretamente uma tabela quadrada k × k de frequências.</div>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Juiz_1    Juiz_2&#10;Incluir   Incluir&#10;Excluir   Excluir&#10;Incluir   Excluir" aria-label="Juiz_1    Juiz_2&#10;Incluir   Incluir&#10;Excluir   Excluir&#10;Incluir   Excluir"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="pasteBox()">Colar do Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Testar um exemplo real</button>
+        <button type="button" class="btn btn-soft" onclick="clearBox()">Limpar</button>
+      </div>
     </section>
-    <div id="bptCalcRoot"></div>
-    <h2 class="bpt-sec-h">Outras calculadoras APA 7</h2>
-    <div class="bpt-grid">
-      <a class="bpt-tile" href="/pt/ferramentas/alfa-cronbach-omega/"><h3>Calculadora de Alfa de Cronbach e Ômega de McDonald</h3><p>Calcule Alfa de Cronbach, Ômega de McDonald e tabela se item excluído direto do Excel/CSV no navegador, com tabela Word APA 7 pronta para TCC.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/v-de-aiken/"><h3>Calculadora de V de Aiken (Validade de Conteúdo)</h3><p>Calcule o coeficiente V de Aiken com intervalo de confiança de 95% (Penfield &amp; Giacobbi) para avaliação por juízes no TCC e baixe tabela Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/teste-normalidade-shapiro-wilk/"><h3>Teste de Normalidade Shapiro-Wilk Online</h3><p>Calcule W de Shapiro-Wilk, p-valor, assimetria e curtose localmente no navegador com recomendação paramétrico vs não paramétrico e Word APA 7.</p><span class="bpt-go">→</span></a><a class="bpt-tile" href="/pt/ferramentas/tamanho-amostral-tcc/"><h3>Calculadora de Tamanho Amostral (TCC e Pesquisa)</h3><p>Estime o tamanho mínimo da amostra para população finita ou infinita com ajuste de perdas e baixe o resumo metodológico em Word APA 7.</p><span class="bpt-go">→</span></a>
+    <section class="card" aria-label="Resultados do kappa APA 7">
+      <h2>2. Concordância, IC 95% e tabela Word (APA 7)</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Seu coeficiente kappa aparecerá aqui na hora</strong>
+        <p>Cole as classificações de 2 avaliadores (Cohen simples e ponderado) ou de 3 ou mais (Fleiss com detalhamento por categoria) e baixe sua tabela APA 7.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Ver um exemplo agora →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span id="k1Lbl">Kappa (κ)</span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>Concord. obs. (Pₒ)</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span>Sig. (p)</span><strong id="k3">--</strong></div>
+          <div class="kpi"><span>Landis e Koch</span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict" role="status"></div>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabela de dados rolável"><table><thead id="resHead"></thead><tbody id="resBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="dlDocx()">Baixar em Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar parágrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copiar tabela</button>
+          <span id="stMsg" class="st-msg" role="status"></span>
+        </div>
+        <div class="bridge"><strong>Ainda coleta questionários no Google Forms?</strong> Aplique grátis (até 200 pessoas) <a href="/pt/burnout-laboral/">Burnout CBI-19</a>, <a href="/pt/phq-gad/">PHQ-9 e GAD-7</a> ou <a href="/pt/big-five/">Big Five</a> e baixe seu Excel limpo, pronto para colar aqui. Sua pesquisa passa de 200 casos ou você precisa de logotipo e comprovante verificável? Conheça o <a href="/instituciones/#planes" hreflang="es">Passe de Estudo (US$ 29)</a>.</div>
+      </div>
+    </section>
+  </div>
+
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Como escolher entre kappa simples, kappa ponderado e kappa de Fleiss</h2></summary>
+    <div class="bvc-info-body">
+
+    
+    
+    <p>A porcentagem bruta de coincidência engana, porque dois avaliadores podem coincidir por puro acaso. O <strong>coeficiente kappa (κ)</strong> corrige a concordância observada subtraindo a concordância esperada ao acaso.</p>
+    <details class="tech-det"><summary>Ver fórmulas de Cohen (1960), Fleiss (1971) e escala de Landis e Koch (1977)</summary>
+      <div class="formula-box">κ = (Pₒ - Pₑ) / (1 - Pₑ) · Erro-padrão assintótico de Fleiss, Cohen e Everitt (1969) / Fleiss, Nee e Landis (1979)</div>
+      <p><strong>Ponderado (linear ou quadrático):</strong> quando 2 avaliadores classificam em 3+ níveis ordenados (ex.: Leve / Moderado / Grave), o kappa ponderado penaliza mais um desacordo Leve vs. Grave do que um Leve vs. Moderado.</p>
+    </details>
+
+    <h3>Perguntas frequentes</h3>
+    <div class="faq-list">
+      <details><summary>Que valor de kappa se exige em uma revisão sistemática PRISMA?</summary><div class="faq-a">O PRISMA não fixa um mínimo. Na prática, costuma-se buscar κ ≥ 0,61 (concordância substancial segundo Landis e Koch) ou, de preferência, κ ≥ 0,80 (quase perfeita) antes da triagem independente.</div></details>
+      <details><summary>Posso colar as categorias escritas com palavras do Excel?</summary><div class="faq-a">Sim. Tanto com 2 avaliadores (2 colunas: Juiz 1 e Juiz 2) quanto com Fleiss (3 ou mais colunas: Juiz 1, Juiz 2, Juiz 3...), textos e números são lidos automaticamente.</div></details>
+      <details><summary>Quando usar o kappa de Fleiss em vez do kappa de Cohen?</summary><div class="faq-a">O kappa de Cohen só serve para exatamente 2 avaliadores. Se você tem 3, 4 ou 5 avaliadores classificando os mesmos casos, use o kappa de Fleiss.</div></details>
+      <details><summary>Qual é a diferença entre kappa e V de Aiken / Lawshe?</summary><div class="faq-a">O kappa mede se vários avaliadores classificam os casos na mesma categoria (concordância); o V de Aiken e o Lawshe avaliam se especialistas aprovam a validade de conteúdo das perguntas de um teste.</div></details>
     </div>
+
+    <h3>Ferramentas e testes relacionados</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/pt/ferramentas/v-de-aiken/"><strong>V de Aiken (avaliação por juízes)</strong><span>Validade de conteúdo por especialistas em escalas Likert.</span></a>
+      <a class="cross-card" href="/herramientas/indice-de-lawshe-cvr/" hreflang="es"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Validade de conteúdo pela essencialidade dos itens.</span></a>
+      <a class="cross-card" href="/pt/ferramentas/qui-quadrado-apa7/"><strong>Qui-quadrado e V de Cramér</strong><span>Avalia a associação geral entre duas variáveis categóricas.</span></a>
+    </div>
+    </div>
+  </details>
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Posso usar correlação em vez de kappa para medir concordância?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Não. A correlação mostra se as notas sobem e descem juntas, mas dois avaliadores podem ter correlação perfeita e nunca dar a mesma nota. Para categorias, a escolha clássica é o kappa.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Preciso de kappa na revisão sistemática ou integrativa do TCC?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Nem todo programa exige, mas informar o kappa entre os dois revisores na triagem dá mais transparência. Se vocês resolveram as divergências com um terceiro revisor, conte isso também.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5829700/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Miot (2016), Análise de concordância, Jornal Vascular Brasileiro</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Concordância entre avaliadores pelo kappa de Cohen (N = 67, 3 categorias)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Concordância entre avaliadores pelo kappa de Cohen (N = 67, 3 categorias). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+
+  <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
+  <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
+  <div class="wb-next-links">
+    <a class="wb-next-link is-studio" href="/pt/studio/">Abrir o BIVEC Studio →</a>
+    <a class="wb-next-link" href="/pt/limpeza-dados-questionario/">Limpar questionário</a>
+    <a class="wb-next-link" href="/pt/ferramentas/">Ver todas as calculadoras</a>
+  </div>
+</aside>
+
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoria técnica: <a href="/nosotros/" hreflang="es" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisão: <time datetime="2026-12-25">25 dez. 2026</time></span><span>Cálculo local no seu navegador (sem enviar dados) · Conferido com R e SciPy</span></div>
 </main>
+
 <footer class="bvc-ftr"><div class="bvc-ftr-in"><div class="bvc-ftr-grid">
         <div class="bvc-ftr-about"><a class="bvc-brand" href="/pt/"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Brasil</span></span></a><p>Laboratório independente de psicometria aberta e bioestatística 100 % local no navegador (0 bytes enviados · LGPD · licença aberta).</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">Testes Gratuitos (PT-BR)</p><a href="/pt/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a><a href="/pt/phq-gad/">PHQ-9 e GAD-7</a><a href="/pt/burnout-laboral/">Burnout CBI-19</a><a href="/pt/orientacao-vocacional/">Orientação Vocacional (Holland)</a><a href="/pt/big-five/">Personalidade Big Five</a></div>
         <div class="bvc-ftr-col"><p class="bvc-ftr-h">TCC, Studio e Calculadoras</p><a href="/pt/ferramentas/">Calculadoras APA 7 (PT-BR)</a><a href="/pt/studio/">BIVEC Studio 600 DPI</a><a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online</a><a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário</a></div>
-        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/">Español (ES)</a><a href="/en/">English (EN)</a><a href="/fr/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
+        <div class="bvc-ftr-col"><p class="bvc-ftr-h">Idiomas e API</p><a href="/herramientas/kappa-cohen-fleiss/">Español (ES)</a><a href="/en/tools/cohens-kappa-fleiss-kappa/">English (EN)</a><a href="/fr/outils/kappa-cohen-fleiss/">Français</a><a href="/developers/#planes-api">API REST e MCP</a></div>
       </div><div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Ciência aberta em Português</span><span>0 bytes enviados · LGPD · Fontes primárias citadas</span></div></div></footer>
-
-    <script src="/shared/bivec-stats-core.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-    <script src="/shared/bivec-calc-i18n.js?v=20261229v376" defer></script>
-    <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecCalcI18n)BivecCalcI18n.mount("bptCalcRoot","kappa","pt");});</script>
+<script src="/shared/i18n/pt/bivec-stats-core.js?v=20261229v381"></script>
+<script>
+(function(){
+  var S = window.BivecStatsCore, LAST = null, MODE = "cohen";
+  var EX_COHEN = "Categoria\tBaixo\tMedio\tAlto\nBaixo\t20\t5\t0\nMedio\t3\t18\t4\nAlto\t0\t2\t15";
+  var EX_FLEISS = "Caso\tJuiz1\tJuiz2\tJuiz3\tJuiz4\nArt_01\tIncluir\tIncluir\tIncluir\tIncluir\nArt_02\tExcluir\tExcluir\tExcluir\tExcluir\nArt_03\tIncluir\tIncluir\tDuvidoso\tIncluir\nArt_04\tExcluir\tDuvidoso\tExcluir\tExcluir\nArt_05\tDuvidoso\tDuvidoso\tDuvidoso\tIncluir\nArt_06\tIncluir\tIncluir\tIncluir\tIncluir\nArt_07\tExcluir\tExcluir\tExcluir\tExcluir\nArt_08\tIncluir\tDuvidoso\tIncluir\tIncluir\nArt_09\tExcluir\tExcluir\tDuvidoso\tExcluir\nArt_10\tIncluir\tIncluir\tIncluir\tIncluir";
+  function msg(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2400); }
+  window.setMode = function(m){
+    MODE = m;
+    document.getElementById("mCohen").classList.toggle("active", m === "cohen");
+    document.getElementById("mFleiss").classList.toggle("active", m === "fleiss");
+    document.getElementById("inGuide").textContent = m === "cohen"
+      ? "Cole 2 colunas brutas (Juiz 1 e Juiz 2, ex.: Incluir / Excluir) ou diretamente uma tabela quadrada k × k de frequências."
+      : "Cole 1 linha por caso e 3 ou mais colunas (Juiz 1, Juiz 2, Juiz 3...) com as categorias atribuídas (uma coluna de ID no início é ignorada).";
+    if (document.getElementById("inData").value.trim()) window.loadExample();
+  };
+  window.loadExample = function(){ document.getElementById("inData").value = MODE === "cohen" ? EX_COHEN : EX_FLEISS; window.runCalc(); };
+  window.clearBox = function(){ document.getElementById("inData").value = ""; window.runCalc(); };
+  window.pasteBox = function(){
+    var el = document.getElementById("inData");
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function(t){ if(t&&t.trim()){ el.value=t; window.runCalc(); msg("✓ Dados colados"); } else { el.focus(); msg("Copie suas colunas no Excel primeiro."); } }).catch(function(){ el.focus(); msg("Pressione Ctrl+V na caixa."); });
+    } else { el.focus(); msg("Pressione Ctrl+V na caixa."); }
+  };
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value||"").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var p = S.parseTable(raw);
+    if (MODE === "cohen") {
+      var mat = [], labels = [];
+      // Detect square contingency table first
+      var sqRows = [], sqLabels = [];
+      p.rows.forEach(function(r, idx){
+        var hasLbl = !/^\d+$/.test(r[0]);
+        var nums = (hasLbl ? r.slice(1) : r).map(function(v){ return S.parseLocalizedNum(v); }).filter(function(v){ return Number.isFinite(v) && v >= 0; });
+        if (nums.length >= 2) { sqLabels.push(hasLbl ? r[0] : ("Cat " + (idx+1))); sqRows.push(nums); }
+      });
+      if (sqRows.length >= 2 && sqRows.every(function(r){ return r.length === sqRows.length; })) {
+        mat = sqRows; labels = sqLabels;
+      } else if (p.rows.length >= 3 && p.rows[0].length >= 2) {
+        // Raw 2-column judge pairs (drop ID col if 3 cols)
+        var cA = p.rows[0].length >= 3 ? 1 : 0, cB = cA + 1;
+        var cats = [];
+        p.rows.forEach(function(r){
+          var a=(r[cA]||"").trim(), b=(r[cB]||"").trim();
+          if(a && cats.indexOf(a)===-1) cats.push(a);
+          if(b && cats.indexOf(b)===-1) cats.push(b);
+        });
+        labels = cats;
+        mat = cats.map(function(){ return new Array(cats.length).fill(0); });
+        p.rows.forEach(function(r){
+          var ia = cats.indexOf((r[cA]||"").trim()), ib = cats.indexOf((r[cB]||"").trim());
+          if (ia >= 0 && ib >= 0) mat[ia][ib]++;
+        });
+      }
+      var res = S.calcCohenKappa(mat, labels);
+      if (res.error) {
+        ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+        var v0=document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+        document.getElementById("resHead").innerHTML=""; document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+      }
+      document.getElementById("k1Lbl").textContent = "Kappa de Cohen (κ)";
+      document.getElementById("k1").textContent = S.fmt(res.kappa, 3);
+      document.getElementById("k2").textContent = S.fmt(res.po * 100, 1) + "%";
+      document.getElementById("k3").textContent = S.fmtP(res.p);
+      document.getElementById("k4").textContent = res.interpretation.split(" ")[0];
+      var v = document.getElementById("verdict");
+      v.className = "verdict " + (res.kappa >= 0.61 ? "v-ok" : (res.kappa >= 0.41 ? "v-warn" : "v-err"));
+      v.innerHTML = "<strong>Concordância " + S.escH(res.interpretation) + " (κ = " + S.fmt(res.kappa, 3) + ", IC 95% [" + S.fmt(res.ci95[0], 3) + "; " + S.fmt(res.ci95[1], 3) + "]):</strong> Os 2 avaliadores coincidiram em " + S.fmt(res.po * 100, 1) + "% dos casos, contra " + S.fmt(res.pe * 100, 1) + "% esperado ao acaso.";
+      var headers = ["Coeficiente", "Estimativa", "IC 95% / Detalhe", "Sig. (p) / Nível"];
+      var rows = [
+        ["Kappa de Cohen simples (κ)", S.fmt(res.kappa, 3), "[" + S.fmt(res.ci95[0], 3) + "; " + S.fmt(res.ci95[1], 3) + "]", S.fmtP(res.p) + " · " + res.interpretation],
+        ["Concordância observada / acaso", S.fmt(res.po * 100, 1) + "%", "Acaso esperado: " + S.fmt(res.pe * 100, 1) + "%", "Z = " + S.fmt(res.z, 2)]
+      ];
+      if (res.K >= 3) {
+        rows.push(["Kappa ponderado linear (ordinal)", S.fmt(res.kappaLinear, 3), "Pesos lineares", S.landisKoch(res.kappaLinear)]);
+        rows.push(["Kappa ponderado quadrático (ordinal)", S.fmt(res.kappaQuadratic, 3), "Pesos quadráticos", S.landisKoch(res.kappaQuadratic)]);
+      }
+      document.getElementById("resHead").innerHTML = "<tr>" + headers.map(function(h){ return "<th>"+h+"</th>"; }).join("") + "</tr>";
+      document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+S.escH(r[1])+"</td><td>"+S.escH(r[2])+"</td><td>"+S.escH(r[3])+"</td></tr>"; }).join("");
+      var apa = "A concordância entre os dois avaliadores sobre N = " + res.N + " casos (" + res.K + " categorias) alcançou um kappa de Cohen de κ = " + S.fmt(res.kappa, 3) + ", IC 95% [" + S.fmt(res.ci95[0], 3) + "; " + S.fmt(res.ci95[1], 3) + "], Z = " + S.fmt(res.z, 2) + ", p " + (res.p < 0.001 ? "< 0,001" : "= " + S.fmt(res.p, 3)) + ", o que indica concordância " + res.interpretation.toLowerCase() + " segundo Landis e Koch (1977)" + (res.K >= 3 ? " (κ ponderado quadrático = " + S.fmt(res.kappaQuadratic, 3) + ")" : "") + ". Calculado com o BIVEC Open Lab (https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/).";
+      document.getElementById("apaOut").textContent = apa;
+      LAST = { filename: "BIVEC_Kappa_de_Cohen_APA7.docx", tableNumber: "Tabela 1", tableTitle: "Concordância entre avaliadores pelo kappa de Cohen (N = " + res.N + ", " + res.K + " categorias)", headers: headers, rows: rows, note: "Erro-padrão assintótico (Fleiss, Cohen e Everitt, 1969). Escala de Landis e Koch (1977).", paragraphs: [apa], toolSlug: "kappa-cohen-fleiss" };
+    } else {
+      // Fleiss: parse items x raters raw table (auto-drop col 0 ID if unique strings)
+      var rawR = p.rows.slice();
+      if (rawR.length >= 2 && rawR[0].length >= 4) {
+        var col0Set = {};
+        rawR.forEach(function(r){ col0Set[r[0]] = true; });
+        if (Object.keys(col0Set).length >= Math.ceil(rawR.length * 0.8)) rawR = rawR.map(function(r){ return r.slice(1); });
+      }
+      var catsF = [];
+      rawR.forEach(function(r){ r.forEach(function(c){ var t=(c||"").trim(); if(t && catsF.indexOf(t)===-1) catsF.push(t); }); });
+      var cMat = rawR.map(function(r){
+        var counts = new Array(catsF.length).fill(0);
+        r.forEach(function(c){ var idx = catsF.indexOf((c||"").trim()); if(idx>=0) counts[idx]++; });
+        return counts;
+      });
+      var resF = S.calcFleissKappa(cMat, catsF);
+      if (resF.error) {
+        ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+        var v1=document.getElementById("verdict"); v1.className="verdict v-warn"; v1.textContent=resF.error;
+        document.getElementById("resHead").innerHTML=""; document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+      }
+      document.getElementById("k1Lbl").textContent = "Kappa de Fleiss (κ_F)";
+      document.getElementById("k1").textContent = S.fmt(resF.kappa, 3);
+      document.getElementById("k2").textContent = S.fmt(resF.pBar * 100, 1) + "%";
+      document.getElementById("k3").textContent = S.fmtP(resF.p);
+      document.getElementById("k4").textContent = resF.interpretation.split(" ")[0];
+      var vf = document.getElementById("verdict");
+      vf.className = "verdict " + (resF.kappa >= 0.61 ? "v-ok" : (resF.kappa >= 0.41 ? "v-warn" : "v-err"));
+      vf.innerHTML = "<strong>Concordância " + S.escH(resF.interpretation) + " entre " + resF.nRaters + " avaliadores (κ_F = " + S.fmt(resF.kappa, 3) + ", p " + (resF.p < 0.001 ? "&lt; 0,001" : "= " + S.fmt(resF.p, 3)) + "):</strong> Avaliados " + resF.N + " casos em " + resF.K + " categorias.";
+      var headersF = ["Categoria / Global", "Proporção", "Kappa (κ)", "Nível (Landis e Koch)"];
+      var rowsF = [["Global (kappa de Fleiss)", "P̄ = " + S.fmt(resF.pBar * 100, 1) + "%", S.fmt(resF.kappa, 3) + " (IC [" + S.fmt(resF.ci95[0], 2) + "; " + S.fmt(resF.ci95[1], 2) + "])", resF.interpretation]];
+      resF.perCategory.forEach(function(pc){ rowsF.push(["Categoria: " + pc.label, S.fmt(pc.prop * 100, 1) + "%", S.fmt(pc.kappa, 3), S.landisKoch(pc.kappa)]); });
+      document.getElementById("resHead").innerHTML = "<tr>" + headersF.map(function(h){ return "<th>"+h+"</th>"; }).join("") + "</tr>";
+      document.getElementById("resBody").innerHTML = rowsF.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+S.escH(r[1])+"</td><td>"+S.escH(r[2])+"</td><td>"+S.escH(r[3])+"</td></tr>"; }).join("");
+      var apaF = "A concordância global entre os " + resF.nRaters + " avaliadores sobre N = " + resF.N + " casos (" + resF.K + " categorias) foi determinada pelo kappa de Fleiss, obtendo-se κ_F = " + S.fmt(resF.kappa, 3) + ", IC 95% [" + S.fmt(resF.ci95[0], 3) + "; " + S.fmt(resF.ci95[1], 3) + "], Z = " + S.fmt(resF.z, 2) + ", p " + (resF.p < 0.001 ? "< 0,001" : "= " + S.fmt(resF.p, 3)) + " (concordância " + resF.interpretation.toLowerCase() + " segundo Landis e Koch, 1977). Calculado com o BIVEC Open Lab (https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/).";
+      document.getElementById("apaOut").textContent = apaF;
+      LAST = { filename: "BIVEC_Kappa_de_Fleiss_APA7.docx", tableNumber: "Tabela 1", tableTitle: "Concordância entre avaliadores pelo kappa de Fleiss (" + resF.nRaters + " avaliadores, N = " + resF.N + ")", headers: headersF, rows: rowsF, note: "Variância nula exata de Fleiss, Nee e Landis (1979). Escala de Landis e Koch (1977).", paragraphs: [apaF], toolSlug: "kappa-cohen-fleiss" };
+    }
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 baixado"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Parágrafo APA 7 copiado");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiada",function(ok){if(ok)msg("✓ Tabela copiada");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","kappa-cohen-fleiss"); }, 1200);
+})();
+</script>
+<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261229v381" defer></script>
 </body>
 </html>

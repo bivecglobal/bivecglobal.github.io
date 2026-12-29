@@ -222,6 +222,74 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/chi-cuadrado-apa7/": [
+    [
+     "How do I write a chi-square result in APA 7?",
+     "Put the degrees of freedom and the sample size in parentheses, then the value, p and the effect size: χ²(2, N = 120) = 28.95, p < .001, V = .49. Add one plain sentence on which groups differ, using the residuals.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ],
+    [
+     "Is it 'expected count below 5' or 'observed count below 5'?",
+     "Expected. A cell can have an observed count of 2 and still be fine if its expected count is above 5. This page computes the expected counts for you and warns you when too many are small.",
+     []
+    ]
+   ],
+   "/herramientas/correlacion-spearman-apa7/": [
+    [
+     "How do I report Spearman's correlation in APA 7?",
+     "Use rs with the degrees of freedom (n - 2) and no zero before the decimal point: rs(98) = .64, p < .001. Then say in words what goes up or down together. The coefficient cannot be greater than 1, which is why APA drops the zero.",
+     [
+      [
+       "APA Style: Numbers and Statistics Guide (7th ed.)",
+       "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"
+      ],
+      [
+       "Purdue OWL: Numbers and Statistics, APA 7",
+       "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html"
+      ]
+     ]
+    ],
+    [
+     "Can I treat a 5-point Likert scale as continuous and use Pearson?",
+     "For a single item, Spearman is the safer choice. For a total made of several items, many researchers use Pearson if the distribution is reasonable. When the two coefficients are close, as they often are, your conclusion does not change.",
+     []
+    ]
+   ],
+   "/herramientas/kappa-cohen-fleiss/": [
+    [
+     "Is a kappa of .41 good enough for my study?",
+     "By the Landis and Koch labels it is moderate, but some authors find that scale too lenient for health research and ask for higher values. Decide on your minimum before you start, and explain it in the Methods section.",
+     [
+      [
+       "McHugh (2012), Interrater reliability: the kappa statistic, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052"
+      ]
+     ]
+    ],
+    [
+     "We agree on 95% of cases but kappa is low. Why?",
+     "This happens when almost every case falls into the same category. Chance alone would already give high agreement, so kappa has little left to reward. Report the percent agreement next to kappa and show the table.",
+     [
+      [
+       "McHugh (2012), Interrater reliability: the kappa statistic, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052"
+      ],
+      [
+       "Hallgren (2012), Computing inter-rater reliability for observational data",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3402032"
+      ]
+     ]
+    ]
    ]
   },
   "pt": {
@@ -446,6 +514,71 @@
       ]
      ]
     ]
+   ],
+   "/herramientas/chi-cuadrado-apa7/": [
+    [
+     "Como escrevo o resultado do qui-quadrado no TCC?",
+     "Coloque os graus de liberdade e o tamanho da amostra entre parênteses, depois o valor, o p e o tamanho do efeito: χ²(2, N = 120) = 28,95, p < 0,001, V = 0,49. Em seguida, diga em uma frase quais grupos diferem.",
+     [
+      [
+       "UFMG: testes estatísticos no R",
+       "https://www.est.ufmg.br/portal/wp-content/uploads/2023/01/RTE_02_2018.pdf"
+      ]
+     ]
+    ],
+    [
+     "Tenho células com menos de 5. Posso usar o qui-quadrado?",
+     "O que conta é a frequência esperada, não a observada. Se a tabela é 2×2 e alguma esperada fica abaixo de 5, use o teste exato de Fisher. Em tabelas maiores, junte categorias parecidas quando isso fizer sentido.",
+     [
+      [
+       "UFMG: testes estatísticos no R",
+       "https://www.est.ufmg.br/portal/wp-content/uploads/2023/01/RTE_02_2018.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/correlacion-spearman-apa7/": [
+    [
+     "Pearson ou Spearman: qual uso no TCC?",
+     "Pearson pede distribuição normal e relação linear. O Spearman trabalha com postos, por isso serve para escalas Likert e dados com valores extremos. Diga no método qual usou e por quê.",
+     [
+      [
+       "Miot (2018), Análise de correlação, Jornal Vascular Brasileiro",
+       "https://www.scielo.br/j/jvb/a/YwjG3GsXpBFrZLQhFQG45Rb/"
+      ],
+      [
+       "Figueiredo Filho et al. (2014), Desvendando os mistérios do coeficiente de correlação de Pearson",
+       "https://revistas.usp.br/leviathan/article/download/132346/128489/252903"
+      ]
+     ]
+    ],
+    [
+     "Correlação alta prova que uma coisa causa a outra?",
+     "Não. Pode haver uma terceira variável por trás das duas, ou pura coincidência. Escreva que as variáveis estão associadas e deixe a causa para estudos com desenho adequado.",
+     [
+      [
+       "Figueiredo Filho et al. (2014), Desvendando os mistérios do coeficiente de correlação de Pearson",
+       "https://revistas.usp.br/leviathan/article/download/132346/128489/252903"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kappa-cohen-fleiss/": [
+    [
+     "Posso usar correlação em vez de kappa para medir concordância?",
+     "Não. A correlação mostra se as notas sobem e descem juntas, mas dois avaliadores podem ter correlação perfeita e nunca dar a mesma nota. Para categorias, a escolha clássica é o kappa.",
+     [
+      [
+       "Miot (2016), Análise de concordância, Jornal Vascular Brasileiro",
+       "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5829700/"
+      ]
+     ]
+    ],
+    [
+     "Preciso de kappa na revisão sistemática ou integrativa do TCC?",
+     "Nem todo programa exige, mas informar o kappa entre os dois revisores na triagem dá mais transparência. Se vocês resolveram as divergências com um terceiro revisor, conte isso também.",
+     []
+    ]
    ]
   },
   "fr": {
@@ -664,6 +797,84 @@
       [
        "Ghasemi and Zahediasl (2012), Normality tests: a guide for non-statisticians",
        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693611"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/chi-cuadrado-apa7/": [
+    [
+     "Faut-il dire « khi-deux », « khi carré » ou « chi-deux » ?",
+     "Les trois existent. En France on écrit surtout « khi-deux » ou « chi-deux » ; au Québec, on rencontre aussi « khi-carré ». Choisissez une forme, gardez-la partout et utilisez le symbole χ² dans les résultats.",
+     [
+      [
+       "Houde, UQTR : tests du khi-deux",
+       "https://oraprdnt.uqtr.uquebec.ca/Gscdepot/paf1010/18/M12.pdf"
+      ],
+      [
+       "Bertrand, Université de Strasbourg : association de variables qualitatives",
+       "https://fbertran.github.io/homepage/enseignement/Master1_2018_2/Master2Cours8.pdf"
+      ]
+     ]
+    ],
+    [
+     "Que faire si des effectifs théoriques sont trop petits ?",
+     "Pour un tableau 2×2, rapportez le test exact de Fisher, que cette page calcule. Pour un tableau plus grand, regroupez des catégories proches si cela a un sens, et dites-le dans la méthode.",
+     [
+      [
+       "Houde, UQTR : tests du khi-deux",
+       "https://oraprdnt.uqtr.uquebec.ca/Gscdepot/paf1010/18/M12.pdf"
+      ],
+      [
+       "Bertrand, Université de Strasbourg : association de variables qualitatives",
+       "https://fbertran.github.io/homepage/enseignement/Master1_2018_2/Master2Cours8.pdf"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/correlacion-spearman-apa7/": [
+    [
+     "Comment rédiger une corrélation de Spearman dans un mémoire ?",
+     "Donnez le coefficient, les degrés de liberté (n - 2) et la valeur p, avec la virgule décimale : rs(98) = 0,64, p < 0,001. Ajoutez une phrase simple : plus le score de burnout est élevé, plus l'anxiété tend à l'être aussi.",
+     [
+      [
+       "UQO : adaptation en français de la norme APA 7",
+       "https://uqo.ca/sites/default/files/89a477c37c34e65933357e8a436c422298051eadapa-7-sciences-sociales-2023.pdf"
+      ]
+     ]
+    ],
+    [
+     "Une corrélation significative est-elle forcément importante ?",
+     "Non. Avec beaucoup de participants, une corrélation de 0,10 peut être significative et n'avoir presque aucun intérêt pratique. Regardez la valeur du coefficient et son intervalle de confiance, pas seulement p.",
+     [
+      [
+       "Bourque, Blais et Larose (2009), Revue des sciences de l'éducation",
+       "https://doi.org/10.7202/029931ar"
+      ]
+     ]
+    ]
+   ],
+   "/herramientas/kappa-cohen-fleiss/": [
+    [
+     "Accord inter-juges, fidélité inter-juges ou concordance ?",
+     "On trouve les trois. « Accord inter-juges » décrit bien ce que mesure le kappa : à quel point deux personnes classent les cas de la même façon, au-delà du hasard. Définissez le terme choisi une fois, puis gardez-le.",
+     [
+      [
+       "McHugh (2012), Interrater reliability: the kappa statistic, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052"
+      ]
+     ]
+    ],
+    [
+     "Nous sommes d'accord à 95 %, mais le kappa est bas : est-ce une erreur ?",
+     "Pas forcément. Quand presque tous les cas tombent dans la même catégorie, le hasard donne déjà un accord élevé et le kappa baisse. Rapportez aussi le pourcentage d'accord et le tableau.",
+     [
+      [
+       "McHugh (2012), Interrater reliability: the kappa statistic, Biochemia Medica",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052"
+      ],
+      [
+       "Hallgren (2012), Computing inter-rater reliability for observational data",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3402032"
       ]
      ]
     ]

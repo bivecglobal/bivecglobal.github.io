@@ -56,10 +56,14 @@
  "/herramientas/chi-cuadrado-apa7/": {
   "en": "/en/tools/chi-square-apa7-calculator/",
   "pt": "/pt/ferramentas/qui-quadrado-apa7/",
-  "fr": "/fr/outils/test-khi-deux-apa7/"
+  "fr": "/fr/outils/test-khi-deux-apa7/",
+  "espejo": 1
  },
  "/herramientas/correlacion-spearman-apa7/": {
-  "pt": "/pt/ferramentas/correlacao-spearman-pearson-apa7/"
+  "pt": "/pt/ferramentas/correlacao-spearman-pearson-apa7/",
+  "en": "/en/tools/spearman-pearson-correlation-apa7/",
+  "fr": "/fr/outils/correlation-spearman-pearson-apa7/",
+  "espejo": 1
  },
  "/herramientas/curva-kaplan-meier/": {
   "en": "/en/tools/kaplan-meier-survival/",
@@ -82,7 +86,10 @@
   "fr": "/fr/outils/iramuteq-en-ligne-reinert/"
  },
  "/herramientas/kappa-cohen-fleiss/": {
-  "pt": "/pt/ferramentas/kappa-cohen-fleiss/"
+  "pt": "/pt/ferramentas/kappa-cohen-fleiss/",
+  "en": "/en/tools/cohens-kappa-fleiss-kappa/",
+  "fr": "/fr/outils/kappa-cohen-fleiss/",
+  "espejo": 1
  },
  "/herramientas/kruskal-wallis-apa7/": {
   "en": "/en/tools/kruskal-wallis-dunn-apa7/",
