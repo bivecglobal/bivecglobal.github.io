@@ -1,5 +1,5 @@
 /* BIVEC en el celular. Solo actúa hasta 680 px: en PC no cambia nada. Trabaja junto a bivec-movil.js */
-.bvt-elige,.bvt-mas,.bvm-tabs{display:none}
+.bvt-elige,.bvt-mas,.bvm-tabs,.bvt-vs,.bvp-pos{display:none}
 @media (max-width:680px){
 .tbl-hint:has(+.bvt-elige){display:none!important}
 /* ---------- nada se sale de la pantalla ---------- */
@@ -101,6 +101,215 @@ main .std-bar .std-lbl,main .std-lbl{font-size:.8rem!important}
 main .inst-card{padding:1.15rem 1rem!important}
 main .inst-card .ev-fila{padding:0!important}
 main select,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main textarea{font-size:16px}
+}
+/* ============================================================
+   Lenguaje visual del celular (v353)
+   1. Un solo margen de 20 px. 2. Sin cajas dentro de cajas.
+   3. Listas con el icono al lado. 4. Varias fichas parecidas se deslizan de lado.
+   5. Un botón principal; lo demás, texto.
+   ============================================================ */
+@media (max-width:680px){
+/* --- margen, aire y letra --- */
+html.bvm-js main .wrap{padding-left:20px!important;padding-right:20px!important}
+html.bvm-js main.bvp-mg{padding-left:20px!important;padding-right:20px!important}
+html.bvm-js main,html.bvm-js main .hero-band,html.bvm-js main .dev-hero-band,html.bvm-js main [class*=hero-band]{background-image:none!important}
+html.bvm-js main h1{font-size:1.95rem!important;line-height:1.12!important;letter-spacing:-.028em!important;font-weight:700;text-align:left!important}
+html.bvm-js main h2{font-size:1.42rem;line-height:1.22;letter-spacing:-.02em;font-weight:700;text-wrap:pretty}
+html.bvm-js main .lead,html.bvm-js main .ini-lead{font-size:1.06rem!important;line-height:1.5!important;text-align:left!important}
+html.bvm-js main p strong,html.bvm-js main li strong{font-weight:600}
+html.bvm-js main p a:not([class]),html.bvm-js main li a:not([class]),html.bvm-js main td a:not([class]){font-weight:500!important;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#94A3B8}
+/* antetítulos: texto normal, no cápsulas ni mayúsculas */
+html.bvm-js main .eyebrow,html.bvm-js main .ini-eyebrow,html.bvm-js main .ini-sec-kicker,html.bvm-js main .ini-spec-kicker{display:block!important;width:auto;padding:0!important;margin:0 0 .5rem!important;border:0!important;background:none!important;box-shadow:none!important;font-family:inherit!important;font-size:.86rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4!important;color:#0F766E}
+html.bvm-js main .ini-spec-kicker{color:#5EEAD4}
+html.bvm-js main .eyebrow-dot{display:none}
+html.bvm-js main .crumb,html.bvm-js main .bvc-crumb{margin:0 0 1.1rem!important;font-size:.84rem;min-height:28px}
+
+/* --- botones: uno manda, el segundo acompaña --- */
+html.bvm-js main .bvp-cta,html.bvm-js main .ini-cta{display:grid!important;grid-template-columns:1fr;gap:.55rem!important}
+html.bvm-js main .bvp-cta>*{width:100%!important;margin:0!important;justify-content:center;text-align:center;min-height:52px;border-radius:14px;font-size:1rem;font-weight:600;box-shadow:none!important}
+html.bvm-js main .bvp-cta>*+*{border:0!important;background:#EAF0F6!important;color:#142B47!important}
+
+html.bvm-js main .bvp-chips{display:flex!important;flex-flow:row nowrap!important;gap:0!important;overflow-x:auto;scrollbar-width:none;margin:.9rem -20px 0!important;padding:2px 20px!important;font-size:0!important}
+html.bvm-js main .bvp-chips::-webkit-scrollbar{display:none}
+html.bvm-js main .bvp-chips>a{flex:none;margin:0 .45rem 0 0!important;display:inline-flex!important;align-items:center;min-height:40px!important;padding:0 .95rem!important;border:0!important;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #D8E0E9;color:#334155!important;font-size:.88rem!important;font-weight:500!important;text-decoration:none!important;white-space:nowrap}
+html.bvm-js main p code,html.bvm-js main td code,html.bvm-js main li code,html.bvm-js main span code{padding:0!important;border:0!important;background:none!important;font-size:.92em!important;overflow-wrap:anywhere}
+html.bvm-js main figcaption{padding:.6rem 0 0!important;border:0!important;background:none!important;font-size:.86rem!important}
+html.bvm-js main .mini-bar-row{grid-template-columns:148px minmax(0,1fr) 46px!important}
+
+/* --- cajas: se clasifican en bivec-movil.js --- */
+html.bvm-js main .bvp-in,html.bvm-js main .bvp-plana{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html.bvm-js main .bvp-in{padding-top:.75rem!important;padding-bottom:.75rem!important}
+html.bvm-js main .bvp-in+.bvp-in{border-top:1px solid #E2E8F0!important;margin-top:0!important}
+html.bvm-js main .bvp-plana{padding-top:.25rem!important;padding-bottom:.25rem!important}
+html.bvm-js main .bvp-nota{border:0!important;border-radius:18px!important;box-shadow:none!important;padding:1.15rem 1.15rem!important}
+html.bvm-js main .bvp-gris{background:#F3F6F9!important}
+/* lista de filas */
+html.bvm-js main .bvp-lista{display:block!important}
+html.bvm-js main .bvp-fila{display:block;margin:0!important;border:0!important;border-bottom:1px solid #E2E8F0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:1rem 0!important;transform:none!important}
+html.bvm-js main .bvp-fila:last-child{border-bottom:0!important}
+html.bvm-js main a.bvp-fila{position:relative;padding-right:30px!important}
+html.bvm-js main a.bvp-fila::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-5px;border-right:2px solid #94A3B8;border-top:2px solid #94A3B8;transform:rotate(45deg)}
+/* riel: fichas que se deslizan, con la siguiente asomada */
+html.bvm-js main .bvp-riel{display:flex!important;flex-wrap:nowrap!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-20px!important;margin-right:-20px!important;padding:2px 20px 6px!important;scroll-padding-left:20px;max-width:none!important;width:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+html.bvm-js main .bvp-riel::-webkit-scrollbar{display:none}
+html.bvm-js main .bvp-riel>.bvp-pin{flex:0 0 82%;width:82%!important;min-width:0;max-width:none!important;margin:0!important;scroll-snap-align:start;border:0!important;border-radius:20px!important;background:#F3F6F9!important;box-shadow:none!important;padding:1.2rem!important;transform:none!important}
+html.bvm-js main .bvp-pin h2,html.bvm-js main .bvp-pin h3{font-size:1.1rem!important;line-height:1.3!important}
+.bvp-pos{display:flex;justify-content:center;gap:6px;margin:.6rem 0 1.4rem}
+.bvp-pos i{width:6px;height:6px;border-radius:99px;background:#CBD5E1;transition:width .2s,background .2s}
+.bvp-pos i.on{width:18px;background:#142B47}
+
+/* --- banda de datos: cifras sueltas, sin cuadrícula --- */
+html.bvm-js main .std-bar{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1.15rem 1.25rem!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:1.75rem 0!important}
+html.bvm-js main .std-cell{border:0!important;padding:0!important}
+html.bvm-js main .std-val{font-size:.98rem!important;line-height:1.3}
+html.bvm-js main .std-lbl{margin-top:.15rem;line-height:1.4}
+html.bvm-js main .hero-card .toc-pills{display:none!important}
+html.bvm-js main .hero-card{margin-top:.25rem}
+html.bvm-js main .hero-card .hc-head{flex-wrap:nowrap;align-items:baseline}
+html.bvm-js main .hc-badge{border:0!important;background:none!important;padding:0!important;white-space:nowrap;color:#5C6878!important;font-weight:500!important}
+
+/* --- ficha técnica: lista limpia --- */
+html.bvm-js main .bvc-infobox{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+html.bvm-js main .bvc-infobox .tbl-wrap,html.bvm-js main .bvc-infobox div:has(>table){border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html.bvm-js main .bvc-infobox>:first-child{background:none!important;border:0!important;padding:0 0 .35rem!important}
+html.bvm-js main .bvc-infobox table,html.bvm-js main .bvc-infobox tbody{display:block!important;border:0!important;width:100%!important;min-width:0!important}
+html.bvm-js main .bvc-infobox tr{display:block!important;padding:.8rem 0!important;border:0!important;border-top:1px solid #E2E8F0!important;background:none!important}
+html.bvm-js main .bvc-infobox th,html.bvm-js main .bvc-infobox td{display:block!important;width:auto!important;padding:0!important;border:0!important;background:none!important;text-align:left!important}
+html.bvm-js main .bvc-infobox th{font-size:.82rem!important;font-weight:500!important;color:#5C6878!important;margin-bottom:.15rem}
+html.bvm-js main .bvc-infobox td{font-size:.97rem!important;line-height:1.5!important;color:#0F172A}
+
+/* --- tablas-ficha: sin marco; las largas se deslizan --- */
+html.bvm-js main .bvt-w{border:0!important;border-radius:0!important;background:none!important}
+html.bvm-js main table.bvt>caption{padding:0 0 .7rem!important;color:#5C6878;font-size:.86rem!important}
+html.bvm-js main table.bvt tr{padding:1rem 0!important;margin:0!important;border-radius:0;box-shadow:none!important}
+html.bvm-js main table.bvt td[data-l]::before{content:attr(data-l)!important;font-size:.8rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:#5C6878!important}
+html.bvm-js main table.bvt .bvt-g{margin:0 0 .1rem;padding:.3rem 0!important;background:none}
+html.bvm-js main table.bvt-riel>tbody{display:flex!important;flex-direction:row!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding-left:20px;overscroll-behavior-x:contain}
+html.bvm-js main table.bvt-riel>tbody::-webkit-scrollbar{display:none}
+html.bvm-js main table.bvt-riel tr{flex:0 0 84%;align-content:start;padding:1.2rem!important;border:0!important;border-radius:20px!important;background:#F3F6F9!important;scroll-snap-align:start}
+html.bvm-js main table.bvt-riel .bvt-t{font-size:1.08rem!important}
+html.bvm-js main table.bvt-riel .bvt-t code{background:none!important;border:0!important;padding:0!important;font-family:inherit;font-size:1rem}
+/* comparativa: los nombres van arriba una vez y luego solo las diferencias */
+html.bvm-js main table.bvt-cmp tr{gap:.35rem 1.1rem}
+html.bvm-js main table.bvt-cmp .bvt-t{font-size:.84rem!important;font-weight:500;color:#5C6878}
+html.bvm-js main table.bvt-cmp .bvt-b,html.bvm-js main table.bvt-cmp .bvt-o{padding:0!important;background:none!important;border-radius:0;font-size:.95rem!important;line-height:1.42!important}
+html.bvm-js main table.bvt-cmp .bvt-b{font-weight:600;color:#0F172A}
+html.bvm-js main table.bvt-cmp .bvt-o{color:#475569}
+html.bvm-js main table.bvt-cmp td[data-l]::before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bvm-js main table.bvt-cmp>caption{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+.bvt-vs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;padding:.7rem 0;border-bottom:2px solid #142B47;font-weight:700;font-size:.95rem;line-height:1.3;color:#142B47}
+.bvt-vs span:last-child{color:#5C6878}
+.bvt-elige{margin:0 -20px .4rem;padding:2px 20px}
+.bvt-elige span{display:none}
+.bvt-elige button{border:0;background:#EAF0F6;min-height:40px;font-weight:500}
+.bvt-mas{border:0;background:#EAF0F6;border-radius:14px}
+
+/* --- filtros y pestañas: una línea que se desliza --- */
+html.bvm-js main .filter-bar,html.bvm-js main :has(>.f-btn),html.bvm-js main .tool-tabs{width:auto!important;max-width:none!important;display:flex!important;flex-wrap:nowrap!important;gap:.45rem!important;overflow-x:auto;scrollbar-width:none;margin-left:-20px!important;margin-right:-20px!important;padding:2px 20px!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.bvm-js main .filter-bar::-webkit-scrollbar,html.bvm-js main .tool-tabs::-webkit-scrollbar{display:none}
+html.bvm-js main .f-btn,html.bvm-js main .tool-tab{flex:none!important;min-height:40px!important;padding:0 1rem!important;border:0!important;border-radius:99px!important;background:#EAF0F6!important;color:#334155!important;font-weight:500!important;font-size:.9rem!important;box-shadow:none!important}
+html.bvm-js main .f-btn.active,html.bvm-js main .tool-tab.active,html.bvm-js main .f-btn[aria-selected=true]{background:#142B47!important;color:#fff!important}
+
+/* --- catálogo de tests: icono, nombre y un botón --- */
+html.bvm-js main .live-card.inst-card{margin:0!important;padding:1.15rem 0!important;border:0!important;border-bottom:1px solid #E2E8F0!important;border-radius:0!important;box-shadow:none!important;background:none!important;transform:none!important}
+html.bvm-js main .inst-card .ev-fila{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:.7rem;align-items:start}
+html.bvm-js main .inst-card .inst-ico{width:56px;height:56px;border:0!important;border-radius:16px;margin:0}
+html.bvm-js main .inst-card .inst-ico svg{width:26px;height:26px}
+html.bvm-js main .inst-card .ev-txt h2{font-size:1.08rem!important;line-height:1.3!important;margin:0 0 .2rem!important;letter-spacing:-.012em}
+html.bvm-js main .inst-card .ev-txt p{font-size:.94rem!important;line-height:1.45!important;margin:0!important}
+html.bvm-js main .inst-card .ev-txt p span{font-weight:500!important;color:#0F766E}
+html.bvm-js main .inst-card .btn-row{grid-column:2;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.3rem 1.1rem!important;width:auto}
+html.bvm-js main .inst-card .btn-row .btn-primary{order:-1;flex:0 0 auto!important;margin-right:20%!important;width:auto!important;min-height:40px!important;height:40px!important;padding:0 1.15rem!important;border-radius:99px!important;font-size:.92rem!important}
+html.bvm-js main .inst-card .btn-row .btn-secondary{flex:0 0 auto!important;min-width:0!important;width:auto!important;height:36px!important;min-height:36px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#475569!important;font-size:.9rem!important;font-weight:500!important}
+
+/* --- herramientas: filas de lista --- */
+html.bvm-js main .tools-grid{display:block!important}
+html.bvm-js main .tool-group-hd{border:0!important;padding:0!important;margin:1.9rem 0 .2rem!important}
+html.bvm-js main .tool-group-hd h2{font-size:1.25rem!important}
+html.bvm-js main .tool-card{position:relative;display:block!important;padding:.85rem 28px .85rem 0!important;border:0!important;border-bottom:1px solid #E9EEF3!important;background:none!important}
+html.bvm-js main .tool-card>div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center}
+html.bvm-js main .tool-card .tool-top{grid-row:1/3;margin:0!important;display:block}
+html.bvm-js main .tool-card .tool-top>*{margin:0!important}
+html.bvm-js main .tool-card h3{align-self:end;font-size:1.02rem!important;line-height:1.3!important;margin:0!important}
+html.bvm-js main .tool-card p{align-self:start;font-size:.9rem!important;line-height:1.4!important;margin:.1rem 0 0!important}
+html.bvm-js main .tool-card::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-5px;border-right:2px solid #A3B0C0;border-top:2px solid #A3B0C0;transform:rotate(45deg)}
+html.bvm-js main .tool-card .tool-top::before,html.bvm-js main .tool-card .tool-top>:first-child{border:0!important}
+html.bvm-js .bvc-ftr-in,html.bvm-js .bvc-ftr>.wrap{padding-left:20px!important;padding-right:20px!important}
+html.bvm-js main .tool-search{min-height:50px;border:0!important;border-radius:14px!important;background:#EEF2F6!important;box-shadow:none!important}
+
+/* --- portada --- */
+html.bvm-js main .ini-nec{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1.5rem 14px!important}
+html.bvm-js main .ini-nec>a{display:flex!important;flex-direction:column;align-items:stretch;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html.bvm-js main .ini-nec .ini-art{position:static!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:auto!important;aspect-ratio:1/.86;margin:0 0 .7rem!important;border:0!important;border-radius:20px!important}
+html.bvm-js main .ini-nec .ini-art svg{position:static!important;transform:none!important;width:100%!important;height:100%!important;margin:0!important}
+html.bvm-js main .ini-nec .ini-kicker,html.bvm-js main .ini-nec .ini-nec-go{display:none!important}
+html.bvm-js main .ini-nec strong{font-size:1.04rem;line-height:1.25;margin:0 0 .2rem}
+html.bvm-js main .ini-nec strong+span{font-size:.88rem!important;line-height:1.42!important}
+html.bvm-js main .ini-sec-meta{display:none!important}
+html.bvm-js main .ini-tests{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important}
+html.bvm-js main .ini-tests li{padding:.95rem 0!important;border-color:#E9EEF3!important}
+html.bvm-js main .ini-tests .ini-tag{display:none}
+html.bvm-js main .ini-tests strong{font-size:1.04rem}
+html.bvm-js main .ini-tests .ini-b.chico{min-height:40px!important;height:40px;padding:0 1.1rem!important;border-radius:99px!important;background:#EAF0F6!important;color:#142B47!important;border:0!important;box-shadow:none!important;font-size:.92rem}
+html.bvm-js main .ini-proof{border:0!important;gap:1.1rem 1.25rem!important}
+html.bvm-js main .ini-proof>div{border:0!important;padding:0!important}
+html.bvm-js main .hero-checks{display:none!important}
+html.bvm-js main .hero-pill-top{display:none!important}
+
+/* --- Studio: mosaico de dos columnas --- */
+html.bvm-js main .st-hub-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1.6rem 14px!important}
+html.bvm-js main .st-hub-card{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+html.bvm-js main .st-hub-cover{height:auto!important;aspect-ratio:1/.64;padding:0!important;border:0!important;border-radius:20px!important;overflow:hidden;display:flex;align-items:center;justify-content:center}
+html.bvm-js main .st-hub-cover svg{width:100%!important;height:auto!important;transform:scale(1.22)}
+html.bvm-js main .st-hub-body{padding:.7rem 0 0!important}
+html.bvm-js main .st-hub-body h2{font-size:1rem!important;line-height:1.28!important;letter-spacing:-.01em;margin:0 0 .25rem!important}
+html.bvm-js main .st-hub-body p{font-size:.86rem!important;line-height:1.42!important;margin:0!important}
+html.bvm-js main .st-hub-cta{display:none!important}
+html.bvm-js main .bvc-st-langs{border:0!important;background:none!important;padding:0!important}
+
+/* --- calculadoras: el formulario va directo en la página --- */
+html.bvm-js main .bvc-st-panel{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html.bvm-js main .card h2,html.bvm-js main .bvc-st-panel h2,html.bvm-js main .bvp-nota h2,html.bvm-js main .bvc-calc-bridge h2{font-size:1.2rem!important;line-height:1.3!important}
+html.bvm-js main .empty-ready{border:0!important;border-radius:20px!important;background:#F3F6F9!important}
+html.bvm-js main .empty-ready p strong{display:inline!important;margin:0!important}
+html.bvm-js main .st-guide,html.bvm-js main .st-pillars-strip,html.bvm-js main .st-ds-disclosure,html.bvm-js main details[class*=st-]{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html.bvm-js main details[class*=st-]{border-bottom:1px solid #E2E8F0!important}
+html.bvm-js main .st-takeaway{border:0!important;border-radius:16px!important;background:#F3F6F9!important;padding:.9rem 1rem!important}
+html.bvm-js main .st-takeaway *{text-transform:none!important;letter-spacing:0!important}
+html.bvm-js main .bvp-pin :is(a,button)[class*=btn]{height:auto!important;min-height:46px;padding:.65rem .9rem!important;line-height:1.3!important;white-space:normal;text-align:center;border-radius:12px}
+html.bvm-js main .bvp-mini{border:0!important;border-radius:16px!important;background:#F3F6F9!important;box-shadow:none!important}
+
+/* --- planes: interruptor de dos opciones --- */
+html.bvm-js main .seg-bar{grid-template-columns:1fr 1fr!important;gap:4px!important;padding:4px!important;border:0!important;border-radius:16px!important;background:#EAF0F6!important}
+html.bvm-js main .seg-tab{min-height:52px;padding:.4rem .5rem!important;border:0!important;border-radius:13px!important}
+html.bvm-js main .seg-tab strong{font-size:.88rem!important;line-height:1.25;font-weight:600!important}
+html.bvm-js main .seg-tab span{display:none}
+
+/* --- inicio de cada test --- */
+html.bvm-js main .start-wrap{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:1.1rem 4px 2rem!important}
+html.bvm-js main .start-meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem 1.25rem!important}
+html.bvm-js main .start-wrap .adv-disc,html.bvm-js main .start-wrap .consent-row{border:0!important;border-radius:16px!important;background:#F3F6F9!important}
+html.bvm-js main .start-wrap .btn-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem!important}
+html.bvm-js main .start-wrap .btn-row>*{width:100%!important;margin:0!important;min-height:50px!important;border-radius:14px!important;padding-left:.4rem!important;padding-right:.4rem!important}
+html.bvm-js main .start-wrap .btn-row>:last-child:nth-child(even){grid-column:1/-1}
+html.bvm-js main .start-wrap .btn-row>:first-child{grid-column:1/-1;min-height:54px!important;font-size:1.02rem!important}
+html.bvm-js main .start-wrap .btn-row>*+*{border:0!important;background:#EAF0F6!important;color:#142B47!important}
+html.bvm-js main .start-wrap .mode-pills{border:0!important;border-radius:14px!important;background:#EAF0F6!important}
+
+/* --- preguntas frecuentes y plegables: una sola forma --- */
+html.bvm-js main details.bvp-in,html.bvm-js main details.bvp-plana,html.bvm-js main details.bvp-fila{border-top:0!important;border-bottom:1px solid #E2E8F0!important;margin:0!important;padding:0!important}
+html.bvm-js main details.bvp-in>summary,html.bvm-js main details.bvp-plana>summary,html.bvm-js main details.bvp-fila>summary{min-height:56px;padding:.9rem 0!important;font-size:1rem!important;line-height:1.4!important}
+html.bvm-js main details.bvp-in[open],html.bvm-js main details.bvp-plana[open],html.bvm-js main details.bvp-fila[open]{padding-bottom:1rem!important}
+
+/* --- barras fijas: al leer, la pantalla es para el contenido --- */
+html.bvm-con #bvcMobCompass{opacity:0;pointer-events:none}
+html.bvm-con:not(.bvm-baja).bvm-lejos #bvcMobCompass.is-vis{opacity:1;pointer-events:auto}
+html.bvm-con.bvm-lejos:has(#bvcMobCompass.is-vis) header.bvc-hdr{transform:translateY(-101%)}
+html.bvm-con #bvcMobCompass.is-vis{transform:translateY(-52px)!important;min-height:50px}
+html.bvm-con .mob-sticky{left:56px!important;right:56px!important;width:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.bvm-con .mob-sticky .btn:not(.ms-main){display:none!important}
+html.bvm-con .mob-sticky .ms-main{min-height:52px;border-radius:99px;font-size:1rem;font-weight:600;box-shadow:0 10px 26px -8px rgba(15,23,42,.45)}
+html.bvm-con:not(.bvm-baja) .mob-sticky{transform:translateY(200%)}
 }
 @media (prefers-reduced-motion:reduce){.bvm-tabs,header.bvc-hdr,.mob-sticky,#bvcMobCompass{transition:none!important}}
 @media print{.bvm-tabs,.bvt-mas,.bvt-elige{display:none!important}table.bvt tr.bvt-x{display:table-row!important}}
