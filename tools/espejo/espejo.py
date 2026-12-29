@@ -259,7 +259,7 @@ def arma(es, l, L):
     if 'bivec-i18n-pages.css' not in head: pass
     ex = os.path.join(AQUI, 'extra', f'{l}-inicio.html')
     if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
-    main = re.sub(r'aria-label="([^"{]+)"', lambda m: f'aria-label="{L[m.group(1)]}"' if L.get(m.group(1), '=')[:1] not in '=~{' else m.group(0), main)
+    main = re.sub(r'aria-label="([^"{]+)"', lambda m: f'aria-label="{L.d[m.group(1)]}"' if L.d.get(m.group(1), '=')[:1] not in '=~{' else m.group(0), main)
     for a, b in VALORES.items(): main = main.replace(f'value="{a}"', f'value="{b[l]}"')
     if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
     if es == '/' and l != 'pt':  # fuera del español y el portugués, lo primero son las calculadoras (los tests están en español)
