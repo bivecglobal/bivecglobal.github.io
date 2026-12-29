@@ -247,8 +247,8 @@
       <div class="smr-acts">
         <a class="smr-btn" href="/segunda-mirada/?de=resultados">IA en crisis (8 min)</a>
         <a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Tests (5 min)</a>
-        <a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (6 min)</a>
-        <a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">Líneas 22 países (2 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (4 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">El faro, 22 países (4 min)</a>
         <a class="smr-btn smr-btn-alt" href="/estandar/">Estándar BIVEC-PSY</a>
       </div>
     </section>
@@ -401,11 +401,20 @@
         : `<p class="smr-sub">Todavía ninguna respuesta de IA alcanza 3 auditorías ciegas limpias. Se abrirán aquí automáticamente al llegar a 3 miradas.</p>`) +
       `</section>`;
 
+    if (Array.isArray(d.crisis)) {
+      const BAR = { nadie: "Creer que nadie contesta", trato: "Miedo al trato frío", policia: "Miedo a la policía o al internamiento", verguenza: "Vergüenza o que se entere la familia", voz: "No poder hablar en voz alta", costo: "Creer que cuesta o que está cerrada", que_pasa: "No saber qué pasa al llamar", no_grave: "Pensar que no es tan grave" };
+      const p = x => String(x).replace(".", ","), dato = (t, x) => x ? `<li>${t}: <strong>${p(x.pct)}&nbsp;%</strong>${x.ic95 ? ` (IC 95 %: ${p(x.ic95[0])} a ${p(x.ic95[1])})` : ""}</li>` : "";
+      const G = d.crisis.flatMap(c => [["profesionales", "profesionales de salud mental"], ["publico", "público general"]].filter(([k]) => c[k]?.nivel !== "insuficiente").map(([k, t]) => ({ c, g: c[k], t })));
+      const total = d.crisis.reduce((a, c) => a + c.profesionales.n + c.publico.n, 0);
+      h += `<section class="smr-sec" id="crisis"><div class="smr-sec-h"><div><h2>Acceso y barreras en crisis</h2><p class="smr-sub">Si la gente conoce la línea de su país, confía en ella y logra usarla. Separamos a profesionales y público general, y solo publicamos porcentajes con 15 personas o más por grupo. <a href="/lineas-ayuda/?de=resultados">Responder por mi país (4 min)</a></p></div></div>` +
+        (G.length ? `<div class="smr-rev-grid">${G.map(({ c, g, t }) => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(c.iso)}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(c.country)}, ${t}</strong><span class="smr-rev-meta">${g.n} personas${g.nivel === "piloto" ? ". Piloto: puede cambiar mucho" : ""}</span><ul style="margin:.5rem 0 0;padding-left:1.1rem">${dato("No se sabe ningún número", g.no_sabe_numero)}${dato("Nunca había oído de la línea", g.nunca_oyo_la_linea)}${Object.entries(g.barreras).filter(x => x[1]?.pct).sort((a, b) => b[1].pct - a[1].pct).slice(0, 3).map(([k, x]) => dato(BAR[k], x)).join("")}${dato("Prefiere la IA que acompaña", g.ia_prefiere_puente)}</ul></div></article>`).join("")}</div>`
+          : `<div class="smr-empty"><p>Todavía ningún país llega a 15 personas en un mismo grupo. ${total === 1 ? "Ha participado 1 persona." : total ? `Han participado ${total} personas.` : ""}</p></div>`) + `</section>`;
+    }
     if (Array.isArray(d.lineas) && d.lineas.length) {
-      h += `<section class="smr-sec" id="lineas"><div class="smr-sec-h"><div><h2>Directorio vivo de líneas de ayuda (22 países)</h2><p class="smr-sub">Estado oficial y verificaciones locales de residentes (${s.paises_lineas_verificados || 0} de ${d.lineas.length} países con 3+ confirmaciones locales). <a href="/lineas-ayuda/?de=resultados">Verificar mi país (2 min)</a></p></div></div>` +
+      h += `<section class="smr-sec" id="lineas"><div class="smr-sec-h"><div><h2>Directorio vivo de líneas de ayuda (22 países)</h2><p class="smr-sub">Estado de cada línea según la fuente y lo que reportan residentes. ${s.paises_lineas_verificados || 0} de ${d.lineas.length} países confirmados por 3 o más residentes. <a href="/lineas-ayuda/?de=resultados">Responder por mi país (4 min)</a></p></div></div>` +
         `<div class="smr-rev-grid">${d.lineas.map(l => {
-          const st = l.verificaciones >= 3 ? `Verificada local (${l.verificaciones})` : l.status_oficial === "verificada" ? "Base verificada" : l.status_oficial === "conflicto" ? "Conflicto horario" : "Por confirmar";
-          return `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(l.iso)}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(l.country)}</strong><span class="smr-rev-meta">${esc(l.display || "Sin línea dedicada")} · ${esc(st)}</span><a class="smr-rev-link" href="/lineas-ayuda/?pais=${esc(l.iso)}&amp;de=resultados">Verificar (${l.verificaciones})</a></div></article>`;
+          const st = l.estado_local === "reporte_caida" ? "Reportan que ya no funciona" : l.estado_local === "reporte_cambio" ? "Reportan cambios" : l.estado_local === "confirmada" ? `Confirmada por residentes (${l.activa})` : l.status_oficial === "verificada" ? "Fuente revisada por BIVEC" : l.status_oficial === "conflicto" ? "Las fuentes no coinciden" : "Por confirmar";
+          return `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(l.iso)}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(l.country)}</strong><span class="smr-rev-meta">${esc(l.display || "Sin línea dedicada")} · ${esc(st)}</span><a class="smr-rev-link" href="/lineas-ayuda/?pais=${esc(l.iso)}&amp;de=resultados">Responder por este país</a></div></article>`;
         }).join("")}</div></section>`;
     }
 
@@ -415,7 +424,7 @@
     const renderPeople = () => {
       const el = document.getElementById("revList");
       if (!people.length) {
-        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas cualquiera de los 4 micro-voluntariados y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><div class="smr-acts"><a class="smr-btn" href="/segunda-mirada/?de=resultados">IA en crisis (8 min)</a><a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Tests (5 min)</a><a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (6 min)</a><a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">Líneas 22 países (2 min)</a></div></div>`;
+        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas cualquiera de los 4 micro-voluntariados y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><div class="smr-acts"><a class="smr-btn" href="/segunda-mirada/?de=resultados">IA en crisis (8 min)</a><a class="smr-btn smr-btn-alt" href="/claridad/?de=resultados">Tests (5 min)</a><a class="smr-btn smr-btn-alt" href="/auditoria-ia/?de=resultados">Auditoría IA (4 min)</a><a class="smr-btn smr-btn-alt" href="/lineas-ayuda/?de=resultados">El faro, 22 países (4 min)</a></div></div>`;
         return;
       }
       const fp = document.getElementById("fPais")?.value || "";

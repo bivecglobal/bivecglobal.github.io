@@ -949,28 +949,30 @@
         }
         if (prog === "lineas") {
           var lnN = Number(sc.lineas || 1);
+          // Las constancias emitidas antes del rediseño conservan lo que esa persona hizo de verdad.
+          var nuevo = Number(sc.acceso || 0) > 0, lnT = nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis · 22 Países (BIVEC-PSY)" : "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)";
           renderVerifiedDossier({
             persona: true, modeTag: "Voluntariado",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración",
-            headline: sc.name || "Verificación Local de Líneas de Ayuda",
-            leadText: (sc.name ? "Colaboró en el Directorio Abierto de 22 Países (BIVEC-PSY). " : "") + "Verificó la vigencia, el número y el horario de la línea gratuita de ayuda en crisis de " + pais + ".",
-            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)", instrument: "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
+            headline: sc.name || (nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis" : "Verificación Local de Líneas de Ayuda"),
+            leadText: (sc.name ? (nuevo ? "Colaboró en el Mapeo Abierto de Acceso y Barreras en Crisis (BIVEC-PSY). " : "Colaboró en el Directorio Abierto de 22 Países (BIVEC-PSY). ") : "") + (nuevo ? "Aportó la mirada desde " + pais + " sobre si la gente conoce la línea gratuita de ayuda en crisis, confía en ella y logra usarla." : "Verificó la vigencia, el número y el horario de la línea gratuita de ayuda en crisis de " + pais + "."),
+            code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: lnT, instrument: lnT, isIndividual: true, cryptoOk: false,
             kpis: [
-              { label: "Jurisdicciones", val: String(lnN), ok: true },
-              { label: "Directorio", val: "22 países", ok: true },
-              { label: "País verificado", val: pais },
+              (nuevo ? { label: "Tramos completados", val: "8 de 8", ok: true } : { label: "Jurisdicciones", val: String(lnN), ok: true }),
+              { label: nuevo ? "Estudio" : "Directorio", val: "22 países", ok: true },
+              { label: nuevo ? "País" : "País verificado", val: pais },
               { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
             ],
             tablaTitulo: "Detalle",
             rows: [
-              ["Programa", "<strong>Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)</strong>"],
+              ["Programa", "<strong>" + lnT + "</strong>"],
               ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
               ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
             ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
-            privacyNote: "La contribución voluntaria al mantenimiento abierto del directorio de líneas de ayuda en español. No constituye respaldo estatal ni habilitación clínica.",
+            privacyNote: (nuevo ? "La participación voluntaria en un estudio abierto de percepción. " : "La contribución voluntaria al mantenimiento abierto del directorio de líneas de ayuda en español. ") + "No constituye respaldo estatal ni habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
           });
           return;

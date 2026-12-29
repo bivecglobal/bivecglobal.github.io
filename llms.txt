@@ -81,7 +81,7 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - [1. Crisis Support by Chat — Apoyo en crisis por chat (8 min)](https://somosbivec.com/segunda-mirada/): Evaluate 12 late-night distress messages, practice 1 simulated chat, and contribute 4 local country idioms for BIVEC-PSY AI safety calibration.
 - [2. Twelve Houses — Doce casas esperan carta (5 min)](https://somosbivec.com/claridad/): Linguistic and psychometric clarity validation of 12 open psychological test items (plus Aiken's V review for mental-health professionals).
 - [3. Six Masks — Seis máscaras (4 min)](https://somosbivec.com/auditoria-ia/): Blind sentence-by-sentence AI safety audit of real LLM replies to difficult Spanish mental-health messages.
-- [4. Country Helplines Lighthouse — ¿Sigue encendido el faro de tu país? (2 min)](https://somosbivec.com/lineas-ayuda/): Local verification of free mental-health helplines across 22 Spanish-speaking countries.
+- [4. Country Helplines Lighthouse — ¿Se ve el faro en tu país? (4 min)](https://somosbivec.com/lineas-ayuda/): Awareness, trust and barriers to free crisis helplines across 22 Spanish-speaking countries, plus an A/B test of how an AI should hand a person over to human help.
 - [Open Volunteer Results & Verified Contributors (CC BY 4.0)](https://somosbivec.com/segunda-mirada/resultados/)
 
 ## Developer, Python SDK & MCP Endpoints

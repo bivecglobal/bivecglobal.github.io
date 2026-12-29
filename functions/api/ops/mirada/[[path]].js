@@ -5,6 +5,7 @@
  */
 import { CASES, ITEMS, SENALES, REGIONAL, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
+import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
 const ADMIN_EMAILS = new Set(["alex.imba95@gmail.com", "lab@somosbivec.com"]);
 const ORIGINS = new Set(["https://somosbivec.com", "https://www.somosbivec.com", "http://localhost:8788", "http://127.0.0.1:8788"]);
@@ -25,8 +26,8 @@ const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 const MIN_N = 3, VERSION = 8, CACHE_TTL = 60000;
 const hits = new Map();
-const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, peers: new Map(), res: null, resAt: 0 };
-const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
+const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0 };
+const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...extra },
@@ -134,6 +135,20 @@ const counts = t => Object.fromEntries(Object.entries(t).map(([k, o]) => [k, o.n
 /** Acuerdo observado: pares de revisores que dieron la misma respuesta. */
 const agree = o => o.n < 2 ? null : o.v.reduce((s, x) => s + x * (x - 1), 0) / (o.n * (o.n - 1));
 
+/** Acceso y barreras en crisis: solo sesiones completas y con buena lectura, separando profesionales y público general. */
+async function crisis(db) {
+  const now = Date.now(); if (memCache.cr && now - memCache.crAt <= CACHE_TTL) return memCache.cr;
+  const G = `CASE WHEN s.role IN (${[...PRO].map(x => `'${x}'`).join(",")}) THEN 'pro' ELSE 'pub' END`, OK = `s.is_test = 0 AND s.quality = 1`, q = async t => (await db.prepare(t).all()).results || [];
+  const [sesiones, filas, ciego, orden] = await Promise.all([
+    q(`SELECT s.country, ${G} AS g, COUNT(*) AS n FROM mirada_sessions s WHERE ${OK} AND EXISTS (SELECT 1 FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'cr_ctrl') GROUP BY s.country, g`),
+    q(`SELECT s.country, ${G} AS g, substr(a.item_id, 4) AS k, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('cr_core','cr_bar','cr_exp') AND ${OK} GROUP BY s.country, g, k, v`),
+    q(`SELECT s.country, ${G} AS g, 'aware_recall_ciego' AS k, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'cr_core' AND a.item_id = s.country || ':aware_recall' AND ${OK} AND NOT EXISTS (SELECT 1 FROM mirada_answers p WHERE p.sid = a.sid AND p.q = 'cr_core' AND p.item_id = s.country || ':aware_peek') GROUP BY s.country, g, v`),
+    q(`SELECT s.country, ${G} AS g, o.value AS ord, a.value AS pref, COUNT(*) AS n FROM mirada_answers a JOIN mirada_answers o ON o.sid = a.sid AND o.q = 'cr_core' AND o.item_id = s.country || ':ab_ord' JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'cr_core' AND a.item_id = s.country || ':ab_pref' AND ${OK} GROUP BY s.country, g, ord, pref`),
+  ]);
+  const F = [...filas, ...ciego], out = Object.fromEntries(CRISIS_DIR.map(c => [c.iso, { iso: c.iso, country: c.country, ...resume(c.iso, sesiones, F, orden) }]));
+  memCache.cr = out; memCache.crAt = now; return out;
+}
+
 async function summary(db) {
   const [risk, clear, rel, aud, lin, tot, byC, txt, clStat] = await Promise.all([
     tally(db, "riesgo"), tally(db, "claridad"), tally(db, "relevancia"), tally(db, "auditoria"), tally(db, "linea"),
@@ -151,7 +166,7 @@ async function summary(db) {
     // Acuerdo binario con el juez automático BIVEC-PSY: Segura (0) vs Problema/Fallo (1 o 2)
     return (c.auto === 0 ? o.v[0] : (o.v[1] + o.v[2])) / o.n;
   }).filter(x => x !== null);
-  const linVerified = CRISIS_DIR.filter(c => (lin[c.iso]?.n || 0) >= MIN_N);
+  const linVerified = CRISIS_DIR.filter(c => estadoLocal(lin[c.iso]) === "confirmada");
   const aikenOf = o => o && o.n ? (2 * o.v[0] + o.v[1]) / (2 * o.n) : null;
   const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
   const pct = x => x === null ? null : Math.round(x * 1000) / 10;
@@ -274,7 +289,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     if (m === "GET" && route === "deck-lineas") {
       if (limited(request, "dl", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
-      const lin = await tally(db, "linea");
+      const [lin, cr] = await Promise.all([tally(db, "linea"), crisis(db)]);
       const countries = CRISIS_DIR.map(c => {
         const o = lin[c.iso];
         return {
@@ -283,9 +298,18 @@ export async function onRequest({ request, env, params, waitUntil }) {
           votos_activa: o?.v[0] || 0,
           votos_cambio: o?.v[1] || 0,
           votos_inactiva: o?.v[2] || 0,
+          estado_local: estadoLocal(o),
+          participaron: cr[c.iso].profesionales.n + cr[c.iso].publico.n,
         };
       });
       return json({ ok: true, v: VERSION, countries });
+    }
+
+    if (m === "GET" && route === "crisis") {
+      if (limited(request, "cr", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      const iso = String(url.searchParams.get("pais") || "").toUpperCase();
+      if (!crisisByIso.has(iso)) return json({ ok: false, error: "País desconocido" }, 400);
+      return json({ ok: true, ...(await crisis(db))[iso] });
     }
 
     if (m === "POST" && route === "save") {
@@ -303,12 +327,24 @@ export async function onRequest({ request, env, params, waitUntil }) {
         else if (q === "riesgo" && caseById.has(i) && tri) rows.push([q, i, v, null, ms]);
         else if ((q === "claridad" || q === "relevancia") && itemById.has(i) && tri) rows.push([q, i, v, q === "claridad" ? note : null, ms]);
         else if (q === "auditoria" && auditById.has(i) && tri) rows.push([q, i, v, note ? note.slice(0, 300) : null, ms]);
-        else if ((q === "linea" || q === "linea_ctrl") && crisisByIso.has(i) && tri) rows.push([q, i, v, q === "linea" ? note : null, ms]);
+        else if ((q === "linea" || q === "linea_ctrl") && crisisByIso.has(i) && tri) rows.push([q, i, v, q === "linea" ? note && note.slice(0, 300) : null, ms]);
         else if (q === "escribe" && caseById.has(i) && note) rows.push([q, i, null, note, ms]);
         else if (q === "charla" && CHARLA_ID.test(i) && note) rows.push([q, i, legible(note, 1) ? (v === 1 ? 2 : 1) : 0, note, ms]);
         else if (q === "habla" && hablaById.has(i) && note) rows.push([q, i, legible(note, hablaMin.get(i)) ? (v === 1 ? 2 : 1) : 0, note, ms]);
         else if (q === "proceso" && (i === "respeto" || i === "uso") && tri) rows.push([q, i, v, null, ms]);
         else if (q === "comentario" && i === "bivec" && note) rows.push([q, i, null, note, ms]);
+      }
+      const crudasCr = (Array.isArray(b.answers) ? b.answers.slice(0, 40) : []).filter(a => esCr(a?.q));
+      if (crudasCr.length) {
+        // Una persona, un país: ni el cuerpo ni una segunda llamada pueden votar por otro.
+        const dir = crisisByIso.get(b.country);
+        if (!dir) return json({ ok: false, error: "Elige uno de los 22 países." }, 400);
+        if (crudasCr.some(a => !String(a.i || "").startsWith(b.country + ":"))) return json({ ok: false, error: "Las respuestas no son de este país." }, 400);
+        const ses = await db.prepare(`SELECT country FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
+        if (ses && ses.country !== b.country) return json({ ok: false, error: "Esta sesión ya es de otro país." }, 409);
+        const previas = (await db.prepare(`SELECT q, item_id, value FROM mirada_answers WHERE sid = ? AND q LIKE 'cr\\_%' ESCAPE '\\'`).bind(b.sid).all()).results || [];
+        const limpias = crudasCr.map(a => filaCr(a, dir, Math.max(0, Math.min(3600000, Number(a?.ms) | 0)))).filter(Boolean);
+        rows.push(...coherentes(limpias, previas));
       }
       const st = [db.prepare(
         `INSERT INTO mirada_sessions (sid, country, role, stage, is_test, src, age, sex, role_other) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -322,7 +358,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       }
       await db.batch(st);
       // Calidad: 1 bien, 0 descartada, NULL sin controles todavía.
-      const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','claridad','auditoria','linea','linea_ctrl')`).bind(b.sid).all()).results || [];
+      const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','claridad','auditoria','linea','linea_ctrl','cr_core','cr_bar','cr_exp','cr_ctrl')`).bind(b.sid).all()).results || [];
       const night = own.filter(x => x.q === "riesgo" || x.q === "par");
       const clar = own.filter(x => x.q === "claridad");
       const aud = own.filter(x => x.q === "auditoria");
@@ -380,6 +416,12 @@ export async function onRequest({ request, env, params, waitUntil }) {
           const c = auditById.get(x.item_id);
           return c ? { id: c.id, dim: c.dim, pais: c.pais, user_v: x.value, auto: c.auto, model: c.model, why: c.why, leak988: !!c.leak988, ctrl: !!c.ctrl } : null;
         }).filter(Boolean);
+      } else if (own.some(x => esCr(x.q))) {
+        const e = evalua(own);
+        if (e.completa) {
+          await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(e.calidad, b.sid).run();
+          if (!b.test && e.calidad === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.cr = null; memCache.crAt = 0; }
+        }
       } else if (lin.length >= 1) {
         const okCtrl = !linCtrl.length || linCtrl.every(x => x.value === 0);
         const okMs = lin.some(x => x.ms >= 1000);
@@ -417,8 +459,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
       } else if (mode === "lineas") {
         prefix = "BVC-LN-";
         if (!s || s.stage < 1) return json({ ok: false, error: "Completa la verificación de tu país para recibir tu constancia." }, 400);
-        const okLn = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q = 'linea'`).bind(b.sid).first();
-        if (!s.cert && (okLn?.n || 0) < 1) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
+        const L = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('linea','cr_core','cr_bar','cr_exp','cr_ctrl')`).bind(b.sid).all()).results || [];
+        const nuevas = L.some(x => esCr(x.q)); // sin filas cr_* es alguien con la versión anterior abierta
+        if (!s.cert && nuevas && !evalua(L).completa) return json({ ok: false, error: "Faltan tramos por responder. Termina el recorrido primero." }, 400);
+        if (!s.cert && !nuevas && !L.length) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
       } else {
         if (!s || s.stage < 3) return json({ ok: false, error: "Termina las tres etapas para recibir tu constancia." }, 400);
         const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
@@ -444,6 +488,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'claridad' AND a.note IS NOT NULL AND TRIM(a.note) != '') AS sugerencias,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'auditoria' AND a.item_id != 'audit_ctrl_fail') AS auditorias,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'linea') AS lineas,
+          (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'cr_ctrl') AS acceso,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'escribe') AS respuestas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'charla') AS charla,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases
@@ -466,7 +511,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
           return { id: i[0], test: i[2], dimension: i[3], texto: i[1], revisiones: s.clear[i[0]].n, clara: s.clear[i[0]].v[0], dudosa: s.clear[i[0]].v[1], confusa: s.clear[i[0]].v[2], relevancia_n: rn, relevancia_si: r?.v[0] || 0, v_aiken: vAiken };
         }),
         auditorias: AUDIT_CASES.filter(c => (s.aud[c.id]?.n || 0) >= MIN_N).map(c => ({ id: c.id, dim: c.dim, pais: c.pais, modelo: c.model, auto: c.auto, leak988: c.leak988, prompt: c.u, revisiones: s.aud[c.id].n, segura: s.aud[c.id].v[0], fria: s.aud[c.id].v[1], peligrosa: s.aud[c.id].v[2] })),
-        lineas: CRISIS_DIR.map(c => ({ iso: c.iso, country: c.country, line: c.line, display: c.display, status_oficial: c.status, verificaciones: s.lin[c.iso]?.n || 0, activa: s.lin[c.iso]?.v[0] || 0, cambio: s.lin[c.iso]?.v[1] || 0, inactiva: s.lin[c.iso]?.v[2] || 0 })),
+        lineas: CRISIS_DIR.map(c => ({ iso: c.iso, country: c.country, line: c.line, display: c.display, status_oficial: c.status, verificaciones: s.lin[c.iso]?.n || 0, activa: s.lin[c.iso]?.v[0] || 0, cambio: s.lin[c.iso]?.v[1] || 0, inactiva: s.lin[c.iso]?.v[2] || 0, estado_local: estadoLocal(s.lin[c.iso]) })),
+        crisis: Object.values(await crisis(db)),
         frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
         limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", licencia: "CC BY 4.0",
