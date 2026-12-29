@@ -504,17 +504,24 @@
         </div>
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <a class="btn btn-soft btn-sm" href="/segunda-mirada/resultados/">Ver resultados →</a>
-        <a class="btn btn-soft btn-sm" href="/voluntariado/">Participar (8 min)</a>
+        <a class="btn btn-soft btn-sm" href="/segunda-mirada/resultados/">Resultados y colaboradores →</a>
+        <a class="btn btn-soft btn-sm" href="/voluntariado/">Participar</a>
+        <a class="btn btn-soft btn-sm" href="/api/ops/mirada/resumen-publico">JSON abierto</a>
       </div>
     </div>
   </section>
   <script>
     (function(){
       fetch("/api/ops/mirada/resultados").then(function(r){return r.ok?r.json():null;}).then(function(d){
-        var el=document.getElementById("miradaImpactSub"), r=d&&d.ok&&d.resumen;
-        if(!el||!r||r.completaron<5)return;
-        el.textContent=Number(r.completaron)+" historias terminadas desde "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" frases de cada país.";
+        var el=document.getElementById("miradaImpactSub"), r=d&&d.ok&&d.resumen, pub=(d&&Array.isArray(d.revisores_que_firmaron))?d.revisores_que_firmaron.length:0;
+        if(!el||!r)return;
+        var parts=[];
+        if(r.completaron>=5){
+          parts.push(Number(r.completaron)+" historias terminadas desde "+Number(r.paises)+(r.paises===1?" país":" países"));
+          if(r.frases_por_pais)parts.push(Number(r.frases_por_pais)+" frases locales");
+        }
+        if(pub>0)parts.push(pub+(pub===1?" colaborador con crédito público":" colaboradores con crédito público")+" (resto anónimo)");
+        if(parts.length)el.textContent=parts.join(" · ")+".";
       }).catch(function(){});
     })();
   </script>
