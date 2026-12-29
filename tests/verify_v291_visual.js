@@ -305,7 +305,7 @@ test("APA 7 citation button filter excludes Paste/Import bars and matches Export
 test("_redirects handles /para-tesis/ -> /tesis/ (301) and /de/tools/iramuteq-reinert-web/ (302)", () => {
   const redir = read("_redirects");
   assert(redir.includes("/para-tesis/ /tesis/ 301"), "Missing /para-tesis/ 301 redirect");
-  assert(redir.includes("/de/tools/iramuteq-reinert-web/ /en/tools/iramuteq-reinert-web/ 302"), "Missing German IRaMuTeQ 302 redirect");
+  assert(redir.includes("/de/* /en/studio/ 301"), "Missing German IRaMuTeQ 302 redirect");
 });
 
 console.log(`\nALL ${passed}/${passed} v29.1 VISUAL, SVG, i18N & REDIRECT CHECKS PASSED!`);

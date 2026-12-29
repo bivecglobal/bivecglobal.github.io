@@ -38,3 +38,7 @@ node tests/verify_ml_engine.js
 # 3. Validate sitemap XML and JSON-LD integrity
 python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("sitemap.xml").getroot(); print("Sitemap URLs:", len(r))'
 ```
+
+## Idiomas: solo tres (decisión del 29-12-2026)
+
+El sitio y Studio se publican solo en español, inglés y portugués de Brasil. Las carpetas `fr/` y `de/` quedan archivadas: `_redirects` lleva sus direcciones a la página en inglés. No agregues francés ni alemán a menús, `hreflang`, `sitemap.xml`, `llms.txt` ni al selector de idioma, y no crees páginas nuevas ahí.

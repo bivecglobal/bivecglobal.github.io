@@ -102,7 +102,7 @@ check("4. B2B SST funnels route cleanly across Home, all 6 country hubs, planes 
   const pl = read("planes/index.html");
   assert(pl.includes('rel="canonical" href="https://somosbivec.com/instituciones/"'), "planes/index.html canonical must not contain #planes fragment");
   const redir = read("_redirects");
-  assert(exists("en/tools/index.html") && (redir.match(/^\/de\/tools\/ \/de\/studio\/ 301$/gm) || []).length === 1, "_redirects missing /de/tools/ rule or /en/tools/ hub missing");
+  assert(exists("en/tools/index.html") && (redir.match(/^\/de\/\* \/en\/studio\/ 301$/gm) || []).length === 1, "_redirects missing /de/tools/ rule or /en/tools/ hub missing");
 });
 
 check("5. All 4 international Psychometric Network Analysis footers point to Network Analysis (0 machine-learning-* hreflang leaks)", () => {

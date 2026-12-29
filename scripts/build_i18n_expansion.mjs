@@ -140,8 +140,8 @@ const PT_TESTS = [
     h1: "PHQ-9 e GAD-7 — Rastreio de Depressão e Ansiedade",
     desc: "Aplique o PHQ-9 e o GAD-7 em português do Brasil (Santos et al., 2013; Moreno et al., 2016), domínio público Pfizer, com relatório PDF/Word e alerta CVV 188.",
     eyebrow: "Rastreio Clínico · 16 itens · 2–3 min",
-    lead: "Escalas internacionais de domínio público (Pfizer) validadas no Brasil (Santos et al., 2013, USP/Pelotas; Moreno et al., 2016). Calcula PHQ-9, GAD-7 e PHQ-ADS com alerta imediato de apoio (CVV Ligue 188).",
-    badges: ["Domínio público Pfizer", "Santos et al. (2013) · N = 4.475", "Alerta CVV 188", "Relatório PDF + Word Pro"],
+    lead: "Escalas internacionais de domínio público (Pfizer) validadas no Brasil (Santos et al., 2013, UFPel; Moreno et al., 2016). Calcula PHQ-9, GAD-7 e PHQ-ADS com alerta imediato de apoio (CVV Ligue 188).",
+    badges: ["Domínio público Pfizer", "Santos et al. (2013) · N = 447", "Alerta CVV 188", "Relatório PDF + Word Pro"],
     faqs: [
       ["PHQ-9 e GAD-7 fazem diagnóstico de depressão ou ansiedade?", "Não. São escalas de rastreio que medem a frequência dos sintomas nas últimas duas semanas. Pontuações >= 10 indicam necessidade de avaliação clínica profissional."],
       ["Meus dados ficam salvos em algum servidor?", "Não. Todo o cálculo e o relatório ocorrem 100 % localmente no seu navegador, em conformidade com a LGPD."]
@@ -158,7 +158,7 @@ const PT_TESTS = [
     lead: "Copenhagen Burnout Inventory adaptado ao Brasil (Campos, Carlotto & Marôco, 2013). Três dimensões independentes de 0 a 100 com ponto de atenção em 50 e relatório pronto para devolutiva.",
     badges: ["Campos, Carlotto & Marôco (2013)", "3 dimensões (0–100)", "CID-11 QD85 · NR-1", "PDF Grátis + Word Pro"],
     faqs: [
-      ["Qual a diferença do CBI-19 para outros testes de burnout?", "O CBI é de domínio público (NFA Dinamarca), tem validação brasileira publicada e separa claramente o desgaste pessoal, o desgaste pelo trabalho e o desgaste no atendimento ao público."],
+      ["Qual a diferença do CBI-19 para outros testes de burnout?", "O CBI é de domínio público (NFA Dinamarca), tem estudos publicados com trabalhadores brasileiros e separa claramente o desgaste pessoal, o desgaste pelo trabalho e o desgaste no atendimento ao público."],
       ["Este teste serve para cumprir a NR-1 de Riscos Psicossociais?", "O CBI-19 é um excelente rastreio de esgotamento, mas o PGR coletivo exigido pela NR-1 (Portaria MTE nº 1.419/2024) requer diagnóstico organizacional anônimo abrangendo fatores psicossociais do trabalho."]
     ]
   },
@@ -185,7 +185,7 @@ const PT_TESTS = [
     h1: "Teste de Personalidade Big Five (IPIP-NEO-120)",
     desc: "Avalie os 5 Grandes Fatores e 30 facetas da personalidade com o IPIP-NEO-120 em português do Brasil, controle de qualidade automático e relatório PDF/Word.",
     eyebrow: "Personalidade · 120 itens · 5 Fatores e 30 Facetas",
-    lead: "Inventário de domínio público IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014) adaptado ao português do Brasil, com controle automático de consistência, tabela das 30 facetas e relatório PDF/Word.",
+    lead: "Inventário de domínio público IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014) em tradução própria para o português do Brasil, com controle automático de consistência, tabela das 30 facetas e relatório PDF/Word.",
     badges: ["120 itens · 30 facetas", "Domínio público IPIP", "Controle de validade (IRV)", "PDF Grátis + Word Pro"],
     faqs: [
       ["O IPIP-NEO-120 é aprovado pelo SATEPSI?", "Não. O IPIP-NEO-120 é um inventário científico internacional de domínio público voltado a pesquisa acadêmica (TCC), ensino e autoconhecimento, não substituindo testes privativos do SATEPSI/CFP."],

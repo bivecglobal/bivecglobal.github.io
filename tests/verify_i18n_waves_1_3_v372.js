@@ -333,8 +333,7 @@ test("Every hreflangMap group is 100% reciprocal and preserves x-default -> Span
     const langs = [
       ["es", entry.es],
       ["pt-BR", entry.pt],
-      ["en", entry.en],
-      ["fr", entry.fr]
+      ["en", entry.en]
     ].filter(([, u]) => Boolean(u));
 
     for (const [, u] of langs) {
@@ -359,7 +358,7 @@ test("sitemap.xml has all 37 new URLs with 0 duplicates, llms.txt updated, and t
   const locs = [...sm.matchAll(/<loc>(https:\/\/somosbivec\.com[^<]*)<\/loc>/g)].map(m => m[1]);
   const uniq = new Set(locs);
   assert(locs.length === uniq.size, `Duplicate <loc> entries in sitemap.xml (${locs.length} vs ${uniq.size})`);
-  for (const u of manifest.urls) {
+  for (const u of manifest.urls.filter(x => !x.startsWith("/fr/"))) {
     assert(uniq.has(`https://somosbivec.com${u}`), `Missing ${u} in sitemap.xml`);
   }
   assert(sm.trim().endsWith("</urlset>"), "sitemap.xml does not close cleanly with </urlset>");
@@ -367,7 +366,7 @@ test("sitemap.xml has all 37 new URLs with 0 duplicates, llms.txt updated, and t
   const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
   assert(llms.includes("https://somosbivec.com/pt/"), "llms.txt missing /pt/");
   assert(llms.includes("https://somosbivec.com/en/tools/"), "llms.txt missing /en/tools/");
-  assert(llms.includes("https://somosbivec.com/fr/"), "llms.txt missing /fr/");
+  assert(!/somosbivec\.com\/(fr|de)\//.test(llms + sm), "solo es, en y pt");
   assert(llms.includes("https://somosbivec.com/developers/#planes-api"), "llms.txt missing /developers/#planes-api");
 
   const dev = fs.readFileSync(path.join(ROOT, "developers/index.html"), "utf8");
@@ -377,7 +376,7 @@ test("sitemap.xml has all 37 new URLs with 0 duplicates, llms.txt updated, and t
   assert(inst.includes('href="/developers/#planes-api"'), "instituciones/index.html missing discrete developer API link");
 
   const redir = fs.readFileSync(path.join(ROOT, "_redirects"), "utf8");
-  for (const hub of ["/pt/", "/pt/ferramentas/", "/en/tools/", "/fr/", "/fr/outils/"]) {
+  for (const hub of ["/pt/", "/pt/ferramentas/", "/en/tools/"]) {
     assert(!new RegExp(`^${hub.replace(/\//g, "\\/")}\\s+`, "m").test(redir), `_redirects must not hijack native hub ${hub}`);
   }
 });

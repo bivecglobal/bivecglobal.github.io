@@ -2,14 +2,14 @@
    Los buscadores ven siempre la página que pidieron. */
 (function () {
   "use strict";
-  var H = document.documentElement, aqui = (H.lang || "es").slice(0, 2), HAY = ["es", "pt", "en", "fr", "de"], K = "bivec:idioma", va;
+  var H = document.documentElement, aqui = (H.lang || "es").slice(0, 2), HAY = ["es", "pt", "en"], K = "bivec:idioma", va;
   try { va = localStorage.getItem(K); } catch (e) {}
   if (HAY.indexOf(va) < 0) {
     var suyos = (navigator.languages || [navigator.language || ""]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
     va = suyos.indexOf(aqui) >= 0 ? aqui : suyos.filter(function (x) { return HAY.indexOf(x) >= 0; })[0];
   }
-  // Solo se cambia desde la versión en español, que es la de entrada. Quien abre /en/ o /fr/, o vuelve de ahí al español, lo eligió.
-  var deOtro = /^\/(en|pt|fr|de)\//.test(document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
+  // Solo se cambia desde la versión en español, que es la de entrada. Quien abre /en/ o /pt/, o vuelve de ahí al español, lo eligió.
+  var deOtro = /^\/(en|pt)\//.test(document.referrer.indexOf(location.origin) === 0 ? document.referrer.slice(location.origin.length) : "");
   if (aqui === "es" && !deOtro && va && va !== aqui && !navigator.webdriver && !/bot|crawl|spider|google|bing|lighthouse|headless|preview|facebookexternal/i.test(navigator.userAgent)) {
     var l = document.querySelector('link[rel="alternate"][hreflang="' + va + '"], link[rel="alternate"][hreflang^="' + va + '-"]'), u = l && new URL(l.href).pathname;
     if (u && u !== location.pathname) { location.replace(u + location.search + location.hash); return; }

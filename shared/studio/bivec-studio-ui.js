@@ -1424,8 +1424,6 @@
         <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
         <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
         <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
-        <option value="fr"${this.state.outLang==="fr"?" selected":""}>Français</option>
-        <option value="de"${this.state.outLang==="de"?" selected":""}>Deutsch</option>
       </select></div>`;
 
       const advWrap = advHtml
@@ -1795,8 +1793,6 @@
                   <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
                   <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
                   <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
-                  <option value="fr"${this.state.outLang==="fr"?" selected":""}>Français</option>
-                  <option value="de"${this.state.outLang==="de"?" selected":""}>Deutsch</option>
                 </select>
               </label>
             </div>

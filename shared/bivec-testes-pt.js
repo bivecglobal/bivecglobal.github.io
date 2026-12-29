@@ -128,7 +128,7 @@
         pais: "BR", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Motivo da avaliação", b: [{ t: "texto", pide: "motivo da consulta e quem solicita o rastreio" }] },
-          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, USP/Pelotas) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de domínio público (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de domínio público (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
           { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuações PHQ-9, GAD-7 e PHQ-ADS", filas: [
             { n: "PHQ-9 · Sintomas depressivos", v: res.phq9, max: 27, txt: res.phq9 + " de 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Ponto de corte orientativo: 10" },
             { n: "GAD-7 · Sintomas de ansiedade", v: res.gad7, max: 21, txt: res.gad7 + " de 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Ponto de corte orientativo: 10" },
@@ -154,14 +154,14 @@
       return {
         lang: "pt", test: "cbi", corto: "Relatório Burnout CBI-19",
         titulo: "Relatório de Desgaste Ocupacional (Burnout)",
-        sub: "Copenhagen Burnout Inventory — versão brasileira (Campos, Carlotto & Marôco, 2013)",
+        sub: "Copenhagen Burnout Inventory (Kristensen et al., 2005)",
         cabeza: "BIVEC Open Lab · Burnout CBI-19 (PT-BR)",
-        pie: "BIVEC Open Lab · somosbivec.com/pt/burnout-laboral/ · Campos et al. (2013)",
+        pie: "BIVEC Open Lab · somosbivec.com/pt/burnout-laboral/",
         archivo: "Relatorio_Burnout_CBI19_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
         pais: "BR", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita e qual situação de trabalho motiva a avaliação" }] },
-          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicou-se o Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; versão brasileira Campos, Carlotto & Marôco, 2013). Cada dimensão varia de 0 a 100 e é interpretada separadamente." }, { t: "texto", pide: "outras fontes: entrevista, observação do posto de trabalho" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicou-se o Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; estudado no Brasil por Rocha et al., 2020, e Moser et al., 2023). Cada dimensão varia de 0 a 100 e é interpretada separadamente." }, { t: "texto", pide: "outras fontes: entrevista, observação do posto de trabalho" }] },
           { h: "Resultados", junto: 90, b: [{ t: "niveles", alt: "Pontuação CBI-19 de 0 a 100", filas: res.dims.map(function (d) { return { n: d.name, v: d.score, max: 100, txt: num(d.score, 1) + " · " + d.band, corte: 50, tramos: B, sub: d.sub }; }) }, { t: "nota", x: "Abaixo de 50: baixo. De 50 a 74: moderado. A partir de 75: alto. Linha tracejada = ponto de atenção (50)." }, { t: "tabla", cab: ["Dimensão", "Pontuação (0–100)", "Nível"], an: [48, 24, 28], filas: res.dims.map(function (d) { return [d.name, num(d.score, 1), d.band]; }), marca: res.dims.map(function (d) { return d.score >= 50; }), neg: [0] }] },
           { h: "Análise e conclusões", b: [{ t: "texto", pide: "conclusão sobre o desgaste e sua relação com as condições de trabalho", x: sug.conclu[0] }] },
           { h: "Recomendações e NR-1", b: [{ t: "texto", pide: "plano de ação e acompanhamento", x: rec.join("\n"), lista: 1 }] },
@@ -214,7 +214,7 @@
       pais: "BR", sug: sugBF, ficha: fichaBase,
       secciones: [
         { h: "Motivo da avaliação", b: [{ t: "texto", pide: "quem solicita a avaliação e qual objetivo deseja responder" }] },
-        { h: "Instrumento e qualidade do protocolo", b: [{ t: "fijo", x: "Aplicou-se o inventário público IPIP-NEO-120 adaptado ao português do Brasil (120 itens, 5 fatores e 30 facetas; Goldberg et al., 2006; Johnson, 2014). Escores T provisórios baseados na amostra ibero-americana BIVEC (N = 2.518)." }, { t: "tabla", cab: ["Indicador", "Valor", "Critério", "Status"], an: [42, 18, 22, 18], filas: [["Itens respondidos", "120 de 120", "Completo", "Conforme"], ["Respostas idênticas seguidas", String(res.maxRun), "Menos de 12", res.maxRun < 12 ? "Conforme" : "Revisar"], ["Variabilidade (IRV)", num(res.irv, 2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "Revisar"], ["Duração", res.durStr, "3 min ou mais", res.durSec >= 180 ? "Conforme" : "Rápido"]] }] },
+        { h: "Instrumento e qualidade do protocolo", b: [{ t: "fijo", x: "Aplicou-se o inventário público IPIP-NEO-120 em tradução própria para o português do Brasil, ainda sem validação publicada (120 itens, 5 fatores e 30 facetas; Goldberg et al., 2006; Johnson, 2014). Escores T provisórios, calculados com uma amostra em espanhol (N = 2.518): servem de orientação e não de norma brasileira." }, { t: "tabla", cab: ["Indicador", "Valor", "Critério", "Status"], an: [42, 18, 22, 18], filas: [["Itens respondidos", "120 de 120", "Completo", "Conforme"], ["Respostas idênticas seguidas", String(res.maxRun), "Menos de 12", res.maxRun < 12 ? "Conforme" : "Revisar"], ["Variabilidade (IRV)", num(res.irv, 2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "Revisar"], ["Duração", res.durStr, "3 min ou mais", res.durSec >= 180 ? "Conforme" : "Rápido"]] }] },
         { h: "Resultados: Cinco Grandes Fatores", junto: 120, b: [{ t: "perfil", alt: "Perfil dos Cinco Grandes Fatores", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: res.domains.map(function (d) { return { n: d.name + " (" + d.code + ")", izq: d.poleLo, der: d.poleHi, v: d.t, txt: "T " + num(d.t, 1) + " · " + d.band }; }) }, { t: "nota", x: "A faixa sombreada representa o intervalo médio (T 45 a 55)." }, { t: "tabla", cab: ["Fator", "Escore bruto (24–120)", "T", "Faixa"], an: [38, 24, 14, 24], filas: res.domains.map(function (d) { return [d.name + " (" + d.code + ")", String(d.raw), num(d.t, 1), d.band]; }), marca: res.domains.map(function (d) { return d.band !== "Médio"; }), neg: [0] }] },
         { h: "Interpretação por fator", b: res.domains.map(function (d) { return { t: "texto", x: d.name + " (" + d.band + ", T " + num(d.t, 1) + "): " + d.desc }; }) },
         { h: "Conclusões", b: [{ t: "texto", pide: "síntese integrativa do perfil", x: sugBF.conclu[0] }] },
