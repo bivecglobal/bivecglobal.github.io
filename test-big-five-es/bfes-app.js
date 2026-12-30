@@ -1702,7 +1702,7 @@ function renderReport(useStd, opts = {}) {
           <span style="font-size:0.77rem;color:var(--muted);">Test Big Five (BF-ES) · ${fecha}</span>
         </div>
         <div class="rep-meta-line">
-          Valores de referencia: <strong>${res.normLabel}</strong> · Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong>${clinic ? `<span id="metaClinicWrap"> · <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;"> · <strong id="metaClinic"></strong></span>`}
+          Valores de referencia: <strong>${res.normLabel}</strong>${viewingFromPanel || STUDY_CODE ? "" : "<span hidden>"} · Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong>${viewingFromPanel || STUDY_CODE ? "" : "</span>"}${clinic ? `<span id="metaClinicWrap"> · <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;"> · <strong id="metaClinic"></strong></span>`}
         </div>
         <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--muted);line-height:1.45;">Referencia estadística de muestra en línea de conveniencia (N = 2.518 en 15 países hispanohablantes, predominio México y España); no sustituye un baremo probabilístico nacional.</p>
       </div>

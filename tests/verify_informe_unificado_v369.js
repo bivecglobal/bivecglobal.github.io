@@ -24,7 +24,7 @@ check("1. BivecInforme v2 has 2-mode switcher, live logo cropper + bg cleaner, w
   const src = read("shared/bivec-informe.js");
   assert(src.includes('class="bvi-modo"') && src.includes('data-modo="free"') && src.includes('data-modo="pro"'), "Missing 2-mode switcher");
   assert(src.includes("limpiarFondoCanvas") && src.includes('id="bviCropBox"') && src.includes('data-a="cropok"'), "Missing live logo cropper or solid-bg cleaner");
-  assert(src.includes('class="bvi-wm"') && src.includes("VISTA PREVIA · MARCA BLANCA"), "Missing live Marca Blanca watermark layer");
+  assert(src.includes('class="bvi-wm"') && src.includes("wm: \"VISTA PREVIA\""), "Missing live Marca Blanca watermark layer");
   assert(src.includes('data-a="autollenar"') && src.includes('data-a="copiaria"') && src.includes("textoPromptIA"), "Missing 1-click smart draft or anonymized AI summary");
   assert(!/fetch\(|sendBeacon|XMLHttpRequest/.test(src), "bivec-informe.js must stay 100% local with zero network calls");
 });
@@ -61,7 +61,7 @@ check("3. All 7 tests unified under identical commercial rules (0 wordLibre leak
   }
   assert(!read("test-nom-035/index.html").includes('id="btnDlG1Docx"'), "test-nom-035 must use single Ver informe button without duplicate btnDlG1Docx");
   const rsesHtml = read("escala-rosenberg/index.html");
-  assert(rsesHtml.includes("/shared/bivec-informe.js?v=20261230v416") && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
+  assert(rsesHtml.includes("/shared/bivec-informe.js?v=20261230v417") && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
 });
 
 check("4. Uniform v20261229v394 cache-busters on all modified report files & zero raw OS emojis", () => {
@@ -85,7 +85,7 @@ check("4. Uniform v20261229v394 cache-busters on all modified report files & zer
     }
   })(ROOT);
   assert.strictEqual(vers.size, 1, `Cache-buster drift on bivec-informe.js: ${Array.from(vers).join(", ")}`);
-  assert.strictEqual(Array.from(vers)[0], "20261230v416", `Expected 20261230v416 on bivec-informe.js, got ${Array.from(vers)[0]}`);
+  assert.strictEqual(Array.from(vers)[0], "20261230v417", `Expected 20261230v417 on bivec-informe.js, got ${Array.from(vers)[0]}`);
 });
 
 if (!process.exitCode) {

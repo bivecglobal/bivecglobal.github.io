@@ -12,3 +12,7 @@ for (const e of ["ve", "toca", "pide"]) assert(pw.includes('mide("' + e + '")'),
 assert(!pw.includes('textContent = "Enviando..."') && !pw.includes('textContent = "Preparando pago..."'), "avisos del pago en el idioma de la página");
 for (const f of ["shared/bivec-testes-pt.js", "shared/bivec-calc-i18n.js"]) assert(!/trackOnce\([^)]*[{]/.test(r(f)), f + ": el contador recibe un nombre, no un objeto");
 console.log("OK verify_venta_informe_v416");
+// v417: la sesión iniciada no firma por nadie; la firma sale solo si la persona la pide o abre el informe desde su panel.
+assert(inf.includes("function decideFirma(m, E)") && !/E\.firma = m\.firma !== false && !!E\.prof/.test(inf), "la firma no se pone sola");
+for (const k of ["sinDat", "ponDat", "soyPro", "ponFirma"]) { assert(inf.split(k + ': "').length === 3 && x.split(k + ': "').length === 3, "4 idiomas: " + k); }
+console.log("OK firma a pedido");

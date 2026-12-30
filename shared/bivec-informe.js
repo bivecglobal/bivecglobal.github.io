@@ -20,6 +20,7 @@
   function L(pt) {
     if (XI) return XI.ui;
     return pt ? {
+      datBtn: "Dados e logo", sinDat: "Sem nome de profissional nem assinatura.", conDat: "Assina: ", ponDat: "Adicionar dados", camDat: "Alterar dados", persona: "Pessoa avaliada (opcional)", soyPro: "Sou profissional: incluir meu nome e assinatura", proAviso: "Escreva seu nome para que a assinatura apareça.", listoDat: "Atualizar PDF", misLogos: "Meus logos salvos", ponFirma: "Adicionar minha assinatura",
       edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão acima.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
       cerrar: "Fechar", pdfGratis: "PDF grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
       bajarPdf: "Baixar PDF", bajarPdfGratis: "Baixar PDF grátis", desbloquear: "Desbloquear Word + PDF",
@@ -29,13 +30,13 @@
       fechaEmision: "Data de emissão: ", escanea1: "Escaneie para verificar", escanea2: "as pontuações · ",
       qrAlt: "QR para verificar as pontuações", qrTxt: "Escaneie para verificar as pontuações · ",
       qrBox: "O QR verificável das pontuações é incluído automaticamente ao gerar o PDF ou Word.",
-      pagina: "Página ", de: " de ", muestra: "AMOSTRA", wm: "PRÉVIA · MARCA BRANCA",
+      pagina: "Página ", de: " de ", muestra: "AMOSTRA", wm: "PRÉVIA",
       cropTitle: "Ajuste e recorte seu logo (arraste para centralizar)", orig: "Original", horiz: "Horizontal", cuad: "Quadrado",
       stripBg: "Remover fundo sólido (branco ou preto)", aplicarLogo: "Aplicar logo", cancelar: "Cancelar",
       tuLogo: "Seu logo (ao vivo)", logoSubPro: "Sai nítido no seu Word e PDF.", logoSubFree: "Envie e recorte para vê-lo na folha em tempo real.",
       cambiar: "Trocar", subirLogo: "Enviar logo", recortar: "Recortar", quitar: "Remover",
       vGratisTit: "Versão Grátis ativa", vGratisBody: "Baixe o PDF grátis com rodapé BIVEC. Quer seu logo e Word editável?",
-      probarPro: "Testar com minha marca e Word", vProTit: "Prévia Marca Branca",
+      probarPro: "Testar com minha marca e Word", vProTit: "Assim ficará seu relatório",
       vProBody: "Você está vendo como fica com seu logo e sem marca BIVEC. Desbloqueie para baixar Word (.docx) e PDF limpo.",
       quienFirma: "Quem assina", quienFirmaSub: "Salvo apenas neste navegador para seus próximos relatórios.",
       prof: "Profissional", profPh: "Psic. Ana Silva", pais: "País", centro: "Clínica, escola ou empresa",
@@ -62,6 +63,7 @@
       iaPrompt5: "Redija em português do Brasil profissional, claro e breve: (1) síntese interpretativa de 4 linhas, (2) 2 conclusões prudentes e (3) 3 recomendações práticas para devolutiva.",
       ariaDlg: "Prévia do relatório", ariaModo: "Versão do relatório", dcLang: "pt-BR", wLang: "pt-BR"
     } : {
+      datBtn: "Datos y logo", sinDat: "Sin nombre de profesional ni firma.", conDat: "Firma: ", ponDat: "Añadir datos", camDat: "Cambiar datos", persona: "Persona evaluada (opcional)", soyPro: "Soy profesional: poner mi nombre y firma", proAviso: "Escribe tu nombre para que salga la firma.", listoDat: "Actualizar PDF", misLogos: "Mis logos guardados", ponFirma: "Añadir mi firma",
       edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
       cerrar: "Cerrar", pdfGratis: "PDF gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
       bajarPdf: "Descargar PDF", bajarPdfGratis: "Descargar PDF gratis", desbloquear: "Desbloquear Word + PDF",
@@ -71,13 +73,13 @@
       fechaEmision: "Fecha de emisión: ", escanea1: "Escanea para comprobar", escanea2: "los puntajes · ",
       qrAlt: "QR para comprobar los puntajes", qrTxt: "Escanea para comprobar los puntajes · ",
       qrBox: "El QR verificable de puntajes se incluye automáticamente al generar el PDF o Word.",
-      pagina: "Página ", de: " de ", muestra: "MUESTRA", wm: "VISTA PREVIA · MARCA BLANCA",
+      pagina: "Página ", de: " de ", muestra: "MUESTRA", wm: "VISTA PREVIA",
       cropTitle: "Ajusta y recorta tu logo (arrastra para centrar)", orig: "Original", horiz: "Horizontal", cuad: "Cuadrado",
       stripBg: "Quitar fondo sólido (blanco o negro)", aplicarLogo: "Aplicar logo", cancelar: "Cancelar",
       tuLogo: "Tu logo (en vivo)", logoSubPro: "Sale nítido en tu Word y PDF.", logoSubFree: "Súbelo y recórtalo para verlo puesto en la hoja al instante.",
       cambiar: "Cambiar", subirLogo: "Subir logo", recortar: "Recortar", quitar: "Quitar",
       vGratisTit: "Versión Gratis activa", vGratisBody: "Baja el PDF gratis con marca BIVEC. ¿Quieres tu logo y Word editable?",
-      probarPro: "Probar con mi marca y Word", vProTit: "Vista previa Marca Blanca",
+      probarPro: "Probar con mi marca y Word", vProTit: "Así quedará tu informe",
       vProBody: "Estás viendo cómo queda con tu logo y sin marca BIVEC. Desbloquea para descargar Word (.docx) y PDF limpio.",
       quienFirma: "Quién firma", quienFirmaSub: "Se guarda solo en este navegador para tus próximos informes.",
       prof: "Profesional", profPh: "Psic. Ana López", pais: "País", centro: "Centro, colegio o empresa",
@@ -189,8 +191,8 @@
   function faltan(m, E) { var L0 = []; m.secciones.forEach(function (s, i) { if (!E.oculta["s" + i]) s.b.forEach(function (b, j) { var k = i + "." + j; if (b.t === "texto" && b.pide && !(E.texto[k] != null ? E.texto[k] : b.x || "").trim()) L0.push(k); }); }); return L0; }
   function ficha(m, E) { return m.ficha.map(function (f, i) { var v = E.ficha[i] != null ? E.ficha[i] : f[1]; return [f[0], v]; }); }
   /** Con marca = plan gratuito. Sin marca = logo y nombre de quien firma. */
-  function pie(m, pro, E) { return pro ? (E.centro || E.prof || L(isPt(m)).docConf) : m.pie; }
-  function cabeza(m, pro, E) { return (pro && logoOk(E.logo) ? m.corto : E.centro || (pro ? m.corto : m.cabeza)).toUpperCase(); }
+  function pie(m, pro, E) { return pro ? ((!E.mudo && (E.centro || E.prof)) || L(isPt(m)).docConf) : m.pie; }
+  function cabeza(m, pro, E) { return (pro && logoOk(E.logo) ? m.corto : (!E.mudo && E.centro) || (pro ? m.corto : m.cabeza)).toUpperCase(); }
 
   // ---------- Word (.docx) ----------
   var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -330,6 +332,13 @@
     if (!PAIS[E.pais]) E.pais = defPais;
     return E;
   }
+  /** La firma sale solo si quien la pone lo pidió, o si abre el informe desde su panel de evaluador.
+      Tener la sesión iniciada no basta: quien hace el test para sí mismo no se firma como profesional. */
+  function decideFirma(m, E) {
+    if (m.firma === false) return E;
+    var f = lee(K_PROF).firma, panel = false; try { panel = /[?&]panel=/i.test(global.location.search); } catch (e) {}
+    E.firma = f === 1 || (panel && f !== 0); E.mudo = !E.firma; return E;
+  }
 
   // ---------- frases listas e inteligentes por puntaje: 100 % local, 0 bytes subidos ----------
   var FRASES = [
@@ -461,6 +470,9 @@
     + ".bvi button,.bvi label.bvi-b{font:600 14px/1.2 inherit;font-family:inherit;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #D7E2EE;background:#EEF3F8;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.bvi button.p{background:#142B47;border-color:#142B47;color:#fff}.bvi button.teal{background:#0F766E;border-color:#0F766E;color:#fff}.bvi button.sm{min-height:34px;padding:0 10px;font-size:13px}.bvi button:disabled{opacity:.55;cursor:wait}.bvi :focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
     + ".bvi-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:328px minmax(0,1fr)}.bvi-lado{background:#fff;border-right:1px solid #DAE1EA;overflow-y:auto;padding:16px 18px 28px}.bvi-lado h3{margin:0 0 4px;font-size:15.5px;color:#0F172A}.bvi-lado p{margin:0 0 12px;color:#5C6878;font-size:13.5px;line-height:1.45}.bvi-lado label.c{display:block;font-weight:600;font-size:13.5px;margin:0 0 10px;color:#1E293B}.bvi-lado input[type=text],.bvi-lado select{display:block;width:100%;min-height:40px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:7px 10px;font:15px inherit;font-family:inherit;background:#fff;color:#1B2430}"
     + ".bvi-logo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.bvi-logo img{max-width:118px;max-height:48px;border:1px solid #DAE1EA;border-radius:6px;padding:4px;background:repeating-conic-gradient(#F1F5F9 0% 25%,#fff 0% 50%) 50%/10px 10px}"
+    + ".bvi-logo.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bvi-logo.tres img{grid-column:1/-1;justify-self:start}.bvi .bvi-logo label.bvi-b,.bvi .bvi-logo button{min-height:40px;padding:0 8px;font-size:13.5px;margin:0}"
+    + ".bvi-ml{margin:0 0 14px}.bvi-ml summary{cursor:pointer;font-weight:600;font-size:13.5px;color:#0F766E;min-height:36px;display:flex;align-items:center}.bvi-ml .bvl h4{display:none}"
+    + ".bvi-dat{display:none}.bvi.libre .bvi-dat:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;max-width:860px;margin:0 auto 12px;background:#fff;border:1px solid #DAE1EA;border-radius:10px;padding:10px 13px;font-size:14px}.bvi-dat p{margin:0;color:#46536A}.bvi-dat label.c{flex:1 1 220px;font-weight:600;font-size:13.5px;color:#1E293B}.bvi-dat .bvi-ck{flex:1 1 100%;margin:4px 0}.bvi-dat input[type=text]{display:block;width:100%;min-height:42px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:7px 10px;font:16px inherit;font-family:inherit;background:#fff;color:#1B2430}.bvi-dat .p{flex:1 1 100%}"
     + ".bvi-crop{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:11px;margin:6px 0 14px}.bvi-crop-cv{display:block;width:100%;height:112px;border:1px solid #CBD5E1;border-radius:8px;cursor:grab;touch-action:none;background:repeating-conic-gradient(#E2E8F0 0% 25%,#fff 0% 50%) 50%/12px 12px}.bvi-crop-cv:active{cursor:grabbing}.bvi-crop-row{display:flex;gap:5px;margin:8px 0}.bvi-crop-row button{flex:1;min-height:32px;padding:0 6px;font-size:12px}.bvi-crop-row button.on{background:#142B47;color:#fff;border-color:#142B47}.bvi-crop-rng{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#475569;margin:6px 0}.bvi-crop-rng input{flex:1}"
     + ".bvi-pro{background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:12px 13px;margin:8px 0 14px;font-size:13.5px;color:#134E4A}.bvi-pro b{display:block;margin-bottom:3px;color:#0F766E}.bvi-pro button{width:100%;margin-top:9px}"
     + ".bvi-ai-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 12px;margin:10px 0 14px}.bvi-ai-box b{display:block;font-size:13.5px;color:#0F172A;margin-bottom:3px}.bvi-ai-box p{margin:0 0 8px;font-size:12.5px}.bvi-ai-box button{width:100%;margin-top:6px}"
@@ -492,7 +504,7 @@
     var oldCss = document.getElementById("bviCss");
     if (oldCss) oldCss.textContent = CSS;
     else { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
-    var E = estado(m), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
+    var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
     try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); if (g) E.sal = g.sal || ""; } catch (e) {}
     if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10);
     // Modo activo: "pro" si ya tiene plan o ya subió logo; "free" si inicia limpio sin plan.
@@ -502,7 +514,7 @@
     try { var g2 = JSON.parse(localStorage.getItem(kb) || "null"); if (directo && g2 && Date.now() - g2.t < 2592e6 && !sessionStorage.getItem(kb)) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g2[k] || {}; }); } catch (e) {}
     var crop = null; // { src, img, ratio, zoom, dx, dy, stripBg }
     var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", ui.ariaDlg);
-    var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0 })); } catch (e) {} };
+    var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0, firma: E.eligio ? (E.firma ? 1 : 0) : lee(K_PROF).firma })); } catch (e) {} };
     var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
 
     var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? " · $" + global.BivecPrecios.informe : ""); };
@@ -517,7 +529,7 @@
         el.classList.toggle("libre", !P && modo === "free"); if (!P && modo === "free") el.classList.remove("lado");
         top.innerHTML = '<button type="button" class="x" data-a="cerrar">' + esc(ui.cerrar) + '</button><b>' + esc(m.corto) + '</b>'
           + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.edTab) + '</button></div>')
-          + (P || modo === "pro" ? '<button type="button" class="g bvi-solo" data-a="lado">Logo</button><button type="button" class="g" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
+          + (P || modo === "pro" ? '<button type="button" class="g bvi-solo" data-a="lado">' + esc(m.firma === false ? "Logo" : ui.datBtn) + '</button><button type="button" class="g" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
           + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>');
         return;
       }
@@ -588,14 +600,14 @@
     function lado() {
       var P = pro();
       var faltaN = faltan(m, E).length;
-      return '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
+      var datos = m.firma === false ? "" : '<h3>' + esc(ui.quienFirma) + '</h3><p>' + esc(ui.quienFirmaSub) + '</p>'
+        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + '><span>' + esc(ui.soyPro) + '</span></label><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>';
+      return datos + '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo' + (E.logo ? " tres" : "") + '">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b sm">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
         + cropHtml()
-        + (crop || pt || XI ? "" : '<div id="bviLogos"></div>')
+        + (crop || pt || XI ? "" : '<details class="bvi-ml"' + (E.logo ? "" : " open") + '><summary>' + esc(ui.misLogos) + '</summary><div id="bviLogos"></div></details>')
         + (P ? "" : (modo === "free"
             ? '<div class="bvi-pro"><b>' + esc(ui.vGratisTit) + '</b>' + esc(ui.vGratisBody) + '<button type="button" class="teal sm" data-modo="pro">' + esc(ui.probarPro) + '</button></div>'
             : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + (directo ? precioTxt() : esc(ui.desbloquear)) + '</button></div>'))
-        + '<h3>' + esc(ui.quienFirma) + '</h3><p>' + esc(ui.quienFirmaSub) + '</p><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>'
-        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + "><span>" + esc(ui.incFirma) + "</span></label>"
         + (m.sinQr ? "" : '<label class="bvi-ck"><input type="checkbox" data-qr ' + (E.qr ? "checked" : "") + "><span>" + esc(ui.incQr) + "<br><small>" + esc(ui.incQrSub) + "</small></span></label>")
         + '<div class="bvi-ai-box"><b>' + esc(ui.asistTit) + '</b><p>' + esc(ui.asistSub) + '</p>'
         + (faltaN ? '<button type="button" class="sm p" data-a="autollenar">' + esc(faltaN === 1 ? ui.rellenar1 : ui.rellenarN(faltaN)) + '</button>' : '<button type="button" class="sm" data-a="autollenar">' + esc(ui.sugerirTodo) + '</button>')
@@ -608,6 +620,7 @@
       var wm = esMuestra ? '<div class="bvi-wm" aria-hidden="true"><span>' + esc(ui.wm) + '</span><span>' + esc(ui.wm) + '</span><span>' + esc(ui.wm) + '</span></div>' : "";
       var h = wm + '<div class="bvi-run">' + (vistaPro && E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + "<span>" + esc(cabeza(m, vistaPro, E)) + "</span><span>" + esc(ui.confidencial) + "</span></div><h1>" + esc(m.titulo) + '</h1><p class="sub">' + esc(m.sub) + '</p><div class="bvi-fi">' + ficha(m, E).map(function (f, i) { return "<div><b>" + esc(f[0]) + ':</b><span class="bvi-ed" contenteditable="true" role="textbox" aria-label="' + esc(f[0]) + '" data-f="' + i + '" data-pide="' + esc(ui.completar) + '">' + esc(f[1]) + "</span></div>"; }).join("") + "</div>";
       var firmado = 0; function firmaH() { firmado = 1;
+        if (!E.firma && m.firma !== false && directo) h += '<div class="bvi-firma"><button type="button" data-a="firmar">' + esc(ui.ponFirma) + '</button></div>';
         if (E.firma) h += '<div class="bvi-firma"><b>' + esc(E.prof || ui.nomProf) + "</b>" + esc(regLbl(E.pais, pt)) + ": " + esc(E.registro || ui.porCompletar) + (E.centro ? "<br>" + esc(E.centro) : "") + "<br>" + esc(ui.fechaEmision) + esc(E.emision) + "</div>";
         if (E.qr && resumen(m, E)) h += '<div class="bvi-qr">' + esc(ui.qrBox) + '</div>';
       }
@@ -649,15 +662,28 @@
     var libreB = null, nomLogo = "";
     async function pintaLibre() {
       var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">' + esc(ui.prepPdf) + '</p>';
-      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="' + esc(ui.alejar) + '">−</button><button type="button" data-lupa="1" aria-label="' + esc(ui.ampliar) + '">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
+      var turno = c._t = (c._t || 0) + 1; try { var hecho = await libre(m, E); if (turno !== c._t) return; libreB = hecho; if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); if (el.querySelector(".bvi-lupa")) return; var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="' + esc(ui.alejar) + '">−</button><button type="button" data-lupa="1" aria-label="' + esc(ui.ampliar) + '">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
       catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">' + esc(ui.noVista) + '</p>'; }
     }
+    /** Franja del PDF gratis: dice si lleva firma y deja añadir los datos ahí mismo, sin obligar a nadie. */
+    var datAbierto = false, conPersona = /^(persona|pessoa|person|personne) /i.test((m.ficha[0] || [""])[0]);
+    function pintaDatos() {
+      var c = el.querySelector(".bvi-dat"); if (!c) return; if (!directo || m.firma === false || pro()) { c.innerHTML = ""; c.hidden = true; return; }
+      if (!datAbierto) { c.innerHTML = '<p>' + esc(E.firma && E.prof ? ui.conDat + E.prof : ui.sinDat) + '</p><button type="button" class="sm" data-a="datos">' + esc(E.firma && E.prof ? ui.camDat : ui.ponDat) + '</button>'; return; }
+      var per = ficha(m, E)[0][1]; if (/^(an[oóô]nim[oae]?|anonymous|anonyme)$/i.test(per)) per = "";
+      c.innerHTML = (conPersona ? '<label class="c">' + esc(ui.persona) + '<input type="text" data-per maxlength="80" value="' + esc(per) + '"></label>' : "")
+        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + '><span>' + esc(ui.soyPro) + '</span></label>'
+        + (E.firma ? '<label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(regLbl(E.pais, pt)) + '<input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>' : "")
+        + '<button type="button" class="p" data-a="datosok">' + esc(ui.listoDat) + '</button>';
+    }
+    /** Un dato cambió: el PDF gratis ya hecho no sirve y se vuelve a preparar. */
+    function caduca() { libreB = null; delete el.querySelector(".bvi-pdf").dataset.ok; }
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
     async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v416"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
-    function pintaTodo() { renderTop(); pintaLado(); pintaHoja(); }
+    function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
     function abrirRecorte(dataUrl) {
       var img = new Image();
@@ -669,7 +695,7 @@
       img.src = dataUrl;
     }
 
-    el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div>';
+    el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-dat"></div><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div>';
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
     function paga() { mide("inf_pagar"); if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
@@ -679,11 +705,12 @@
     el.addEventListener("input", function (e) {
       var t = e.target, d = t.dataset;
       if (d.t || d.f != null) { var v = t.innerText.replace(/\u00A0/g, " ").replace(/\n{3,}/g, "\n\n"); if (!v.trim()) t.textContent = ""; if (d.t) E.texto[d.t] = v.trim() ? v : ""; else E.ficha[d.f] = v.trim(); pintaRibbons(); }
-      else if (d.e) { E[d.e] = t.value.trim(); if (d.e === "pais") { var rEl = el.querySelector("#bviReg"); if (rEl) rEl.textContent = regLbl(E.pais, pt); } pintaHoja(); }
+      else if (d.per != null) { E.ficha[0] = t.value.trim() || m.ficha[0][1]; caduca(); }
+      else if (d.e) { E[d.e] = t.value.trim(); caduca(); if (d.e === "prof" && E.prof && !E.firma && !E.eligio) { E.firma = true; E.mudo = false; E.eligio = 1; el.querySelectorAll("[data-firma]").forEach(function (x) { x.checked = true; }); } if (d.e === "pais") { var rEl = el.querySelector("#bviReg"); if (rEl) rEl.textContent = regLbl(E.pais, pt); } if (!directo || pro() || modo === "pro") pintaHoja(); }
       guarda();
     });
     el.addEventListener("change", function (e) {
-      if (e.target.dataset.firma != null) { E.firma = e.target.checked; pintaHoja(); }
+      if (e.target.dataset.firma != null) { E.firma = e.target.checked; E.mudo = !E.firma; E.eligio = 1; guarda(); caduca(); if (directo && !pro() && modo === "free") { pintaDatos(); var fp = el.querySelector(".bvi-dat [data-e=prof]"); if (fp && !fp.value) fp.focus(); } else pintaHoja(); }
       if (e.target.dataset.qr != null) { E.qr = e.target.checked; guarda(); pintaHoja(); }
       if (e.target.dataset.logo != null && e.target.files[0]) {
         var f = e.target.files[0]; nomLogo = String(f.name || "").replace(/\.[^.]+$/, ""); if (f.size > 4e6) return aviso(ui.logoBig, true);
@@ -738,7 +765,10 @@
         return;
       }
       if (a === "guardar") { guarda(); try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); aviso(ui.guard30); } catch (x) { aviso(ui.noGuard, true); } return; }
-      if (a === "libre") { mide("inf_gratis"); b.disabled = true; try { libreB = libreB || await libre(m); await baja(libreB, m.archivo + ".pdf", 1); } catch (x) { aviso(x.message || ui.errGen, true); } b.disabled = false; return; }
+      if (a === "libre") { mide("inf_gratis"); b.disabled = true; try { libreB = libreB || await libre(m, E); await baja(libreB, m.archivo + ".pdf", 1); } catch (x) { aviso(x.message || ui.errGen, true); } b.disabled = false; return; }
+      if (a === "datos") { datAbierto = true; pintaDatos(); var d1 = el.querySelector(".bvi-dat input"); if (d1) d1.focus(); return; }
+      if (a === "datosok") { if (E.firma && !E.prof) { aviso(ui.proAviso, true); var d2 = el.querySelector(".bvi-dat [data-e=prof]"); if (d2) d2.focus(); return; } datAbierto = false; guarda(); pintaDatos(); caduca(); pintaHoja(); return; }
+      if (a === "firmar") { E.firma = true; E.mudo = false; E.eligio = 1; guarda(); caduca(); pintaTodo(); el.classList.add("lado"); var d3 = el.querySelector(".bvi-lado [data-e=prof]"); if (d3) d3.focus(); return; }
       if (a === "cerrar") return cierra();
       if (a === "lado") return el.classList.toggle("lado");
       if (a === "falta") { el.classList.remove("lado"); var f = el.querySelector('[data-t="' + faltan(m, E)[0] + '"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } return; }
@@ -755,7 +785,7 @@
   }
 
   /** El PDF gratis: con marca BIVEC y solo lo que el test ya sabe, sin textos por completar. */
-  async function libre(m) { var E = estado(m); E.logo = ""; E.firma = m.firma !== false && !!E.prof; E.sal = Math.random().toString(36).slice(2, 10); return (await pdfDoc(m, E, false)).output("blob"); }
+  async function libre(m, E0) { var E = decideFirma(m, estado(m)); if (E0) ["prof", "registro", "pais", "centro", "firma", "mudo", "ficha"].forEach(function (k) { E[k] = E0[k]; }); E.logo = ""; E.firma = E.firma && !!E.prof; E.sal = Math.random().toString(36).slice(2, 10); return (await pdfDoc(m, E, false)).output("blob"); }
 
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
@@ -768,7 +798,7 @@
   }
 
   /** Hoja de perfil directa, sin pasar por la edición. Devuelve true si se descargó. */
-  async function pdf(m, o) { o = o || {}; var E = estado(m); E.firma = m.firma !== false && !!E.prof; if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
+  async function pdf(m, o) { o = o || {}; var E = decideFirma(m, estado(m)); E.firma = E.firma && !!E.prof; if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
 
   /** PDF de muestra, con marca de agua, para ver un documento de pago antes de comprarlo. */
   async function muestraPdf(m) { var E = estado(m); E.sinSello = 1; E.firma = false; return (await pdfDoc(m, E, true, null, true)).output("blob"); }

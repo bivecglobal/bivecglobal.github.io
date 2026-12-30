@@ -1222,7 +1222,7 @@ function renderReportView() {
   document.getElementById("tabNormUni").classList.toggle("active", normKey === "uni");
   document.getElementById("repNombre").textContent = label || "Anónimo";
   document.getElementById("repModeBadge").textContent = `${[(res.phq9 !== null ? "PHQ-9" : (res.phq8 !== null ? "PHQ-8" : "")), (res.gad7 !== null ? "GAD-7" : "")].filter(Boolean).join(" y ")}, ${fecha}`;
-  document.getElementById("repMetaLine").textContent = `Evaluador/a: ${evaluator}${clinic ? " · " + clinic : ""}`;
+  document.getElementById("repMetaLine").textContent = STATE.panelCode || STATE.studyCode ? `Evaluador/a: ${evaluator}${clinic ? " · " + clinic : ""}` : "";
 
   const cards = [];
   if (res.phq9 !== null || res.phq8 !== null) {

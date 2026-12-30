@@ -284,7 +284,7 @@ test("BivecTestesPT.scoreTest scores all 5 PT-BR tests accurately (polarity, Ite
 test("shared/bivec-informe.js contains PT-BR UI dictionary, CRP registry, and pt-BR Word XML", () => {
   const inf = fs.readFileSync(path.join(ROOT, "shared/bivec-informe.js"), "utf8");
   assert(inf.includes('BR: "Registro profissional (CRP)"'), "Missing BR CRP registry in bivec-informe.js");
-  assert(inf.includes("PRÉVIA · MARCA BRANCA"), "Missing PT-BR watermark label");
+  assert(inf.includes("wm: \"PRÉVIA\""), "Missing PT-BR watermark label");
   assert(inf.includes("FRASES_PT"), "Missing PT-BR clinical phrase presets");
   assert(inf.includes("pt-BR"), "Missing pt-BR language detection / Word XML lang tag");
 });
