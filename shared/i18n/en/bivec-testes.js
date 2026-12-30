@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v426";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v427";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -103,7 +103,7 @@
         sub: "Rosenberg Self-Esteem Scale — original English version (Rosenberg, 1965)",
         cabeza: "BIVEC Open Lab · Rosenberg Self-Esteem Scale",
         pie: "BIVEC Open Lab · somosbivec.com/en/rosenberg-self-esteem-scale/ · Rosenberg (1965)",
-        archivo: "Rosenberg_Self_Esteem_Report_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        archivo: "Rosenberg_Self_Esteem_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
         pais: "US", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Reason for assessment", b: [{ t: "texto", pide: "who asked for the assessment and what question it should answer" }] },
@@ -131,7 +131,7 @@
         sub: "PHQ-9 (Kroenke et al., 2001) and GAD-7 (Spitzer et al., 2006) · Last 2 weeks",
         cabeza: "BIVEC Open Lab · PHQ-9 and GAD-7",
         pie: "BIVEC Open Lab · somosbivec.com/en/phq-9-gad-7-test/ · Screening, not a diagnosis",
-        archivo: "PHQ9_GAD7_Report_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        archivo: "PHQ9_GAD7_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
         pais: "US", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Reason for assessment", b: [{ t: "texto", pide: "reason for the visit and who asked for the screening" }] },
@@ -164,7 +164,7 @@
         sub: "Copenhagen Burnout Inventory (Kristensen et al., 2005)",
         cabeza: "BIVEC Open Lab · Copenhagen Burnout Inventory",
         pie: "BIVEC Open Lab · somosbivec.com/en/burnout-test-cbi/",
-        archivo: "CBI_Burnout_Report_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        archivo: "CBI_Burnout_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
         pais: "US", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Reason for assessment", b: [{ t: "texto", pide: "who asked for it and what work situation prompted the assessment" }] },
@@ -190,7 +190,7 @@
         sub: "Career interests in Holland's model (O*NET® Mini-IP)",
         cabeza: "BIVEC Open Lab · Holland Career Interests",
         pie: "BIVEC Open Lab · somosbivec.com/en/holland-code-career-test/ · O*NET® Mini-IP",
-        archivo: "Holland_Career_Report_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+        archivo: "Holland_Career_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
         pais: "US", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Reason for guidance", b: [{ t: "texto", pide: "current situation and which study or career decision this should support" }] },
@@ -217,7 +217,7 @@
       sub: "Five factors and 30 facets (IPIP-NEO-120)",
       cabeza: "BIVEC Open Lab · Big Five (IPIP-NEO-120)",
       pie: "BIVEC Open Lab · somosbivec.com/en/big-five-personality-test/ · IPIP public domain",
-      archivo: "Big_Five_Report_" + nombre.replace(/[^a-zA-Z0-9]+/g, "_"),
+      archivo: "Big_Five_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
       pais: "US", sug: sugBF, ficha: fichaBase,
       secciones: [
         { h: "Reason for assessment", b: [{ t: "texto", pide: "who asked for the assessment and what question it should answer" }] },

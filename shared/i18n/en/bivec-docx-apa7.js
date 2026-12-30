@@ -824,7 +824,12 @@
     var bar = document.createElement("div");
     bar.id = "bvcPostDocxTip";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;max-width:min(740px,calc(100vw - 24px));font:500 0.81rem/1.42 Inter,-apple-system,sans-serif;";
+    var sube = 18;
+    document.querySelectorAll("nav").forEach(function (nv) { // en celular va encima del menú de abajo, sin taparlo
+      var c = getComputedStyle(nv), q = nv.getBoundingClientRect();
+      if (c.position === "fixed" && c.display !== "none" && q.height > 0 && q.height < 120 && q.bottom >= innerHeight - 2) sube = Math.max(sube, Math.round(innerHeight - q.top) + 10);
+    });
+    bar.style.cssText = "position:fixed;left:50%;bottom:" + sube + "px;width:max-content;box-sizing:border-box;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 3rem 0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;max-width:min(740px,calc(100vw - 24px));font:500 0.81rem/1.42 Inter,-apple-system,sans-serif;";
     bar.innerHTML =
       '<div style="flex:1 1 240px;">✓ <strong>Word file (.docx) downloaded.</strong> Share it with your advisor or team, or go on to the next step:</div>' +
       '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
@@ -832,7 +837,7 @@
         '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copy link</button>' +
         '<a href="' + next.href + '" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">' + next.label + '</a>' +
         studioBridge +
-        '<button type="button" data-bvc-close="1" aria-label="Close notice" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
+        '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="position:absolute;top:0;right:0;width:44px;height:44px;background:none;border:none;color:#CBD5E1;font-size:1.3rem;line-height:1;cursor:pointer;padding:0;">×</button>' +
       '</div>';
     var copyBtn = bar.querySelector('[data-bvc-share-copy="1"]');
     if (copyBtn) {
