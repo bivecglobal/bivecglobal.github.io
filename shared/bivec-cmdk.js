@@ -406,7 +406,7 @@
         kw: "studio hub inicio todos modulos redes psicometria" },
       { id: "hub-tools", group: "page",
         url: lang === "pt" ? "/pt/ferramentas/" : lang === "en" ? "/en/tools/" : lang === "fr" ? "/fr/outils/" : "/herramientas/",
-        title: lang === "pt" ? "Calculadoras APA 7 (10 em Português)" : lang === "en" ? "APA 7 Calculators Catalog (8 Tools)" : lang === "fr" ? "Catalogue des Calculatrices APA 7 (8 Outils)" : "Catálogo completo: 27 Calculadoras APA 7 gratis",
+        title: lang === "pt" ? "Calculadoras APA 7 (10 em Português)" : lang === "en" ? "APA 7 Calculators Catalog (8 Tools)" : lang === "fr" ? "Catalogue des Calculatrices APA 7 (8 Outils)" : "Catálogo completo: 24 Calculadoras APA 7 gratis",
         sub: lang === "pt" ? "Alfa, Aiken, Shapiro-Wilk, Amostra, t, U, χ², RCI e Word" : lang === "en" ? "Alpha, Aiken V, Shapiro-Wilk, Sample Size, t, U, χ², RCI" : lang === "fr" ? "Alpha, Aiken, Shapiro-Wilk, Taille, t, U, Khi², RCI" : "Fiabilidad, validez, pruebas de hipótesis y plantillas Word",
         kw: "calculadoras calculatrices calculators herramientas catalogo lista todas" },
       { id: "hub-pt", group: "page", url: "/pt/", title: "BIVEC Open Lab Brasil (Portal PT-BR)", sub: "Testes psicológicos, calculadoras APA 7 e Studio", kw: "brasil portugues pt br inicio home portal" },
