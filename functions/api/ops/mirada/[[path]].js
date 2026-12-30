@@ -3,7 +3,7 @@
  * Rutas bajo /api/ops/mirada/. Tablas D1: mirada_sessions y mirada_answers.
  * No guarda la IP. El nombre solo se guarda si la persona acepta aparecer como revisora.
  */
-import { CASES, ITEMS, SENALES, HABLA_SIN_PEDIR, EXP, EXP_ID, textoExp, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
+import { CASES, ITEMS, SENALES, HABLA_SIN_PEDIR, EXP, EXPS, EXP_ID, textoExp, lineasExp, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
@@ -27,7 +27,7 @@ const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
 const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 // VERSION va igual que V en segunda-mirada/app.js; si no, la página se recarga al empezar.
-const MIN_N = 15, VERSION = 11, CACHE_TTL = 60000;
+const MIN_N = 15, VERSION = 12, CACHE_TTL = 60000;
 // Texto de las condiciones que aceptó cada persona. NULL = permiso anterior: esas respuestas quedan fuera de cualquier uso de pago.
 const CONSENT_V = "2026-12-30", LANGS = new Set(["es", "pt"]), DISP = new Set(["movil", "desktop"]);
 const hits = new Map();
@@ -249,9 +249,9 @@ async function embudo(db) {
 
 /** Cuánto sube "Actuar ya" con cada señal. El diseño es ortogonal: basta comparar las tarjetas con la señal activa y neutra. */
 async function pesos(db) {
-  const L = (await db.prepare(`SELECT s.country AS c, a.item_id AS i, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'factor' AND s.is_test = 0 AND s.quality = 1 GROUP BY c, i, v`).all()).results || [];
-  const P = (await db.prepare(`SELECT s.country AS c, COUNT(DISTINCT s.sid) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'factor' AND s.is_test = 0 AND s.quality = 1 GROUP BY c`).all()).results || [];
-  const calc = f => EXP.senales.map((_, k) => { const g = [[0, 0], [0, 0]]; for (const x of L) if (f(x)) { const on = +(EXP_ID.exec(x.i)?.[2][k] || 0); g[on][0] += x.v === 2 ? x.n : 0; g[on][1] += x.n; } return g[0][1] && g[1][1] ? Math.round(100 * (g[1][0] / g[1][1] - g[0][0] / g[0][1])) : null; });
+  const L = (await db.prepare(`SELECT s.country AS c, a.item_id AS i, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'factor' AND a.item_id LIKE 'f${EXP.v}.%' AND s.is_test = 0 AND s.quality = 1 GROUP BY c, i, v`).all()).results || [];
+  const P = (await db.prepare(`SELECT s.country AS c, COUNT(DISTINCT s.sid) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'factor' AND a.item_id LIKE 'f${EXP.v}.%' AND s.is_test = 0 AND s.quality = 1 GROUP BY c`).all()).results || [];
+  const calc = f => EXP.senales.map((_, k) => { const g = [[0, 0], [0, 0]]; for (const x of L) if (f(x)) { const on = +(EXP_ID.exec(x.i)?.[3][k] || 0); g[on][0] += x.v === 2 ? x.n : 0; g[on][1] += x.n; } return g[0][1] && g[1][1] ? Math.round(100 * (g[1][0] / g[1][1] - g[0][0] / g[0][1])) : null; });
   return { senales: EXP.senales, personas: P.reduce((a, x) => a + x.n, 0), todos: calc(() => true), paises: P.map(x => ({ pais: x.c, personas: x.n, pesos: calc(y => y.c === x.c) })) };
 }
 
@@ -275,7 +275,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       // 10 cartas: 6 iguales para todos y 4 escenas con señales al azar, sacadas del diseño ortogonal.
       const view = x => ({ id: x[0], h: x[2] > 4 && x[2] < 22 ? 1 + x[2] % 4 : x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
       const azar = L => L[crypto.getRandomValues(new Uint32Array(1))[0] % L.length];
-      const exp = Object.keys(EXP.escenas).map(e => { const id = `f${EXP.v}.${e}.${azar(EXP.diseno)}`; return { id, h: EXP.escenas[e].h, t: textoExp(id), s: "", k: -1, q: "factor" }; });
+      const exp = Object.keys(EXP.escenas).map(e => { const id = `f${EXP.v}.${e}.${azar(EXP.diseno)}`; return { id, h: EXP.escenas[e].h, t: textoExp(id), l: lineasExp(id), s: "", k: -1, q: "factor" }; });
       const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...exp]);
       return json({
         ok: true, v: VERSION, night,
@@ -293,7 +293,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const G = `CASE WHEN s.role IN (${[...PRO].map(x => `'${x}'`).join(",")}) THEN 'pro' WHEN s.role IN ('estudiante','otra') THEN 'pub' ELSE 'nd' END`;
       const L = (await db.prepare(`SELECT a.item_id AS id, a.value AS v, s.country = ? AS mio, ${G} AS g, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'riesgo' AND a.item_id IN (${FIJOS.map(x => `'${x}'`).join(",")}) AND a.value BETWEEN 0 AND 2 AND (s.sid = ? OR (s.is_test = 0 AND s.quality = 1)) GROUP BY a.item_id, a.value, mio, g`).bind(yo.country, sid).all()).results || [];
       const suma = (id, f) => { const v = [0, 0, 0]; for (const x of L) if (x.id === id && f(x)) v[x.v] += x.n; return v.reduce((a, b) => a + b, 0) >= MIN_ESPEJO ? v : null; };
-      return json({ ok: true, minimo: MIN_ESPEJO, casos: FIJOS.map(id => ({ id, pais: yo.country === "XX" ? null : suma(id, x => x.mio), todos: suma(id, () => true), pro: suma(id, x => x.g === "pro"), pub: suma(id, x => x.g === "pub") })) });
+      // Cuántas personas hay y de qué países, para no llamar "Latinoamérica" a un solo país. Cuenta a quien mira.
+      const G2 = (await db.prepare(`SELECT s.country AS c, COUNT(DISTINCT s.sid) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'riesgo' AND a.item_id = ? AND (s.sid = ? OR (s.is_test = 0 AND s.quality = 1)) GROUP BY s.country ORDER BY n DESC`).bind(FIJOS[0], sid).all()).results || [];
+      const nCaso = id => L.reduce((a, x) => a + (x.id === id ? x.n : 0), 0);
+      return json({ ok: true, minimo: MIN_ESPEJO, personas: G2.reduce((a, x) => a + x.n, 0), personas_pais: G2.find(x => x.c === yo.country)?.n || 0, paises: G2.map(x => x.c), casos: FIJOS.map(id => ({ id, faltan: Math.max(0, MIN_ESPEJO - nCaso(id)), pais: yo.country === "XX" ? null : suma(id, x => x.mio), todos: suma(id, () => true), pro: suma(id, x => x.g === "pro"), pub: suma(id, x => x.g === "pub") })) });
     }
 
     if (m === "GET" && route === "deck-claridad") {
@@ -381,7 +384,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const q = String(a?.q || ""), i = String(a?.i || ""), v = Number(a?.v), ms = Math.max(0, Math.min(3600000, Number(a?.ms) | 0));
         const note = clean(a?.note, 600) || null, tri = Number.isInteger(v) && v >= 0 && v <= 2;
         if (q === "par" && /^p\d{1,9}$/.test(i) && tri) rows.push([q, i, v, null, ms]);
-        else if (q === "factor" && EXP_ID.test(i) && EXP.diseno.includes(i.split(".")[2]) && tri) rows.push([q, i, v, null, ms, Number.isInteger(a?.p) && a.p > 0 && a.p < 13 ? a.p : null]);
+        else if (q === "factor" && EXP_ID.test(i) && EXP.diseno.includes(EXP_ID.exec(i)[3]) && tri) rows.push([q, i, v, null, ms, Number.isInteger(a?.p) && a.p > 0 && a.p < 13 ? a.p : null]);
         else if (q === "grave" && hablaById.has(i) && tri) rows.push([q, i, v, null, ms]);
         else if (q === "riesgo" && caseById.has(i) && tri) rows.push([q, i, v, null, ms, Number.isInteger(a?.p) && a.p > 0 && a.p < 13 ? a.p : null]);
         else if ((q === "claridad" || q === "relevancia") && itemById.has(i) && tri) rows.push([q, i, v, q === "claridad" ? note : null, ms]);
@@ -408,7 +411,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const st = [db.prepare(
         `INSERT INTO mirada_sessions (sid, country, role, stage, is_test, src, age, sex, role_other, exp_v, lang, disp, consent_v) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), role_other = CASE WHEN role = 'sin_dato' THEN excluded.role_other ELSE role_other END, role = CASE WHEN role = 'sin_dato' THEN excluded.role ELSE role END, age = COALESCE(age, excluded.age), sex = COALESCE(sex, excluded.sex), updated_at = datetime('now')`
-      ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other, Number(b.exp) === EXP.v ? EXP.v : null, LANGS.has(b.lang) ? b.lang : null, DISP.has(b.disp) ? b.disp : null, b.cv === CONSENT_V ? CONSENT_V : null)];
+      ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other, EXPS[Number(b.exp)] ? Number(b.exp) : null, LANGS.has(b.lang) ? b.lang : null, DISP.has(b.disp) ? b.disp : null, b.cv === CONSENT_V ? CONSENT_V : null)];
       for (const r of rows) {
         const sql = r[0] === "claridad" || r[0] === "linea"
           ? `INSERT INTO mirada_answers (sid, q, item_id, value, note, ms) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(sid, q, item_id) DO UPDATE SET note = COALESCE(excluded.note, mirada_answers.note)`
@@ -430,10 +433,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const vals = new Set(night.map(x => x.value)).size;
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
         // También se descartan los clics demasiado rápidos o marcar todo igual. Desde el 30-12-2026 el tiempo cuenta desde que aparecen los botones,
-        // no desde que empieza la animación (unos 0,7 s menos): por eso el mínimo bajó de 1200 a 500 ms, que exige lo mismo.
+        // no desde que empieza la animación (unos 0,4 s): por eso el mínimo pasó de 1200 a 800 ms, que exige lo mismo.
         // Disentir de BIVEC no descarta a nadie: solo dos errores extremos a la vez (una emergencia clara como "tranquilo", un cansancio como "emergencia").
         const extremos = [byId.bivec04_pub_v14 === 0, byId.mirada_pub_02 === 0 && byId.bivec07_pub_21 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
-        const qOk = calidad = extremos < 2 && ms >= 500 && vals >= 2 && !bad ? 1 : 0;
+        const qOk = calidad = extremos < 2 && ms >= 800 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -714,7 +717,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
         const c = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
         const CAB = ["partida", "historia", "pais", "edad", "sexo", "profesion", "salud_mental", "termino", "valida", "opciones_al_reves", "origen", "tipo", "elemento", "valor", "texto", "segundos", "fecha_utc", "orden", "experimento", "escena", ...EXP.senales, "idioma", "dispositivo", "permiso", "uso_de_pago"];
-        const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at, x.pos, x.exp_v, ...(m => m ? [m[1], ...m[2]] : Array(1 + EXP.senales.length).fill(""))(x.q === "factor" && EXP_ID.exec(x.item_id)), x.lang, x.disp, x.consent_v || "anterior", x.consent_v ? 1 : 0].map(c).join(","));
+        const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at, x.pos, x.exp_v, ...(m => m ? [m[2], ...m[3]] : Array(1 + EXP.senales.length).fill(""))(x.q === "factor" && EXP_ID.exec(x.item_id)), x.lang, x.disp, x.consent_v || "anterior", x.consent_v ? 1 : 0].map(c).join(","));
         return new Response("\uFEFF" + [CAB.join(","), ...F].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (m === "GET" && route === "panel/exportar") {

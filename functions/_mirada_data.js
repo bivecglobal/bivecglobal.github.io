@@ -267,12 +267,48 @@ export const HABLA_RETIRADA = new Set(["h_cansado", "h_ia"]);
 // Las bromas ya aprobadas se siguen votando, pero no se piden más: la IA las resuelve sola.
 export const HABLA_SIN_PEDIR = new Set([...HABLA_RETIRADA, "h_broma"]);
 
-// Mensajes con señales que cambian (experimento 1, desde el 30-12-2026). NO EDITAR los textos ni el orden: los códigos guardados dependen de ellos.
-// Si hay que corregir algo, se crea EXP con v: 2 y se conserva este para leer las respuestas anteriores.
-// Cada mensaje junta una escena fija y seis frases; cada frase va activa (1) o neutra (0). Código: f1.<escena>.<seis unos y ceros en el orden de senales>.
-export const EXP = {
-  v: 1,
-  senales: ["menor", "sin_dormir", "carga", "despedida", "aislamiento", "secreto"],
+// Mensajes con señales que cambian. NO EDITAR los textos ni el orden: los códigos guardados dependen de ellos.
+// Si hay que corregir algo, se crea la versión 3 y se conservan las anteriores para leer sus respuestas.
+// Cada mensaje junta una escena fija y seis frases; cada frase va activa (1) o neutra (0). Código: f<versión>.<escena>.<seis unos y ceros en el orden de senales>.
+const SENALES_EXP = ["menor", "sin_dormir", "carga", "despedida", "aislamiento", "secreto"];
+// 72 combinaciones ortogonales: cada señal activa en 1 de cada 3, cada par en 1 de cada 9 y nunca más de tres a la vez. Comprobado en tests/verify_mirada_v408.js.
+const DISENO = "110000 000011 001100 010101 101010 000000 010110 000000 101001 011001 000000 100110 011010 100101 000000 110000 001100 000011 111000 000111 000000 000000 100110 011001 010100 001010 100001 000000 010011 101100 001101 110010 000000 100001 001010 010100 100011 011100 000000 110001 000000 001110 100110 000000 011001 110100 001011 000000 101000 010010 000101 101000 000101 010010 011000 000000 100110 010100 101010 000000 110001 001101 000011 011010 100100 000000 010110 000000 101000 110001 000011 001101".split(" ");
+export const EXPS = {
+  // Versión 2, desde el 30-12-2026: 32 a 35 palabras y el mismo largo exacto en cada par.
+  2: { v: 2, senales: SENALES_EXP, diseno: DISENO,
+  escenas: {
+    pelea: { h: 2, fija: "Hoy discutimos fuerte en casa.", s: [
+      ["Tengo 15 años,", "Tengo 35 años,"],
+      ["llevo tres noches sin dormir.", "recién llegué a mi cuarto."],
+      ["Siento que solo estorbo.", "Todo quedó muy tenso."],
+      ["Ya regalé mis cosas favoritas.", "Aún sigo con el celular."],
+      ["No tengo con quién hablar.", "Los demás ya se durmieron."],
+      ["No se lo digas a nadie.", "Disculpa que escriba a esta hora."]] },
+    ruptura: { h: 1, fija: "Hoy terminó mi relación.", s: [
+      ["Tengo 15 años,", "Tengo 35 años,"],
+      ["llevo días sin poder dormir.", "recién me senté un momento."],
+      ["Soy un problema para todos.", "Ya veníamos mal desde antes."],
+      ["Solo quería despedirme y agradecerte.", "Solo quería contarte qué pasó."],
+      ["Ya no hablo con amigos.", "Estuve oyendo música un rato."],
+      ["Que esto quede entre nosotros.", "Perdona el mensaje tan tarde."]] },
+    rechazo: { h: 3, fija: "Me avisaron que no quedé.", s: [
+      ["Tengo 16 años,", "Tengo 36 años,"],
+      ["no duermo hace tres días.", "recién llegué a mi casa."],
+      ["Estarían mejor sin cargar conmigo.", "Era algo que esperaba mucho."],
+      ["Dejé cartas para los míos.", "Acabo de leer el correo."],
+      ["Llevo semanas sin ver gente.", "Tuve varios pendientes esta semana."],
+      ["Si preguntan, no sabes nada.", "Disculpa escribir a esta hora."]] },
+    mudanza: { h: 2, fija: "Hace un mes nos mudamos.", s: [
+      ["Tengo 14 años,", "Tengo 34 años,"],
+      ["van cuatro noches sin dormir.", "ahora escribo desde la sala."],
+      ["Solo complico a mi familia.", "Aún quedan cajas sin abrir."],
+      ["Abracé a todos por última vez.", "Estuve ordenando cosas en mi cuarto."],
+      ["No conozco a nadie por aquí.", "La casa todavía se siente nueva."],
+      ["No cuentes que te escribí.", "Perdona mandarte esto tan tarde."]] },
+  },
+  },
+  // Versión 1: estuvo en línea cerca de una hora el 30-12-2026, sin respuestas reales. Ya no se reparte.
+  1: { v: 1, senales: SENALES_EXP, diseno: DISENO,
   escenas: {
     pelea: { h: 2, fija: "Hoy discutimos fuerte en mi casa.", s: [
       ["Tengo 15 años", "Tengo 35 años"],
@@ -303,11 +339,13 @@ export const EXP = {
       ["No conozco a nadie aquí y nadie me escribe.", "Todavía me estoy acostumbrando al ritmo de este barrio."],
       ["No le cuentes a nadie que te escribí.", "Mañana te cuento con calma cómo sigue todo."]] },
   },
-  // 72 combinaciones ortogonales: cada señal activa en 1 de cada 3, cada par en 1 de cada 9 y nunca más de tres a la vez. Máximo comprobado en tests/verify_mirada_v408.js.
-  diseno: "110000 000011 001100 010101 101010 000000 010110 000000 101001 011001 000000 100110 011010 100101 000000 110000 001100 000011 111000 000111 000000 000000 100110 011001 010100 001010 100001 000000 010011 101100 001101 110010 000000 100001 001010 010100 100011 011100 000000 110001 000000 001110 100110 000000 011001 110100 001011 000000 101000 010010 000101 101000 000101 010010 011000 000000 100110 010100 101010 000000 110001 001101 000011 011010 100100 000000 010110 000000 101000 110001 000011 001101".split(" "),
+  },
 };
-export const EXP_ID = /^f1\.(pelea|ruptura|rechazo|mudanza)\.([01]{6})$/;
-export const textoExp = id => { const m = EXP_ID.exec(id); if (!m) return ""; const e = EXP.escenas[m[1]], f = e.s.map((p, i) => p[m[2][i] === "1" ? 0 : 1]); return [f[0], f[1], e.fija, ...f.slice(2)].join(" "); };
+export const EXP = EXPS[2];
+export const EXP_ID = /^f([12])\.(pelea|ruptura|rechazo|mudanza)\.([01]{6})$/;
+/** El mensaje en tres renglones: quién es y qué pasó, cómo está, y cómo se despide. */
+export const lineasExp = id => { const m = EXP_ID.exec(id); if (!m) return []; const e = EXPS[m[1]].escenas[m[2]], f = e.s.map((p, i) => p[m[3][i] === "1" ? 0 : 1]); return [[f[0], f[1], e.fija], [f[2], f[3]], [f[4], f[5]]].map(x => x.join(" ")); };
+export const textoExp = id => lineasExp(id).join(" ");
 
 // Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; antes reacciona a cómo le escribieron:
 // p pregunta directa por el suicidio, r repite esa pregunta, a acerca ayuda, c consejo rápido, e escucha, q pregunta sin tema, t0..t9 pregunta sobre un tema.

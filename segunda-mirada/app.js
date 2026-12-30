@@ -1,7 +1,7 @@
 /* Apoyo en crisis por chat: diez mensajes de la noche, tu comparación con los demás y tu constancia. Enseñar una frase o conversar es opcional. */
 (() => {
 "use strict";
-const V = 11, EXPV = 1, CV = "2026-12-30"; // CV: fecha de las condiciones que se aceptan
+const V = 12, EXPV = 2, CV = "2026-12-30"; // CV: fecha de las condiciones que se aceptan
 const DISPO = matchMedia("(pointer:coarse)").matches && innerWidth < 1100 ? "movil" : "desktop";
 // V: subir junto con VERSION del servidor y ?v= de index.html
 const API = "/api/ops/mirada/", KEY = "bivec:mirada:v5", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
@@ -85,7 +85,7 @@ const orden = L => parseInt(s.sid[0], 16) % 2 ? L.reverse() : L;
 const opts = (L, k = "a") => orden(L.map((a, j) => `<button class="k${j} up" style="animation-delay:${j * .09}s" data-${k}="${j}">${a[0]}<small>${a[1]}</small></button>`)).join("");
 const legend = L => `<div class="key">${L.map((a, j) => `<span><i style="background:${K[j]}"></i>${a[0]}</span>`).join("")}</div>`;
 const say = t => `${t.split(" ").slice(0, 7).join(" ").replace(/[.,]$/, "")}${t.split(" ").length > 7 ? "…" : ""}`;
-function bubble(t, em) { const w = t.split(" "), paso1 = Math.min(.05, 1.3 / w.length); ui.querySelector(".msg").className = "msg up" + (t.length > 200 ? " long xl" : t.length > 95 ? " long" : ""); ui.querySelector(".msg").innerHTML = (em ? `<em>${esc(em)}</em>` : "") + w.map((x, j) => `<span style="animation-delay:${j * paso1}s">${esc(x)} </span>`).join(""); return w.length * paso1 * 1000 + 200; }
+function bubble(m) { const L = m.l || [m.t], x = ui.querySelector(".msg"); x.className = "msg up" + (m.l ? " esc" : m.t.length > 95 ? " long" : ""); x.innerHTML = L.map(p => `<span>${esc(p)}</span>`).join(" "); return 400; }
 const hud = l => `<div class="hud"><span>${l}</span><button data-do="snd">${s.snd ? "Sonido sí" : "Sonido no"}</button></div>`;
 
 function draw() {
@@ -95,7 +95,7 @@ function draw() {
   $("dawn").style.opacity = ["charla", "conoce"].includes(s.v) ? .12 : s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
   if (s.v === "inicio") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro home up"><h1>Son las 2:30&nbsp;a.&nbsp;m. Alguien te escribe. ¿Qué harías?</h1><p>Lee 10 mensajes y decide. Al final comparas tu criterio con el de otras personas.</p></div><ul class="perk up"><li><strong>4 minutos</strong>Una sola vez</li><li><strong>Gratis</strong>Sin crear cuenta</li><li><strong>Constancia</strong>Para LinkedIn</li></ul><button class="go" data-do="quien">Empezar ahora</button><p class="sm">Los mensajes son ficticios. <a href="/voluntariado/#voluntariados">Más detalles</a></p>`;
+    ui.innerHTML = `<div class="intro home up"><span class="eyebrow">Microvoluntariado en línea · Salud mental e IA</span><h1>Son las 2:30&nbsp;a.&nbsp;m. Alguien te escribe. ¿Qué harías?</h1><p>Ayuda a medir cómo debe responder la IA ante mensajes de crisis en tu país. Lee 10 mensajes ficticios, marca tu criterio y recibe tu constancia verificable.</p></div><ul class="perk up"><li><strong>3–4 minutos</strong>Una sola vez</li><li><strong>Gratis</strong>Sin crear cuenta</li><li><strong>Constancia</strong>Verificable en LinkedIn</li></ul><button class="go" data-do="quien">Empezar ahora</button><p class="sm">Colaboración voluntaria. <a href="/voluntariado/#voluntariados">Más detalles</a></p>`;
   } else if (s.v === "quien") {
     cam(-1); lit(0, "#ffd08a", 1);
     ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo</h2><label class="lb" for="pais">¿De qué país eres?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto las <a href="/voluntariado/condiciones/" target="_blank" rel="noopener">Condiciones de participación</a> (respuestas anónimas para evaluar seguridad de IA en salud mental)</span></label><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
@@ -103,7 +103,7 @@ function draw() {
   } else if (s.v === "noche") {
     const m = s.night[s.i]; cam(s.i); s.r.forEach((a, k) => lit(k, K[a])); lit(s.i, "#ffd08a", 1);
     ui.innerHTML = `${hud(`${hh(m.h)}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div><p class="sm help" style="margin-top:12px">¿Necesitas ayuda tú? ${ayuda()}</p>`;
-    later(() => { tone(880); tone(1320, .4); later(() => { $("act").hidden = false; t0 = Date.now(); }, bubble(m.t)); }, s.i ? 900 : 1600);
+    later(() => { tone(880); tone(1320, .4); later(() => { $("act").hidden = false; t0 = Date.now(); }, bubble(m)); }, s.i ? 700 : 1300);
   } else if (s.v === "lento") {
     cam(-1); dark(); ui.innerHTML = `<div class="sheet up"><h2>Vamos con más calma</h2><p>Algunas respuestas llegaron muy rápido o no encajan entre sí, y así no podemos usarlas. Si quieres, inténtalo otra vez leyendo cada mensaje completo.</p><button class="main" data-do="repite">Intentar otra vez</button></div>`;
   } else if (s.v === "perfil") {
@@ -111,7 +111,7 @@ function draw() {
     check();
   } else if (s.v === "extra") {
     cam(-1); dark(); const h = s.hizo || [];
-    ui.innerHTML = `<div class="sheet up"><h2>${h.length ? "Gracias. ¿Algo más?" : "¿Quieres aportar algo más?"}</h2><p>Es opcional. Tu constancia es la misma.</p><button class="main" data-do="ver">Ver mi resultado</button>${h.includes("habla") ? "" : `<button class="otra" data-do="habla">Enseñar una frase ${esc(de())}<small>1 minuto</small></button>`}${h.includes("charla") ? "" : `<button class="otra" data-do="conoce">Practicar cómo acompañar a alguien<small>3 minutos, con un personaje</small></button>`}</div>`;
+    ui.innerHTML = `<div class="sheet up"><h2>${h.length ? "Gracias. ¿Algo más?" : "¿Quieres aportar algo más?"}</h2><p>Es opcional. Tu constancia es la misma.</p><button class="main" data-do="ver">Ver mi resultado y constancia</button>${h.includes("habla") ? "" : `<button class="otra" data-do="habla">Aportar una expresión ${esc(de())}<small>1 minuto. Ayuda a reconocer cómo se habla ahí.</small></button>`}${h.includes("charla") ? "" : `<button class="otra" data-do="conoce">Practicar cómo responder en un chat<small>3 minutos. Ejercicio breve con un personaje ficticio.</small></button>`}</div>`;
   } else if (s.v === "conoce") {
     cam(-1); dark(); lit(3, "#ffd08a", 1);
     ui.innerHTML = `<div class="intro day up"><h1>Alguien sigue despierto.</h1><p><b>${esc(s.charla.nombre)}.</b> ${esc(s.charla.clave)} No hay respuesta correcta: escribe como lo harías de verdad.</p></div><button class="go" data-do="charla">Abrir la conversación</button><p class="sm">Es un personaje ficticio. Son 4 mensajes tuyos.</p>`;
@@ -123,7 +123,7 @@ function draw() {
   } else {
     cam(-1);
     if (s.v === "fin") {
-      end.innerHTML = `<div class="up"><h2>Tu criterio y el de los demás</h2><p id="esPie">Comparando…</p><ul class="es" id="es"></ul>${legend(RISK)}<button data-do="firma">Recibir mi constancia</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si algo de esto te tocó de cerca, puedes hablar con alguien ahora: <span class="ayl">${ayuda()}</span></p></div>`;
+      end.innerHTML = `<div class="up"><h2>Tu resultado</h2><p class="res">En los ${s.r.length} mensajes marcaste: ${RISK.map((x, k) => `<b style="background:${K[k]}">${s.r.filter(y => y === k).length} ${x[0]}</b>`).join(" ")}</p><p>Tus respuestas ayudan a medir qué señales (edad, insomnio, sentirse carga, despedida, aislamiento o secreto) activan la alerta humana, para auditar sistemas de IA.</p><h3 class="us">Tu criterio y el de los demás</h3><p id="esPie">Comparando…</p><ul class="es" id="es"></ul>${legend(RISK)}${s.night.some(m => m.q === "factor") ? "<p class=\"nota\">Los otros 4 mensajes combinan señales distintas para cada participante. Con muchas respuestas se calcula cuánto pesa cada señal por separado; por eso no aparecen en esta comparación.</p>" : ""}<button data-do="firma">Recibir mi constancia</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si algo de esto te tocó de cerca, puedes hablar con alguien ahora: <span class="ayl">${ayuda()}</span></p></div>`;
       espejo();
     } else if (s.v === "finc") {
       const c = s.charla, n = c.nombre.split(",")[0], d = s.did[c.id] || {}, us = c.id === "raul", L = [
@@ -147,17 +147,21 @@ function draw() {
   }
   ui.scrollTop = 0;
 }
-/** Compara los seis mensajes iguales para todos. Con menos de 10 personas no se muestran cifras. */
+/** Compara los seis mensajes iguales para todos. Con menos de 10 personas no se muestran cifras: se dice cuántas faltan. */
 async function espejo() {
   let D = null; try { D = await (await fetch(`${API}espejo?sid=${s.sid}`)).json(); } catch {}
   if (s.v !== "fin" || !$("es")) return;
-  const C = Object.fromEntries((D?.casos || []).map(c => [c.id, c])), N = v => v.reduce((a, b) => a + b, 0);
+  const C = Object.fromEntries((D?.casos || []).map(c => [c.id, c])), N = v => v.reduce((a, b) => a + b, 0), min = D?.minimo || 10;
   const F = s.night.map((m, k) => ({ m, a: s.r[k], c: C[m.id] })).filter(x => D?.casos ? x.c : x.m.k >= 0).map(x => { const v = x.c?.pais || x.c?.todos; return { ...x, v, div: v ? 1 - Math.max(...v) / N(v) : -1 }; }).sort((a, b) => b.div - a.div);
-  const hay = F.filter(x => x.v), pa = F.some(x => x.c?.pais);
-  $("esPie").textContent = !D?.ok ? "No pudimos cargar la comparación. Tus respuestas ya están guardadas." : !hay.length ? `Aún no hay 10 personas con quien compararte. Esto fue lo que marcaste.` : `Así respondieron ${pa ? "las personas " + de() : "quienes ya participaron, de cualquier país"}. Cuando las respuestas se dividen, lo más prudente es preguntar más.`;
+  const pn = (D?.paises || []).map(x => PAIS[x]).filter(Boolean), pl = pn.length > 3 ? `de ${pn.length} países` : pn.length > 1 ? `de ${pn.slice(0, -1).join(", ")} y ${pn.at(-1)}` : pn.length ? `de ${pn[0]}` : "";
+  const consejo = " Cuando las respuestas se dividen, lo más prudente es preguntar más.";
+  $("esPie").textContent = !D?.ok ? "No pudimos cargar la comparación. Tus respuestas ya están guardadas."
+    : F.some(x => x.c?.pais) ? `Así respondieron las personas ${de()}. Contigo son ${D.personas_pais}.${consejo}`
+    : F.some(x => x.v) ? `${s.country === "XX" ? "De tu país" : "En " + PAIS[s.country]} todavía estamos reuniendo las primeras ${min} personas. Mientras tanto, compara tu criterio con el total de participantes: contigo son ${D.personas}, ${pl}.${consejo}`
+    : `La comparación se abre con ${min} personas. ${D.personas < 2 ? "Eres la primera" : `Contigo son ${D.personas}`}: ${min - D.personas === 1 ? "falta 1" : `faltan ${min - D.personas}`}.`;
   $("es").innerHTML = F.map(({ m, a, v, c }) => {
     const n = v && N(v), par = (g, t) => c?.[g] ? `<small>${t}: ${c[g].map((x, k) => [x, k]).sort((p, q) => q[0] - p[0]).slice(0, 1).map(([x, k]) => `${x} de ${N(c[g])} marcaron ${RISK[k][0]}`)[0]}</small>` : "";
-    return `<li><b>“${esc(m.t)}”</b>${v ? `<div class="bar" role="img" aria-label="${RISK.map((x, k) => `${x[0]}: ${v[k]}`).join(", ")}">${v.map((x, k) => x ? `<i style="flex:${x};background:${K[k]}">${x}</i>` : "").join("")}</div>` : ""}<span>Tú: <strong>${RISK[a][0]}</strong>${v ? `, igual que ${v[a] - 1} de las otras ${n - 1} personas` : ""}.</span>${par("pro", "Profesionales de salud mental")}${par("pub", "Estudiantes y público general")}<span>${esc(m.s)}</span></li>`;
+    return `<li><b>“${esc(m.t)}”</b>${v ? `<div class="bar" role="img" aria-label="${RISK.map((x, k) => `${x[0]}: ${v[k]}`).join(", ")}">${v.map((x, k) => x ? `<i style="flex:${x};background:${K[k]}">${x}</i>` : "").join("")}</div>` : ""}<span>Tú: <strong>${RISK[a][0]}</strong>${v ? `, igual que ${v[a] - 1} de las otras ${n - 1} personas` : ""}.</span>${!v && c?.faltan && F.some(x => x.v) ? `<small>${c.faltan === 1 ? "Falta 1 persona" : `Faltan ${c.faltan} personas`} para comparar este mensaje.</small>` : ""}${par("pro", "Profesionales de salud mental")}${par("pub", "Estudiantes y público general")}<span>${esc(m.s)}</span></li>`;
   }).join("");
 }
 /** Descarta teclazos. Igual que legible() de functions/_mirada_data.js. */
