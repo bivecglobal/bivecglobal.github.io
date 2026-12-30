@@ -20,6 +20,7 @@
   function L(pt) {
     if (XI) return XI.ui;
     return pt ? {
+      xEsc: "Escala", xPun: "Pontuação", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respostas", xComp: "Verificar", xCod: "Código", xEnl: "Link", xTxt: "Abra o link e compare as pontuações com as deste arquivo. A BIVEC não recebe nomes nem pontuações.", xSin: "Não foi possível criar o código. Baixe o arquivo de novo com conexão à internet.",
       datBtn: "Dados e logo", sinDat: "Sem nome de profissional nem assinatura.", conDat: "Assina: ", ponDat: "Adicionar dados", camDat: "Alterar dados", persona: "Pessoa avaliada (opcional)", soyPro: "Sou profissional: incluir meu nome e assinatura", proAviso: "Escreva seu nome para que a assinatura apareça.", listoDat: "Atualizar PDF", misLogos: "Meus logos salvos", ponFirma: "Adicionar minha assinatura",
       edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão acima.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
       cerrar: "Fechar", pdfGratis: "PDF grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
@@ -63,6 +64,7 @@
       iaPrompt5: "Redija em português do Brasil profissional, claro e breve: (1) síntese interpretativa de 4 linhas, (2) 2 conclusões prudentes e (3) 3 recomendações práticas para devolutiva.",
       ariaDlg: "Prévia do relatório", ariaModo: "Versão do relatório", dcLang: "pt-BR", wLang: "pt-BR"
     } : {
+      xEsc: "Escala", xPun: "Puntaje", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respuestas", xComp: "Comprobar", xCod: "Código", xEnl: "Enlace", xTxt: "Abre el enlace y compara los puntajes con los de este archivo. BIVEC no recibe nombres ni puntajes.", xSin: "No se pudo crear el código. Descarga el archivo otra vez con conexión a internet.",
       datBtn: "Datos y logo", sinDat: "Sin nombre de profesional ni firma.", conDat: "Firma: ", ponDat: "Añadir datos", camDat: "Cambiar datos", persona: "Persona evaluada (opcional)", soyPro: "Soy profesional: poner mi nombre y firma", proAviso: "Escribe tu nombre para que salga la firma.", listoDat: "Actualizar PDF", misLogos: "Mis logos guardados", ponFirma: "Añadir mi firma",
       edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
       cerrar: "Cerrar", pdfGratis: "PDF gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
@@ -681,7 +683,7 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v416"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v418"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
@@ -731,7 +733,7 @@
         var outUrl = dibujaCrop(true);
         if (outUrl) {
           if (pt || XI) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v416"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v418"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
         }
         return;
@@ -799,6 +801,27 @@
 
   /** Hoja de perfil directa, sin pasar por la edición. Devuelve true si se descargó. */
   async function pdf(m, o) { o = o || {}; var E = decideFirma(m, estado(m)); E.firma = E.firma && !!E.prof; if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
+
+  /** Código y enlace para comprobar los puntajes, los mismos que lleva el QR del PDF. */
+  async function comprobar(m) { var E = estado(m); E.sal = Math.random().toString(36).slice(2, 10); E.qr = true; var S = await sello(m, E); return S ? { codigo: S.codigo, url: S.url } : null; }
+  /** Excel del informe: resultado, respuestas y cómo comprobarlo. Igual en todos los tests e idiomas. */
+  async function excel(m) {
+    var ui = L(isPt(m)); if (!global.XLSX) await trae("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v293");
+    // Los números van como números (con coma o punto según el idioma) para poder sumarlos.
+    var X = global.XLSX, cel = function (v) { var s = v == null ? "" : String(v).trim(); return /^-?\d{1,6}([.,]\d+)?$/.test(s) && !/^0\d/.test(s) ? Number(s.replace(",", ".")) : s; };
+    var hoja = function (F) { var w = X.utils.aoa_to_sheet(F.map(function (f) { return f.map(cel); })), an = []; F.forEach(function (f) { if (f.length > 1) f.forEach(function (c, i) { an[i] = Math.max(an[i] || 10, Math.min(60, String(c == null ? "" : c).length + 2)); }); }); w["!cols"] = an.map(function (n) { return { wch: n }; }); return w; };
+    var A = [[m.titulo], [m.sub], []].concat(ficha(m, estado(m)).filter(function (f) { return f[1]; })), B = [];
+    m.secciones.forEach(function (s) { s.b.forEach(function (b) {
+      var T = s.anexo ? B : A;
+      if (b.t === "tabla") { if (T.length) T.push([]); T.push([s.h]); if (b.cab) T.push(b.cab); b.filas.forEach(function (f) { T.push(f); }); }
+      else if (GRAF[b.t] && b.filas && b.filas.some(function (f) { return f && f.n != null && f.v != null; })) { T.push([], [ui.xEsc, ui.xPun, ui.xMax, ui.xRes]); b.filas.forEach(function (f) { T.push([f.n, typeof f.v === "number" ? Math.round(f.v * 100) / 100 : f.v, f.max == null ? "" : f.max, f.txt == null ? "" : f.txt]); }); }
+    }); });
+    if (m.respuestas) B = m.respuestas; // pregunta por pregunta, cuando el test lo envía
+    var c = await comprobar(m), l = X.utils.book_new(), H = hoja(c ? [[ui.xCod, c.codigo], [ui.xEnl, c.url], [], [ui.xTxt]] : [[ui.xSin]]); if (c) H.B2.l = { Target: c.url };
+    X.utils.book_append_sheet(l, hoja(A), ui.xHoja); if (B.length) X.utils.book_append_sheet(l, hoja(B), ui.xResp); X.utils.book_append_sheet(l, H, ui.xComp);
+    try { global.BivecOps.trackOnce("excel_baja"); } catch (e) {}
+    return baja(new Blob([X.write(l, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), m.archivo + ".xlsx", 1);
+  }
 
   /** PDF de muestra, con marca de agua, para ver un documento de pago antes de comprarlo. */
   async function muestraPdf(m) { var E = estado(m); E.sinSello = 1; E.firma = false; return (await pdfDoc(m, E, true, null, true)).output("blob"); }
@@ -1035,5 +1058,5 @@
       secciones: S.concat([{ h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Esta es una copia personal. " + nota }, { t: "fijo", x: "Los resultados individuales son confidenciales y no deben usarse para sancionar ni para decidir sobre un empleo." }] }]) };
   }
 
-  global.BivecInforme = { libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+  global.BivecInforme = { excel: excel, comprobar: comprobar, libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
 })(window);

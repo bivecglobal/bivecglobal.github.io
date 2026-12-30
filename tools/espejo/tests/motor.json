@@ -815,10 +815,6 @@
   "</strong><span>Confidential · Processed in your browser</span>",
   "</strong><span>Confidentiel · Traité dans votre navigateur</span>"
  ],
- "✓ Link limpo copiado para enviar ao paciente ou participante.": [
-  "✓ Link copied, ready to send.",
-  "✓ Lien copié, prêt à envoyer."
- ],
  "✓ Link copiado": [
   "✓ Link copied",
   "✓ Lien copié"
@@ -943,10 +939,6 @@
   "~Resultado — ~Result: ",
   "~Resultado — ~Résultat : "
  ],
- "</h2><p>Processado 100 % localmente no seu navegador (0 bytes enviados).</p></div>": [
-  "~Processado 100 % localmente no seu navegador (0 bytes enviados).~Calculated in your browser.",
-  "~Processado 100 % localmente no seu navegador (0 bytes enviados).~Calculé dans votre navigateur."
- ],
  "Interprete com cautela": [
   "Read this result with caution",
   "À interpréter avec prudence"
@@ -974,18 +966,6 @@
  "<p class=\"bpt-cal\">Exemplo com respostas inventadas.</p>": [
   "~Exemplo com respostas inventadas.~Sample with made-up answers.",
   "~Exemplo com respostas inventadas.~Exemple avec des réponses inventées."
- ],
- "<button type=\"button\" class=\"bpt-btn pri\" id=\"bptOpenReport\">Ver relatório (PDF grátis / Word Pro)</button>": [
-  "~Ver relatório (PDF grátis / Word Pro)~See report (free PDF / Word Pro)",
-  "~Ver relatório (PDF grátis / Word Pro)~Voir le rapport (PDF gratuit / Word Pro)"
- ],
- "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptCsv\">Baixar CSV (Excel / SPSS)</button>": [
-  "~Baixar CSV (Excel / SPSS)~Download CSV (Excel / SPSS)",
-  "~Baixar CSV (Excel / SPSS)~Télécharger le CSV (Excel / SPSS)"
- ],
- "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptShareRes\">Copiar link limpo para paciente/participante</button>": [
-  "~Copiar link limpo para paciente/participante~Copy link for someone else",
-  "~Copiar link limpo para paciente/participante~Copier le lien pour quelqu'un"
  ],
  "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptReset\">Refazer teste</button>": [
   "~Refazer teste~Take it again",
@@ -1022,5 +1002,81 @@
  "><span>Tenho 18 anos ou mais e quero somar minhas respostas à base em português para pesquisa. É opcional. Guardamos as respostas, o tempo por pergunta e o país. Nunca seu nome nem seu IP.</span></label>": [
   "><span>I am 18 or older and want to add my answers to the English-language research dataset. This is optional. We store the answers, the time per question and the country. Never your name or IP address.</span></label>",
   "><span>J'ai 18 ans ou plus et je veux ajouter mes réponses à la base de recherche en français. C'est facultatif. Nous gardons les réponses, le temps par question et le pays. Jamais votre nom ni votre adresse IP.</span></label>"
+ ],
+ "✓ Link copiado. Quando a pessoa terminar, ela devolve o resultado com um botão.": [
+  "✓ Link copied. When they finish, they send the result back with one button.",
+  "✓ Lien copié. À la fin, la personne vous renvoie son résultat avec un bouton."
+ ],
+ "✓ Link copiado. Cole no chat": [
+  "✓ Link copied. Paste it in the chat",
+  "✓ Lien copié. Collez-le dans la conversation"
+ ],
+ "Converse com esta pessoa hoje": [
+  "Talk to this person today",
+  "Parlez à cette personne aujourd’hui"
+ ],
+ "Resultado alto de esgotamento": [
+  "High burnout result",
+  "Résultat élevé d’épuisement"
+ ],
+ "Ela marcou pensamentos de se ferir ou de morte na pergunta 9. No Brasil, o CVV atende de graça pelo 188, 24 horas.": [
+  "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com.",
+  "Elle a indiqué des pensées de mort ou de se blesser à la question 9. En France, le 3114 répond gratuitement, 24 h/24. Ailleurs : findahelpline.com."
+ ],
+ "Vale a pena conversar com esta pessoa em breve.": [
+  "It is worth talking to this person soon.",
+  "Il vaut la peine d’en parler bientôt avec cette personne."
+ ],
+ "Resultado que enviaram para você. Respondido em ": [
+  "Result sent to you. Answered on ",
+  "Résultat qui vous a été envoyé. Réponses du "
+ ],
+ "<button type=\"button\" class=\"bpt-btn pri\" id=\"bptEnvia\">Enviar meu resultado</button>": [
+  "~Enviar meu resultado~Send my result",
+  "~Enviar meu resultado~Envoyer mon résultat"
+ ],
+ "\" id=\"bptOpenReport\">Ver relatório</button>": [
+  "~Ver relatório~See the report",
+  "~Ver relatório~Voir le rapport"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptXls\">Baixar Excel</button>": [
+  "~Baixar Excel~Download Excel",
+  "~Baixar Excel~Télécharger l’Excel"
+ ],
+ "<p class=\"bpt-nota\">Quem abrir o link vê todas as suas respostas. Envie só para quem pediu.</p>": [
+  "~Quem abrir o link vê todas as suas respostas. Envie só para quem pediu.~Anyone who opens the link sees all your answers. Send it only to the person who asked.",
+  "~Quem abrir o link vê todas as suas respostas. Envie só para quem pediu.~Toute personne qui ouvre le lien voit vos réponses. Envoyez-le seulement à qui vous l’a demandé."
+ ],
+ "<details class=\"bpt-mas\"><summary>Mais opções</summary><div class=\"bpt-actions\">": [
+  "~Mais opções~More options",
+  "~Mais opções~Plus d’options"
+ ],
+ "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptCsv\">Dados para SPSS (.csv)</button>": [
+  "~Dados para SPSS (.csv)~Data for SPSS (.csv)",
+  "~Dados para SPSS (.csv)~Données pour SPSS (.csv)"
+ ],
+ "<section class=\"bpt-otros\"><h3>Quer aplicar a outra pessoa?</h3><p>Você envia o link, ela responde no celular e devolve o resultado com um botão. Você abre e vê o relatório completo. Sem conta. Para um grupo, envie o mesmo link a todos e cada pessoa devolve o seu.</p><button type=\"button\" class=\"bpt-btn sec\" id=\"bptShareRes\">Copiar link para enviar</button></section>": [
+  "~Quer aplicar a outra pessoa?~Want to give it to someone else?~Você envia o link, ela responde no celular e devolve o resultado com um botão. Você abre e vê o relatório completo. Sem conta. Para um grupo, envie o mesmo link a todos e cada pessoa devolve o seu.~You send the link, they answer on their phone and send the result back with one button. You open it and see the full report. No account needed. For a group, send everyone the same link and each person sends back their own.~Copiar link para enviar~Copy link to send",
+  "~Quer aplicar a outra pessoa?~Vous voulez le faire passer à quelqu’un ?~Você envia o link, ela responde no celular e devolve o resultado com um botão. Você abre e vê o relatório completo. Sem conta. Para um grupo, envie o mesmo link a todos e cada pessoa devolve o seu.~Vous envoyez le lien, la personne répond sur son téléphone et vous renvoie le résultat avec un bouton. Vous l’ouvrez et voyez le rapport complet. Sans compte. Pour un groupe, envoyez le même lien à tous et chacun renvoie le sien.~Copiar link para enviar~Copier le lien à envoyer"
+ ],
+ "Excel baixado.": [
+  "Excel downloaded.",
+  "Excel téléchargé."
+ ],
+ "Não foi possível gerar o Excel. Verifique sua conexão.": [
+  "The Excel file could not be created. Check your connection.",
+  "Le fichier Excel n’a pas pu être créé. Vérifiez votre connexion."
+ ],
+ "<p class=\"bpt-nota\">Ao terminar, um botão envia seu resultado a quem pediu. Você decide se envia.</p>": [
+  "~Ao terminar, um botão envia seu resultado a quem pediu. Você decide se envia.~When you finish, a button sends your result to the person who asked. You decide whether to send it.",
+  "~Ao terminar, um botão envia seu resultado a quem pediu. Você decide se envia.~À la fin, un bouton envoie votre résultat à la personne qui vous l’a demandé. C’est vous qui décidez."
+ ],
+ "Processado 100 % localmente no seu navegador (0 bytes enviados).": [
+  "Scored in your browser.",
+  "Calculé dans votre navigateur."
+ ],
+ "Pergunta": [
+  "Question",
+  "Question"
  ]
 }

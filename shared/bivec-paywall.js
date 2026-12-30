@@ -133,7 +133,8 @@
 
   // PRECIOS: el único lugar donde se cambian (USD). Al cambiarlos aquí cambian la ventana de pago y los textos de las
   // páginas que la usan. Lo que se cobra de verdad lo decide el precio creado en Paddle: hay que cambiar los dos.
-  const PRECIOS = { informe: 3, grupo: 29, anual: 149 };
+  // El informe suelto vale 5 en inglés y francés, y 3 en español y portugués.
+  const PRECIOS = { informe: /^(en|fr)/i.test(document.documentElement.lang || "") ? 5 : 3, grupo: 29, anual: 149 };
   const _BASE = { grupo: 29, anual: 149 };
   function ponPrecios(raiz) {
     if (!raiz || (PRECIOS.grupo === _BASE.grupo && PRECIOS.anual === _BASE.anual)) return;

@@ -124,7 +124,7 @@ check("6. /app/ auto-registers on group/inst intent + links Studio; Big Five/PHQ
     assert(read(rel).includes(`view=grupos&amp;inst=${inst}`), `${rel} missing standardized inst=${inst} group CTA`);
   }
   const tpg = read("test-phq-gad-es/index.html");
-  assert(!tpg.includes("Probar aquí primero") && tpg.includes("view=grupos&amp;inst=phq-gad"), "test-phq-gad-es still has deceptive Probar aquí primero button");
+  assert(!tpg.includes("Probar aquí primero") && tpg.includes("<bivec-otros>") && read("shared/bivec-otros.js").includes("?aplicar=grupo"), "test-phq-gad-es still has deceptive Probar aquí primero button");
   const guide = read("phq-gad/calificar-excel-spss-r/index.html");
   assert(guide.includes('href="/test-phq-gad-es/"') && guide.includes('href="/test-phq-gad-es/recursos"'), "phq-gad scoring guide missing /test-phq-gad-es/ CTA");
 });

@@ -1314,6 +1314,13 @@
       nombre: el("vocAliasInp")?.value || "", evaluador: el("vocCounselorInp")?.value || "", centro: el("vocOrgNameInp")?.value || "", fecha: new Date().toLocaleDateString("es-EC"), pais: state.country
     });
   }
+  async function descargarExcel(b) {
+    if (!state.lastResult || !window.BivecInforme) return; b.disabled = true;
+    try { var m = modeloInforme(), it = getActiveItems() || [];
+      if (it.length === 30 && state.answers.every(function (v) { return v != null; })) m.respuestas = [["Ítem", "Actividad", "Respuesta (1 a 5)"]].concat(it.map(function (x, i) { return [i + 1, x.text_es, state.answers[i] + 1]; }));
+      await window.BivecInforme.excel(m); showToast("Excel descargado."); } catch (e) { showToast("No se pudo generar el Excel. Revisa tu conexión.", true); }
+    b.disabled = false;
+  }
   function downloadIndividualDocx() {
     if (!state.lastResult || !window.BivecInforme) return;
     window.BivecInforme.abrir(modeloInforme(), { directo: 1, pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_edit"); }, aviso: showToast });
@@ -3543,6 +3550,7 @@
   })();
 
   window.VocApp = {
+    descargarExcel: descargarExcel,
     downloadPdf: downloadPdf,
     tab: tab,
     startQuiz: startQuiz,

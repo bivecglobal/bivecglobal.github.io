@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v416";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v418";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -84,7 +84,7 @@
     var fichaBase = [
       ["Person assessed", nombre],
       ["Age", edad ? edad  : ""],
-      ["Date of assessment", todayBR()],
+      ["Date of assessment", state.meta.fecha || todayBR()],
       ["Setting", ambito]
     ];
     var LIM = "These results describe the moment when the questionnaire was answered. A self-report questionnaire does not replace a clinical interview or a professional diagnosis.";
@@ -336,10 +336,32 @@
         root.parentNode.insertBefore(barEl, root);
       }
     }
+    // Resultado de otra persona: viaja en el propio enlace, después de #, que el navegador no envía a ningún servidor.
+    var recebido = null;
+    function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+    function enlaceResultado(c) {
+      var a = spec.items.map(function (it) { return optsFor(it).findIndex(function (o) { return o.v === Number(state.ans[it.id]); }); }).join("");
+      return location.origin + location.pathname + "#r=" + b64(JSON.stringify({ t: testId, a: a, n: state.meta.name, e: state.meta.age, m: state.meta.ambito, f: new Date().toISOString().slice(0, 10), q: [c.med, c.seg, c.rap, c.run] }));
+    }
+    function leeResultado() {
+      var m = /^#r=([\w-]{20,1200})$/.exec(location.hash); if (!m) return;
+      try {
+        var d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))), a = String(d.a || ""); if (d.t !== testId || !/^\d+$/.test(a) || a.length !== N || !/^\d{4}-\d\d-\d\d$/.test(d.f)) return;
+        var R = {}; spec.items.forEach(function (it, i) { var o = optsFor(it)[Number(a[i])]; if (!o) throw 0; R[it.id] = o.v; });
+        var q = (Array.isArray(d.q) ? d.q : []).map(Number), y = d.f.split("-").map(Number);
+        recebido = { med: q[0] || 0, seg: q[1] || 0, rap: q[2] || 0, run: q[3] || 0, hay: q[0] > 0, mal: q[0] > 0 && (q[2] > 40 || q[3] >= (N > 60 ? 14 : N)) };
+        state.ans = R; state.rts = {}; state.done = true; state.meta = { name: String(d.n || "").slice(0, 60), age: String(d.e || "").slice(0, 3), ambito: String(d.m || "").slice(0, 60) || "Self-knowledge / Screening", fecha: new Date(y[0], y[1] - 1, y[2]).toLocaleDateString("en-US", { day: "2-digit", month: "long", year: "numeric" }) };
+      } catch (e) { recebido = null; }
+    }
+    function enviaResultado(btnEl, c) {
+      var u = enlaceResultado(c), copia = function () { if (global.BivecCopy) global.BivecCopy(u, btnEl, "✓ Link copied. Paste it in the chat"); }; trackOps("envia_resultado");
+      if (navigator.share) navigator.share({ title: spec.shortTitle, url: u }).catch(function (e) { if (!e || e.name !== "AbortError") copia(); }); else copia();
+    }
     function copyApplyLink(btnEl, toastEl) {
+      trackOps("otros_uno");
       var cleanUrl = location.origin + location.pathname + "?modo=aplicar";
       var done = function () {
-        if (toastEl) toastEl.textContent = "✓ Link copied, ready to send.";
+        if (toastEl) toastEl.textContent = "✓ Link copied. When they finish, they send the result back with one button.";
       };
       if (global.BivecCopy) {
         global.BivecCopy(cleanUrl, btnEl, "✓ Link copied", function () { done(); });
@@ -349,7 +371,7 @@
         done();
       }
     }
-    function save() { try { localStorage.setItem(STORE, JSON.stringify({ t: Date.now(), ans: state.ans, meta: state.meta, rts: state.rts })); } catch (e) {} }
+    function save() { if (recebido) return; try { localStorage.setItem(STORE, JSON.stringify({ t: Date.now(), ans: state.ans, meta: state.meta, rts: state.rts })); } catch (e) {} }
     function answeredCount() { return spec.items.filter(function (it) { return state.ans[it.id] != null; }).length; }
 
     function optsFor(it) {
@@ -367,6 +389,7 @@
     function renderInicio() {
       var nAns = answeredCount();
       root.innerHTML = '<div class="bpt-card bpt-ini">'
+        + (isApplyMode ? '<p class="bpt-nota">When you finish, a button sends your result to the person who asked. You decide whether to send it.</p>' : '')
         + '<dl class="bpt-datos"><div><dt>' + N + ' questions</dt><dd>One per screen</dd></div><div><dt>' + (N > 100 ? "15 to 20" : N > 25 ? "4" : N > 12 ? "3" : "2") + ' minutes</dt><dd>Progress saved on this device</dd></div><div><dt>Private</dt><dd>No name or email</dd></div><div><dt>Report</dt><dd>Free PDF at the end</dd></div></dl>'
         + '<details class="bpt-mas"><summary>Details for the report (optional)</summary><div class="bpt-meta-row">'
         + '<label>Name or nickname<input type="text" id="bptName" maxlength="60" placeholder="Anonymous" value="' + esc(state.meta.name) + '"></label>'
@@ -444,12 +467,13 @@
     }
 
     function renderResult() {
-      var cal = calidad(), durSec = cal.seg;
+      var cal = recebido || calidad(), durSec = cal.seg;
       var res = scoreTest(testId, spec, state.ans, durSec);
       var mod = buildReportModel(testId, spec, state, res);
-      trackOps("test_complete", { test: testId, modo: isApplyMode ? "aplicar" : "padrao" });
-      trackOps("result_viewed", { test: testId });
+      if (recebido) trackOps("resultado_recibido"); else if (cal.hay) { trackOps("test_complete"); trackOps("result_viewed"); }
+      var envia = isApplyMode && !recebido;
       var cards = "", extra = "";
+      var respostas = Object.assign({}, state.ans); // el ejemplo borra las respuestas después de dibujarse
       if (testId === "rses") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Global self-esteem (RSES)</span><strong style="color:' + res.color + '">' + res.total + ' / 40 · ' + res.band + '</strong></div><div class="bpt-kpi"><span>Positive / reversed items</span><strong>' + res.posSum + '/20 · ' + res.negSum + '/20</strong></div></div><p class="bpt-interp">' + esc(res.interp) + '</p>';
       } else if (testId === "phq_gad") {
@@ -468,16 +492,22 @@
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Factor</th><th>T</th><th>Range</th><th>What it means</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
       }
 
+      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + (testId === "phq_gad" ? "Talk to this person today" : "High burnout result") + '</strong><p>' + (testId === "phq_gad" ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
-        + '<div class="bpt-res-head"><h2>Result: ' + esc(spec.shortTitle) + '</h2><p>Calculated in your browser.</p></div>'
+        + '<div class="bpt-res-head"><h2>Result: ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Result sent to you. Answered on " + esc(state.meta.fecha) + "." : "Scored in your browser.") + '</p></div>'
         + extra + cards
         + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'Read this result with caution' : 'Consistent answers') + '.</strong> Time per question: ' + num(cal.med / 1000, 1) + ' s. Answers under 1.2 s: ' + cal.rap + '%. Longest identical run: ' + cal.run + '.' + (cal.mal ? ' Many answers were very fast or identical. It is worth repeating the test calmly.' : '') + '</p>' : '<p class="bpt-cal">Sample with made-up answers.</p>')
         + '<div class="bpt-actions">'
-        + '<button type="button" class="bpt-btn pri" id="bptOpenReport">See report (free PDF / Word Pro)</button>'
-        + '<button type="button" class="bpt-btn sec" id="bptCsv">Download CSV (Excel / SPSS)</button>'
-        + '<button type="button" class="bpt-btn sec" id="bptShareRes">Copy link for someone else</button>'
-        + '<button type="button" class="bpt-btn sec" id="bptReset">Take it again</button>'
+        + (envia ? '<button type="button" class="bpt-btn pri" id="bptEnvia">Send my result</button>' : '')
+        + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">See the report</button>'
+        + '<button type="button" class="bpt-btn sec" id="bptXls">Download Excel</button>'
         + '</div>'
+        + (envia ? '<p class="bpt-nota">Anyone who opens the link sees all your answers. Send it only to the person who asked.</p>' : '')
+        + '<details class="bpt-mas"><summary>More options</summary><div class="bpt-actions">'
+        + '<button type="button" class="bpt-btn sec" id="bptCsv">Data for SPSS (.csv)</button>'
+        + '<button type="button" class="bpt-btn sec" id="bptReset">Take it again</button>'
+        + '</div></details>'
+        + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Want to give it to someone else?</h3><p>You send the link, they answer on their phone and send the result back with one button. You open it and see the full report. No account needed. For a group, send everyone the same link and each person sends back their own.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copy link to send</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
         + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
@@ -493,9 +523,15 @@
           aviso: function (msg) { var el = document.getElementById("bptToast"); if (el) el.textContent = msg; }
         });
       });
+      var bE = document.getElementById("bptEnvia"); if (bE) bE.addEventListener("click", function () { enviaResultado(bE, cal); });
+      document.getElementById("bptXls").addEventListener("click", function () {
+        var b = this, t = document.getElementById("bptToast"); if (!global.BivecInforme) return; b.disabled = true; t.textContent = "";
+        mod.respuestas = [["Item", "Question", "Answer", "Value"]].concat(spec.items.map(function (it) { var v = Number(respostas[it.id]), o = optsFor(it).filter(function (x) { return x.v === v; })[0]; return [it.id, it.t, o ? o.l : "", String(v)]; }));
+        global.BivecInforme.excel(mod).then(function () { t.textContent = "Excel downloaded."; }, function () { t.textContent = "The Excel file could not be created. Check your connection."; }).then(function () { b.disabled = false; });
+      });
       document.getElementById("bptCsv").addEventListener("click", function () {
         var hdr = ["instrumento", "data", "ambito", "segundos", "mediana_ms", "pct_menos_1200ms", "sequencia_igual"].concat(spec.items.map(function (it) { return it.id; }));
-        var vals = [testId, todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
+        var vals = [testId, state.meta.fecha || todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
         dlCsv("bivec_" + testId + "_en.csv", [hdr, vals]);
         trackOps("export_download", { test: testId, format: "csv" });
         document.getElementById("bptToast").textContent = "CSV downloaded, ready for Excel, SPSS and Jamovi.";
@@ -503,6 +539,7 @@
       var shRes = document.getElementById("bptShareRes");
       if (shRes) shRes.addEventListener("click", function () { copyApplyLink(shRes, document.getElementById("bptToast")); });
       document.getElementById("bptReset").addEventListener("click", function () {
+        if (recebido) { location.href = location.pathname; return; }
         state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25; donado = "";
         try { localStorage.removeItem(STORE); } catch (e) {}
         render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -531,7 +568,7 @@
       });
     }
 
-    render();
+    leeResultado(); render();
   }
 
   global.BivecTestes = { mount: mount, scoreTest: scoreTest };

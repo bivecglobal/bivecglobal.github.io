@@ -16,3 +16,11 @@ console.log("OK verify_venta_informe_v416");
 assert(inf.includes("function decideFirma(m, E)") && !/E\.firma = m\.firma !== false && !!E\.prof/.test(inf), "la firma no se pone sola");
 for (const k of ["sinDat", "ponDat", "soyPro", "ponFirma"]) { assert(inf.split(k + ': "').length === 3 && x.split(k + ': "').length === 3, "4 idiomas: " + k); }
 console.log("OK firma a pedido");
+// v418: al terminar, el mismo cierre en todos los tests: informe, Excel con código para comprobar y cómo aplicarlo a otra persona.
+assert(inf.includes("async function excel(m)") && inf.includes("excel: excel, comprobar: comprobar"), "un solo Excel para todos");
+for (const f of ["test-phq-gad-es/index.html", "test-burnout-cbi/index.html", "test-orientacion-vocacional/index.html", "test-big-five-es/bfes-app.js"]) assert(r(f).includes("<bivec-otros></bivec-otros>"), f + ": aplicar a otra persona");
+for (const f of ["test-phq-gad-es", "test-burnout-cbi", "test-orientacion-vocacional", "test-big-five-es"]) assert(r(f + "/index.html").includes("/shared/bivec-otros.js?v="), f + ": carga la tarjeta");
+for (const f of ["test-big-five-es/bfes-app.js", "test-burnout-cbi/cbi-app.js"]) assert(r(f).includes('addWorksheet("Comprobar")'), f + ": Excel comprobable");
+for (const f of ["shared/bivec-testes-pt.js", "shared/i18n/en/bivec-testes.js", "shared/i18n/fr/bivec-testes.js"]) { const s = r(f); for (const k of ["bptXls", "bptEnvia", "bptShareRes", "leeResultado()", "if (recebido) return; try"]) assert(s.includes(k), f + ": " + k); assert(s.includes('"#r="'), f + ": las respuestas viajan después de #"); }
+assert(r("escala-rosenberg/index.html").includes("abreRecibido()"), "Rosenberg recibe resultados");
+console.log("OK cierre de tests v418");

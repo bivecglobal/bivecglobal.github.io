@@ -1417,6 +1417,9 @@
         "Contexto laboral, código anónimo SGIC (0 PII) y Drivers JD-R",
         ["Campo","Valor"], s4Rows, [34, 42]
       );
+      var cmp = window.BivecInforme ? await window.BivecInforme.comprobar(cbiModelo()).catch(function(){ return null; }) : null;
+      styleSheet(wb.addWorksheet("Comprobar"), "Abre el enlace y compara los puntajes con los de este archivo", ["Campo","Valor"],
+        cmp ? [["Código", cmp.codigo], ["Enlace", cmp.url]] : [["Código", "No se pudo crear. Descarga el archivo otra vez con conexión a internet."]], [14, 90]);
       var buf = await wb.xlsx.writeBuffer();
       var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       if(window.BivecDownload && window.BivecDownload.smartDownload) await window.BivecDownload.smartDownload(blob, "Resultados_Burnout_CBI19_BIVEC.xlsx");

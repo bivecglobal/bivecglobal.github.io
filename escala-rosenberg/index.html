@@ -144,8 +144,8 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261230v417" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261230v416" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261230v418" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261230v418" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -363,9 +363,17 @@
       <div id="bivecLatamPersonalNote"></div>
       <pre id="rsesApa" style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.85rem;white-space:pre-wrap;font-family:inherit;font-size:.84rem;color:#1E293B;" tabindex="0"></pre>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="dlRsesDocx()">Ver informe</button>
+        <button type="button" class="btn" onclick="verRses()">Ver informe</button>
+        <button type="button" class="btn" id="rsesEnvia" style="display:none;" onclick="enviaRses(this)">Enviar mi resultado</button>
+        <button type="button" class="btn btn-soft" onclick="xlsRses(this)">Excel (.xlsx)</button>
         <button type="button" class="btn btn-soft" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('rsesApa').textContent,this,'✓ Copiado');">Copiar párrafo APA 7</button>
       </div>
+      <p id="rsesPista" style="display:none;font-size:.86rem;color:var(--muted);margin:.6rem 0 0;">Quien abra el enlace verá todas tus respuestas. Envíalo solo a quien te lo pidió.</p>
+      <section id="rsesOtros" style="border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;margin:1rem 0 0;">
+        <h3 style="margin:0 0 .3rem;font-size:1rem;">¿Quieres aplicarla a alguien más?</h3>
+        <p style="margin:0 0 .75rem;font-size:.88rem;line-height:1.5;color:var(--muted);">Le envías el enlace, responde en su celular y te devuelve el resultado con un botón. Lo abres y ves el informe completo. Sin cuenta. Para un grupo, envía el mismo enlace a todos y cada persona te devuelve el suyo.</p>
+        <button type="button" class="btn" onclick="copiaRses(this)">Copiar enlace para enviar</button>
+      </section>
     </div>
   </section>
 
@@ -561,7 +569,7 @@
   window.pickRses = function(idx, val){
     ANS[idx] = val;
     _resetArm = false;
-    saveRsesDraft();
+    if (!RECIBE) saveRsesDraft();
     var row = document.querySelector('#rsesList .rses-item[data-idx="' + idx + '"]');
     if (row) {
       row.querySelectorAll(".rses-opt").forEach(function(btn){
@@ -609,6 +617,25 @@
     computeRses(true);
   };
 
+  // Otra persona responde en su celular y devuelve su resultado en un enlace. Las respuestas van después de #: el navegador no las envía a ningún servidor.
+  var APLICA = /[?&]modo=aplicar/.test(location.search), RECIBE = null, rsesMide = function (e) { try { window.BivecOps.trackOnce(e); } catch (x) {} };
+  function rsesUrl(q) { return location.origin + location.pathname + q; }
+  window.copiaRses = function (b) { rsesMide("otros_uno"); window.BivecCopy(rsesUrl("?modo=aplicar"), b, "✓ Enlace copiado"); };
+  window.enviaRses = async function (b) {
+    var u = rsesUrl("#r=1." + ANS.join("") + "." + new Date().toISOString().slice(0, 10)); rsesMide("envia_resultado");
+    if (navigator.share) { try { await navigator.share({ title: "Resultado de la escala de Rosenberg", url: u }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    window.BivecCopy(u, b, "✓ Enlace copiado. Pégalo en el chat");
+  };
+  window.verRses = function () { window.dlRsesDocx(); }; // el botón fijo del celular decía «Descargar Word» y en realidad abre el informe
+  window.xlsRses = async function (b) { b.disabled = true; try { await window.BivecInforme.excel(window.BivecInforme.modelos.rses(LAST)); } catch (e) { var w = document.getElementById("rsesWarn"); w.textContent = "No se pudo generar el Excel. Revisa tu conexión."; w.style.display = "block"; } b.disabled = false; };
+  function abreRecibido() {
+    var m = /^#r=1\.([1-4]{10})\.(\d{4})-(\d{2})-(\d{2})$/.exec(location.hash); if (!m) return false;
+    RECIBE = Number(m[4]) + "/" + Number(m[3]) + "/" + m[2]; ANS = m[1].split("").map(Number); renderItems(); computeRses(true); LAST.fecha = RECIBE;
+    document.querySelector("#rsesRes h3").textContent = "Resultado que te enviaron, respondido el " + RECIBE; document.getElementById("rsesProg").textContent = "Resultado recibido";
+    // Quien recibe un resultado solo necesita verlo: se ocultan las preguntas.
+    ["rsesList", "bivecLatamContextMount"].forEach(function (id) { var n = document.getElementById(id); if (n) n.style.display = "none"; }); document.querySelector('[onclick^="checkRsesResult"]').parentNode.style.display = "none";
+    document.getElementById("rsesRes").scrollIntoView({ block: "start" }); return true;
+  }
   window.resetRses = function(){
     var w = document.getElementById("rsesWarn");
     if (ANS.some(function(x){ return x > 0; }) && !_resetArm) {
@@ -647,6 +674,8 @@
         ? "Puntuación en rango medio. No sugiere malestar clínico severo, pero señala oportunidades de fortalecimiento en autovaloración."
         : "Puntuación en rango bajo (≤ 25). En contexto clínico o educativo, conviene explorar factores emocionales asociados (p. ej. PHQ-9 / GAD-7) con un profesional.");
     var pct = Math.round(((total - 10) / 30) * 100);
+    document.getElementById("rsesEnvia").style.display = document.getElementById("rsesPista").style.display = APLICA && !isDemo ? "" : "none";
+    document.getElementById("rsesOtros").style.display = APLICA ? "none" : "";
     document.getElementById("rsesRes").style.display = "block";
     document.getElementById("kTotal").textContent = total + " / 40";
     document.getElementById("kNivel").textContent = lvl;
@@ -719,9 +748,8 @@
       if (w) { w.textContent = "El módulo de informes aún está cargando. Espera un segundo e intenta nuevamente."; w.style.display = "block"; }
     }
   };
-  restoreRsesDraft();
-  renderItems();
-  updateRsesProg(true);
+  // Si el enlace trae el resultado de otra persona se muestra ese, sin tocar el borrador de quien lo abre.
+  if (!abreRecibido()) { restoreRsesDraft(); renderItems(); updateRsesProg(true); }
 })();</script>
 <script src="/shared/bivec-latam-context.js?v=20261228v303" defer></script>
 </body>

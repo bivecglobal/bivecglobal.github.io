@@ -655,7 +655,7 @@
 
   // Vocacional y Burnout: el informe común de BIVEC, dibujado dentro del PDF que une los dos tests.
   async function informeListo() {
-    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261230v417");
+    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261230v418");
     return global.BivecInforme;
   }
   const metaInforme = (meta, fecha) => ({ nombre: meta.label, evaluador: meta.evaluator === "Evaluador/a" ? "" : meta.evaluator, centro: meta.clinic, fecha: String(fecha || "").replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3/$2/$1"), ambito: meta.scope });

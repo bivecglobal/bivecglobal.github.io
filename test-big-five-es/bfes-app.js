@@ -1721,14 +1721,7 @@ function renderReport(useStd, opts = {}) {
       </div>` : ""}
     </div>
 
-    ${(!_hasSuite && !STUDY_CODE && !viewingFromPanel) ? `
-    <div id="soloSuiteBridge" class="solo-suite-card no-print">
-      <div style="flex:1 1 240px;">
-        <strong style="font-size:0.88rem;color:var(--ink);">¿Aplicas este test a pacientes, alumnos o candidatos?</strong>
-        <p>Crea tu cuenta gratis, envía enlaces privados y recibe este mismo informe PDF y Excel en tu panel (hasta 200 respuestas gratis).</p>
-      </div>
-      <a class="btn btn-sm" href="${SUITE_URL_BASE}?mode=register">Crear cuenta gratis ›</a>
-    </div>` : ""}
+    ${(!STUDY_CODE && !viewingFromPanel) ? `<bivec-otros></bivec-otros>` : ""}
 
     <div class="panel-seg-tabs cols-3 no-print" role="tablist">
       <button type="button" class="panel-seg-btn active" data-rtab="summary" onclick="setReportMainTab('summary')">Resumen</button>
@@ -2821,10 +2814,14 @@ function closePdfPreview(fromPopState) {
 }
 
 /** Vista previa editable y Word: misma línea del PDF, con los apartados que pide un informe profesional. */
+function modeloBf() {
+  const d = lastReportData, st = (_panelLastData && _panelLastData.study) || {};
+  return window.BivecInforme.modelos.bf({ res: d.res, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, dur: d.dur, ambito: d.scope, edad: d.ageYr, sexo: d.sexCode, pais: st.jurisdiction });
+}
 function abrirInformeEditable() {
   if (!lastReportData || !window.BivecInforme) return;
   const d = lastReportData, st = (_panelLastData && _panelLastData.study) || {};
-  window.BivecInforme.abrir(window.BivecInforme.modelos.bf({ res: d.res, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, dur: d.dur, ambito: d.scope, edad: d.ageYr, sexo: d.sexCode, pais: st.jurisdiction }), {
+  window.BivecInforme.abrir(modeloBf(), {
     directo: 1, pro: () => isPanelPro(), alPagar: () => openStudyPaywall("report_edit"), aviso: (t, mal) => showToast(t, mal)
   });
 }
@@ -3290,6 +3287,12 @@ async function downloadExcel() {
     const h3 = ws3.addRow(spssHeader);
     h3.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
     ws3.addRow(spssRow);
+
+    // HOJA 4: código para comprobar los puntajes, el mismo sistema del QR del PDF
+    const cmp = window.BivecInforme ? await window.BivecInforme.comprobar(modeloBf()).catch(() => null) : null, wsC = wb.addWorksheet("Comprobar");
+    wsC.columns = [{ width: 12 }, { width: 70 }];
+    if (cmp) { wsC.addRow(["Código", cmp.codigo]); wsC.addRow(["Enlace", { text: cmp.url, hyperlink: cmp.url }]); wsC.addRow(["", "Abre el enlace y compara los puntajes con los de este archivo."]); }
+    else wsC.addRow(["", "No se pudo crear el código. Descarga el archivo otra vez con conexión a internet."]);
 
     const buf = await wb.xlsx.writeBuffer();
     const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });

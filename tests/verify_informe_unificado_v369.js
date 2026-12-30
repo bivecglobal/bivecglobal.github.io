@@ -61,7 +61,7 @@ check("3. All 7 tests unified under identical commercial rules (0 wordLibre leak
   }
   assert(!read("test-nom-035/index.html").includes('id="btnDlG1Docx"'), "test-nom-035 must use single Ver informe button without duplicate btnDlG1Docx");
   const rsesHtml = read("escala-rosenberg/index.html");
-  assert(rsesHtml.includes("/shared/bivec-informe.js?v=20261230v417") && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
+  assert(rsesHtml.includes("/shared/bivec-informe.js?v=20261230v418") && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
 });
 
 check("4. Uniform v20261229v394 cache-busters on all modified report files & zero raw OS emojis", () => {
@@ -85,7 +85,7 @@ check("4. Uniform v20261229v394 cache-busters on all modified report files & zer
     }
   })(ROOT);
   assert.strictEqual(vers.size, 1, `Cache-buster drift on bivec-informe.js: ${Array.from(vers).join(", ")}`);
-  assert.strictEqual(Array.from(vers)[0], "20261230v417", `Expected 20261230v417 on bivec-informe.js, got ${Array.from(vers)[0]}`);
+  assert.strictEqual(Array.from(vers)[0], "20261230v418", `Expected 20261230v418 on bivec-informe.js, got ${Array.from(vers)[0]}`);
 });
 
 if (!process.exitCode) {

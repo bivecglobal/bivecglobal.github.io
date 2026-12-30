@@ -108,10 +108,10 @@
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261229v367">
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367">
-  <script src="/shared/bivec-informe.js?v=20261230v417" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261230v418" defer></script>
   
   <script src="../shared/bivec-apa-citation.js?v=20261227v293" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261230v416" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261230v418" defer></script>
   <script src="../shared/bivec-crisis.js?v=20261228p0" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
@@ -537,7 +537,7 @@
         <p class="inf-meta" id="repMetaLine"></p>
         <div class="inf-bar inf-uno no-print">
 <button type="button" class="btn btn-primary-act" onclick="abrirInformeEditable()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Ver informe</span></button>
-<details class="inf-mas"><summary class="btn btn-ghost">Más opciones</summary><div><button type="button" class="btn btn-ghost" onclick="downloadPDF(false)">Hoja técnica (PDF)</button><button type="button" class="btn btn-ghost" onclick="downloadPDF('share')" id="repSharePdfBtn">Compartir PDF</button><button type="button" class="btn btn-ghost" onclick="exportSingleCsv()">Excel / SPSS</button></div></details>
+<details class="inf-mas"><summary class="btn btn-ghost">Más opciones</summary><div><button type="button" class="btn btn-ghost" onclick="downloadPDF(false)">Hoja técnica (PDF)</button><button type="button" class="btn btn-ghost" onclick="downloadPDF('share')" id="repSharePdfBtn">Compartir PDF</button><button type="button" class="btn btn-ghost" onclick="descargarExcel(this)">Excel (.xlsx)</button><button type="button" class="btn btn-ghost" onclick="exportSingleCsv()">Datos para SPSS (.csv)</button></div></details>
 </div>
 <p class="inf-pista no-print">Ahí lo lees completo, lo editas y lo descargas en PDF o Word.</p>
       </div>
@@ -551,6 +551,8 @@
           <span class="stratum-pills" style="margin-left:.3rem;vertical-align:middle"><button type="button" class="mp-btn active" id="tabNormGen" onclick="setNormStratum('gen')">Adultos general</button><button type="button" class="mp-btn" id="tabNormUni" onclick="setNormStratum('uni')">Universitarios</button></span></p>
         <div id="kpiGrid"></div>
       </div>
+
+      <div id="soloSuiteBridge" style="display:none;"><bivec-otros></bivec-otros></div>
 
       <div id="calmGuidanceBox" style="padding:1rem 1.15rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;font-size:0.86rem;color:var(--ink);line-height:1.6;margin-bottom:1.15rem;"></div>
 
@@ -591,14 +593,6 @@
         <button type="button" id="btnNewSelfEval" class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva evaluación</button>
         <a id="backToSuiteLink" class="btn btn-ghost btn-sm" style="display:none;" href="../app/" rel="nofollow">← Volver a Mi cuenta</a>
         <a id="repManualFooterLink" class="btn btn-ghost btn-sm" href="./recursos" target="_blank" rel="noopener noreferrer">Manual técnico y Excel ↗</a>
-      </div>
-      <div id="soloSuiteBridge" class="solo-suite-card" style="display:none;">
-        <div style="font-weight:700;font-size:0.94rem;color:var(--ink);">¿Evalúas pacientes, alumnos o equipos?</div>
-        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">Envía 1 enlace por WhatsApp (gratis hasta 200 personas) y recibe los PDFs + Excel listo para SPSS automáticamente en tu cuenta.</div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.15rem;">
-          <a class="btn btn-sm" href="../app/?mode=register&amp;view=grupos&amp;inst=phq-gad" rel="nofollow">Crear enlace grupal gratis</a>
-          <a class="btn btn-ghost btn-sm" href="/instituciones/#planes">Ver planes y límites</a>
-        </div>
       </div>
     </div>
   </section>
@@ -701,7 +695,7 @@
 </div>
 
 <script src="/shared/bivec-group-network.js?v=20261228v303" defer></script>
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261230v417" defer></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261230v418" defer></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
@@ -709,5 +703,6 @@
 <script src="../shared/bivec-download.js?v=20261227v299c" defer></script>
 <script src="/shared/bivec-latam-context.js?v=20261228v303" defer></script>
 <script src="/shared/bivec-ops.js?v=20261227v322" defer></script>
+<script src="/shared/bivec-otros.js?v=20261230v418" defer></script>
 </body>
 </html>

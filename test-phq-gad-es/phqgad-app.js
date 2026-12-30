@@ -1039,7 +1039,7 @@ async function finalizeAndShowReport() {
       svBtn.textContent = hasSess ? "Guardar en mi cuenta" : "Guardar resultados gratis";
     }
     const bridge = document.getElementById("soloSuiteBridge");
-    if (bridge) bridge.style.display = (!STATE.studyCode && !STATE.panelCode && !hasSess) ? "flex" : "none";
+    if (bridge) bridge.style.display = (!STATE.studyCode && !STATE.panelCode && !(STATE.lastReport && STATE.lastReport.res.item9Alert)) ? "block" : "none";
     renderReportView();
   }
   showStage("view-report");
@@ -1286,11 +1286,19 @@ function renderReportView() {
   updateRciComparison();
 }
 
+function modeloPhq() {
+  const d = STATE.lastReport, st = (STATE.panelData && STATE.panelData.study) || {};
+  return window.BivecInforme.modelos.phq({ res: d.res, preguntas: d.questions, respuestas: d.answers, opciones: OPT_LABELS, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, ambito: d.scope, edad: d.age, sexo: d.sex, pais: st.jurisdiction || (STATE.countryIso !== "NA" && STATE.countryIso) || STATE.geoIso });
+}
+async function descargarExcel(b) {
+  if (!STATE.lastReport || !window.BivecInforme) return; b.disabled = true;
+  try { await window.BivecInforme.excel(modeloPhq()); showToast("Excel descargado."); } catch (e) { showToast("No se pudo generar el Excel. Revisa tu conexión.", true); }
+  b.disabled = false;
+}
 /** Vista previa editable y Word con los apartados de un informe clínico. */
 function abrirInformeEditable() {
   if (!STATE.lastReport || !window.BivecInforme) return;
-  const d = STATE.lastReport, st = (STATE.panelData && STATE.panelData.study) || {};
-  window.BivecInforme.abrir(window.BivecInforme.modelos.phq({ res: d.res, preguntas: d.questions, respuestas: d.answers, opciones: OPT_LABELS, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, ambito: d.scope, edad: d.age, sexo: d.sex, pais: st.jurisdiction || (STATE.countryIso !== "NA" && STATE.countryIso) || STATE.geoIso }), {
+  window.BivecInforme.abrir(modeloPhq(), {
     directo: 1, pro: () => canEvaluatorLogo(), alPagar: () => openStudyPaywall("report_edit", async () => {}), aviso: (t, mal) => showToast(t, mal)
   });
 }
