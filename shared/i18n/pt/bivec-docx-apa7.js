@@ -6,7 +6,7 @@
   var API_BASE = "https://api.somosbivec.com";
   var BFES_DOI = "https://doi.org/10.5281/zenodo.25072172";
   var BFES_CONCEPT_DOI = "https://doi.org/10.5281/zenodo.25072171";
-  var SOFTWARE_URL = "https://somosbivec.com/herramientas/";
+  var SOFTWARE_URL = "https://somosbivec.com/pt/ferramentas/";
   var SOFTWARE_CITATION =
     "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/";
   var BFES_CITATION =
@@ -787,7 +787,7 @@
   }
 
   var NEXT_STEP_FLOW = {
-    "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Próximo passo: Termo de consentimento →" },
+    "/herramientas/tamano-muestral-tesis/": { href: "/pt/ferramentas/poder-estatistico-gpower/", label: "Próximo passo: Poder estatístico (G*Power) →" },
     "/herramientas/consentimiento-informado-tesis/": { href: "/pt/ferramentas/ficha-juizes-especialistas-word/", label: "Próximo passo: Formulário para juízes →" },
     "/herramientas/formato-juicio-expertos-word/": { href: "/pt/ferramentas/v-de-aiken/", label: "Próximo passo: Calcular o V de Aiken →" },
     "/herramientas/v-de-aiken/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Confiabilidade alfa e ômega →" },
@@ -814,7 +814,7 @@
     var pth = String((document.documentElement.getAttribute("data-es")||location.pathname) || "/");
     if (!pth.endsWith("/")) pth += "/";
     var next = NEXT_STEP_FLOW[pth] || { href: "/pt/avaliacao/", label: "Ver os testes gratuitos →" };
-    var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
+    var shareUrl = String(location.href || "https://somosbivec.com/pt/ferramentas/").split("#")[0];
     var waMsg = "Olha esta ferramenta gratuita do BIVEC Open Lab (gera tabelas prontas em Word APA 7 sem instalar o SPSS): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     var bar = document.createElement("div");

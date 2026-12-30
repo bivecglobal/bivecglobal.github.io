@@ -49,6 +49,8 @@ def paginas(l):
         head = re.sub(r'<html[^>]*>', f'<html lang="{l}">', head); head = re.sub(r'<title>[^<]*', '<title>' + X(ti, False), head)
         head = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda x: x.group(1) + X(d['d']), head); head = re.sub(r'(property="og:title" content=")[^"]*', lambda x: x.group(1) + X(ti), head)
         head = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', lambda x: x.group(1) + U + d['u'], head)
+        if 'property="og:locale"' in head: head = re.sub(r'property="og:locale" content="[^"]*"', f'property="og:locale" content="{e.LANGS[l]["og"]}"', head)
+        else: head = head.replace('  <meta property="og:title"', f'  <meta property="og:locale" content="{e.LANGS[l]["og"]}" />\n  <meta property="og:title"', 1)
         head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', lambda _: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', head)
         if 'max-image-preview' not in head: head = head.replace('  <link rel="canonical"', '  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />\n  <link rel="canonical"', 1)
         nota = {'en': '<strong>Please note:</strong> this questionnaire is for screening, research, teaching and self-knowledge. It does not replace a diagnosis or treatment.', 'fr': '<strong>À savoir :</strong> ce questionnaire sert au dépistage, à la recherche, à l’enseignement et à la connaissance de soi. Il ne remplace ni un diagnostic ni un traitement.'}[l]
@@ -64,11 +66,11 @@ def paginas(l):
 </main>
 {pie}
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
-  <script src="/shared/bivec-paywall.js?v=20261230v418" defer></script>
-  <script src="/shared/bivec-informe-i18n.js?v=20261230v418" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261230v418" defer></script>
+  <script src="/shared/bivec-paywall.js?v={V}" defer></script>
+  <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
+  <script src="/shared/bivec-informe.js?v={V}" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
-  <script src="/shared/i18n/{l}/bivec-testes.js?v=20261230v418" defer></script>
+  <script src="/shared/i18n/{l}/bivec-testes.js?v={V}" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>
 </body>
 </html>

@@ -967,7 +967,7 @@
       guardT1Cta: "Créer le Tableau 1 démographique maintenant →",
       guardIraCta: "Analyser vos {open} questions ouvertes dans IRaMuTeQ Web →",
       guardIraCtaOne: "Analyser votre question ouverte dans IRaMuTeQ Web →",
-      guardCleanHref: "/en/survey-data-cleaner/",
+      guardCleanHref: "/fr/nettoyer-enquete-excel/",
       quickQLabel: "Question ouverte ({n} détectées) :",
       userFileActive: "Fichier actif : {name} ({n} lignes)",
       backToDemo: "Revenir à l'exemple",

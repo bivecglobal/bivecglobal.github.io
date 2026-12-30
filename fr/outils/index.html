@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://somosbivec.com/fr/outils/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/" />
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/" />
@@ -30,7 +31,7 @@
     #toolsGrid .tool-tag,#toolsGrid .tool-cta{display:none}
   </style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
-  <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261230v420" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -97,7 +98,7 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-quieto");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261230v420" defer></script>
 </head>
 <body data-serie="datos">
 <header id="siteHeader" class="bvc-hdr">
@@ -383,15 +384,15 @@
   <script>
     var _activeToolCat = "all";
     var _STUDIO_MODS = [
-      { t: "BIVEC Studio (complet)", u: "/studio/", d: "Ouvrez votre fichier Excel, CSV ou SPSS (.sav) et passez d'un module local à l'autre.", k: "studio hub spss sav excel csv graphiques 600 dpi tiff" },
-      { t: "Tableau 1 clinique / sociodémographique", u: "/herramientas/tabla-1-clinica/", d: "Décrivez votre échantillon par groupe : moyenne ou médiane, valeur p, SMD et Word APA 7.", k: "tableau 1 clinique sociodémographique consort smd spss sav studio" },
-      { t: "BioPlot 600 DPI", u: "/herramientas/bioplot-graficas-cientificas/", d: "Boîtes à moustaches, violons, raincloud et SuperPlot avec crochets de p et TIFF 600 DPI.", k: "bioplot graphique violon boxplot raincloud superplot 600 dpi tiff studio" },
-      { t: "Courbe ROC + DeLong", u: "/herramientas/curva-roc-delong/", d: "Aire sous la courbe (AUC), sensibilité, spécificité et seuil de Youden.", k: "roc auc delong sensibilité spécificité youden seuil diagnostic studio" },
-      { t: "Courbe de Kaplan-Meier", u: "/herramientas/curva-kaplan-meier/", d: "Survie, temps avant l'événement, tableau à risque et test du log-rank.", k: "kaplan meier survie log-rank logrank censure temps événement studio" },
-      { t: "Graphique de Bland-Altman", u: "/herramientas/grafico-bland-altman/", d: "Accord entre deux instruments ou évaluateurs avec limites à 95 %.", k: "bland altman accord concordance biais méthodes studio" },
-      { t: "IRaMuTeQ Web (Reinert)", u: "/herramientas/iramuteq-web-reinert/", d: "Analyse qualitative d'entretiens et de texte libre : dendrogramme de Reinert, AFC et similitudes.", k: "iramuteq reinert qualitatif entretiens texte libre discours afc similitude studio" },
-      { t: "Psychométrie des réseaux (EBICglasso)", u: "/herramientas/psicometria-redes/", d: "Réseaux de corrélations partielles, symptômes ponts, centralité et bootstrap.", k: "réseaux psychométrie ebicglasso centralité symptômes ponts qgraph bootnet studio" },
-      { t: "Machine learning et réseaux de neurones", u: "/herramientas/machine-learning-redes-neuronales/", d: "Modèles prédictifs dans votre navigateur avec validation croisée et matrice de confusion.", k: "machine learning ml réseaux neurones ia prédiction random forest classification régression studio" }
+      { t: "BIVEC Studio (complet)", u: "/fr/studio/", d: "Ouvrez votre fichier Excel, CSV ou SPSS (.sav) et passez d'un module local à l'autre.", k: "studio hub spss sav excel csv graphiques 600 dpi tiff" },
+      { t: "Tableau 1 clinique / sociodémographique", u: "/fr/outils/generateur-tableau-1/", d: "Décrivez votre échantillon par groupe : moyenne ou médiane, valeur p, SMD et Word APA 7.", k: "tableau 1 clinique sociodémographique consort smd spss sav studio" },
+      { t: "BioPlot 600 DPI", u: "/fr/outils/bioplot-graphiques-scientifiques/", d: "Boîtes à moustaches, violons, raincloud et SuperPlot avec crochets de p et TIFF 600 DPI.", k: "bioplot graphique violon boxplot raincloud superplot 600 dpi tiff studio" },
+      { t: "Courbe ROC + DeLong", u: "/fr/outils/courbe-roc-delong/", d: "Aire sous la courbe (AUC), sensibilité, spécificité et seuil de Youden.", k: "roc auc delong sensibilité spécificité youden seuil diagnostic studio" },
+      { t: "Courbe de Kaplan-Meier", u: "/fr/outils/courbe-kaplan-meier/", d: "Survie, temps avant l'événement, tableau à risque et test du log-rank.", k: "kaplan meier survie log-rank logrank censure temps événement studio" },
+      { t: "Graphique de Bland-Altman", u: "/fr/outils/graphique-bland-altman/", d: "Accord entre deux instruments ou évaluateurs avec limites à 95 %.", k: "bland altman accord concordance biais méthodes studio" },
+      { t: "IRaMuTeQ Web (Reinert)", u: "/fr/outils/iramuteq-en-ligne-reinert/", d: "Analyse qualitative d'entretiens et de texte libre : dendrogramme de Reinert, AFC et similitudes.", k: "iramuteq reinert qualitatif entretiens texte libre discours afc similitude studio" },
+      { t: "Psychométrie des réseaux (EBICglasso)", u: "/fr/outils/psychometrie-reseaux/", d: "Réseaux de corrélations partielles, symptômes ponts, centralité et bootstrap.", k: "réseaux psychométrie ebicglasso centralité symptômes ponts qgraph bootnet studio" },
+      { t: "Machine learning et réseaux de neurones", u: "/fr/outils/machine-learning-reseaux-neurones/", d: "Modèles prédictifs dans votre navigateur avec validation croisée et matrice de confusion.", k: "machine learning ml réseaux neurones ia prédiction random forest classification régression studio" }
     ];
     function setToolCat(cat, btn) {
       _activeToolCat = cat;

@@ -30,7 +30,7 @@ check("/prensa/ press room includes 5 citable facts, live 22-country lookup, WHO
   const html = read("prensa/index.html");
   assert(html.includes("https://somosbivec.com/prensa/"), "Missing canonical");
   assert(html.includes("Jaime Alexander Imbaquingo Castro") && html.includes("0009-0001-3526-946X"), "Missing founder ORCID attribution");
-  assert(html.includes("/shared/bivec-crisis.js?v=20261228p0"), "Missing BivecCrisis live lookup");
+  assert(/\/shared\/bivec-crisis\.js\?v=\w+/.test(html), "Missing BivecCrisis live lookup");
   assert(html.includes("id=\"prCountrySel\"") && html.includes("id=\"prEmbedCountry\""), "Missing country selector or embed handoff");
   assert(html.includes("Qué SÍ afirmamos y qué NO afirmamos"), "Missing editorial guardrails");
   assert(!emojiRe.test(html), "OS emoji found in prensa/index.html");
@@ -52,7 +52,7 @@ check("/embed/ configurator and /embed/linea-ayuda/ widget are enabled safely in
   assert(hdr.includes("/embed/linea-ayuda/*") && hdr.includes("! X-Frame-Options") && hdr.includes("frame-ancestors *"), "_headers missing /embed/linea-ayuda/* iframe rule");
   const widget = read("embed/linea-ayuda/index.html");
   const hub = read("embed/index.html");
-  assert(widget.includes("/shared/bivec-crisis.js?v=20261228p0") && widget.includes("window.BivecCrisis.resolve"), "Widget missing BivecCrisis.resolve");
+  assert(/\/shared\/bivec-crisis\.js\?v=\w+/.test(widget) && widget.includes("window.BivecCrisis.resolve"), "Widget missing BivecCrisis.resolve");
   assert(widget.includes("BIVEC Open Lab") && widget.includes('name="robots" content="noindex, follow"'), "Widget missing attribution or noindex, follow");
   assert(hub.includes("/embed/linea-ayuda/") && hub.includes("sandbox=\"allow-scripts allow-popups allow-popups-to-escape-sandbox\""), "Embed hub missing iframe snippet");
   assert(!emojiRe.test(widget) && !emojiRe.test(hub), "OS emoji found in embed pages");

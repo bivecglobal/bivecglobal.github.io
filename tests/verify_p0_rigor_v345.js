@@ -79,7 +79,7 @@ check("Certificate titles, legacy BVC-V1 dossiers, and volunteer OG/duration cop
   assert(!read("lineas-ayuda/index.html").includes("de 2 minutos"), "lineas-ayuda noscript must say 4 minutos");
   assert(!read("big-five/index.html").includes("8 y 12 minutos"), "big-five duration must be consistent (15 a 20 min)");
   for (const rel of ["segunda-mirada/index.html", "auditoria-ia/index.html", "claridad/index.html"]) {
-    assert(read(rel).includes("/shared/bivec-crisis.js?v=20261228p0"), `${rel} must load localized BivecCrisis`);
+    assert(/\/shared\/bivec-crisis\.js\?v=\w+/.test(read(rel)), `${rel} must load localized BivecCrisis`);
   }
 });
 

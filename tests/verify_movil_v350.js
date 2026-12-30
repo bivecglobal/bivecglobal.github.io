@@ -25,5 +25,5 @@ console.log("PASS: verify_movil_v350");
   const st = read("studio/index.html"), th = read("shared/bivec-theme.js");
   assert(/HEADER:END -->\s*<nav class="bvm-tabs/.test(st) && /bvm-espera/.test(st));
   assert(/prepara: prepara/.test(th) && /BivecTema\.prepara\(\)/.test(read("shared/bivec-chrome.js")));
-  assert.strictEqual((st.match(/<details class="bvc-st-idioma">/g) || []).length, 1);
+  assert.strictEqual((st.match(/<details class="bvc-st-idioma">/g) || []).length, 0);
 }

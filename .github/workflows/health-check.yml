@@ -25,9 +25,13 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check JavaScript syntax across core modules and functions
+      - name: Run i18n permanent guardrail (fail-fast R1-R10)
+        run: node tests/verify_i18n_guardrail.js
+
+      - name: Check JavaScript syntax across all shared modules, functions and test apps
         run: |
-          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/bivec-share-card.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js "functions/api/ops/mirada/[[path]].js" functions/v/index.js functions/_auditoria_data.js functions/_crisis_data.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
+          find shared functions -name '*.js' -print0 | xargs -0 -n1 node --check
+          for f in test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
             echo "Checking $f"
             node --check "$f"
           done

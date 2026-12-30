@@ -1141,11 +1141,12 @@
         const numN = (meta.realNumericCols && meta.realNumericCols.length) || 0;
         const hasGrp = (dsG.columns || []).some(c => dsG.schema[c] && (dsG.schema[c].type === "categorical" || dsG.schema[c].type === "binary") && dsG.schema[c].nUnique >= 2 && dsG.schema[c].nUnique <= 12);
         const rts = (global.BivecStudioI18n && global.BivecStudioI18n.ROUTES) || {};
-        const cleanerUrl = this.lang === "es" ? "/herramientas/limpiar-encuestas-excel/" : (this.lang === "pt" ? "/pt/limpeza-dados-questionario/" : "/en/survey-data-cleaner/");
+        const cleanerUrl = (global.BivecI18n && global.BivecI18n.route("cleaner", this.lang))
+          || ({ es: "/herramientas/limpiar-encuestas-excel/", pt: "/pt/limpeza-dados-questionario/", en: "/en/survey-data-cleaner/", fr: "/fr/nettoyer-enquete-excel/" }[this.lang] || "/en/survey-data-cleaner/");
         const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/en/tools/machine-learning-neural-network-builder/";
         const guideBtns = [];
         if (likertN >= 3) {
-          const lb = tr5("1. Limpiar Likert y bots", "1. Clean Likert & bots", "1. Limpar Likert e bots", "1. Nettoyer Likert & bots (EN)", "1. Likert & Bots bereinigen (EN)");
+          const lb = tr5("1. Limpiar Likert y bots", "1. Clean Likert & bots", "1. Limpar Likert e bots", "1. Nettoyer Likert & bots", "1. Likert & Bots bereinigen (EN)");
           guideBtns.push(`<a class="st-guard-link primary" href="${cleanerUrl}">${lb}</a>`);
         }
         if (hasGrp && (numN >= 1 || likertN >= 2) && this.moduleId !== "table1" && rts.table1 && rts.table1[this.lang]) {
@@ -1187,7 +1188,7 @@
       }
       this._advisorHtml = "";
       if (this.moduleId === "bioplot" && this.lastResult && Array.isArray(this.lastResult.groups) && this.lastResult.groups.length >= 2) {
-        if (ensureAuxScript("/shared/bivec-test-advisor.js?v=20261229v342", "BivecTestAdvisor", () => this.renderDynamic())) {
+        if (ensureAuxScript("/shared/bivec-test-advisor.js?v=20261230v420", "BivecTestAdvisor", () => this.renderDynamic())) {
           const grps = this.lastResult.groups.map(g => g.values || []).filter(a => a.length >= 3);
           if (grps.length >= 2) {
             const rec = global.BivecTestAdvisor.recommend({ mode: grps.length === 2 ? "ind2" : "kw", groups: grps, lang: this.lang });

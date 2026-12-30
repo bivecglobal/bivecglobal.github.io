@@ -3,7 +3,7 @@
 Se puede ejecutar las veces que haga falta. Uso: python3 tools/marca.py"""
 import glob, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261229v363"
+V = "20261229v364"
 MARK = ('<svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/>'
  '<path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/>'
  '<rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg>')
@@ -34,7 +34,10 @@ if __name__ == "__main__":
         lang = (re.search(r'<html[^>]*lang="(\w\w)', s) or [0, "es"])[1]
         s = re.sub(r'(<a class="bvc-brand"[^>]*>)\s*(?:<svg class="bvc-mark".*?</svg>\s*)?', lambda m: m[1] + MARK, s, flags=re.S)
         s = re.sub(r'<button type="button" class="bvc-tema".*?</button>\s*', "", s, flags=re.S)
-        s = re.sub(r'(<a id="navAccountBtn")', lambda m: BTN.format(TXT.get(lang, TXT["es"])) + "\n      " + m[1], s, count=1)
+        if 'id="navAccountBtn"' in s:
+            s = re.sub(r'(<a id="navAccountBtn")', lambda m: BTN.format(TXT.get(lang, TXT["es"])) + "\n      " + m[1], s, count=1)
+        else:
+            s = re.sub(r'(<button[^>]*id="mobMenuBtn")', lambda m: BTN.format(TXT.get(lang, TXT["es"])) + "\n      " + m[1], s, count=1)
         s = re.sub(r'\s*<!-- BIVEC:TEMA -->.*?<!-- /BIVEC:TEMA -->', "", s, flags=re.S)
         s = s.replace("</head>", SNIP + "\n</head>", 1)
         s = re.sub(r'(<body\b[^>]*?)(?: data-serie="\w+")?>', lambda m: f'{m[1]} data-serie="{serie(rel)}">', s, count=1)

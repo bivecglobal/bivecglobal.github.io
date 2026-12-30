@@ -39,7 +39,7 @@ def planes(l):
     js = f'<script src="/shared/bivec-paywall.js?v={V}" defer></script>\n<script>document.addEventListener("click",function(e){{var b=e.target.closest&&e.target.closest("[data-plan]");if(!b||!window.BivecPaywall)return;var p=b.dataset.plan;window.BivecPaywall.open({{trigger:p==="pro_annual"?"account_plan":"study_pass",preferredPlan:p,lockPlan:true,source:"planes_{l}",onUnlocked:function(){{location.href="{t.CUENTA[l]["u"]}";}}}});}});</script>'
     return pagina(d, l, '/instituciones/', m, ld, js)
 def cuenta(l):
-    d = t.CUENTA[l]; x = d['x']; alt = [(k, t.CUENTA[j]['u']) for k, j in (('pt-BR', 'pt'), ('en', 'en'), ('fr', 'fr'))] + [('es', '/app/')]; d = {**d, 'c': d['h']}
+    d = t.CUENTA[l]; x = d['x']; alt = [(k, t.CUENTA[j]['u']) for k, j in (('pt-BR', 'pt'), ('pt', 'pt'), ('en', 'en'), ('fr', 'fr'))] + [('es', '/app/'), ('x-default', '/app/')]; d = {**d, 'c': d['h']}
     m = f'''<div class="pr"><div class="hero-head"><h1>{d['h']}</h1><p class="lead">{d['p']}</p></div>
 <section class="cta-caja" id="ctaFuera"><h2>{x['entrar']}</h2><div class="cta-fila"><button type="button" class="btn" data-entra="login">{x['entrar']}</button><button type="button" class="btn btn-soft" data-entra="register">{x['crear']}</button></div></section>
 <section class="cta-caja" id="ctaDentro" hidden><h2 id="ctaNombre">{x['cargando']}</h2><p id="ctaCorreo" style="margin:0;color:var(--muted)"></p><p style="margin:.7rem 0 0"><strong>{x['plan']}:</strong> <span id="ctaPlan">…</span></p><div class="cta-fila"><a class="btn btn-soft" href="{t.PLAN[l]['u']}">{x['verplan']}</a><button type="button" class="btn btn-soft" id="ctaSalir">{x['salir']}</button></div></section>
@@ -57,9 +57,9 @@ def main():
     n = 0
     for l in ('en', 'pt', 'fr'):
         n += planes(l) + cuenta(l) + sum(texto(es, l) for es in t.TEXTO)
-        d = datos.D[l]; alt = [(k, datos.D[j]['u']) for k, j in (('pt-BR', 'pt'), ('en', 'en'), ('fr', 'fr'))]
+        d = datos.D[l]; alt = [(k, datos.D[j]['u']) for k, j in (('pt-BR', 'pt'), ('pt', 'pt'), ('en', 'en'), ('fr', 'fr'), ('x-default', 'en'))]
         n += pagina(d, l, '-', datos.cuerpo(l), datos.ld(l), datos.JS, alt=alt)
-    m = e.lee('sitemap.xml'); alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{U}{datos.D[j]["u"]}"/>\n' for k, j in (('pt-BR', 'pt'), ('en', 'en'), ('fr', 'fr')))
+    m = e.lee('sitemap.xml'); alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="{U}{datos.D[j]["u"]}"/>\n' for k, j in (('pt-BR', 'pt'), ('pt', 'pt'), ('en', 'en'), ('fr', 'fr'), ('x-default', 'en')))
     for l in datos.D:
         u = U + datos.D[l]['u']; m = re.sub(r'  <url>\s*<loc>' + re.escape(u) + r'</loc>[\s\S]*?</url>\n', '', m)
         m = m.replace('</urlset>', f'  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-29</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n{alt}  </url>\n</urlset>')

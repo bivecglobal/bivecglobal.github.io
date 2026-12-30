@@ -19,18 +19,17 @@ This repository hosts **https://somosbivec.com/**, a 100% browser-local, zero-up
 - `bivec-studio-export.js` — 600 DPI PackBits TIFF, PNG, SVG, Word `.docx`, and Anti-Reviewer `.zip`.
 
 ## Marca, menús y modo oscuro (no editar a mano en cada página)
-- Menús en español: `tools/menus.py` (única fuente). Después de cambiarlo, ejecutar y subir `?v=` de `bivec-chrome.js`.
-- Menús de en, pt, fr y de: `IDIOMAS` en el mismo `tools/menus.py`.
+- Menús en español: `tools/menus.py` (solo páginas ES; omite `en/`, `pt/`, `fr/`, `de/`). Después de cambiarlo, ejecutar y subir `?v=` de `bivec-chrome.js`.
 - Páginas ligeras: `tools/aligerar.py` pliega las secciones técnicas y pasa la autoría al final. Textos de portada: cortos, en español llano, sin siglas ni cifras técnicas.
-- Logo, botón claro/oscuro, serie gráfica y medida del contenido: `tools/marca.py`. Página nueva con cabecera: ejecutar `menus.py` y `marca.py`.
+- Logo, botón claro/oscuro, serie gráfica y medida del contenido: `tools/marca.py`. Página nueva con cabecera: ejecutar `menus.py` (ES) o `sh tools/espejo/todo.sh` (EN/PT/FR) y `marca.py`.
 - Dibujos por familia (tests, datos, riesgo, proyecto) y títulos: `tools/serie.py` escribe el bloque SERIE de `bivec-chrome.css`.
 - Modo oscuro: `shared/bivec-theme.js` lo calcula desde los colores claros. Diseñar siempre en claro; no crear estilos oscuros aparte.
 - Cambios importantes: agregar una línea en la bitácora de `impacto/index.html`.
 
 ## Quick Verification Commands (Works in OpenCode & Any Local Shell)
 ```bash
-# 1. Syntax check all Studio & ML modules
-for f in shared/studio/*.js shared/careless-audit/*.js; do node --check "$f" || exit 1; done
+# 1. Run permanent i18n guardrail (R1–R10: zero auto-redirect, hreflang, leaks, runtime VM, syntax)
+node tests/verify_i18n_guardrail.js
 
 # 2. Run MIT AutoML + Deep Neural Network verification suite
 node tests/verify_ml_engine.js
@@ -39,10 +38,10 @@ node tests/verify_ml_engine.js
 python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("sitemap.xml").getroot(); print("Sitemap URLs:", len(r))'
 ```
 
-## Idiomas: solo cuatro (decisión del 29-12-2026)
+## Idiomas: solo cuatro y Escudo Permanente i18n (decisión del 29–30-12-2026)
 
 El sitio y Studio se publican en español, inglés, portugués de Brasil y francés. La carpeta `de/` queda archivada: `_redirects` lleva sus direcciones a la página en inglés. No agregues alemán ni otro idioma.
 
-Las páginas en `en/`, `pt/` y `fr/` marcadas con `"espejo": 1` en `tools/espejo/rutas.json` se generan desde la página en español con `python3 tools/espejo/espejo.py arma`: no las edites a mano. Si cambias la página en español o un archivo `shared/` que tenga copia en `shared/i18n/`, vuelve a ejecutar ese comando. Los textos viven en `tools/espejo/textos/`, las preguntas propias de cada idioma con sus fuentes en `tools/espejo/local.json` y las imágenes de ejemplo en `tools/espejo/imagenes.json`.
-
-El menú, la marca, la barra del celular y el pie de en, pt y fr salen de la portada en español con `python3 tools/espejo/cabecera.py` (textos en `cabecera.json`); después ejecuta `espejo.py arma`. Un enlace aparece solo si su página existe en ese idioma. No uses `IDIOMAS` de `tools/menus.py` para esos tres idiomas.
+- **Regla de oro de idioma (`shared/bivec-i18n.js`):** la URL siempre manda (`BivecI18n.getLang()`). Está prohibido redirigir automáticamente por `navigator.language` o `localStorage` en cualquier página o script. Todas las rutas de cuenta, planes, limpiador y Studio salen de `BivecI18n.ROUTES` / `BivecI18n.DOCK`.
+- **Generación unificada:** las páginas en `en/`, `pt/` y `fr/` marcadas con `"espejo": 1` en `tools/espejo/rutas.json` se generan desde la página en español con `sh tools/espejo/todo.sh` (que ejecuta `espejo.py`, `cabecera.py`, `testes.py`, `propias.py` y `voluntariado1.py`). No uses `tools/menus.py` para `en/`, `pt/` ni `fr/`.
+- **Gate obligatorio antes de publicar:** toda página, test o cambio en `shared/` debe pasar `node tests/verify_i18n_guardrail.js` (también activo en GitHub Actions y Cloudflare Pages Build Command).

@@ -14,6 +14,7 @@
   var LOGOUT_FLAG = "bivec:logged_out";
 
   function getLang() {
+    if (global.BivecI18n && typeof global.BivecI18n.getLang === "function") return global.BivecI18n.getLang();
     var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase();
     var p = location.pathname;
     if (/^\/en(\/|$)/.test(p) || l === "en") return "en";

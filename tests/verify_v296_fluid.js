@@ -72,7 +72,7 @@ async function check(name, fn) {
         assert(fs.existsSync(targetFile), `Dead Cmd+K URL for lang=${lang}: ${it.url} -> missing ${targetFile}`);
       }
     }
-    assert(/\/shared\/bivec-cmdk\.js\?v=20261227v(?:29[6-9]|3\d\d)/.test(read("shared/bivec-chrome.js")), "bivec-chrome.js must boot bivec-cmdk.js v296+");
+    assert(/\/shared\/bivec-cmdk\.js\?v=202612(?:2[7-9]|3\d)v(?:29[6-9]|[3-9]\d\d)/.test(read("shared/bivec-chrome.js")), "bivec-chrome.js must boot bivec-cmdk.js v296+");
   });
 
   // 2. Tactile physics CSS + Mobile Bottom Sheets + Icon-only Account Button + 0ms Static Search Trigger + Zero Reload Jump

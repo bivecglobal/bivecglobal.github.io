@@ -117,7 +117,7 @@
       s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
       s.async = true;
       s.onload = () => resolve(global.Paddle);
-      s.onerror = () => reject(new Error("No se pudo conectar con la pasarela de pago."));
+      s.onerror = () => reject(new Error(av().noGate));
       document.head.appendChild(s);
     });
   }
@@ -134,7 +134,7 @@
   // PRECIOS: el único lugar donde se cambian (USD). Al cambiarlos aquí cambian la ventana de pago y los textos de las
   // páginas que la usan. Lo que se cobra de verdad lo decide el precio creado en Paddle: hay que cambiar los dos.
   // El informe suelto vale 5 en inglés y francés, y 3 en español y portugués.
-  const PRECIOS = { informe: /^(en|fr)/i.test(document.documentElement.lang || "") ? 5 : 3, grupo: 29, anual: 149 };
+  const PRECIOS = { informe: /^(en|fr)$/.test(getPwLang()) ? 5 : 3, grupo: 29, anual: 149 };
   const _BASE = { grupo: 29, anual: 149 };
   function ponPrecios(raiz) {
     if (!raiz || (PRECIOS.grupo === _BASE.grupo && PRECIOS.anual === _BASE.anual)) return;
@@ -154,6 +154,11 @@
       report_pass: g => ({ badge: "Un rapport · Paiement unique", title: g ? "Télécharger ce rapport de groupe à votre image" : "Télécharger ce rapport à votre image", price: `$${PRECIOS.informe} USD`, term: "paiement unique · ce rapport uniquement", cta: `Débloquer ce rapport ($${PRECIOS.informe} USD)`, bullets: ["Word (.docx) modifiable et PDF, sans la marque BIVEC", "Avec votre logo, votre signature et vos textes modifiés", "Le PDF avec la marque BIVEC et le CSV restent gratuits"] }),
       study_pass: () => ({ badge: "Pass Unique · Paiement unique", title: "Pass Unique (une étude)", price: "$29 USD", term: "paiement unique · sans abonnement", cta: "Activer le Pass Unique ($29 USD)", bullets: ["Rapports Word (.docx) modifiables avec votre logo, sans la marque BIVEC", "Pack Publication 600 DPI (TIFF, Word, scripts R et Python) dans BIVEC Studio", "Remboursement garanti pendant 14 jours"], switchLabel: "Plusieurs études dans l’année ? Voir BIVEC Pro ($149 USD/an)", switchTo: "pro_annual" }),
       pro_annual: () => ({ badge: "BIVEC Pro · Formule annuelle", title: "BIVEC Pro (toutes vos études et tous vos rapports)", price: "$149 USD", term: "/ an · un paiement annuel", cta: "Activer BIVEC Pro ($149 USD/an)", bullets: ["Rapports Word (.docx) et PDF illimités avec votre logo", "Packs Publication 600 DPI illimités dans BIVEC Studio", "Résiliation à tout moment · remboursement garanti pendant 14 jours"], switchLabel: "Une seule étude ? Voir le Pass Unique ($29 USD)", switchTo: "study_pass" })
+    },
+    pt: {
+      report_pass: g => ({ badge: "Um relatório · Pagamento único", title: g ? "Baixar este relatório grupal com sua marca" : "Baixar este relatório com sua marca", price: `$${PRECIOS.informe} USD`, term: "pagamento único · apenas este relatório", cta: `Desbloquear este relatório ($${PRECIOS.informe} USD)`, bullets: ["Word (.docx) editável e PDF sem marca BIVEC", "Com seu logo, CRP, assinatura e textos editados", "O PDF com marca BIVEC e o CSV continuam gratuitos"] }),
+      study_pass: () => ({ badge: "Passe Único · Pagamento único", title: "Passe Único (1 estudo / relatório)", price: "$29 USD", term: "pagamento único · sem assinatura · 100% local (LGPD)", cta: "Ativar Passe Único ($29 USD)", bullets: ["Relatórios Word (.docx) editáveis com sua marca/CRP e sem marca d'água BIVEC", "Pacote Editorial 600 DPI (TIFF, Word, scripts R/Python) no BIVEC Studio", "100% processado no navegador (0 bytes enviados · garantia de 14 dias)"], switchLabel: "Avalia o ano todo ou orienta alunos? Ver BIVEC Pro ($149 USD/ano)", switchTo: "pro_annual" }),
+      pro_annual: () => ({ badge: "BIVEC Pro · Plano anual", title: "BIVEC Pro (todos os seus estudos e relatórios)", price: "$149 USD", term: "/ ano · pagamento anual", cta: "Ativar BIVEC Pro ($149 USD/ano)", bullets: ["Relatórios Word (.docx) e PDF ilimitados com sua marca e CRP", "Pacotes Editoriais 600 DPI ilimitados no BIVEC Studio", "Cancele quando quiser · garantia de reembolso de 14 dias"], switchLabel: "Apenas 1 estudo? Ver o Passe Único ($29 USD)", switchTo: "study_pass" })
     }
   };
   const REQ_X = {
@@ -165,10 +170,10 @@
 
   // Avisos cortos de la ventana y textos propios del pago por un solo informe, por idioma.
   const AV_X = {
-    es: { prep: "Preparando pago...", envia: "Enviando...", correo: "Ingresa un correo válido para enviarte el enlace.", nombre: "Escribe tu nombre o el de tu centro.", nom2: "Ingresa tu nombre o institución (mínimo 2 caracteres).", clave: "Ingresa un correo válido y contraseña de al menos 8 caracteres.", noPago: "No se pudo iniciar el pago.", noEnvio: "No se pudo enviar la solicitud.", reg: "Crea tu cuenta para guardar este informe", log: "Inicia sesión para guardar este informe", desc: p => `Pago único de $${p} USD por este informe. Sin suscripción.` },
-    en: { prep: "Preparing payment...", envia: "Sending...", correo: "Enter a valid email so we can send you the link.", nombre: "Enter your name or your practice's name.", nom2: "Enter your name or institution (at least 2 characters).", clave: "Enter a valid email and a password of at least 8 characters.", noPago: "The payment could not be started.", noEnvio: "The request could not be sent.", reg: "Create your account to keep this report", log: "Sign in to keep this report", desc: p => `One-time payment of $${p} USD for this report. No subscription.` },
-    pt: { prep: "Preparando pagamento...", envia: "Enviando...", correo: "Digite um e-mail válido para receber o link.", nombre: "Digite seu nome ou o da sua clínica.", nom2: "Digite seu nome ou instituição (mínimo 2 caracteres).", clave: "Digite um e-mail válido e uma senha de pelo menos 8 caracteres.", noPago: "Não foi possível iniciar o pagamento.", noEnvio: "Não foi possível enviar o pedido.", reg: "Crie sua conta para guardar este relatório", log: "Entre para guardar este relatório", desc: p => `Pagamento único de $${p} USD por este relatório. Sem assinatura.` },
-    fr: { prep: "Préparation du paiement...", envia: "Envoi...", correo: "Saisissez une adresse e-mail valide pour recevoir le lien.", nombre: "Saisissez votre nom ou celui de votre cabinet.", nom2: "Saisissez votre nom ou établissement (2 caractères minimum).", clave: "Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.", noPago: "Le paiement n’a pas pu démarrer.", noEnvio: "La demande n’a pas pu être envoyée.", reg: "Créez votre compte pour garder ce rapport", log: "Connectez-vous pour garder ce rapport", desc: p => `Paiement unique de $${p} USD pour ce rapport. Sans abonnement.` }
+    es: { prep: "Preparando pago...", envia: "Enviando...", correo: "Ingresa un correo válido para enviarte el enlace.", nombre: "Escribe tu nombre o el de tu centro.", nom2: "Ingresa tu nombre o institución (mínimo 2 caracteres).", clave: "Ingresa un correo válido y contraseña de al menos 8 caracteres.", noPago: "No se pudo iniciar el pago.", noEnvio: "No se pudo enviar la solicitud.", reg: "Crea tu cuenta para guardar este informe", log: "Inicia sesión para guardar este informe", desc: p => `Pago único de $${p} USD por este informe. Sin suscripción.`, creaCta: "Creando cuenta...", verif: "Verificando...", yaCta: "Ese correo ya tiene cuenta. Ingresa tu contraseña y pulsa «Entrar y continuar al pago →».", badCred: "Correo o contraseña incorrectos. Verifica tus datos o cambia a «Soy nuevo» para crear cuenta.", noAuth: "No se pudo autenticar.", noGoogle: "No se pudo continuar con Google.", noGate: "No se pudo conectar con la pasarela de pago.", noAbrir: "No se pudo abrir el pago.", errEnv: "Error al enviar.", noPdf: "No se pudo generar el PDF. Reintenta o escríbenos a lab@somosbivec.com.", muestra5: "Probar muestra de 5 PDFs gratis" },
+    en: { prep: "Preparing payment...", envia: "Sending...", correo: "Enter a valid email so we can send you the link.", nombre: "Enter your name or your practice's name.", nom2: "Enter your name or institution (at least 2 characters).", clave: "Enter a valid email and a password of at least 8 characters.", noPago: "The payment could not be started.", noEnvio: "The request could not be sent.", reg: "Create your account to keep this report", log: "Sign in to keep this report", desc: p => `One-time payment of $${p} USD for this report. No subscription.`, creaCta: "Creating account...", verif: "Checking...", yaCta: "That email already has an account. Enter your password and click Sign in & continue to payment.", badCred: "Incorrect email or password. Check your details or switch to New here to create an account.", noAuth: "Could not sign in.", noGoogle: "Could not continue with Google.", noGate: "Could not reach the payment gateway.", noAbrir: "Could not open checkout.", errEnv: "Could not send request.", noPdf: "Could not create the PDF. Please try again or write to lab@somosbivec.com.", muestra5: "Try free 5-PDF sample" },
+    pt: { prep: "Preparando pagamento...", envia: "Enviando...", correo: "Digite um e-mail válido para receber o link.", nombre: "Digite seu nome ou o da sua clínica.", nom2: "Digite seu nome ou instituição (mínimo 2 caracteres).", clave: "Digite um e-mail válido e uma senha de pelo menos 8 caracteres.", noPago: "Não foi possível iniciar o pagamento.", noEnvio: "Não foi possível enviar o pedido.", reg: "Crie sua conta para guardar este relatório", log: "Entre para guardar este relatório", desc: p => `Pagamento único de $${p} USD por este relatório. Sem assinatura.`, creaCta: "Criando conta...", verif: "Verificando...", yaCta: "Esse e-mail já tem conta. Digite sua senha e clique em Entrar e ir para o pagamento.", badCred: "E-mail ou senha incorretos. Verifique seus dados ou mude para Sou novo para criar conta.", noAuth: "Não foi possível entrar.", noGoogle: "Não foi possível continuar com o Google.", noGate: "Não foi possível conectar ao gateway de pagamento.", noAbrir: "Não foi possível abrir o pagamento.", errEnv: "Erro ao enviar.", noPdf: "Não foi possível gerar o PDF. Tente novamente ou escreva para lab@somosbivec.com.", muestra5: "Testar amostra grátis de 5 PDFs" },
+    fr: { prep: "Préparation du paiement...", envia: "Envoi...", correo: "Saisissez une adresse e-mail valide pour recevoir le lien.", nombre: "Saisissez votre nom ou celui de votre cabinet.", nom2: "Saisissez votre nom ou établissement (2 caractères minimum).", clave: "Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.", noPago: "Le paiement n’a pas pu démarrer.", noEnvio: "La demande n’a pas pu être envoyée.", reg: "Créez votre compte pour garder ce rapport", log: "Connectez-vous pour garder ce rapport", desc: p => `Paiement unique de $${p} USD pour ce rapport. Sans abonnement.`, creaCta: "Création du compte...", verif: "Vérification...", yaCta: "Cette adresse possède déjà un compte. Saisissez votre mot de passe puis cliquez sur Se connecter et passer au paiement.", badCred: "Adresse e-mail ou mot de passe incorrect. Vérifiez vos informations ou choisissez Nouveau compte.", noAuth: "Connexion impossible.", noGoogle: "Impossible de continuer avec Google.", noGate: "Impossible de joindre la passerelle de paiement.", noAbrir: "Impossible d’ouvrir le paiement.", errEnv: "Erreur lors de l’envoi.", noPdf: "Impossible de générer le PDF. Réessayez ou écrivez à lab@somosbivec.com.", muestra5: "Essayer un échantillon gratuit de 5 PDF" }
   };
   const av = () => AV_X[getPwLang()] || AV_X.es;
   /** Cuenta cada paso de la compra, sin datos personales. */
@@ -176,7 +181,7 @@
 
   function planSpec(planKey) {
     const X = PLAN_X[getPwLang()];
-    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass") return X[planKey](Boolean((_ctx || {}).esGrupo));
+    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt") return X[planKey](Boolean((_ctx || {}).esGrupo));
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
       if (getPwLang() === "pt") {
@@ -671,7 +676,11 @@
   }
 
   function getPwLang() {
-    var l = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+    if (global.BivecI18n && typeof global.BivecI18n.getLang === "function") return global.BivecI18n.getLang();
+    var p = (typeof location !== "undefined" && location.pathname) || "/";
+    var m = p.match(/^\/(en|pt|fr|de)(?:\/|$)/);
+    if (m) return m[1];
+    var l = (String((typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "es").slice(0, 2)).toLowerCase();
     return (l === "en" || l === "pt" || l === "fr" || l === "de") ? l : "es";
   }
 
@@ -760,7 +769,7 @@
       pdfDescSuffix: " - Acesso em somosbivec.com, relatórios editáveis Word (.docx), figuras 600 DPI / scripts R e garantia de 14 dias.",
       pdfPriv: "Privacidade 0-PII por design: o BIVEC Open Lab processa arquivos 100% localmente no navegador sem enviar dados identificáveis (compatível com LGPD, CEP/CONEP e RGPD).",
       pdfPayPrefix: "Instruções de pagamento e ativação: ",
-      pdfPayNote: "Documento de referência institucional. Pagamento on-line em USD (cartão, Apple/Google Pay ou PayPal) em https://somosbivec.com/instituciones/#planes ou ativação assistida via lab@somosbivec.com citando o código {CODE}. Garantia de reembolso de 14 dias."
+      pdfPayNote: "Documento de referência institucional. Pagamento on-line em USD (cartão, Apple/Google Pay ou PayPal) em https://somosbivec.com/pt/planos/ ou ativação assistida via lab@somosbivec.com citando o código {CODE}. Garantia de reembolso de 14 dias."
     },
     en: {
       close: "Close", back: "← Back", continueBtn: "Continue", backPlan: "← Back to plan",
@@ -803,7 +812,7 @@
       pdfDescSuffix: " - Access on somosbivec.com, editable Word (.docx) manuscripts, 600 DPI TIFF/PNG figures, reproducible R/Python scripts, and 14-day refund guarantee.",
       pdfPriv: "Zero-Upload Privacy by Design: BIVEC Open Lab runs 100% client-side in the browser and does not upload raw clinical files to external servers (100% browser-local architecture).",
       pdfPayPrefix: "Payment & activation instructions: ",
-      pdfPayNote: "Institutional reference quote. Pay online in USD (card, Apple/Google Pay, or PayPal) at https://somosbivec.com/instituciones/#planes or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
+      pdfPayNote: "Institutional reference quote. Pay online in USD (card, Apple/Google Pay, or PayPal) at https://somosbivec.com/en/plans/ or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
     },
     fr: {
       close: "Fermer", back: "← Retour", continueBtn: "Continuer", backPlan: "← Retour à la formule",
@@ -846,7 +855,7 @@
       pdfDescSuffix: " - Accès sur somosbivec.com, exports Word (.docx), figures 600 DPI, scripts R/Python reproductibles et garantie 14 jours.",
       pdfPriv: "Confidentialité RGPD par conception : BIVEC Open Lab exécute les calculs 100 % localement dans le navigateur sans transfert de données personnelles (conforme RGPD / CNIL).",
       pdfPayPrefix: "Instructions de paiement et d'activation : ",
-      pdfPayNote: "Devis institutionnel de référence. Paiement en ligne en USD (carte, Apple/Google Pay ou PayPal) sur https://somosbivec.com/instituciones/#planes ou activation assistée via lab@somosbivec.com avec le code {CODE}. Garantie remboursement 14 jours."
+      pdfPayNote: "Devis institutionnel de référence. Paiement en ligne en USD (carte, Apple/Google Pay ou PayPal) sur https://somosbivec.com/fr/tarifs/ ou activation assistée via lab@somosbivec.com avec le code {CODE}. Garantie remboursement 14 jours."
     },
     de: {
       close: "Schließen", back: "← Zurück", continueBtn: "Weiter", backPlan: "← Zurück zum Tarif",
@@ -889,7 +898,7 @@
       pdfDescSuffix: " - Zugang auf somosbivec.com, bearbeitbare Word-Dokumente (.docx), 600-DPI-Grafiken, R/Python-Skripte und 14 Tage Geld-zurück-Garantie.",
       pdfPriv: "DSGVO-Datenschutz by Design: BIVEC Open Lab verarbeitet alle Daten 100 % lokal im Browser ohne Upload personenbezogener Daten (100 % lokale Verarbeitung im Browser, 0 Bytes Upload).",
       pdfPayPrefix: "Zahlungs- und Aktivierungshinweise: ",
-      pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD (Karte, Apple/Google Pay oder PayPal) unter https://somosbivec.com/instituciones/#planes oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
+      pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD (Karte, Apple/Google Pay oder PayPal) unter https://somosbivec.com/en/plans/ oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
     }
   };
 
@@ -1100,7 +1109,7 @@
             <input id="bpwAuthPw" type="password" autocomplete="${mode === "register" ? "new-password" : "current-password"}" placeholder="••••••••">
           </div>
           <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn">${esc(mode === "register" ? pwT.authRegBtn : pwT.authLogBtn)}</button>
-          ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">${esc(pwT.authForgot)}</a></div>` : ""}
+          ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="${esc((global.BivecI18n && global.BivecI18n.forgotUrl) ? global.BivecI18n.forgotUrl(getPwLang()) : ({ en: "/en/account/#forgot", pt: "/pt/conta/#forgot", fr: "/fr/compte/#forgot" }[getPwLang()] || "/app/#forgot"))}" target="_blank" rel="noopener noreferrer">${esc(pwT.authForgot)}</a></div>` : ""}
           <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.back)}</button>
         </form>
       `;
@@ -1122,7 +1131,7 @@
               : (_ctx.workspaceName || "BIVEC")));
 
     const sampleBtnHtml = (_ctx.trigger === "study_zip" && _ctx.activePlan === "study_pass" && typeof _ctx.onSampleZip === "function" && Number(_ctx.totalN || 0) > 5)
-      ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">Probar muestra de 5 PDFs gratis</button>`
+      ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">${esc(av().muestra5)}</button>`
       : "";
 
     const planTabsHtml = _ctx.lockPlan ? "" : `
@@ -1293,7 +1302,7 @@
           settings: {
             displayMode: "overlay",
             theme: "light",
-            locale: "es",
+            locale: getPwLang(),
             allowLogout: false
           }
         });
@@ -1306,7 +1315,7 @@
       render();
     } catch (err) {
       _ctx.busy = false;
-      _ctx.error = err?.message || "No se pudo abrir el pago.";
+      _ctx.error = err?.message || av().noAbrir;
       render();
     }
   }
@@ -1430,7 +1439,7 @@
       render();
     } catch (err) {
       _ctx.busy = false;
-      _ctx.error = err?.message || "Error al enviar.";
+      _ctx.error = err?.message || av().errEnv;
       render();
     }
   }
@@ -1456,7 +1465,7 @@
         _ctx.error = "";
     _ctx.busy = true;
     const btn = document.getElementById("bpwAuthBtn");
-    if (btn) { btn.disabled = true; btn.textContent = mode === "register" ? "Creando cuenta..." : "Verificando..."; }
+    if (btn) { btn.disabled = true; btn.textContent = mode === "register" ? av().creaCta : av().verif; }
 
     try {
       const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
@@ -1470,14 +1479,14 @@
       if (mode === "register" && r.status === 409) {
         _ctx.busy = false;
         _ctx.authMode = "login";
-        _ctx.error = "Ese correo ya tiene cuenta. Ingresa tu contraseña y pulsa «Entrar y continuar al pago →».";
+        _ctx.error = av().yaCta;
         render();
         return;
       }
       if (r.status === 401) {
-        throw new Error("Correo o contraseña incorrectos. Verifica tus datos o cambia a «Soy nuevo» para crear cuenta.");
+        throw new Error(av().badCred);
       }
-      if (!r.ok || !d.token) throw new Error(d.error || "No se pudo autenticar.");
+      if (!r.ok || !d.token) throw new Error(d.error || av().noAuth);
       localStorage.setItem("bivec:session", d.token);
       if (d.active_workspace?.id || d.active_workspace_id) _ctx.workspaceId = d.active_workspace?.id || d.active_workspace_id;
       if (d.active_workspace?.name) _ctx.workspaceName = d.active_workspace.name;
@@ -1497,7 +1506,7 @@
       await _startCheckout();
     } catch (err) {
       _ctx.busy = false;
-      _ctx.error = err?.message || "No se pudo autenticar.";
+      _ctx.error = err?.message || av().noAuth;
       render();
     }
   }
@@ -1508,7 +1517,7 @@
     if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
     _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = "/shared/bivec-auth.js?v=20261229v394";
+      s.src = "/shared/bivec-auth.js?v=20261230v420";
       s.async = true;
       s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
       s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };
@@ -1539,7 +1548,7 @@
       await _startCheckout();
     } catch (err) {
       _ctx.busy = false;
-      _ctx.error = err?.message || "No se pudo continuar con Google.";
+      _ctx.error = err?.message || av().noGoogle;
       render();
     }
   }
@@ -1652,7 +1661,7 @@
     doc.text(payLines, 20, y + 6);
 
     doc.setFontSize(8); doc.setTextColor(100, 116, 139);
-    doc.text("BIVEC Open Lab - lab@somosbivec.com - https://somosbivec.com/instituciones/", 105, 286, { align: "center" });
+    doc.text("BIVEC Open Lab - lab@somosbivec.com - https://somosbivec.com" + ((global.BivecI18n && global.BivecI18n.route("plansBase", getPwLang())) || ({ en: "/en/plans/", pt: "/pt/planos/", fr: "/fr/tarifs/" }[getPwLang()] || "/instituciones/")), 105, 286, { align: "center" });
 
     const fname = "Proforma_" + code + "_BIVEC.pdf";
     const blob = doc.output("blob");
@@ -1684,7 +1693,7 @@
       render();
     } catch (e) {
       _ctx.busy = false;
-      _ctx.error = "No se pudo generar el PDF. Reintenta o escríbenos a lab@somosbivec.com.";
+      _ctx.error = av().noPdf;
       render();
     }
   }

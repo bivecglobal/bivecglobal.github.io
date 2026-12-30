@@ -6,7 +6,7 @@
   var API_BASE = "https://api.somosbivec.com";
   var BFES_DOI = "https://doi.org/10.5281/zenodo.25072172";
   var BFES_CONCEPT_DOI = "https://doi.org/10.5281/zenodo.25072171";
-  var SOFTWARE_URL = "https://somosbivec.com/herramientas/";
+  var SOFTWARE_URL = "https://somosbivec.com/en/tools/";
   var SOFTWARE_CITATION =
     "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/";
   var BFES_CITATION =
@@ -787,7 +787,7 @@
   }
 
   var NEXT_STEP_FLOW = {
-    "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Next step: Consent form →" },
+    "/herramientas/tamano-muestral-tesis/": { href: "/en/tools/statistical-power-calculator/", label: "Next step: Statistical power (G*Power) →" },
     "/herramientas/consentimiento-informado-tesis/": { href: "/en/tools/expert-content-validity-form-word/", label: "Next step: Expert judgment form →" },
     "/herramientas/formato-juicio-expertos-word/": { href: "/en/tools/aikens-v-content-validity/", label: "Next step: Aiken's V →" },
     "/herramientas/v-de-aiken/": { href: "/en/tools/cronbach-alpha-mcdonald-omega/", label: "Next step: Alpha and omega reliability →" },
@@ -814,7 +814,7 @@
     var pth = String((document.documentElement.getAttribute("data-es")||location.pathname) || "/");
     if (!pth.endsWith("/")) pth += "/";
     var next = NEXT_STEP_FLOW[pth] || { href: "/en/tests/", label: "See the free tests →" };
-    var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
+    var shareUrl = String(location.href || "https://somosbivec.com/en/tools/").split("#")[0];
     var waMsg = "Here is a free tool from BIVEC Open Lab (it makes APA 7 tables ready for Word, no SPSS needed): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     var bar = document.createElement("div");

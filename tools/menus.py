@@ -174,10 +174,8 @@ if __name__ == "__main__":
         if rel[0] == "node_modules": continue
         s = open(f, encoding="utf-8", newline="").read()
         nl = "\r\n" if "\r\n" in s else "\n"
-        if rel[0] in ("en", "pt", "fr"): continue  # los escribe tools/espejo/cabecera.py
-        et, menu = IDIOMAS.get(rel[0], (None, None)) if len(rel) > 1 else (None, None)
-        t = re.sub(r'<nav class="bvc-nav".*?</nav>', lambda _: (nav(menu, et) if menu else nav()).replace("\n", nl), s, count=1, flags=re.S)
-        if menu: t = re.sub(r'(<nav class="bvc-mob-list"[^>]*>).*?</nav>', lambda x: x[1] + mob(menu) + "</nav>", t, count=1, flags=re.S)
+        if rel[0] in ("en", "pt", "fr", "de"): continue  # los escribe tools/espejo/cabecera.py (de/ archivado)
+        t = re.sub(r'<nav class="bvc-nav".*?</nav>', lambda _: nav().replace("\n", nl), s, count=1, flags=re.S)
         if '<nav class="bvm-tabs' in t:
             t = re.sub(r'<nav class="bvm-tabs\b.*?</nav>', lambda _: dock_html(rel, 'id="bvcCmdkTrigger"' in t), t, count=1, flags=re.S)
         if t != s: open(f, "w", encoding="utf-8", newline="").write(t); n += 1

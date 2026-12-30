@@ -3,8 +3,11 @@
 (function () {
   "use strict";
   if (window.BivecMovil) return;
-  var D = document, H = D.documentElement, L = (H.lang || "es").slice(0, 2), P = location.pathname, mq = matchMedia("(max-width:680px)");
-  var X = { es: ["Tests", "Studio", "Calc.", "Buscar", "Menú", "Comparar con", "Ver las {n} filas", "Ver menos", "Mi panel", "Navegación principal del celular"], en: ["Studio", "Cleaner", "Datasets", "Search", "Menu", "Compare with", "Show all {n} rows", "Show less", "Account", "Mobile main navigation"], pt: ["Studio", "Limpeza", "", "Buscar", "Menu", "Comparar com", "Ver as {n} linhas", "Ver menos", "Conta", "Navegação principal do celular"], fr: ["Studio", "", "", "Chercher", "Menu", "Comparer avec", "Voir les {n} lignes", "Voir moins", "Compte", "Navigation principale mobile"], de: ["Studio", "", "", "Suche", "Menü", "Vergleichen mit", "Alle {n} Zeilen", "Weniger", "Konto", "Mobile Hauptnavigation"] }[L] || null;
+  var D = document, H = D.documentElement, P = location.pathname, mq = matchMedia("(max-width:680px)");
+  var L = (window.BivecI18n && window.BivecI18n.getLang)
+    ? window.BivecI18n.getLang(P, H.lang)
+    : ((P.match(/^\/(en|pt|fr|de)(?:\/|$)/) || [])[1] || (H.lang || "es").slice(0, 2).toLowerCase());
+  var X = { es: ["Tests", "Studio", "Calc.", "Buscar", "Menú", "Comparar con", "Ver las {n} filas", "Ver menos", "Mi panel", "Navegación principal del celular"], en: ["Tests", "Studio", "Calc.", "Search", "Menu", "Compare with", "Show all {n} rows", "Show less", "Account", "Mobile main navigation"], pt: ["Testes", "Studio", "Calc.", "Buscar", "Menu", "Comparar com", "Ver as {n} linhas", "Ver menos", "Conta", "Navegação principal do celular"], fr: ["Tests", "Studio", "Calc.", "Chercher", "Menu", "Comparer avec", "Voir les {n} lignes", "Voir moins", "Compte", "Navigation principale mobile"], de: ["Studio", "", "", "Suche", "Menü", "Vergleichen mit", "Alle {n} Zeilen", "Weniger", "Konto", "Mobile Hauptnavigation"] }[L] || null;
   if (!X) { H.classList.remove("bvm-pre"); return; }
   H.classList.add("bvm-js");
   var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-[^/]+\/(index\.html)?$/.test(P);
@@ -157,7 +160,12 @@
   function barra() {
     if (!D.querySelector("header.bvc-hdr") || D.body.getAttribute("data-bvc-no-top") === "1" || D.querySelector(".mob-nav") || test) return;
     // v365 Opción 1 Híbrida + barra pre-pintada sin CLS: ES = Tests | Studio | Calc. | Buscar | Menú (cambia a Mi panel si hay sesión).
-    var nav0 = D.querySelector(".bvm-tabs"), R = L === "es" ? ["/evaluacion/", "/studio/", "/herramientas/"] : Array.prototype.map.call(nav0 ? nav0.querySelectorAll("a[href]:not([data-cuenta])") : [], function (a) { return a.getAttribute("href"); });
+    var nav0 = D.querySelector(".bvm-tabs");
+    var i18nDock = window.BivecI18n && window.BivecI18n.DOCK && window.BivecI18n.DOCK[L];
+    var fallbackR = L === "es" ? ["/evaluacion/", "/studio/", "/herramientas/"] : (i18nDock ? i18nDock.map(function (it0) { return window.BivecI18n.route(it0.route, L); }).filter(Boolean) : ({ en: ["/en/tests/", "/en/studio/", "/en/tools/"], pt: ["/pt/avaliacao/", "/pt/studio/", "/pt/ferramentas/"], fr: ["/fr/tests/", "/fr/studio/", "/fr/outils/"] }[L] || []));
+    var domR = Array.prototype.map.call(nav0 ? nav0.querySelectorAll("a[href]:not([data-cuenta])") : [], function (a) { return a.getAttribute("href"); });
+    var R = L === "es" ? ["/evaluacion/", "/studio/", "/herramientas/"] : (domR.length ? domR : fallbackR);
+    var acctHref = (window.BivecI18n && window.BivecI18n.accountUrl) ? window.BivecI18n.accountUrl(L) : ({ en: "/en/account/", pt: "/pt/conta/", fr: "/fr/compte/" }[L] || "/app/");
     var icoTests = icono('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>');
     var icoStudio = icono('<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>');
     var icoCalc = icono('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>');
@@ -177,7 +185,7 @@
       var E = H.getAttribute("data-es") || "", busca = function (x) { for (var i = 0; i < R.length; i++) if (x.test(R[i])) return i; return -1; };
       if (stMod.test(P) || /\/studio\/$/.test(P)) cual = busca(/\/studio\/$/);
       else if (/^\/(evaluacion|big-five|phq-|gad-7|burnout|orientacion|escala-|test-)/.test(E) || /^\/(pt\/(avaliacao|big-five|phq-gad|burnout|escala-|orientacao)|en\/(tests|big-five|phq-9|holland|burnout|rosenberg)|fr\/(tests|test-|echelle))/.test(P)) cual = busca(/\/(tests|avaliacao)\/$/);
-      else if (/^\/(en\/tools|pt\/ferramentas|fr\/outils)\//.test(P) || /survey-data-cleaner|limpeza-dados/.test(P)) cual = busca(/\/(tools|ferramentas|outils)\/$/);
+      else if (/^\/(en\/tools|pt\/ferramentas|fr\/outils)\//.test(P) || /survey-data-cleaner|limpeza-dados|nettoyer-enquete-excel/.test(P)) cual = busca(/\/(tools|ferramentas|outils)\/$/);
       if (nav0) Array.prototype.forEach.call(nav0.querySelectorAll("a[href]:not([data-cuenta])"), function (a, i) { if (i === cual) a.setAttribute("aria-current", "page"); });
     }
     var nav = D.querySelector(".bvm-tabs"), ya = !!nav;
@@ -192,7 +200,7 @@
       var slot = nav.querySelector("[data-slot5]"); if (!slot) return;
       var signed = false; try { signed = !!localStorage.getItem("bivec:session"); } catch (e) {}
       if (signed) {
-        slot.innerHTML = '<a href="/app/" rel="nofollow" data-cuenta' + (en("/app/") ? ' aria-current="page"' : "") + ">" + icoAcct + "<span>" + X[8] + "</span></a>";
+        slot.innerHTML = '<a href="' + acctHref + '" rel="nofollow" data-cuenta' + (en(acctHref) ? ' aria-current="page"' : "") + ">" + icoAcct + "<span>" + X[8] + "</span></a>";
       } else {
         slot.innerHTML = '<button type="button" data-menu aria-label="' + X[4] + '">' + icoMenu + "<span>" + X[4] + "</span></button>";
         var bm = slot.querySelector("[data-menu]");

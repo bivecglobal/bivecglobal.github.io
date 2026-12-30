@@ -12,11 +12,19 @@
   var K_PROF = "bivec:informe_prof";
   // Cómo se llama el registro que acompaña a la firma en cada país.
   var REG = { BR: "Registro profissional (CRP)", PT: "Cédula profissional (OPP)", EC: "Registro profesional", MX: "Cédula profesional", CO: "Tarjeta profesional", PE: "N.º de colegiatura (C.Ps.P.)", CL: "Registro profesional", ES: "N.º de colegiado/a", AR: "Matrícula profesional", UY: "Registro profesional", BO: "Matrícula profesional", PY: "Registro profesional", VE: "N.º de colegiado/a (FPV)", CR: "Código profesional (CPPCR)", GT: "N.º de colegiado/a", HN: "N.º de colegiado/a", SV: "N.º de junta (JVPP)", NI: "Registro profesional", PA: "Idoneidad profesional", DO: "Exequátur / N.º de colegiado", PR: "Licencia profesional", CU: "Registro profesional", GQ: "Registro profesional", US: "License number" };
+  var REG_PT = { BR: "Registro profissional (CRP)", PT: "Cédula profissional (OPP)", AO: "Registro profissional", MZ: "Registro profissional", CV: "Registro profissional", XX: "Registro profissional" };
   var PAIS = { BR: "Brasil", PT: "Portugal", AR: "Argentina", BO: "Bolivia", CL: "Chile", CO: "Colombia", CR: "Costa Rica", CU: "Cuba", DO: "República Dominicana", EC: "Ecuador", SV: "El Salvador", ES: "España", US: "Estados Unidos", GT: "Guatemala", GQ: "Guinea Ecuatorial", HN: "Honduras", MX: "México", NI: "Nicaragua", PA: "Panamá", PY: "Paraguay", PE: "Perú", PR: "Puerto Rico", UY: "Uruguay", VE: "Venezuela" };
+  var PAIS_PT = { BR: "Brasil", PT: "Portugal", AO: "Angola", MZ: "Moçambique", CV: "Cabo Verde", GW: "Guiné-Bissau", TL: "Timor-Leste", XX: "Outro país" };
   var XI = (typeof window !== "undefined" && window.BIVEC_INFORME_I18N) || null; // inglés y francés
   if (XI) { REG = {}; PAIS = XI.paises; }
-  function isPt(m) { return !!((m && /^pt/i.test(m.lang || "")) || (typeof document !== "undefined" && /^pt/i.test((document.documentElement && document.documentElement.lang) || ""))); }
-  var regLbl = function (p, pt) { return REG[p] || (XI ? XI.reg : pt ? "Registro profissional" : "Registro profesional"); };
+  function isPt(m) {
+    if (m && /^pt/i.test(m.lang || "")) return true;
+    if (global.BivecI18n && typeof global.BivecI18n.getLang === "function") return global.BivecI18n.getLang() === "pt";
+    if (typeof location !== "undefined" && /^\/pt(\/|$)/.test(location.pathname || "")) return true;
+    return !!(typeof document !== "undefined" && /^pt/i.test((document.documentElement && document.documentElement.lang) || ""));
+  }
+  function paisesDe(pt) { return XI ? XI.paises : pt ? PAIS_PT : PAIS; }
+  var regLbl = function (p, pt) { return XI ? XI.reg : pt ? (REG_PT[p] || "Registro profissional") : (REG[p] || "Registro profesional"); };
   function L(pt) {
     if (XI) return XI.ui;
     return pt ? {
@@ -29,8 +37,8 @@
       completarNom: "[Preencher: nome do profissional]", completarBox: "[Preencher]",
       firmaResp: "Assinatura responsável", nomProf: "Nome do profissional", porCompletar: "a preencher",
       fechaEmision: "Data de emissão: ", escanea1: "Escaneie para verificar", escanea2: "as pontuações · ",
-      qrAlt: "QR para verificar as pontuações", qrTxt: "Escaneie para verificar as pontuações · ",
-      qrBox: "O QR verificável das pontuações é incluído automaticamente ao gerar o PDF ou Word.",
+      qrAlt: "QR para verificar as pontuações", qrTxt: "Escaneie para verificar as pontuações (verificador em espanhol) · ",
+      qrBox: "O QR verificável das pontuações (abre o verificador geral em espanhol) é incluído automaticamente ao gerar o PDF ou Word.",
       pagina: "Página ", de: " de ", muestra: "AMOSTRA", wm: "PRÉVIA",
       cropTitle: "Ajuste e recorte seu logo (arraste para centralizar)", orig: "Original", horiz: "Horizontal", cuad: "Quadrado",
       stripBg: "Remover fundo sólido (branco ou preto)", aplicarLogo: "Aplicar logo", cancelar: "Cancelar",
@@ -52,7 +60,8 @@
       falta1: "Falta 1 texto a preencher (opcional).", faltaN: function (n) { return "Faltam " + n + " textos a preencher (opcional)."; },
       autoBtn: "Completar rascunho inteligente", irSig: "Ir ao próximo",
       prep: "Preparando…", wordOk: "Relatório Word baixado.", pdfOk: "PDF baixado.", errGen: "Não foi possível gerar o arquivo.",
-      logoOkMsg: "Logo recortado e aplicado ao vivo.", logoBig: "O logo pesa mais de 4 MB. Use um arquivo menor.",
+      errGraf: "Não foi possível preparar o gráfico.", errPdfLib: "Não foi possível carregar o gerador de PDF. Verifique sua conexão.",
+      logoPuesto: "Logo aplicado ao relatório.", logoOkMsg: "Logo recortado e aplicado ao vivo.", logoBig: "O logo pesa mais de 4 MB. Use um arquivo menor.",
       logoErr: "Não foi possível ler essa imagem. Tente PNG ou JPG.",
       draftOk: function (n) { return "Rascunho preenchido (" + n + " campos). Revise antes de assinar."; },
       draftFull: "Todos os textos já estão preenchidos.",
@@ -96,6 +105,7 @@
       falta1: "Falta 1 texto por completar (opcional).", faltaN: function (n) { return "Faltan " + n + " textos por completar (opcional)."; },
       autoBtn: "Completar borrador inteligente", irSig: "Ir al siguiente",
       prep: "Preparando…", wordOk: "Informe Word descargado.", pdfOk: "PDF descargado.", errGen: "No se pudo generar el archivo.",
+      errGraf: "No se pudo preparar el gráfico.", errPdfLib: "No se pudo cargar el generador de PDF. Revisa tu conexión.",
       logoPuesto: "Logo puesto en tu informe.", logoOkMsg: "Logo recortado y aplicado en vivo.", logoBig: "El logo pesa más de 4 MB. Usa uno más liviano.",
       logoErr: "No se pudo leer esa imagen. Prueba con PNG o JPG.",
       draftOk: function (n) { return "Borrador completado (" + n + " campos). Revísalo antes de firmar."; },
@@ -156,7 +166,7 @@
     s += '<polygon fill="#' + NAVY + '" fill-opacity=".16" stroke="#' + NAVY + '" stroke-width="2.4" points="' + O.map(function (c, i) { return pt(i, m[c].v / 20).join(","); }).join(" ") + '"/>';
     O.forEach(function (c, i) { var p = pt(i, m[c].v / 20), q = pt(i, 1.2); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.500" fill="#' + NAVY + '"/>' + tx(q[0], +q[1] + 4, c, { b: 1, z: 14, a: "middle", c: NAVY }); });
     g.filas.forEach(function (f, i) { var y = 14 + i * 40, W = 380; s += tx(310, y + 8, (i + 1) + ". " + f.n + " (" + f.c + ")", { b: i < 3, z: 13 }) + tx(687, y + 8, f.v + " / 20", { b: i < 3, z: 13, a: "end", c: NAVY }) + '<rect x="310" y="' + (y + 14) + '" width="' + W + '" height="9" fill="#EBEFF4"/><rect x="310" y="' + (y + 14) + '" width="' + (f.v / 20 * W) + '" height="9" fill="#' + (i < 3 ? NAVY : "9AA8BC") + '"/>'; });
-    return svg(690, 258, s, "Hexágono de Holland y puntaje de las seis áreas");
+    return svg(690, 258, s, g.alt || (XI ? (XI.lang === "fr" ? "Hexagone de Holland et scores des six domaines" : "Holland hexagon and scores across the six areas") : isPt() ? "Hexágono de Holland e pontuações das seis áreas" : "Hexágono de Holland y puntaje de las seis áreas"));
   }
   /** Barras por nivel: el color y el nombre del nivel los da la norma. filas: [{n, v, max, txt, color, corte}] */
   function gBarras(g) {
@@ -169,7 +179,7 @@
   function png(d, escala) {
     return new Promise(function (ok, mal) {
       var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = d.w * escala; c.height = d.h * escala; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL("image/png")); };
-      i.onerror = function () { mal(new Error("No se pudo preparar el gráfico.")); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.s);
+      i.onerror = function () { mal(new Error(L(isPt()).errGraf || L(isPt()).errGen)); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.s);
     });
   }
 
@@ -279,9 +289,9 @@
 
   // ---------- PDF ----------
   var CDN = "https://cdn.jsdelivr.net/npm/", SRI = [["jspdf@4.2.1/dist/jspdf.umd.min.js", "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3"], ["jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js", "sha384-voAWf+DQNBx+Eya8tGEw2DHSo8aPM0bTyJhi+ZbLLfV6HzrvPV/UqIvc3+ULj7bS"]];
-  function carga(i) { return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = CDN + SRI[i][0]; s.integrity = SRI[i][1]; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = function () { s.remove(); mal(new Error("No se pudo cargar el generador de PDF. Revisa tu conexión.")); }; document.head.appendChild(s); }); }
+  function carga(i) { return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = CDN + SRI[i][0]; s.integrity = SRI[i][1]; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = function () { s.remove(); mal(new Error(L(isPt()).errPdfLib || L(isPt()).errGen)); }; document.head.appendChild(s); }); }
   async function libs() { if (!(global.jspdf && global.jspdf.jsPDF)) await carga(0); if (!global.jspdf.jsPDF.API.autoTable) await carga(1); }
-  function lat(s) { return String(s == null ? "" : s).replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/[→›]/g, "a").replace(/−/g, "-").replace(/α/g, "alfa").replace(/×/g, "x").replace(/[\u00A0\u202F]/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); }
+  function lat(s) { return String(s == null ? "" : s).replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/[→›]/g, "->").replace(/−/g, "-").replace(/α/g, XI ? "alpha" : "alfa").replace(/×/g, "x").replace(/[\u00A0\u202F]/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); }
   var rgb = function (h) { return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
   /** Marca de agua de la página activa. */
   function marcaAgua(doc, txt) { doc.saveGraphicsState(); doc.setGState(new doc.GState({ opacity: .16 })); doc.setFont("helvetica", "bold"); doc.setFontSize(74); doc.setTextColor(70, 80, 95); doc.text(txt || "MUESTRA", 62, 200, { angle: 45 }); doc.text(txt || "MUESTRA", 62, 110, { angle: 45 }); doc.restoreGraphicsState(); }
@@ -331,7 +341,7 @@
     var auto = /^(autoadministrado|an[oóô]nimo|bivec open lab)?$/i;
     var defPais = XI ? XI.pais : pt ? "BR" : "EC";
     var E = { texto: {}, ficha: {}, oculta: {}, firma: m.firma !== false, qr: p.qr !== 0, sal: "", prof: !auto.test(m.evaluador || "") ? m.evaluador : (p.prof || rd.evaluator || ""), registro: p.registro || "", pais: (pt && !p.pais) ? "BR" : (p.pais || m.pais || defPais), centro: !auto.test(m.centro || "") ? m.centro : (p.centro || rd.clinic || ""), logo: logoOk(m.logo) || logoOk(logo), emision: m.emision || fechaLarga(pt) };
-    if (!PAIS[E.pais]) E.pais = defPais;
+    if (!paisesDe(pt)[E.pais]) E.pais = defPais;
     return E;
   }
   /** La firma sale solo si quien la pone lo pidió, o si abre el informe desde su panel de evaluador.
@@ -359,19 +369,19 @@
   var FRASES_PT = [
     [/atitude|apresenta|compreens/, ["A pessoa compreendeu as instruções e respondeu sem auxílio.", "Apresentou atitude colaborativa durante a aplicação.", "A aplicação ocorreu em ambiente tranquilo e sem interrupções."]],
     [/outras (t[eé]cnicas|fontes)/, ["Complementado com entrevista clínica individual.", "Observação comportamental realizada durante a aplicação.", "Não foram utilizadas outras técnicas além deste instrumento."]],
-    [/motivo|solicita|demanda|objetivo/, ["Avaliação solicitada por iniciativa própria para autoconhecimento e acompanhamento.", "Aplicação realizada como linha de base antes do plano de acompanhamento."]],
-    [/integra|contexto|an[aá]lise/, ["As pontuações convergem com o relato colhido em entrevista.", "Os resultados devem ser interpretados em conjunto com a história de vida atual."]],
+    [/motivo|solicita|demanda|objetivo|momento atual|decis[aã]o|carreira|estudo/, ["Avaliação solicitada por iniciativa própria para autoconhecimento e acompanhamento.", "Aplicação realizada como linha de base antes do plano de acompanhamento."]],
     [/conclu|s[ií]ntese/, ["Os resultados refletem o momento atual e não constituem diagnóstico isolado.", "Recomenda-se ampliar a investigação clínica antes de decisões formais."]],
+    [/integra|contexto|an[aá]lise/, ["As pontuações convergem com o relato colhido em entrevista.", "Os resultados devem ser interpretados em conjunto com a história de vida atual."]],
     [/passos|plano|recomenda|encaminha|acompanha/, ["Realizar sessão de devolutiva explicando os resultados com clareza.", "Agendar retorno de acompanhamento em 30 dias.", "Repetir o rastreio em 4 a 8 semanas para acompanhar a evolução."]]
   ];
   function claveSug(p) {
     p = String(p || "").toLowerCase();
-    if (XI) return /reason|asked|visit|situation|motif|demande/.test(p) ? "motivo" : /analysis|analyse|conclu|summary|synth/.test(p) ? "conclu" : /steps|plan|follow|étapes|suivi/.test(p) ? "rec" : "";
+    if (XI) return /conclu|summary|synth/.test(p) ? "conclu" : /reason|asked|visit|situation|decision|motif|demande|décision/.test(p) ? "motivo" : /analysis|analyse/.test(p) ? "conclu" : /steps|plan|follow|étapes|suivi/.test(p) ? "rec" : "";
     if (/se evaluó al grupo/.test(p)) return "objetivo"; if (/eligió a los participantes/.test(p)) return "muestra"; if (/seguimiento acordados/.test(p)) return "rec";
-    if (/pide la evaluación|motivo|la solicita|solicita la evaluación|proceso, puesto|momento en que está|demanda|objetivo/.test(p)) return "motivo";
+    if (/pide la evaluación|motivo|la solicita|solicita la evaluación|proceso, puesto|momento en que está|momento atual|decis[aã]o|carreira|demanda|objetivo/.test(p)) return "motivo";
+    if (/conclu|respuesta a la pregunta|s[ií]ntese/.test(p)) return "conclu";
     if (/actitud|presentación|contexto|otras (técnicas|fuentes)|exige el puesto|fortalezas|atitude|outras (t[eé]cnicas|fontes)|observa/.test(p)) return "obs";
     if (/integración|relación entre|análisis|integra|an[aá]lise/.test(p)) return "analisis";
-    if (/conclu|respuesta a la pregunta|s[ií]ntese/.test(p)) return "conclu";
     if (/pasos|plan|medidas|actividades|conviene hacer|seguimiento|passos|plano|recomenda|encaminha|acompanha/.test(p)) return "rec";
     return "";
   }
@@ -603,7 +613,7 @@
       var P = pro();
       var faltaN = faltan(m, E).length;
       var datos = m.firma === false ? "" : '<h3>' + esc(ui.quienFirma) + '</h3><p>' + esc(ui.quienFirmaSub) + '</p>'
-        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + '><span>' + esc(ui.soyPro) + '</span></label><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>';
+        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + '><span>' + esc(ui.soyPro) + '</span></label><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(paisesDe(pt)).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + paisesDe(pt)[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>';
       return datos + '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo' + (E.logo ? " tres" : "") + '">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b sm">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
         + cropHtml()
         + (crop || pt || XI ? "" : '<details class="bvi-ml"' + (E.logo ? "" : " open") + '><summary>' + esc(ui.misLogos) + '</summary><div id="bviLogos"></div></details>')
@@ -683,7 +693,7 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v418"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v420"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
@@ -733,7 +743,7 @@
         var outUrl = dibujaCrop(true);
         if (outUrl) {
           if (pt || XI) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v418"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v420"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
         }
         return;

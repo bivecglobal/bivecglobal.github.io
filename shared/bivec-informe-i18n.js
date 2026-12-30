@@ -1,7 +1,10 @@
 /* BIVEC Open Lab: textos del informe en inglés y francés. Se carga antes de bivec-informe.js en las páginas en/ y fr/. */
 (function (g) {
   "use strict";
-  var l = (document.documentElement.lang || "").slice(0, 2);
+  var pth = (typeof location !== "undefined" && location.pathname) || "/";
+  var l = (g.BivecI18n && typeof g.BivecI18n.getLang === "function")
+    ? g.BivecI18n.getLang(pth, document.documentElement && document.documentElement.lang)
+    : ((pth.match(/^\/(en|fr)(?:\/|$)/) || [])[1] || (document.documentElement.lang || "").slice(0, 2).toLowerCase());
   var EN = {
     lang: "en", loc: "en-US", reg: "License or registration no.", dec: ".",
     paises: { US: "United States", CA: "Canada", GB: "United Kingdom", IE: "Ireland", AU: "Australia", NZ: "New Zealand", IN: "India", ZA: "South Africa", NG: "Nigeria", KE: "Kenya", GH: "Ghana", PH: "Philippines", SG: "Singapore", XX: "Other country" }, pais: "US",
@@ -15,8 +18,8 @@
       completarNom: "[Fill in: professional's name]", completarBox: "[Fill in]",
       firmaResp: "Signature", nomProf: "Professional's name", porCompletar: "to fill in",
       fechaEmision: "Date of issue: ", escanea1: "Scan to check", escanea2: "the scores · ",
-      qrAlt: "QR code to check the scores", qrTxt: "Scan to check the scores · ",
-      qrBox: "The QR code to check the scores is added when you create the PDF or Word file.",
+      qrAlt: "QR code to check the scores", qrTxt: "Scan to check the scores (verifier in Spanish) · ",
+      qrBox: "The QR code to check the scores (opens the general verifier in Spanish) is added when you create the PDF or Word file.",
       pagina: "Page ", de: " of ", muestra: "SAMPLE", wm: "PREVIEW",
       cropTitle: "Adjust and crop your logo (drag to centre)", orig: "Original", horiz: "Horizontal", cuad: "Square",
       stripBg: "Remove solid background (white or black)", aplicarLogo: "Use logo", cancelar: "Cancel",
@@ -38,6 +41,7 @@
       falta1: "1 text still to fill in (optional).", faltaN: function (n) { return n + " texts still to fill in (optional)."; },
       autoBtn: "Complete the draft", irSig: "Go to next",
       prep: "Preparing…", wordOk: "Word report downloaded.", pdfOk: "PDF downloaded.", errGen: "The file could not be created.",
+      errGraf: "The chart could not be prepared.", errPdfLib: "Could not load the PDF generator. Check your connection.",
       logoPuesto: "Logo added to your report.", logoOkMsg: "Logo cropped and added.", logoBig: "The logo is larger than 4 MB. Use a smaller file.",
       logoErr: "That image could not be read. Try PNG or JPG.",
       draftOk: function (n) { return "Draft completed (" + n + " fields). Check it before signing."; },
@@ -53,8 +57,8 @@
       [/attitude|presentation|procedure/i, ["The person understood the instructions and answered without help.", "The person was cooperative throughout.", "The questionnaire was answered in a quiet place without interruptions."]],
       [/other (techniques|sources)/i, ["Complemented with an individual interview.", "The person was observed while answering.", "No other techniques were used: this report is based on the questionnaire only."]],
       [/reason|asked|visit|situation|decision/i, ["The person asked for the assessment for self-knowledge.", "The assessment sets a starting point before follow-up begins."]],
-      [/analysis|scores fit|context/i, ["The scores match what the person said in the interview.", "The results should be read together with the person's history and current situation."]],
       [/conclu|summary/i, ["The results describe the present moment and are not a diagnosis on their own.", "A fuller assessment is recommended before any decision is made."]],
+      [/analysis|scores fit|context/i, ["The scores match what the person said in the interview.", "The results should be read together with the person's history and current situation."]],
       [/steps|plan|follow/i, ["Explain the results to the person in a feedback session.", "Arrange a follow-up appointment in 30 days.", "Repeat the assessment in 3 months to compare."]]
     ]
   };
@@ -71,8 +75,8 @@
       completarNom: "[Compléter : nom du professionnel]", completarBox: "[Compléter]",
       firmaResp: "Signature", nomProf: "Nom du professionnel", porCompletar: "à compléter",
       fechaEmision: "Date d'édition : ", escanea1: "Scannez pour vérifier", escanea2: "les scores · ",
-      qrAlt: "QR code pour vérifier les scores", qrTxt: "Scannez pour vérifier les scores · ",
-      qrBox: "Le QR code de vérification des scores est ajouté au moment de créer le PDF ou le Word.",
+      qrAlt: "QR code pour vérifier les scores", qrTxt: "Scannez pour vérifier les scores (vérificateur en espagnol) · ",
+      qrBox: "Le QR code de vérification des scores (ouvre le vérificateur général en espagnol) est ajouté au moment de créer le PDF ou le Word.",
       pagina: "Page ", de: " sur ", muestra: "EXEMPLE", wm: "APERÇU",
       cropTitle: "Ajustez et recadrez votre logo (faites glisser pour centrer)", orig: "Original", horiz: "Horizontal", cuad: "Carré",
       stripBg: "Retirer le fond uni (blanc ou noir)", aplicarLogo: "Utiliser ce logo", cancelar: "Annuler",
@@ -94,6 +98,7 @@
       falta1: "Il reste 1 texte à compléter (facultatif).", faltaN: function (n) { return "Il reste " + n + " textes à compléter (facultatif)."; },
       autoBtn: "Compléter le brouillon", irSig: "Aller au suivant",
       prep: "Préparation…", wordOk: "Rapport Word téléchargé.", pdfOk: "PDF téléchargé.", errGen: "Le fichier n'a pas pu être créé.",
+      errGraf: "Le graphique n'a pas pu être préparé.", errPdfLib: "Impossible de charger le générateur PDF. Vérifiez votre connexion.",
       logoPuesto: "Logo ajouté au rapport.", logoOkMsg: "Logo recadré et ajouté.", logoBig: "Le logo dépasse 4 Mo. Utilisez un fichier plus léger.",
       logoErr: "Cette image n'a pas pu être lue. Essayez en PNG ou JPG.",
       draftOk: function (n) { return "Brouillon complété (" + n + " champs). Relisez avant de signer."; },
@@ -109,8 +114,8 @@
       [/attitude|présentation/i, ["La personne a compris les consignes et a répondu sans aide.", "Elle s'est montrée coopérative pendant toute la passation.", "La passation a eu lieu dans un endroit calme, sans interruption."]],
       [/autres (techniques|sources)/i, ["Complété par un entretien individuel.", "La personne a été observée pendant la passation.", "Aucune autre technique n'a été utilisée : ce rapport repose uniquement sur le questionnaire."]],
       [/motif|demande|situation|décision/i, ["La personne a demandé l'évaluation pour mieux se connaître.", "L'évaluation sert de point de départ avant le suivi."]],
-      [/analyse|lien entre|contexte/i, ["Les scores concordent avec ce que la personne a dit en entretien.", "Les résultats se lisent avec l'histoire et la situation actuelle de la personne."]],
       [/conclu|synthèse/i, ["Les résultats décrivent le moment présent et ne constituent pas un diagnostic à eux seuls.", "Une évaluation plus complète est recommandée avant toute décision."]],
+      [/analyse|lien entre|contexte/i, ["Les scores concordent avec ce que la personne a dit en entretien.", "Les résultats se lisent avec l'histoire et la situation actuelle de la personne."]],
       [/étapes|plan|suivi/i, ["Expliquer les résultats à la personne lors d'une restitution.", "Fixer un rendez-vous de suivi dans 30 jours.", "Refaire l'évaluation dans 3 mois pour comparer."]]
     ]
   };

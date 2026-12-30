@@ -200,6 +200,12 @@ def codigo_pagina(s, l):
         s = re.sub(r'([≥≤] ?)(\d+),(\d+)', r'\1\2.\3', s)
         s = s.replace('.replace(/^0,/, ",").replace(/^-0,/, "-,")', '.replace(/^0\\./, ".").replace(/^-0\\./, "-.")').replace('? "ρ" : "r") + " = " + S.fmt(', '? "ρ" : "r") + " = " + S.fmtP0(')
     s = re.sub(r'href=\\"(/[^"\\]*)\\"', lambda m: 'href=\\"' + ruta(m.group(1), l) + '\\"', s)
+    def _js_rutas(m):
+        tag, body = m.group(1), m.group(2)
+        if 'ld+json' in tag or ' src=' in tag: return m.group(0)
+        body = re.sub(r'(["\'])(/(?:studio|herramientas|evaluacion)/[^"\']*)\1', lambda k: k.group(1) + ruta(k.group(2), l) + k.group(1) if ruta(k.group(2), l) != k.group(2) else k.group(0), body)
+        return tag + body + '</script>'
+    s = re.sub(r'(<script\b[^>]*>)([\s\S]*?)</script>', _js_rutas, s, flags=re.I)
     if l != 'fr': s = re.sub(r'(<option[^>]*>)([^<]*)', lambda m: m.group(1) + re.sub(r'(\d) %', r'\1%', re.sub(r'(\d),(\d)', r'\1.\2', m.group(2)) if l == 'en' else m.group(2)), s)
     s = re.sub(r'(</strong>) (?=[,.])', r'\1', s)
     if l != 'fr': s = re.sub(r'(["\']) %(?= ?["\'(,;)<])', r'\1%', s)
@@ -268,7 +274,7 @@ def con_local(s, es, l):
 def plantilla(l): return open(os.path.join(AQUI, 'plantilla', l + '.html'), encoding='utf8').read().split('<!--MAIN-->')
 def alternos(es):
     r = RUTAS[es]; U = 'https://somosbivec.com'
-    return ''.join(f'  <link rel="alternate" hreflang="{h}" href="{U}{p}" />\n' for h, p in [('es', es)] + ([('pt-BR', r['pt'])] if r.get('pt') else []) + ([('en', r['en'])] if r.get('en') else []) + ([('fr', r['fr'])] if r.get('fr') else []) + [('x-default', es)])
+    return ''.join(f'  <link rel="alternate" hreflang="{h}" href="{U}{p}" />\n' for h, p in [('es', es)] + ([('pt-BR', r['pt']), ('pt', r['pt'])] if r.get('pt') else []) + ([('en', r['en'])] if r.get('en') else []) + ([('fr', r['fr'])] if r.get('fr') else []) + [('x-default', es)])
 def pon_alternos(s, es):
     s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\r?\n?', '', s)
     return re.sub(r'([ \t]*<link rel="canonical"[^>]*>)\r?\n', lambda m: m.group(1) + '\n' + alternos(es), s, count=1)
@@ -295,7 +301,10 @@ def arma(es, l, L):
     if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
     main = re.sub(r'aria-label="([^"{]+)"', lambda m: f'aria-label="{L.d[m.group(1)]}"' if L.d.get(m.group(1), '=')[:1] not in '=~{' else m.group(0), main)
     for a, b in VALORES.items(): main = main.replace(f'value="{a}"', f'value="{b[l]}"')
-    if es == '/voluntariado/': main = re.sub(r'(<a class="vp-btn" href="/(?:claridad|auditoria-ia|lineas-ayuda)/[^>]*>)([^<]*)', lambda m: m.group(1) + m.group(2) + {'en': ' (in Spanish)', 'pt': ' (em espanhol)', 'fr': ' (en espagnol)'}[l], main)
+    if es == '/voluntariado/':
+        av_es = {'en': ' (in Spanish)', 'pt': ' (em espanhol)', 'fr': ' (en espagnol)'}[l]
+        main = re.sub(r'(<a class="vp-btn" href="/(?:claridad|auditoria-ia|lineas-ayuda)/[^>]*>)([^<]*)', lambda m: m.group(1) + m.group(2) + av_es, main)
+        main = re.sub(r'(<a href="/(?:claridad|auditoria-ia|lineas-ayuda)/[^"]*" aria-label="[^"]*)("[^>]*>[\s\S]*?<span aria-hidden="true">)([^<]*)(</span></a>)', lambda m: m.group(1) + av_es + m.group(2) + m.group(3) + av_es + m.group(4), main)
     if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
     if es == '/' and ruta('/evaluacion/', l) == '/evaluacion/':  # mientras no haya tests en este idioma, la portada no los ofrece
         main = re.sub(r'\s*<p class="hero-sublink">[\s\S]*?</p>', '', main); main = re.sub(r'\s*<section class="ini-sec" aria-labelledby="secTestsHome">[\s\S]*?</section>', '', main)
@@ -354,14 +363,17 @@ def mapa():
     """sitemap.xml: cada página con sus versiones en otros idiomas y su imagen."""
     s = lee('sitemap.xml'); U = 'https://somosbivec.com'; hoy = __import__('datetime').date.today().isoformat(); nuevas = ''
     for es, r in RUTAS.items():
-        vs = [('es', es)] + [(h, r[k]) for h, k in (('pt-BR', 'pt'), ('en', 'en'), ('fr', 'fr')) if r.get(k)]
+        vs = [('es', es)] + ([('pt-BR', r['pt']), ('pt', r['pt'])] if r.get('pt') else []) + ([('en', r['en'])] if r.get('en') else []) + ([('fr', r['fr'])] if r.get('fr') else [])
         alt = ''.join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{U}{p}"/>\n' for h, p in vs + [('x-default', es)])
+        vistos = set()
         for h, p in vs:
+            if p in vistos: continue
+            vistos.add(p)
             m = re.search(r'  <url>\s*<loc>' + re.escape(U + p) + r'</loc>[\s\S]*?</url>\n', s); d = IMG.get(p)
             b = m.group(0) if m else f'  <url>\n    <loc>{U}{p}</loc>\n    <lastmod>{hoy}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n'
             c = re.sub(r'\s*<xhtml:link[^>]*/>', '', b)
             if d and d['src'] not in c: c = c.replace('  </url>', f'    <image:image>\n      <image:loc>{U}{d["src"]}</image:loc>\n    </image:image>\n  </url>'); c = re.sub(r'<lastmod>[^<]*', f'<lastmod>{hoy}', c)
-            c = re.sub(r'\n\s*</url>', '\n' + alt.rstrip('\n') + '\n  </url>', c)
+            c = re.sub(r'\s*</url>', '\n' + alt.rstrip('\n') + '\n  </url>', c, count=1)
             if m: s = s.replace(m.group(0), c)
             else: nuevas += c
     return escribe('sitemap.xml', s.replace('</urlset>', nuevas + '</urlset>'))
@@ -383,7 +395,11 @@ def compartido(n, l, L):
         s = re.sub(r'(["\'])(/herramientas/[^"\']*|/evaluacion/|/studio/)\1(?!\s*:)', lambda m: m.group(1) + ruta(m.group(2), l) + m.group(1), s)
     P = '(document.documentElement.getAttribute("data-es")||location.pathname)'
     if n == 'bivec-docx-apa7':
-        s = s.replace('"https://somosbivec.com/herramientas/" + toolSlug + "/"', '"https://somosbivec.com" + location.pathname').replace('opts.lang || "es"', f'opts.lang || "{l}"').replace('location.pathname', P).replace('"https://somosbivec.com" + ' + P, '"https://somosbivec.com" + location.pathname')
+        s = s.replace('"https://somosbivec.com/herramientas/" + toolSlug + "/"', '"https://somosbivec.com" + location.pathname').replace('"https://somosbivec.com/herramientas/"', f'"https://somosbivec.com{RUTAS["/herramientas/"][l]}"').replace('opts.lang || "es"', f'opts.lang || "{l}"').replace('location.pathname', P).replace('"https://somosbivec.com" + ' + P, '"https://somosbivec.com" + location.pathname')
+        # Evitar fuga a /herramientas/consentimiento-informado-tesis/ (solo ES) en el toast post-Word de tamaño muestral
+        gp = RUTAS['/herramientas/potencia-estadistica-gpower/'][l]
+        gpl = {'en': 'Next step: Statistical power (G*Power) →', 'pt': 'Próximo passo: Poder estatístico (G*Power) →', 'fr': 'Étape suivante : Puissance statistique (G*Power) →'}[l]
+        s = re.sub(r'("/herramientas/tamano-muestral-tesis/":\s*\{\s*href:\s*)"/herramientas/consentimiento-informado-tesis/",(\s*label:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{gp}",{m.group(2)}"{gpl}"', s)
     if n == 'bivec-smart-input': s = s.replace('</strong> ,', '</strong>,').replace('global.location && global.location.pathname || ""', P)
     if n == 'bivec-accion': s = s.replace('P = location.pathname', 'P = ' + P).replace('/^(No se|El archivo|Tu navegador)/', '/^(The file|O arquivo|Não foi|Le fichier|Impossible)/')
     return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s

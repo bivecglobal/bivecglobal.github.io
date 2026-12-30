@@ -38,7 +38,7 @@
       intentBadge: "Suggested",
       hintNav: "↑↓ navigate · Enter open · Esc close",
       chips: ["cronbach alpha", "shapiro-wilk", "table 1", "iramuteq", "roc curve", "sample size"],
-      groups: { studio: "BIVEC Studio", calc: "APA 7 Calculators", test: "Tests (ES)", page: "Quick Links" }
+      groups: { studio: "BIVEC Studio", calc: "APA 7 Calculators", test: "Tests", page: "Quick Links" }
     },
     pt: {
       btn: "Buscar",
@@ -66,7 +66,7 @@
       intentBadge: "Suggéré",
       hintNav: "↑↓ naviguer · Entrée ouvrir · Échap fermer",
       chips: ["cronbach", "shapiro-wilk", "iramuteq", "tableau 1", "courbe roc", "taille echantillon"],
-      groups: { studio: "BIVEC Studio", calc: "Calculatrices APA 7", test: "Tests (ES)", page: "Accès" }
+      groups: { studio: "BIVEC Studio", calc: "Calculatrices APA 7", test: "Tests", page: "Accès" }
     },
     de: {
       btn: "Suchen",
@@ -115,7 +115,7 @@
     { re: /\b(diagnost|sensibilidad|especificidad|punto\s*de\s*corte|curva\s*roc|auc\b|delong|youden)/, boost: { roc: 32 } },
     { re: /\b(acuerdo|concordancia|dos\s*metodos|bland|altman|kappa|evaluador)/, boost: { ba: 26, kappa: 24 } },
     { re: /\b(inteligencia\s*artificial|\bia\b|\bai\b|machine\s*learning|\bml\b|red\s*neuronal|neural|cluster|prediccion|automl|onnx)/, boost: { ml: 32 } },
-    { re: /\b(suicid|autolesion|matarme|quitarme\s*la\s*vida|linea\s*(de\s*)?ayuda|emergencia|crisis|auxilio|helpline|988|171)/, boost: { "hub-embed": 42, phqgad: 30, "vol-lin": 20 } },
+    { re: /\b(suicid|autolesion|matarme|quitarme\s*la\s*vida|linea\s*(de\s*)?ayuda|emergencia|crisis|auxilio|helpline|988|171|188|cvv|3114)/, boost: { "hub-embed": 42, phqgad: 30, "vol-lin": 20 } },
     { re: /\b(depres|tristez|ansiedad|anxiety|anxiet|angst|nervios|panico|phq|gad\b|clinico|terapia|paciente)/, boost: { phqgad: 32, phq9: 22, gad7: 22, rci: 14 } },
     { re: /\b(iniciar\s*sesion|mi\s*cuenta|login|sign\s*in|entrar|crear\s*cuenta|registr|mi\s*panel|mis\s*estudios|account|anmelden|konto|connexion)/, boost: { "hub-app": 46 } },
     { re: /\b(todos\s*los\s*tests|hacer\s*un\s*test|aplicar\s*test|catalogo\s*(de\s*)?tests|evaluacion|pruebas?\s*psicolog|tests?\s*gratis|free\s*test)/, boost: { "hub-eval": 44, bigfive: 14, phqgad: 14 } },
@@ -139,6 +139,7 @@
   ];
 
   function detectLang() {
+    if (global.BivecI18n && typeof global.BivecI18n.getLang === "function") return global.BivecI18n.getLang();
     if (typeof location === "undefined") return "es";
     const p = location.pathname || "/";
     if (/^\/en(\/|$)/.test(p)) return "en";
@@ -197,7 +198,7 @@
       iramuteq: { es: "/herramientas/iramuteq-web-reinert/", en: "/en/tools/iramuteq-reinert-web/", pt: "/pt/ferramentas/iramuteq-online-reinert/", fr: "/fr/outils/iramuteq-en-ligne-reinert/", de: "/en/tools/iramuteq-reinert-web/" },
       ml: { es: "/herramientas/machine-learning-redes-neuronales/", en: "/en/tools/machine-learning-neural-network-builder/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" },
       psychNet: { es: "/herramientas/psicometria-redes/", en: "/en/tools/psychometric-network-analysis/", pt: "/pt/ferramentas/psicometria-redes/", fr: "/fr/outils/psychometrie-reseaux/", de: "/de/tools/psychometrische-netzwerkanalyse/" },
-      cleaner: { es: "/herramientas/limpiar-encuestas-excel/", en: "/en/survey-data-cleaner/", pt: "/pt/limpeza-dados-questionario/", fr: "/en/survey-data-cleaner/", de: "/en/survey-data-cleaner/" },
+      cleaner: { es: "/herramientas/limpiar-encuestas-excel/", en: "/en/survey-data-cleaner/", pt: "/pt/limpeza-dados-questionario/", fr: "/fr/nettoyer-enquete-excel/", de: "/en/survey-data-cleaner/" },
       studioHub: { es: "/studio/", en: "/en/studio/", pt: "/pt/studio/", fr: "/fr/studio/", de: "/de/studio/" }
     };
     const u = (key) => (studioUrls[key] && (studioUrls[key][lang] || studioUrls[key].es)) || "/";
