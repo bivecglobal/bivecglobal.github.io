@@ -170,10 +170,10 @@
 
   // Avisos cortos de la ventana y textos propios del pago por un solo informe, por idioma.
   const AV_X = {
-    es: { prep: "Preparando pago...", envia: "Enviando...", correo: "Ingresa un correo válido para enviarte el enlace.", nombre: "Escribe tu nombre o el de tu centro.", nom2: "Ingresa tu nombre o institución (mínimo 2 caracteres).", clave: "Ingresa un correo válido y contraseña de al menos 8 caracteres.", noPago: "No se pudo iniciar el pago.", noEnvio: "No se pudo enviar la solicitud.", reg: "Crea tu cuenta para guardar este informe", log: "Inicia sesión para guardar este informe", desc: p => `Pago único de $${p} USD por este informe. Sin suscripción.`, creaCta: "Creando cuenta...", verif: "Verificando...", yaCta: "Ese correo ya tiene cuenta. Ingresa tu contraseña y pulsa «Entrar y continuar al pago →».", badCred: "Correo o contraseña incorrectos. Verifica tus datos o cambia a «Soy nuevo» para crear cuenta.", noAuth: "No se pudo autenticar.", noGoogle: "No se pudo continuar con Google.", noGate: "No se pudo conectar con la pasarela de pago.", noAbrir: "No se pudo abrir el pago.", errEnv: "Error al enviar.", noPdf: "No se pudo generar el PDF. Reintenta o escríbenos a lab@somosbivec.com.", muestra5: "Probar muestra de 5 PDFs gratis" },
-    en: { prep: "Preparing payment...", envia: "Sending...", correo: "Enter a valid email so we can send you the link.", nombre: "Enter your name or your practice's name.", nom2: "Enter your name or institution (at least 2 characters).", clave: "Enter a valid email and a password of at least 8 characters.", noPago: "The payment could not be started.", noEnvio: "The request could not be sent.", reg: "Create your account to keep this report", log: "Sign in to keep this report", desc: p => `One-time payment of $${p} USD for this report. No subscription.`, creaCta: "Creating account...", verif: "Checking...", yaCta: "That email already has an account. Enter your password and click Sign in & continue to payment.", badCred: "Incorrect email or password. Check your details or switch to New here to create an account.", noAuth: "Could not sign in.", noGoogle: "Could not continue with Google.", noGate: "Could not reach the payment gateway.", noAbrir: "Could not open checkout.", errEnv: "Could not send request.", noPdf: "Could not create the PDF. Please try again or write to lab@somosbivec.com.", muestra5: "Try free 5-PDF sample" },
-    pt: { prep: "Preparando pagamento...", envia: "Enviando...", correo: "Digite um e-mail válido para receber o link.", nombre: "Digite seu nome ou o da sua clínica.", nom2: "Digite seu nome ou instituição (mínimo 2 caracteres).", clave: "Digite um e-mail válido e uma senha de pelo menos 8 caracteres.", noPago: "Não foi possível iniciar o pagamento.", noEnvio: "Não foi possível enviar o pedido.", reg: "Crie sua conta para guardar este relatório", log: "Entre para guardar este relatório", desc: p => `Pagamento único de $${p} USD por este relatório. Sem assinatura.`, creaCta: "Criando conta...", verif: "Verificando...", yaCta: "Esse e-mail já tem conta. Digite sua senha e clique em Entrar e ir para o pagamento.", badCred: "E-mail ou senha incorretos. Verifique seus dados ou mude para Sou novo para criar conta.", noAuth: "Não foi possível entrar.", noGoogle: "Não foi possível continuar com o Google.", noGate: "Não foi possível conectar ao gateway de pagamento.", noAbrir: "Não foi possível abrir o pagamento.", errEnv: "Erro ao enviar.", noPdf: "Não foi possível gerar o PDF. Tente novamente ou escreva para lab@somosbivec.com.", muestra5: "Testar amostra grátis de 5 PDFs" },
-    fr: { prep: "Préparation du paiement...", envia: "Envoi...", correo: "Saisissez une adresse e-mail valide pour recevoir le lien.", nombre: "Saisissez votre nom ou celui de votre cabinet.", nom2: "Saisissez votre nom ou établissement (2 caractères minimum).", clave: "Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.", noPago: "Le paiement n’a pas pu démarrer.", noEnvio: "La demande n’a pas pu être envoyée.", reg: "Créez votre compte pour garder ce rapport", log: "Connectez-vous pour garder ce rapport", desc: p => `Paiement unique de $${p} USD pour ce rapport. Sans abonnement.`, creaCta: "Création du compte...", verif: "Vérification...", yaCta: "Cette adresse possède déjà un compte. Saisissez votre mot de passe puis cliquez sur Se connecter et passer au paiement.", badCred: "Adresse e-mail ou mot de passe incorrect. Vérifiez vos informations ou choisissez Nouveau compte.", noAuth: "Connexion impossible.", noGoogle: "Impossible de continuer avec Google.", noGate: "Impossible de joindre la passerelle de paiement.", noAbrir: "Impossible d’ouvrir le paiement.", errEnv: "Erreur lors de l’envoi.", noPdf: "Impossible de générer le PDF. Réessayez ou écrivez à lab@somosbivec.com.", muestra5: "Essayer un échantillon gratuit de 5 PDF" }
+    es: { prep: "Preparando pago...", envia: "Enviando...", correo: "Ingresa un correo válido para enviarte el enlace.", nombre: "Escribe tu nombre o el de tu centro.", nom2: "Ingresa tu nombre o institución (mínimo 2 caracteres).", clave: "Ingresa un correo válido y contraseña de al menos 8 caracteres.", noPago: "No se pudo iniciar el pago.", noEnvio: "No se pudo enviar la solicitud.", reg: "Crea tu cuenta para guardar este informe", log: "Inicia sesión para guardar este informe", desc: p => `Pago único de $${p} USD por este informe. Sin suscripción.`, noAcctTrust: "Sin crear cuenta · Pago seguro · Descarga inmediata de Word y PDF", creaCta: "Creando cuenta...", verif: "Verificando...", yaCta: "Ese correo ya tiene cuenta. Ingresa tu contraseña y pulsa «Entrar y continuar al pago →».", badCred: "Correo o contraseña incorrectos. Verifica tus datos o cambia a «Soy nuevo» para crear cuenta.", noAuth: "No se pudo autenticar.", noGoogle: "No se pudo continuar con Google.", noGate: "No se pudo conectar con la pasarela de pago.", noAbrir: "No se pudo abrir el pago.", errEnv: "Error al enviar.", noPdf: "No se pudo generar el PDF. Reintenta o escríbenos a lab@somosbivec.com.", muestra5: "Probar muestra de 5 PDFs gratis" },
+    en: { prep: "Preparing payment...", envia: "Sending...", correo: "Enter a valid email so we can send you the link.", nombre: "Enter your name or your practice's name.", nom2: "Enter your name or institution (at least 2 characters).", clave: "Enter a valid email and a password of at least 8 characters.", noPago: "The payment could not be started.", noEnvio: "The request could not be sent.", reg: "Create your account to keep this report", log: "Sign in to keep this report", desc: p => `One-time payment of $${p} USD for this report. No subscription.`, noAcctTrust: "No account needed · Secure checkout · Instant Word & PDF download", creaCta: "Creating account...", verif: "Checking...", yaCta: "That email already has an account. Enter your password and click Sign in & continue to payment.", badCred: "Incorrect email or password. Check your details or switch to New here to create an account.", noAuth: "Could not sign in.", noGoogle: "Could not continue with Google.", noGate: "Could not reach the payment gateway.", noAbrir: "Could not open checkout.", errEnv: "Could not send request.", noPdf: "Could not create the PDF. Please try again or write to lab@somosbivec.com.", muestra5: "Try free 5-PDF sample" },
+    pt: { prep: "Preparando pagamento...", envia: "Enviando...", correo: "Digite um e-mail válido para receber o link.", nombre: "Digite seu nome ou o da sua clínica.", nom2: "Digite seu nome ou instituição (mínimo 2 caracteres).", clave: "Digite um e-mail válido e uma senha de pelo menos 8 caracteres.", noPago: "Não foi possível iniciar o pagamento.", noEnvio: "Não foi possível enviar o pedido.", reg: "Crie sua conta para guardar este relatório", log: "Entre para guardar este relatório", desc: p => `Pagamento único de $${p} USD por este relatório. Sem assinatura.`, noAcctTrust: "Sem criar conta · Pagamento seguro · Download imediato em Word e PDF", creaCta: "Criando conta...", verif: "Verificando...", yaCta: "Esse e-mail já tem conta. Digite sua senha e clique em Entrar e ir para o pagamento.", badCred: "E-mail ou senha incorretos. Verifique seus dados ou mude para Sou novo para criar conta.", noAuth: "Não foi possível entrar.", noGoogle: "Não foi possível continuar com o Google.", noGate: "Não foi possível conectar ao gateway de pagamento.", noAbrir: "Não foi possível abrir o pagamento.", errEnv: "Erro ao enviar.", noPdf: "Não foi possível gerar o PDF. Tente novamente ou escreva para lab@somosbivec.com.", muestra5: "Testar amostra grátis de 5 PDFs" },
+    fr: { prep: "Préparation du paiement...", envia: "Envoi...", correo: "Saisissez une adresse e-mail valide pour recevoir le lien.", nombre: "Saisissez votre nom ou celui de votre cabinet.", nom2: "Saisissez votre nom ou établissement (2 caractères minimum).", clave: "Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.", noPago: "Le paiement n’a pas pu démarrer.", noEnvio: "La demande n’a pas pu être envoyée.", reg: "Créez votre compte pour garder ce rapport", log: "Connectez-vous pour garder ce rapport", desc: p => `Paiement unique de $${p} USD pour ce rapport. Sans abonnement.`, noAcctTrust: "Sans créer de compte · Paiement sécurisé · Téléchargement immédiat Word et PDF", creaCta: "Création du compte...", verif: "Vérification...", yaCta: "Cette adresse possède déjà un compte. Saisissez votre mot de passe puis cliquez sur Se connecter et passer au paiement.", badCred: "Adresse e-mail ou mot de passe incorrect. Vérifiez vos informations ou choisissez Nouveau compte.", noAuth: "Connexion impossible.", noGoogle: "Impossible de continuer avec Google.", noGate: "Impossible de joindre la passerelle de paiement.", noAbrir: "Impossible d’ouvrir le paiement.", errEnv: "Erreur lors de l’envoi.", noPdf: "Impossible de générer le PDF. Réessayez ou écrivez à lab@somosbivec.com.", muestra5: "Essayer un échantillon gratuit de 5 PDF" }
   };
   const av = () => AV_X[getPwLang()] || AV_X.es;
   /** Cuenta cada paso de la compra, sin datos personales. */
@@ -1149,7 +1149,7 @@
       ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${esc(spec.switchTo)}')">${esc(spec.switchLabel)}</button></div>`
       : "";
 
-    const trustLine = _ctx.activePlan !== "pro_annual" ? pwT.trustPass : pwT.trustPro;
+    const trustLine = _ctx.activePlan === "report_pass" ? av().noAcctTrust : (_ctx.activePlan !== "pro_annual" ? pwT.trustPass : pwT.trustPro);
 
     card.innerHTML = `
       <div class="bpw-top">
@@ -1200,8 +1200,8 @@
         return;
       }
 
-      // If Pro Anual or Workspace study credit / local PRL suite is chosen without a logged-in account, authenticate in-place first
-      const needsSession = _ctx.activePlan !== "study_pass" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
+      // Report pass ($3/$5) allows direct guest checkout (zero forced password step); Pro Annual and workspace study credits require an account.
+      const needsSession = _ctx.activePlan === "pro_annual" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
       if (needsSession && !getSessionToken()) {
         _ctx.busy = false;
         _ctx.authMode = _ctx.authMode || "register";
@@ -1243,7 +1243,7 @@
         return;
       }
 
-      _ctx.isStudyCredit = data.custom_data?.target_scope === "study_credit" || !_ctx.studyCode;
+      _ctx.isStudyCredit = _ctx.activePlan === "study_pass" && (data.custom_data?.target_scope === "study_credit" || !_ctx.studyCode);
 
       // Multi-gateway redirect mode (Dodo Payments, Creem.io, PayPal Checkout, or hosted Payment Links)
       const hostedUrl = data.checkout_url || data.payment_url || (cfg.checkout_mode === "redirect" && cfg.payment_links && cfg.payment_links[_ctx.activePlan]);
@@ -1296,9 +1296,8 @@
           _paddleInitializedToken = cfg.client_token;
         }
 
-        Paddle.Checkout.open({
+        const paddleOpts = {
           items: [{ priceId: data.price_id, quantity: 1 }],
-          customer: data.customer,
           customData: data.custom_data,
           settings: {
             displayMode: "overlay",
@@ -1306,7 +1305,11 @@
             locale: getPwLang(),
             allowLogout: false
           }
-        });
+        };
+        if (data.customer && (data.customer.id || data.customer.email)) {
+          paddleOpts.customer = data.customer;
+        }
+        Paddle.Checkout.open(paddleOpts);
         return;
       }
 
@@ -1323,17 +1326,19 @@
 
   async function pollActivation(txId, isCredit) {
     const delays = [0, 800, 1500, 2500, 4000, 6000, 8000];
-    const needsSession = _ctx?.activePlan === "pro_annual" || !_ctx?.studyCode;
+    const isReportPass = _ctx?.activePlan === "report_pass";
+    const needsSession = _ctx?.activePlan === "pro_annual" || (_ctx?.activePlan === "study_pass" && !_ctx?.studyCode);
     const token = needsSession ? getSessionToken() : getActiveAuthToken();
     for (let i = 0; i < delays.length; i++) {
       if (delays[i] > 0) await new Promise(r => setTimeout(r, delays[i]));
       try {
         const qs = new URLSearchParams();
         if (txId) qs.set("tx_id", txId);
+        if (isReportPass) qs.set("plan", "report_pass");
         if (_ctx?.studyCode && _ctx.activePlan === "study_pass") qs.set("study_code", _ctx.studyCode);
-        else if (_ctx?.workspaceId) qs.set("workspace_id", _ctx.workspaceId);
-        if (isCredit) qs.set("credit", "1");
-        if (i >= 3) qs.set("verify", "1");
+        else if (_ctx?.workspaceId && !isReportPass) qs.set("workspace_id", _ctx.workspaceId);
+        if (isCredit && !isReportPass) qs.set("credit", "1");
+        if (i >= 3 || isReportPass) qs.set("verify", "1");
         const r = await fetch(`${API_BASE}/api/billing/status?${qs.toString()}`, {
           headers: token ? { "Authorization": `Bearer ${token}` } : {},
           cache: "no-store"

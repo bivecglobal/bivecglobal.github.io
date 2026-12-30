@@ -813,19 +813,24 @@
     var pth = String(location.pathname || "/");
     if (!pth.endsWith("/")) pth += "/";
     var next = NEXT_STEP_FLOW[pth] || { href: "/evaluacion/", label: "Ver los 7 instrumentos gratis →" };
+    var isStudioMod = Boolean(document.querySelector(".st-export-row")) || pth.indexOf("/studio/") === 0;
+    var studioBridge = (!isStudioMod && next.href.indexOf("/studio/") !== 0)
+      ? '<a href="/studio/" style="color:#FDE68A;font-weight:700;text-decoration:underline;white-space:nowrap;">Gráficos 600 DPI en Studio →</a>'
+      : "";
     var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
     var waMsg = "Te comparto esta herramienta gratis de BIVEC Open Lab (saca tablas y fichas listas en Word APA 7 sin instalar SPSS): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     var bar = document.createElement("div");
     bar.id = "bvcPostDocxTip";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;max-width:min(700px,calc(100vw - 24px));font:500 0.81rem/1.42 Inter,-apple-system,sans-serif;";
+    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;max-width:min(740px,calc(100vw - 24px));font:500 0.81rem/1.42 Inter,-apple-system,sans-serif;";
     bar.innerHTML =
       '<div style="flex:1 1 240px;">✓ <strong>Word (.docx) descargado.</strong> Compártelo con tu asesor o equipo, o continúa al siguiente paso:</div>' +
       '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
         '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.3rem;background:#0F766E;color:#fff;font-weight:700;padding:0.36rem 0.68rem;border-radius:8px;text-decoration:none;white-space:nowrap;">WhatsApp</a>' +
         '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copiar enlace</button>' +
         '<a href="' + next.href + '" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">' + next.label + '</a>' +
+        studioBridge +
         '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
       '</div>';
     var copyBtn = bar.querySelector('[data-bvc-share-copy="1"]');

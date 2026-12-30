@@ -422,11 +422,16 @@ check("R8", "Pruebas runtime de BivecI18n, Cmd+K, Paywall ($3/$29/$149 en EN/PT/
       sandbox.BivecPaywall._switchPlan(plan);
       const htmlOut = cardEl.innerHTML;
       assert(htmlOut.length > 100, `Paywall [${l}/${plan}] no renderizó`);
+      if (plan === "report_pass") {
+        const noAcct = { en: "No account needed", pt: "Sem criar conta", fr: "Sans créer de compte" }[l];
+        assert(htmlOut.includes(noAcct), `Paywall [${l}/report_pass] debe indicar pago sin crear cuenta ("${noAcct}")`);
+      }
       for (const bad of ["Pase de Estudio", "Ampliar este grupo", "Elegir plan", "/app/#forgot", "Probar muestra de 5 PDFs gratis"]) {
         assert(!htmlOut.includes(bad), `Paywall [${l}/${plan}] fugó texto/ruta española: "${bad}"`);
       }
     }
   }
+  assert(!/needsSession\s*=\s*_ctx\.activePlan\s*!==\s*"study_pass"/.test(pwCode), "bivec-paywall.js no debe exigir cuenta/contraseña para report_pass ($3/$5)");
 
   // 8d. Crisis multilingual runtime
   const crisis = require(path.join(ROOT, "shared/bivec-crisis.js"));

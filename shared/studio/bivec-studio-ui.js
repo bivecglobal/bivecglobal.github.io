@@ -1868,6 +1868,13 @@
         : ({ es: "Descargar PNG gratis", en: "Download free PNG", pt: "Baixar PNG grátis", fr: "Télécharger PNG gratuit", de: "PNG gratis laden" }[this.lang] || "Download free PNG");
       const moreFormatsLbl = ({ es: "Más formatos", en: "More formats", pt: "Mais formatos", fr: "Plus de formats", de: "Weitere Formate" }[this.lang] || "More formats");
       const proShortLbl = ({ es: "Kit revista 600 DPI (.zip)", en: "600 DPI Journal Kit (.zip)", pt: "Kit revista 600 DPI (.zip)", fr: "Kit revue 600 DPI (.zip)", de: "Journal-Kit 600 DPI (.zip)" }[this.lang] || "600 DPI Journal Kit (.zip)");
+      const proHintLbl = ({
+        es: "Kit revista ($29 pago único): TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R y Python reproducibles.",
+        en: "Journal Kit ($29 one-time): 600 DPI TIFF (Elsevier/Nature) + APA 7 Word + reproducible R & Python scripts.",
+        pt: "Kit revista ($29 pagamento único): TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R e Python reproduzíveis.",
+        fr: "Kit revue (29\u00a0$ paiement unique) : TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R et Python reproductibles.",
+        de: "Journal-Kit (29 $ einmalig): 600 DPI TIFF (Elsevier/Nature) + APA-7 Word + reproduzierbare R- & Python-Skripte."
+      }[this.lang] || "Journal Kit ($29 one-time): 600 DPI TIFF (Elsevier/Nature) + APA 7 Word + reproducible R & Python scripts.");
       const chkIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const exportStrip = isErrorState ? "" : `
         <div class="st-export-row">
@@ -1889,6 +1896,7 @@
             <span>${chkIco} ${esc(t.verifiedParity)}</span>
             <button type="button" class="st-ov-btn" id="stQuickCiteBtn">${esc(t.copyApa)}</button>
           </div>
+          <p class="st-pro-hint" style="flex:1 0 100%;margin:0;font-size:.76rem;color:var(--st-muted-2,#5C6878);line-height:1.4;">${esc(proHintLbl)}</p>
         </div>`;
 
       el.innerHTML = demoBannerHtml + tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;

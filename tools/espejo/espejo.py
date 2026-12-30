@@ -400,6 +400,8 @@ def compartido(n, l, L):
         gp = RUTAS['/herramientas/potencia-estadistica-gpower/'][l]
         gpl = {'en': 'Next step: Statistical power (G*Power) →', 'pt': 'Próximo passo: Poder estatístico (G*Power) →', 'fr': 'Étape suivante : Puissance statistique (G*Power) →'}[l]
         s = re.sub(r'("/herramientas/tamano-muestral-tesis/":\s*\{\s*href:\s*)"/herramientas/consentimiento-informado-tesis/",(\s*label:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{gp}",{m.group(2)}"{gpl}"', s)
+        st_lbl = {'en': '600 DPI charts in Studio →', 'pt': 'Gráficos 600 DPI no Studio →', 'fr': 'Graphiques 600 DPI dans Studio →'}[l]
+        s = s.replace('href="/studio/"', f'href="/{l}/studio/"').replace('Gráficos 600 DPI en Studio →', st_lbl)
     if n == 'bivec-smart-input': s = s.replace('</strong> ,', '</strong>,').replace('global.location && global.location.pathname || ""', P)
     if n == 'bivec-accion': s = s.replace('P = location.pathname', 'P = ' + P).replace('/^(No se|El archivo|Tu navegador)/', '/^(The file|O arquivo|Não foi|Le fichier|Impossible)/')
     return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s
