@@ -332,7 +332,7 @@
     const dataHash = await global.BivecStudioIO.computeSha256Hex(ctx.rawDataFingerprint || JSON.stringify(ctx.tableRows || []));
     const cert = {
       schema: "bivec-local-integrity-v1",
-      software: "BIVEC Studio v27.0 (https://somosbivec.com/)",
+      software: "BIVEC Studio v1.9.0 (https://somosbivec.com/)",
       module: ctx.moduleId,
       executedAtUTC: new Date().toISOString(),
       executionMode: "100% browser-local (0 bytes uploaded to external servers)",
@@ -344,6 +344,9 @@
       citations: ctx.citations || {}
     };
     entries.push({ name: `06_Integrity_Certificate_SHA256.json`, content: enc.encode(JSON.stringify(cert, null, 2)) });
+    if (ctx.citations && ctx.citations.ris) {
+      entries.push({ name: `07_Citation_Zotero_Mendeley.ris`, content: enc.encode(ctx.citations.ris) });
+    }
 
     // Build .zip with exact application/zip MIME
     const zipBlob = global.BivecDocxApa7._internals.buildZipBlob(entries, "application/zip");

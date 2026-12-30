@@ -402,6 +402,49 @@ def compartido(n, l, L):
         s = re.sub(r'("/herramientas/tamano-muestral-tesis/":\s*\{\s*href:\s*)"/herramientas/consentimiento-informado-tesis/",(\s*label:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{gp}",{m.group(2)}"{gpl}"', s)
         st_lbl = {'en': '600 DPI charts in Studio →', 'pt': 'Gráficos 600 DPI no Studio →', 'fr': 'Graphiques 600 DPI dans Studio →'}[l]
         s = s.replace('href="/studio/"', f'href="/{l}/studio/"').replace('Gráficos 600 DPI en Studio →', st_lbl)
+        # Localizar citas de software (.docx) y barra colapsable de citas (ABNT en PT, ISO 690 en FR, APA 7 §9.38)
+        sw_cite = {
+            'en': 'Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Open browser-local psychometrics and computational statistics infrastructure* (Version 1.9.0) [Computer software]. BIVEC Open Lab. https://somosbivec.com/en/',
+            'pt': 'Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestrutura aberta de psicometria e estatística computacional no navegador* (Versão 1.9.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/pt/',
+            'fr': 'Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab : Infrastructure ouverte de psychométrie et statistique computationnelle dans le navigateur* (Version 1.9.0) [Logiciel]. BIVEC Open Lab. https://somosbivec.com/fr/',
+        }[l]
+        bfes_cite = {
+            'en': 'Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120)* [Big Five Personality Test (BF-ES): Technical manual, Spanish ed.] (Version 1.3.0). BIVEC Open Lab. ',
+            'pt': 'Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120)* [Teste de Personalidade Big Five (BF-ES): Manual técnico, ed. em espanhol] (Versão 1.3.0). BIVEC Open Lab. ',
+            'fr': 'Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120)* [Test de personnalité Big Five (BF-ES) : Manuel technique, éd. en espagnol] (Version 1.3.0). BIVEC Open Lab. ',
+        }[l]
+        cite_ui = {
+            'en': {
+                'lang': 'en', 'verLbl': 'Version', 'swLbl': 'Computer software', 'availLbl': 'Available from:',
+                'defaultFmt': 'apa', 'fmts': ['apa', 'vancouver', 'bibtex'],
+                'summary': 'How to cite this tool', 'badges': 'APA 7 · BibTeX · .ris',
+                'toolbarBtn': 'Copy APA 7 citation', 'copied': '✓ Citation copied',
+                'copyBtn': 'Copy citation', 'risBtn': 'Download .ris (Zotero)',
+                'note': 'Always cite the original authors of the statistical method first; this reference is for the web software only.',
+                'aboutUrl': '/en/about/', 'aboutLbl': 'Authorship & ORCID',
+            },
+            'pt': {
+                'lang': 'pt', 'verLbl': 'Versão', 'swLbl': 'Software web', 'availLbl': 'Disponível em:',
+                'defaultFmt': 'abnt', 'fmts': ['abnt', 'apa', 'vancouver', 'bibtex'],
+                'summary': 'Como citar esta ferramenta', 'badges': 'ABNT · APA 7 · BibTeX · .ris',
+                'toolbarBtn': 'Copiar citação ABNT', 'copied': '✓ Citação copiada',
+                'copyBtn': 'Copiar citação', 'risBtn': 'Baixar .ris (Zotero)',
+                'note': 'Cite primeiro os autores originais do método estatístico; esta referência corresponde apenas ao software web.',
+                'aboutUrl': '/pt/sobre/', 'aboutLbl': 'Autoria e ORCID',
+            },
+            'fr': {
+                'lang': 'fr', 'verLbl': 'Version', 'swLbl': 'Logiciel', 'availLbl': 'Disponible sur :',
+                'defaultFmt': 'apa', 'fmts': ['apa', 'iso690', 'vancouver', 'bibtex'],
+                'summary': 'Comment citer cet outil', 'badges': 'APA 7 · ISO 690 · BibTeX · .ris',
+                'toolbarBtn': 'Copier la citation APA 7', 'copied': '✓ Citation copiée',
+                'copyBtn': 'Copier la citation', 'risBtn': 'Télécharger .ris (Zotero)',
+                'note': 'Citez toujours d’abord les auteurs originaux de la méthode statistique ; cette référence concerne uniquement le logiciel web.',
+                'aboutUrl': '/fr/a-propos/', 'aboutLbl': 'Auteur et ORCID',
+            },
+        }[l]
+        s = re.sub(r'var SOFTWARE_CITATION =\s*"[^"]*";', f'var SOFTWARE_CITATION =\n    {json.dumps(sw_cite, ensure_ascii=False)};', s, count=1)
+        s = re.sub(r'var BFES_CITATION =\s*"[^"]*"\s*\+\s*BFES_DOI;', f'var BFES_CITATION =\n    {json.dumps(bfes_cite, ensure_ascii=False)} +\n    BFES_DOI;', s, count=1)
+        s = re.sub(r'/\* BIVEC_CITE_UI_START \*/[\s\S]*?/\* BIVEC_CITE_UI_END \*/', f'/* BIVEC_CITE_UI_START */\n  var CITE_UI = {json.dumps(cite_ui, ensure_ascii=False)};\n  /* BIVEC_CITE_UI_END */', s, count=1)
     if n == 'bivec-smart-input': s = s.replace('</strong> ,', '</strong>,').replace('global.location && global.location.pathname || ""', P)
     if n == 'bivec-accion': s = s.replace('P = location.pathname', 'P = ' + P).replace('/^(No se|El archivo|Tu navegador)/', '/^(The file|O arquivo|Não foi|Le fichier|Impossible)/')
     return f'/* Generado por tools/espejo/espejo.py a partir de /shared/{n}.js: no editar aquí. */\n' + s

@@ -52,7 +52,10 @@ def cuenta(l):
 def texto(es, l):
     d = t.TEXTO[es][l]; f = lambda p: '<ul>' + ''.join(f'<li>{x}</li>' for x in p) + '</ul>' if isinstance(p, list) else f'<p>{p}</p>'
     m = f'<div class="pr"><p class="pr-mig"><a href="/{l}/">BIVEC Open Lab</a> › {d["c"]}</p><div class="hero-head"><h1>{d["h"]}</h1><p class="lead">{d["p"]}</p></div>\n' + '\n'.join(f'<section><h2>{h}</h2>{"".join(map(f, ps))}</section>' for h, ps in d['s']) + '</div>'
-    return pagina(d, l, es, m, [{'@type': 'AboutPage' if es == '/nosotros/' else 'WebPage', 'name': d['h'], 'url': U + d['u'], 'description': d['d'], 'inLanguage': e.LANGS[l]['html'], 'dateModified': '2026-12-29'}])
+    ld = [{'@type': 'AboutPage' if es == '/nosotros/' else 'WebPage', 'name': d['h'], 'url': U + d['u'], 'description': d['d'], 'inLanguage': e.LANGS[l]['html'], 'dateModified': '2026-12-30'}]
+    if es == '/nosotros/':
+        ld.append({'@type': 'Person', '@id': f'{U}/nosotros/#person', 'name': 'Jaime Alexander Imbaquingo Castro', 'jobTitle': {'en': 'Clinical Psychologist & Lead Maintainer', 'pt': 'Psicólogo Clínico e Mantenedor', 'fr': 'Psychologue clinicien et mainteneur'}[l], 'affiliation': {'@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': f'{U}/{l}/'}, 'sameAs': ['https://orcid.org/0009-0001-3526-946X', 'https://github.com/bivecglobal']})
+    return pagina(d, l, es, m, ld)
 def main():
     n = 0
     for l in ('en', 'pt', 'fr'):

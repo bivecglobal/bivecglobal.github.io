@@ -495,7 +495,33 @@ check("R8", "Pruebas runtime de BivecI18n, Cmd+K, Paywall ($3/$29/$149 en EN/PT/
   assert(crisis.resolve("FR", null, "fr").text.includes("3114"), "Crisis FR/fr debe mostrar 3114");
   assert(crisis.resolve("GB", null, "en").text.includes("116 123"), "Crisis GB/en debe mostrar 116 123");
   assert(crisis.resolve("US", null, "en").text.includes("988"), "Crisis US/en debe mostrar 988");
-  return "BivecI18n + Cmd+K + Paywall (13 vistas) + Crisis OK";
+
+  // 8e. Citas académicas multilingües (Studio + .docx EN/PT/FR sin fugas ES, ABNT en PT, ISO 690 en FR, .ris)
+  const cgSb = { window: {}, globalThis: {}, location: { origin: SITE, pathname: "/en/studio/" } };
+  cgSb.window = cgSb; cgSb.globalThis = cgSb;
+  vm.createContext(cgSb);
+  vm.runInContext(read("shared/studio/bivec-studio-codegen.js"), cgSb);
+  const cEs = cgSb.BivecStudioCodegen.generateCitations("es");
+  const cEn = cgSb.BivecStudioCodegen.generateCitations("en");
+  const cPt = cgSb.BivecStudioCodegen.generateCitations("pt");
+  const cFr = cgSb.BivecStudioCodegen.generateCitations("fr");
+  assert(cEs.apa.includes("Versión 1.9.0") && cEs.apa.includes("[Software web]"), "Studio ES debe citar Versión 1.9.0 [Software web]");
+  assert(cEn.apa.includes("Version 1.9.0") && cEn.apa.includes("[Computer software]"), "Studio EN debe citar Version 1.9.0 [Computer software]");
+  assert(cPt.abnt.includes("IMBAQUINGO CASTRO, J. A.") && cPt.abnt.includes("Disponível em:"), "Studio PT debe incluir ABNT NBR 6023");
+  assert(cFr.apa.includes("[Logiciel]") && cFr.iso690.includes("[logiciel]"), "Studio FR debe incluir [Logiciel] e ISO 690");
+  assert(cEn.ris.includes("TY  - COMP") && cEn.ris.includes("ER  - "), "Studio debe generar registro .ris válido");
+  for (const l of ACTIVE_I18N) {
+    const docxI18n = read(`shared/i18n/${l}/bivec-docx-apa7.js`);
+    assert(!docxI18n.includes("Infraestructura abierta de psicometría"), `shared/i18n/${l}/bivec-docx-apa7.js fugó SOFTWARE_CITATION en español`);
+    assert(docxI18n.includes("1.9.0"), `shared/i18n/${l}/bivec-docx-apa7.js debe declarar versión 1.9.0`);
+  }
+  assert(read("shared/i18n/pt/bivec-docx-apa7.js").includes('"defaultFmt": "abnt"'), "Calculadoras PT deben priorizar ABNT por defecto");
+  assert(read("shared/i18n/fr/bivec-docx-apa7.js").includes('"iso690"'), "Calculadoras FR deben incluir ISO 690");
+  for (const aboutPath of ["en/about/index.html", "pt/sobre/index.html", "fr/a-propos/index.html"]) {
+    const ab = read(aboutPath);
+    assert(ab.includes("10.5281/zenodo.25072172") && ab.includes("CITATION.cff"), `${aboutPath} debe enlazar DOIs y CITATION.cff`);
+  }
+  return "BivecI18n + Cmd+K + Paywall (13 vistas) + Crisis + Citas 4 idiomas OK";
 });
 
 // R9: Unicidad de ?v= en assets compartidos + generadores sin conflicto

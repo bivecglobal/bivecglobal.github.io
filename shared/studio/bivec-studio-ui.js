@@ -1824,16 +1824,26 @@
       } else if (tab === "methods") {
         const mText = global.BivecStudioCodegen.generateMethodsText(this.moduleId, this.state.outLang, this.state, this.lastResult);
         const cites = global.BivecStudioCodegen.generateCitations(this.state.outLang);
+        const oL = this.state.outLang;
+        const risLbl = ({ es: "Descargar .ris (Zotero)", en: "Download .ris (Zotero)", pt: "Baixar .ris (Zotero)", fr: "Télécharger .ris (Zotero)", de: ".ris (Zotero)" })[oL] || "Download .ris";
+        const abntBtn = oL === "pt" ? `<button type="button" class="st-btn st-btn-sm" id="stCopyAbntBtn">ABNT (NBR 6023)</button>` : "";
+        const isoBtn = oL === "fr" ? `<button type="button" class="st-btn st-btn-sm" id="stCopyIsoBtn">ISO 690</button>` : "";
+        const extraPreview = oL === "pt"
+          ? `<div style="margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--st-line,#E2E8F0);"><strong>ABNT (NBR 6023):</strong> ${esc(cites.abnt)}</div>`
+          : (oL === "fr" ? `<div style="margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--st-line,#E2E8F0);"><strong>ISO 690 :</strong> ${esc(cites.iso690)}</div>` : "");
         bodyHtml = `
           <div class="st-methods-box" id="stMethodsBox">${esc(mText)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;">
             <button type="button" class="st-btn st-btn-sm" id="stCopyMethodsBtn">${esc(t.copyMethods)}</button>
+            ${abntBtn}
             <button type="button" class="st-btn st-btn-sm" id="stCopyApaBtn">${esc(t.copyApa)}</button>
+            ${isoBtn}
             <button type="button" class="st-btn st-btn-sm" id="stCopyVanBtn">${esc(t.copyVan)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stCopyBibBtn">${esc(t.copyBib)}</button>
+            <button type="button" class="st-btn st-btn-sm" id="stDlRisBtn">${esc(risLbl)}</button>
           </div>
-          <div style="font-size:.78rem;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.72rem .85rem;">
-            <strong>APA 7:</strong> ${esc(cites.apa)}
+          <div style="font-size:.8rem;line-height:1.55;color:var(--st-muted,#475569);background:var(--st-subtle,#F8FAFC);border:1px solid var(--st-line,#E2E8F0);border-radius:9px;padding:.75rem .9rem;overflow-wrap:anywhere;">
+            <div><strong>APA 7:</strong> ${esc(cites.apa)}</div>${extraPreview}
           </div>`;
       } else if (tab === "code") {
         const rCode = global.BivecStudioCodegen.generateRScript(this.moduleId, this.state, this.lastResult);
@@ -2014,10 +2024,21 @@
         const b = el.querySelector("#" + id);
         if (b && global.BivecCopy) b.addEventListener("click", () => global.BivecCopy(text, b));
       };
-      bindCopy("stQuickCiteBtn", cites.apa);
+      bindCopy("stQuickCiteBtn", this.state.outLang === "pt" ? cites.abnt : cites.apa);
       bindCopy("stCopyApaBtn", cites.apa);
+      bindCopy("stCopyAbntBtn", cites.abnt);
+      bindCopy("stCopyIsoBtn", cites.iso690);
       bindCopy("stCopyVanBtn", cites.vancouver);
       bindCopy("stCopyBibBtn", cites.bibtex);
+      const btnRis = el.querySelector("#stDlRisBtn");
+      if (btnRis && cites.ris) {
+        btnRis.addEventListener("click", () => {
+          const blob = new Blob([cites.ris], { type: "application/x-research-info-systems;charset=utf-8" });
+          if (global.BivecStudioExport && global.BivecStudioExport.triggerDownload) {
+            global.BivecStudioExport.triggerDownload(blob, `bivec_studio_${this.moduleId}_2026.ris`);
+          }
+        });
+      }
       const mBox = el.querySelector("#stMethodsBox");
       if (mBox) bindCopy("stCopyMethodsBtn", mBox.textContent);
       const rPre = el.querySelector("#stRPre");

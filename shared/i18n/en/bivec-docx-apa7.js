@@ -4,14 +4,19 @@
   "use strict";
 
   var API_BASE = "https://api.somosbivec.com";
+  var SOFTWARE_VER = "1.9.0";
+  var SOFTWARE_DOI = ""; // Zenodo Concept DOI slot once minted
   var BFES_DOI = "https://doi.org/10.5281/zenodo.25072172";
   var BFES_CONCEPT_DOI = "https://doi.org/10.5281/zenodo.25072171";
   var SOFTWARE_URL = "https://somosbivec.com/en/tools/";
   var SOFTWARE_CITATION =
-    "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/";
+    "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Open browser-local psychometrics and computational statistics infrastructure* (Version 1.9.0) [Computer software]. BIVEC Open Lab. https://somosbivec.com/en/";
   var BFES_CITATION =
-    "Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante* (Versión 1.3.0). BIVEC Open Lab. " +
+    "Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120)* [Big Five Personality Test (BF-ES): Technical manual, Spanish ed.] (Version 1.3.0). BIVEC Open Lab. " +
     BFES_DOI;
+  /* BIVEC_CITE_UI_START */
+  var CITE_UI = {"lang": "en", "verLbl": "Version", "swLbl": "Computer software", "availLbl": "Available from:", "defaultFmt": "apa", "fmts": ["apa", "vancouver", "bibtex"], "summary": "How to cite this tool", "badges": "APA 7 · BibTeX · .ris", "toolbarBtn": "Copy APA 7 citation", "copied": "✓ Citation copied", "copyBtn": "Copy citation", "risBtn": "Download .ris (Zotero)", "note": "Always cite the original authors of the statistical method first; this reference is for the web software only.", "aboutUrl": "/en/about/", "aboutLbl": "Authorship & ORCID"};
+  /* BIVEC_CITE_UI_END */
 
   var TELEMETRY_ALIAS = {
     "formato-juicio-expertos-word": "v-de-aiken",
@@ -1028,20 +1033,190 @@
     return window.BivecCopy ? window.BivecCopy(tsv, btn, "\u2713 Table copied", onDone) : Promise.resolve(false);
   }
 
-  function getCurrentToolCitation() {
-    var h1 = (typeof document !== "undefined" && document.querySelector("h1")) ? document.querySelector("h1").textContent.trim() : "APA 7 statistical calculators";
-    var can = (typeof document !== "undefined" && document.querySelector('link[rel="canonical"]')) ? document.querySelector('link[rel="canonical"]').getAttribute("href") : "";
-    var url = can || (typeof location !== "undefined" ? (location.origin + (document.documentElement.getAttribute("data-es")||location.pathname)) : SOFTWARE_URL);
-    return "Imbaquingo Castro, J. A. (2026). " + h1 + " [Web software]. BIVEC Open Lab. " + url;
+  function getToolCitations() {
+    var h1El = (typeof document !== "undefined" && document.querySelector("h1"));
+    var title = h1El ? h1El.textContent.trim() : "BIVEC Open Lab";
+    var canEl = (typeof document !== "undefined" && document.querySelector('link[rel="canonical"]'));
+    var url = (canEl && canEl.getAttribute("href")) || (typeof location !== "undefined" && location.href ? location.href.split(/[?#]/)[0] : SOFTWARE_URL);
+    var refUrl = SOFTWARE_DOI ? ("https://doi.org/" + SOFTWARE_DOI) : url;
+    var slugKey = (url.replace(/\/$/, "").split("/").pop() || "tool").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+    var doiBib = SOFTWARE_DOI ? (",\n  doi = {" + SOFTWARE_DOI + "}") : "";
+    var apa = "Imbaquingo Castro, J. A. (2026). " + title + " (" + CITE_UI.verLbl + " " + SOFTWARE_VER + ") [" + CITE_UI.swLbl + "]. BIVEC Open Lab. " + refUrl;
+    var abnt = "IMBAQUINGO CASTRO, J. A. " + title + ". " + CITE_UI.verLbl + " " + SOFTWARE_VER + ". BIVEC Open Lab, 2026. Software web. Dispon\u00edvel em: " + refUrl + ".";
+    var iso690 = "IMBAQUINGO CASTRO, Jaime Alexander, 2026. " + title + " [logiciel]. Version " + SOFTWARE_VER + ". BIVEC Open Lab. Disponible \u00e0 l\u2019adresse\u00a0: " + refUrl;
+    var vancouver = "Imbaquingo Castro JA. " + title + " [Internet]. " + CITE_UI.verLbl + " " + SOFTWARE_VER + ". BIVEC Open Lab; 2026. " + CITE_UI.availLbl + " " + refUrl;
+    var bibtex = "@software{bivec_" + slugKey + "_2026,\n  author = {Imbaquingo Castro, Jaime Alexander},\n  title = {{" + title + "}},\n  year = {2026},\n  version = {" + SOFTWARE_VER + "},\n  publisher = {BIVEC Open Lab},\n  url = {" + url + "}" + doiBib + ",\n  note = {ORCID: 0009-0001-3526-946X}\n}";
+    var risLines = [
+      "TY  - COMP",
+      "AU  - Imbaquingo Castro, Jaime Alexander",
+      "TI  - " + title,
+      "PY  - 2026",
+      "VL  - " + SOFTWARE_VER,
+      "PB  - BIVEC Open Lab",
+      "UR  - " + url
+    ];
+    if (SOFTWARE_DOI) risLines.push("DO  - " + SOFTWARE_DOI);
+    risLines.push("N1  - ORCID: https://orcid.org/0009-0001-3526-946X", "ER  - ");
+    return {
+      slug: slugKey,
+      apa: apa,
+      abnt: abnt,
+      iso690: iso690,
+      vancouver: vancouver,
+      bibtex: bibtex,
+      ris: risLines.join("\r\n") + "\r\n"
+    };
   }
 
-  function copyBivecCitation(btn) {
-    var cite = getCurrentToolCitation();
-    if (window.BivecCopy) return window.BivecCopy(cite, btn, "\u2713 APA 7 citation copied");
+  function getCurrentToolCitation() {
+    var c = getToolCitations();
+    return c[CITE_UI.defaultFmt] || c.apa;
+  }
+
+  function copyBivecCitation(btn, customText) {
+    var cite = customText || getCurrentToolCitation();
+    if (window.BivecCopy) return window.BivecCopy(cite, btn, CITE_UI.copied);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(cite).then(function () { flashBtn(btn, "\u2713 APA 7 citation copied"); return true; });
+      return navigator.clipboard.writeText(cite).then(function () { flashBtn(btn, CITE_UI.copied); return true; });
     }
     return Promise.resolve(false);
+  }
+
+  function downloadRisFile(cites) {
+    if (!cites || !cites.ris || typeof Blob === "undefined") return;
+    var blob = new Blob([cites.ris], { type: "application/x-research-info-systems;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "bivec_" + (cites.slug || "tool") + "_2026.ris";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+
+  function mountCalcCiteDrawer() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("bvcCalcCiteBox")) return;
+    if (document.querySelector(".st-shell, .st-cite-mini, .cite-box, #citeBox")) return;
+    var main = document.querySelector("main") || document.body;
+    if (!main) return;
+    if (!document.getElementById("bvcCiteDrawerStyle")) {
+      var st = document.createElement("style");
+      st.id = "bvcCiteDrawerStyle";
+      st.textContent =
+        ".bvc-cite-d{margin:1.35rem 0 1.25rem;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;color:#334155;font-size:.84rem;line-height:1.55}" +
+        ".bvc-cite-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.68rem .95rem;min-height:44px;font-weight:600;color:#1E293B;user-select:none}" +
+        ".bvc-cite-d>summary::-webkit-details-marker{display:none}" +
+        ".bvc-cite-s-l{display:inline-flex;align-items:center;gap:.45rem;min-width:0}" +
+        ".bvc-cite-s-r{display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:500;color:#64748B;white-space:nowrap}" +
+        ".bvc-cite-chev{transition:transform .16s ease;display:inline-block}" +
+        ".bvc-cite-d[open] .bvc-cite-chev{transform:rotate(180deg)}" +
+        ".bvc-cite-bd{padding:0 .95rem .9rem;border-top:1px solid #E2E8F0}" +
+        ".bvc-cite-tabs{display:flex;gap:.35rem;overflow-x:auto;padding:.65rem 0 .5rem;-webkit-overflow-scrolling:touch}" +
+        ".bvc-cite-tab{flex:0 0 auto;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;border-radius:999px;padding:.24rem .68rem;font:600 .76rem/1.3 inherit;cursor:pointer;min-height:30px}" +
+        ".bvc-cite-tab.on{background:#142B47;border-color:#142B47;color:#FFFFFF}" +
+        ".bvc-cite-pre{margin:0 0 .65rem;padding:.7rem .82rem;border:1px solid #E2E8F0;border-radius:9px;background:#FFFFFF;color:#0F172A;font-size:.8rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}" +
+        ".bvc-cite-pre.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem}" +
+        ".bvc-cite-act{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}" +
+        ".bvc-cite-act button{border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;border-radius:8px;padding:.38rem .78rem;font:600 .78rem/1.2 inherit;cursor:pointer;min-height:36px}" +
+        ".bvc-cite-act button.pri{background:#0F766E;border-color:#0F766E;color:#FFFFFF}" +
+        ".bvc-cite-note{margin:.6rem 0 0;font-size:.76rem;color:#64748B;line-height:1.45}" +
+        ".bvc-cite-note a{color:#0F766E;text-decoration:underline;text-underline-offset:2px}" +
+        "html[data-theme='dark'] .bvc-cite-d{background:#111D30;border-color:#24354F;color:#CBD5E1}" +
+        "html[data-theme='dark'] .bvc-cite-d>summary{color:#F1F5F9}" +
+        "html[data-theme='dark'] .bvc-cite-s-r,html[data-theme='dark'] .bvc-cite-note{color:#94A3B8}" +
+        "html[data-theme='dark'] .bvc-cite-bd{border-top-color:#24354F}" +
+        "html[data-theme='dark'] .bvc-cite-tab{background:#18263D;border-color:#33496B;color:#CBD5E1}" +
+        "html[data-theme='dark'] .bvc-cite-tab.on{background:#14B8A6;border-color:#14B8A6;color:#08121E}" +
+        "html[data-theme='dark'] .bvc-cite-pre{background:#0B1322;border-color:#24354F;color:#E2E8F0}" +
+        "html[data-theme='dark'] .bvc-cite-act button{background:#18263D;border-color:#33496B;color:#F1F5F9}" +
+        "html[data-theme='dark'] .bvc-cite-act button.pri{background:#14B8A6;border-color:#14B8A6;color:#08121E}" +
+        "html[data-theme='dark'] .bvc-cite-note a{color:#5EEAD4}" +
+        "@media(max-width:480px){.bvc-cite-s-r .bvc-cite-bdg{display:none}}" +
+        "@media print{.bvc-cite-d{display:none!important}}";
+      document.head.appendChild(st);
+    }
+
+    var cites = getToolCitations();
+    var fmtLabels = { apa: "APA 7", abnt: "ABNT (NBR 6023)", iso690: "ISO 690", vancouver: "Vancouver", bibtex: "BibTeX" };
+    var activeFmt = CITE_UI.defaultFmt || "apa";
+
+    var det = document.createElement("details");
+    det.id = "bvcCalcCiteBox";
+    det.className = "bvc-cite-d";
+
+    var sum = document.createElement("summary");
+    sum.innerHTML =
+      '<span class="bvc-cite-s-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>' +
+      xmlEsc(CITE_UI.summary) + '</span></span>' +
+      '<span class="bvc-cite-s-r"><span class="bvc-cite-bdg">' + xmlEsc(CITE_UI.badges) + '</span><span class="bvc-cite-chev" aria-hidden="true">\u25be</span></span>';
+    det.appendChild(sum);
+
+    var bd = document.createElement("div");
+    bd.className = "bvc-cite-bd";
+
+    var tabs = document.createElement("div");
+    tabs.className = "bvc-cite-tabs";
+    tabs.setAttribute("role", "tablist");
+
+    var pre = document.createElement("div");
+    pre.className = "bvc-cite-pre";
+    pre.textContent = cites[activeFmt] || cites.apa;
+
+    function selectFmt(f) {
+      activeFmt = f;
+      pre.textContent = cites[f] || cites.apa;
+      pre.classList.toggle("mono", f === "bibtex");
+      Array.prototype.slice.call(tabs.querySelectorAll("button")).forEach(function (b) {
+        var on = b.dataset.fmt === f;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+    }
+
+    (CITE_UI.fmts || ["apa", "vancouver", "bibtex"]).forEach(function (f) {
+      var tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "bvc-cite-tab" + (f === activeFmt ? " on" : "");
+      tb.dataset.fmt = f;
+      tb.setAttribute("role", "tab");
+      tb.setAttribute("aria-selected", String(f === activeFmt));
+      tb.textContent = fmtLabels[f] || f.toUpperCase();
+      tb.addEventListener("click", function () { selectFmt(f); });
+      tabs.appendChild(tb);
+    });
+
+    var act = document.createElement("div");
+    act.className = "bvc-cite-act";
+    var btnCopy = document.createElement("button");
+    btnCopy.type = "button";
+    btnCopy.className = "pri";
+    btnCopy.textContent = CITE_UI.copyBtn;
+    btnCopy.addEventListener("click", function () { copyBivecCitation(btnCopy, cites[activeFmt] || cites.apa); });
+
+    var btnRis = document.createElement("button");
+    btnRis.type = "button";
+    btnRis.textContent = CITE_UI.risBtn;
+    btnRis.addEventListener("click", function () { downloadRisFile(cites); });
+
+    act.appendChild(btnCopy);
+    act.appendChild(btnRis);
+
+    var note = document.createElement("p");
+    note.className = "bvc-cite-note";
+    note.innerHTML = xmlEsc(CITE_UI.note) + ' <a href="' + xmlEsc(CITE_UI.aboutUrl) + '">' + xmlEsc(CITE_UI.aboutLbl) + '</a> · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID</a>';
+
+    bd.appendChild(tabs);
+    bd.appendChild(pre);
+    bd.appendChild(act);
+    bd.appendChild(note);
+    det.appendChild(bd);
+
+    var fuentes = main.querySelector(".bvc-fuentes");
+    if (fuentes && fuentes.parentNode) {
+      fuentes.parentNode.insertBefore(det, fuentes.nextSibling);
+    } else {
+      main.appendChild(det);
+    }
   }
 
   function findNearestTableForButton(btn) {
@@ -1078,7 +1253,7 @@
       // Never hijack buttons with explicit parameterized handlers (e.g. copyTsv('posthoc'), copyTable(2), copyPostHoc())
       var hasCustomArgs = oc && /\([^)\s]/.test(oc);
       var isGenericCopyTsv = /^copyTsv\s*\(\s*\)\s*;?$/i.test(oc);
-      var isPlainCopyBtn = !oc && /^copiar tabla$/i.test(txt);
+      var isPlainCopyBtn = !oc && /^(copiar tabla|copy table|copiar tabela|copier le tableau)$/i.test(txt);
       var hasExplicitTarget = Boolean(btn.getAttribute("data-apa-table"));
       if ((hasExplicitTarget || isGenericCopyTsv || isPlainCopyBtn) && !hasCustomArgs) {
         btn.dataset.bvcRichTable = "1";
@@ -1093,12 +1268,12 @@
         }, true);
       }
     });
-    // 2. Add 1-click "Copy BIVEC's APA 7 citation" button to the primary export toolbar (never in Paste/Import bars!)
+    // 2. Add 1-click localized citation button to the primary export toolbar (never in Paste/Import bars!)
     if (!document.getElementById("bvcCiteSelfBtn")) {
       var exportBtn = Array.prototype.slice.call(document.querySelectorAll(".btn-row button")).find(function (b) {
         var label = (b.textContent || "").trim();
-        if (/\b(pegar|importar|cargar|pega)\b/i.test(label)) return false;
-        return /(descargar|exportar|generar)\b[^]*?(word|docx)|copiar\s+(p\u00e1rrafo|tabla)/i.test(label);
+        if (/\b(pegar|importar|cargar|pega|paste|import|upload|colar|carregar|coller|importer)\b/i.test(label)) return false;
+        return /(descargar|exportar|generar|download|export|baixar|gerar|t\u00e9l\u00e9charger|exporter|g\u00e9n\u00e9rer)\b[^]*?(word|docx)|(copiar|copy|copier)\s+(p\u00e1rrafo|tabla|table|tabela|tableau|paragraph|par\u00e1grafo|paragraphe)/i.test(label);
       });
       var row = exportBtn ? exportBtn.closest(".btn-row") : (!document.querySelector(".st-cite-mini") ? document.querySelector(".st-export-actions") : null);
       if (row) {
@@ -1106,7 +1281,7 @@
         citeBtn.type = "button";
         citeBtn.id = "bvcCiteSelfBtn";
         citeBtn.className = row.classList.contains("st-export-actions") ? "st-btn st-btn-sm" : "btn btn-soft";
-        citeBtn.textContent = "Copy BIVEC's APA 7 citation";
+        citeBtn.textContent = CITE_UI.toolbarBtn;
         citeBtn.title = getCurrentToolCitation();
         citeBtn.addEventListener("click", function () { copyBivecCitation(citeBtn); });
         var stMsg = row.querySelector(".st-msg, [role='status']");
@@ -1114,6 +1289,8 @@
         else row.appendChild(citeBtn);
       }
     }
+    // 3. Mount discreet collapsed-by-default citation disclosure at the bottom of calculator pages
+    mountCalcCiteDrawer();
   }
 
   if (typeof document !== "undefined") {
@@ -1123,7 +1300,9 @@
 
   global.BivecCopyApaTable = copyRichApaTable;
   global.BivecDocxApa7 = {
-    version: "2.1.0",
+    version: "2.2.0",
+    SOFTWARE_VER: SOFTWARE_VER,
+    SOFTWARE_DOI: SOFTWARE_DOI,
     BFES_DOI: BFES_DOI,
     BFES_CONCEPT_DOI: BFES_CONCEPT_DOI,
     SOFTWARE_CITATION: SOFTWARE_CITATION.replace(/\*/g, ""),
@@ -1135,6 +1314,7 @@
     copyRichApaTable: copyRichApaTable,
     copyBivecCitation: copyBivecCitation,
     getCurrentToolCitation: getCurrentToolCitation,
+    getToolCitations: getToolCitations,
     showPostExportToast: showPostExportToast,
     buildAuditCapsule: buildAuditCapsule,
     _internal: {
