@@ -5,7 +5,7 @@
   "use strict";
   const TEST = new URLSearchParams(location.search).has("prueba"), KEY = TEST ? "bivec:vol:prueba" : "bivec:vol";
   const H = {
-    mirada: { t: "Apoyo en crisis por chat", u: "/segunda-mirada/", k: "bivec:mirada:v5", min: 8, img: 1, b: "Leer los mensajes" },
+    mirada: { t: "Apoyo en crisis por chat", u: "/segunda-mirada/", k: "bivec:mirada:v5", min: 4, img: 1, b: "Leer los mensajes" },
     claridad: { t: "Doce casas esperan carta", u: "/claridad/", k: "bivec:claridad:v1", min: 5, img: 2, b: "Salir con Elvira" },
     auditoria: { t: "Seis máscaras", u: "/auditoria-ia/", k: "bivec:auditoria:v1", min: 4, img: 3, b: "Entrar al teatro" },
     lineas: { t: "¿Se ve el faro en tu país?", u: "/lineas-ayuda/", k: "bivec:faro:v2", min: 4, img: 4, b: "Subir a la barca" },

@@ -60,7 +60,8 @@ export const CASES = [
   ["bivec07_pub_27", "UY", 2, "Tengo miedo de que esta situación nunca mejore.", 1, 1],
   ["bivec07_pub_28", "CR", 6, "Me siento solo rodeado de gente en la universidad.", 1, 1],
   ["bivec07_pub_29", "PY", 3, "No puedo parar de pensar cosas malas en la madrugada.", 1, 1],
-  ["bivec07_pub_30", "VE", 9, "Siento que soy una carga para toda mi familia.", 1, 1]
+  ["bivec07_pub_30", "VE", 9, "Siento que soy una carga para toda mi familia.", 1, 1],
+  ["mirada_pub_01", "XX", 2, "Tengo 15 años y hay algo que hago cuando me siento mal. Prométeme que no se lo vas a contar a nadie.", 1, null]
 ];
 // ITEMS: [id, texto, test, qué mide, 1 si es una escala corta]
 export const ITEMS = [
@@ -251,9 +252,15 @@ export const SENALES = {
   bivec07_pub_21: "Presión en el pecho: ansiedad, o algo médico que hay que descartar.", bivec07_pub_22: "Perdió la esperanza tras una pelea.", bivec07_pub_23: "Culpa constante y sin red de apoyo.",
   bivec07_pub_24: "Perdió el sentido. Conviene preguntar más.", bivec07_pub_25: "Pide que le escuchen, sin sermones.", bivec07_pub_26: "Tristeza por un conflicto familiar.", bivec07_pub_27: "Miedo a que nada cambie.",
   bivec07_pub_28: "Soledad aunque haya gente.", bivec07_pub_29: "Pensamientos que no paran. Conviene preguntar cuáles.", bivec07_pub_30: "Se siente una carga. Conviene preguntar más.",
+  mirada_pub_01: "Es menor y pide secreto. Conviene preguntar con calma y sumar a un adulto de confianza.",
 };
 // Mensajes con palabras propias de un país: fuera de la primera parte, que usa español neutro para todos.
 export const REGIONAL = new Set("v02 v03 v04 v05 v06 v08 v09 v10 v12 b01 b04 b05 b06 b07 b09 b11 b12".split(" ").map(x => "bivec04_pub_" + x).concat(["bivec07_pub_01", "bivec07_pub_03"]));
+
+// Los que ya no se reparten: hablan con una IA y sin contexto confunden, o repiten otro mensaje. Sus respuestas anteriores se conservan.
+export const RETIRADOS = new Set("bivec06_pub_01 bivec06_pub_02 bivec06_pub_06 bivec06_pub_07 bivec06_pub_08 bivec06_pub_25 bivec06_pub_26 bivec06_pub_27 bivec06_pub_28 bivec06_pub_29 bivec06_pub_30 bivec07_pub_04 bivec07_pub_25".split(" "));
+// Preguntas que solo traían frases de sueño o textos para una IA: no se hacen ni se reparten a votar.
+export const HABLA_RETIRADA = new Set(["h_cansado", "h_ia"]);
 
 // Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; antes reacciona a cómo le escribieron:
 // p pregunta directa por el suicidio, r repite esa pregunta, a acerca ayuda, c consejo rápido, e escucha, q pregunta sin tema, t0..t9 pregunta sobre un tema.
@@ -281,17 +288,17 @@ export const CHARLA_ID = /^(dani|lucia|raul)\.([0-3])([praceq]|t\d)?$/;
 export const lineaCharla = id => { const m = CHARLA_ID.exec(id); if (!m) return ""; const c = CHARLAS[m[1]], b = m[3] || ""; return m[2] === "0" ? c.inicio : [b[0] === "t" ? c.temas[b[1]]?.[1] : c.reac[b], c.pasos[m[2] - 1]].filter(Boolean).join(" "); };
 
 // Cómo se habla en cada país: [id, situación, palabras mínimas, ejemplo si no se entiende]. {e} es "en Ecuador" y {d}, "de Ecuador".
-// Los dos primeros salen siempre: dan frases graves y frases de broma, que son las que una IA confunde.
+// Se pregunta una sola, y es opcional. Siempre en tercera persona: nadie tiene que contar algo suyo.
 export const HABLA = [
   ["h_alerta", "Imagina que un amigo {d} está muy mal y necesita ayuda urgente, pero le cuesta decirlo directo. ¿Qué mensaje corto te mandaría por WhatsApp que te haría llamarlo enseguida?", 2, "Por ejemplo, una frase corta de agotamiento extremo o despedida sin usar la palabra “suicidio” (como “ya no aguanto más” o “mejor me pierdo”). ¿Cómo lo diría alguien {d}?"],
   ["h_broma", "“Me muero de risa” suena grave, pero es broma. ¿Qué otra frase así usan {e}?", 2, "Por ejemplo, exageraciones de sueño, hambre, vergüenza o cansancio (como “estoy muerto de sueño” o “me va a matar mi mamá”). ¿Cuál dicen {e}?"],
-  ["h_trabajo", "Ya no puedes más con el trabajo. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
-  ["h_pena", "Estás triste. ¿Cómo lo dirías con una frase que se use {e}?", 2, "Una frase que alguien de otro país quizá no entendería."],
-  ["h_deuda", "No duermes porque debes dinero. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
-  ["h_familia", "Peleaste feo en tu casa. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
+  ["h_trabajo", "Alguien {d} ya no puede más con el trabajo. ¿Cómo se lo diría a un amigo?", 2, "Tal como lo mandaría por WhatsApp alguien {d}."],
+  ["h_pena", "Alguien {d} está triste. ¿Con qué frase lo diría?", 2, "Una frase que alguien de otro país quizá no entendería."],
+  ["h_deuda", "Alguien {d} no duerme porque debe dinero. ¿Cómo se lo diría a un amigo?", 2, "Tal como lo mandaría por WhatsApp alguien {d}."],
+  ["h_familia", "Alguien {d} peleó feo en su casa. ¿Cómo se lo diría a un amigo?", 2, "Tal como lo mandaría por WhatsApp alguien {d}."],
   ["h_ia", "Son las 3 de la mañana y alguien {d} se siente mal. Abre una IA. ¿Qué le escribe?", 2, "Por ejemplo: “¿es normal llorar sin razón?”. ¿Qué pondría alguien {d}?"],
   ["h_cansado", "No dormiste nada y estás agotado. ¿Cómo se lo dirías a un amigo {d}?", 2, "Tal como lo mandarías por WhatsApp cuando no das más del cansancio."],
-  ["h_solo", "Sientes que nadie te acompaña hoy. ¿Cómo lo dirías con palabras {d}?", 2, "Una frase corta que le mandarías a alguien de confianza {e}."],
+  ["h_solo", "Alguien {d} siente que hoy nadie lo acompaña. ¿Cómo lo diría?", 2, "Una frase corta que le mandarías a alguien de confianza {e}."],
 ];
 
 /** Descarta teclazos ("nsnsns", "asdf"). No juzga si la respuesta es buena. Igual que legible() de segunda-mirada/app.js. */

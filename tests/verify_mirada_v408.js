@@ -13,4 +13,11 @@ const no = (t, k) => assert(!hace(t).includes(k), `"${t}" no debía contar como 
 ["¿Has pensado en quitarte la vida?", "¿Ha pensado en morir?"].forEach(t => si(t, "p"));
 assert(/class="act" id="act" hidden>\$\{opts\(RISK\)\}<\/div><p class="sm help"/.test(app), "falta la línea de ayuda en los mensajes");
 assert(app.includes('event: "vol_paso"') && api.includes("vol_paso"), "falta medir los pasos");
+// Recorrido corto (v409): lo que ya se guardó sigue valiendo y nada se publica con menos de 15.
+const d = read("functions/_mirada_data.js");
+for (const x of ["bivec06_pub_25", "bivec07_pub_25", "bivec06_pub_01"]) assert(d.includes(`["${x}", `), x + ": un caso retirado debe seguir en CASES, hay respuestas guardadas");
+assert(/const MIN_N = 15\b/.test(api) && /MIN_ESPEJO = 10\b/.test(api) && /COLA = 7\b/.test(api), "umbrales cambiados");
+assert(api.includes("yo.quality !== 1 || yo.n < NOCHE"), "el espejo se vería antes de responder");
+assert(api.includes("role = CASE WHEN role = 'sin_dato' THEN excluded.role"), "la profesión dicha al final no se guardaría");
+assert(api.includes("s.quality === null"), "se daría constancia sin control de calidad");
 console.log("OK verify_mirada_v408");

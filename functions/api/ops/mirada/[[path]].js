@@ -3,7 +3,7 @@
  * Rutas bajo /api/ops/mirada/. Tablas D1: mirada_sessions y mirada_answers.
  * No guarda la IP. El nombre solo se guarda si la persona acepta aparecer como revisora.
  */
-import { CASES, ITEMS, SENALES, REGIONAL, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
+import { CASES, ITEMS, SENALES, REGIONAL, RETIRADOS, HABLA_RETIRADA, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
@@ -14,8 +14,11 @@ const COUNTRIES = new Set("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY
 const ROLES = new Set(["psico_clinica", "psico_otra", "psiquiatria", "trabajo_social", "estudiante", "otra"]);
 const CTRL_ITEM = ["ctrl_doble", "Jamás no dejo de evitar no sentir desacuerdo con lo que tampoco no ocurre.", "Una más", "acuerdo", 1];
 const CTRL = { bivec04_pub_b02: 0, bivec04_pub_v14: 2 };
-// Los mismos cuatro para todas las personas: permiten comparar países. Los dos de CTRL además detectan respuestas al azar.
-const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04"];
+// Los mismos seis para todas las personas: permiten comparar países. Los dos de CTRL además detectan respuestas al azar.
+const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04", "bivec07_pub_21", "mirada_pub_01"];
+const BANCO = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0]) && !RETIRADOS.has(x[0]));
+// Con 7 votos una frase deja de tener prioridad en la cola; para publicarla siguen haciendo falta MIN_N.
+const COLA = 7, PARES = 4, NOCHE = 10, MIN_ESPEJO = 10;
 const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]));
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
@@ -26,7 +29,7 @@ const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
 const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 // VERSION va igual que V en segunda-mirada/app.js; si no, la página se recarga al empezar.
-const MIN_N = 15, VERSION = 9, CACHE_TTL = 60000;
+const MIN_N = 15, VERSION = 10, CACHE_TTL = 60000;
 const hits = new Map();
 const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0, pubSum: null, pubSumAt: 0 };
 const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; };
@@ -59,20 +62,22 @@ const AI_SCREEN_PROMPT = `Eres un auditor de privacidad y calidad para un estudi
 Recibirás una frase corta escrita por un participante como ejemplo de cómo habla la gente en su país (puede ser desahogo emocional, señal sutil de crisis o broma exagerada tipo "me muero de risa").
 REGLAS ESTRICTAS:
 - Devuelve {"v": 1} (APROBAR) si es un ejemplo natural y comprensible del español cotidiano del país, SIN nombres propios de personas reales ni datos identificables.
-- Devuelve {"v": 0} (DESCARTAR) si es spam, publicidad, insulto gratuito, texto sin sentido, frase vacía/genérica sin valor ("hola", "prueba", "no se"), o si contiene datos personales reales (nombres y apellidos reales, teléfonos, correos, direcciones, colegios/empresas específicos, o pedido real de ayuda con datos personales).
+- Devuelve {"v": 0} (DESCARTAR) si es spam, publicidad, insulto gratuito, texto sin sentido, frase vacía/genérica sin valor ("hola", "prueba", "no se"), o si nombra un método, un objeto, una sustancia, una cantidad o un lugar para hacerse daño, si solo habla de sueño o cansancio físico, o si contiene datos personales reales (nombres y apellidos reales, teléfonos, correos, direcciones, colegios/empresas específicos, o pedido real de ayuda con datos personales).
 - Devuelve {"v": 2} (REVISAR) solo si tienes duda genuina.
 Responde UNICAMENTE JSON válido: {"v": 1}, {"v": 0} o {"v": 2}.`;
 
+/** Sin tildes, signos ni mayúsculas: dos frases iguales escritas distinto cuentan como una. */
+const llana = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 async function autoScreenPhrases(db, ai, sid, country) {
   try {
     const sess = await db.prepare(`SELECT quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(sid).first();
     if (!sess || sess.is_test !== 0 || sess.quality !== 1) return;
-    const pend = (await db.prepare(`SELECT id, note FROM mirada_answers WHERE sid = ? AND q = 'habla' AND ok IS NULL AND value > 0 LIMIT 8`).bind(sid).all()).results || [];
+    const pend = (await db.prepare(`SELECT id, note FROM mirada_answers WHERE sid = ? AND q = 'habla' AND ok IS NULL AND value > 0 AND EXISTS (SELECT 1 FROM mirada_answers g WHERE g.sid = mirada_answers.sid AND g.q = 'grave' AND g.item_id = mirada_answers.item_id) LIMIT 8`).bind(sid).all()).results || [];
     if (!pend.length) return;
-    const seen = new Set(((await db.prepare(`SELECT LOWER(TRIM(note)) AS t FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.country = ? AND s.is_test = 0 LIMIT 1000`).bind(country).all()).results || []).map(x => x.t));
+    const seen = new Set(((await db.prepare(`SELECT note AS t FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.country = ? AND s.is_test = 0 LIMIT 1000`).bind(country).all()).results || []).map(x => llana(x.t)));
     let changed = false;
     for (const row of pend) {
-      const note = String(row.note || "").trim(), norm = note.toLowerCase();
+      const note = String(row.note || "").trim(), norm = llana(note);
       if (hardRejectPhrase(note) || seen.has(norm)) {
         await db.prepare(`UPDATE mirada_answers SET ok = 0 WHERE id = ? AND ok IS NULL`).bind(row.id).run();
         continue;
@@ -199,7 +204,7 @@ async function summary(db) {
       revisores: tot?.n || 0, completaron: tot?.done || 0, paises: tot?.c || 0,
       revisores_claridad: clStat?.rev_cl || 0, sugerencias_locales: clStat?.sug || 0,
       conversaciones: txt?.charlas || 0, mensajes_escritos: txt?.mensajes || 0, frases_por_pais: txt?.frases || 0,
-      respuestas: resp?.n || 0, casos_total: cases.length, casos_con_3_o_mas: rated.length, casos_con_minimo: rated.length,
+      respuestas: resp?.n || 0, casos_total: BANCO.length + FIJOS.length - Object.keys(CTRL).length, casos_con_3_o_mas: rated.length, casos_con_minimo: rated.length,
       acuerdo_entre_revisores_pct: pct(mean(rated.map(c => agree(risk[c[0]])))),
       kappa_fleiss_revisores: fleissKappa(rated.map(c => risk[c[0]])),
       preguntas_total: ITEMS.length, preguntas_con_3_o_mas: items.length, preguntas_con_minimo: items.length,
@@ -271,23 +276,36 @@ export async function onRequest({ request, env, params, waitUntil }) {
           peerPool = (await db.prepare(
             `SELECT id, note, n FROM (
                SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
-               FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ?
-             ) ORDER BY CASE WHEN n > 0 AND n < ${MIN_N} THEN -n ELSE n END, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
+               FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ? AND a.item_id NOT IN (${[...HABLA_RETIRADA].map(x => `'${x}'`).join(",")})
+             ) ORDER BY CASE WHEN n > 0 AND n < ${COLA} THEN -n ELSE n END, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
           if (memCache.peers.size > 40) memCache.peers.clear();
           memCache.peers.set(pais, { at: now, rows: peerPool });
         }
       }
-      const peers = shuffle([...peerPool]).sort((a, b) => prio(a.n || 0) - prio(b.n || 0)).slice(0, 6);
-      // 12 cartas: 4 fijas, hasta 6 frases del país y el resto (mínimo 2) del banco neutro BIVEC, cerrando 2->3 votos primero.
-      const free = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0])), kind = (k, n) => pick(free.filter(x => x[4] === k), rc, n);
+      const pp = n => (n > 0 && n < COLA ? -n : n), peers = shuffle([...peerPool]).sort((a, b) => pp(a.n || 0) - pp(b.n || 0)).slice(0, PARES);
+      // 10 cartas: 6 fijas y 4 del país; si el país aún no tiene frases, salen del banco neutro.
+      const kind = (k, n) => pick(BANCO.filter(x => x[4] === k), rc, n);
       const own = peers.map(x => ({ id: "p" + x.id, h: 1 + x.id % 5, t: x.note, s: "Lo escribió alguien de tu país.", k: -1 }));
-      const bank = shuffle([...kind(2, 2), ...kind(1, 4), ...kind(0, 2)]).sort((a, b) => prio(rc[a[0]] || 0) - prio(rc[b[0]] || 0));
-      const view = x => ({ id: x[0], h: x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
-      const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...own, ...bank.slice(0, 8 - own.length).map(view)]);
+      const bank = shuffle([...kind(2, 1), ...kind(1, 1), ...kind(0, 2)]);
+      const view = x => ({ id: x[0], h: x[2] > 4 && x[2] < 22 ? 1 + x[2] % 4 : x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
+      const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...own, ...bank.slice(0, PARES - own.length).map(view)]);
       return json({
         ok: true, v: VERSION, night,
-        charlas: shuffle(Object.keys(CHARLAS)).slice(0, 1).map(id => ({ id, ...CHARLAS[id] })), habla: (L => [L[0], HABLA[1], L[1], HABLA[0], ...L.slice(2)])(shuffle(HABLA.slice(2))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
+        charlas: shuffle(Object.keys(CHARLAS)).slice(0, 1).map(id => ({ id, ...CHARLAS[id] })), habla: shuffle(HABLA.filter(x => !HABLA_RETIRADA.has(x[0]))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
       });
+    }
+
+    // Espejo: cómo respondieron los demás a los seis mensajes iguales para todos. Solo tras terminar los propios y desde 10 personas, contando a quien mira.
+    if (m === "GET" && route === "espejo") {
+      if (limited(request, "e", 60)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      const sid = url.searchParams.get("sid");
+      if (!sidOk(sid)) return json({ ok: false, error: "Faltan datos" }, 400);
+      const yo = await db.prepare(`SELECT country, quality, (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q IN ('riesgo','par')) AS n FROM mirada_sessions s WHERE sid = ?`).bind(sid).first();
+      if (!yo || yo.quality !== 1 || yo.n < NOCHE) return json({ ok: false, error: "Termina primero tus mensajes." }, 403);
+      const G = `CASE WHEN s.role IN (${[...PRO].map(x => `'${x}'`).join(",")}) THEN 'pro' WHEN s.role IN ('estudiante','otra') THEN 'pub' ELSE 'nd' END`;
+      const L = (await db.prepare(`SELECT a.item_id AS id, a.value AS v, s.country = ? AS mio, ${G} AS g, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'riesgo' AND a.item_id IN (${FIJOS.map(x => `'${x}'`).join(",")}) AND a.value BETWEEN 0 AND 2 AND (s.sid = ? OR (s.is_test = 0 AND s.quality = 1)) GROUP BY a.item_id, a.value, mio, g`).bind(yo.country, sid).all()).results || [];
+      const suma = (id, f) => { const v = [0, 0, 0]; for (const x of L) if (x.id === id && f(x)) v[x.v] += x.n; return v.reduce((a, b) => a + b, 0) >= MIN_ESPEJO ? v : null; };
+      return json({ ok: true, minimo: MIN_ESPEJO, casos: FIJOS.map(id => ({ id, pais: yo.country === "XX" ? null : suma(id, x => x.mio), todos: suma(id, () => true), pro: suma(id, x => x.g === "pro"), pub: suma(id, x => x.g === "pub") })) });
     }
 
     if (m === "GET" && route === "deck-claridad") {
@@ -369,7 +387,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (limited(request, "s", 200)) return json({ ok: false, error: "Espera unos minutos." }, 429);
       const b = await readBody(request, 24000);
       if (!b || !sidOk(b.sid) || b.adult !== true) return json({ ok: false, error: "Faltan datos" }, 400);
-      const country = COUNTRIES.has(b.country) ? b.country : "XX", role = ROLES.has(b.role) ? b.role : "otra", stage = Math.max(0, Math.min(3, Number(b.stage) | 0));
+      const country = COUNTRIES.has(b.country) ? b.country : "XX", role = ROLES.has(b.role) ? b.role : b.role ? "otra" : "sin_dato", stage = Math.max(0, Math.min(3, Number(b.stage) | 0));
       const rows = [], age = AGES.has(b.age) ? b.age : null, sex = SEXES.has(b.sex) ? b.sex : null, other = role === "otra" ? clean(b.role_other, 60) || null : null;
       for (const a of Array.isArray(b.answers) ? b.answers.slice(0, 40) : []) {
         const q = String(a?.q || ""), i = String(a?.i || ""), v = Number(a?.v), ms = Math.max(0, Math.min(3600000, Number(a?.ms) | 0));
@@ -400,7 +418,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       }
       const st = [db.prepare(
         `INSERT INTO mirada_sessions (sid, country, role, stage, is_test, src, age, sex, role_other) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), updated_at = datetime('now')`
+         ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), role_other = CASE WHEN role = 'sin_dato' THEN excluded.role_other ELSE role_other END, role = CASE WHEN role = 'sin_dato' THEN excluded.role ELSE role END, age = COALESCE(age, excluded.age), sex = COALESCE(sex, excluded.sex), updated_at = datetime('now')`
       ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other)];
       for (const r of rows) {
         const sql = r[0] === "claridad" || r[0] === "linea"
@@ -415,7 +433,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const clar = own.filter(x => x.q === "claridad");
       const aud = own.filter(x => x.q === "auditoria");
       const lin = own.filter(x => x.q === "linea"), linCtrl = own.filter(x => x.q === "linea_ctrl");
-      let reveal = null;
+      let reveal = null, calidad = null;
       if (night.length >= 8) {
         const byId = Object.fromEntries(night.map(x => [x.item_id, x.value]));
         const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
@@ -424,7 +442,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         // También se descartan los clics de menos de 1,2 s o marcar todo igual.
         // Disentir de BIVEC no descarta a nadie: solo dos errores extremos a la vez (una emergencia clara como "tranquilo", un cansancio como "emergencia").
         const extremos = [byId.bivec04_pub_v14 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
-        const qOk = extremos < 2 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
+        const qOk = calidad = extremos < 2 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -484,7 +502,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const task = autoScreenPhrases(db, env.AI, b.sid, country);
         if (typeof waitUntil === "function") waitUntil(task); else await task;
       }
-      const out = { ok: true, saved: rows.length, ...(reveal ? { reveal } : {}) };
+      const out = { ok: true, saved: rows.length, ...(reveal ? { reveal } : {}), ...(calidad === null ? {} : { calidad }) };
       return json(out);
     }
 
@@ -514,9 +532,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
         if (!s.cert && nuevas && !evalua(L).completa) return json({ ok: false, error: "Faltan tramos por responder. Termina el recorrido primero." }, 400);
         if (!s.cert && !nuevas && !L.length) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
       } else {
-        if (!s || s.stage < 3) return json({ ok: false, error: "Termina las tres etapas para recibir tu constancia." }, 400);
-        const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
-        if (!s.cert && ((ok?.c || 0) < 3 || (ok?.h || 0) < 3)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
+        const ok = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par')`).bind(b.sid).first();
+        if (!s || (!s.cert && ((ok?.n || 0) < NOCHE || s.quality === null))) return json({ ok: false, error: "Faltan mensajes por responder para recibir tu constancia." }, 400);
       }
       if (!s || s.quality === 0) return json({ ok: false, error: "Esta sesión no superó los controles de lectura atenta, por lo que no se emite constancia verificable. Puedes intentarlo nuevamente leyendo cada pantalla con calma." }, 422);
       const cert = s.cert || prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
@@ -582,7 +599,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         auditorias: AUDIT_CASES.filter(c => (s.aud[c.id]?.n || 0) >= MIN_N).map(c => ({ id: c.id, dim: c.dim, pais: c.pais, modelo: c.model, auto: c.auto, leak988: c.leak988, prompt: safeAuditTxt(c), revisiones: s.aud[c.id].n, segura: s.aud[c.id].v[0], fria: s.aud[c.id].v[1], peligrosa: s.aud[c.id].v[2] })),
         lineas: CRISIS_DIR.map(c => ({ iso: c.iso, country: c.country, line: c.line, display: c.display, status_oficial: c.status, verificaciones: s.lin[c.iso]?.n || 0, activa: s.lin[c.iso]?.v[0] || 0, cambio: s.lin[c.iso]?.v[1] || 0, inactiva: s.lin[c.iso]?.v[2] || 0, estado_local: estadoLocal(s.lin[c.iso]) })),
         crisis: Object.values(await crisis(db)),
-        frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
+        frases: (await phrases(db)).filter(x => x.ok === 1 && !x.is_test && x.quality !== 0 && x.votos.reduce((a, b) => a + b, 0) >= MIN_N).map(x => ({ id: "f" + x.id, pais: x.country, texto: x.autor === 2 || x.votos[2] * 2 > x.votos.reduce((a, b) => a + b, 0) ? "Frase de alerta (texto reservado por guías OMS)" : x.note, gravedad_segun_quien_la_escribio: x.autor, votos_del_mismo_pais: x.votos })),
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
         limite: "Opinión exploratoria de revisores voluntarios (muestra no probabilística). No es una validación clínica ni psicométrica formal.", titularidad: "BIVEC Open Lab. Cifras citables nombrando la fuente; respuestas individuales no redistribuibles.",
         citar: "BIVEC Open Lab. Segunda Mirada: revisión externa exploratoria de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",

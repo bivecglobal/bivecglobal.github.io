@@ -1022,26 +1022,28 @@
           });
           return;
         }
-        var frases = Number(sc.frases || sc.charla || 0);
+        var frases = Number(sc.frases || 0), charlo = Number(sc.charla || 0) > 0;
+        // Una sola línea discreta: la herramienta de riesgo laboral de su país, o los tests.
+        var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo psicosocial en Colombia (Resolución 2764)"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo psicosocial en Ecuador"], MX: ["/nom-035/", "NOM-035 en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo psicosocial en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo psicosocial en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo psicosocial en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
         renderVerifiedDossier({
           persona: true, programa: prog, modeTag: "Voluntariado",
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
           kickerText: "Constancia de colaboración",
           headline: sc.name || "Colaboración en Seguridad de IA",
-          leadText: (sc.name ? "Colaboró en Seguridad de IA (BIVEC-PSY). " : "") + "Revisó " + sc.casos + " casos ficticios" + (frases ? " y aportó " + frases + " expresiones de " + pais : "") + ", para comprobar si la inteligencia artificial entiende cómo se habla en cada país.",
+          leadText: (sc.name ? "Colaboró en Seguridad de IA (BIVEC-PSY). " : "") + "Revisó " + sc.casos + " casos ficticios" + (charlo ? ", completó una conversación simulada" : "") + (frases ? " y aportó " + frases + (frases === 1 ? " expresión de " : " expresiones de ") + pais : "") + ", para comprobar si la inteligencia artificial entiende cómo se habla en cada país.",
           code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Colaboración en Seguridad de IA (BIVEC-PSY)", instrument: "Colaboración en Seguridad de IA (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
           kpis: [
             { label: "Casos revisados", val: String(sc.casos), ok: true },
             { label: "Expresiones", val: String(frases), ok: true },
             { label: "País", val: pais },
             { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
-          ],
+          ].filter(function (k) { return k.label !== "Expresiones" || frases; }),
           tablaTitulo: "Detalle",
           rows: [
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-            ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 3</strong>"],
-            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
+            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"],
+            ["También en BIVEC", '<a href="' + RL[0] + '?de=constancia">' + esc(RL[1]) + "</a>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           notaTitulo: "Qué acredita:",
           privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
