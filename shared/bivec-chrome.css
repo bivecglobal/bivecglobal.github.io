@@ -428,8 +428,8 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
 .bvc-cmdk-trigger::after{content:"Buscar...";order:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .86rem/1.2 Inter,system-ui,sans-serif;color:var(--bvc-muted)}
 .bvc-cmdk-trigger .bvc-cmdk-kbd{order:2;flex:none}
 }
-@media(min-width:1180px){
-.bvc-cmdk-trigger::after{content:"Buscar test, Studio o duda"}
+@media(min-width:1360px){
+.bvc-cmdk-trigger::after{content:"Buscar test o Studio"}
 }
 @media(min-width:901px) and (max-width:1099px){.bvc-cmdk-trigger .bvc-cmdk-kbd{display:none}}
 /* Logo: fijo en la página, sin negrita */
@@ -827,7 +827,8 @@ html:lang(fr) details.bvc-info-fold[open] > summary::after, html:lang(fr) detail
 .bvc-mob-lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 0 8px}
 .bvc-mob-lang a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#F1F5F9;color:#0F172A;text-decoration:none;font-size:.95rem;font-weight:500}
 .bvc-mob-lang a[aria-current]{background:#142B47;color:#FFFFFF}
-html:lang(en) .bvc-cmdk-trigger::after{content:"Search a tool or question"}
-html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar ferramenta ou dúvida"}
-html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher un outil"}
+html:lang(en) .bvc-cmdk-trigger::after{content:"Search..."}
+html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar..."}
+html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher..."}
+@media(min-width:1360px){html:lang(en) .bvc-cmdk-trigger::after{content:"Search tools & tests"}html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar teste ou Studio"}html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher un outil"}}
 @media(min-width:901px) and (max-width:1023px){.bvc-lang summary span{display:none}}

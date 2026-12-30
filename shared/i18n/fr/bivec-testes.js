@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v421";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v422";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -221,7 +221,7 @@
       pais: "FR", sug: sugBF, ficha: fichaBase,
       secciones: [
         { h: "Motif de l'évaluation", b: [{ t: "texto", pide: "qui demande l'évaluation et à quelle question elle doit répondre" }] },
-        { h: "Instrument et qualité des réponses", b: [{ t: "fijo", x: "L'inventaire IPIP-NEO-120, du domaine public, a été proposé en français (120 items, 5 facteurs, 30 facettes ; Johnson, 2014 ; adaptation de Gravel puis de Thiry et Piolti, 2023, avec des retouches de BIVEC). Il n'existe pas de normes françaises publiées pour cette version. Les scores T s'appuient sur 320 128 adultes des États-Unis (Kajonius et Johnson, 2019) : ils orientent, ils ne valent pas comme norme française." }, { t: "tabla", cab: ["Indicateur", "Valeur", "Critère", "Statut"], an: [42, 18, 22, 18], filas: [["Items répondus", "120 sur 120", "Complet", "Conforme"], ["Réponses identiques à la suite", String(res.maxRun), "Moins de 12", res.maxRun < 12 ? "Conforme" : "À vérifier"], ["Variabilité (IRV)", num(res.irv, 2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "À vérifier"], ["Durée", res.durStr, "3 min ou plus", res.durSec >= 180 ? "Conforme" : "Rapide"]] }] },
+        { h: "Instrument et qualité des réponses", b: [{ t: "fijo", x: "L'inventaire IPIP-NEO-120, du domaine public, a été proposé en français (120 items, 5 facteurs, 30 facettes ; Johnson, 2014 ; adaptation de Gravel puis de Thiry et Piolti, 2023, avec des retouches de BIVEC). Il n'existe pas de normes françaises publiées pour cette version. Les scores T s'appuient sur 320 128 adultes des États-Unis (Kajonius et Johnson, 2019) : ils orientent, ils ne valent pas comme norme française." }, { t: "tabla", cab: ["Indicateur", "Valeur", "Critère", "Statut"], an: [42, 18, 22, 18], filas: [["Items répondus", "120 sur 120", "Complet", "Conforme"], ["Réponses identiques à la suite", String(res.maxRun), "Moins de 12", res.maxRun < 12 ? "Conforme" : "À vérifier"], ["Variabilité (IRV)", num(res.irv, 2), "0,45 à 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "À vérifier"], ["Durée", res.durStr, "3 min ou plus", res.durSec >= 180 ? "Conforme" : "Rapide"]] }] },
         { h: "Résultats : les cinq facteurs", junto: 120, b: [{ t: "perfil", alt: "Profil des cinq facteurs", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: res.domains.map(function (d) { return { n: d.name + " (" + d.code + ")", izq: d.poleLo, der: d.poleHi, v: d.t, txt: "T " + num(d.t, 1) + " · " + d.band }; }) }, { t: "nota", x: "La bande grisée indique la zone moyenne (T de 45 à 55)." }, { t: "tabla", cab: ["Facteur", "Score brut (24–120)", "T", "Zone"], an: [38, 24, 14, 24], filas: res.domains.map(function (d) { return [d.name + " (" + d.code + ")", String(d.raw), num(d.t, 1), d.band]; }), marca: res.domains.map(function (d) { return d.band !== "Moyen"; }), neg: [0] }] },
         { h: "Interprétation par facteur", b: res.domains.map(function (d) { return { t: "texto", x: d.name + " (" + d.band + ", T " + num(d.t, 1) + "): " + d.desc }; }) },
         { h: "Conclusions", b: [{ t: "texto", pide: "synthèse générale du profil", x: sugBF.conclu[0] }] },

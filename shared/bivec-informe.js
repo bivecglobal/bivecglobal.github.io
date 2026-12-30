@@ -529,7 +529,7 @@
     var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0, firma: E.eligio ? (E.firma ? 1 : 0) : lee(K_PROF).firma })); } catch (e) {} };
     var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
 
-    var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? " · $" + global.BivecPrecios.informe : ""); };
+    var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? (XI && XI.lang === "fr" ? " · " + global.BivecPrecios.informe + "\u00a0$" : " · $" + global.BivecPrecios.informe) : ""); };
     // Cuántas personas llegan a cada paso (sin datos personales): abrir, editar, descargar gratis y tocar pagar.
     var mide = function (ev) { try { global.BivecOps.trackOnce(ev); } catch (e) {} };
     mide("inf_abre");
@@ -693,7 +693,7 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v421"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v422"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
@@ -742,7 +742,7 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v421"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v422"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;

@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v421";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v422";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -221,7 +221,7 @@
       pais: "US", sug: sugBF, ficha: fichaBase,
       secciones: [
         { h: "Reason for assessment", b: [{ t: "texto", pide: "who asked for the assessment and what question it should answer" }] },
-        { h: "Instrument and answer quality", b: [{ t: "fijo", x: "The public-domain IPIP-NEO-120 was given in its original English version (120 items, 5 factors, 30 facets; Johnson, 2014). T scores use the averages of 320,128 adults in the United States who answered online (Kajonius & Johnson, 2019). That sample was not drawn to represent the whole population." }, { t: "tabla", cab: ["Indicator", "Value", "Criterion", "Status"], an: [42, 18, 22, 18], filas: [["Items answered", "120 of 120", "Complete", "OK"], ["Identical answers in a row", String(res.maxRun), "Fewer than 12", res.maxRun < 12 ? "OK" : "Check"], ["Variability (IRV)", num(res.irv, 2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "OK" : "Check"], ["Time taken", res.durStr, "3 min or more", res.durSec >= 180 ? "OK" : "Fast"]] }] },
+        { h: "Instrument and answer quality", b: [{ t: "fijo", x: "The public-domain IPIP-NEO-120 was given in its original English version (120 items, 5 factors, 30 facets; Johnson, 2014). T scores use the averages of 320,128 adults in the United States who answered online (Kajonius & Johnson, 2019). That sample was not drawn to represent the whole population." }, { t: "tabla", cab: ["Indicator", "Value", "Criterion", "Status"], an: [42, 18, 22, 18], filas: [["Items answered", "120 of 120", "Complete", "OK"], ["Identical answers in a row", String(res.maxRun), "Fewer than 12", res.maxRun < 12 ? "OK" : "Check"], ["Variability (IRV)", num(res.irv, 2), "0.45 to 1.95", (res.irv >= 0.45 && res.irv <= 1.95) ? "OK" : "Check"], ["Time taken", res.durStr, "3 min or more", res.durSec >= 180 ? "OK" : "Fast"]] }] },
         { h: "Results: the five factors", junto: 120, b: [{ t: "perfil", alt: "Big Five profile", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: res.domains.map(function (d) { return { n: d.name + " (" + d.code + ")", izq: d.poleLo, der: d.poleHi, v: d.t, txt: "T " + num(d.t, 1) + " · " + d.band }; }) }, { t: "nota", x: "The shaded band is the average range (T 45 to 55)." }, { t: "tabla", cab: ["Factor", "Raw score (24–120)", "T", "Range"], an: [38, 24, 14, 24], filas: res.domains.map(function (d) { return [d.name + " (" + d.code + ")", String(d.raw), num(d.t, 1), d.band]; }), marca: res.domains.map(function (d) { return d.band !== "Average"; }), neg: [0] }] },
         { h: "Interpretation by factor", b: res.domains.map(function (d) { return { t: "texto", x: d.name + " (" + d.band + ", T " + num(d.t, 1) + "): " + d.desc }; }) },
         { h: "Conclusions", b: [{ t: "texto", pide: "overall summary of the profile", x: sugBF.conclu[0] }] },
