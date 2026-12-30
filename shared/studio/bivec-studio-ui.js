@@ -1906,7 +1906,7 @@
             <span>${chkIco} ${esc(t.verifiedParity)}</span>
             <button type="button" class="st-ov-btn" id="stQuickCiteBtn">${esc(t.copyApa)}</button>
           </div>
-          <p class="st-pro-hint" style="flex:1 0 100%;margin:0;font-size:.76rem;color:var(--st-muted-2,#5C6878);line-height:1.4;">${esc(proHintLbl)}</p>
+          <p class="st-pro-hint" style="flex:1 0 100%;margin:0;font-size:.82rem;color:var(--st-muted-2,#5C6878);line-height:1.5;">${esc(proHintLbl)} <button type="button" id="stKitVer" style="border:0;background:none;padding:12px 0;color:#0F766E;font:600 .86rem/1.3 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;">${esc({ es: "Ver qué trae", en: "See what is inside", pt: "Ver o que vem", fr: "Voir le contenu" }[this.lang] || "See what is inside")}</button></p>
         </div>`;
 
       el.innerHTML = demoBannerHtml + tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
@@ -2007,6 +2007,8 @@
       });
       const btnZip = el.querySelector("#stDlZipPro");
       if (btnZip) btnZip.addEventListener("click", () => this.handleAntiReviewerZip());
+      const btnVer = el.querySelector("#stKitVer");
+      if (btnVer) btnVer.addEventListener("click", () => this.handleAntiReviewerZip());
       const btnProf = el.querySelector("#stProformaBtn");
       if (btnProf) btnProf.addEventListener("click", () => {
         closeMenu();

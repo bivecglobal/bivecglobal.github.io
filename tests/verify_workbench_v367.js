@@ -132,10 +132,10 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     assert(!m, `Forbidden raw emoji "${m && m[0]}" found in ${rel}`);
   }
   const assets = {
-    "bivec-chrome.js": { set: new Set(), want: "20261230v425" },
-    "bivec-movil.js": { set: new Set(), want: "20261230v420" },
-    "bivec-studio-ui.js": { set: new Set(), want: "20261230v431" },
-    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261230v431" },
+    "bivec-chrome.js": { set: new Set(), want: "20261230v434" },
+    "bivec-movil.js": { set: new Set(), want: "20261230v434" },
+    "bivec-studio-ui.js": { set: new Set(), want: "20261230v434" },
+    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261230v434" },
     "bivec-studio-net-ui.js": { set: new Set(), want: "20261230v397" },
     "cleaner-ui.js": { set: new Set(), want: "20261229v394" },
     "bivec-workbench.css": { set: new Set(), want: "20261229v395" },

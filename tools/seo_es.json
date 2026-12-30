@@ -880,6 +880,18 @@
    "Dendrograma de IRaMuTeQ con cuatro temas y sus palabras más propias",
    "Resultado con los textos de práctica.",
    "Así se ve el dendrograma"
+  ],
+  "/herramientas/": [
+   "=/herramientas/alfa-cronbach-omega/",
+   "Tabla APA 7 de ejemplo: Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12)",
+   "Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+   "Así queda la tabla que descargas"
+  ],
+  "/evaluacion/": [
+   "=/test-big-five-es/",
+   "Informe PDF del test Big Five en español con el perfil de los cinco factores",
+   "Informe que descargas al terminar el test.",
+   "Así se ve un informe"
   ]
  }
 }

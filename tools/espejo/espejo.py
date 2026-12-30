@@ -101,7 +101,7 @@ def previo(es, s):
     if es == '/':
         s = re.sub(r'\s*<li><div><div class="ini-t-row"><strong>Riesgo laboral en (?:Ecuador|México)[\s\S]*?</li>', '', s)
         s = s.replace('href="/tesis/">\n        <span class="ini-art', 'href="/herramientas/contraste-hipotesis-apa7/">\n        <span class="ini-art').replace('href="/instituciones/#sst"', 'href="/herramientas/iramuteq-web-reinert/"')
-        for a, b in (('Evaluar mi empresa', 'Analizar entrevistas'), ('Riesgo psicosocial laboral con informe Word y Excel.', 'Agrupa los temas de tus textos sin instalar R.'), ('Ver normativa', 'Abrir análisis de texto'), ('Qué test elegir, cómo citarlo y 27 calculadoras APA 7.', 'Di qué quieres comparar y te indicamos la prueba.'), ('Ver guía de tesis', 'Elegir mi prueba'), ('Avanzar mi tesis', 'Elegir prueba estadística'), ('6 suites laborales SST, ', ''), ('7 tests', '5 tests'), ('7 escalas', '5 escalas'), ('27 calculadoras', '24 calculadoras')): s = s.replace(a, b)
+        for a, b in (('Evaluar mi empresa', 'Analizar entrevistas'), ('Riesgo psicosocial laboral con informe Word y Excel.', 'Agrupa los temas de tus textos sin instalar R.'), ('Ver normativa', 'Abrir análisis de texto'), ('Qué test elegir, cómo citarlo y 24 calculadoras APA 7.', 'Di qué quieres comparar y te indicamos la prueba.'), ('Ver guía de tesis', 'Elegir mi prueba'), ('Avanzar mi tesis', 'Elegir prueba estadística'), ('6 suites laborales SST, ', ''), ('7 tests', '5 tests'), ('7 escalas', '5 escalas'), ('27 calculadoras', '24 calculadoras')): s = s.replace(a, b)
     if es == '/evaluacion/':  # sin riesgo laboral por país, muestras ni guías que solo existen en español
         s = s.replace('"../', '"/').replace("'../", "'/")
         s = re.sub(r'\s*<!-- SUITE (?:MEXICO|ECUADOR)[^>]*-->\s*<article[\s\S]*?</article>', '', s); s = re.sub(r'\s*<div class="collab-bar"[\s\S]*?</div>\s*</div>', '', s, count=1); s = re.sub(r'\s*<div class="collab-bar">[\s\S]*?</div>', '', s)
@@ -373,6 +373,7 @@ def mapa():
             b = m.group(0) if m else f'  <url>\n    <loc>{U}{p}</loc>\n    <lastmod>{hoy}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n'
             c = re.sub(r'\s*<xhtml:link[^>]*/>', '', b)
             if d and d['src'] not in c: c = c.replace('  </url>', f'    <image:image>\n      <image:loc>{U}{d["src"]}</image:loc>\n    </image:image>\n  </url>'); c = re.sub(r'<lastmod>[^<]*', f'<lastmod>{hoy}', c)
+            if es == '/' and '<image:' not in c: c = c.replace('  </url>', f'    <image:image>\n      <image:loc>{U}/img/hero-researcher-bivec.webp</image:loc>\n    </image:image>\n  </url>')
             c = re.sub(r'\s*</url>', '\n' + alt.rstrip('\n') + '\n  </url>', c, count=1)
             if m: s = s.replace(m.group(0), c)
             else: nuevas += c
@@ -452,6 +453,7 @@ MAGNITUD = {'grande': {'en': 'large', 'pt': 'grande', 'fr': 'grand'}, 'mediano':
 NOTOCAR = {'en', 'BIVEC Open Lab'}
 PROPIOS = {'BIVEC Open Lab', 'Jaime Alexander Imbaquingo Castro', 'BIVEC Studio', 'Heywood (|λ|>1)'}
 def escribe(p, s):
+    if p[:3] in ('en/', 'pt/', 'fr/'): s = s.replace('/og-bivec.png', f'/og-bivec-{p[:2]}.png')
     f = os.path.join(RAIZ, p); os.makedirs(os.path.dirname(f), exist_ok=True)
     if os.path.exists(f) and open(f, encoding='utf8', newline='').read() == s: return 0
     open(f, 'w', encoding='utf8', newline='').write(s); return 1

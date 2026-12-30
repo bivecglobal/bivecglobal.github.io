@@ -46,7 +46,7 @@ MENU = [
   ("/herramientas/tamano-muestral-tesis/", "Tamaño de muestra", "¿A cuántas personas necesito?"),
   ("/herramientas/prueba-normalidad-shapiro-wilk/", "Shapiro-Wilk", "¿Mis datos son normales?"),
   ("/herramientas/correlacion-spearman-apa7/", "Spearman y Pearson", "¿Dos variables se relacionan?"),
-  ("/herramientas/", "Ver las 27 calculadoras →", "")]),
+  ("/herramientas/", "Ver las 24 calculadoras →", "")]),
  ("/instituciones/#planes", "Planes"),
  ("comunidad", "Más", "bvcDdComm", "Proyecto y participación", [
   "Participa",

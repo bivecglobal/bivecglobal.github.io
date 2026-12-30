@@ -124,9 +124,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/avaliacao/"/>
@@ -229,9 +232,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/"/>
@@ -388,6 +394,9 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/hero-researcher-bivec.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/"/>
@@ -1111,9 +1120,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/pt/studio/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-bioplot-graficos-cientificos.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
@@ -1123,9 +1135,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/en/studio/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.97</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-bioplot-scientific-graphs.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
@@ -1760,9 +1775,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/pt/avaliacao/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/img/exemplo-relatorio-teste-big-five.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/avaliacao/"/>
@@ -1775,6 +1793,9 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/hero-researcher-bivec.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/"/>
@@ -2054,9 +2075,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/pt/ferramentas/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/"/>
@@ -2066,9 +2090,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/en/tools/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-cronbach-alpha-mcdonald-omega.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/"/>
@@ -2081,6 +2108,9 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/hero-researcher-bivec.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/"/>
@@ -2101,9 +2131,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/fr/outils/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-alpha-cronbach-omega-mcdonald.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/"/>
@@ -2578,9 +2611,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/fr/studio/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/studio/"/>
@@ -3226,9 +3262,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/en/tests/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/img/big-five-personality-test-report-example.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/avaliacao/"/>
@@ -3238,9 +3277,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/fr/tests/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/img/exemple-rapport-test-big-five.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/avaliacao/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/avaliacao/"/>

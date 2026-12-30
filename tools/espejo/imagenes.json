@@ -43,11 +43,35 @@
   "src": "/en/img/rosenberg-self-esteem-scale-report-example.webp",
   "w": 1200
  },
+ "/en/studio/": {
+  "alt": "Example: Scientific graph comparing groups, with statistical tests",
+  "cap": "Scientific graph comparing groups, with statistical tests. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 925,
+  "src": "/en/tools/img/example-bioplot-scientific-graphs.webp",
+  "tit": "A chart made in Studio",
+  "w": 1200
+ },
  "/en/survey-data-cleaner/": {
   "alt": "Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after",
   "cap": "Actual output from this tool with its 300-response sample survey.",
   "h": 662,
   "src": "/en/tools/img/example-survey-data-cleaning.webp",
+  "w": 1200
+ },
+ "/en/tests/": {
+  "alt": "Example Big Five personality test report with the five trait scores",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 1174,
+  "src": "/en/img/big-five-personality-test-report-example.webp",
+  "tit": "What a report looks like",
+  "w": 1200
+ },
+ "/en/tools/": {
+  "alt": "Example APA 7 table: Reliability analysis by item (Cronbach's α = .966; ω = .967; n = 12)",
+  "cap": "Reliability analysis by item (Cronbach's α = .966; ω = .967; n = 12). Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 675,
+  "src": "/en/tools/img/apa7-table-example-cronbach-alpha-mcdonald-omega.webp",
+  "tit": "The table you download",
   "w": 1200
  },
  "/en/tools/aikens-v-content-validity/": {
@@ -290,6 +314,14 @@
   "tit": "Descarga la Escala de Rosenberg en PDF",
   "w": 1200
  },
+ "/evaluacion/": {
+  "alt": "Informe PDF del test Big Five en español con el perfil de los cinco factores",
+  "cap": "Informe que descargas al terminar el test.",
+  "h": 823,
+  "src": "/big-five/img/informe-pdf-test-big-five-bfes.webp",
+  "tit": "Así se ve un informe",
+  "w": 1280
+ },
  "/fr/echelle-estime-de-soi-rosenberg/": {
   "alt": "Exemple de rapport de l’échelle d’estime de soi de Rosenberg avec le score total",
   "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
@@ -302,6 +334,14 @@
   "cap": "Résultat réel de cet outil avec son enquête d’exemple de 300 réponses.",
   "h": 662,
   "src": "/fr/outils/img/exemple-nettoyage-enquete-likert.webp",
+  "w": 1200
+ },
+ "/fr/outils/": {
+  "alt": "Exemple de tableau APA 7 : Analyse de fidélité par item (α de Cronbach = 0,966; ω = 0,967; n = 12)",
+  "cap": "Analyse de fidélité par item (α de Cronbach = 0,966; ω = 0,967; n = 12). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 675,
+  "src": "/fr/outils/img/exemple-tableau-apa7-alpha-cronbach-omega-mcdonald.webp",
+  "tit": "Le tableau que vous téléchargez",
   "w": 1200
  },
  "/fr/outils/alpha-cronbach-omega-mcdonald/": {
@@ -535,6 +575,14 @@
   "src": "/fr/outils/img/exemple-tableau-apa7-v-aiken-validite-contenu.webp",
   "w": 1200
  },
+ "/fr/studio/": {
+  "alt": "Exemple : Graphique scientifique comparant des groupes, avec tests statistiques",
+  "cap": "Graphique scientifique comparant des groupes, avec tests statistiques. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 926,
+  "src": "/fr/outils/img/exemple-bioplot-graphiques-scientifiques.webp",
+  "tit": "Un graphique fait dans Studio",
+  "w": 1200
+ },
  "/fr/test-big-five/": {
   "alt": "Exemple de rapport du test de personnalité Big Five avec les scores des cinq dimensions",
   "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
@@ -561,6 +609,14 @@
   "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
   "h": 777,
   "src": "/fr/img/exemple-rapport-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/fr/tests/": {
+  "alt": "Exemple de rapport du test de personnalité Big Five avec les scores des cinq dimensions",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 1174,
+  "src": "/fr/img/exemple-rapport-test-big-five.webp",
+  "tit": "À quoi ressemble un rapport",
   "w": 1200
  },
  "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": {
@@ -597,6 +653,14 @@
   "og": 0,
   "src": "/herramientas/img/ejemplo-limpiar-encuesta-likert.webp",
   "tit": "Así queda tu base",
+  "w": 1200
+ },
+ "/herramientas/": {
+  "alt": "Tabla APA 7 de ejemplo: Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12)",
+  "cap": "Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 675,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp",
+  "tit": "Así queda la tabla que descargas",
   "w": 1200
  },
  "/herramientas/alfa-cronbach-omega/": {
@@ -954,6 +1018,14 @@
   "tit": "Así es el cuadernillo",
   "w": 1200
  },
+ "/pt/avaliacao/": {
+  "alt": "Exemplo de relatório do teste de personalidade Big Five com a pontuação dos cinco fatores",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 1174,
+  "src": "/pt/img/exemplo-relatorio-teste-big-five.webp",
+  "tit": "Como fica um relatório",
+  "w": 1200
+ },
  "/pt/big-five/": {
   "alt": "Exemplo de relatório do teste de personalidade Big Five com a pontuação dos cinco fatores",
   "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
@@ -973,6 +1045,14 @@
   "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
   "h": 610,
   "src": "/pt/img/exemplo-relatorio-escala-autoestima-rosenberg.webp",
+  "w": 1200
+ },
+ "/pt/ferramentas/": {
+  "alt": "Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)",
+  "cap": "Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 675,
+  "src": "/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp",
+  "tit": "A tabela que você baixa",
   "w": 1200
  },
  "/pt/ferramentas/alfa-cronbach-omega/": {
@@ -1225,6 +1305,14 @@
   "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
   "h": 777,
   "src": "/pt/img/exemplo-relatorio-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/pt/studio/": {
+  "alt": "Exemplo: Gráfico científico que compara grupos, com testes estatísticos",
+  "cap": "Gráfico científico que compara grupos, com testes estatísticos. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 926,
+  "src": "/pt/ferramentas/img/exemplo-bioplot-graficos-cientificos.webp",
+  "tit": "Um gráfico feito no Studio",
   "w": 1200
  },
  "/riesgo-psicosocial-chile/": {

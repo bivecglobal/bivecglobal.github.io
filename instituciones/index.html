@@ -36,7 +36,7 @@
   <meta name="twitter:title" content="Plataforma de Tests Psicológicos para Profesionales | BIVEC" />
   <meta name="twitter:description" content="Compara nuestros planes ($0, $29 pago único o $149/año) para Tesis, Clínica, Colegios, BIVEC Studio y Empresas SST." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
-  <script src="../shared/bivec-paywall.js?v=20261230v432" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261230v434" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -76,7 +76,7 @@
         "priceCurrency": "USD",
         "offerCount": "4",
         "offers": [
-          { "@type": "Offer", "name": "Gratis (hasta 200 respuestas/grupo + 27 calculadoras + Studio básico)", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Gratis (hasta 200 respuestas/grupo + 24 calculadoras + Studio básico)", "price": "0", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "Un solo informe editable (Word y PDF con tu marca)", "price": "3", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "Pase de Estudio / Carpeta SST / Paquete Studio (pago único)", "price": "29", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "BIVEC Pro Anual (grupos y carpetas ilimitados + Studio completo)", "price": "149", "priceCurrency": "USD" }
@@ -127,7 +127,7 @@
           "name": "¿Por qué BIVEC sigue siendo gratis si ofrece planes de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Los instrumentos públicos, las evaluaciones 1 a 1 ilimitadas, reunir respuestas de hasta 200 personas, el Excel (SPSS/Jamovi), las 27 calculadoras APA 7 y BIVEC Studio básico permanecen gratuitos siempre. El informe completo de NOM-035 o MDT-58 es gratis hasta 9 trabajadores. Los planes pagos ($29 pago único o $149/año) financian grupos grandes, descargas masivas en .zip, paquetes editoriales 600 DPI, carpetas oficiales SST y logo propio."
+            "text": "Los instrumentos públicos, las evaluaciones 1 a 1 ilimitadas, reunir respuestas de hasta 200 personas, el Excel (SPSS/Jamovi), las 24 calculadoras APA 7 y BIVEC Studio básico permanecen gratuitos siempre. El informe completo de NOM-035 o MDT-58 es gratis hasta 9 trabajadores. Los planes pagos ($29 pago único o $149/año) financian grupos grandes, descargas masivas en .zip, paquetes editoriales 600 DPI, carpetas oficiales SST y logo propio."
           }
         },
         {
@@ -213,6 +213,12 @@
     .btn-auto { width:auto; min-height:38px; padding:0 0.95rem; font-size:0.82rem; }
 
     /* 3 TARJETAS LIMPIAS */
+    .pq { max-width:760px; margin:1.1rem auto 1.6rem; border:1px solid var(--line,#E2E8F0); border-radius:14px; overflow:hidden; background:#fff; }
+    .pq h2 { font-size:1.08rem; margin:0; padding:.95rem 1.05rem .8rem; }
+    .pq a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:52px; padding:.6rem 1.05rem; border-top:1px solid var(--line,#E2E8F0); color:var(--ink,#0F172A)!important; text-decoration:none!important; font-size:.95rem; line-height:1.4; }
+    .pq a:hover, .pq a:focus-visible { background:#F8FAFC; }
+    .pq b { flex:none; font-size:.95rem; text-align:right; color:var(--brand,#142B47); }
+    .pq b.g { color:#0F766E; }
     .tiers-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; align-items:stretch; }
     .tier-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.35rem 1.25rem; }
     .tier-card.featured { border:2px solid var(--brand); box-shadow:0 12px 28px -16px rgba(20,43,71,0.28); position:relative; }
@@ -303,13 +309,13 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v425" />
-  <script src="/shared/bivec-chrome.js?v=20261230v425" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261230v434" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <script src="/shared/bivec-movil.js?v=20261230v420" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261230v434" defer></script>
 </head>
 <body data-serie="proyecto">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -381,7 +387,7 @@
           <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra</strong><span>¿A cuántas personas necesito?</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Shapiro-Wilk</strong><span>¿Mis datos son normales?</span></a>
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Spearman y Pearson</strong><span>¿Dos variables se relacionan?</span></a>
-          <a class="bvc-dd-a bvc-dd-todo" href="/herramientas/"><strong>Ver las 27 calculadoras</strong></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/herramientas/"><strong>Ver las 24 calculadoras</strong></a>
           </div>
         </div>
       </div>
@@ -428,8 +434,10 @@
 <main id="main-content" data-medida="amplia">
   <div class="hero-head" style="margin-bottom:0.85rem;">
     <h1 style="margin-bottom:0.35rem;">Planes claros en USD (sin cobrar por persona)</h1>
-    <p class="lead" style="margin-bottom:0;">Uso 1 a 1, grupos hasta 200 personas y 27 calculadoras APA 7 son gratis siempre. Elige tu perfil:</p>
+    <p class="lead" style="margin-bottom:0;">Uso 1 a 1, grupos hasta 200 personas y 24 calculadoras APA 7 son gratis siempre. Busca lo que necesitas y mira cuánto cuesta:</p>
   </div>
+
+  <div class="pq"><h2>¿Qué necesitas hacer?</h2><a href="/evaluacion/"><span>Responder un test y llevarme el PDF</span><b class=g>Gratis</b></a><a href="/herramientas/"><span>Una tabla APA 7 o un gráfico para mi tesis</span><b class=g>Gratis</b></a><a href="/app/"><span>Evaluar a un grupo de hasta 200 personas</span><b class=g>Gratis</b></a><a href="/evaluacion/"><span>Un informe en Word con mi logo</span><b>$3, una vez</b></a><a href="#tiersAcad" onclick="setPlanAudience('acad')"><span>Un grupo más grande, o todos los informes juntos en un .zip</span><b>$29, una vez</b></a><a href="/studio/"><span>Figuras y scripts de Studio listos para una revista</span><b>$29, una vez</b></a><a href="#tiersAcad" onclick="setPlanAudience('acad')"><span>Informes con mi logo durante todo el año</span><b>$149 al año</b></a><a href="#planes" onclick="setPlanAudience('sst')"><span>El riesgo psicosocial de mi empresa</span><b>Según el país</b></a></div>
 
   <!-- BLOQUE 1: INTERRUPTOR 2 PESTAÑAS + 3 TARJETAS LIMPIAS -->
   <section id="planes" aria-label="Selector de planes por perfil">
@@ -446,7 +454,7 @@
 
     <!-- PESTAÑA 1: TESIS, CLÍNICA, COLEGIOS Y BIVEC STUDIO -->
     <div id="panelAcad" role="tabpanel" aria-labelledby="tabBtnAcad">
-      <div class="tiers-grid">
+      <div class="tiers-grid" id="tiersAcad">
         <article class="tier-card">
           <span class="tier-kicker">Sin tarjeta · Para siempre</span>
           <h2>Gratis</h2>
@@ -455,7 +463,7 @@
           <ul class="tier-list">
             <li>Tests 1 a 1 ilimitados y grupos hasta <strong>200 personas</strong></li>
             <li>Excel para SPSS/Jamovi + PDFs uno por uno</li>
-            <li><strong>27 calculadoras APA 7</strong> con descarga Word</li>
+            <li><strong>24 calculadoras APA 7</strong> con descarga Word</li>
             <li><strong>BIVEC Studio</strong> básico en navegador (0 bytes subidos)</li>
           </ul>
           <a class="btn btn-soft" href="../app/?mode=register" rel="nofollow">Usar gratis ahora</a>
@@ -617,7 +625,7 @@
                 <td><strong>Ilimitado todo el año</strong></td>
               </tr>
               <tr>
-                <td><strong>27 calculadoras estadísticas APA 7 + Limpiador Google Forms</strong></td>
+                <td><strong>24 calculadoras estadísticas APA 7 + Limpiador Google Forms</strong></td>
                 <td><span class="cmp-yes">Gratis + Word</span></td>
                 <td class="hi-col"><span class="cmp-yes">Gratis + Word</span></td>
                 <td><span class="cmp-yes">Gratis + Word</span></td>
@@ -786,7 +794,7 @@
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>¿Por qué BIVEC sigue siendo gratis si ofrece planes de pago?</summary>
-        <p>Las escalas de uso libre, el uso 1 a 1, los grupos hasta 200 personas, el Excel (SPSS/Jamovi), las 27 calculadoras APA 7 y BIVEC Studio básico son gratuitos siempre. Los planes opcionales ($29 pago único o $149/año) cubren servidores y mantenimiento cuando necesitas entregas masivas en .zip, paquetes 600 DPI, carpetas SST o tu propio logo.</p>
+        <p>Las escalas de uso libre, el uso 1 a 1, los grupos hasta 200 personas, el Excel (SPSS/Jamovi), las 24 calculadoras APA 7 y BIVEC Studio básico son gratuitos siempre. Los planes opcionales ($29 pago único o $149/año) cubren servidores y mantenimiento cuando necesitas entregas masivas en .zip, paquetes 600 DPI, carpetas SST o tu propio logo.</p>
       </details>
       <details class="faq-item">
         <summary>Si ya recolecté datos en un grupo gratis y paso de 200 o quiero el .zip, ¿pierdo mis respuestas?</summary>
@@ -849,7 +857,7 @@
         <a href="/herramientas/psicometria-redes/">Psicometría de Redes (EBICglasso)</a>
         <a href="/herramientas/limpiar-encuestas-excel/">Limpiar encuestas Google Forms</a>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">27 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/">24 calculadoras APA 7 gratis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>

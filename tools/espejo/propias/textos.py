@@ -42,6 +42,132 @@ PLAN = {
   ('Mon université demande un devis. Est-ce possible ?', 'Oui. La fenêtre de paiement contient un lien pour télécharger un devis PDF au nom de votre établissement.'),
   ('Puis-je faire passer un test à toute une classe ?', 'Vous pouvez partager le lien d’un test, et chacun garde son résultat. Le tableau de groupe, qui réunit les réponses de tous, n’existe pour l’instant que dans la version espagnole.')]),
 }
+# ¿Qué necesitas? → cuánto cuesta (necesidad, precio, dirección, es gratis)
+NEC = {
+ "en": [
+  "What do you need?",
+  [
+   [
+    "Take a test and keep the PDF",
+    "Free",
+    "/en/tests/",
+    1
+   ],
+   [
+    "An APA 7 table or a chart for my thesis",
+    "Free",
+    "/en/tools/",
+    1
+   ],
+   [
+    "Clean my survey answers",
+    "Free",
+    "/en/survey-data-cleaner/",
+    1
+   ],
+   [
+    "One Word report with my logo",
+    "$5, once",
+    "/en/tests/",
+    0
+   ],
+   [
+    "Studio figures and scripts ready for a journal",
+    "$29, once",
+    "/en/studio/",
+    0
+   ],
+   [
+    "Reports with my logo all year",
+    "$149 a year",
+    "#tarjetas",
+    0
+   ]
+  ]
+ ],
+ "pt": [
+  "Do que você precisa?",
+  [
+   [
+    "Fazer um teste e ficar com o PDF",
+    "Grátis",
+    "/pt/avaliacao/",
+    1
+   ],
+   [
+    "Uma tabela APA 7 ou um gráfico para o meu TCC",
+    "Grátis",
+    "/pt/ferramentas/",
+    1
+   ],
+   [
+    "Limpar as respostas do meu questionário",
+    "Grátis",
+    "/pt/limpeza-dados-questionario/",
+    1
+   ],
+   [
+    "Um relatório em Word com meu logo",
+    "$3, uma vez",
+    "/pt/avaliacao/",
+    0
+   ],
+   [
+    "Figuras e scripts do Studio prontos para uma revista",
+    "$29, uma vez",
+    "/pt/studio/",
+    0
+   ],
+   [
+    "Relatórios com meu logo o ano todo",
+    "$149 por ano",
+    "#tarjetas",
+    0
+   ]
+  ]
+ ],
+ "fr": [
+  "De quoi avez-vous besoin ?",
+  [
+   [
+    "Passer un test et garder le PDF",
+    "Gratuit",
+    "/fr/tests/",
+    1
+   ],
+   [
+    "Un tableau APA 7 ou un graphique pour mon mémoire",
+    "Gratuit",
+    "/fr/outils/",
+    1
+   ],
+   [
+    "Nettoyer les réponses de mon questionnaire",
+    "Gratuit",
+    "/fr/nettoyer-enquete-excel/",
+    1
+   ],
+   [
+    "Un rapport Word avec mon logo",
+    "5 $, une fois",
+    "/fr/tests/",
+    0
+   ],
+   [
+    "Figures et scripts Studio prêts pour une revue",
+    "29 $, une fois",
+    "/fr/studio/",
+    0
+   ],
+   [
+    "Des rapports avec mon logo toute l’année",
+    "149 $ par an",
+    "#tarjetas",
+    0
+   ]
+  ]
+ ]
+}
 CUENTA = {
 'en': dict(u='/en/account/', t='Your account | BIVEC Open Lab', d='Sign in to BIVEC Open Lab: see your plan, keep your logos and use Pro on all your devices.', h='Your account', p='You don’t need an account to take a test or use a calculator. Sign in to keep your logos and use your paid plan on any device.', x=dict(entrar='Sign in', crear='Create a free account', plan='Your plan', gratis='Free plan', pro='BIVEC Pro is active', verplan='See plans and prices', salir='Sign out', logos='Your logos', logosp='They appear when you edit a report with your branding. You can keep up to 12.', subir='Add a logo', guardado='Logo saved', forma='Use a PNG or JPG image.', olvido='Forgot your password?', olvidop='Write your email and we send you a link to choose a new one. For now the message is in Spanish.', correo='Email', enviar='Send the link', enviado='If that email has an account, the link is on its way.', error='It could not be sent. Try again in a minute.', manual='We cannot send that email right now. Write to us and we will help you get back in:', hacer='What do you want to do?', cargando='Loading your account…', borrar='To delete your account and its data, write to'), a=[('/en/tests/', 'Take a test', 'Five free tests with a PDF report'), ('/en/studio/', 'Open Studio', 'Charts and analysis from your Excel file'), ('/en/tools/', 'Use a calculator', '24 calculators with an APA 7 table')]),
 'pt': dict(u='/pt/conta/', t='Sua conta | BIVEC Open Lab', d='Entre no BIVEC Open Lab: veja seu plano, guarde seus logos e use o Pro em todos os seus aparelhos.', h='Sua conta', p='Você não precisa de conta para fazer um teste ou usar uma calculadora. Entre para guardar seus logos e usar seu plano pago em qualquer aparelho.', x=dict(entrar='Entrar', crear='Criar conta grátis', plan='Seu plano', gratis='Plano grátis', pro='BIVEC Pro ativo', verplan='Ver planos e preços', salir='Sair', logos='Seus logos', logosp='Eles aparecem quando você edita um relatório com sua marca. Cabem até 12.', subir='Adicionar logo', guardado='Logo salvo', forma='Use uma imagem PNG ou JPG.', olvido='Esqueceu a senha?', olvidop='Escreva seu e-mail e enviamos um link para criar outra. Por enquanto a mensagem chega em espanhol.', correo='E-mail', enviar='Enviar o link', enviado='Se esse e-mail tiver conta, o link já está a caminho.', error='Não foi possível enviar. Tente de novo em um minuto.', manual='Agora não conseguimos enviar esse e-mail. Escreva para nós e ajudamos você a entrar:', hacer='O que você quer fazer?', cargando='Carregando sua conta…', borrar='Para apagar sua conta e os dados, escreva para'), a=[('/pt/avaliacao/', 'Fazer um teste', 'Cinco testes grátis com relatório em PDF'), ('/pt/studio/', 'Abrir o Studio', 'Gráficos e análises a partir do seu Excel'), ('/pt/ferramentas/', 'Usar uma calculadora', '24 calculadoras com tabela APA 7')]),
@@ -117,6 +243,7 @@ TEXTO = {
  ('Why it exists', ['Good tests often cost more than a student or a small practice can pay. Free quizzes online rarely say who wrote them or how the score is worked out. BIVEC sits between the two: tests with a published study behind them, free to use, with the calculation in the open.', 'It started in Spanish, for Latin America and Spain. In 2026 the same tests and tools opened in English, Brazilian Portuguese and French. Each language has its own pages, sources and database.']),
  ('Where the tests come from', [['<strong>Big Five:</strong> IPIP-NEO-120 (Johnson, 2014), in the public domain.', '<strong>PHQ-9 and GAD-7:</strong> Kroenke et al. (2001) and Spitzer et al. (2006), free to use.', '<strong>Career interests:</strong> O*NET Mini Interest Profiler, from the US Department of Labor.', '<strong>Burnout:</strong> Copenhagen Burnout Inventory (Kristensen et al., 2005).', '<strong>Self-esteem:</strong> Rosenberg scale (1965).']]),
  ('How we check the numbers', ['The calculators and Studio are compared with R and Python, and automatic checks run before each update. When we find an error, we fix it and write it down in a public log.']),
+ ('Volunteers', ['Anyone over 18 can help in a few minutes, without an account: they read difficult messages and say how urgent each one is, so we can compare people with artificial intelligence. People who finish get a certificate that anyone can check.', 'We publish the number of participants once there are at least 10, and the results of a question only from 15 answers. Until then we say so instead of showing a small figure. The first story is in four languages; the other three are only in Spanish, because they review Spanish test questions, Spanish AI answers and helplines in Spanish-speaking countries.', '<a href="/en/volunteering/">See the volunteering stories</a>']),
  ('What has not been reviewed', ['The original scales were reviewed by other scientists. BIVEC’s software has not been: no scientific journal has evaluated it yet. The English Big Five compares you with adults in the United States, and we do not have our own English norms yet. Tell your supervisor or your readers if you use it.']),
  ('How we use AI', ['We use AI tools to help write code, test it and prepare texts and translations. No AI calculates your score: that comes from fixed formulas.']),
  ('Contact', [f'Write to {M} with questions, errors or ideas.'])]),
@@ -126,6 +253,7 @@ TEXTO = {
  ('Por que existe', ['Bons testes costumam custar mais do que um estudante ou um consultório pequeno pode pagar. Já os testes grátis da internet quase nunca dizem quem escreveu as perguntas nem como a pontuação é calculada. O BIVEC fica no meio: testes com estudo publicado, de uso livre e com o cálculo aberto.', 'Começou em espanhol, para a América Latina e a Espanha. Em 2026 os mesmos testes e ferramentas abriram em português do Brasil, inglês e francês. Cada idioma tem suas páginas, fontes e base de dados.']),
  ('De onde vêm os testes', [['<strong>Big Five:</strong> IPIP-NEO-120 (Johnson, 2014), de domínio público.', '<strong>PHQ-9 e GAD-7:</strong> Kroenke et al. (2001) e Spitzer et al. (2006), de uso livre.', '<strong>Orientação vocacional:</strong> O*NET Mini Interest Profiler, do Departamento do Trabalho dos EUA.', '<strong>Burnout:</strong> Copenhagen Burnout Inventory (Kristensen et al., 2005).', '<strong>Autoestima:</strong> escala de Rosenberg (1965).']]),
  ('Como conferimos os números', ['As calculadoras e o Studio são comparados com R e Python, e verificações automáticas rodam antes de cada atualização. Quando achamos um erro, corrigimos e anotamos em um registro público.']),
+ ('Voluntários', ['Qualquer pessoa com mais de 18 anos pode ajudar em poucos minutos, sem conta: lê mensagens difíceis e diz o quanto cada uma é urgente, para compararmos as pessoas com a inteligência artificial. Quem termina recebe uma declaração que qualquer um pode verificar.', 'Publicamos o número de participantes a partir de 10 pessoas, e o resultado de uma pergunta só a partir de 15 respostas. Até lá, avisamos em vez de mostrar um número pequeno. A primeira história está em quatro idiomas; as outras três estão só em espanhol, porque revisam perguntas de testes em espanhol, respostas de IA em espanhol e linhas de ajuda de países que falam espanhol.', '<a href="/pt/voluntariado/">Ver as histórias do voluntariado</a>']),
  ('O que ainda não foi revisado', ['As escalas originais passaram por revisão de outros cientistas. O software do BIVEC ainda não: nenhuma revista científica o avaliou. Também não temos normas brasileiras próprias, e algumas traduções são nossas e não têm validação no Brasil. Conte isso ao seu orientador ou aos seus leitores.']),
  ('Como usamos IA', ['Usamos ferramentas de IA para ajudar a escrever e testar código e a preparar textos e traduções. Nenhuma IA calcula sua pontuação: ela sai de fórmulas fixas.']),
  ('Contato', [f'Escreva para {M} com dúvidas, erros ou ideias.'])]),
@@ -135,6 +263,7 @@ TEXTO = {
  ('Pourquoi il existe', ['Les bons tests coûtent souvent plus que ce qu’un étudiant ou un petit cabinet peut payer. Les tests gratuits en ligne disent rarement qui a écrit les questions ou comment le score est calculé. BIVEC se place entre les deux : des tests appuyés sur une étude publiée, libres d’usage, avec un calcul ouvert.', 'Le projet a commencé en espagnol, pour l’Amérique latine et l’Espagne. En 2026, les mêmes tests et outils ont ouvert en français, en anglais et en portugais du Brésil. Chaque langue a ses pages, ses sources et sa base de données.']),
  ('D’où viennent les tests', [['<strong>Big Five :</strong> IPIP-NEO-120 (Johnson, 2014), domaine public, adaptation française de Thiry et Piolti (2023).', '<strong>PHQ-9 et GAD-7 :</strong> Kroenke et al. (2001) et Spitzer et al. (2006), libres d’usage.', '<strong>Intérêts professionnels :</strong> O*NET Mini Interest Profiler, du ministère du Travail des États-Unis.', '<strong>Burnout :</strong> Copenhagen Burnout Inventory (Kristensen et al., 2005).', '<strong>Estime de soi :</strong> échelle de Rosenberg (1965), version de Vallières et Vallerand (1990).']]),
  ('Comment nous vérifions les chiffres', ['Les calculateurs et Studio sont comparés à R et Python, et des contrôles automatiques tournent avant chaque mise à jour. Quand nous trouvons une erreur, nous la corrigeons et la notons dans un journal public.']),
+ ('Bénévoles', ['Toute personne de plus de 18 ans peut aider en quelques minutes, sans compte : elle lit des messages difficiles et dit à quel point chacun est urgent, pour comparer les personnes et l’intelligence artificielle. Celles qui terminent reçoivent une attestation que tout le monde peut vérifier.', 'Nous publions le nombre de participants à partir de 10 personnes, et le résultat d’une question seulement à partir de 15 réponses. D’ici là, nous le disons au lieu d’afficher un petit chiffre. La première histoire existe en quatre langues ; les trois autres sont seulement en espagnol, car elles portent sur des questions de tests en espagnol, des réponses d’IA en espagnol et des lignes d’aide de pays hispanophones.', '<a href="/fr/benevolat/">Voir les histoires du bénévolat</a>']),
  ('Ce qui n’a pas encore été relu', ['Les échelles d’origine ont été évaluées par d’autres scientifiques. Le logiciel de BIVEC ne l’a pas été : aucune revue ne l’a encore examiné. Nous n’avons pas non plus de normes françaises, et certaines traductions sont les nôtres, sans validation. Dites-le à votre directeur de mémoire ou à vos lecteurs.']),
  ('Comment nous utilisons l’IA', ['Des outils d’IA nous aident à écrire et tester le code, et à préparer des textes et des traductions. Aucune IA ne calcule votre score : il vient de formules fixes.']),
  ('Contact', [f'Écrivez à {M} pour une question, une erreur ou une idée.'])]),
