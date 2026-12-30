@@ -9,8 +9,7 @@
     "es",
     "pt",
     "en",
-    "fr",
-    "de"
+    "fr"
   ],
   "jurisdictions_supported": 22,
   "mcp_endpoint": "https://api.somosbivec.com/mcp",
@@ -619,8 +618,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/studio/",
         "en": "https://somosbivec.com/en/studio/",
-        "fr": "https://somosbivec.com/fr/studio/",
-        "de": "https://somosbivec.com/de/studio/"
+        "fr": "https://somosbivec.com/fr/studio/"
       },
       "step": 6,
       "algorithms": [
@@ -640,8 +638,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/tabela-1-clinica/",
         "en": "https://somosbivec.com/en/tools/table-1-generator/",
-        "fr": "https://somosbivec.com/fr/outils/generateur-tableau-1/",
-        "de": "https://somosbivec.com/de/tools/tabelle-1-generator/"
+        "fr": "https://somosbivec.com/fr/outils/generateur-tableau-1/"
       },
       "step": 6,
       "algorithms": [
@@ -661,8 +658,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/",
         "en": "https://somosbivec.com/en/tools/bioplot-scientific-graphs/",
-        "fr": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/",
-        "de": "https://somosbivec.com/de/tools/bioplot-wissenschaftliche-grafiken/"
+        "fr": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"
       },
       "step": 6,
       "algorithms": [
@@ -682,8 +678,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/curva-roc-delong/",
         "en": "https://somosbivec.com/en/tools/roc-curve-delong/",
-        "fr": "https://somosbivec.com/fr/outils/courbe-roc-delong/",
-        "de": "https://somosbivec.com/de/tools/roc-kurve-delong/"
+        "fr": "https://somosbivec.com/fr/outils/courbe-roc-delong/"
       },
       "step": 6,
       "algorithms": [
@@ -703,8 +698,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/",
         "en": "https://somosbivec.com/en/tools/kaplan-meier-survival/",
-        "fr": "https://somosbivec.com/fr/outils/courbe-kaplan-meier/",
-        "de": "https://somosbivec.com/de/tools/kaplan-meier-kurve/"
+        "fr": "https://somosbivec.com/fr/outils/courbe-kaplan-meier/"
       },
       "step": 6,
       "algorithms": [
@@ -724,8 +718,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/grafico-bland-altman/",
         "en": "https://somosbivec.com/en/tools/bland-altman-plot/",
-        "fr": "https://somosbivec.com/fr/outils/graphique-bland-altman/",
-        "de": "https://somosbivec.com/de/tools/bland-altman-diagramm/"
+        "fr": "https://somosbivec.com/fr/outils/graphique-bland-altman/"
       },
       "step": 6,
       "algorithms": [
@@ -766,8 +759,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/",
         "en": "https://somosbivec.com/en/tools/machine-learning-neural-network-builder/",
-        "fr": "https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/",
-        "de": "https://somosbivec.com/de/tools/machine-learning-neuronale-netze/"
+        "fr": "https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/"
       },
       "step": 6,
       "algorithms": [
@@ -787,8 +779,7 @@
       "alternates": {
         "pt": "https://somosbivec.com/pt/ferramentas/psicometria-redes/",
         "en": "https://somosbivec.com/en/tools/psychometric-network-analysis/",
-        "fr": "https://somosbivec.com/fr/outils/psychometrie-reseaux/",
-        "de": "https://somosbivec.com/de/tools/psychometrische-netzwerkanalyse/"
+        "fr": "https://somosbivec.com/fr/outils/psychometrie-reseaux/"
       },
       "step": 6,
       "algorithms": [

@@ -79,7 +79,7 @@
           "name": "¿Cómo se clasifica el Estado de Riesgo Global en CEAL-SM SUSESO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Según el Protocolo de Vigilancia SUSESO, se suman los niveles de riesgo de las 12 dimensiones (Alto = +2 puntos, Medio = +1 punto, Bajo = 0 puntos; o según presencia de dimensiones críticas), clasificándose el centro de trabajo en Estado Bajo (reevaluación cada 2 años), Estado Medio (medidas del CdA y seguimiento) o Estado Alto (intervención obligatoria inmediata, vigilancia del OAL y fiscalización DT/SEREMI)."
+            "text": "Cada una de las 12 dimensiones suma según dónde esté al menos la mitad del personal: riesgo alto = +2 puntos, riesgo medio = +1 y riesgo bajo = −2. Si ningún nivel llega al 50 %, la dimensión vale 0. El total del centro de trabajo va de −24 a +24: de −24 a +1 es riesgo bajo, de +2 a +12 es riesgo medio y de +13 a +24 es riesgo alto. En todos los casos se vuelve a evaluar a los 2 años. Fuente: Manual del método del cuestionario CEAL-SM / SUSESO."
           }
         },
         {
@@ -166,7 +166,7 @@
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
-<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/riesgo-psicosocial-chile/#webpage", "url": "https://somosbivec.com/riesgo-psicosocial-chile/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "url": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "width": 1200, "height": 1148, "encodingFormat": "image/webp", "caption": "Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/riesgo-psicosocial-chile/#webpage", "url": "https://somosbivec.com/riesgo-psicosocial-chile/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "url": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "width": 1200, "height": 1635, "encodingFormat": "image/webp", "caption": "Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bivec-section="tests" data-serie="riesgo">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -302,7 +302,7 @@
     </div>
 
     <div class="kpi-grid" aria-live="polite">
-      <div class="kpi"><span>Puntaje Global (0–24)</span><strong id="clScore">--</strong></div>
+      <div class="kpi"><span>Puntaje global (−24 a +24)</span><strong id="clScore">--</strong></div>
       <div class="kpi"><span>Estado de Riesgo CEAL-SM</span><strong id="clState">--</strong></div>
       <div class="kpi"><span>Dimensiones en Riesgo Alto</span><strong id="clHighCnt">--</strong></div>
       <div class="kpi"><span>Plazo reevaluación</span><strong id="clReeval">--</strong></div>
@@ -354,9 +354,9 @@
   <h2>Preguntas frecuentes sobre CEAL-SM SUSESO y Ley Karin (Chile)</h2>
   <div class="faq">
     <details open><summary>¿Esta herramienta reemplaza la aplicación oficial de CEAL-SM en la plataforma SUSESO?</summary><p>No. En Chile la aplicación oficial del cuestionario CEAL-SM debe realizarse obligatoriamente en la plataforma digital de la SUSESO a través de tu Organismo Administrador (ACHS, Mutual de Seguridad, IST o ISL). BIVEC automatiza la etapa posterior del Comité de Aplicación (CdA): análisis de las 12 dimensiones, matriz de medidas, Carta Gantt 12 meses y Acta CdA firmable.</p></details>
-    <details><summary>¿Cómo se clasifica el Estado de Riesgo Global en CEAL-SM SUSESO?</summary><p>Según el Protocolo de Vigilancia SUSESO, se suman los niveles de riesgo de las 12 dimensiones (Alto = +2 puntos, Medio = +1 punto, Bajo = 0 puntos; o según presencia de dimensiones críticas), clasificándose el centro de trabajo en Estado Bajo (reevaluación cada 2 años), Estado Medio (medidas del CdA y seguimiento) o Estado Alto (intervención obligatoria inmediata, vigilancia del OAL y fiscalización DT/SEREMI).</p></details>
+    <details><summary>¿Cómo se clasifica el Estado de Riesgo Global en CEAL-SM SUSESO?</summary><p>Cada una de las 12 dimensiones suma según dónde esté al menos la mitad del personal: riesgo alto = +2 puntos, riesgo medio = +1 y riesgo bajo = −2. Si ningún nivel llega al 50 %, la dimensión vale 0. El total del centro de trabajo va de −24 a +24: de −24 a +1 es riesgo bajo, de +2 a +12 es riesgo medio y de +13 a +24 es riesgo alto. En todos los casos se vuelve a evaluar a los 2 años. Fuente: Manual del método del cuestionario CEAL-SM / SUSESO.</p></details>
     <details><summary>¿Qué relación tiene CEAL-SM con la Ley Karin (Ley N.° 21.643)?</summary><p>La dimensión 12 (Violencia y acoso en el trabajo) y la dimensión 11 (Vulnerabilidad) del CEAL-SM son insumos clave para los protocolos obligatorios de prevención del acoso laboral, sexual y violencia en el trabajo exigidos por la Ley N.° 21.643 (Ley Karin).</p></details>
-    <details><summary>¿Qué incluye la Paquete Técnico Comité de Aplicación (CdA) descargable?</summary><p>Genera en tu navegador (sin subir datos) un archivo .zip con: 1) Documento Maestro CEAL-SM editable en Word (.docx) con el diagnóstico de las 12 dimensiones y medidas organizacionales, 2) Borrador de Acta del Comité de Aplicación (CdA) firmable en Word (.docx), 3) Libro Excel nativo (.xlsx) con 3 hojas (12 dimensiones, Carta Gantt 12 meses e Indicadores) y 4) Constancia README con huella SHA-256.</p></details>
+    <details><summary>¿Qué incluye el Paquete Técnico del Comité de Aplicación (CdA) descargable?</summary><p>Genera en tu navegador (sin subir datos) un archivo .zip con: 1) Documento Maestro CEAL-SM editable en Word (.docx) con el diagnóstico de las 12 dimensiones y medidas organizacionales, 2) Borrador de Acta del Comité de Aplicación (CdA) firmable en Word (.docx), 3) Libro Excel nativo (.xlsx) con 3 hojas (12 dimensiones, Carta Gantt 12 meses e Indicadores) y 4) Constancia README con huella SHA-256.</p></details>
   </div>
 
   <h2>Otras suites psicosociales LATAM y España en BIVEC</h2>
@@ -368,7 +368,7 @@
     <a class="cluster-card" href="/riesgo-psicosocial-espana/"><strong>Riesgo Psicosocial España (F-PSICO 4.1)</strong><span>INSST · LPRL · Informe Técnico PRL y PAP</span></a>
     <a class="cluster-card" href="/burnout-laboral/"><strong>Pulso Burnout Laboral (CBI-19)</strong><span>Seguimiento intermedio sin nombres (seudonimizado)</span></a>
   </div>
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Así se ve la tabla</h2><figure style="margin:0;"><img src="/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp" width="1200" height="1148" loading="lazy" decoding="async" alt="Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Tabla de la herramienta con datos de ejemplo.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Así se ve la tabla</h2><figure style="margin:0;"><img src="/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp" width="1200" height="1635" loading="lazy" decoding="async" alt="Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Tabla de la herramienta con datos de ejemplo.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 <!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;"><a href="https://www.suseso.cl/606/articles-695449_recurso_4.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">SUSESO. Manual del método del cuestionario CEAL-SM / SUSESO (2.ª versión, 2023)</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
   <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-26">26 dic 2026</time></span><span>Fuentes: Protocolo de Vigilancia CEAL-SM SUSESO, Ley N.° 16.744 y Ley N.° 21.643 (Chile)</span></div>
@@ -446,11 +446,11 @@
 <script>(function(){
   function escCl(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   var CL_DIMS = [
-    { code: "CT", name: "Carga de trabajo", lvl: "Alto", pct: 48, ctrl: "Redistribución de cargas en picos operativos, dotación de reemplazo y revisión de metas." },
+    { code: "CT", name: "Carga de trabajo", lvl: "Alto", pct: 58, ctrl: "Redistribución de cargas en picos operativos, dotación de reemplazo y revisión de metas." },
     { code: "EM", name: "Exigencias emocionales", lvl: "Medio", pct: 34, ctrl: "Protocolos de contención en atención a público, pausas de descarga y rotación de tareas." },
     { code: "DP", name: "Desarrollo profesional", lvl: "Bajo", pct: 18, ctrl: "Plan anual de capacitación técnica y rutas transparentes de movilidad interna." },
     { code: "RC", name: "Reconocimiento y claridad de rol", lvl: "Medio", pct: 31, ctrl: "Actualización de descriptores de cargo y reuniones quincenales de retroalimentación." },
-    { code: "CR", name: "Conflicto de rol", lvl: "Alto", pct: 44, ctrl: "Definición única de prioridades entre jefaturas y protocolo de escalamiento operativo." },
+    { code: "CR", name: "Conflicto de rol", lvl: "Alto", pct: 54, ctrl: "Definición única de prioridades entre jefaturas y protocolo de escalamiento operativo." },
     { code: "CL", name: "Calidad del liderazgo", lvl: "Medio", pct: 35, ctrl: "Programa obligatorio de liderazgo constructivo y trato respetuoso para jefaturas." },
     { code: "CM", name: "Compañerismo", lvl: "Bajo", pct: 16, ctrl: "Instancias de coordinación interáreas y trabajo colaborativo por turnos." },
     { code: "IT", name: "Inseguridad en las condiciones de trabajo", lvl: "Medio", pct: 29, ctrl: "Comunicación oportuna sobre turnos, cambios de funciones y estabilidad operacional." },
@@ -465,20 +465,21 @@
     CL_DIMS.forEach(function (d) {
       if (d.lvl === "Alto") { score += 2; highs++; }
       else if (d.lvl === "Medio") { score += 1; mids++; }
+      else if (d.lvl === "Bajo") { score -= 2; }
     });
-    // Reference SUSESO global risk tier logic based on dimension points / high dimensions
+    // Manual CEAL-SM / SUSESO: alto +2, medio +1, bajo -2, sin mayoría 0. Bajo -24 a +1, medio +2 a +12, alto +13 a +24.
     var state = "Riesgo Bajo";
     var reeval = "Cada 2 años";
     var cls = "callout callout-ok";
-    var advice = "Centro en Estado de Riesgo Bajo. Mantener medidas preventivas del Comité de Aplicación (CdA) y planificar reevaluación en 2 años.";
-    if (highs >= 5 || score >= 14) {
+    var advice = "Centro en Estado de Riesgo Bajo. Mantener medidas preventivas del Comité de Aplicación (CdA) y planificar reevaluación en 2 años." + (highs ? " Aun así, trabaja primero las " + highs + " dimensión(es) en Riesgo Alto." : "");
+    if (score >= 13) {
       state = "Riesgo Alto";
-      reeval = "Intervención inmediata + OAL";
+      reeval = "2 años, con medidas inmediatas";
       cls = "callout callout-err";
       advice = "Centro en Estado de Riesgo Alto: diseñar medidas organizacionales con participación de trabajadores (grupos de discusión CdA), reportar Carta Gantt al OAL (ACHS/Mutual/IST/ISL) y preparar vigilancia de cumplimiento.";
-    } else if (highs >= 1 || score >= 6) {
+    } else if (score >= 2) {
       state = "Riesgo Medio";
-      reeval = "Seguimiento CdA (1–2 años)";
+      reeval = "2 años, con medidas del CdA";
       cls = "callout callout-warn";
       advice = "Centro en Estado de Riesgo Medio: priorizar en Carta Gantt las " + highs + " dimensión(es) en Riesgo Alto y " + mids + " en Riesgo Medio con responsables y verificación trimestral del CdA.";
     }
@@ -496,19 +497,19 @@
     if (!tb) return;
     tb.innerHTML = CL_DIMS.map(function (d, i) {
       var bg = d.lvl === "Alto" ? "#FEF2F2;color:#991B1B;border-color:#FCA5A5" : (d.lvl === "Medio" ? "#FFFBEB;color:#92400E;border-color:#FCD34D" : "#ECFDF5;color:#065F46;border-color:#6EE7B7");
-      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:.73rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:8px;font-weight:700;font-size:.8rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><span style='display:inline-flex;align-items:center;gap:4px;white-space:nowrap;'><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:72px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /><span>%</span></span></td><td style='font-size:.8rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
+      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:.73rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:8px;font-weight:700;font-size:.8rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Sin mayoría'" + (d.lvl === "Sin mayoría" ? " selected" : "") + ">Sin mayoría (0 puntos)</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><span style='display:inline-flex;align-items:center;gap:4px;white-space:nowrap;'><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:72px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /><span>%</span></span></td><td style='font-size:.8rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
     }).join("");
 
     var g = evalClGlobal();
     var part = parseInt(document.getElementById("clPart")?.value, 10) || 0;
-    document.getElementById("clScore").textContent = g.score + " / 24";
+    document.getElementById("clScore").textContent = (g.score > 0 ? "+" : "") + g.score;
     document.getElementById("clState").textContent = g.state;
     document.getElementById("clHighCnt").textContent = g.highs + " / 12";
     document.getElementById("clReeval").textContent = g.reeval;
 
     var ab = document.getElementById("clAlertBox");
     ab.className = g.cls;
-    ab.innerHTML = "<strong>Dictamen referencial CEAL-SM: " + g.state + " (" + g.score + " pts · " + g.highs + " Altas, " + g.mids + " Medias).</strong> " + g.advice + (part < 60 ? "<br/><strong>Atención quórum SUSESO:</strong> La participación declarada (" + part + " %) es inferior al mínimo legal del 60 %. Registra la gestión de cobertura con tu OAL." : " Quórum de participación (" + part + " %) cumple mínimo legal ≥ 60 %.");
+    ab.innerHTML = "<strong>Dictamen referencial CEAL-SM: " + g.state + " (" + (g.score > 0 ? "+" : "") + g.score + " puntos · " + g.highs + " Altas, " + g.mids + " Medias).</strong> " + g.advice + (part < 60 ? "<br/><strong>Atención quórum SUSESO:</strong> La participación declarada (" + part + " %) es inferior al mínimo legal del 60 %. Registra la gestión de cobertura con tu OAL." : " Quórum de participación (" + part + " %) cumple mínimo legal ≥ 60 %.");
 
     var va = CL_DIMS[11];
     var kb = document.getElementById("clKarinBox");
@@ -550,7 +551,7 @@
       freeSummaryTitle: "Resumen Ejecutivo CEAL-SM SUSESO — " + org,
       freeSummaryParagraphs: [
         "Centro de trabajo: " + org + " (RUT " + rut + ") · Organismo Administrador: " + oal + " · Dotación evaluada: " + nEval + " trabajadores (" + part + " % participación).",
-        "Estado referencial de riesgo global: " + g.state + " (" + g.score + "/24 puntos; " + g.highs + " dimensiones en Riesgo Alto y " + g.mids + " en Riesgo Medio). Plazo orientativo de reevaluación: " + g.reeval + "."
+        "Estado referencial de riesgo global: " + g.state + " (" + (g.score > 0 ? "+" : "") + g.score + " puntos, en una escala de −24 a +24; " + g.highs + " dimensiones en Riesgo Alto y " + g.mids + " en Riesgo Medio). Plazo orientativo de reevaluación: " + g.reeval + "."
       ],
       freeSummaryTable: {
         headers: ["#", "Dimensión CEAL-SM", "Nivel SUSESO", "% Alto", "Prioridad", "Medida sugerida"],
@@ -564,7 +565,7 @@
           ["RUT", rut],
           ["Organismo Administrador (OAL)", oal],
           ["Dotación y participación", nEval + " trabajadores · " + part + " % participación"],
-          ["Estado Global CEAL-SM", g.state + " (" + g.score + " / 24 pts · " + g.highs + " Altas)"],
+          ["Estado Global CEAL-SM", g.state + " (" + (g.score > 0 ? "+" : "") + g.score + " puntos · " + g.highs + " Altas)"],
           ["Coordinador CdA / Prevencionista", resp]
         ],
         sections: [

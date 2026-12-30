@@ -1201,9 +1201,9 @@
   "w": 1200
  },
  "/riesgo-psicosocial-chile/": {
-  "alt": "Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas",
+  "alt": "Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)",
   "cap": "Tabla de la herramienta con datos de ejemplo.",
-  "h": 1148,
+  "h": 1635,
   "og": 0,
   "src": "/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp",
   "tit": "Así se ve la tabla",
@@ -1237,9 +1237,9 @@
   "w": 1200
  },
  "/riesgo-psicosocial-espana/": {
-  "alt": "Factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad",
+  "alt": "Los 9 factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad (ejemplo)",
   "cap": "Tabla de la herramienta con datos de ejemplo.",
-  "h": 952,
+  "h": 1106,
   "og": 0,
   "src": "/riesgo-psicosocial-espana/img/tabla-riesgo-psicosocial-espana.webp",
   "tit": "Así se ve la tabla",
@@ -1248,7 +1248,7 @@
  "/riesgo-psicosocial-peru/": {
   "alt": "Matriz IPERC de riesgo psicosocial en Perú con ejemplo",
   "cap": "Matriz de la herramienta con datos de ejemplo.",
-  "h": 677,
+  "h": 709,
   "og": 0,
   "src": "/riesgo-psicosocial-peru/img/tabla-riesgo-psicosocial-peru.webp",
   "tit": "Así se ve la matriz",

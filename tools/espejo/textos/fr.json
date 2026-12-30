@@ -914,6 +914,7 @@
 "CORS abierto (<code>*</code>)": "CORS ouvert ({1}*{2})",
 "CSV + Parquet + Croissant 1.0": "=",
 "CVI global =": "CVI global =",
+"; CVI de los ítems conservados =": "; CVI des items conservés =",
 "CVR": "=",
 "CVR (1975)": "=",
 "CVR = (nₑ - N/2) / (N/2) | CVR' = (CVR + 1) / 2 = nₑ / N | CVI = promedio de CVR de ítems retenidos": "CVR = (nₑ - N/2) / (N/2)   |   CVR' = (CVR + 1) / 2 = nₑ / N   |   CVI = moyenne des CVR des items gardés",

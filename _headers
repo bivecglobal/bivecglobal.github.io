@@ -256,3 +256,7 @@ https://:branch.:project.pages.dev/*
   ! Content-Security-Policy
   X-Robots-Tag: noindex, follow
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors *
+
+# Plantillas internas del armado de idiomas
+/tools/*
+  X-Robots-Tag: noindex, nofollow

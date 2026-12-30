@@ -428,7 +428,7 @@
    ],
    [
     "¿El cuestionario es anónimo?",
-    "Sí. Se responde sin nombre, y los resultados se presentan por grupos."
+    "No pedimos tu nombre ni tu cédula, y los resultados se muestran por grupos."
    ],
    [
     "¿Hay una versión en Excel o PDF?",
@@ -480,7 +480,7 @@
    ],
    [
     "¿Cómo se interpreta la V de Aiken?",
-    "Va de 0 a 1. Cuanto más cerca de 1, más de acuerdo están los jueces en que el ítem es adecuado. En tesis se suele pedir 0,80 o más, y es mejor revisar también que el límite inferior del intervalo de confianza no sea muy bajo."
+    "Va de 0 a 1. Cuanto más cerca de 1, más de acuerdo están los jueces en que el ítem es adecuado. El mínimo habitual es 0,70, y muchas tesis piden 0,80. Es mejor revisar también que el límite inferior del intervalo de confianza no sea muy bajo."
    ],
    [
     "¿Se puede calcular la V de Aiken en SPSS?",
@@ -552,7 +552,7 @@
   "/riesgo-psicosocial-ecuador/": [
    [
     "¿Qué acuerdo ministerial regula el riesgo psicosocial en Ecuador?",
-    "El Acuerdo Ministerial MDT-2025-102, reformado por el MDT-2025-186. Reemplazó al MDT-2017-0082, que ya no está vigente. Se aplica junto con el Decreto Ejecutivo 255 y el Acuerdo MDT-2024-196."
+    "El MDT-2025-102, reformado por el MDT-2025-186. Trata sobre discriminación, violencia y acoso laboral, y también obliga a las empresas con 10 o más trabajadores a tener el Programa de Prevención de Riesgos Psicosociales. Reemplazó al MDT-2017-0082, que ya no está vigente. Se aplica junto con el Decreto Ejecutivo 255 y el Acuerdo MDT-2024-196."
    ]
   ],
   "/riesgo-psicosocial-ecuador/recursos/": [
@@ -640,7 +640,7 @@
   "/instituciones/": [
    [
     "¿Cuánto cuesta el software para aplicar tests psicológicos?",
-    "Las evaluaciones individuales y los grupos de hasta 200 personas son gratis. El Pase de Estudio cuesta 29 dólares, un solo pago. El plan Pro para psicólogos y centros cuesta 149 dólares al año."
+    "Las evaluaciones individuales son gratis, y puedes reunir gratis las respuestas de hasta 200 personas. En los estudios de empresa (NOM-035 y riesgo psicosocial de Ecuador), el informe completo es gratis hasta 9 trabajadores. El Pase de Estudio cuesta 29 dólares, un solo pago. El plan Pro para psicólogos y centros cuesta 149 dólares al año."
    ]
   ],
   "/studio/": [
@@ -805,13 +805,13 @@
   ],
   "/riesgo-psicosocial-chile/": [
    "@tabla:0",
-   "Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas",
+   "Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)",
    "Tabla de la herramienta con datos de ejemplo.",
    "Así se ve la tabla"
   ],
   "/riesgo-psicosocial-espana/": [
    "@tabla:0",
-   "Factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad",
+   "Los 9 factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad (ejemplo)",
    "Tabla de la herramienta con datos de ejemplo.",
    "Así se ve la tabla"
   ],
