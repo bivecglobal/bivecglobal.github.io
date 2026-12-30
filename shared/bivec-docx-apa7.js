@@ -1126,7 +1126,7 @@
         ".bvc-cite-chev{transition:transform .16s ease;display:inline-block}" +
         ".bvc-cite-d[open] .bvc-cite-chev{transform:rotate(180deg)}" +
         ".bvc-cite-bd{padding:0 .95rem .9rem;border-top:1px solid #E2E8F0}" +
-        ".bvc-cite-tabs{display:flex;gap:.35rem;overflow-x:auto;padding:.65rem 0 .5rem;-webkit-overflow-scrolling:touch}" +
+        ".bvc-cite-tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.65rem 0 .5rem}" +
         ".bvc-cite-tab{flex:0 0 auto;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;border-radius:999px;padding:.24rem .68rem;font:600 .76rem/1.3 inherit;cursor:pointer;min-height:30px}" +
         ".bvc-cite-tab.on{background:#142B47;border-color:#142B47;color:#FFFFFF}" +
         ".bvc-cite-pre{margin:0 0 .65rem;padding:.7rem .82rem;border:1px solid #E2E8F0;border-radius:9px;background:#FFFFFF;color:#0F172A;font-size:.8rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}" +
