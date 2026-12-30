@@ -295,7 +295,7 @@ def arma(es, l, L):
     if es == '/' and os.path.exists(ex): main = main.replace('  <!-- FAQ -->', open(ex, encoding='utf8').read() + '  <!-- FAQ -->', 1)
     main = re.sub(r'aria-label="([^"{]+)"', lambda m: f'aria-label="{L.d[m.group(1)]}"' if L.d.get(m.group(1), '=')[:1] not in '=~{' else m.group(0), main)
     for a, b in VALORES.items(): main = main.replace(f'value="{a}"', f'value="{b[l]}"')
-    if es == '/voluntariado/': main = re.sub(r'(<a class="vp-btn" href="/(?:segunda-mirada|claridad|auditoria-ia|lineas-ayuda)/[^>]*>)([^<]*)', lambda m: m.group(1) + m.group(2) + {'en': ' (in Spanish)', 'pt': ' (em espanhol)', 'fr': ' (en espagnol)'}[l], main)
+    if es == '/voluntariado/': main = re.sub(r'(<a class="vp-btn" href="/(?:claridad|auditoria-ia|lineas-ayuda)/[^>]*>)([^<]*)', lambda m: m.group(1) + m.group(2) + {'en': ' (in Spanish)', 'pt': ' (em espanhol)', 'fr': ' (en espagnol)'}[l], main)
     if es in ('/', '/voluntariado/'): hdr = hdr.replace(' aria-current="page"', '')
     if es == '/' and ruta('/evaluacion/', l) == '/evaluacion/':  # mientras no haya tests en este idioma, la portada no los ofrece
         main = re.sub(r'\s*<p class="hero-sublink">[\s\S]*?</p>', '', main); main = re.sub(r'\s*<section class="ini-sec" aria-labelledby="secTestsHome">[\s\S]*?</section>', '', main)

@@ -76,7 +76,7 @@ check("shared/bivec-share-card.js (4:5 + 9:16 + Pocket Emergency Card) wired acr
     ["auditoria-ia/index.html", "auditoria-ia/auditoria-ia.js"],
     ["lineas-ayuda/index.html", "lineas-ayuda/lineas-ayuda.js"]
   ]) {
-    assert(read(html).includes("/shared/bivec-share-card.js?v=20261229v1"), `${html} missing share card script`);
+    assert(read(html).includes("/shared/bivec-share-card.js?v=20261230i1"), `${html} missing share card script`);
     assert(read(js).includes("BivecShareCard.buttons") && read(js).includes("BivecShareCard.download"), `${js} missing BivecShareCard integration`);
   }
   assert(read("lineas-ayuda/lineas-ayuda.js").includes("emergencyCard:"), "lineas-ayuda.js missing Pocket Emergency Card config");

@@ -5,6 +5,13 @@
 (function (global) {
   "use strict";
 
+  // Textos de la tarjeta según el idioma de la página. Español por defecto.
+  const TX = {
+    en: ["Share", "Save image", "Copy text to post", "Volunteering certificate", "Verified contributor", "Check it at ", "Preparing the image…", "Choose Instagram from the list.", "Image saved.", "Image saved. Upload it to your Instagram."],
+    pt: ["Compartilhar", "Salvar imagem", "Copiar texto para publicar", "Declaração de voluntariado", "Contribuição verificada", "Confira em ", "Preparando a imagem…", "Escolha o Instagram na lista.", "Imagem salva.", "Imagem salva. Poste no seu Instagram."],
+    fr: ["Partager", "Enregistrer l'image", "Copier le texte à publier", "Attestation de bénévolat", "Contribution vérifiée", "À vérifier sur ", "Préparation de l'image…", "Choisissez Instagram dans la liste.", "Image enregistrée.", "Image enregistrée. Publiez-la sur votre Instagram."]
+  }[(global.document?.documentElement.lang || "es").slice(0, 2)] || ["Compartir", "Guardar imagen", "Copiar texto para publicar en redes", "Constancia de voluntariado", "Colaborador verificado", "Compruébala en ", "Preparando la imagen…", "Elige Instagram en la lista.", "Imagen guardada.", "Imagen guardada. Súbela a tu Instagram."];
+
   const PALETTES = {
     mirada: { c0: "#161142", c1: "#582c68", c2: "#e07058", accent: "#ffd08a", badge: "rgba(255,208,138,.16)", badgeBd: "rgba(255,208,138,.45)" },
     claridad: { c0: "#123269", c1: "#0f6e7a", c2: "#1d9480", accent: "#ffe08a", badge: "rgba(255,224,138,.16)", badgeBd: "rgba(255,224,138,.45)" },
@@ -90,12 +97,12 @@
     const liga = (/https:\/\/\S+/.exec(wa || "") || ["https://somosbivec.com/voluntariado/"])[0];
     const a = (k, c, t, h) => `<a href="${h}" target="_blank" rel="noopener"><i style="--r:${c}">${icon(k)}</i>${t}</a>`;
     const b = (k, c, t, fmt) => `<button type="button" data-do="img" data-fmt="${fmt}"><i style="--r:${c}">${icon(k)}</i>${t}</button>`;
-    return `<div class="bvc-sh"><p class="bvc-sh-t">Compartir</p><div class="bvc-sh-f">` +
+    return `<div class="bvc-sh"><p class="bvc-sh-t">${TX[0]}</p><div class="bvc-sh-f">` +
       a("whatsapp", "#1da851", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(wa || liga)}`) +
       b("instagram", "linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)", "Instagram", "9x16") +
       a("facebook", "#1877f2", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(liga)}`) +
-      b("guardar", "#3b4256", "Guardar imagen", "4x5") +
-      `</div><p class="bvc-sh-m" role="status"></p><button type="button" class="bvc-sh-c" data-do="copy">Copiar texto para publicar en redes</button></div>`;
+      b("guardar", "#3b4256", TX[1], "4x5") +
+      `</div><p class="bvc-sh-m" role="status"></p><button type="button" class="bvc-sh-c" data-do="copy">${TX[2]}</button></div>`;
   }
   const avisa = t => { const m = document.querySelector(".bvc-sh-m"); if (m) m.textContent = t; };
 
@@ -149,12 +156,12 @@
     const bloques = [
       { h: 60, pinta(x, yy) {
         drawBrandMark(ctx, x, yy, 48); ctx.textBaseline = "alphabetic"; ctx.font = F(800, z(28)); ctx.fillStyle = "#ffffff"; ctx.fillText("BIVEC Open Lab", x + 62, yy + 34);
-        ctx.font = F(600, z(26)); ctx.fillStyle = pal.accent; const t = "Constancia de voluntariado"; ctx.fillText(t, x + maxW - ctx.measureText(t).width, yy + 34);
+        ctx.font = F(600, z(26)); ctx.fillStyle = pal.accent; const t = TX[3]; ctx.fillText(t, x + maxW - ctx.measureText(t).width, yy + 34);
       } },
       hueco(z(12)),
       texto(opts.titleLines || opts.title || "Colaboración Abierta", 800, z(ec ? 56 : 64), "#ffffff", maxW, 2, 1.1, 40),
       hueco(z(22)),
-      texto(opts.name || "Colaborador verificado", 700, z(46), pal.accent, maxW, 1, 1.2, 28),
+      texto(opts.name || TX[4], 700, z(46), pal.accent, maxW, 1, 1.2, 28),
       texto(opts.meta || `Aporte verificado · ${opts.countryName || "Español"}`, 500, z(27), "#efe9e2", maxW, 2),
       hueco(z(26)),
       ...(ec && !isStory ? [] : [caja("rgba(8,12,30,.5)", [texto(opts.highlight || opts.subtitle, 600, z(30), "#ffffff", dentro, 4)], z(28))])
@@ -183,7 +190,7 @@
 
     const py = H - pieH + 34;
     ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, py); ctx.lineTo(W - pad, py); ctx.stroke();
-    ctx.font = F(600, 27); ctx.fillStyle = "#ffffff"; ctx.fillText("Compruébala en somosbivec.com/v", pad, py + 50);
+    ctx.font = F(600, 27); ctx.fillStyle = "#ffffff"; ctx.fillText(TX[5] + (opts.verifica || "somosbivec.com/v"), pad, py + 50);
     ctx.font = F(800, 27); ctx.fillStyle = pal.accent; const ct = String(opts.cert || ""); ctx.fillText(ct, W - pad - ctx.measureText(ct).width, py + 50);
     return c;
   }
@@ -192,7 +199,7 @@
     if (opts.fmt === "wide" && typeof opts.fallbackWide === "function") {
       return opts.fallbackWide();
     }
-    avisa("Preparando la imagen…");
+    avisa(TX[6]);
     const canvas = await renderVertical(opts), guardar = opts.fmt === "4x5";
     const suffix = opts.fmt === "9x16" ? "-9x16" : "-4x5";
     const base = String(opts.fileBase || "bivec-constancia").replace(/\.png$/i, "");
@@ -201,7 +208,7 @@
     const file = new File([blob], fileName, { type: "image/png" });
     // "Guardar" baja la imagen. En iPhone se abre el menú del teléfono, que es donde está "Guardar imagen".
     if ((!guardar || /iP(hone|ad|od)/.test(navigator.userAgent)) && navigator.canShare?.({ files: [file] })) {
-      avisa(guardar ? "" : "Elige Instagram en la lista.");
+      avisa(guardar ? "" : TX[7]);
       try {
         await navigator.share({ files: [file], title: opts.shareTitle || opts.title || "BIVEC Open Lab", text: opts.shareText || "" });
         return avisa("");
@@ -213,7 +220,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = fileName;
     a.click();
-    avisa(guardar ? "Imagen guardada." : "Imagen guardada. Súbela a tu Instagram.");
+    avisa(guardar ? TX[8] : TX[9]);
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
 

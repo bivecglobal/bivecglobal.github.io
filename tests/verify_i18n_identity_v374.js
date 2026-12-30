@@ -31,7 +31,7 @@ const allHtmlFiles = walkHtml(ROOT).sort();
 console.log(`=== verify_i18n_identity_v374 (${i18nFiles.length} i18n / ${allHtmlFiles.length} total HTML) ===`);
 
 check("1. All 80 international pages share exact canonical header, Studio 2-col dropdown, Ctrl+K, dual theme, drawer, backdrop & dock", () => {
-  assert.strictEqual(i18nFiles.length, 168, `Expected 168 i18n pages, found ${i18nFiles.length}`);
+  assert.strictEqual(i18nFiles.length, 177, `Expected 177 i18n pages, found ${i18nFiles.length}`);
   const required = [
     'id="siteHeader"',
     'class="bvc-hdr"',
@@ -54,6 +54,7 @@ check("1. All 80 international pages share exact canonical header, Studio 2-col 
   for (const f of i18nFiles) {
     const html = fs.readFileSync(f, "utf8");
     const rel = path.relative(ROOT, f);
+    if (html.includes("/segunda-mirada/idiomas.js")) continue; // el ejercicio ocupa toda la pantalla, sin menú, igual que en español
     for (const token of required) {
       assert(html.includes(token), `${rel} missing canonical token: ${token}`);
     }
@@ -68,6 +69,7 @@ check("2. Zero Spanish /app/ account leaks or Spanish psychological tests in hea
     const hdr = (html.match(/<header\s+id="siteHeader"[\s\S]*?<\/header>/) || [""])[0];
     const drw = (html.match(/<div\s+id="bvcMobDrawer"[\s\S]*?<\/div>/) || [""])[0];
     const dock = (html.match(/<nav\s+class="bvm-tabs[\s\S]*?<\/nav>/) || [""])[0];
+    if (html.includes("/segunda-mirada/idiomas.js")) continue;
     if (!rel.startsWith("de/")) assert(html.includes('id="navAccountBtn"'), `${rel}: falta el botón de cuenta, igual que en español`);
     assert(!esTestsRe.test(hdr + drw + dock), `${rel} leaks Spanish test links inside nav chrome`);
     assert(!html.includes("Edición en Español (ES)") && !html.includes("Estudio Español (ES)"), `${rel} has Spanish label leftover`);

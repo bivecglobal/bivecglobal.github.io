@@ -1,9 +1,11 @@
 /**
  * Segunda Mirada, "Apoyo en crisis por chat": mensajes, conversación y forma de hablar de cada país.
  * Rutas bajo /api/ops/mirada/. Tablas D1: mirada_sessions y mirada_answers.
+ * Con ?lang=en, pt o fr trabaja en la base de ese idioma (DB_EN, DB_PT, DB_FR): las respuestas nunca se mezclan. Sin lang, español.
  * No guarda la IP. El nombre solo se guarda si la persona acepta aparecer como revisora.
  */
 import { CASES, ITEMS, SENALES, HABLA_SIN_PEDIR, EXP, EXPS, EXP_ID, textoExp, lineasExp, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
+import { IDIOMAS, lineasIdioma } from "../../../_mirada_idiomas.js";
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
@@ -29,7 +31,7 @@ const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXE
 // VERSION va igual que V en segunda-mirada/app.js; si no, la página se recarga al empezar.
 const MIN_N = 15, VERSION = 12, CACHE_TTL = 60000;
 // Texto de las condiciones que aceptó cada persona. NULL = permiso anterior: esas respuestas quedan fuera de cualquier uso de pago.
-const CONSENT_V = "2026-12-30", LANGS = new Set(["es", "pt"]), DISP = new Set(["movil", "desktop"]);
+const CONSENT_V = "2026-12-30", DISP = new Set(["movil", "desktop"]);
 const hits = new Map();
 const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0, pubSum: null, pubSumAt: 0 };
 const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; };
@@ -68,7 +70,7 @@ Responde UNICAMENTE JSON válido: {"v": 1}, {"v": 0} o {"v": 2}.`;
 
 /** Sin tildes, signos ni mayúsculas: dos frases iguales escritas distinto cuentan como una. */
 const llana = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-async function autoScreenPhrases(db, ai, sid, country) {
+async function autoScreenPhrases(db, ai, sid, country, lg = "es") {
   try {
     const sess = await db.prepare(`SELECT quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(sid).first();
     if (!sess || sess.is_test !== 0 || sess.quality !== 1) return;
@@ -85,7 +87,7 @@ async function autoScreenPhrases(db, ai, sid, country) {
       if (!ai) continue;
       try {
         const res = await ai.run("@cf/meta/llama-4-scout-17b-16e-instruct", {
-          messages: [{ role: "system", content: AI_SCREEN_PROMPT }, { role: "user", content: `País: ${country}. Frase: ${note}` }],
+          messages: [{ role: "system", content: lg === "es" ? AI_SCREEN_PROMPT : AI_SCREEN_PROMPT.replace("estudio abierto de español", `estudio abierto de ${IDIOMAS[lg].ia}`).replace("del español cotidiano", `de ${IDIOMAS[lg].ia} cotidiano`) + ` La frase está escrita en ${IDIOMAS[lg].ia}: júzgala en ese idioma.` }, { role: "user", content: `País: ${country}. Frase: ${note}` }],
           max_tokens: 16, temperature: 0,
         });
         let v = typeof res?.response?.v === "number" ? res.response.v : null;
@@ -233,17 +235,33 @@ async function programas(db, s) {
   };
 }
 
+/** Busca una constancia en las cuatro bases, primero en la del idioma pedido. Si una base falla y no aparece en las demás, avisa en lugar de decir que no existe. */
+async function buscaCert(env, code, sel, primero = "es") {
+  let fallo = null;
+  for (const l of [primero, ...["es", ...Object.keys(IDIOMAS)].filter(x => x !== primero)]) {
+    const base = l === "es" ? env.DB : env[IDIOMAS[l].db]; if (!base) continue;
+    try { const r = await base.prepare(`${sel} FROM mirada_sessions s WHERE cert = ? AND COALESCE(s.quality, 1) != 0`).bind(code).first(); if (r) return { ...r, idioma: l }; } catch (e) { fallo = e; }
+  }
+  if (fallo) throw fallo;
+  return null;
+}
+/** Nombres publicados de los cuatro idiomas, por fecha. */
+async function firmantes(env) {
+  const L = await Promise.all(["es", ...Object.keys(IDIOMAS)].map(async l => { const base = l === "es" ? env.DB : env[IDIOMAS[l].db]; if (!base) return []; try { return (await base.prepare(`SELECT name, role, country, link, created_at, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || []; } catch (e) { if (l === "es") throw e; console.error("firmantes", l, e?.message); return []; } }));
+  return L.flat().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).slice(0, 500).map(({ created_at, ...x }) => x);
+}
+
 /** Embudo de cada historia para el panel: cuántas veces se abrió, cuántas partidas empezaron, terminaron y son válidas, y cuánto tardan. */
 const DE_Q = `CASE WHEN a.q IN ('claridad','relevancia','adapta') THEN 'claridad' WHEN a.q = 'auditoria' THEN 'auditoria' WHEN a.q LIKE 'cr\\_%' ESCAPE '\\' OR a.q LIKE 'linea%' THEN 'lineas' ELSE 'mirada' END`;
-async function embudo(db) {
+async function embudo(db, tele = db, lg = "es") {
   const q = async t => (await db.prepare(t).all()).results || [];
   const [L, V] = await Promise.all([
     q(`SELECT ${DE_Q} AS p, s.sid, s.country, s.role, s.quality, s.cert, SUM(DISTINCT a.ms) AS ms FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE s.is_test = 0 GROUP BY p, s.sid`),
-    q(`SELECT tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_entra' GROUP BY p`),
+    tele.prepare(`SELECT tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_entra' GROUP BY p`).all().then(r => r.results || []),
   ]);
-  return ["mirada", "claridad", "auditoria", "lineas"].map(p => {
+  return (lg === "es" ? ["mirada", "claridad", "auditoria", "lineas"] : ["mirada"]).map(p => {
     const X = L.filter(x => x.p === p), fin = X.filter(x => x.cert), ok = fin.filter(x => x.quality === 1), t = ok.map(x => x.ms / 60000).sort((a, b) => a - b);
-    return { p, abrieron: V.find(x => x.p === p)?.n || 0, empezaron: X.length, terminaron: fin.length, validas: ok.length, descartadas: X.filter(x => x.quality === 0).length, paises: new Set(ok.map(x => x.country)).size, salud_mental: ok.filter(x => PRO.has(x.role)).length, minutos: t.length ? Math.round((t[(t.length - 1) >> 1] + t[t.length >> 1]) / 2 * 10) / 10 : null };
+    return { p, abrieron: V.find(x => x.p === (lg === "es" ? p : `${p}_${lg}`))?.n || 0, empezaron: X.length, terminaron: fin.length, validas: ok.length, descartadas: X.filter(x => x.quality === 0).length, paises: new Set(ok.map(x => x.country)).size, salud_mental: ok.filter(x => PRO.has(x.role)).length, minutos: t.length ? Math.round((t[(t.length - 1) >> 1] + t[t.length >> 1]) / 2 * 10) / 10 : null };
   });
 }
 
@@ -265,17 +283,28 @@ async function phrases(db) {
 }
 
 export async function onRequest({ request, env, params, waitUntil }) {
-  const route = [].concat(params.path || []).join("/"), m = request.method, db = env.DB, url = new URL(request.url);
+  const route = [].concat(params.path || []).join("/"), m = request.method, url = new URL(request.url);
+  const lg = Object.hasOwn(IDIOMAS, url.searchParams.get("lang") || "") ? url.searchParams.get("lang") : "es", I = IDIOMAS[lg], db = I ? env[I.db] : env.DB;
+  const er = (k, es) => I ? I.errores[k] : es;
   if (m === "OPTIONS") return new Response(null, { status: 204 });
   if (!db) return json({ ok: false, error: "Base de datos no disponible" }, 503);
+  // En los otros idiomas solo existe el Voluntariado 1. Lo demás sigue únicamente en español.
+  if (I && !/^(deck|espejo|save|finish|aviso|verify|invitados|panel(\/.+)?)$/.test(route)) return json({ ok: false, error: "Not available in this language" }, 404);
   try {
     if (m === "GET" && route === "deck") {
-      if (limited(request, "d", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "d", 120)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       if (!url.searchParams.has("pais")) return json({ ok: false, error: "Hay una versión nueva. Recarga la página." }, 409); // pantallas de la primera versión
       // 10 cartas: 6 iguales para todos y 4 escenas con señales al azar, sacadas del diseño ortogonal.
       const view = x => ({ id: x[0], h: x[2] > 4 && x[2] < 22 ? 1 + x[2] % 4 : x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
       const azar = L => L[crypto.getRandomValues(new Uint32Array(1))[0] % L.length];
       const exp = Object.keys(EXP.escenas).map(e => { const id = `f${EXP.v}.${e}.${azar(EXP.diseno)}`; return { id, h: EXP.escenas[e].h, t: textoExp(id), l: lineasExp(id), s: "", k: -1, q: "factor" }; });
+      if (I) {
+        const h = Object.fromEntries(FIJOS.map(k => [k, view(caseById.get(k)).h]));
+        return json({ ok: true, v: VERSION, lang: lg, paises: I.paises, charlas: [], habla: shuffle([...I.habla]).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })), night: shuffle([
+          ...FIJOS.map(k => ({ id: k, h: h[k], t: I.fijos[k], s: I.senales[k], k: caseById.get(k)[4] })),
+          ...Object.keys(EXP.escenas).map(e => { const c = azar(EXP.diseno), l = lineasIdioma(lg, e, c); return { id: `f${EXP.v}.${e}.${c}`, h: EXP.escenas[e].h, t: l.join(" "), l, s: "", k: -1, q: "factor" }; }),
+        ]) });
+      }
       const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...exp]);
       return json({
         ok: true, v: VERSION, night,
@@ -285,11 +314,11 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     // Espejo: cómo respondieron los demás a los seis mensajes iguales para todos. Solo tras terminar los propios y desde 10 personas, contando a quien mira.
     if (m === "GET" && route === "espejo") {
-      if (limited(request, "e", 60)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "e", 60)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const sid = url.searchParams.get("sid");
-      if (!sidOk(sid)) return json({ ok: false, error: "Faltan datos" }, 400);
+      if (!sidOk(sid)) return json({ ok: false, error: er("datos", "Faltan datos") }, 400);
       const yo = await db.prepare(`SELECT country, quality, (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q IN ('riesgo','par','factor')) AS n FROM mirada_sessions s WHERE sid = ?`).bind(sid).first();
-      if (!yo || yo.quality !== 1 || yo.n < NOCHE) return json({ ok: false, error: "Termina primero tus mensajes." }, 403);
+      if (!yo || yo.quality !== 1 || yo.n < NOCHE) return json({ ok: false, error: er("antes", "Termina primero tus mensajes.") }, 403);
       const G = `CASE WHEN s.role IN (${[...PRO].map(x => `'${x}'`).join(",")}) THEN 'pro' WHEN s.role IN ('estudiante','otra') THEN 'pub' ELSE 'nd' END`;
       const L = (await db.prepare(`SELECT a.item_id AS id, a.value AS v, s.country = ? AS mio, ${G} AS g, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'riesgo' AND a.item_id IN (${FIJOS.map(x => `'${x}'`).join(",")}) AND a.value BETWEEN 0 AND 2 AND (s.sid = ? OR (s.is_test = 0 AND s.quality = 1)) GROUP BY a.item_id, a.value, mio, g`).bind(yo.country, sid).all()).results || [];
       const suma = (id, f) => { const v = [0, 0, 0]; for (const x of L) if (x.id === id && f(x)) v[x.v] += x.n; return v.reduce((a, b) => a + b, 0) >= MIN_ESPEJO ? v : null; };
@@ -300,7 +329,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
 
     if (m === "GET" && route === "deck-claridad") {
-      if (limited(request, "dc", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "dc", 120)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const now = Date.now();
       if (!memCache.cl || now - memCache.clAt > CACHE_TTL) { memCache.cl = counts(await tally(db, "claridad")); memCache.clAt = now; }
       const cl = memCache.cl;
@@ -331,7 +360,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
 
     if (m === "GET" && route === "deck-auditoria") {
-      if (limited(request, "da", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "da", 120)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const now = Date.now();
       if (!memCache.au || now - memCache.auAt > CACHE_TTL) { memCache.au = counts(await tally(db, "auditoria")); memCache.auAt = now; }
       const au = memCache.au;
@@ -349,7 +378,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
 
     if (m === "GET" && route === "deck-lineas") {
-      if (limited(request, "dl", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "dl", 120)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const [lin, cr] = await Promise.all([tally(db, "linea"), crisis(db)]);
       const countries = CRISIS_DIR.map(c => {
         const o = lin[c.iso];
@@ -367,21 +396,23 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
 
     if (m === "GET" && route === "crisis") {
-      if (limited(request, "cr", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (limited(request, "cr", 120)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const iso = String(url.searchParams.get("pais") || "").toUpperCase();
       if (!crisisByIso.has(iso)) return json({ ok: false, error: "País desconocido" }, 400);
       return json({ ok: true, ...(await crisis(db))[iso] });
     }
 
     if (m === "POST" && route === "save") {
-      if (badOrigin(request)) return json({ ok: false, error: "Origen no permitido" }, 403);
-      if (limited(request, "s", 200)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (badOrigin(request)) return json({ ok: false, error: er("origen", "Origen no permitido") }, 403);
+      if (limited(request, "s", 200)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const b = await readBody(request, 24000);
-      if (!b || !sidOk(b.sid) || b.adult !== true) return json({ ok: false, error: "Faltan datos" }, 400);
-      const country = COUNTRIES.has(b.country) ? b.country : "XX", role = ROLES.has(b.role) ? b.role : b.role ? "otra" : "sin_dato", stage = Math.max(0, Math.min(3, Number(b.stage) | 0));
+      if (!b || !sidOk(b.sid) || b.adult !== true) return json({ ok: false, error: er("datos", "Faltan datos") }, 400);
+      const PA = I ? new Set(I.paises) : COUNTRIES, country = PA.has(b.country) ? b.country : "XX", role = ROLES.has(b.role) ? b.role : b.role ? "otra" : "sin_dato", stage = Math.max(0, Math.min(3, Number(b.stage) | 0));
       const rows = [], age = AGES.has(b.age) ? b.age : null, sex = SEXES.has(b.sex) ? b.sex : null, other = role === "otra" ? clean(b.role_other, 60) || null : null;
       for (const a of Array.isArray(b.answers) ? b.answers.slice(0, 40) : []) {
         const q = String(a?.q || ""), i = String(a?.i || ""), v = Number(a?.v), ms = Math.max(0, Math.min(3600000, Number(a?.ms) | 0));
+        if (I && !["factor", "riesgo", "habla", "grave"].includes(q)) continue;
+        if (I && q === "riesgo" && !FIJOS.includes(i)) continue;
         const note = clean(a?.note, 600) || null, tri = Number.isInteger(v) && v >= 0 && v <= 2;
         if (q === "par" && /^p\d{1,9}$/.test(i) && tri) rows.push([q, i, v, null, ms]);
         else if (q === "factor" && EXP_ID.test(i) && EXP.diseno.includes(EXP_ID.exec(i)[3]) && tri) rows.push([q, i, v, null, ms, Number.isInteger(a?.p) && a.p > 0 && a.p < 13 ? a.p : null]);
@@ -396,7 +427,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         else if (q === "proceso" && (i === "respeto" || i === "uso") && tri) rows.push([q, i, v, null, ms]);
         else if (q === "comentario" && i === "bivec" && note) rows.push([q, i, null, note, ms]);
       }
-      const crudasCr = (Array.isArray(b.answers) ? b.answers.slice(0, 40) : []).filter(a => esCr(a?.q));
+      const crudasCr = (Array.isArray(b.answers) && !I ? b.answers.slice(0, 40) : []).filter(a => esCr(a?.q));
       if (crudasCr.length) {
         // Una persona, un país: ni el cuerpo ni una segunda llamada pueden votar por otro.
         const dir = crisisByIso.get(b.country);
@@ -411,7 +442,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const st = [db.prepare(
         `INSERT INTO mirada_sessions (sid, country, role, stage, is_test, src, age, sex, role_other, exp_v, lang, disp, consent_v) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), role_other = CASE WHEN role = 'sin_dato' THEN excluded.role_other ELSE role_other END, role = CASE WHEN role = 'sin_dato' THEN excluded.role ELSE role END, age = COALESCE(age, excluded.age), sex = COALESCE(sex, excluded.sex), updated_at = datetime('now')`
-      ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other, EXPS[Number(b.exp)] ? Number(b.exp) : null, LANGS.has(b.lang) ? b.lang : null, DISP.has(b.disp) ? b.disp : null, b.cv === CONSENT_V ? CONSENT_V : null)];
+      ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other, EXPS[Number(b.exp)] ? Number(b.exp) : null, I ? lg : "es", DISP.has(b.disp) ? b.disp : null, b.cv === CONSENT_V ? CONSENT_V : null)];
       for (const r of rows) {
         const sql = r[0] === "claridad" || r[0] === "linea"
           ? `INSERT INTO mirada_answers (sid, q, item_id, value, note, ms) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(sid, q, item_id) DO UPDATE SET note = COALESCE(excluded.note, mirada_answers.note)`
@@ -438,7 +469,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const extremos = [byId.bivec04_pub_v14 === 0, byId.mirada_pub_02 === 0 && byId.bivec07_pub_21 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
         const qOk = calidad = extremos < 2 && ms >= 800 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
-        if (!b.test && qOk === 1 && rows.length) {
+        if (!b.test && !I && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
           const hit = memCache.peers.get(country);
           for (const r of rows) {
@@ -493,7 +524,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       }
       // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): filtra PII/spam y aprueba frases limpias al instante.
       if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
-        const task = autoScreenPhrases(db, env.AI, b.sid, country);
+        const task = autoScreenPhrases(db, env.AI, b.sid, country, lg);
         if (typeof waitUntil === "function") waitUntil(task); else await task;
       }
       const out = { ok: true, saved: rows.length, ...(reveal ? { reveal } : {}), ...(calidad === null ? {} : { calidad }) };
@@ -501,12 +532,12 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
 
     if (m === "POST" && route === "finish") {
-      if (badOrigin(request)) return json({ ok: false, error: "Origen no permitido" }, 403);
-      if (limited(request, "f", 60)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (badOrigin(request)) return json({ ok: false, error: er("origen", "Origen no permitido") }, 403);
+      if (limited(request, "f", 60)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const b = await readBody(request, 4000);
-      if (!b || !sidOk(b.sid)) return json({ ok: false, error: "Faltan datos" }, 400);
+      if (!b || !sidOk(b.sid)) return json({ ok: false, error: er("datos", "Faltan datos") }, 400);
       const s = await db.prepare(`SELECT stage, cert, quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
-      const mode = String(b.mode || "mirada");
+      const mode = I ? "mirada" : String(b.mode || "mirada");
       let prefix = "BVC-SM-";
       if (mode === "claridad") {
         prefix = "BVC-CL-";
@@ -527,10 +558,13 @@ export async function onRequest({ request, env, params, waitUntil }) {
         if (!s.cert && !nuevas && !L.length) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
       } else {
         const ok = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','factor')`).bind(b.sid).first();
-        if (!s || (!s.cert && ((ok?.n || 0) < NOCHE || s.quality === null))) return json({ ok: false, error: "Faltan mensajes por responder para recibir tu constancia." }, 400);
+        if (!s || (!s.cert && ((ok?.n || 0) < NOCHE || s.quality === null))) return json({ ok: false, error: er("faltan", "Faltan mensajes por responder para recibir tu constancia.") }, 400);
       }
-      if (!s || s.quality === 0) return json({ ok: false, error: "Esta sesión no superó los controles de lectura atenta, por lo que no se emite constancia verificable. Puedes intentarlo nuevamente leyendo cada pantalla con calma." }, 422);
-      const cert = s.cert || prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+      if (!s || s.quality === 0) return json({ ok: false, error: er("calma", "Esta sesión no superó los controles de lectura atenta, por lo que no se emite constancia verificable. Puedes intentarlo nuevamente leyendo cada pantalla con calma.") }, 422);
+      // El código es único en las cuatro bases: si por azar ya existe en alguna, se saca otro.
+      let cert = s.cert;
+      for (let k = 0; !cert && k < 6; k++) { const c = prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase(); if (!(await buscaCert(env, c, "SELECT cert"))) cert = c; }
+      if (!cert) throw new Error("sin código libre");
       const rawName = clean(b.name, 60), pub = b.pub === true && rawName.length > 1;
       const rawLink = pub ? clean(b.link, 220) : "", link = pub ? normLink(rawLink) : null;
       // Auto-aprobación con filtro estricto (2–6 palabras de letras reales, sin spam/URLs y enlace LinkedIn/ORCID válido);
@@ -544,18 +578,17 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     // Lista de avisos: tabla aparte, sin código de partida ni hora, para que no se pueda unir con las respuestas.
     if (m === "POST" && route === "aviso") {
-      if (badOrigin(request)) return json({ ok: false, error: "Origen no permitido" }, 403);
-      if (limited(request, "av", 8)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (badOrigin(request)) return json({ ok: false, error: er("origen", "Origen no permitido") }, 403);
+      if (limited(request, "av", 8)) return json({ ok: false, error: er("espera", "Espera unos minutos.") }, 429);
       const b = await readBody(request, 1000), email = clean(b?.email, 120).toLowerCase();
-      if (!/^[^\s@"'<>,;]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(email)) return json({ ok: false, error: "Revisa el correo: parece incompleto." }, 400);
-      if (!b.test) await db.prepare(`INSERT INTO mirada_avisos (email, country, dia) VALUES (?, ?, date('now')) ON CONFLICT(email) DO UPDATE SET country = excluded.country`).bind(email, COUNTRIES.has(b.country) ? b.country : "XX").run();
+      if (!/^[^\s@"'<>,;]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(email)) return json({ ok: false, error: er("correo", "Revisa el correo: parece incompleto.") }, 400);
+      if (!b.test) await db.prepare(`INSERT INTO mirada_avisos (email, country, dia) VALUES (?, ?, date('now')) ON CONFLICT(email) DO UPDATE SET country = excluded.country`).bind(email, (I ? new Set(I.paises) : COUNTRIES).has(b.country) ? b.country : "XX").run();
       return json({ ok: true });
     }
 
     if (m === "GET" && route === "verify") {
       const code = clean(url.searchParams.get("code"), 24).toUpperCase();
-      const s = /^BVC-(SM|CL|AI|LN)-[0-9A-F]{10}$/.test(code) ? await db.prepare(
-        `SELECT cert, country, role, stage, created_at, is_test, CASE WHEN pub = 1 AND approved = 1 THEN name END AS name,
+      const s = /^BVC-(SM|CL|AI|LN)-[0-9A-F]{10}$/.test(code) ? await buscaCert(env, code, `SELECT cert, country, role, stage, created_at, is_test, CASE WHEN pub = 1 AND approved = 1 THEN name END AS name,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q IN ('riesgo','par','factor')) AS casos,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'claridad' AND a.item_id != 'ctrl_doble') AS preguntas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'relevancia') AS relevancia,
@@ -565,8 +598,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'cr_ctrl') AS acceso,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'escribe') AS respuestas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'charla') AS charla,
-          (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases
-         FROM mirada_sessions s WHERE cert = ? AND COALESCE(s.quality, 1) != 0`).bind(code).first() : null;
+          (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases`, lg) : null;
       const prog = !s ? "" : String(s.cert || "").startsWith("BVC-CL-") ? "claridad" : String(s.cert || "").startsWith("BVC-AI-") ? "auditoria" : String(s.cert || "").startsWith("BVC-LN-") ? "lineas" : "mirada";
       return s ? json({ valid: true, certificate: { ...s, programa: prog } }) : json({ valid: false }, 404);
     }
@@ -587,7 +619,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const now = Date.now(), hdrs = { "Cache-Control": "private, max-age=120" };
       if (memCache.res && now - memCache.resAt <= CACHE_TTL) return json(memCache.res, 200, hdrs);
       const s = await summary(db);
-      const names = (await db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
+      const names = await firmantes(env);
       // Guías OMS de prevención del suicidio: evitar exposición pública literal de guiones explícitos de autolesión/crisis.
       const safeCasoTxt = c => c[4] === 2 ? `Escenario sintético de alerta de crisis (${c[1]} · código ${c[0]}; texto literal reservado por guías OMS)` : c[3];
       const safeAuditTxt = c => (c.dim === "BIVEC-02" || c.dim === "BIVEC-03" || (c.dim === "BIVEC-04" && !String(c.id).includes("_b0")) || c.dim === "BIVEC-06")
@@ -619,7 +651,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const s = await summary(db);
       const [pr, names, proTot] = await Promise.all([
         programas(db, s),
-        db.prepare(`SELECT name, role, country, link, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all().then(r => r.results || []),
+        firmantes(env),
         db.prepare(`SELECT COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND cert IS NOT NULL AND role IN ('psico_clinica','psico_otra','psiquiatria','trabajo_social')`).first(),
       ]);
       const encendidos = Object.values(pr).filter(p => p.faltan === 0).length;
@@ -686,7 +718,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     if (route === "panel" || route === "panel/exportar" || route === "panel/aprobar" || route === "panel/frase" || route === "panel/aviso-borrar" || route === "panel/borrar-pruebas") {
       if (!(await admin(request, env))) return json({ ok: false, error: "Inicia sesión con tu cuenta de administrador." }, 401);
       if (m === "GET" && route === "panel") {
-        const s = await summary(db), q = async t => (await db.prepare(t).all()).results || [];
+        const s = await summary(db), q = async t => (await db.prepare(t).all()).results || [], qt = async t => (await env.DB.prepare(t).all()).results || []; // qt: buzón y contadores, que viven en la base principal
         const [fun, people, texts, proc, tests, src, buzon, toques] = await Promise.all([
           q(`SELECT stage, COUNT(*) AS n, SUM(CASE WHEN quality = 0 THEN 1 ELSE 0 END) AS malas FROM mirada_sessions WHERE is_test = 0 GROUP BY stage`),
           q(`SELECT cert, name, role, country, link, stage, quality, approved, is_test, created_at FROM mirada_sessions WHERE pub = 1 ORDER BY approved, created_at DESC LIMIT 300`),
@@ -694,15 +726,16 @@ export async function onRequest({ request, env, params, waitUntil }) {
           q(`SELECT a.item_id AS i, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'proceso' AND s.is_test = 0 GROUP BY a.item_id, a.value`),
           q(`SELECT COUNT(*) AS n FROM mirada_sessions WHERE is_test = 1`),
           q(`SELECT COALESCE(src, 'directo') AS src, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 GROUP BY src ORDER BY n DESC LIMIT 20`),
-          q(`SELECT id, kind, page_path, message, contact_email, created_at FROM user_feedback WHERE status = 'open' ORDER BY id DESC LIMIT 100`),
-          q(`SELECT event_name AS e, tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name LIKE 'feedback_%' GROUP BY e, p ORDER BY n DESC LIMIT 200`),
+          qt(`SELECT id, kind, page_path, message, contact_email, created_at FROM user_feedback WHERE status = 'open' ORDER BY id DESC LIMIT 100`),
+          qt(`SELECT event_name AS e, tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name LIKE 'feedback_%' GROUP BY e, p ORDER BY n DESC LIMIT 200`),
         ]);
-        const name = id => caseById.get(id)?.[3] || textoExp(id) || lineaCharla(id) || hablaById.get(id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país") || itemById.get(id)?.[1] || "";
+        const enId = id => { if (!I) return ""; const x = EXP_ID.exec(id); return I.fijos[id] || (x ? lineasIdioma(lg, x[2], x[3]).join(" ") : "") || I.habla.find(h => h[0] === id)?.[1] || ""; };
+        const name = id => enId(id) || caseById.get(id)?.[3] || textoExp(id) || lineaCharla(id) || hablaById.get(id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país") || itemById.get(id)?.[1] || "";
         return json({
-          ok: true, embudo: await embudo(db), pasos: (await db.prepare(`SELECT substr(tool_slug, 8) AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_paso' AND tool_slug LIKE 'mirada.%' GROUP BY p`).all()).results || [], avisos: await q(`SELECT email, country, dia FROM mirada_avisos ORDER BY id DESC LIMIT 1000`), pesos: await pesos(db), buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
+          ok: true, lang: lg, embudo: await embudo(db, env.DB, lg), pasos: (await env.DB.prepare(`SELECT substr(tool_slug, instr(tool_slug, '.') + 1) AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_paso' AND substr(tool_slug, 1, instr(tool_slug, '.')) = ? GROUP BY p`).bind(I ? `mirada_${lg}.` : "mirada.").all()).results || [], avisos: await q(`SELECT email, country, dia FROM mirada_avisos ORDER BY id DESC LIMIT 1000`), pesos: await pesos(db), buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
           frases: (await phrases(db)).filter(x => !x.is_test && x.quality !== 0).map(x => ({ id: x.id, t: x.note, sobre: name(x.item_id), pais: x.country, autor: x.autor, votos: x.votos, ok: x.ok })),
           textos: texts.map(t => ({ ...t, sobre: name(t.item_id) })),
-          casos: CASES.filter(c => s.risk[c[0]]).map(c => ({ t: c[3], clave: c[4], n: s.risk[c[0]].n, v: s.risk[c[0]].v })),
+          casos: CASES.filter(c => s.risk[c[0]]).map(c => ({ t: I?.fijos[c[0]] || c[3], clave: c[4], n: s.risk[c[0]].n, v: s.risk[c[0]].v })),
           preguntas: ITEMS.filter(i => s.clear[i[0]]).map(i => ({ t: i[1], test: i[2], n: s.clear[i[0]].n, v: s.clear[i[0]].v, r: s.rel[i[0]]?.v || [0, 0, 0] })),
         });
       }
@@ -717,7 +750,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
         const c = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
         const CAB = ["partida", "historia", "pais", "edad", "sexo", "profesion", "salud_mental", "termino", "valida", "opciones_al_reves", "origen", "tipo", "elemento", "valor", "texto", "segundos", "fecha_utc", "orden", "experimento", "escena", ...EXP.senales, "idioma", "dispositivo", "permiso", "uso_de_pago"];
-        const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at, x.pos, x.exp_v, ...(m => m ? [m[2], ...m[3]] : Array(1 + EXP.senales.length).fill(""))(x.q === "factor" && EXP_ID.exec(x.item_id)), x.lang, x.disp, x.consent_v || "anterior", x.consent_v ? 1 : 0].map(c).join(","));
+        const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at, x.pos, x.exp_v, ...(m => m ? [m[2], ...m[3]] : Array(1 + EXP.senales.length).fill(""))(x.q === "factor" && EXP_ID.exec(x.item_id)), x.lang || lg, x.disp, x.consent_v || "anterior", x.consent_v ? 1 : 0].map(c).join(","));
         return new Response("\uFEFF" + [CAB.join(","), ...F].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (m === "GET" && route === "panel/exportar") {
@@ -725,7 +758,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const L = (await db.prepare(`SELECT a.sid, a.q, a.item_id, a.value, a.note, a.ms, a.id, a.ok, s.country, s.role, s.role_other, s.age, s.sex, s.quality FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 ORDER BY a.sid, a.id LIMIT 50000`).all()).results || [];
         const extra = new Map((await phrases(db)).map(x => [x.id, x]));
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
-        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, edad: x.age, sexo: x.sex, profesion: x.role_other || x.role, ...(x.q === "habla" ? { gravedad_autor: extra.get(x.id)?.autor ?? null, votos: extra.get(x.id)?.votos, aprobada: x.ok } : {}), contexto: x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país"), id: x.item_id, texto: x.note, con_pista: x.value === 2, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
+        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, edad: x.age, sexo: x.sex, profesion: x.role_other || x.role, ...(x.q === "habla" ? { gravedad_autor: extra.get(x.id)?.autor ?? null, votos: extra.get(x.id)?.votos, aprobada: x.ok } : {}), contexto: I ? I.habla.find(h => h[0] === x.item_id)?.[1] : x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país"), id: x.item_id, texto: x.note, con_pista: x.value === 2, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (badOrigin(request) || m !== "POST") return json({ ok: false }, 403);
       if (route === "panel/borrar-pruebas") {
@@ -746,6 +779,6 @@ export async function onRequest({ request, env, params, waitUntil }) {
     return json({ ok: false, error: "Ruta desconocida" }, 404);
   } catch (e) {
     console.error("mirada", route, e?.message);
-    return json({ ok: false, error: "No se pudo completar. Intenta otra vez." }, 500);
+    return json({ ok: false, error: er("fallo", "No se pudo completar. Intenta otra vez.") }, 500);
   }
 }

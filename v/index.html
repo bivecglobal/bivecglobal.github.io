@@ -7,6 +7,11 @@
   <meta name="description" content="Verifica al instante constancias, códigos de estudio y sellos QR ES256 emitidos por BIVEC Open Lab en 22 jurisdicciones sin datos personales." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/v/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/v/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/verificar/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/verify/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/verifier/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/v/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -237,8 +242,6 @@
       .dossier{box-shadow:none;border:1px solid #cbd5e1}
     }
   </style>
-  <link rel="alternate" hreflang="es" href="https://somosbivec.com/v/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/v/" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="es_US" />
   <meta property="og:locale:alternate" content="es_MX" />
@@ -926,6 +929,10 @@
       if (/^BVC-(SM|CL|AI|LN)-/.test(cleanCode)) {
         var sResp = await fetch("/api/ops/mirada/verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
         var sd = await sResp.json().catch(function () { return {}; });
+        if (sResp.status !== 404 && (!sResp.ok || !sd.valid || !sd.certificate)) {
+          setErrorState("No pudimos comprobarla ahora", "Esto no quiere decir que la constancia sea falsa. Revisa tu conexión e intenta otra vez en un minuto.", cleanCode);
+          return;
+        }
         if (!sResp.ok || !sd.valid || !sd.certificate) {
           setErrorState("Constancia no encontrada", "Este código no figura en el registro de BIVEC Open Lab.", cleanCode);
           return;
@@ -938,6 +945,9 @@
         var prog = sc.programa || (cleanCode.indexOf("BVC-CL-") === 0 ? "claridad" : cleanCode.indexOf("BVC-AI-") === 0 ? "auditoria" : cleanCode.indexOf("BVC-LN-") === 0 ? "lineas" : "mirada");
         // Quien abre la constancia de un colega puede hacer el mismo ejercicio. ?de=certificado permite contar cuántos llegan así.
         var VOL = { mirada: ["/segunda-mirada/", "4 minutos"], claridad: ["/claridad/", "5 minutos"], auditoria: ["/auditoria-ia/", "4 minutos"], lineas: ["/lineas-ayuda/", "4 minutos"] }[prog];
+        // Quien participó en otro idioma tiene sus respuestas en la base de ese idioma; el enlace lleva a su versión del ejercicio.
+        var IDI = { en: ["inglés", "/en/volunteering/crisis-chat/", "/en/verify/"], pt: ["portugués", "/pt/voluntariado/apoio-em-crise/", "/pt/verificar/"], fr: ["francés", "/fr/benevolat/soutien-en-crise/", "/fr/verifier/"] }[sc.idioma];
+        if (IDI) VOL = [IDI[1], "4 minutos"];
         var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo laboral en Colombia"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo laboral en Ecuador"], MX: ["/nom-035/", "Riesgo laboral en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo laboral en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo laboral en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo laboral en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
         INVITA = '<div class="invita"><p><strong>¿Quieres hacer este ejercicio?</strong> Dura ' + VOL[1] + ', es gratis y no pide cuenta.</p><div class="act-grid"><a class="btn" href="' + VOL[0] + '?de=certificado">Participar yo también</a><a class="btn btn-soft" href="' + RL[0] + '?de=certificado">' + esc(RL[1]) + '</a></div></div>';
         if (prog === "claridad") {
@@ -1047,7 +1057,7 @@
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
             ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-          ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+          ].concat(IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : []).concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           notaTitulo: "Qué acredita:",
           privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
           summaryLine: "Constancia verificada · " + dia

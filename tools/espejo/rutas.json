@@ -292,5 +292,15 @@
   "pt": "/pt/api/",
   "fr": "/fr/api/",
   "espejo": 1
+ },
+ "/segunda-mirada/": {
+  "en": "/en/volunteering/crisis-chat/",
+  "pt": "/pt/voluntariado/apoio-em-crise/",
+  "fr": "/fr/benevolat/soutien-en-crise/"
+ },
+ "/v/": {
+  "en": "/en/verify/",
+  "pt": "/pt/verificar/",
+  "fr": "/fr/verifier/"
  }
 }

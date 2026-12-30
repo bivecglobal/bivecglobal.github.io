@@ -4,6 +4,15 @@
  * and strictly enforces COALESCE(quality, 1) != 0 before rewriting metadata.
  */
 
+import { IDIOMAS } from "../_mirada_idiomas.js";
+
+/** Vista previa al compartir en los otros idiomas. Solo el Voluntariado 1 existe en ellos. */
+const OTROS = {
+  "/en/verify/": { l: "en", t: "AI Safety Collaboration (BIVEC-PSY)", d: "Verified certificate of voluntary work reviewing fictional crisis messages.", p: "Country", c: "Verified code", otro: "Another country" },
+  "/pt/verificar/": { l: "pt", loc: "pt-BR", t: "Colaboração em Segurança de IA (BIVEC-PSY)", d: "Declaração verificada de colaboração voluntária na revisão de mensagens fictícias de crise.", p: "País", c: "Código verificado", otro: "Outro país" },
+  "/fr/verifier/": { l: "fr", t: "Collaboration en sécurité de l'IA (BIVEC-PSY)", d: "Attestation vérifiée de contribution bénévole à l'examen de messages de crise fictifs.", p: "Pays", c: "Code vérifié", otro: "Autre pays" },
+};
+
 const PAIS = {
   AR: "Argentina", BO: "Bolivia", CL: "Chile", CO: "Colombia", CR: "Costa Rica",
   CU: "Cuba", DO: "República Dominicana", EC: "Ecuador", ES: "España",
@@ -47,22 +56,29 @@ export async function onRequest({ request, env, next }) {
   if (!res.ok || !ct.includes("text/html")) return res;
 
   try {
-    const row = await env.DB.prepare(
+const ruta = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/", O = OTROS[ruta];
+    const bases = [["es", env.DB], ...Object.entries(IDIOMAS).map(([l, x]) => [l, env[x.db]])].sort((a, b) => (b[0] === (O?.l || "es")) - (a[0] === (O?.l || "es")));
+    let row = null;
+    for (const [, base] of bases) {
+      if (!base || row) continue;
+      try { row = await base.prepare(
       `SELECT cert, country, created_at, is_test,
               CASE WHEN pub = 1 AND approved = 1 THEN name END AS name
          FROM mirada_sessions
         WHERE cert = ? AND COALESCE(quality, 1) != 0`
-    ).bind(raw).first();
+      ).bind(raw).first(); } catch (e) { console.error("v-og base", e?.message); }
+    }
 
     if (!row || row.is_test === 1) return res;
 
-    const info = PROG[m[1]];
-    const pais = PAIS[row.country] || "Español";
+    const info = O && m[1] === "SM" ? { title: O.t, desc: O.d, img: `https://somosbivec.com/voluntariado/og-${O.l}.png` } : PROG[m[1]];
+    let pais = PAIS[row.country];
+    if (O || !pais) { try { pais = row.country === "XX" ? O?.otro : new Intl.DisplayNames([O?.loc || O?.l || "es"], { type: "region" }).of(row.country); } catch { pais = row.country; } }
     const fecha = String(row.created_at || "").slice(0, 10);
     const holder = row.name ? `${row.name} — ` : "";
     const ogTitle = `${holder}${info.title} | BIVEC Open Lab`;
-    const ogDesc = `${info.desc} País: ${pais}. Código verificado ${row.cert}${fecha ? ` (${fecha})` : ""}.`;
-    const canonicalUrl = `https://somosbivec.com/v/?c=${encodeURIComponent(row.cert)}`;
+    const ogDesc = `${info.desc} ${O?.p || "País"}: ${pais}. ${O?.c || "Código verificado"} ${row.cert}${fecha ? ` (${fecha})` : ""}.`;
+    const canonicalUrl = `https://somosbivec.com${O ? ruta : "/v/"}?c=${encodeURIComponent(row.cert)}`;
 
     const rewritten = new HTMLRewriter()
       .on("title", {
