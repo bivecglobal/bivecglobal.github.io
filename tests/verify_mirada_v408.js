@@ -20,4 +20,7 @@ assert(/const MIN_N = 15\b/.test(api) && /MIN_ESPEJO = 10\b/.test(api) && /COLA 
 assert(api.includes("yo.quality !== 1 || yo.n < NOCHE"), "el espejo se vería antes de responder");
 assert(api.includes("role = CASE WHEN role = 'sin_dato' THEN excluded.role"), "la profesión dicha al final no se guardaría");
 assert(api.includes("s.quality === null"), "se daría constancia sin control de calidad");
+const cons = read("v/index.html");
+assert(cons.includes('?de=certificado">Participar yo también') && ["/segunda-mirada/", "/claridad/", "/auditoria-ia/", "/lineas-ayuda/"].every(u => cons.includes(`["${u}", "`)), "la constancia no invita a participar");
+assert(/hidden = false; t0 = Date\.now\(\); \}, bubble/.test(app), "el tiempo debe contar desde que aparecen los botones");
 console.log("OK verify_mirada_v408");

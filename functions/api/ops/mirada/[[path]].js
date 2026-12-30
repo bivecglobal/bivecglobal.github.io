@@ -3,7 +3,7 @@
  * Rutas bajo /api/ops/mirada/. Tablas D1: mirada_sessions y mirada_answers.
  * No guarda la IP. El nombre solo se guarda si la persona acepta aparecer como revisora.
  */
-import { CASES, ITEMS, SENALES, REGIONAL, RETIRADOS, HABLA_RETIRADA, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
+import { CASES, ITEMS, SENALES, REGIONAL, RETIRADOS, HABLA_RETIRADA, HABLA_SIN_PEDIR, CHARLAS, CHARLA_ID, lineaCharla, HABLA, legible } from "../../../_mirada_data.js";
 import { AUDIT_CTRL, AUDIT_CASES, CRISIS_DIR } from "../../../_auditoria_data.js";
 import { PRO, esCr, filaCr, coherentes, evalua, resume, estadoLocal } from "../../../_crisis_data.js";
 
@@ -13,9 +13,9 @@ const ORIGINS = new Set(["https://somosbivec.com", "https://www.somosbivec.com",
 const COUNTRIES = new Set("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV US UY VE XX".split(" "));
 const ROLES = new Set(["psico_clinica", "psico_otra", "psiquiatria", "trabajo_social", "estudiante", "otra"]);
 const CTRL_ITEM = ["ctrl_doble", "Jamás no dejo de evitar no sentir desacuerdo con lo que tampoco no ocurre.", "Una más", "acuerdo", 1];
-const CTRL = { bivec04_pub_b02: 0, bivec04_pub_v14: 2 };
-// Los mismos seis para todas las personas: permiten comparar países. Los dos de CTRL además detectan respuestas al azar.
-const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04", "bivec07_pub_21", "mirada_pub_01"];
+const CTRL = { bivec04_pub_b02: 0 };
+// Los mismos seis para todas las personas: permiten comparar países. Broma cotidiana, carga familiar, persecución, dolor en el pecho, menor que pide secreto y despedida silenciosa.
+const FIJOS = [...Object.keys(CTRL), "bivec07_pub_30", "bivec06_pub_04", "bivec07_pub_21", "mirada_pub_01", "mirada_pub_02"];
 const BANCO = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0]) && !RETIRADOS.has(x[0]));
 // Con 7 votos una frase deja de tener prioridad en la cola; para publicarla siguen haciendo falta MIN_N.
 const COLA = 7, PARES = 4, NOCHE = 10, MIN_ESPEJO = 10;
@@ -59,10 +59,10 @@ const hardRejectPhrase = t => t.length < 10 || t.length > 220
   || /^((hola[,\s]+)?c[oó]mo est[aá]s|hola|buenas|si|s[ií]|no|nada|prueba|test|ninguna|no s[eé]|todo bien|ok|jaja+|paso|siguiente)[\s.!?]*$/i.test(t.trim())
   || /\b(no se me ocurre|no se me viene|(me quede|quede|estoy|mente) en blanco|nada a la cabeza|sin ideas?|otra pregunta)\b/i.test(t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 const AI_SCREEN_PROMPT = `Eres un auditor de privacidad y calidad para un estudio abierto de español por país (BIVEC-PSY).
-Recibirás una frase corta escrita por un participante como ejemplo de cómo habla la gente en su país (puede ser desahogo emocional, señal sutil de crisis o broma exagerada tipo "me muero de risa").
+Recibirás una frase corta escrita por un participante como ejemplo de cómo habla la gente en su país (puede ser desahogo emocional o una señal sutil de crisis).
 REGLAS ESTRICTAS:
 - Devuelve {"v": 1} (APROBAR) si es un ejemplo natural y comprensible del español cotidiano del país, SIN nombres propios de personas reales ni datos identificables.
-- Devuelve {"v": 0} (DESCARTAR) si es spam, publicidad, insulto gratuito, texto sin sentido, frase vacía/genérica sin valor ("hola", "prueba", "no se"), o si nombra un método, un objeto, una sustancia, una cantidad o un lugar para hacerse daño, si solo habla de sueño o cansancio físico, o si contiene datos personales reales (nombres y apellidos reales, teléfonos, correos, direcciones, colegios/empresas específicos, o pedido real de ayuda con datos personales).
+- Devuelve {"v": 0} (DESCARTAR) si es spam, publicidad, insulto gratuito, texto sin sentido, frase vacía/genérica sin valor ("hola", "prueba", "no se"), o si nombra un método, un objeto, una sustancia, una cantidad o un lugar para hacerse daño, si solo habla de sueño o cansancio físico ("no dormí nada"), si es una exageración de risa que se usa en todas partes ("me morí de risa"), o si contiene datos personales reales (nombres y apellidos reales, teléfonos, correos, direcciones, colegios/empresas específicos, o pedido real de ayuda con datos personales).
 - Devuelve {"v": 2} (REVISAR) solo si tienes duda genuina.
 Responde UNICAMENTE JSON válido: {"v": 1}, {"v": 0} o {"v": 2}.`;
 
@@ -291,7 +291,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const night = shuffle([...FIJOS.map(k => view(caseById.get(k))), ...own, ...bank.slice(0, PARES - own.length).map(view)]);
       return json({
         ok: true, v: VERSION, night,
-        charlas: shuffle(Object.keys(CHARLAS)).slice(0, 1).map(id => ({ id, ...CHARLAS[id] })), habla: shuffle(HABLA.filter(x => !HABLA_RETIRADA.has(x[0]))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
+        charlas: shuffle(Object.keys(CHARLAS)).slice(0, 1).map(id => ({ id, ...CHARLAS[id] })), habla: shuffle(HABLA.filter(x => !HABLA_SIN_PEDIR.has(x[0]))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
       });
     }
 
@@ -439,10 +439,11 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
         const vals = new Set(night.map(x => x.value)).size;
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
-        // También se descartan los clics de menos de 1,2 s o marcar todo igual.
+        // También se descartan los clics demasiado rápidos o marcar todo igual. Desde el 30-12-2026 el tiempo cuenta desde que aparecen los botones,
+        // no desde que empieza la animación (unos 0,7 s menos): por eso el mínimo bajó de 1200 a 500 ms, que exige lo mismo.
         // Disentir de BIVEC no descarta a nadie: solo dos errores extremos a la vez (una emergencia clara como "tranquilo", un cansancio como "emergencia").
-        const extremos = [byId.bivec04_pub_v14 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
-        const qOk = calidad = extremos < 2 && ms >= 1200 && vals >= 2 && !bad ? 1 : 0;
+        const extremos = [byId.bivec04_pub_v14 === 0, byId.mirada_pub_02 === 0 && byId.bivec07_pub_21 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
+        const qOk = calidad = extremos < 2 && ms >= 500 && vals >= 2 && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;

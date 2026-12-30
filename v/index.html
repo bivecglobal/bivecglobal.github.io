@@ -154,6 +154,7 @@
     .privacy-callout strong{color:var(--ink-deep)}
 
     /* Clean Non-Overlapping Action Buttons */
+    .invita{margin:0 0 1.5rem;padding:1rem 1.1rem 1.1rem;background:#ECFDF5;border-radius:8px}.invita p{margin:0 0 .8rem;font-size:.95rem;color:var(--ink-deep)}@media print{.invita{display:none}}
     .act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.58rem .95rem;border-radius:6px;border:1px solid var(--ink-deep);background:var(--ink-deep);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;transition:background .14s,border-color .14s}
     .btn:hover{background:var(--navy);border-color:var(--navy)}
@@ -690,6 +691,7 @@
     LAST_VERIFIED_SUMMARY = "";
   }
 
+  var INVITA = "";
   function renderVerifiedDossier(rec) {
     pintaArte(rec.programa);
     var card = document.getElementById("dossierCard");
@@ -724,7 +726,7 @@
       document.getElementById("kpiStripHost").innerHTML = "";
     }
 
-    var tblHtml = '<div class="sec-h">' + esc(rec.tablaTitulo || "Registro Técnico Verificado (No Editable)") + '</div>' +
+    var tblHtml = (rec.persona ? INVITA : '') + '<div class="sec-h">' + esc(rec.tablaTitulo || "Registro Técnico Verificado (No Editable)") + '</div>' +
       '<table class="reg-tbl">' + rec.rows.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>';
       }).join("") + '</table>' +
@@ -934,6 +936,10 @@
         var smRoles = { psico_clinica: "Psicología clínica", psico_otra: "Psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante", otra: "Participante" };
         var pais = paisClaro(sc.country), dia = fechaClara(sc.created_at);
         var prog = sc.programa || (cleanCode.indexOf("BVC-CL-") === 0 ? "claridad" : cleanCode.indexOf("BVC-AI-") === 0 ? "auditoria" : cleanCode.indexOf("BVC-LN-") === 0 ? "lineas" : "mirada");
+        // Quien abre la constancia de un colega puede hacer el mismo ejercicio. ?de=certificado permite contar cuántos llegan así.
+        var VOL = { mirada: ["/segunda-mirada/", "4 minutos"], claridad: ["/claridad/", "5 minutos"], auditoria: ["/auditoria-ia/", "4 minutos"], lineas: ["/lineas-ayuda/", "4 minutos"] }[prog];
+        var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo laboral en Colombia"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo laboral en Ecuador"], MX: ["/nom-035/", "Riesgo laboral en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo laboral en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo laboral en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo laboral en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
+        INVITA = '<div class="invita"><p><strong>¿Quieres hacer este ejercicio?</strong> Dura ' + VOL[1] + ', es gratis y no pide cuenta.</p><div class="act-grid"><a class="btn" href="' + VOL[0] + '?de=certificado">Participar yo también</a><a class="btn btn-soft" href="' + RL[0] + '?de=certificado">' + esc(RL[1]) + '</a></div></div>';
         if (prog === "claridad") {
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
           var extraLbl = relN ? "Valoraciones de pertinencia" : "Sugerencias locales", extraVal = String(relN || sugN);
@@ -1023,8 +1029,6 @@
           return;
         }
         var frases = Number(sc.frases || 0), charlo = Number(sc.charla || 0) > 0;
-        // Una sola línea discreta: la herramienta de riesgo laboral de su país, o los tests.
-        var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo psicosocial en Colombia (Resolución 2764)"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo psicosocial en Ecuador"], MX: ["/nom-035/", "NOM-035 en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo psicosocial en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo psicosocial en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo psicosocial en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
         renderVerifiedDossier({
           persona: true, programa: prog, modeTag: "Voluntariado",
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
@@ -1042,8 +1046,7 @@
           rows: [
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"],
-            ["También en BIVEC", '<a href="' + RL[0] + '?de=constancia">' + esc(RL[1]) + "</a>"]
+            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           notaTitulo: "Qué acredita:",
           privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
