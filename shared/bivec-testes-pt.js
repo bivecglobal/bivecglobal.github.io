@@ -48,7 +48,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v430";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v431";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -391,7 +391,7 @@
     }
     function renderInicio() {
       var nAns = answeredCount();
-      root.innerHTML = '<div class="bpt-card bpt-ini">'
+      root.innerHTML = '<div class="bpt-card bpt-ini bvp-plana">'
         + (isApplyMode ? '<p class="bpt-nota">Ao terminar, um botão envia seu resultado a quem pediu. Você decide se envia.</p>' : '')
         + '<dl class="bpt-datos"><div><dt>' + N + ' perguntas</dt><dd>Uma por tela</dd></div><div><dt>' + (N > 100 ? "15 a 20" : N > 25 ? "4" : N > 12 ? "3" : "2") + ' minutos</dt><dd>Progresso salvo neste aparelho</dd></div><div><dt>Privado</dt><dd>Sem nome nem e-mail</dd></div><div><dt>Relatório</dt><dd>PDF grátis ao terminar</dd></div></dl>'
         + '<details class="bpt-mas"><summary>Dados para o relatório (opcional)</summary><div class="bpt-meta-row">'

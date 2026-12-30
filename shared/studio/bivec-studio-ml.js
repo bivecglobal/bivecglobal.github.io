@@ -964,7 +964,7 @@
   }
 
   // 5D. Random Forest
-  function trainRandomForest(X, y, task, nClasses, opts, rng) {
+  function* trainRandomForest(X, y, task, nClasses, opts, rng) {
     const n = X.length;
     const d = X[0] ? X[0].length : 0;
     const nTrees = (opts && opts.nTrees) || 28;
@@ -977,6 +977,7 @@
       const boot = new Array(n);
       for (let i = 0; i < n; i++) boot[i] = Math.floor(rng() * n);
       trees.push(buildCartTree(X, y, boot, task, nClasses, { maxDepth, minLeaf, maxFeatures }, rng));
+      yield;
     }
 
     return {
@@ -1019,7 +1020,7 @@
   }
 
   // 5E. Gradient Boosted Trees (GBDT — XGBoost/LightGBM style)
-  function trainGradientBoosting(X, y, task, nClasses, opts, rng) {
+  function* trainGradientBoosting(X, y, task, nClasses, opts, rng) {
     const n = X.length;
     const nEstimators = (opts && opts.nEstimators) || 32;
     const lr = (opts && opts.lr) || 0.12;
@@ -1039,6 +1040,7 @@
         const tree = buildCartTree(X, resid, allIdx, "regression", 1, { maxDepth, minLeaf }, rng);
         trees.push(tree);
         for (let i = 0; i < n; i++) F[i] += lr * tree.predictOneRaw(X[i]);
+        yield;
       }
       return {
         type: "gbdt",
@@ -1074,6 +1076,7 @@
         const tree = buildCartTree(X, grad, allIdx, "regression", 1, { maxDepth, minLeaf }, rng);
         trees.push(tree);
         for (let i = 0; i < n; i++) F[i] += lr * tree.predictOneRaw(X[i]);
+        yield;
       }
       return {
         type: "gbdt",
@@ -1099,7 +1102,7 @@
     for (let c = 0; c < K; c++) {
       const yBin = new Float64Array(n);
       for (let i = 0; i < n; i++) yBin[i] = y[i] === c ? 1 : 0;
-      perClass.push(trainGradientBoosting(X, yBin, "binary", 2, { nEstimators: nEstMC, lr: 0.14, maxDepth: 2 }, rng));
+      perClass.push(yield* trainGradientBoosting(X, yBin, "binary", 2, { nEstimators: nEstMC, lr: 0.14, maxDepth: 2 }, rng));
     }
     return {
       type: "gbdt",
@@ -1233,7 +1236,7 @@
     return preAct > 0 ? 1 : 0;
   }
 
-  function trainDeepNeuralNetwork(Xtrain, yTrain, Xval, yVal, task, nClasses, cfg, rng) {
+  function* trainDeepNeuralNetwork(Xtrain, yTrain, Xval, yVal, task, nClasses, cfg, rng) {
     const n = Xtrain.length;
     const dIn = Xtrain[0] ? Xtrain[0].length : 0;
     const isAutoencoder = task === "autoencoder";
@@ -1456,6 +1459,7 @@
         }
       }
 
+      yield;
       const trLoss = computeLoss(Xtrain, yTrain);
       const vaLoss = (Xval && Xval.length) ? computeLoss(Xval, yVal) : trLoss;
       history.push({ epoch: ep, trainLoss: trLoss, valLoss: vaLoss });
@@ -1789,7 +1793,7 @@
   // --------------------------------------------------------------------------
   // 8. Explainability (XAI): Permutation Feature Importance + What-If Explainer
   // --------------------------------------------------------------------------
-  function computePermutationImportance(model, Xval, yVal, prep, task, classes, rng) {
+  function* computePermutationImportance(model, Xval, yVal, prep, task, classes, rng) {
     if (!Xval.length || !prep.predictorCols.length) return [];
     const baseEval = evaluatePredictions(task, yVal, model.predict(Xval), classes);
     const baseScore = baseEval.primaryMetric;
@@ -1806,7 +1810,8 @@
     const importances = [];
     const n = Xval.length;
 
-    colToDims.forEach((dims, colName) => {
+    for (const [colName, dims] of colToDims) {
+      yield;
       let dropSum = 0;
       for (let rep = 0; rep < repeats; rep++) {
         const perm = Array.from({ length: n }, (_, i) => i);
@@ -1826,7 +1831,7 @@
         importance: Math.max(0, dropSum / repeats),
         rawDrop: dropSum / repeats
       });
-    });
+    }
 
     importances.sort((a, b) => b.importance - a.importance);
     const maxImp = importances.length ? Math.max(1e-6, importances[0].importance) : 1;
@@ -1897,7 +1902,35 @@
   // --------------------------------------------------------------------------
   // 9. Master Orchestrator: Run AutoML Tournament + Custom Deep Neural Network
   // --------------------------------------------------------------------------
+  /** El cálculo se hace por pasos (cada yield es una pausa posible); el resultado es el mismo con o sin pausas. */
   function runFullMLPipeline(dataset, options) {
+    const it = pipelineSteps(dataset, options);
+    let r = it.next();
+    while (!r.done) r = it.next();
+    return r.value;
+  }
+
+  /** Igual, pero suelta la pantalla cada pocos milisegundos para que no se congele. sigue() === false lo detiene. */
+  async function runFullMLPipelineAsync(dataset, options, sigue) {
+    const it = pipelineSteps(dataset, options), now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+    let t = now(), r = it.next();
+    while (!r.done) {
+      if (now() - t > 24) {
+        await new Promise(ok => {
+          if (typeof MessageChannel === "undefined") { setTimeout(ok, 0); return; }
+          const c = new MessageChannel();
+          c.port1.onmessage = () => { c.port1.close(); ok(); };
+          c.port2.postMessage(0);
+        });
+        if (sigue && !sigue()) return null;
+        t = now();
+      }
+      r = it.next();
+    }
+    return r.value;
+  }
+
+  function* pipelineSteps(dataset, options) {
     const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
     const opts = options || {};
     const seed = Number(opts.seed) || 42;
@@ -1938,6 +1971,7 @@
       const kScores = [];
       for (let ki = 0; ki < kGrid.length; ki++) {
         const km = runKMeansPlusPlus(X, kGrid[ki], mulberry32(seed + ki * 17));
+        yield;
         kScores.push({ k: km.k, silhouette: km.silhouette });
         if (!bestKm || km.silhouette > bestKm.silhouette) bestKm = km;
       }
@@ -1945,7 +1979,7 @@
       // Level 2 Deep Autoencoder for Anomaly Detection
       const bottleneck = Math.max(2, Math.min(8, Math.floor(prep.dim / 2)));
       const encH = Math.max(bottleneck + 2, Math.min(32, prep.dim * 2));
-      const ae = trainDeepNeuralNetwork(X, null, X, null, "autoencoder", 0, {
+      const ae = yield* trainDeepNeuralNetwork(X, null, X, null, "autoencoder", 0, {
         hiddenLayers: [encH, bottleneck, encH],
         activation: opts.nnActivation || "tanh",
         dropout: 0.05,
@@ -2085,12 +2119,13 @@
         baseline: trainBaseline(Xtr, yTr, task, nClasses),
         linear: trainLinearModel(Xtr, yTr, task, nClasses, { lambda: 1.0 }),
         cart: buildCartTree(Xtr, yTr, Array.from({ length: Xtr.length }, (_, i) => i), task, nClasses, { maxDepth: 5, minLeaf: Math.max(3, Math.floor(Xtr.length * 0.02)) }, foldRng),
-        rf: trainRandomForest(Xtr, yTr, task, nClasses, { nTrees: 24, maxDepth: 6 }, foldRng),
-        gbdt: trainGradientBoosting(Xtr, yTr, task, nClasses, { nEstimators: 28, lr: 0.12, maxDepth: 3 }, foldRng),
+        rf: yield* trainRandomForest(Xtr, yTr, task, nClasses, { nTrees: 24, maxDepth: 6 }, foldRng),
+        gbdt: yield* trainGradientBoosting(Xtr, yTr, task, nClasses, { nEstimators: 28, lr: 0.12, maxDepth: 3 }, foldRng),
         knn: trainKNN(Xtr, yTr, task, nClasses),
-        deep_mlp: trainDeepNeuralNetwork(Xtr, yTr, Xva, yVa, task, nClasses, { ...nnCfg, epochs: Math.min(nnCfg.epochs, 65) }, foldRng)
+        deep_mlp: yield* trainDeepNeuralNetwork(Xtr, yTr, Xva, yVa, task, nClasses, { ...nnCfg, epochs: Math.min(nnCfg.epochs, 65) }, foldRng)
       };
 
+      yield;
       modelSpecs.forEach(ms => {
         const predObj = trainedFold[ms.id].predict(Xva);
         const ev = evaluatePredictions(task, yVa, predObj, classes);
@@ -2148,7 +2183,7 @@
     }
 
     const finalRng = mulberry32(seed + 777);
-    const finalDeepNN = trainDeepNeuralNetwork(nnTrX, nnTrY, nnVaX, nnVaY, task, nClasses, nnCfg, finalRng);
+    const finalDeepNN = yield* trainDeepNeuralNetwork(nnTrX, nnTrY, nnVaX, nnVaY, task, nClasses, nnCfg, finalRng);
     const finalCart = buildCartTree(Xfull, y, Array.from({ length: n }, (_, i) => i), task, nClasses, { maxDepth: 4, minLeaf: Math.max(4, Math.floor(n * 0.03)) }, finalRng);
     const decisionRules = extractTreeRules(finalCart, fullPrep, task, classes, 6);
 
@@ -2157,13 +2192,13 @@
     if (winner.id === "deep_mlp") finalWinnerModel = finalDeepNN;
     else if (winner.id === "linear") finalWinnerModel = trainLinearModel(Xfull, y, task, nClasses, { lambda: 1.0 });
     else if (winner.id === "cart") finalWinnerModel = finalCart;
-    else if (winner.id === "rf") finalWinnerModel = trainRandomForest(Xfull, y, task, nClasses, { nTrees: 32, maxDepth: 6 }, finalRng);
-    else if (winner.id === "gbdt") finalWinnerModel = trainGradientBoosting(Xfull, y, task, nClasses, { nEstimators: 36, lr: 0.12, maxDepth: 3 }, finalRng);
+    else if (winner.id === "rf") finalWinnerModel = yield* trainRandomForest(Xfull, y, task, nClasses, { nTrees: 32, maxDepth: 6 }, finalRng);
+    else if (winner.id === "gbdt") finalWinnerModel = yield* trainGradientBoosting(Xfull, y, task, nClasses, { nEstimators: 36, lr: 0.12, maxDepth: 3 }, finalRng);
     else finalWinnerModel = trainKNN(Xfull, y, task, nClasses);
 
     // Explainability: Permutation Importance on held-out fold for both Winner & Deep NN
-    const winnerImportance = computePermutationImportance(lastFoldWinnerModels[winner.id], lastFoldValX, lastFoldValY, lastFoldPrep, task, classes, mulberry32(seed + 303));
-    const nnImportance = computePermutationImportance(lastFoldWinnerModels.deep_mlp, lastFoldValX, lastFoldValY, lastFoldPrep, task, classes, mulberry32(seed + 404));
+    const winnerImportance = yield* computePermutationImportance(lastFoldWinnerModels[winner.id], lastFoldValX, lastFoldValY, lastFoldPrep, task, classes, mulberry32(seed + 303));
+    const nnImportance = yield* computePermutationImportance(lastFoldWinnerModels.deep_mlp, lastFoldValX, lastFoldValY, lastFoldPrep, task, classes, mulberry32(seed + 404));
 
     const elapsedMs = Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0);
 
@@ -2477,6 +2512,7 @@ collect_metrics(res_rf)
     fitPreprocessor,
     transformMatrix,
     runFullMLPipeline,
+    runFullMLPipelineAsync,
     runInstantTextNLP,
     computePCA2D,
     runKMeansPlusPlus,

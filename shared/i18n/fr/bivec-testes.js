@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v430";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v431";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -388,7 +388,7 @@
     }
     function renderInicio() {
       var nAns = answeredCount();
-      root.innerHTML = '<div class="bpt-card bpt-ini">'
+      root.innerHTML = '<div class="bpt-card bpt-ini bvp-plana">'
         + (isApplyMode ? '<p class="bpt-nota">À la fin, un bouton envoie votre résultat à la personne qui vous l’a demandé. C’est vous qui décidez.</p>' : '')
         + '<dl class="bpt-datos"><div><dt>' + N + ' questions</dt><dd>Une par écran</dd></div><div><dt>' + (N > 100 ? "15 à 20" : N > 25 ? "4" : N > 12 ? "3" : "2") + ' minutes</dt><dd>Progression gardée sur cet appareil</dd></div><div><dt>Privé</dt><dd>Sans nom ni e-mail</dd></div><div><dt>Rapport</dt><dd>PDF gratuit à la fin</dd></div></dl>'
         + '<details class="bpt-mas"><summary>Données pour le rapport (facultatif)</summary><div class="bpt-meta-row">'

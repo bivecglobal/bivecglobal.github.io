@@ -111,3 +111,6 @@ body.bpt-en-test .bvc-ejemplo{display:none!important}
 .bpt-uno .bpt-bar i{transition:width .2s ease-out}
 @media(hover:none){.bpt-uno .bpt-opt:not(.sel):hover{border-color:var(--bpt-line)}}
 .bpt-uno .bpt-qt.larga{font-size:1.08rem;line-height:1.35}
+
+/* Reserva el alto antes de que cargue el test: lo de abajo no salta. */
+#bptTestRoot:empty { min-height: 100vh; }

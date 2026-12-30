@@ -1001,16 +1001,18 @@
     }
 
     runTraining() {
-      if (!this.dataset || this.isBusy) return;
+      if (!this.dataset) return;
+      const turno = this.turno = (this.turno || 0) + 1; // si se cambian los datos a mitad, el cálculo anterior se detiene
       this.isBusy = true;
       this.showError("");
       const btn = this.root.querySelector("#mlTrainBtn");
       btn.disabled = true;
       btn.textContent = this.t.training;
 
-      setTimeout(() => {
+      setTimeout(async () => {
+        if (turno !== this.turno) return;
         try {
-          const res = global.BivecStudioML.runFullMLPipeline(this.dataset, {
+          const res = await global.BivecStudioML.runFullMLPipelineAsync(this.dataset, {
             targetCol: this.targetCol,
             predictorCols: this.predictorCols,
             mode: this.targetCol === "__unsupervised__" ? "unsupervised" : "supervised",
@@ -1021,7 +1023,8 @@
             nnLr: this.nnLr,
             nnEpochs: this.nnEpochs,
             seed: 42
-          });
+          }, () => turno === this.turno);
+          if (!res || turno !== this.turno) return;
           if (res.error) {
             this.showError(res.error);
           } else {
@@ -1031,11 +1034,13 @@
             this.renderActiveTab();
           }
         } catch (err) {
-          this.showError(this.tr("Error de entrenamiento: ", "Training error: ", "Erro de treinamento: ", "Erreur d'entraînement : ", "Trainingsfehler: ") + (err && err.message ? err.message : String(err)));
+          if (turno === this.turno) this.showError(this.tr("Error de entrenamiento: ", "Training error: ", "Erro de treinamento: ", "Erreur d'entraînement : ", "Trainingsfehler: ") + (err && err.message ? err.message : String(err)));
         } finally {
-          this.isBusy = false;
-          btn.disabled = false;
-          btn.textContent = this.t.trainBtn;
+          if (turno === this.turno) {
+            this.isBusy = false;
+            btn.disabled = false;
+            btn.textContent = this.t.trainBtn;
+          }
         }
       }, 28);
     }

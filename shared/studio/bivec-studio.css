@@ -695,3 +695,6 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
 @media (max-width: 680px) { .bvc-st-top:has(.bvc-st-idioma) { flex-wrap: nowrap !important; } .bvc-st-top .bvc-st-trust { flex: 1 1 0 !important; } }
 /* el idioma se cambia en un solo sitio */
 html:not([lang^="es"]) .bvc-nav > a.bvc-nav-link[href="/"] { display: none; }
+
+/* Reserva el alto antes de que cargue Studio: lo de abajo no salta. */
+#bivecStudioRoot { min-height: 100vh; }
