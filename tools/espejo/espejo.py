@@ -112,7 +112,9 @@ def previo(es, s):
         s = re.sub(r'\s*<section class="bvc-calc-bridge"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<div style="border-top:1px solid var\(--line\);padding-top:0.8rem[\s\S]*?</div>', '', s); s = re.sub(r'\s*<span>¿Eres jurado[\s\S]*?</span>', '', s)
     return s
 RUT0 = json.load(open(os.path.join(AQUI, 'rutas.json'), encoding='utf8'))
-ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/phq-9/': '/phq-gad/', '/gad-7/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
+ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/phq-9/': '/phq-gad/', '/gad-7/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/', '/planes/': '/instituciones/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
+for _l, _u in (('en', '/en/account/'), ('pt', '/pt/conta/'), ('fr', '/fr/compte/')): ALIAS[_l]['/app/'] = _u
+for _l, _u in (('en', '/en/datasets/'), ('pt', '/pt/dados-abertos/'), ('fr', '/fr/donnees-ouvertes/')): ALIAS[_l]['/en/datasets/'] = _u
 def textos(ruta):
     s = previo('/' + ruta, lee(ruta + 'index.html')); L = []; f = lambda t, c: (L.append((c, t)), t)[1]
     for v in cabeza(s).values(): v and f(v, 'cab')
@@ -160,6 +162,7 @@ class Lengua:
         return fija_fr(x) if s.l == 'fr' and c == 'txt' else x
 # ---------- direcciones ----------
 RUTAS = js('rutas.json')
+def refleja(r, l): return r.get(l) and (l in r['espejo'] if isinstance(r.get('espejo'), list) else r.get('espejo'))
 def ruta(u, l):
     m = re.match(r'(https://somosbivec\.com)?(/[^?#]*)([?#].*)?$', u)
     if not m: return u
@@ -188,7 +191,7 @@ def numeros(s, l):
 LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
 PRUEBA = {'en': 'Work Burnout (CBI-19)', 'pt': 'Burnout no Trabalho (CBI-19)', 'fr': 'Burnout au travail (CBI-19)'}
 def codigo_pagina(s, l):
-    s = s.replace('lang: "es"', f'lang: "{l}"').replace('renderPillHtml(rec, "es")', f'renderPillHtml(rec, "{l}")')
+    s = s.replace('data-locale="es"', f'data-locale="{l}"').replace('lang: "es"', f'lang: "{l}"').replace('renderPillHtml(rec, "es")', f'renderPillHtml(rec, "{l}")')
     s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l])
     s = s.replace('"indice-de-lawshe-cvr/" : "v-de-aiken/"', '"%s/" : "%s/"' % tuple(RUTAS[f'/herramientas/{x}/'][l].strip('/').split('/')[-1] for x in ('indice-de-lawshe-cvr', 'v-de-aiken')))
     if l == 'en': s = s.replace('[hdr.join(";")]', '[hdr.join(",")]').replace('concat(blanks).join(";")', 'concat(blanks).join(",")')  # Excel en inglés separa con coma
@@ -295,7 +298,7 @@ def solido(s, l):
     """Quien entra en un idioma se queda en él: quita de la página los enlaces internos que llevan a otro idioma."""
     i, j = s.index('<main') if '<main' in s else s.index('<body'), s.index('</main>') if '</main>' in s else s.index('<footer class="bvc-ftr"'); m = s[i:j]
     m = re.sub(r'\s*<details class="bvc-st-idioma">[\s\S]*?</details>', '', m); m = re.sub(r'\s*<div class="ca-langs"[\s\S]*?</div>', '', m)
-    otro = lambda u: not re.match(rf'(https://somosbivec\.com)?/({l}/|app/|shared/)', u) and re.match(r'(https://somosbivec\.com)?/(?!/)', u) and not re.search(r'\.[a-z0-9]{1,5}$', u.split('?')[0].split('#')[0], re.I) and not re.match('(https://somosbivec.com)?(' + RELATOS + ')\\?', u)
+    otro = lambda u: not re.match(rf'(https://somosbivec\.com)?/({l}/|shared/)', u) and re.match(r'(https://somosbivec\.com)?/(?!/)', u) and not re.search(r'\.[a-z0-9]{1,5}$', u.split('?')[0].split('#')[0], re.I) and not re.match('(https://somosbivec.com)?(' + RELATOS + ')\\?', u)
     def f(x):
         a, t = x.group(2), x.group(3); u = re.search(r'href="([^"]*)"', a)
         if not u or not otro(u.group(1)): return x.group(0)
@@ -374,11 +377,11 @@ def todo(rutas=None):
         L = Lengua(l)
         for c in COMPARTIDOS: n += escribe(f'shared/i18n/{l}/{c}.js', compartido(c, l, L))
         for es, r in RUTAS.items():
-            if r.get('espejo') and r.get(l) and (not rutas or es in rutas):
+            if refleja(r, l) and (not rutas or es in rutas):
                 L.falta = {}; n += escribe(r[l][1:] + 'index.html', arma(es, l, L))
                 if L.falta: faltan[f'{l} {es}'] = L.falta
     for es, r in RUTAS.items():
-        for l, u in [('es', es)] + [(l, r[l]) for l in LANGS if r.get(l) and not r.get('espejo')]:
+        for l, u in [('es', es)] + [(l, r[l]) for l in LANGS if r.get(l) and not refleja(r, l)]:
             s = lee(u[1:] + 'index.html'); s = con_imagen(pon_alternos(s, es), u, l); n += escribe(u[1:] + 'index.html', s if l == 'es' else solido(s, l))
     return n + mapa(), faltan
 if __name__ == '__main__':

@@ -95,7 +95,7 @@
       toastSignedIn: "Signed in · You stayed on this page",
       toastSignedInAs: "Signed in as {name}",
       toastSignedOut: "Signed out",
-      openPanel: "Open my dashboard & studies",
+      openPanel: "Open my account",
       goPanelShort: "Dashboard",
       signOut: "Sign out",
       signingOut: "Signing out...",
@@ -137,7 +137,7 @@
       toastSignedIn: "Sessão iniciada · Você continuou nesta página",
       toastSignedInAs: "Sessão iniciada como {name}",
       toastSignedOut: "Sessão encerrada",
-      openPanel: "Abrir meu painel e estudos",
+      openPanel: "Abrir minha conta",
       goPanelShort: "Meu painel",
       signOut: "Sair",
       signingOut: "Saindo...",
@@ -545,7 +545,7 @@
       });
       document.body.appendChild(el);
     }
-    el.innerHTML = '<span class="bva-tmsg"><i class="bva-tdot" aria-hidden="true"></i>' + esc(msg) + '</span>' + (withPanelLink ? '<a href="/app/" rel="nofollow">' + esc(T().goPanelShort) + " &#8594;</a>" : "");
+    el.innerHTML = '<span class="bva-tmsg"><i class="bva-tdot" aria-hidden="true"></i>' + esc(msg) + '</span>' + (withPanelLink ? '<a href="' + (({ en: "/en/account/", pt: "/pt/conta/", fr: "/fr/compte/" })[getLang()] || "/app/") + '" rel="nofollow">' + esc(T().goPanelShort) + " &#8594;</a>" : "");
     el.classList.add("show");
     clearTimeout(_toastTimer);
     _toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3600);
@@ -631,7 +631,7 @@
           (meData ? '<span class="bva-plan">' + esc(isPro ? t.planPro : t.planFree) + '</span>' : '') +
         '</div>' +
       '</div>' +
-      '<a class="bva-btn" href="/app/" rel="nofollow">' + esc(t.openPanel) + ' &#8594;</a>' +
+      '<a class="bva-btn" href="' + (({ en: "/en/account/", pt: "/pt/conta/", fr: "/fr/compte/" })[getLang()] || "/app/") + '" rel="nofollow">' + esc(t.openPanel) + ' &#8594;</a>' +
       '<button type="button" class="bva-btn bva-btn-danger" id="bvaLogoutBtn">' + esc(t.signOut) + '</button>';
 
     var cl = _card.querySelector("[data-bva-close]");
@@ -682,7 +682,7 @@
         '<div class="bva-f">' +
           '<div class="bva-f-row">' +
             '<label for="bvaPass">' + esc(isReg ? t.passLblReg : t.passLbl) + '</label>' +
-            (!isReg ? '<a href="/app/#forgot" rel="nofollow">' + esc(t.forgot) + '</a>' : "") +
+            (!isReg ? '<a href="' + (({ en: "/en/account/", pt: "/pt/conta/", fr: "/fr/compte/" })[getLang()] || "/app/") + '#forgot" rel="nofollow">' + esc(t.forgot) + '</a>' : "") +
           '</div>' +
           '<div class="bva-inp-wrap">' +
             '<input id="bvaPass" class="bva-inp" style="padding-right:46px" type="password" autocomplete="' + (isReg ? "new-password" : "current-password") + '" placeholder="••••••••">' +
@@ -853,6 +853,7 @@
     tryOneTap: tryOneTap,
     disableAutoSelect: disableAutoSelect,
     logout: logout,
+    me: function () { return _fetchMe(); },
     showToast: showToast,
     GOOGLE_CLIENT_ID: GOOGLE_CLIENT_ID
   };

@@ -56,6 +56,24 @@ const LIKERT_LEXICONS = [
       ['concordo totalmente', 7], ['concordo completamente', 7], ['concordo fortemente', 7], ['concordo plenamente', 7]
     ])
   },
+  // --- FRANCÉS ---
+  {
+    name: 'agreement_7_fr',
+    k: 7,
+    requireDistinguishing: true,
+    map: new Map([
+      ["pas du tout d'accord", 1], ["tout à fait en désaccord", 1], ["totalement en désaccord", 1], ["fortement en désaccord", 1], ["pas d'accord", 2], ["en désaccord", 2], ["plutôt pas d'accord", 3], ["plutôt en désaccord", 3], ["un peu en désaccord", 3], ["légèrement en désaccord", 3], ["ni d'accord ni pas d'accord", 4], ["ni d'accord, ni pas d'accord", 4], ["ni en accord ni en désaccord", 4], ["ni d'accord ni en désaccord", 4], ["neutre", 4], ["sans opinion", 4], ["plutôt d'accord", 5], ["plutôt en accord", 5], ["un peu en accord", 5], ["un peu d'accord", 5], ["légèrement en accord", 5], ["d'accord", 6], ["en accord", 6], ["tout à fait d'accord", 7], ["tout à fait en accord", 7], ["totalement d'accord", 7], ["fortement d'accord", 7], ["fortement en accord", 7]
+    ])
+  },
+  {
+    name: 'agreement_6_fr',
+    k: 6,
+    requireDistinguishing: true,
+    noMidpoint: true,
+    map: new Map([
+      ["pas du tout d'accord", 1], ["tout à fait en désaccord", 1], ["totalement en désaccord", 1], ["fortement en désaccord", 1], ["pas d'accord", 2], ["en désaccord", 2], ["plutôt pas d'accord", 3], ["plutôt en désaccord", 3], ["un peu en désaccord", 3], ["légèrement en désaccord", 3], ["plutôt d'accord", 4], ["plutôt en accord", 4], ["un peu en accord", 4], ["un peu d'accord", 4], ["légèrement en accord", 4], ["d'accord", 5], ["en accord", 5], ["tout à fait d'accord", 6], ["tout à fait en accord", 6], ["totalement d'accord", 6], ["fortement d'accord", 6], ["fortement en accord", 6]
+    ])
+  },
   // --- 7-POINT TIPI (Gosling et al. Ten-Item Personality Inventory / Westwood 2025) ---
   {
     name: 'tipi_7_en',
@@ -116,6 +134,14 @@ const LIKERT_LEXICONS = [
   },
   // --- 4-POINT EVEN AGREEMENT (forced choice — checked before 5-pt when NO neutral label exists!) ---
   {
+    name: 'agreement_4_fr',
+    k: 4,
+    noMidpoint: true,
+    map: new Map([
+      ["pas du tout d'accord", 1], ["tout à fait en désaccord", 1], ["totalement en désaccord", 1], ["fortement en désaccord", 1], ["pas d'accord", 2], ["en désaccord", 2], ["plutôt pas d'accord", 2], ["plutôt en désaccord", 2], ["un peu en désaccord", 2], ["légèrement en désaccord", 2], ["plutôt d'accord", 3], ["plutôt en accord", 3], ["un peu en accord", 3], ["un peu d'accord", 3], ["légèrement en accord", 3], ["d'accord", 3], ["en accord", 3], ["tout à fait d'accord", 4], ["tout à fait en accord", 4], ["totalement d'accord", 4], ["fortement d'accord", 4], ["fortement en accord", 4]
+    ])
+  },
+  {
     name: 'agreement_4_multilang',
     k: 4,
     noMidpoint: true,
@@ -133,6 +159,13 @@ const LIKERT_LEXICONS = [
     ])
   },
   // --- 5-POINT AGREEMENT (ES / EN / PT / ID / DE) ---
+  {
+    name: 'agreement_5_fr',
+    k: 5,
+    map: new Map([
+      ["pas du tout d'accord", 1], ["tout à fait en désaccord", 1], ["totalement en désaccord", 1], ["fortement en désaccord", 1], ["pas d'accord", 2], ["en désaccord", 2], ["plutôt pas d'accord", 2], ["plutôt en désaccord", 2], ["un peu en désaccord", 2], ["légèrement en désaccord", 2], ["ni d'accord ni pas d'accord", 3], ["ni d'accord, ni pas d'accord", 3], ["ni en accord ni en désaccord", 3], ["ni d'accord ni en désaccord", 3], ["neutre", 3], ["sans opinion", 3], ["plutôt d'accord", 4], ["plutôt en accord", 4], ["un peu en accord", 4], ["un peu d'accord", 4], ["légèrement en accord", 4], ["d'accord", 4], ["en accord", 4], ["tout à fait d'accord", 5], ["tout à fait en accord", 5], ["totalement d'accord", 5], ["fortement d'accord", 5], ["fortement en accord", 5]
+    ])
+  },
   {
     name: 'agreement_5_es',
     k: 5,
@@ -252,6 +285,7 @@ const LIKERT_LEXICONS = [
     name: 'frequency_5_multilang',
     k: 5,
     map: new Map([
+      ['jamais', 1], ['presque jamais', 2], ['rarement', 2], ['parfois', 3], ['quelquefois', 3], ['de temps en temps', 3], ['souvent', 4], ['presque toujours', 4], ['fréquemment', 4], ['toujours', 5], ['très souvent', 5],
       ['nunca', 1], ['never', 1], ['tidak pernah', 1], ['nie', 1], ['niemals', 1],
       ['casi nunca', 2], ['rara vez', 2], ['raramente', 2], ['rarely', 2], ['seldom', 2], ['almost never', 2], ['quase nunca', 2], ['jarang', 2], ['selten', 2], ['fast nie', 2],
       ['a veces', 3], ['algunas veces', 3], ['sometimes', 3], ['occasionally', 3], ['às vezes', 3], ['as vezes', 3], ['algumas vezes', 3], ['kadang-kadang', 3], ['kadang kadang', 3], ['terkadang', 3], ['manchmal', 3], ['gelegentlich', 3],
@@ -263,6 +297,7 @@ const LIKERT_LEXICONS = [
     name: 'satisfaction_5_multilang',
     k: 5,
     map: new Map([
+      ['très insatisfait', 1], ['pas du tout satisfait', 1], ['insatisfait', 2], ['plutôt insatisfait', 2], ['peu satisfait', 2], ['ni satisfait ni insatisfait', 3], ['neutre', 3], ['satisfait', 4], ['plutôt satisfait', 4], ['très satisfait', 5], ['tout à fait satisfait', 5],
       ['muy insatisfecho', 1], ['very dissatisfied', 1], ['extremely dissatisfied', 1], ['muito insatisfeito', 1], ['sangat tidak puas', 1], ['sehr unzufrieden', 1],
       ['insatisfecho', 2], ['dissatisfied', 2], ['insatisfeito', 2], ['tidak puas', 2], ['kurang puas', 2], ['unzufrieden', 2], ['eher unzufrieden', 2],
       ['ni satisfecho ni insatisfecho', 3], ['neither satisfied nor dissatisfied', 3], ['nem satisfeito nem insatisfeito', 3], ['neutral', 3], ['neutro', 3], ['netral', 3], ['teils/teils', 3], ['cukup puas', 3],
@@ -274,6 +309,7 @@ const LIKERT_LEXICONS = [
     name: 'quality_5_multilang',
     k: 5,
     map: new Map([
+      ['très mauvais', 1], ['mauvais', 2], ['moyen', 3], ['passable', 3], ['bon', 4], ['très bon', 5],
       ['pésimo', 1], ['muy malo', 1], ['very poor', 1], ['terrible', 1], ['péssimo', 1], ['muito ruim', 1], ['sehr schlecht', 1], ['sangat buruk', 1],
       ['malo', 2], ['poor', 2], ['bad', 2], ['ruim', 2], ['schlecht', 2], ['buruk', 2],
       ['regular', 3], ['aceptable', 3], ['fair', 3], ['average', 3], ['razoável', 3], ['médio', 3], ['mittelmäßig', 3], ['cukup', 3],
@@ -285,6 +321,7 @@ const LIKERT_LEXICONS = [
     name: 'probability_5_multilang',
     k: 5,
     map: new Map([
+      ['très improbable', 1], ['pas du tout probable', 1], ['peu probable', 2], ['neutre', 3], ['ni probable ni improbable', 3], ['plutôt probable', 4], ['très probable', 5],
       ['nada probable', 1], ['muy improbable', 1], ['very unlikely', 1], ['extremely unlikely', 1], ['nada provável', 1], ['muito improvável', 1], ['sehr unwahrscheinlich', 1], ['sangat tidak mungkin', 1],
       ['poco probable', 2], ['improbable', 2], ['unlikely', 2], ['somewhat unlikely', 2], ['pouco provável', 2], ['improvável', 2], ['unwahrscheinlich', 2], ['eher unwahrscheinlich', 2], ['tidak mungkin', 2],
       ['neutral', 3], ['neutro', 3], ['indeciso', 3], ['neither likely nor unlikely', 3], ['nem provável nem improvável', 3], ['teils/teils', 3], ['netral', 3], ['mungkin', 3],
@@ -296,6 +333,7 @@ const LIKERT_LEXICONS = [
     name: 'importance_5_multilang',
     k: 5,
     map: new Map([
+      ['pas du tout important', 1], ['peu important', 2], ['moyennement important', 3], ['assez important', 3], ['neutre', 3], ['très important', 5], ['extrêmement important', 5],
       ['nada importante', 1], ['sin importancia', 1], ['not at all important', 1], ['unimportant', 1], ['gar nicht wichtig', 1], ['überhaupt nicht wichtig', 1], ['sangat tidak penting', 1],
       ['poco importante', 2], ['slightly important', 2], ['somewhat unimportant', 2], ['pouco importante', 2], ['weniger wichtig', 2], ['kurang penting', 2],
       ['moderadamente importante', 3], ['algo importante', 3], ['moderately important', 3], ['neutral', 3], ['neutro', 3], ['razoavelmente importante', 3], ['teils/teils', 3], ['cukup penting', 3],
@@ -307,6 +345,7 @@ const LIKERT_LEXICONS = [
     name: 'intensity_5_multilang',
     k: 5,
     map: new Map([
+      ['pas du tout', 1], ['un peu', 2], ['modérément', 3], ['moyennement', 3], ['beaucoup', 4], ['énormément', 5], ['extrêmement', 5],
       ['nada', 1], ['para nada', 1], ['en absoluto', 1], ['not at all', 1], ['gar nicht', 1], ['überhaupt nicht', 1], ['tidak sama sekali', 1],
       ['un poco', 2], ['poco', 2], ['a little', 2], ['slightly', 2], ['um pouco', 2], ['pouco', 2], ['ein wenig', 2], ['kaum', 2], ['sedikit', 2],
       ['moderadamente', 3], ['algo', 3], ['moderately', 3], ['somewhat', 3], ['razoavelmente', 3], ['mittelmäßig', 3], ['teilweise', 3], ['cukup', 3],
@@ -319,6 +358,7 @@ const LIKERT_LEXICONS = [
     k: 4,
     minVal: 0,
     map: new Map([
+      ['jamais', 0], ['pas du tout', 0], ['plusieurs jours', 1], ['plus de la moitié du temps', 2], ['plus de la moitié des jours', 2], ['presque tous les jours', 3],
       ['nunca', 0], ['para nada', 0], ['not at all', 0], ['nenhuma vez', 0], ['tidak pernah', 0], ['überhaupt nicht', 0],
       ['varios días', 1], ['varios dias', 1], ['several days', 1], ['vários dias', 1], ['beberapa hari', 1], ['an einzelnen tagen', 1],
       ['más de la mitad de los días', 2], ['mas de la mitad de los dias', 2], ['more than half the days', 2], ['mais da metade dos dias', 2], ['lebih dari setengah hari', 2], ['an mehr als der hälfte der tage', 2],
@@ -335,16 +375,17 @@ const LIKERT_LEXICONS = [
 
 const INVISIBLE_CHARS_RE = /[\u200B-\u200F\u202A-\u202E\uFEFF]/g;
 const LEADING_DECOR_RE = /^[\s•▪▸►–—\-*✅☑️✔️🟢🟡🟠🔴🔵⚪⚫😀-🙏🚀-🛿]+(?=\s*[\p{L}\p{N}])/u;
-const NEGATION_WORD_RE = /\b(?:no|not|nor|neither|ni|nem|nicht|nie|niemals|kein|keine|nunca|never|nada|tidak|kurang|bukan|sin|sem|ohne|nao|falso|false|lehne|kaum|gar)\b/g;
+const NEGATION_WORD_RE = /\b(?:no|not|nor|neither|ni|nem|nicht|nie|niemals|kein|keine|nunca|never|nada|pas|jamais|aucun|tidak|kurang|bukan|sin|sem|ohne|nao|falso|false|lehne|kaum|gar)\b/g;
 const PRIVATIVE_STEM_RE = /\b(desac|disag|dissat|insat|unzuf|unchar|unlik|unimp|improv|desfav|infrec|unwar|discordo|desacord|untrue)\w*/g;
 const PRIVATIVE_PREFIX_RE = /\b(des|dis|in|im|un)([a-z]{4,})\b/g;
 const UNIT_STOPWORDS_RE = /^(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|a[ñn]os?|anos?|d[ií]as?|horas?|meses?|semanas?|minutos?|segundos?|personas?|people|pesos?|d[oó]lares?|euros?|reais?|usd|eur|mxn|brl|km|kg|cm|mm|pct|percent|times?|veces|vezes|items?|[ií]tems?)$/i;
-const SUMMARY_ROW_RE = /^(?:total(?:es)?|suma|sum|promedio|average|avg|media|m[eé]dia|mean|desviaci[oó]n(?:\s+est[aá]ndar)?|desvio(?:\s+padr[aã]o)?|sd|std(?:\s*dev)?|min|m[ií]n|max|m[aá]x|conteo|count|n\s*total|subtotal)$/i;
+const SUMMARY_ROW_RE = /^(?:total(?:es)?|suma|sum|promedio|average|avg|media|m[eé]dia|mean|moyenne|somme|[eé]cart[\s-]type|desviaci[oó]n(?:\s+est[aá]ndar)?|desvio(?:\s+padr[aã]o)?|sd|std(?:\s*dev)?|min|m[ií]n|max|m[aá]x|conteo|count|n\s*total|subtotal)$/i;
 
 export function normLabel(s) {
   return String(s || '')
     .replace(INVISIBLE_CHARS_RE, '')
-    .replace(/\u00A0/g, ' ')
+    .replace(/[\u00A0\u202F]/g, ' ')
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
     .normalize('NFKC')
     .replace(LEADING_DECOR_RE, '')
     .toLowerCase()
@@ -1129,7 +1170,7 @@ export async function parseSurveyFile(input, options = {}) {
   const hasCompTime = headerLower.some(h => h === 'completion time' || h === 'hora de finalización' || h === 'hora de finalizacion' || h === 'hora de conclusão' || h === 'waktu selesai' || h === 'fertigstellungszeit');
   const hasKoboSub = headerLower.includes('_submission_time');
   const hasKoboStart = headerLower.includes('start') && headerLower.includes('end');
-  const hasGFormsTs = headerLower[0] === 'timestamp' || headerLower[0] === 'marca temporal' || headerLower[0] === 'marca de tiempo' || headerLower[0] === 'carimbo de data/hora' || headerLower[0] === 'cap waktu' || headerLower[0] === 'zeitstempel';
+  const hasGFormsTs = headerLower[0] === 'timestamp' || headerLower[0] === 'marca temporal' || headerLower[0] === 'marca de tiempo' || headerLower[0] === 'carimbo de data/hora' || headerLower[0] === 'horodateur' || headerLower[0] === 'cap waktu' || headerLower[0] === 'zeitstempel';
   const hasRedcapDummies = headers.some(h => /^[a-z0-9_]+___\d+$/i.test(h));
   const hasUnipark = headerLower.includes('lfdn') && (headerLower.includes('dispcode') || headerLower.includes('tester'));
   const hasLimeSurvey = headerLower.includes('interviewtime') || headerLower.includes('submitdate') || headerLower.includes('startlanguage');
@@ -1244,7 +1285,7 @@ export async function parseSurveyFile(input, options = {}) {
       hl === 'respondent_id' || hl === 'respondent id' || hl === 'collector id' || hl === 'responseid' || hl === 'record_id' ||
       hl === 'status' || hl === 'finished' || hl === 'progress' || hl === 'ipaddress' || hl === 'ip address' || hl === 'ipaddr' ||
       hl === 'startdate' || hl === 'enddate' || hl === 'start date' || hl === 'end date' || hl === 'recordeddate' || hl === 'datestamp' || hl === 'submitdate' ||
-      hl === 'timestamp' || hl === 'marca temporal' || hl === 'marca de tiempo' || hl === 'carimbo de data/hora' || hl === 'cap waktu' || hl === 'zeitstempel' ||
+      hl === 'timestamp' || hl === 'marca temporal' || hl === 'marca de tiempo' || hl === 'carimbo de data/hora' || hl === 'horodateur' || hl === 'cap waktu' || hl === 'zeitstempel' ||
       hl === 'start time' || hl === 'completion time' || hl === 'hora de inicio' || hl === 'hora de finalización' || hl === 'hora de finalizacion' ||
       hl === 'hora de início' || hl === 'hora de conclusão' || hl === 'waktu mulai' || hl === 'waktu selesai' || hl === 'startzeit' || hl === 'fertigstellungszeit' ||
       hl === 'start' || hl === 'end' || hl === '_submission_time' || hl === '_uuid' || hl === '_id' ||

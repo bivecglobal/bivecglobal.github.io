@@ -68,7 +68,7 @@ check("3. Cmd+K routes crisis, account, tests catalog, converter & EN queries ac
     [es, "segunda mirada", "/segunda-mirada/"],
     [es, "terminos", "/terminos/"],
     [es, "doi", "/permanencia/"],
-    [en, "sign in", "/app/"],
+    [en, "sign in", "/en/account/"],
     [en, "datasets", "/en/datasets/"],
   ];
   for (const [cat, q, want] of mustTop) {

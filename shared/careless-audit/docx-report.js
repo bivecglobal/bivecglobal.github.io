@@ -179,7 +179,7 @@ function buildCarelessAuditCapsule({ locale, tier, tableTitle, tableHeaders, tab
     t: 'limpiar-encuestas-excel',
     tt: String(tableTitle || 'CarelessAudit C/IER (' + String(tier || 'moderate') + ')').slice(0, 120),
     d: new Date().toISOString().slice(0, 10),
-    l: locale === 'en' ? 'en' : (locale === 'pt' ? 'pt' : 'es'),
+    l: locale === 'en' ? 'en' : (locale === 'pt' ? 'pt' : locale === 'fr' ? 'fr' : 'es'),
     h: headers,
     r: rows,
     nr: allRows.length,
@@ -199,23 +199,24 @@ function buildCarelessAuditCapsule({ locale, tier, tableTitle, tableHeaders, tab
 export function buildApa7SensitivityDocx({ locale = 'es', tier = 'moderate', tableTitle, tableHeaders, tableRows, methodsText, noteText, sha256 }) {
   const isPt = locale === 'pt';
   const isEn = locale === 'en';
-  const tblLabel = isEn ? 'Table 1' : (isPt ? 'Tabela 1' : 'Tabla 1');
+  const isFr = locale === 'fr';
+  const tblLabel = isEn ? 'Table 1' : (isPt ? 'Tabela 1' : isFr ? 'Tableau 1' : 'Tabla 1');
   const secTitle = isEn
     ? 'Survey Data-Quality Screening (C/IER) and Sensitivity Annex (APA 7)'
-    : (isPt ? 'Anexo de Auditoria C/IER e Análise de Sensibilidade (ABNT / APA 7)' : 'Anexo de Auditoría C/IER y Análisis de Sensibilidad Muestral (APA 7)');
-  const methHeading = isEn ? 'Suggested Methods Paragraph' : (isPt ? 'Redação sugerida para a Metodologia' : 'Párrafo sugerido para Metodología');
+    : (isPt ? 'Anexo de Auditoria C/IER e Análise de Sensibilidade (ABNT / APA 7)' : isFr ? 'Annexe : contrôle des réponses inattentives et analyse de sensibilité (APA 7)' : 'Anexo de Auditoría C/IER y Análisis de Sensibilidad Muestral (APA 7)');
+  const methHeading = isEn ? 'Suggested Methods Paragraph' : (isPt ? 'Redação sugerida para a Metodologia' : isFr ? 'Paragraphe proposé pour la méthode' : 'Párrafo sugerido para Metodología');
   const aiHeading = isEn
     ? 'Deterministic Computation Statement (0% Generative AI)'
-    : (isPt ? 'Declaração de Cálculo Determinístico (0% IA Generativa)' : 'Declaración de Cálculo Determinista (0 % IA Generativa)');
+    : (isPt ? 'Declaração de Cálculo Determinístico (0% IA Generativa)' : isFr ? 'Déclaration de calcul déterministe (sans IA générative)' : 'Declaración de Cálculo Determinista (0 % IA Generativa)');
   const aiBody = isEn
     ? 'All careless/insufficient-effort response indices (LongString, IRV, Mahalanobis D² and reliability sensitivity) were computed deterministically and locally in the browser (0 bytes uploaded, 0% generative AI, MIT open-source engine).'
     : (isPt
       ? 'Todos os índices de respostas descuidadas C/IER (LongString, IRV, Mahalanobis D² e sensibilidade de fidedignidade) foram calculados de forma determinística e local no navegador (0 bytes enviados, 0% IA generativa, motor MIT).'
-      : 'Todos los índices de respuestas descuidadas C/IER (LongString, IRV, Mahalanobis D² y sensibilidad de fiabilidad) fueron calculados de forma determinista y local en el navegador (0 bytes subidos, 0 % IA generativa, motor MIT reproducible).');
+      : isFr ? 'Tous les indices de réponses inattentives (LongString, IRV, Mahalanobis D² et sensibilité de la fidélité) ont été calculés de façon déterministe et locale dans le navigateur (0 octet envoyé, sans IA générative, moteur libre MIT).' : 'Todos los índices de respuestas descuidadas C/IER (LongString, IRV, Mahalanobis D² y sensibilidad de fiabilidad) fueron calculados de forma determinista y local en el navegador (0 bytes subidos, 0 % IA generativa, motor MIT reproducible).');
   const capsule = buildCarelessAuditCapsule({ locale, tier, tableTitle, tableHeaders, tableRows, methodsText });
   const verifyLine = isEn
     ? `Independent 1-click verification (table + R replication script): ${capsule.url}`
-    : (isPt ? `Verificação independente em 1 clique (tabela + script R): ${capsule.url}` : `Verificación independiente en 1 clic (tabla + script R): ${capsule.url}`);
+    : (isPt ? `Verificação independente em 1 clique (tabela + script R): ${capsule.url}` : isFr ? `Vérification indépendante en 1 clic (tableau + script R) : ${capsule.url}` : `Verificación independiente en 1 clic (tabla + script R): ${capsule.url}`);
   const provLine = `BIVEC Open Lab · CarelessAudit v1.0.0 (MIT · 0-PII Local · 0 % IA) · SHA-256 archivo: ${sha256 || 'local'} · Cápsula: ${capsule.shortSha}`;
 
   const bodyXml = [

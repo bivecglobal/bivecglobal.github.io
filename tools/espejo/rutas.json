@@ -153,7 +153,11 @@
  },
  "/herramientas/limpiar-encuestas-excel/": {
   "en": "/en/survey-data-cleaner/",
-  "pt": "/pt/limpeza-dados-questionario/"
+  "pt": "/pt/limpeza-dados-questionario/",
+  "fr": "/fr/nettoyer-enquete-excel/",
+  "espejo": [
+   "fr"
+  ]
  },
  "/herramientas/machine-learning-redes-neuronales/": {
   "en": "/en/tools/machine-learning-neural-network-builder/",
@@ -255,6 +259,38 @@
   "en": "/en/tools/expert-content-validity-form-word/",
   "pt": "/pt/ferramentas/ficha-juizes-especialistas-word/",
   "fr": "/fr/outils/grille-validation-experts-word/",
+  "espejo": 1
+ },
+ "/instituciones/": {
+  "en": "/en/plans/",
+  "pt": "/pt/planos/",
+  "fr": "/fr/tarifs/"
+ },
+ "/privacidad/": {
+  "en": "/en/privacy/",
+  "pt": "/pt/privacidade/",
+  "fr": "/fr/confidentialite/"
+ },
+ "/terminos/": {
+  "en": "/en/terms/",
+  "pt": "/pt/termos/",
+  "fr": "/fr/conditions/"
+ },
+ "/nosotros/": {
+  "en": "/en/about/",
+  "pt": "/pt/sobre/",
+  "fr": "/fr/a-propos/"
+ },
+ "/accesibilidad/": {
+  "en": "/en/accessibility/",
+  "pt": "/pt/acessibilidade/",
+  "fr": "/fr/accessibilite/",
+  "espejo": 1
+ },
+ "/developers/": {
+  "en": "/en/api/",
+  "pt": "/pt/api/",
+  "fr": "/fr/api/",
   "espejo": 1
  }
 }

@@ -18,6 +18,11 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/api/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/developers/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/</loc>
@@ -88,6 +93,11 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
@@ -138,18 +148,33 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/sobre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/nosotros/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/privacidad/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/privacidad/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/terminos/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/terminos/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/pdf/</loc>
@@ -338,12 +363,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/en/datasets/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/</loc>
@@ -865,32 +884,44 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/limpiar-encuestas-excel/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/nettoyer-enquete-excel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/survey-data-cleaner/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/example-survey-data-cleaning.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/nettoyer-enquete-excel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/limpeza-dados-questionario/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-limpeza-questionario-likert.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/nettoyer-enquete-excel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
   </url>
   <url>
@@ -1286,6 +1317,11 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/acessibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/accessibilite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/accesibilidad/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/estandar/</loc>
@@ -2908,5 +2944,244 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-gad-7-test/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-phq-9-gad-7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-gad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/nettoyer-enquete-excel/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/exemple-nettoyage-enquete-likert.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/limpeza-dados-questionario/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/nettoyer-enquete-excel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/planos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/plans/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/tarifs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/privacidade/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/privacy/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/confidentialite/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/termos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/terms/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/conditions/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/sobre/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/sobre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/nosotros/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/about/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/sobre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/nosotros/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/a-propos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/sobre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/nosotros/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/acessibilidade/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/acessibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/accessibilite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/accesibilidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/accessibility/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/acessibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/accessibilite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/accesibilidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/accessibilite/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/acessibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/accessibilite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/accesibilidad/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/api/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/api/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/developers/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/api/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/api/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/developers/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/api/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/api/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/developers/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/datasets/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/dados-abertos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/donnees-ouvertes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
   </url>
 </urlset>

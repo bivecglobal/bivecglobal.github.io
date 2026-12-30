@@ -4,15 +4,15 @@
  */
 
 import { sha256File } from './core/sha256.js?v=5';
-import { parseSurveyFile, applyDatasetOverrides } from './core/csv-parser.js?v=5';
-import { runCarelessAudit, generateBuiltInDemo } from './core/audit-engine.js?v=5';
+import { parseSurveyFile, applyDatasetOverrides } from './core/csv-parser.js?v=6';
+import { runCarelessAudit, generateBuiltInDemo } from './core/audit-engine.js?v=6';
 import {
   exportAuditedXlsx,
   exportAuditedCsv,
   generateReproducibleRScript,
   generateAuditManifest,
   generateApa7AndPreregistration
-} from './core/exporters.js?v=20261227v296';
+} from './core/exporters.js?v=20261227v299';
 
 let currentRawInput = null;
 let currentFileName = 'dataset.csv';

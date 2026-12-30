@@ -1789,6 +1789,28 @@
      "Non, ce n'est pas leur but. Ils n'ont pas été conçus ni vérifiés pour le recrutement, et il est facile de deviner la réponse qui paraît la meilleure. Ils servent à mieux se connaître, à enseigner, à faire de la recherche ou à préparer un échange avec un professionnel.",
      []
     ]
+   ],
+   "/herramientas/limpiar-encuestas-excel/": [
+    [
+     "Quelles échelles françaises l'outil reconnaît-il ?",
+     "Les plus courantes : de « Pas du tout d'accord » à « Tout à fait d'accord », de « Fortement en désaccord » à « Fortement en accord » (fréquente au Québec), de « Jamais » à « Toujours », ainsi que la satisfaction, la qualité, l'importance et la probabilité. Si votre échelle est différente, l'outil vous demande de classer les options.",
+     []
+    ],
+    [
+     "Mon CSV utilise des points-virgules. Est-ce un problème ?",
+     "Non. L'Excel français enregistre souvent les CSV avec des points-virgules et des virgules décimales. L'outil accepte ce format, ainsi que les fichiers .xlsx et .tsv.",
+     []
+    ],
+    [
+     "Combien de réponses puis-je exclure dans un mémoire ?",
+     "Il n'y a pas de nombre fixe. Décidez du critère avant de regarder vos résultats, appliquez-le à tout le monde et indiquez combien de réponses vous avez retirées et pourquoi. Présentez aussi les résultats avec toutes les réponses si la conclusion change.",
+     [
+      [
+       "Ward et Meade (2023), Annual Review of Psychology",
+       "https://doi.org/10.1146/annurev-psych-040422-045007"
+      ]
+     ]
+    ]
    ]
   }
  }

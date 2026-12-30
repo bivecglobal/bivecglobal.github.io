@@ -894,5 +894,33 @@
   "h": 742,
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-v-de-aiken.webp",
   "w": 1200
+ },
+ "/herramientas/limpiar-encuestas-excel/": {
+  "alt": "Ejemplo de encuesta limpia: 300 respuestas, 257 válidas y 43 por revisar, con la fiabilidad antes y después",
+  "cap": "Resultado real de esta herramienta con su encuesta de ejemplo de 300 respuestas.",
+  "h": 662,
+  "src": "/herramientas/img/ejemplo-limpiar-encuesta-likert.webp",
+  "w": 1200
+ },
+ "/en/survey-data-cleaner/": {
+  "alt": "Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after",
+  "cap": "Actual output from this tool with its 300-response sample survey.",
+  "h": 662,
+  "src": "/en/tools/img/example-survey-data-cleaning.webp",
+  "w": 1200
+ },
+ "/pt/limpeza-dados-questionario/": {
+  "alt": "Exemplo de questionário limpo: 300 respostas, válidas e a revisar, com a confiabilidade antes e depois",
+  "cap": "Resultado real desta ferramenta com o questionário de exemplo de 300 respostas.",
+  "h": 662,
+  "src": "/pt/ferramentas/img/exemplo-limpeza-questionario-likert.webp",
+  "w": 1200
+ },
+ "/fr/nettoyer-enquete-excel/": {
+  "alt": "Exemple d’enquête nettoyée : 300 réponses, valides et à vérifier, avec la fidélité avant et après",
+  "cap": "Résultat réel de cet outil avec son enquête d’exemple de 300 réponses.",
+  "h": 662,
+  "src": "/fr/outils/img/exemple-nettoyage-enquete-likert.webp",
+  "w": 1200
  }
 }

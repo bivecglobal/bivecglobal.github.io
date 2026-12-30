@@ -128,8 +128,8 @@
   /* ---------- Studio: subir primero y elegir después ---------- */
   function guarda(f) { return new Promise(function (ok, mal) { var q = indexedDB.open("bivec-paso", 1); q.onupgradeneeded = function () { q.result.createObjectStore("a"); }; q.onerror = mal; q.onsuccess = function () { var t = q.result.transaction("a", "readwrite"), s = t.objectStore("a"), r; if (f) s.put({ f: f, t: Date.now() }, "x"); else { r = s.get("x"); s.delete("x"); } t.oncomplete = function () { ok(r && r.result); q.result.close(); }; t.onerror = mal; }; }); }
   function portal() {
-    if (P !== "/studio/") return; var h = $$("main h2")[0], c = $$("main .st-hub-card"); if (!h || !c.length) return;
-    bSube = crea("button", "btn bva-sube bva-suelto"); bSube.innerHTML = FLECHA + "Subir mis datos";
+    if (!/^(\/(en|pt|fr))?\/studio\/$/.test(P)) return; var h = $$("main h2")[0], c = $$("main .st-hub-card"); if (!h || !c.length) return;
+    bSube = crea("button", "btn bva-sube bva-suelto"); bSube.innerHTML = FLECHA + SUBE;
     bSube.onclick = function () { elige(function (f) { var v = hoja("¿Qué quieres hacer con tus datos?"); v.c.appendChild(crea("p", "", f.name)); c.forEach(function (a) { var b = crea("button", "bva-op"), t = $(".st-hub-body h2,.st-hub-body h3,.st-hub-body strong", a) || $(".st-hub-body", a) || a; b.textContent = t.textContent.replace(/\s+/g, " ").trim(); b.onclick = function () { b.disabled = true; guarda(f).then(function () { location.href = a.getAttribute("href") + "?archivo=1"; }, function () { location.href = a.getAttribute("href"); }); }; v.c.appendChild(b); }); }); };
     h.parentNode.insertBefore(bSube, h);
   }

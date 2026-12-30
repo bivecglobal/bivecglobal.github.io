@@ -147,12 +147,12 @@
     en: {
       report_pass: g => ({ badge: "One report · One-time payment", title: g ? "Download this group report with your branding" : "Download this report with your branding", price: `$${PRECIOS.informe} USD`, term: "one-time payment · this report only", cta: `Unlock this report ($${PRECIOS.informe} USD)`, bullets: ["Editable Word (.docx) and PDF, without BIVEC branding", "With your logo, your signature and the text you edited", "The PDF with BIVEC branding and the CSV stay free"] }),
       study_pass: () => ({ badge: "One-Time Pass · One-time payment", title: "One-Time Pass (one study)", price: "$29 USD", term: "one-time payment · no subscription", cta: "Activate One-Time Pass ($29 USD)", bullets: ["Editable Word (.docx) reports with your logo and no BIVEC branding", "600 DPI Publication Kit (TIFF, Word, R and Python scripts) in BIVEC Studio", "14-day refund guarantee"], switchLabel: "Working on several studies this year? See BIVEC Pro ($149 USD/year)", switchTo: "pro_annual" }),
-      pro_annual: () => ({ badge: "BIVEC Pro · Annual plan", title: "BIVEC Pro (all your studies and reports)", price: "$149 USD", term: "/ year · one annual payment", cta: "Activate BIVEC Pro ($149 USD/year)", bullets: ["Unlimited Word (.docx) and PDF reports with your logo", "Unlimited 600 DPI Publication Kits in BIVEC Studio", "Separate workspaces for each lab, clinic or project", "Cancel whenever you like · 14-day refund guarantee"], switchLabel: "Only one study? See the One-Time Pass ($29 USD)", switchTo: "study_pass" })
+      pro_annual: () => ({ badge: "BIVEC Pro · Annual plan", title: "BIVEC Pro (all your studies and reports)", price: "$149 USD", term: "/ year · one annual payment", cta: "Activate BIVEC Pro ($149 USD/year)", bullets: ["Unlimited Word (.docx) and PDF reports with your logo", "Unlimited 600 DPI Publication Kits in BIVEC Studio", "Cancel whenever you like · 14-day refund guarantee"], switchLabel: "Only one study? See the One-Time Pass ($29 USD)", switchTo: "study_pass" })
     },
     fr: {
       report_pass: g => ({ badge: "Un rapport · Paiement unique", title: g ? "Télécharger ce rapport de groupe à votre image" : "Télécharger ce rapport à votre image", price: `$${PRECIOS.informe} USD`, term: "paiement unique · ce rapport uniquement", cta: `Débloquer ce rapport ($${PRECIOS.informe} USD)`, bullets: ["Word (.docx) modifiable et PDF, sans la marque BIVEC", "Avec votre logo, votre signature et vos textes modifiés", "Le PDF avec la marque BIVEC et le CSV restent gratuits"] }),
       study_pass: () => ({ badge: "Pass Unique · Paiement unique", title: "Pass Unique (une étude)", price: "$29 USD", term: "paiement unique · sans abonnement", cta: "Activer le Pass Unique ($29 USD)", bullets: ["Rapports Word (.docx) modifiables avec votre logo, sans la marque BIVEC", "Pack Publication 600 DPI (TIFF, Word, scripts R et Python) dans BIVEC Studio", "Remboursement garanti pendant 14 jours"], switchLabel: "Plusieurs études dans l’année ? Voir BIVEC Pro ($149 USD/an)", switchTo: "pro_annual" }),
-      pro_annual: () => ({ badge: "BIVEC Pro · Formule annuelle", title: "BIVEC Pro (toutes vos études et tous vos rapports)", price: "$149 USD", term: "/ an · un paiement annuel", cta: "Activer BIVEC Pro ($149 USD/an)", bullets: ["Rapports Word (.docx) et PDF illimités avec votre logo", "Packs Publication 600 DPI illimités dans BIVEC Studio", "Un espace séparé pour chaque laboratoire, cabinet ou projet", "Résiliation à tout moment · remboursement garanti pendant 14 jours"], switchLabel: "Une seule étude ? Voir le Pass Unique ($29 USD)", switchTo: "study_pass" })
+      pro_annual: () => ({ badge: "BIVEC Pro · Formule annuelle", title: "BIVEC Pro (toutes vos études et tous vos rapports)", price: "$149 USD", term: "/ an · un paiement annuel", cta: "Activer BIVEC Pro ($149 USD/an)", bullets: ["Rapports Word (.docx) et PDF illimités avec votre logo", "Packs Publication 600 DPI illimités dans BIVEC Studio", "Résiliation à tout moment · remboursement garanti pendant 14 jours"], switchLabel: "Une seule étude ? Voir le Pass Unique ($29 USD)", switchTo: "study_pass" })
     }
   };
   const REQ_X = {
@@ -639,7 +639,6 @@
         bullets: [
           "Relatórios Word (.docx) e PDF ilimitados com seu logotipo e CRP (sem marca BIVEC)",
           "Todos os 5 testes PT-BR + Pacotes Editoriais 600 DPI (TIFF, Word, R/Python) no Studio",
-          "Espaços separados por clínica, projeto ou pesquisa (100% local · LGPD)",
           "Cancele quando quiser · recibo internacional e garantia de 14 dias"
         ],
         switchLabel: "Apenas 1 relatório ou estudo pontual? Ver Passe Único ($29 USD)",
@@ -1495,7 +1494,7 @@
     if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
     _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = "/shared/bivec-auth.js?v=20261229v362";
+      s.src = "/shared/bivec-auth.js?v=20261229v394";
       s.async = true;
       s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
       s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };

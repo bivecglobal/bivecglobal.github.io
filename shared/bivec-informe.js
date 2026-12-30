@@ -642,13 +642,13 @@
     var libreB = null, nomLogo = "";
     async function pintaLibre() {
       var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">Preparando tu PDF…</p>';
-      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v393"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
+      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
       catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.</p>'; }
     }
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v375"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v394"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaLado(); pintaHoja(); }
 
@@ -697,7 +697,7 @@
         var outUrl = dibujaCrop(true);
         if (outUrl) {
           if (pt) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v375"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261229v394"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
         }
         return;
@@ -753,7 +753,7 @@
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
     var ui = L(isPt(m));
-    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v393"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
+    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v394"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
     var con = function () { return pdfDoc(m, E, true, null, true).then(function (d) { return d.output("blob"); }); };
     var P = global.BivecVisor.pdf(libre, m.archivo + ".pdf", { titulo: m.corto, versiones: pro || !paga ? null : [{ t: ui.verGratis }, { t: E.logo ? ui.verLogo : ui.verSinMarca, muestra: 1, blob: con, boton: ui.verPlanes, alTocar: paga }] });
     if (conLogo) { var v = document.querySelector('.bvz [data-ver="1"]'); if (v) v.click(); }

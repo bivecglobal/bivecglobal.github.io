@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Psychométrie de Réseaux en Ligne (EBICglasso, Symptômes Ponts & R²) | BIVEC</title>
+  <title>Psychométrie de réseaux en ligne (EBICglasso) | BIVEC</title>
   <meta name="description" content="Estimez des réseaux psychométriques (GGM EBICglasso) en local sans téléversement : symptômes ponts, centralité, prédictibilité R², simulateur et scripts R/Python." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/" />
@@ -82,22 +82,22 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
   <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261229v364" />
   <link rel="stylesheet" href="/shared/studio/bivec-studio-net.css?v=20261229v342" />
-  <script src="/shared/bivec-chrome.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261229v394" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-export.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-net.js?v=20261228v302" defer></script>
-  <script src="/shared/studio/bivec-studio-net-charts.js?v=20261228v304" defer></script>
+  <script src="/shared/studio/bivec-studio-net-charts.js?v=20261229v394" defer></script>
   <script src="/shared/studio/bivec-studio-net-ui.js?v=20261229v367" defer></script>
   <!-- BIVEC:CHROME:END -->
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v367" />
-  <script src="/shared/bivec-movil.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
-  <script src="/shared/bivec-accion.js?v=20261229v369" defer></script>
+  <script src="/shared/bivec-accion.js?v=20261229v394" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/fr/outils/psychometrie-reseaux/#webpage", "url": "https://somosbivec.com/fr/outils/psychometrie-reseaux/", "inLanguage": "fr", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/fr/outils/img/exemple-psychometrie-reseaux.webp", "url": "https://somosbivec.com/fr/outils/img/exemple-psychometrie-reseaux.webp", "width": 1200, "height": 975, "encodingFormat": "image/webp", "caption": "Exemple : Réseau psychométrique des symptômes et de leurs liens", "inLanguage": "fr", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bvc-tool="1" class="bvc-studio-body" data-serie="datos" data-bvc-workbench="1">
@@ -149,6 +149,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Calculateurs APA 7 et ressources pour votre mémoire">
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">Mémoires et enquêtes</div>
+          <a class="bvc-dd-a" href="/fr/nettoyer-enquete-excel/"><strong>Nettoyer une enquête</strong><span>Convertit Google Forms en nombres et repère les réponses au hasard</span></a>
           <a class="bvc-dd-a" href="/fr/outils/quel-test-statistique-choisir/"><strong>Quel test choisir</strong><span>Vous aide à choisir le test statistique</span></a>
           <a class="bvc-dd-a" href="/fr/outils/grille-validation-experts-word/"><strong>Grille de validation par des experts</strong><span>Modèle Word pour valider des items</span></a>
           </div>
@@ -163,13 +164,29 @@
           </div>
         </div>
       </div>
-      <a class="bvc-nav-link" href="/fr/benevolat/">Bénévolat en ligne</a>
+      <a class="bvc-nav-link" href="/fr/tarifs/#planes">Offres</a>
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Plus <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Projet et participation">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Participer</div>
+          <a class="bvc-dd-a" href="/fr/benevolat/"><strong>Bénévolat en ligne</strong><span>4 à 8 minutes, avec attestation</span></a>
+          <a class="bvc-dd-a" href="/fr/nettoyer-enquete-excel/"><strong>Contribuer avec votre mémoire ou vos données</strong><span>Vérifiez vos données dans le navigateur</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Le projet</div>
+          <a class="bvc-dd-a" href="/fr/a-propos/"><strong>À propos de BIVEC</strong><span>Qui le fait et avec quelles sources</span></a>
+          <a class="bvc-dd-a" href="/fr/api/"><strong>Développeurs</strong><span>API et code ouvert</span></a>
+          <a class="bvc-dd-a" href="/fr/donnees-ouvertes/"><strong>Données ouvertes</strong><span>Données gratuites pour s’exercer</span></a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Chercher un outil, un test ou une question — Ctrl K" title="Chercher un outil, un test ou une question — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
       <button type="button" class="bvc-tema" data-bvc-tema aria-label="Basculer entre mode clair et sombre" title="Basculer entre mode clair et sombre"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Se connecter</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mon compte</span></span></a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/fr/compte/" rel="nofollow"><span class="bvc-acct-out">Se connecter</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mon compte</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -177,7 +194,7 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navigation mobile"><details class="bvc-mob-acc"><summary>Tests <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Psychologiques</div><a class="bvc-mob-a" href="/fr/test-big-five/">Personnalité (Big Five)</a><a class="bvc-mob-a" href="/fr/test-phq-9-gad-7/">Dépression et anxiété (PHQ-9 / GAD-7)</a><a class="bvc-mob-a" href="/fr/test-holland-riasec/">Orientation professionnelle (Holland)</a><a class="bvc-mob-a" href="/fr/test-burnout-cbi/">Burnout (CBI-19)</a><a class="bvc-mob-a" href="/fr/echelle-estime-de-soi-rosenberg/">Estime de soi (Rosenberg)</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/tests/">Voir tous les tests →</a></div></details><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Tableaux et graphiques 600 DPI</div><a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1 clinique</a><a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a><a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">Courbe ROC + DeLong</a><a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texte, réseaux et modèles</div><a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/fr/outils/psychometrie-reseaux/">Psychométrie des réseaux</a><a class="bvc-mob-a" href="/fr/outils/machine-learning-reseaux-neurones/">Machine learning</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/studio/">Ouvrir BIVEC Studio →</a></div></details><details class="bvc-mob-acc"><summary>Calculateurs <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Mémoires et enquêtes</div><a class="bvc-mob-a" href="/fr/outils/quel-test-statistique-choisir/">Quel test choisir</a><a class="bvc-mob-a" href="/fr/outils/grille-validation-experts-word/">Grille de validation par des experts</a><div class="bvc-dd-label">Calculateurs APA 7</div><a class="bvc-mob-a" href="/fr/outils/alpha-cronbach-omega-mcdonald/">Alpha de Cronbach et oméga</a><a class="bvc-mob-a" href="/fr/outils/v-aiken-validite-contenu/">V d'Aiken</a><a class="bvc-mob-a" href="/fr/outils/calculateur-taille-echantillon/">Taille d'échantillon</a><a class="bvc-mob-a" href="/fr/outils/test-normalite-shapiro-wilk/">Shapiro-Wilk</a><a class="bvc-mob-a" href="/fr/outils/correlation-spearman-pearson-apa7/">Spearman et Pearson</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/outils/">Voir tous les calculateurs →</a></div></details><a class="bvc-mob-a" href="/fr/benevolat/">Bénévolat en ligne</a></nav>
+  <nav class="bvc-mob-list" aria-label="Navigation mobile"><details class="bvc-mob-acc"><summary>Tests <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Psychologiques</div><a class="bvc-mob-a" href="/fr/test-big-five/">Personnalité (Big Five)</a><a class="bvc-mob-a" href="/fr/test-phq-9-gad-7/">Dépression et anxiété (PHQ-9 / GAD-7)</a><a class="bvc-mob-a" href="/fr/test-holland-riasec/">Orientation professionnelle (Holland)</a><a class="bvc-mob-a" href="/fr/test-burnout-cbi/">Burnout (CBI-19)</a><a class="bvc-mob-a" href="/fr/echelle-estime-de-soi-rosenberg/">Estime de soi (Rosenberg)</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/tests/">Voir tous les tests →</a></div></details><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Tableaux et graphiques 600 DPI</div><a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1 clinique</a><a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a><a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">Courbe ROC + DeLong</a><a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><div class="bvc-dd-label">Texte, réseaux et modèles</div><a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/fr/outils/psychometrie-reseaux/">Psychométrie des réseaux</a><a class="bvc-mob-a" href="/fr/outils/machine-learning-reseaux-neurones/">Machine learning</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/studio/">Ouvrir BIVEC Studio →</a></div></details><details class="bvc-mob-acc"><summary>Calculateurs <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Mémoires et enquêtes</div><a class="bvc-mob-a" href="/fr/nettoyer-enquete-excel/">Nettoyer une enquête</a><a class="bvc-mob-a" href="/fr/outils/quel-test-statistique-choisir/">Quel test choisir</a><a class="bvc-mob-a" href="/fr/outils/grille-validation-experts-word/">Grille de validation par des experts</a><div class="bvc-dd-label">Calculateurs APA 7</div><a class="bvc-mob-a" href="/fr/outils/alpha-cronbach-omega-mcdonald/">Alpha de Cronbach et oméga</a><a class="bvc-mob-a" href="/fr/outils/v-aiken-validite-contenu/">V d'Aiken</a><a class="bvc-mob-a" href="/fr/outils/calculateur-taille-echantillon/">Taille d'échantillon</a><a class="bvc-mob-a" href="/fr/outils/test-normalite-shapiro-wilk/">Shapiro-Wilk</a><a class="bvc-mob-a" href="/fr/outils/correlation-spearman-pearson-apa7/">Spearman et Pearson</a><a class="bvc-mob-a bvc-dd-todo" href="/fr/outils/">Voir tous les calculateurs →</a></div></details><a class="bvc-mob-a" href="/fr/tarifs/#planes">Offres</a><details class="bvc-mob-acc"><summary>Plus <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Participer</div><a class="bvc-mob-a" href="/fr/benevolat/">Bénévolat en ligne</a><a class="bvc-mob-a" href="/fr/nettoyer-enquete-excel/">Contribuer avec votre mémoire ou vos données</a><div class="bvc-dd-label">Le projet</div><a class="bvc-mob-a" href="/fr/a-propos/">À propos de BIVEC</a><a class="bvc-mob-a" href="/fr/api/">Développeurs</a><a class="bvc-mob-a" href="/fr/donnees-ouvertes/">Données ouvertes</a></div></details></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -188,7 +205,7 @@
     <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Votre fichier ne quitte pas votre appareil</span>
   </div>
 
-  <nav class="st-mod-nav" aria-label="Modules de BIVEC Studio"><a class="st-mod-link" href="/fr/studio/">Studio</a><a class="st-mod-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a><a class="st-mod-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot</a><a class="st-mod-link" href="/fr/outils/courbe-roc-delong/">ROC</a><a class="st-mod-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="st-mod-link" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><a class="st-mod-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ</a><a class="st-mod-link" href="/fr/outils/machine-learning-reseaux-neurones/">ML &amp; Neurones</a><a class="st-mod-link active" href="/fr/outils/psychometrie-reseaux/" aria-current="page">Réseaux Psych.</a></nav>
+  <nav class="st-mod-nav" aria-label="Modules de BIVEC Studio"><a class="st-mod-link" href="/fr/studio/">Studio</a><a class="st-mod-link" href="/fr/nettoyer-enquete-excel/">Nettoyer</a><a class="st-mod-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a><a class="st-mod-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot</a><a class="st-mod-link" href="/fr/outils/courbe-roc-delong/">ROC</a><a class="st-mod-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="st-mod-link" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><a class="st-mod-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ</a><a class="st-mod-link" href="/fr/outils/machine-learning-reseaux-neurones/">ML &amp; Neurones</a><a class="st-mod-link active" href="/fr/outils/psychometrie-reseaux/" aria-current="page">Réseaux Psych.</a></nav>
 
   <header class="bvc-st-hero">
     <h1 class="bvc-st-h1">Psychométrie de Réseaux : Symptômes Ponts, Centralité et Prédictibilité (EBICglasso)</h1>
@@ -241,12 +258,19 @@
         <a href="/fr/studio/">BIVEC Studio (600 DPI · Graphiques · Tableau 1)</a>
         <a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web (analyse de texte)</a>
         <a href="/fr/outils/psychometrie-reseaux/">Psychométrie des réseaux (EBICglasso)</a>
+        <a href="/fr/nettoyer-enquete-excel/">Nettoyer des enquêtes Google Forms</a>
         <a href="/fr/outils/">Calculateurs APA 7 gratuits</a>
-        <a href="/app/" rel="nofollow">Mon compte</a>
+        <a href="/fr/tarifs/#planes">Offres et fonctions</a>
+        <a href="/fr/compte/" rel="nofollow">Mon compte</a>
       </div>
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Projet et API</p>
+        <a href="/fr/a-propos/">À propos du projet</a>
+        <a href="/fr/confidentialite/">Confidentialité et anonymat</a>
+        <a href="/fr/accessibilite/">Accessibilité (WCAG 2.1 AA)</a>
+        <a href="/fr/conditions/">Conditions et remboursements</a>
+        <a href="/fr/api/">Pour développeurs (API et code)</a>
         <a href="/fr/benevolat/">Bénévolat en ligne (4 histoires)</a>
       </div>
       <div class="bvc-ftr-col">

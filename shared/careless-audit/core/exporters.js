@@ -8,7 +8,7 @@
  */
 
 import { buildXlsx, guardFormulaInjection } from './zip-ooxml.js?v=5';
-import { ENGINE_VERSION } from './audit-engine.js?v=5';
+import { ENGINE_VERSION } from './audit-engine.js?v=6';
 import { SEEDS } from './prng.js?v=5';
 
 const CONTROL_AND_BIDI_RE = /[\x00-\x1f\x7f\u2028\u2029\u202A-\u202E\u2066-\u2069]/g;
@@ -61,7 +61,7 @@ function fmtPval(v) {
 function fmtDecLocale(v, dec, locale) {
   if (!Number.isFinite(v)) return 'N/A';
   const s = v.toFixed(dec);
-  return (locale === 'es' || locale === 'pt') ? s.replace('.', ',') : s;
+  return (locale === 'es' || locale === 'pt' || locale === 'fr') ? s.replace('.', ',') : s;
 }
 
 function buildBaseRow(parsedDataset, i, origHeadersLen) {
@@ -143,7 +143,7 @@ function buildCleanNumericSchema(parsedDataset, auditResult, options = {}) {
 
   const revSet = new Set(auditResult.reverseIndices || []);
   const itemPrefix = locale === 'es' ? 'P' : 'Q';
-  const openPrefix = locale === 'en' ? 'Open_' : 'Abierta_';
+  const openPrefix = locale === 'en' ? 'Open_' : (locale === 'fr' ? 'Ouverte_' : 'Abierta_');
   const usedShort = new Set();
   const exportHeaders = origHeaders.slice();
   const shortHeaderMap = new Map();
@@ -483,7 +483,7 @@ export async function exportAuditedXlsx(parsedDataset, auditResult, options = {}
   const locale = options.locale || 'es';
   const canonicalUrl = locale === 'en'
     ? 'https://somosbivec.com/en/survey-data-cleaner/'
-    : (locale === 'pt' ? 'https://somosbivec.com/pt/limpeza-dados-questionario/' : 'https://somosbivec.com/herramientas/limpiar-encuestas-excel/');
+    : (locale === 'pt' ? 'https://somosbivec.com/pt/limpeza-dados-questionario/' : locale === 'fr' ? 'https://somosbivec.com/fr/nettoyer-enquete-excel/' : 'https://somosbivec.com/herramientas/limpiar-encuestas-excel/');
   const revNames = Array.from(revSet).sort((a, b) => a - b).map(j => itemCols[j]?.name || `#${j + 1}`);
   const metaRows = [
     ['Property', 'Value'],
@@ -533,6 +533,8 @@ export async function exportAuditedXlsx(parsedDataset, auditResult, options = {}
     ? { clean: 'Base_limpia', raw: 'Original_marcado', sens: 'Antes_vs_Despues', code: 'Libro_de_codigos', meta: 'Metadatos' }
     : (locale === 'pt'
       ? { clean: 'Base_limpa', raw: 'Original_marcado', sens: 'Antes_vs_Depois', code: 'Livro_de_codigos', meta: 'Metadados' }
+      : locale === 'fr'
+      ? { clean: 'Base_propre', raw: 'Original_marque', sens: 'Avant_vs_Apres', code: 'Dictionnaire', meta: 'Metadonnees' }
       : { clean: 'Clean_Data', raw: 'Raw_Audit', sens: 'Sensitivity', code: 'Codebook', meta: 'Metadata' });
 
   const includeCleanSheet = options.includeCleanSheet !== false && (auditResult.n * (origHeaders.length + AUDIT_COLS.length) <= 500000);
@@ -775,13 +777,14 @@ export function generateApa7AndPreregistration(auditResult, locale = 'es', tier 
   const tierLabels = {
     es: { lenient: 'suave', moderate: 'moderado', strict: 'estricto' },
     pt: { lenient: 'leve', moderate: 'moderado', strict: 'rigoroso' },
+    fr: { lenient: 'léger', moderate: 'modéré', strict: 'strict' },
     en: { lenient: 'lenient', moderate: 'moderate', strict: 'strict' }
   };
   const tierLocal = (tierLabels[locale] || tierLabels.es)[tier] || tier;
 
   const localizeScaleName = (name) => {
     if (name === 'Full_Scale') {
-      return locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general');
+      return locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : locale === 'fr' ? 'Échelle complète' : 'Escala general');
     }
     return name;
   };
@@ -811,7 +814,7 @@ export function generateApa7AndPreregistration(auditResult, locale = 'es', tier 
   const sigFlips = s.correlations?.sigFlipCount || 0;
   const materialShift = maxAbsDeltaOmega > 0.05 || maxAbsDeltaAlpha > 0.05 || meanAbsDeltaR > 0.05 || maxAbsCohenD > 0.20 || signFlips > 0 || sigFlips > 0;
   const attrAlert = Boolean(s.attrition && Number.isFinite(s.attrition.pValue) && s.attrition.pValue < 0.05);
-  const attrP = attrAlert ? (locale === 'es' || locale === 'pt' ? String(fmtPval(s.attrition.pValue)).replace('.', ',') : String(fmtPval(s.attrition.pValue))) : '';
+  const attrP = attrAlert ? (locale === 'es' || locale === 'pt' || locale === 'fr' ? String(fmtPval(s.attrition.pValue)).replace('.', ',') : String(fmtPval(s.attrition.pValue))) : '';
   const attrV = attrAlert && Number.isFinite(s.attrition.cramerV) ? fmtDecLocale(s.attrition.cramerV, 2, locale) : '';
 
   const preQuarantined = diag ? ((diag.quarantinedPreviewOrIncompleteRows || 0) + (diag.quarantinedSummaryRows || 0)) : 0;
@@ -819,7 +822,7 @@ export function generateApa7AndPreregistration(auditResult, locale = 'es', tier 
   const unipolarNote = Boolean(auditResult.unipolarProtected);
   const canonicalUrl = locale === 'en'
     ? 'https://somosbivec.com/en/survey-data-cleaner/'
-    : (locale === 'pt' ? 'https://somosbivec.com/pt/limpeza-dados-questionario/' : 'https://somosbivec.com/herramientas/limpiar-encuestas-excel/');
+    : (locale === 'pt' ? 'https://somosbivec.com/pt/limpeza-dados-questionario/' : locale === 'fr' ? 'https://somosbivec.com/fr/nettoyer-enquete-excel/' : 'https://somosbivec.com/herramientas/limpiar-encuestas-excel/');
 
   let apa7;
   let abnt = null;
@@ -838,6 +841,19 @@ export function generateApa7AndPreregistration(auditResult, locale = 'es', tier 
       : '';
     apa7 = `Data quality and careless/insufficient-effort responding (C/IER) were screened locally in the browser (0-PII) using CarelessAudit (v${ENGINE_VERSION}; BIVEC Open Lab, 2026; ${canonicalUrl}), following Ward and Meade (2023) multi-indicator recommendations.${preClause}${typoClause}${uniClause} Of the analyzed sample (N = ${nRaw}), n = ${nExc} (${pct}%) cases met the ${tierLocal} convergent analytical screening rule, yielding N = ${nClean}. ${sensClause}${attrClause}`;
     osf = `Data Screening & Sensitivity Plan (OSF Preregistration): Prior to hypothesis testing, we will audit careless/insufficient-effort responding locally (0-PII) using CarelessAudit (v${ENGINE_VERSION}; BIVEC Open Lab, 2026; ${canonicalUrl}). Cases triggering >= 2 orthogonal indicator families under the Moderate tier will be flagged non-destructively, and full before-vs-after sensitivity estimates (raw vs. screened) will be archived with the SHA-256 JSON manifest. Screening flags are strictly analytical and will not be used to reject participant compensation.`;
+  } else if (locale === 'fr') {
+    const preClause = preQuarantined > 0 ? ` Avant l'analyse, ${preQuarantined} lignes d'essai, incomplètes ou de résumé ont été écartées automatiquement.` : '';
+    const typoClause = typoCount > 0 ? ` La normalisation déterministe a corrigé ${typoCount} faute(s) de frappe dans les étiquettes Likert, avec contrôle strict de la polarité.` : '';
+    const uniClause = unipolarNote ? ' Les réponses valides au minimum sur toute la ligne (absence de symptômes) ont été conservées.' : '';
+    const omegaNote = anyMultidimOmega ? ' Le ω unidimensionnel a été omis, car les items couvrent plusieurs facteurs ou contiennent des items inversés non signalés.' : '';
+    const sensClause = materialShift
+      ? `L'analyse de sensibilité avant et après montre des écarts notables (${scaleSummary}) ; il est donc recommandé de présenter à la fois l'échantillon brut et l'échantillon nettoyé.${omegaNote}`
+      : `L'analyse de sensibilité avant et après montre une fidélité stable entre l'échantillon brut et l'échantillon nettoyé (${scaleSummary}).${omegaNote}`;
+    const attrClause = attrAlert
+      ? ` L'attrition diffère entre les sous-groupes (p = ${attrP}, V de Cramér = ${attrV}) ; il faut donc présenter l'analyse complète avec l'analyse nettoyée (Montgomery et al., 2018).`
+      : '';
+    apa7 = `La qualité des données et les réponses inattentives (C/IER) ont été contrôlées localement dans le navigateur avec CarelessAudit (v${ENGINE_VERSION} ; BIVEC Open Lab, 2026 ; ${canonicalUrl}), selon les recommandations multi-indicateurs de Ward et Meade (2023).${preClause}${typoClause}${uniClause} Dans l'échantillon analysé (N = ${nRaw}), n = ${nExc} (${pct} %) cas ont rempli la règle analytique convergente (niveau ${tierLocal}), ce qui donne N = ${nClean}. ${sensClause}${attrClause}`;
+    osf = `Plan de nettoyage et de sensibilité (préenregistrement OSF) : avant de tester les hypothèses, nous contrôlerons localement les réponses inattentives avec CarelessAudit (v${ENGINE_VERSION} ; BIVEC Open Lab, 2026 ; ${canonicalUrl}), au niveau modéré (au moins 2 familles d'indicateurs indépendantes), et nous archiverons le tableau complet de sensibilité avec le manifeste SHA-256.`;
   } else if (locale === 'pt') {
     const preClause = preQuarantined > 0 ? ` Antes da auditoria, ${preQuarantined} linhas de teste, incompletas ou de resumo foram colocadas em quarentena automaticamente.` : '';
     const typoClause = typoCount > 0 ? ` A normalização determinística recuperou ${typoCount} pequeno(s) erro(s) de digitação nos rótulos Likert com verificação estrita de polaridade.` : '';

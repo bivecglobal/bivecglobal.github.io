@@ -63,9 +63,9 @@ def paginas(l):
 </main>
 {pie}
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
-  <script src="/shared/bivec-paywall.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261229v394" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261229v394" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes.js?v={V}" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>

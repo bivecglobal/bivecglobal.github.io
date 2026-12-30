@@ -236,7 +236,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Spanish canonical URL: https://somosbivec.com/herramientas/limpiar-encuestas-excel/
 - English canonical URL: https://somosbivec.com/en/survey-data-cleaner/
 - Portuguese canonical URL: https://somosbivec.com/pt/limpeza-dados-questionario/
-- Capabilities: 100% browser-local (0-PII, connect-src 'none') Excel (.xlsx) and CSV cleaner for Google Forms, Qualtrics, Microsoft Forms, REDCap, KoBo, and LimeSurvey. Converts Likert text scales (4–7 pts) to native numbers, harmonizes sibling item ranges, reverses negative items, anonymizes email PII by default, screens careless/insufficient-effort responding (LongString, IRV, Laz.R, RPR, PsychSyn/PsychAnt, robust Mahalanobis D²; Ward & Meade, 2023), computes 95% Bootstrap CIs, and exports SPSS-safe CSV, 5-sheet Excel, APA 7 / ABNT Word (.docx) sensitivity table, R script, and SHA-256 manifest.
+- Capabilities: 100% browser-local (0-PII, local processing) Excel (.xlsx) and CSV cleaner for Google Forms, Qualtrics, Microsoft Forms, REDCap, KoBo, and LimeSurvey. Converts Likert text scales (4–7 pts) to native numbers, harmonizes sibling item ranges, reverses negative items, anonymizes email PII by default, screens careless/insufficient-effort responding (LongString, IRV, Laz.R, RPR, PsychSyn/PsychAnt, robust Mahalanobis D²; Ward & Meade, 2023), computes 95% Bootstrap CIs, and exports SPSS-safe CSV, 5-sheet Excel, APA 7 / ABNT Word (.docx) sensitivity table, R script, and SHA-256 manifest.
 
 
 ## 12. Actualización Diciembre 2026 — Juicio de Expertos Word y Suites PRL LATAM/España (0-PII)

@@ -640,23 +640,26 @@ export function generateBuiltInDemo(locale = 'es') {
 
   const gLabels = locale === 'en'
     ? ['LatAm', 'EU/US']
-    : (locale === 'pt' ? ['América Latina', 'Europa/EUA'] : ['Latinoamérica', 'Europa/EE. UU.']);
+    : (locale === 'pt' ? ['América Latina', 'Europa/EUA'] : locale === 'fr' ? ['Amérique latine', 'Europe/États-Unis'] : ['Latinoamérica', 'Europa/EE. UU.']);
 
   const cloneText = locale === 'en'
     ? 'Very good survey thank you for sharing this interesting study.'
     : (locale === 'pt'
       ? 'Pesquisa muito boa obrigado por compartilhar este estudo interessante.'
+      : locale === 'fr' ? 'Très bonne enquête merci de partager cette étude si intéressante.'
       : 'Muy buena encuesta gracias por compartir este estudio tan interesante.');
 
   const cleanSubjects = locale === 'en'
     ? ['Monday meetings', 'project handoffs', 'documentation updates', 'quarterly reviews', 'hybrid schedules', 'office acoustics', 'mentoring sessions', 'sprint planning', 'client feedback', 'tool onboarding', 'lunch breaks', 'training budgets']
     : (locale === 'pt'
       ? ['reuniões de segunda', 'entregas de projetos', 'atualizações de processos', 'revisões trimestrais', 'horários híbridos', 'acústica do escritório', 'sessões de mentoria', 'planejamento semanal', 'retorno de clientes', 'treinamento inicial', 'pausas de almoço', 'cursos técnicos']
+      : locale === 'fr' ? ['les réunions du lundi', 'les remises de projet', 'les mises à jour des processus', 'les bilans trimestriels', 'les horaires hybrides', 'l’acoustique du bureau', 'les séances de mentorat', 'le planning de la semaine', 'les retours des clients', 'la formation initiale', 'les pauses déjeuner', 'les outils numériques']
       : ['reuniones de lunes', 'entregas de proyectos', 'actualizaciones de procesos', 'revisiones trimestrales', 'horarios híbridos', 'acústica de oficina', 'sesiones de mentoría', 'planificación semanal', 'comentarios de clientes', 'capacitación inicial', 'pausas activas', 'herramientas digitales']);
   const cleanVerbs = locale === 'en'
     ? ['felt noticeably smoother after we adjusted ownership', 'could benefit from clearer written priorities next month', 'helped our team stay calm under tight release dates', 'still create occasional bottlenecks when tickets spike', 'improved morale across both junior and senior staff', 'deserve more dedicated focus time without interruptions']
     : (locale === 'pt'
       ? ['fluíram melhor depois que ajustamos responsabilidades', 'poderiam ter prioridades escritas mais claras no próximo mês', 'ajudaram a equipe a manter calma em prazos apertados', 'ainda geram gargalos pontuais quando o volume aumenta', 'elevaram o ânimo entre profissionais juniores e seniores', 'merecem blocos de foco sem interrupções constantes']
+      : locale === 'fr' ? ['se passent mieux depuis que les rôles sont clairs', 'auraient besoin de priorités écrites plus claires', 'ont aidé l’équipe à rester calme avant les échéances', 'créent encore des blocages les semaines chargées', 'ont remonté le moral des nouveaux et des anciens', 'méritent du temps de concentration sans interruption']
       : ['fluyeron mejor tras aclarar responsabilidades internas', 'necesitan prioridades escritas más claras para el próximo mes', 'ayudaron al equipo a mantener calma en fechas límite', 'todavía generan cuellos de botella en semanas pico', 'mejoraron el ánimo entre personal nuevo y experimentado', 'merecen bloques de concentración sin interrupciones']);
 
   const reverseIdx = new Set([12, 16]);
@@ -762,8 +765,8 @@ export function generateBuiltInDemo(locale = 'es') {
     archetypes,
     reverseIndices: [12, 16],
     scales: [
-      { name: locale === 'en' ? 'Exhaustion' : (locale === 'pt' ? 'Exaustão' : 'Agotamiento'), indices: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
-      { name: locale === 'en' ? 'Satisfaction' : (locale === 'pt' ? 'Satisfação' : 'Satisfacción'), indices: [9, 10, 11, 12, 13, 14, 15, 16, 17] }
+      { name: locale === 'en' ? 'Exhaustion' : (locale === 'pt' ? 'Exaustão' : locale === 'fr' ? 'Épuisement' : 'Agotamiento'), indices: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+      { name: locale === 'en' ? 'Satisfaction' : (locale === 'pt' ? 'Satisfação' : locale === 'fr' ? 'Satisfaction' : 'Satisfacción'), indices: [9, 10, 11, 12, 13, 14, 15, 16, 17] }
     ],
     colMeta,
     itemCols,

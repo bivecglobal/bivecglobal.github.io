@@ -3,9 +3,12 @@
  * 100% Local Client-Side (Zero Network Calls, connect-src 'none' verified).
  */
 
-import { buildApa7SensitivityDocx } from './docx-report.js?v=20261227v293';
+import { buildApa7SensitivityDocx } from './docx-report.js?v=20261229v394';
 
 const REASON_LABELS = {
+  fr: {
+    LongString: 'Même option répétée à la suite', Low_IRV: 'Réponses presque identiques (sans variation)', LazR_Pattern: 'Motif mécanique (1-2-3 ou zigzag)', Late_Fatigue: 'Fatigue en fin de questionnaire', Low_RPR: 'Réponses qui se contredisent', Low_PsychSyn: 'Contradiction entre questions proches', PsychAnt_Fail: 'Contradiction entre questions opposées', Mahalanobis_D2: 'Combinaison de réponses très atypique', Speeder_RT: 'Réponse trop rapide', LLM_Wrapper: 'Texte avec une phrase typique d\'IA', Exact_DupText: 'Commentaire répété à l\'identique', Near_DupText: 'Commentaire presque copié d\'une autre ligne', Exact_Duplicate_Row: 'Envoi en double (double clic)'
+  },
   es: {
     LongString: 'Misma opción repetida en fila',
     Low_IRV: 'Respuestas casi idénticas (sin variación)',
@@ -54,6 +57,144 @@ const REASON_LABELS = {
 };
 
 const I18N = {
+  fr: {
+    steps: ['1. Déposer le fichier', '2. Vérification', '3. Résultats et téléchargement'],
+    dropTitle: 'Déposez ici votre enquête Excel (.xlsx) ou CSV',
+    dropSub: 'Fonctionne avec Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo et LimeSurvey.',
+    dropBtn: 'Choisir un fichier sur mon appareil',
+    dropFormats: 'Formats : .xlsx, .csv, .tsv · Sans compte · Jusqu\'à 50 000 lignes dans votre navigateur',
+    lockText: 'Privé : votre fichier ne quitte jamais votre appareil · 0 octet envoyé · tout se passe dans votre navigateur',
+    demoPrompt: 'Vous voulez essayer avant d\'ouvrir votre enquête ?',
+    demoBtn: 'Essayer avec une enquête d\'exemple de 300 lignes',
+    mobTitle: 'Votre fichier Excel est sur votre ordinateur ?',
+    mobSub: 'Regardez l\'exemple ici ou envoyez-vous ce lien pour l\'ouvrir sur l\'ordinateur.',
+    mobWa: 'M\'envoyer le lien par WhatsApp',
+    mobCopy: 'Copier le lien',
+    waText: 'À ouvrir sur l\'ordinateur pour convertir le texte Likert de Google Forms en chiffres et nettoyer l\'enquête, sans rien envoyer : ',
+    parsing: 'Lecture du fichier dans votre navigateur...',
+    auditing: 'Contrôle des réponses et calcul de la fidélité...',
+    newFile: 'Ouvrir un autre fichier',
+    editColsBtn: 'Ajuster les colonnes et items inversés',
+    sheetLabel: 'Feuille Excel :',
+    customTitle: 'Des questions utilisent une échelle de texte personnalisée',
+    customSub: 'Classez les options de la plus basse (1) à la plus haute pour les convertir automatiquement :',
+    invertOrder: 'Inverser l\'ordre',
+    startZero: 'Commencer à 0 (ex. : 0 à 3)',
+    ignoreCustom: 'Ignorer ces colonnes (pas une échelle)',
+    applyCustom: 'Appliquer l\'échelle et analyser',
+    mixedTitle: 'Votre fichier mélange des échelles de longueurs différentes',
+    mixedSub: 'Pour ne pas fausser l\'alpha, l\'oméga ni les cas atypiques, choisissez comment les analyser :',
+    mixedSplit: 'Séparer en blocs selon le nombre d\'options (recommandé)',
+    mixedTogether: 'Analyser tous les items ensemble',
+    mixedContinue: 'Analyser avec ce réglage',
+    noItemsTitle: 'Aucune colonne numérique ou Likert trouvée sur cette feuille',
+    noItemsSub: 'Si votre classeur a plusieurs onglets, changez de feuille ci-dessus ou choisissez les colonnes à la main.',
+    kpiValid: 'Réponses valides',
+    kpiReview: 'À vérifier',
+    kpiRel: 'Fidélité après nettoyage',
+    kpiConv: 'Conversion prête',
+    kpiScaleNum: 'Nombres vérifiés',
+    kpiTextToNum: 'Texte → nombres',
+    kpiTimeOk: 'Durée vérifiée',
+    relStable: 'Stable',
+    relImproved: 'Améliorée',
+    relShifted: 'A changé : présentez les deux',
+    tiers: {
+      lenient: { label: 'Léger', desc: 'Léger : signale seulement les anomalies évidentes (tout pareil ou texte copié à l\'identique).' },
+      moderate: { label: 'Recommandé', desc: 'Recommandé : signale une ligne seulement si au moins 2 signaux indépendants concordent ou si tout est identique.' },
+      strict: { label: 'Strict', desc: 'Strict : signale toute ligne avec au moins 1 indicateur (utile pour l\'analyse de sensibilité).' }
+    },
+    dlXlsx: 'Télécharger l\'Excel numérique propre (.xlsx)',
+    dlXlsxHint: 'Prêt pour SPSS, Jamovi, JASP et Excel · 5 feuilles : données propres, original marqué, avant et après, dictionnaire et métadonnées.',
+    dlApa: 'Copier le paragraphe APA 7',
+    dlWord: 'Tableau Word APA 7 (.docx)',
+    dlCsv: 'CSV numérique propre (SPSS/R)',
+    optShorten: 'Raccourcir les longs en-têtes (Q1, Q2...) et garder les questions dans le dictionnaire',
+    optRevAppend: 'Ajouter les colonnes inversées (_rev) et les moyennes par échelle',
+    optRecodeOnly: 'Convertir seulement le texte en nombres (garder toutes les lignes)',
+    optExcludePii: 'Anonymiser : exclure les colonnes d\'e-mail à l\'export (recommandé)',
+    unrevTitle: 'Des items négatifs ne semblent pas inversés',
+    unrevSub: 'Ces items sont corrélés négativement avec le reste de l\'échelle. S\'ils sont formulés à l\'envers, les inverser corrige l\'alpha et l\'oméga et évite de fausses alertes.',
+    unrevBtn: 'Inverser ces items et recalculer',
+    unrevDismiss: 'Ils ne sont pas inversés',
+    nameRevHint: 'D\'après leur nom, ces colonnes semblent inversées :',
+    nameRevBtn: 'Marquer comme inversées',
+    shortScaleTitle: 'Échelle courte : contrôle prudent activé',
+    shortScaleSub: 'Les indicateurs statistiques sont moins fiables avec moins de 12 items. Le moteur évite les fausses alertes ; ajoutez la durée ou des questions de contrôle si vous en avez.',
+    smallNTitle: 'Petit échantillon (N < 30) :',
+    smallNSub: 'Les indicateurs sont exploratoires ; il faut au moins 30 réponses pour un réglage stable.',
+    dupTitle: 'Envois en double détectés (double clic possible)',
+    dupToggle: 'Exclure les doublons exacts de l\'Excel propre (garder le premier envoi)',
+    attrWarnTitle: 'Équilibre des groupes :',
+    attrWarnSub: 'Un groupe a perdu bien plus de réponses que les autres. Présentez les résultats bruts et nettoyés.',
+    breakdownTitle: 'Quels signaux avons-nous trouvés ?',
+    breakdownHint: 'Nombre d\'alertes par type dans l\'échantillon. En mode Recommandé, une ligne n\'est à vérifier que si au moins 2 signaux indépendants concordent (ou si tout est identique).',
+    breakdownEmpty: 'Aucune anomalie à ce niveau.',
+    inspectorTitle: 'Vérification ligne par ligne (vous décidez)',
+    filterFlagged: 'Signalées',
+    filterAll: 'Toutes les lignes',
+    thRow: 'Ligne Excel', thStatus: 'État', thReasons: 'Raisons en clair', thSample: 'Premières réponses', thAction: 'Décision',
+    stValid: 'Valide', stReview: 'À vérifier',
+    btnKeep: 'Garder comme valide', btnExclude: 'Exclure',
+    sensTitle: 'Tableau de sensibilité avant et après',
+    thScale: 'Échelle', thN: 'N', thMean: 'Moyenne (ET)', thAlpha: 'Alpha (α)', thOmega: 'Oméga (ω)', thImpact: 'Effet',
+    apaTableNote: 'Note. Statistiques descriptives et cohérence interne avant et après le contrôle multi-indicateurs (Ward et Meade, 2023).',
+    bootBtn: 'Calculer les IC à 95 % par bootstrap (1 000 rééchantillonnages)',
+    bootRunning: '1 000 rééchantillonnages en cours...',
+    proseTitle: 'Paragraphe de méthode prêt à coller',
+    tabs: { apa7: 'APA 7', osf: 'Préenregistrement OSF', bibtex: 'BibTeX', ris: 'RIS (Zotero/EndNote)' },
+    copyText: 'Copier le texte',
+    copied: '✓ Copié',
+    techSummary: 'Détails de méthode et reproductibilité (évaluateurs, R et science ouverte)',
+    techStrat: 'Activer le réglage par groupe ou culture (protège les styles de réponse extrêmes)',
+    techRand: 'L\'ordre des items était aléatoire (désactive ligne droite et Markov)',
+    techExp: 'La colonne de groupe est un bras expérimental aléatoire (désactive le réglage par bras)',
+    techUnipolar: 'Protéger les réponses tout « Jamais » ou 0 (idéal pour les échelles cliniques et de travail)',
+    dlR: 'Script R reproductible (.R)',
+    dlJson: 'Manifeste d\'audit JSON (SHA-256)',
+    dlRawCsv: 'CSV technique complet',
+    colsTitle: 'Colonnes actives et items inversés',
+    colsTip: 'Vous avez une question de contrôle ? Décochez-la ici pour ne pas fausser la fidélité.',
+    colsApply: 'Appliquer et recalculer',
+    attHint: 'Question de contrôle ?',
+    typosChip: 'faute(s) de frappe corrigée(s) avec prudence',
+    typosBtn: 'Voir / annuler',
+    typosUndo: 'Laisser vide',
+    lblRows: 'lignes',
+    lblItems: 'items',
+    lblItemsShort: 'items',
+    lblOf: 'sur',
+    thCol: 'Colonne',
+    thType: 'Type',
+    thRev: '⇄ Inverser',
+    btnRevYes: '⇄ Oui',
+    btnRevNo: 'Normal',
+    lblTextSuffix: 'texte',
+    thRawTxt: 'Texte d\'origine',
+    thMappedTxt: 'Converti en',
+    thActTxt: 'Action',
+    chipPreamble: 'ligne(s) de titre ignorée(s)',
+    chipQualtrics: 'en-têtes Qualtrics retirés',
+    chipSummary: 'ligne(s) Total/Moyenne ignorée(s)',
+    chipPreview: 'ligne(s) d\'essai ou incomplètes ignorée(s)',
+    chipSentinel: 'codes manquants (-99/NA) nettoyés',
+    fileXlsxSuffix: 'BIVEC_Base_propre.xlsx',
+    fileCsvSuffix: 'BIVEC_SPSS_Numerique.csv',
+    fileDocxSuffix: 'BIVEC_Tableau_APA7.docx',
+    guardrail: 'Usage analytique : les alertes servent à l\'analyse de sensibilité. Ne les utilisez pas pour refuser une rémunération Prolific sans question de contrôle prévue, ni pour retirer des salariés en bonne santé d\'un rapport. Les mesures Likert ne repèrent pas de façon fiable une IA qui joue un personnage cohérent (Westwood, 2025).',
+    errXls: 'Ancien fichier .xls détecté. Ouvrez-le dans Excel, choisissez Fichier → Enregistrer sous → Classeur Excel (.xlsx) ou CSV, puis déposez-le ici.',
+    errGeneric: 'Impossible de lire ce fichier. Vérifiez qu\'il s\'agit d\'un .xlsx, .csv ou .tsv valide avec des en-têtes de colonnes.',
+    buckets: {
+      flat: 'Même option répétée / tout pareil',
+      pattern: 'Motif répété (1-2-3 / zigzag)',
+      fatigue: 'Fatigue en fin d\'enquête',
+      inconsistent: 'Réponses contradictoires',
+      outlier: 'Combinaison de réponses atypique',
+      speeder: 'Réponse trop rapide',
+      text: 'Texte copié ou réponse d\'IA collée',
+      exactDup: 'Envoi en double exact'
+    }
+  },
   es: {
     steps: ['1. Sube tu archivo', '2. Diagnóstico', '3. Resultados y descarga'],
     dropTitle: 'Arrastra aquí tu Excel (.xlsx) o CSV de encuesta',
@@ -488,7 +629,7 @@ function downloadBlob(blob, filename) {
 function fmtLocaleNum(v, dec, locale) {
   if (!Number.isFinite(v)) return '-';
   const s = v.toFixed(dec);
-  return (locale === 'es' || locale === 'pt') ? s.replace('.', ',') : s;
+  return (locale === 'es' || locale === 'pt' || locale === 'fr') ? s.replace('.', ',') : s;
 }
 
 function copyTextSafe(txt, btn, copiedLabel) {
@@ -512,6 +653,21 @@ function copyTextSafe(txt, btn, copiedLabel) {
 }
 
 const HELP_TIPS = {
+  fr: {
+    rel: 'Indique si vos questions vont bien ensemble (de 0 à 1 ; au-dessus de 0,70, c\'est en général bon). Si l\'enquête mélange plusieurs thèmes, calculez la fidélité pour chaque thème.',
+    rev: 'Un item inversé est une question formulée à l\'envers (ex. « Je n\'aime pas travailler en équipe » dans une enquête sur le travail en équipe). Son score est retourné (5→1, 4→2) pour ne pas fausser les moyennes.',
+    tiers: 'Vous n\'avez rien à changer : « Recommandé » est déjà équilibré. Choisissez « Léger » pour exclure le minimum ou « Strict » pour revoir les cas douteux.',
+    signals: 'Contradictoire : réponses opposées à des questions très proches. Atypique : combinaison de réponses très rare dans le groupe. Répétée : même option cochée plusieurs fois de suite.',
+    sens: 'Compare vos moyennes et votre fidélité avant et après le retrait des lignes signalées. « Stable » veut dire que le nettoyage ne déforme pas vos résultats.',
+    sha: 'Le code SHA-256 est l\'empreinte unique de votre fichier d\'origine. Il sert seulement si une revue vous demande de prouver que le tableau vient bien de ce fichier.',
+    acadSummary: 'Pour un mémoire ou un article : tableau avant/après et paragraphe APA 7',
+    acadPill: 'Facultatif · Pour un mémoire ou un article',
+    acadIntro: 'Si vous voulez seulement l\'Excel ou le CSV propre, passez cette partie. Pour un mémoire ou un article, le tableau comparatif et le texte de méthode sont prêts ici.',
+    techSummary: 'Détails techniques pour les évaluateurs et R',
+    techPill: 'Facultatif · Avancé',
+    techIntro: 'Rien à toucher ici pour utiliser votre base propre. Cette zone s\'adresse aux évaluateurs qui demandent un script R, un réglage par pays ou le manifeste SHA-256.',
+    safeOrigin: 'Votre fichier d\'origine n\'est jamais modifié. Si vous rechargez la page, déposez-le à nouveau (2 secondes).'
+  },
   es: {
     rel: 'Mide si tus preguntas son coherentes entre sí (va de 0 a 1; arriba de 0,70 suele ser bueno). Si tu encuesta mezcla varios temas distintos, calcula la fiabilidad por separado para cada tema.',
     rev: 'Un ítem inverso es una pregunta redactada al revés (ej. "No me gusta trabajar en equipo" dentro de una encuesta sobre trabajo en equipo). Su puntuación se voltea (5→1, 4→2) para no dañar tus promedios.',
@@ -569,7 +725,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v296', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261229v394', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -600,7 +756,7 @@ class WorkerBridge {
 
 export function mountCarelessCleaner(rootEl) {
   if (!rootEl) return;
-  const locale = ['es', 'en', 'pt'].includes(rootEl.dataset.locale) ? rootEl.dataset.locale : 'es';
+  const locale = ['es', 'en', 'pt', 'fr'].includes(rootEl.dataset.locale) ? rootEl.dataset.locale : 'es';
   const t = I18N[locale];
   const rLbl = REASON_LABELS[locale];
   const bridge = new WorkerBridge();
@@ -663,7 +819,7 @@ export function mountCarelessCleaner(rootEl) {
         scales = Array.from(byK.entries())
           .sort((a, b) => a[0] - b[0])
           .map(([kv, indices]) => ({
-            name: locale === 'en' ? `Scale_${kv}pt` : `Escala_${kv}pts`,
+            name: locale === 'en' ? `Scale_${kv}pt` : locale === 'fr' ? `Echelle_${kv}pts` : `Escala_${kv}pts`,
             indices
           }));
       }
@@ -821,7 +977,7 @@ export function mountCarelessCleaner(rootEl) {
   }
 
   function renderStepper() {
-    const ariaLbl = locale === 'en' ? 'Progress' : (locale === 'pt' ? 'Progresso' : 'Progreso');
+    const ariaLbl = locale === 'en' ? 'Progress' : (locale === 'pt' ? 'Progresso' : locale === 'fr' ? 'Progression' : 'Progreso');
     return `<div class="ca-steps" aria-label="${ariaLbl}">${t.steps.map((lbl, idx) => {
       const cls = idx === state.screen ? 'is-active' : (idx < state.screen ? 'is-done' : '');
       return `<span class="ca-step ${cls}">${escHtml(lbl)}</span>`;
@@ -983,7 +1139,7 @@ export function mountCarelessCleaner(rootEl) {
       chips.push(`<span class="ca-chip ca-chip-ok">✓ ${diag.fuzzyTypoCorrections.length} ${escHtml(t.typosChip)} <button type="button" id="caTyposBtn">${escHtml(t.typosBtn)}</button></span>`);
     }
     if (a.unipolarProtected) {
-      chips.push(`<span class="ca-chip ca-chip-ok">✓ ${locale === 'en' ? 'Healthy all-minimum protected' : (locale === 'pt' ? 'Respostas sem sintomas protegidas' : 'Respuestas sin síntomas protegidas')}</span>`);
+      chips.push(`<span class="ca-chip ca-chip-ok">✓ ${locale === 'en' ? 'Healthy all-minimum protected' : (locale === 'pt' ? 'Respostas sem sintomas protegidas' : locale === 'fr' ? 'Réponses sans symptômes protégées' : 'Respuestas sin síntomas protegidas')}</span>`);
     }
 
     // Proactive reverse-name hint (only if user hasn't marked them yet!)
@@ -1046,11 +1202,11 @@ export function mountCarelessCleaner(rootEl) {
       ? `Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
       : (locale === 'pt'
         ? `Selo de Validade: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
-        : `Sello de Validez: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
+        : locale === 'fr' ? `Sceau de validité : ${validPct} % valides (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}` : `Sello de Validez: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
     const sealShieldSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5.2-3.4 9.8-8 11-4.6-1.2-8-5.8-8-11V6l8-4z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`;
-    const moreFmtLbl = locale === 'en' ? 'More formats' : (locale === 'pt' ? 'Mais formatos' : 'Más formatos');
-    const optsLbl = locale === 'en' ? 'Export options (5)' : (locale === 'pt' ? 'Opções de exportação (5)' : 'Ajustes de exportación (5)');
-    const studioLbl = locale === 'en' ? 'Open clean data in BIVEC Studio' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio' : 'Abrir base limpia en BIVEC Studio');
+    const moreFmtLbl = locale === 'en' ? 'More formats' : (locale === 'pt' ? 'Mais formatos' : locale === 'fr' ? 'Plus de formats' : 'Más formatos');
+    const optsLbl = locale === 'en' ? 'Export options (5)' : (locale === 'pt' ? 'Opções de exportação (5)' : locale === 'fr' ? 'Options d\'export (5)' : 'Ajustes de exportación (5)');
+    const studioLbl = locale === 'en' ? 'Open clean data in BIVEC Studio' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio' : locale === 'fr' ? 'Ouvrir la base propre dans BIVEC Studio' : 'Abrir base limpia en BIVEC Studio');
     const icoCsv = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>';
     const icoDoc = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>';
     const icoCopy = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -1158,8 +1314,8 @@ export function mountCarelessCleaner(rootEl) {
           <div class="ca-dl-opts">
             <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
             <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
-            <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
-            <label><input type="checkbox" id="caOptMultiSplit" ${state.splitMultiSelect ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Split Google Forms multi-select checkboxes ("A, B") into binary 0/1 columns' : (locale === 'pt' ? 'Separar caixas de seleção múltipla do Google Forms ("A, B") em colunas 0/1' : 'Separar casillas múltiples de Google Forms ("A, B") en columnas 0/1'))}</label>
+            <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : locale === 'fr' ? 'Anonymiser : exclure e-mails, téléphones, numéros d\'identité et noms à l\'export (recommandé)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
+            <label><input type="checkbox" id="caOptMultiSplit" ${state.splitMultiSelect ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Split Google Forms multi-select checkboxes ("A, B") into binary 0/1 columns' : (locale === 'pt' ? 'Separar caixas de seleção múltipla do Google Forms ("A, B") em colunas 0/1' : locale === 'fr' ? 'Séparer les cases à choix multiples de Google Forms ("A, B") en colonnes 0/1' : 'Separar casillas múltiples de Google Forms ("A, B") en columnas 0/1'))}</label>
             <label><input type="checkbox" id="caOptRecodeOnly" ${state.recodeOnly ? 'checked' : ''} /> ${escHtml(t.optRecodeOnly)}</label>
           </div>
         </details>
@@ -1245,7 +1401,7 @@ export function mountCarelessCleaner(rootEl) {
             <thead><tr><th>${escHtml(t.thScale)}</th><th>${escHtml(t.thN)}</th><th>${escHtml(t.thMean)}</th><th>${escHtml(t.thAlpha)}</th><th>${escHtml(t.thOmega)}</th><th>${escHtml(t.thImpact)}</th></tr></thead>
             <tbody>
               ${sens.scales.map(sc => {
-                const name = sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general')) : sc.name;
+                const name = sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : locale === 'fr' ? 'Échelle complète' : 'Escala general')) : sc.name;
                 const aCi = sc.bootstrapCI?.alphaCleanCI || sc.bootstrapCI?.alphaClean;
                 const oCi = sc.bootstrapCI?.omegaCleanCI || sc.bootstrapCI?.omegaClean;
                 const ciAl = (Array.isArray(aCi) && Number.isFinite(aCi[0]) && Number.isFinite(aCi[1])) ? ` [${fmtLocaleNum(aCi[0], 2, locale)}, ${fmtLocaleNum(aCi[1], 2, locale)}]` : '';
@@ -1551,7 +1707,7 @@ export function mountCarelessCleaner(rootEl) {
           if (payload.length <= 4200000) sessionStorage.setItem('bivec:studio_user_file', payload);
         }
         state.isRealFile = false;
-        const target = locale === 'en' ? '/en/tools/table-1-generator/' : (locale === 'pt' ? '/pt/ferramentas/tabela-1-clinica/' : '/herramientas/tabla-1-clinica/');
+        const target = locale === 'en' ? '/en/tools/table-1-generator/' : (locale === 'pt' ? '/pt/ferramentas/tabela-1-clinica/' : locale === 'fr' ? '/fr/outils/generateur-tableau-1/' : '/herramientas/tabla-1-clinica/');
         location.href = target;
       } finally { btn.disabled = false; }
     });
@@ -1564,7 +1720,7 @@ export function mountCarelessCleaner(rootEl) {
       const isMultiOm = (sc) => Number.isFinite(sc?.omegaClean) && Number.isFinite(sc?.alphaClean) && sc.omegaClean < 0.25 && (sc.alphaClean - sc.omegaClean) > 0.35;
       const hdrs = [t.thScale, 'N', t.thMean, t.thAlpha, t.thOmega];
       const rows = sens.scales.map(sc => [
-        sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general')) : sc.name,
+        sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : locale === 'fr' ? 'Échelle complète' : 'Escala general')) : sc.name,
         `${sens.nRaw} -> ${counts.nClean}`,
         `${fmtLocaleNum(sc.meanRaw, 2, locale)} (${fmtLocaleNum(sc.sdRaw, 2, locale)}) -> ${fmtLocaleNum(sc.meanClean, 2, locale)} (${fmtLocaleNum(sc.sdClean, 2, locale)})`,
         `${fmtLocaleNum(sc.alphaRaw, 3, locale)} -> ${fmtLocaleNum(sc.alphaClean, 3, locale)}`,
@@ -1574,11 +1730,11 @@ export function mountCarelessCleaner(rootEl) {
         ? 'Note. Descriptive statistics and internal consistency before and after convergent multi-indicator data-quality screening (Ward & Meade, 2023).'
         : (locale === 'pt'
           ? 'Nota. Estatísticas descritivas e consistência interna antes e depois da triagem convergente multi-indicador (Ward & Meade, 2023).'
-          : 'Nota. Comparación de estadísticos descriptivos y consistencia interna entre la muestra bruta y la depurada mediante criterios convergentes multi-indicador (Ward y Meade, 2023).'));
+          : locale === 'fr' ? 'Note. Statistiques descriptives et cohérence interne avant et après le contrôle multi-indicateurs (Ward et Meade, 2023).' : 'Nota. Comparación de estadísticos descriptivos y consistencia interna entre la muestra bruta y la depurada mediante criterios convergentes multi-indicador (Ward y Meade, 2023).'));
       const docxBytes = buildApa7SensitivityDocx({
         locale,
         tier: state.tier,
-        tableTitle: locale === 'en' ? 'Reliability and Descriptive Statistics Before and After Data-Quality Screening' : (locale === 'pt' ? 'Fiabilidade e Estatísticas Descritivas Antes e Depois da Limpeza de Dados' : 'Fiabilidad y Estadísticos Descriptivos Antes y Después de la Depuración'),
+        tableTitle: locale === 'en' ? 'Reliability and Descriptive Statistics Before and After Data-Quality Screening' : (locale === 'pt' ? 'Fiabilidade e Estatísticas Descritivas Antes e Depois da Limpeza de Dados' : locale === 'fr' ? 'Fidélité et statistiques descriptives avant et après le nettoyage' : 'Fiabilidad y Estadísticos Descriptivos Antes y Después de la Depuración'),
         tableHeaders: hdrs,
         tableRows: rows,
         methodsText: meth,

@@ -21,7 +21,7 @@
 
   const MIN_N = 25;
   const NET_ENGINE_URL = "/shared/studio/bivec-studio-net.js?v=20261228v302";
-  const NET_CHARTS_URL = "/shared/studio/bivec-studio-net-charts.js?v=20261228v302";
+  const NET_CHARTS_URL = "/shared/studio/bivec-studio-net-charts.js?v=20261229v394";
 
   // Canonical IPIP-NEO-120 negative items & 30 facets (1-indexed, exact BF-ES parity)
   const BF_NEG = new Set([

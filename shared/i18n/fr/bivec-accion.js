@@ -63,7 +63,7 @@
     if (hojas.length > 1) { var l = crea("label", "bva-campo", "Feuille Excel"), s = crea("select"); hojas.forEach(function (h, i) { var o = crea("option", "", h); o.value = i; o.selected = i === ds.meta.activeSheet; s.appendChild(o); }); s.onchange = function () { v.d.close(); columnas(file, +s.value); }; l.appendChild(s); v.c.appendChild(l); }
     if (L1.length < Math.min(cfg.n[0], cfg.g ? 1 : 99)) {
       v.c.appendChild(crea("p", "", cfg.num && util.length ? "Les réponses de ce fichier sont en texte, comme « D'accord ». Il faut d'abord les convertir en nombres." : "Ce fichier n'a pas assez de colonnes pour ce calcul."));
-      if (cfg.num && util.length) { var a = crea("a", "bva-ir", "Les convertir en nombres"); a.href = "/herramientas/limpiar-encuestas-excel/"; v.p.appendChild(a); } return;
+      if (cfg.num && util.length) { var a = crea("a", "bva-ir", "Les convertir en nombres"); a.href = "/fr/nettoyer-enquete-excel/"; v.p.appendChild(a); } return;
     }
     var rel = cfg.rel && $(cfg.rel) && $(cfg.rel).classList.contains("active"), grupos = cfg.g && !rel ? util.filter(function (c) { var u = (sc[c] || {}).nUnique; return u >= (cfg.n[0] > 2 ? 3 : 2) && u <= cfg.g; }) : [];
     var largo = grupos.length > 0 && L1.some(function (c) { return c !== grupos[0]; }), sel = [], ok = crea("button", "bva-ir", ""), lista = crea("div"), pg, gg;
@@ -129,8 +129,8 @@
   /* ---------- Studio: subir primero y elegir después ---------- */
   function guarda(f) { return new Promise(function (ok, mal) { var q = indexedDB.open("bivec-paso", 1); q.onupgradeneeded = function () { q.result.createObjectStore("a"); }; q.onerror = mal; q.onsuccess = function () { var t = q.result.transaction("a", "readwrite"), s = t.objectStore("a"), r; if (f) s.put({ f: f, t: Date.now() }, "x"); else { r = s.get("x"); s.delete("x"); } t.oncomplete = function () { ok(r && r.result); q.result.close(); }; t.onerror = mal; }; }); }
   function portal() {
-    if (P !== "/fr/studio/") return; var h = $$("main h2")[0], c = $$("main .st-hub-card"); if (!h || !c.length) return;
-    bSube = crea("button", "btn bva-sube bva-suelto"); bSube.innerHTML = FLECHA + "Subir mis datos";
+    if (!/^(\/(en|pt|fr))?\/studio\/$/.test(P)) return; var h = $$("main h2")[0], c = $$("main .st-hub-card"); if (!h || !c.length) return;
+    bSube = crea("button", "btn bva-sube bva-suelto"); bSube.innerHTML = FLECHA + SUBE;
     bSube.onclick = function () { elige(function (f) { var v = hoja("Que voulez-vous faire avec vos données ?"); v.c.appendChild(crea("p", "", f.name)); c.forEach(function (a) { var b = crea("button", "bva-op"), t = $(".st-hub-body h2,.st-hub-body h3,.st-hub-body strong", a) || $(".st-hub-body", a) || a; b.textContent = t.textContent.replace(/\s+/g, " ").trim(); b.onclick = function () { b.disabled = true; guarda(f).then(function () { location.href = a.getAttribute("href") + "?archivo=1"; }, function () { location.href = a.getAttribute("href"); }); }; v.c.appendChild(b); }); }); };
     h.parentNode.insertBefore(bSube, h);
   }

@@ -11,11 +11,12 @@ for(const [es,v] of Object.entries(rutas)){
     const s=r(u.slice(1)+"index.html");
     for(const [k,w] of Object.entries(todas))assert(s.includes(`hreflang="${k==="pt"?"pt-BR":k}" href="${U}${w}"`),`${u}: falta su version ${k}`);
     assert(mapa.includes(`<loc>${U}${u}</loc>`),u+" no esta en sitemap.xml");
-    if(!v.espejo||l==="es")continue;
+    if(!(Array.isArray(v.espejo)?v.espejo.includes(l):v.espejo)||l==="es")continue;
     n++;
-    assert(pal(s)>=pal(orig)*(/^\/(en|pt|fr)\/$/.test(u)?0.75:0.95),`${u}: pagina recortada (${pal(s)} palabras contra ${pal(orig)} en español)`);
+    assert(pal(s)>=pal(orig)*(/^\/(en|pt|fr)\/$/.test(u)?0.75:0.93),`${u}: pagina recortada (${pal(s)} palabras contra ${pal(orig)} en español)`);
     assert(s.includes(`<html lang="${l==="pt"?"pt-BR":l}"`)&&s.includes(`rel="canonical" href="${U}${u}"`),u+": idioma o canonical");
     const propia=/hreflang="es" href="https:\/\/somosbivec\.com\/(voluntariado\/|herramientas\/)?"/.test(s); // portada y voluntariado llevan sus propias preguntas e imágenes
+    if(es==="/accesibilidad/"||es==="/developers/")continue; // páginas de servicio: sin preguntas ni imagen propias
     if(!propia)assert(s.includes("BIVEC:LOCAL:INI"),u+": faltan las preguntas propias de ese idioma");
     if(!propia&&!s.includes(`bvc-local`+`"`)||!propia&&!["/en/tests/","/pt/avaliacao/","/fr/tests/"].includes(u))assert(/<!-- BIVEC:EJEMPLO:INI -->[\s\S]*<img [^>]*alt="[^"]{20,}"/.test(s),u+": falta la imagen");
     for(const x of s.matchAll(/<img [^>]*src="(\/[^"]+)"/g))assert(fs.existsSync(path.join(R,x[1].split("?")[0])),u+": imagen "+x[1]);

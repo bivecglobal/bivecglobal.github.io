@@ -10,7 +10,6 @@ def t(x, l):
     raise SystemExit('Falta en cabecera.json: ' + x)
 def va(u, l):
     """Dirección en ese idioma, o None si la página todavía no existe."""
-    if u == '/app/': return u
     p, h, q = u.partition('#'); r = e.ruta(p, l)
     return None if r == p else r + h + q
 def menu(l):
@@ -25,7 +24,7 @@ def menu(l):
                 if n and isinstance(n[-1], str): n.pop()
                 n.append(t(y, l))
             elif va(y[0], l): n.append((va(y[0], l), t(y[1], l), t(y[2], l) if y[2] else ''))
-        if k == 'comunidad' and l == 'en': n.append(('/en/datasets/', 'Open datasets', 'Free data to practise and replicate'))
+        if k == 'comunidad': n.append((e.ALIAS[l]['/en/datasets/'],) + {'en': ('Open datasets', 'Free data to practise and replicate'), 'pt': ('Dados abertos', 'Dados grátis para praticar e replicar'), 'fr': ('Données ouvertes', 'Données gratuites pour s’exercer')}[l])
         if n and isinstance(n[-1], str): n.pop()
         if len(n) == 1 or not n: continue
         if sum(not isinstance(y, str) for y in n) == 1: y = [y for y in n if not isinstance(y, str)][0]; o.append((y[0], y[1])); continue
@@ -40,6 +39,7 @@ def piezas(l):
     m._DOCK_CFG[l] = (t('Navegación principal del celular', l), [(va(u, l) or f'/{l}/', t(n, l), i) for u, n, i in m._DOCK_CFG['es'][1] if va(u, l)], t('Buscar', l), t('Menú', l))
     a, links, sl, ml = m._DOCK_CFG[l]
     dock = f'<nav class="bvm-tabs no-print" aria-label="{a}">' + ''.join(f'<a href="{h}">{m._DOCK_ICO[i]}<span>{n}</span></a>' for h, n, i in links) + f'<button type="button" data-busca>{m._DOCK_ICO["search"]}<span>{sl}</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="{ml}">{m._DOCK_ICO["menu"]}<span>{ml}</span></button></span></nav>'
+    H = H.replace('href="/app/"', f'href="{e.ALIAS[l]["/app/"]}"')
     H += f'\n<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>\n  <nav class="bvc-mob-list" aria-label="{t("Navegación móvil", l)}">{m.mob(menu(l))}</nav>\n</div>\n<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>\n{dock}'
     F = F.replace('href="/" aria-label="BIVEC Open Lab, inicio"', f'href="/{l}/" aria-label="{t("BIVEC Open Lab, inicio", l)}"')
     def col(c):
@@ -69,8 +69,8 @@ def buscador():
             r = va(u, l)
             if r and u != '/app/': pon(i, g, r, kw)
         pon('hub-' + l, 'page', f'/{l}/', 'home inicio accueil bivec')
-        if l == 'en': pon('hub-en-ds', 'page', '/en/datasets/', 'datasets open data')
-        o.append({'id': 'hub-app', 'group': 'page', 'url': '/app/', 'title': t('Mi cuenta', l), 'sub': {'en': 'Sign in, saved logo and Pro', 'pt': 'Entrar, logo salvo e Pro', 'fr': 'Connexion, logo enregistré et Pro'}[l], 'kw': 'account login sign in pricing plans conta entrar preços planos compte connexion prix tarifs'})
+        pon('hub-' + l + '-ds', 'page', e.ALIAS[l]['/en/datasets/'], 'datasets open data dados abertos donnees csv')
+        o.append({'id': 'hub-app', 'group': 'page', 'url': e.ALIAS[l]['/app/'], 'title': t('Mi cuenta', l), 'sub': {'en': 'Sign in, saved logo and Pro', 'pt': 'Entrar, logo salvo e Pro', 'fr': 'Connexion, logo enregistré et Pro'}[l], 'kw': 'account login sign in pricing plans conta entrar preços planos compte connexion prix tarifs'})
         B[l] = o
     return e.escribe('shared/bivec-cmdk.js', s.replace('/*BUSCA*/{}/*FIN*/', '/*BUSCA*/' + json.dumps(B, ensure_ascii=False, separators=(',', ':')) + '/*FIN*/'))
 def main():
@@ -78,7 +78,7 @@ def main():
     for l in ('en', 'pt', 'fr'):
         H, F = piezas(l); s = H + '\n<!--MAIN-->\n' + F + '\n'
         n += e.escribe(f'tools/espejo/plantilla/{l}.html', s)
-        esp = {r[l] for r in e.RUTAS.values() if r.get('espejo') and r.get(l)}
+        esp = {r[l] for r in e.RUTAS.values() if e.refleja(r, l)}
         for f in glob.glob(f'{e.RAIZ}/{l}/**/index.html', recursive=True):
             p = os.path.relpath(f, e.RAIZ)
             if '/' + p[:-10] in esp: continue

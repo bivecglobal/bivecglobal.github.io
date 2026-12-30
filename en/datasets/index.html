@@ -3,563 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Open Spanish Psychometric Datasets (N = 275,908) | BIVEC</title>
-  <meta name="description" content="Download 4 open Spanish psychometric CSV datasets with Croissant 1.0 metadata: PHQ/GAD (N = 275,908), Big Five (N = 2,518), RIASEC & CBI-19." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <title>Open Spanish Psychometric Datasets (CSV, CC BY) | BIVEC</title>
+  <meta name="description" content="Download four open CSV files with Spanish-language norms: PHQ-9 and GAD-7, Big Five, careers and burnout. With SHA-256, licence and Python/R code." />
   <link rel="canonical" href="https://somosbivec.com/en/datasets/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/" />
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
-  <meta property="og:title" content="Open Spanish Psychometric Reference Norms Datasets (Croissant 1.0)" />
-  <meta property="og:description" content="Zero-PII Hispanic empirical reference norms in CSV (SHA-256 verified): PHQ-9/GAD-7/PHQ-ADS (N = 275,908) + PROMIS T crosswalks + IRT-EAP RCI, and Big Five BF-ES (N = 2,518)." />
+  <meta property="og:title" content="Open Spanish Psychometric Datasets (CSV, CC BY) | BIVEC" />
+  <meta property="og:description" content="Download four open CSV files with Spanish-language norms: PHQ-9 and GAD-7, Big Five, careers and burnout. With SHA-256, licence and Python/R code." />
   <meta property="og:url" content="https://somosbivec.com/en/datasets/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-{
-  "@context": {
-    "@language": "en",
-    "@vocab": "https://schema.org/",
-    "citeAs": "cr:citeAs",
-    "column": "cr:column",
-    "conformsTo": "dct:conformsTo",
-    "cr": "http://mlcommons.org/croissant/",
-    "data": {
-      "@id": "cr:data",
-      "@type": "@json"
-    },
-    "dataType": {
-      "@id": "cr:dataType",
-      "@type": "@vocab"
-    },
-    "dct": "http://purl.org/dc/terms/",
-    "extract": "cr:extract",
-    "field": "cr:field",
-    "fileObject": "cr:fileObject",
-    "recordSet": "cr:recordSet",
-    "sc": "https://schema.org/",
-    "source": "cr:source"
-  },
-  "@type": "sc:Dataset",
-  "@id": "https://somosbivec.com/en/datasets/#croissant-dataset",
-  "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "BIVEC Open Spanish Psychometric Reference Datasets (PHQ-9/GAD-7, Big Five BF-ES, 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis)",
-  "description": "Open-access, zero-PII Spanish psychometric reference norm tables and meta-analytic datasets compiled by BIVEC Open Lab: stratified Hispanic PHQ-9/PHQ-8/GAD-7/PHQ-ADS norms (N = 275,908; open_norms_es.csv), pan-Hispanic Big Five IPIP-NEO-120 norms (N = 2,518; bf_es_norm_summary.csv), 22-country Hispanic vocational career & salary crosswalk (hispanic_career_crosswalk_v1.csv), and the Spanish CBI-19 Burnout REGEMA v1.5 reliability generalization dataset (22 reports; BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv).",
-  "url": "https://somosbivec.com/en/datasets/",
-  "version": "1.1.0",
-  "datePublished": "2026-12-18",
-  "dateModified": "2026-12-22",
-  "inLanguage": [
-    "es",
-    "en"
-  ],
-  "isAccessibleForFree": true,
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "sameAs": [
-    "https://huggingface.co/datasets/bivec-open-lab/open-norms-es",
-    "https://doi.org/10.6084/m9.figshare.35444722",
-    "https://doi.org/10.5281/zenodo.25072172",
-      "https://doi.org/10.6084/m9.figshare.35481298",
-      "https://doi.org/10.6084/m9.figshare.35481310"
-  ],
-  "keywords": [
-    "PHQ-9",
-    "PHQ-8",
-    "GAD-7",
-    "PHQ-ADS",
-    "Big Five",
-    "IPIP-NEO-120",
-    "Spanish psychometrics",
-    "Hispanic norms",
-    "PROMIS T",
-    "IRT-EAP",
-    "Reliable Change Index",
-    "Copenhagen Burnout Inventory",
-    "CBI-19",
-    "REGEMA meta-analysis",
-    "Holland RIASEC",
-    "Hispanic career crosswalk",
-    "open science"
-  ],
-  "creator": {
-    "@type": "sc:Person",
-    "@id": "https://somosbivec.com/nosotros/#person",
-    "name": "Jaime Alexander Imbaquingo Castro",
-    "url": "https://somosbivec.com/nosotros/",
-    "sameAs": [
-      "https://orcid.org/0009-0001-3526-946X",
-      "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-      "https://alexandericastro.github.io/"
-    ]
-  },
-  "publisher": {
-    "@type": "sc:Organization",
-    "@id": "https://somosbivec.com/#organization",
-    "name": "BIVEC Open Lab",
-    "url": "https://somosbivec.com/",
-    "sameAs": [
-      "https://github.com/bivecglobal",
-      "https://pypi.org/project/bivec-psychometrics/",
-      "https://huggingface.co/bivec-open-lab",
-      "https://zenodo.org/communities/psicometria-abierta"
-    ]
-  },
-  "citeAs": "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Datasets: PHQ-9/GAD-7 Norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
-  "distribution": [
-    {
-      "@type": ["sc:DataDownload", "cr:FileObject"],
-      "@id": "open_norms_es.csv",
-      "name": "open_norms_es.csv",
-      "description": "Stratified Hispanic empirical norms, mid-rank percentiles, PROsetta Stone PROMIS T crosswalks, and IRT-GRM EAP theta/T scores for PHQ-9, PHQ-8, GAD-7, and PHQ-ADS (N = 275,908).",
-      "contentUrl": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv",
-      "encodingFormat": "text/csv",
-      "contentSize": "55284 B",
-      "sha256": "13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da"
-    },
-    {
-      "@type": ["sc:DataDownload", "cr:FileObject"],
-      "@id": "bf_es_norm_summary.csv",
-      "name": "bf_es_norm_summary.csv",
-      "description": "Operational pan-Hispanic reference norms (mean, SD, Cronbach's alpha, McDonald's omega, SEM) for the 5 OCEAN macrodomains of Big Five BF-ES / IPIP-NEO-120 (N = 2,518, 15 countries).",
-      "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv",
-      "encodingFormat": "text/csv",
-      "contentSize": "1501 B",
-      "sha256": "2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc"
-    },
-    {
-      "@type": ["sc:DataDownload", "cr:FileObject"],
-      "@id": "hispanic_career_crosswalk_v1.csv",
-      "name": "hispanic_career_crosswalk_v1.csv",
-      "description": "Open 22-country Spanish-speaking career, ISCO-08/ISCED-F 2013, O*NET SOC, salary, and employability crosswalk mapped to Holland RIASEC profiles (504 rows).",
-      "contentUrl": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv",
-      "encodingFormat": "text/csv",
-      "contentSize": "284075 B",
-      "sha256": "d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad"
-    },
-    {
-      "@type": ["sc:DataDownload", "cr:FileObject"],
-      "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
-      "name": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
-      "description": "PRISMA 2020 + REGEMA reliability generalization and sectoral benchmark master dataset for the Spanish Copenhagen Burnout Inventory (CBI-19, 22 empirical reports / 21 cohorts).",
-      "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
-      "encodingFormat": "text/csv",
-      "contentSize": "6157 B",
-      "sha256": "ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb"
+  <meta name="twitter:title" content="Open Spanish Psychometric Datasets (CSV, CC BY) | BIVEC" />
+  <meta name="twitter:description" content="Download four open CSV files with Spanish-language norms: PHQ-9 and GAD-7, Big Five, careers and burnout. With SHA-256, licence and Python/R code." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script src="../shared/bivec-paywall.js?v=20261229v394" defer></script>
+  <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-soft:active, .seg-tab:active, .cty-pill:active { transform:scale(0.985); }
     }
-  ],
-  "recordSet": [
-    {
-      "@type": "cr:RecordSet",
-      "@id": "phq_gad_norms",
-      "name": "phq_gad_norms",
-      "description": "Raw-to-norm lookup rows across 27 scale×stratum tables (13 unique Hispanic strata) for PHQ-9, PHQ-8, GAD-7, and PHQ-ADS.",
-      "field": [
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/scale",
-          "name": "scale",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "scale"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/stratum_id",
-          "name": "stratum_id",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "stratum_id"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/weighted",
-          "name": "weighted",
-          "dataType": "sc:Boolean",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "weighted"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/n_stratum",
-          "name": "n_stratum",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "n_stratum"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/stratum_mean",
-          "name": "stratum_mean",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "stratum_mean"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/stratum_sd",
-          "name": "stratum_sd",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "stratum_sd"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/raw_score",
-          "name": "raw_score",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "raw_score"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/percentile_midrank",
-          "name": "percentile_midrank",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "percentile_midrank"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/promis_t_prosetta",
-          "name": "promis_t_prosetta",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "promis_t_prosetta"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/eap_theta_hisp",
-          "name": "eap_theta_hisp",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "eap_theta_hisp"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/eap_se_theta",
-          "name": "eap_se_theta",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "eap_se_theta"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "phq_gad_norms/T_hisp_eap",
-          "name": "T_hisp_eap",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "open_norms_es.csv"
-            },
-            "extract": {
-              "column": "T_hisp_eap"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "bf_es_norms",
-      "name": "bf_es_norms",
-      "description": "Big Five BF-ES domain reliability and norm summary rows (general, female, male strata).",
-      "field": [
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/stratum",
-          "name": "stratum",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "stratum"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/domain_code",
-          "name": "domain_code",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "domain_code"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/domain_name",
-          "name": "domain_name",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "domain_name"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/total_sample_n",
-          "name": "total_sample_n",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "total_sample_n"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/mean",
-          "name": "mean",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "mean"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/sd",
-          "name": "sd",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "sd"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/cronbach_alpha",
-          "name": "cronbach_alpha",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "cronbach_alpha"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/mcdonald_omega",
-          "name": "mcdonald_omega",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "mcdonald_omega"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/sem",
-          "name": "sem",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "sem"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "bf_es_norms/sample_provenance",
-          "name": "sample_provenance",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "bf_es_norm_summary.csv"
-            },
-            "extract": {
-              "column": "sample_provenance"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "hispanic_career_crosswalk",
-      "name": "hispanic_career_crosswalk",
-      "description": "22-country Spanish career crosswalk mapping 24 career clusters to Holland RIASEC, ISCED-F 2013, ISCO-08, O*NET SOC, official salary and employability benchmarks.",
-      "field": [
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/cluster_id", "name": "cluster_id", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "cluster_id" } } },
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/career_family_es", "name": "career_family_es", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "career_family_es" } } },
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/riasec_primary", "name": "riasec_primary", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "riasec_primary" } } },
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/country_iso", "name": "country_iso", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "country_iso" } } },
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/salary_reference", "name": "salary_reference", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "salary_reference" } } },
-        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/official_source", "name": "official_source", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "official_source" } } }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "cbi19_regema_es",
-      "name": "cbi19_regema_es",
-      "description": "Study-level reliability generalization (REGEMA) and sectoral means (0-100) for Spanish Copenhagen Burnout Inventory (CBI-19) cohorts.",
-      "field": [
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/study_id", "name": "study_id", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "study_id" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/year", "name": "year", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "year" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/country", "name": "country", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "country" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/n_total", "name": "n_total", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "n_total" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/pb_m", "name": "pb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "pb_m" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/wb_m", "name": "wb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "wb_m" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/cb_m", "name": "cb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "cb_m" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_pb", "name": "a_pb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_pb" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_wb", "name": "a_wb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_wb" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_cb", "name": "a_cb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_cb" } } },
-        { "@type": "cr:Field", "@id": "cbi19_regema_es/doi", "name": "doi", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "doi" } } }
-      ]
+    :root {
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --line:#E2E8F0; --line-strong:#CBD5E1;
+      --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
+      --ok:#0F766E; --ok-soft:#ECFDF5;
+      --font-sans:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     }
-  ]
-}
-</script>
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
+    *:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.58; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    a, button, summary, label { touch-action:manipulation; }
+
+    main { max-width:1080px; margin:0 auto; padding:2.5rem 1.25rem 4.25rem; }
+    .hero-head { text-align:center; max-width:700px; margin:0 auto 1.65rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.82rem; border-radius:999px; margin-bottom:0.85rem; }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px var(--ok-soft); }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; margin:0 0 0.65rem; color:var(--ink); line-height:1.14; }
+    .lead { color:var(--muted); font-size:0.98rem; margin:0 auto; max-width:58ch; line-height:1.6; }
+
+    /* INTERRUPTOR 2 PESTAÑAS */
+    .seg-bar { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.4rem; max-width:580px; margin:0 auto 1.35rem; background:var(--subtle); border:1px solid var(--line); border-radius:14px; padding:0.32rem; }
+    .seg-tab { border:1px solid transparent; background:transparent; color:var(--muted); border-radius:10px; padding:0.68rem 0.9rem; font:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.12rem; transition:background 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s; text-align:center; }
+    .seg-tab strong { font-size:0.9rem; font-weight:700; color:inherit; }
+    .seg-tab span { font-size:0.74rem; color:var(--muted-2); font-weight:500; }
+    .seg-tab[aria-selected="true"] { background:#fff; color:var(--brand); border-color:var(--line-strong); box-shadow:0 2px 8px rgba(15,23,42,0.07); }
+    .seg-tab[aria-selected="true"] span { color:var(--ok); }
+
+    /* SELECTOR DE PAÍS SST */
+    .sst-bar { max-width:860px; margin:0 auto 1.25rem; text-align:center; }
+    .cty-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:0.42rem; margin-bottom:0.7rem; }
+    .cty-pill { border:1px solid var(--line-strong); background:#fff; color:var(--ink); border-radius:999px; min-height:36px; padding:0 0.88rem; font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; transition:all 0.14s; }
+    .cty-pill:hover { border-color:var(--brand); background:var(--subtle); }
+    .cty-pill.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+    .sst-context { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.45rem 0.75rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.95rem; font-size:0.8rem; color:var(--muted); }
+    .sst-context strong { color:var(--ink); }
+    .sst-mode-tag { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.73rem; font-weight:700; padding:0.18rem 0.55rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); }
+    .sst-mode-tag.local { background:#EEF2FF; color:#3730A3; }
+
+    /* BOTONES */
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:42px; padding:0 1.1rem; border-radius:10px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.86rem; font-weight:600; cursor:pointer; transition:background 0.14s, border-color 0.14s; width:100%; text-align:center; }
+    .btn:hover { background:var(--brand-h); border-color:var(--brand-h); }
+    .btn-soft { background:#fff; color:var(--ink); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .btn-auto { width:auto; min-height:38px; padding:0 0.95rem; font-size:0.82rem; }
+
+    /* 3 TARJETAS LIMPIAS */
+    .tiers-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; align-items:stretch; }
+    .tier-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.35rem 1.25rem; }
+    .tier-card.featured { border:2px solid var(--brand); box-shadow:0 12px 28px -16px rgba(20,43,71,0.28); position:relative; }
+    .tier-kicker { font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ok); margin-bottom:0.3rem; }
+    .tier-card.featured .tier-kicker { color:var(--brand); }
+    .tier-card h2, .tier-card h3 { margin:0 0 0.3rem; font-size:1.1rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
+    .tier-price { font-size:1.58rem; font-weight:800; color:var(--ink); letter-spacing:-0.03em; margin:0.15rem 0 0.28rem; line-height:1.15; }
+    .tier-price small { font-size:0.76rem; font-weight:500; color:var(--muted); letter-spacing:0; }
+    .tier-for { font-size:0.81rem; color:var(--muted); line-height:1.45; margin:0 0 0.95rem; min-height:2.35em; }
+    .tier-list { list-style:none; margin:0 0 1.2rem; padding:0; display:flex; flex-direction:column; gap:0.52rem; font-size:0.84rem; color:var(--ink); flex:1; }
+    .tier-list li { position:relative; padding-left:1.3rem; line-height:1.42; }
+    .tier-list li::before { content:""; position:absolute; left:0; top:0.32em; width:12px; height:12px; background:var(--ok); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center/contain; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center/contain; }
+    .tier-foot { margin:0.55rem 0 0; font-size:0.74rem; color:var(--muted-2); text-align:center; }
+
+    /* BARRA COMPACTA DE MUESTRAS Y CONFIANZA */
+    .samples-strip { margin-top:1.15rem; padding:0.85rem 1.1rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem 1rem; font-size:0.82rem; color:var(--muted); }
+    .samples-links { display:flex; flex-wrap:wrap; gap:0.5rem 0.95rem; align-items:center; }
+    .samples-links a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .trust-line { margin:0.8rem 0 0; text-align:center; font-size:0.79rem; color:var(--muted); }
+    .trust-line a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .checkout-notice { display:none; margin-top:0.9rem; background:#EEF3F9; border:1px solid #BFDBFE; color:#1E3A8A; border-radius:12px; padding:0.85rem 1rem; font-size:0.84rem; line-height:1.55; }
+
+    /* ACORDEONES DE APOYO (COMPARATIVA, SIMULADOR, PROFORMA) */
+    .support-stack { margin-top:2rem; display:grid; gap:0.75rem; }
+    .acc-box { border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; }
+    .acc-box > summary { list-style:none; cursor:pointer; padding:1rem 1.15rem; font-size:0.95rem; font-weight:700; color:var(--ink); display:flex; align-items:center; justify-content:space-between; gap:0.8rem; background:#fff; }
+    .acc-box > summary::-webkit-details-marker { display:none; }
+    .acc-box > summary:hover { background:var(--subtle); }
+    .acc-sub { display:block; font-size:0.79rem; font-weight:500; color:var(--muted); margin-top:0.15rem; }
+    .acc-plus { font-size:1.2rem; color:var(--brand); font-weight:500; flex-shrink:0; transition:transform 0.16s; }
+    .acc-box[open] .acc-plus { transform:rotate(45deg); }
+    .acc-body { padding:0 1.15rem 1.2rem; border-top:1px solid var(--line); }
+
+    /* TABLA COMPARATIVA */
+    .cmp-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .cmp-tbl { width:100%; border-collapse:collapse; font-size:0.83rem; min-width:560px; }
+    .cmp-tbl th, .cmp-tbl td { padding:0.72rem 0.85rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+    .cmp-tbl thead th { background:var(--subtle); font-size:0.78rem; font-weight:700; color:var(--ink); }
+    .cmp-tbl tbody tr:last-child td { border-bottom:none; }
+    .cmp-tbl th:not(:first-child), .cmp-tbl td:not(:first-child) { text-align:center; width:19%; }
+    .cmp-tbl td.hi-col, .cmp-tbl th.hi-col { background:#F8FAFC; }
+    .cmp-yes { color:var(--ok); font-weight:600; }
+    .cmp-no { color:#94A3B8; }
+
+    /* SIMULADOR Y PROFORMA */
+    .sim-box { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; margin-top:1rem; }
+    .sim-slider-wrap label { display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--ink); margin-bottom:0.45rem; }
+    .sim-slider-wrap input[type="range"] { width:100%; accent-color:var(--brand); cursor:pointer; }
+    .sim-kpis { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:0.85rem; }
+    .sim-kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:0.85rem 0.9rem; }
+    .sim-kpi span { display:block; font-size:0.74rem; color:var(--muted); margin-bottom:0.2rem; }
+    .sim-kpi strong { display:block; font-size:1.12rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .sim-kpi.ok strong { color:var(--ok); }
+    .sim-rec { margin-top:0.8rem; font-size:0.83rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:10px; padding:0.7rem 0.9rem; }
+    .prof-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem; margin:1rem 0 0.9rem; }
+    .prof-grid label { display:block; font-size:0.79rem; font-weight:600; margin-bottom:0.28rem; color:var(--ink); }
+    .prof-grid input, .prof-grid select { width:100%; height:40px; padding:0 0.72rem; border:1px solid var(--line-strong); border-radius:8px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
+
+    /* SECCIONES INFERIORES */
+    .sec { padding-top:2.2rem; border-top:1px solid var(--line); margin-top:2.2rem; }
+    .sec h2 { font-size:clamp(1.2rem, 2.2vw, 1.48rem); font-weight:700; letter-spacing:-0.02em; margin:0 0 0.4rem; color:var(--ink); }
+    .sec-sub { color:var(--muted); font-size:0.9rem; margin:0 0 1.2rem; max-width:62ch; }
+    .comp-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.85rem; }
+    .comp-card { background:#fff; border:1px solid var(--line); border-radius:13px; padding:1.05rem 1.1rem; }
+    .comp-card h3 { margin:0 0 0.35rem; font-size:0.93rem; font-weight:700; color:var(--ink); }
+    .comp-card p { margin:0; font-size:0.82rem; color:var(--muted); line-height:1.55; }
+    .faq-list { border-top:1px solid var(--line); }
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-item summary { list-style:none; cursor:pointer; padding:0.92rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; font-size:1.15rem; color:var(--brand); font-weight:500; flex-shrink:0; }
+    .faq-item[open] summary::after { content:"−"; }
+    .faq-item p { margin:0 0 0.95rem; font-size:0.86rem; color:var(--muted); line-height:1.6; max-width:72ch; }
+
+    @media (max-width:960px) {
+      .tiers-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .comp-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:720px) {
+      main { padding:1.85rem 1rem 3.25rem; }
+      .seg-bar { grid-template-columns:1fr; }
+      .tiers-grid, .sim-kpis { grid-template-columns:1fr; }
+      .tier-for { min-height:0; }
+    }
+  </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
-  <script src="/shared/bivec-chrome.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <style>
-    :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
-      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
-      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    main { max-width:980px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
-    .eyebrow { display:inline-flex; align-items:center; font-size:0.78rem; font-weight:600; color:var(--ok); background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:0.9rem; }
-    h1 { font-size:clamp(1.75rem, 3.5vw, 2.35rem); font-weight:700; letter-spacing:-0.03em; line-height:1.15; margin:0 0 0.7rem; }
-    .lead { font-size:0.98rem; color:var(--muted); max-width:68ch; margin:0 0 1.4rem; }
-    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.79rem; color:var(--muted-2); margin:-0.25rem 0 1.1rem; }
-    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.3rem; margin-bottom:1.15rem; }
-    .card h2 { font-size:1.1rem; margin:0 0 0.5rem; color:var(--brand); }
-    .card p { font-size:0.88rem; color:var(--muted); margin:0 0 0.85rem; }
-    .sha { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.75rem; color:var(--muted-2); word-break:break-all; background:var(--subtle); padding:0.45rem 0.65rem; border-radius:8px; border:1px solid var(--line); margin-bottom:0.85rem; }
-    .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; }
-    .btn { display:inline-flex; align-items:center; height:37px; padding:0 0.9rem; border-radius:8px; border:1px solid var(--brand); background:var(--brand); color:#fff; font-size:0.82rem; font-weight:600; }
-    .btn:hover { background:var(--brand-hover); }
-    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
-    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
-    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.35rem; }
-    table { width:100%; border-collapse:collapse; font-size:0.83rem; min-width:520px; }
-    th, td { padding:0.55rem 0.72rem; border-bottom:1px solid var(--line); text-align:left; }
-    th { background:var(--subtle); font-weight:600; }
-    tr:last-child td { border-bottom:none; }
-    .code-box { background:#0F172A; color:#E2E8F0; border-radius:10px; padding:0.95rem 1.1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.81rem; overflow-x:auto; line-height:1.55; white-space:pre; margin:0.65rem 0 0.75rem; }
-  </style>
-  <meta property="og:locale" content="en_US" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
-  <script src="/shared/bivec-movil.js?v=20261229v393" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "PHQ-9, PHQ-8 and GAD-7 norms (N = 275,908)", "description": "Percentiles, means and PROMIS T equivalents for Peru, Colombia, Mexico, US Hispanic people and reference groups. The manual also analyses 64,745 people from Spain.", "url": "https://somosbivec.com/en/datasets/", "inLanguage": "es", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "sameAs": "https://doi.org/10.6084/m9.figshare.35444722", "creator": {"@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X"}, "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv", "sha256": "13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da"}}, {"@type": "Dataset", "name": "Big Five norms, IPIP-NEO-120 (N = 2,518)", "description": "Means, standard deviations and reliability of the five traits in 15 Spanish-speaking countries, overall and by sex. It is an online convenience sample.", "url": "https://somosbivec.com/en/datasets/", "inLanguage": "es", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "sameAs": "https://doi.org/10.5281/zenodo.25072172", "creator": {"@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X"}, "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv", "sha256": "2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc"}}, {"@type": "Dataset", "name": "Careers and interests in 22 countries", "description": "24 career families linked to Holland codes, ISCED-F, ISCO-08 and O*NET, with official salary references where they exist.", "url": "https://somosbivec.com/en/datasets/", "inLanguage": "es", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "sameAs": "https://doi.org/10.6084/m9.figshare.35481298", "creator": {"@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X"}, "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv", "sha256": "d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad"}}, {"@type": "Dataset", "name": "Burnout CBI-19: reliability in 22 reports", "description": "Means, deviations and Cronbach’s alpha from 22 reports with Spanish-speaking workers, with verified DOIs and R code.", "url": "https://somosbivec.com/en/datasets/", "inLanguage": "es", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "sameAs": "https://doi.org/10.6084/m9.figshare.35481310", "creator": {"@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X"}, "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv", "sha256": "ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BIVEC Open Lab", "item": "https://somosbivec.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Open data", "item": "https://somosbivec.com/en/datasets/"}]}]}</script>
+<style>.pr{max-width:760px;margin:0 auto}.pr .hero-head{text-align:left;margin:0 0 1.4rem;max-width:none}.pr .lead{margin:0}.pr h2{font-size:1.18rem;margin:1.9rem 0 .5rem;letter-spacing:-.015em}.pr p,.pr li{font-size:1rem;line-height:1.7}.pr p{margin:0 0 .8rem}.pr ul{margin:0 0 .8rem;padding-left:1.15rem}.pr li{margin:0 0 .45rem}.pr main a,.pr section a:not(.btn){color:var(--brand);text-decoration:underline;text-underline-offset:2px}.pr-mig{font-size:.86rem;color:var(--muted);margin:0 0 1rem}.pr-mig a{color:var(--ok);font-weight:600}.pr-uno{margin:1.2rem auto 0;max-width:720px;text-align:center;font-size:.95rem;color:var(--muted)}.pr-uno strong{color:var(--ink)}.acc-box>summary{min-height:48px}.acc-body p{font-size:.95rem;line-height:1.65;margin:.9rem 0 0;color:var(--muted)}.cta-caja{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.25rem;margin:0 0 1rem}.cta-caja h2{margin:0 0 .4rem}.cta-fila{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}.cta-fila .btn{width:auto;min-height:44px}.cta-ir{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.pr section .cta-ir a{display:block;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:inherit}.cta-ir strong{display:block;color:var(--ink)}.cta-ir span{font-size:.88rem;color:var(--muted)}.cta-campo{width:100%;max-width:340px;height:46px;padding:0 .8rem;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}.sha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;overflow-wrap:anywhere;background:var(--subtle);border-radius:8px;padding:.6rem .7rem;margin:0 0 .7rem}.pr pre{overflow:auto;background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.9rem;font-size:.8rem;line-height:1.55}@media(max-width:820px){.tiers-grid{grid-template-columns:1fr}}</style>
 </head>
-<body data-serie="proyecto">
+<body>
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
-<!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
     <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
@@ -620,6 +244,7 @@
           </div>
         </div>
       </div>
+      <a class="bvc-nav-link" href="/en/plans/#planes">Plans</a>
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">More <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Project and community">
@@ -630,7 +255,9 @@
           </div>
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">The project</div>
+          <a class="bvc-dd-a" href="/en/about/"><strong>About BIVEC</strong><span>Who makes it and with which sources</span></a>
           <a class="bvc-dd-a" href="/en/bivec-psy/"><strong>AI standard (BIVEC-PSY)</strong><span>How we evaluate AI systems</span></a>
+          <a class="bvc-dd-a" href="/en/api/"><strong>Developers</strong><span>API and open source</span></a>
           <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practise and replicate</span></a>
           </div>
         </div>
@@ -640,7 +267,7 @@
     <div class="bvc-actions">
       <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Search a tool, test or question — Ctrl K" title="Search a tool, test or question — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
       <button type="button" class="bvc-tema" data-bvc-tema aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Sign in</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>My account</span></span></a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/en/account/" rel="nofollow"><span class="bvc-acct-out">Sign in</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>My account</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -648,104 +275,32 @@
   </div>
 </header>
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Mobile navigation"><details class="bvc-mob-acc"><summary>Tests <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Psychological</div><a class="bvc-mob-a" href="/en/big-five-personality-test/">Personality (Big Five)</a><a class="bvc-mob-a" href="/en/phq-9-gad-7-test/">Depression and anxiety (PHQ-9 / GAD-7)</a><a class="bvc-mob-a" href="/en/holland-code-career-test/">Career interests (Holland)</a><a class="bvc-mob-a" href="/en/burnout-test-cbi/">Burnout (CBI-19)</a><a class="bvc-mob-a" href="/en/rosenberg-self-esteem-scale/">Self-esteem (Rosenberg)</a><a class="bvc-mob-a bvc-dd-todo" href="/en/tests/">See all tests →</a></div></details><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Tables and 600 DPI graphs</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Clinical Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve + DeLong</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text, networks and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network psychometrics</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio →</a></div></details><details class="bvc-mob-acc"><summary>Calculators <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Theses and surveys</div><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Clean a survey</a><a class="bvc-mob-a" href="/en/tools/which-statistical-test-selector/">Which test should I use?</a><a class="bvc-mob-a" href="/en/tools/expert-content-validity-form-word/">Expert review form</a><div class="bvc-dd-label">APA 7 calculators</div><a class="bvc-mob-a" href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's alpha and omega</a><a class="bvc-mob-a" href="/en/tools/aikens-v-content-validity/">Aiken's V</a><a class="bvc-mob-a" href="/en/tools/sample-size-calculator/">Sample size</a><a class="bvc-mob-a" href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk</a><a class="bvc-mob-a" href="/en/tools/spearman-pearson-correlation-apa7/">Spearman and Pearson</a><a class="bvc-mob-a bvc-dd-todo" href="/en/tools/">See all calculators →</a></div></details><details class="bvc-mob-acc"><summary>More <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Take part</div><a class="bvc-mob-a" href="/en/volunteering/">Online volunteering</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Contribute your thesis or dataset</a><div class="bvc-dd-label">The project</div><a class="bvc-mob-a" href="/en/bivec-psy/">AI standard (BIVEC-PSY)</a><a class="bvc-mob-a" href="/en/datasets/">Open datasets</a></div></details></nav>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation"><details class="bvc-mob-acc"><summary>Tests <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Psychological</div><a class="bvc-mob-a" href="/en/big-five-personality-test/">Personality (Big Five)</a><a class="bvc-mob-a" href="/en/phq-9-gad-7-test/">Depression and anxiety (PHQ-9 / GAD-7)</a><a class="bvc-mob-a" href="/en/holland-code-career-test/">Career interests (Holland)</a><a class="bvc-mob-a" href="/en/burnout-test-cbi/">Burnout (CBI-19)</a><a class="bvc-mob-a" href="/en/rosenberg-self-esteem-scale/">Self-esteem (Rosenberg)</a><a class="bvc-mob-a bvc-dd-todo" href="/en/tests/">See all tests →</a></div></details><details class="bvc-mob-acc"><summary>Studio <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Tables and 600 DPI graphs</div><a class="bvc-mob-a" href="/en/tools/table-1-generator/">Clinical Table 1</a><a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a><a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC curve + DeLong</a><a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a><a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a><div class="bvc-dd-label">Text, networks and models</div><a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a><a class="bvc-mob-a" href="/en/tools/psychometric-network-analysis/">Network psychometrics</a><a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">Machine learning</a><a class="bvc-mob-a bvc-dd-todo" href="/en/studio/">Open BIVEC Studio →</a></div></details><details class="bvc-mob-acc"><summary>Calculators <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Theses and surveys</div><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Clean a survey</a><a class="bvc-mob-a" href="/en/tools/which-statistical-test-selector/">Which test should I use?</a><a class="bvc-mob-a" href="/en/tools/expert-content-validity-form-word/">Expert review form</a><div class="bvc-dd-label">APA 7 calculators</div><a class="bvc-mob-a" href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach's alpha and omega</a><a class="bvc-mob-a" href="/en/tools/aikens-v-content-validity/">Aiken's V</a><a class="bvc-mob-a" href="/en/tools/sample-size-calculator/">Sample size</a><a class="bvc-mob-a" href="/en/tools/shapiro-wilk-normality-test/">Shapiro-Wilk</a><a class="bvc-mob-a" href="/en/tools/spearman-pearson-correlation-apa7/">Spearman and Pearson</a><a class="bvc-mob-a bvc-dd-todo" href="/en/tools/">See all calculators →</a></div></details><a class="bvc-mob-a" href="/en/plans/#planes">Plans</a><details class="bvc-mob-acc"><summary>More <svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="bvc-mob-acc-body"><div class="bvc-dd-label">Take part</div><a class="bvc-mob-a" href="/en/volunteering/">Online volunteering</a><a class="bvc-mob-a" href="/en/survey-data-cleaner/">Contribute your thesis or dataset</a><div class="bvc-dd-label">The project</div><a class="bvc-mob-a" href="/en/about/">About BIVEC</a><a class="bvc-mob-a" href="/en/bivec-psy/">AI standard (BIVEC-PSY)</a><a class="bvc-mob-a" href="/en/api/">Developers</a><a class="bvc-mob-a" href="/en/datasets/">Open datasets</a></div></details></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
-<!-- BIVEC:HEADER:END -->
 <nav class="bvm-tabs no-print" aria-label="Mobile main navigation"><a href="/en/tests/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Tests</span></a><a href="/en/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/en/tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
-
 <main id="main-content" data-medida="amplia">
-  <span class="eyebrow">MLCommons Croissant 1.0 · SHA-256 Verified · CC BY 4.0 / CC BY-SA 4.0 · no personal data</span>
-  <h1>Open Spanish Psychometric Reference Norms Datasets</h1>
-  <p class="lead">Machine-readable, aggregate-only Spanish psychometric norm tables (no personal data) published with embedded <strong>MLCommons Croissant 1.0 JSON-LD</strong> for Google Dataset Search, Hugging Face, R, Python, and reproducible research.</p>
-
-  <section class="card">
-    <h2>Dataset 1: Hispanic PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Empirical Norms (Manual N = 275,908)</h2>
-    <p>Machine-readable empirical norm strata in <code>open_norms_es.csv</code> covering 4 countries (Peru ENDES 2018–2025, Colombia Cali face-to-face and university cohorts, Mexico medical students, Peru YACHAY outpatient clinic, and US Hispanic CDC NHIS/NHANES), accompanied by Spain INE EESE/ESdE (N = 64,745) analyses in the 37-page technical manual. Includes mid-rank percentiles, PROsetta Stone PROMIS T equivalences, and Hispanic IRT-GRM EAP theta/T scores.</p>
-    <div class="sha">File: open_norms_es.csv · Size: 55,284 B · SHA-256: 13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da</div>
-    <div class="btn-row">
-      <a class="btn" href="/test-phq-gad-es/archivos/open_norms_es.csv" download>Download open_norms_es.csv ↓</a>
-      <button type="button" class="btn btn-soft" onclick="BivecCopy('13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da', this, '✓ SHA-256 copied')">Copy SHA-256</button>
-      <a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer">PHQ-GAD Manual DOI ↗</a>
-      <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Dataset ↗</a>
-    </div>
-  </section>
-
-  <section class="card">
-<h2>Dataset 2: Big Five BF-ES (IPIP-NEO-120) Pan-Hispanic Domain Norms (N = 2,518)</h2>
-    <p>Operational reference norms across 15 Spanish-speaking countries (general, female, and male strata) for Neuroticism, Extraversion, Openness, Agreeableness, and Conscientiousness, including Cronbach's α (0.78–0.89), McDonald's ω (0.79–0.89), and SEM. License: <strong>CC BY-SA 4.0</strong> (aligned with IPIP-NEO-120 Spanish adaptation).</p>
-    <div class="sha">File: bf_es_norm_summary.csv · Size: 1,501 B · SHA-256: 2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc</div>
-    <div class="btn-row">
-      <a class="btn" href="/test-big-five-es/archivos/bf_es_norm_summary.csv" download>Download bf_es_norm_summary.csv ↓</a>
-      <button type="button" class="btn btn-soft" onclick="BivecCopy('2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc', this, '✓ SHA-256 copied')">Copy SHA-256</button>
-      <a class="btn btn-soft" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">BF-ES Manual DOI ↗</a>
-    </div>
-  
-</section>
-
-  <section class="card">
-<h2>Dataset 3: Hispanic Vocational Career Crosswalk (22 Jurisdictions · 6 Official Salary Markets · BIVEC-MT-03)</h2>
-    <p>Open crosswalk mapping 24 career families across 22 Spanish-speaking countries/territories (Latin America, Spain, and US Hispanic) to Holland RIASEC primary codes, UNESCO ISCED-F 2013, ILO ISCO-08, O*NET SOC anchors, official salary ranges, and employability benchmarks.</p>
-    <div class="sha">File: hispanic_career_crosswalk_v1.csv · Size: 284,075 B · SHA-256: d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad</div>
-    <div class="btn-row">
-      <a class="btn" href="/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv" download>Download hispanic_career_crosswalk_v1.csv ↓</a>
-      <button type="button" class="btn btn-soft" onclick="BivecCopy('d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad', this, '✓ SHA-256 copied')">Copy SHA-256</button>
-      <a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer">Vocational Manual DOI ↗</a>
-    </div>
-  
-</section>
-
-  <section class="card">
-<h2>Dataset 4: Spanish CBI-19 Burnout REGEMA v1.5 Reliability Generalization Meta-Analysis (22 Reports)</h2>
-    <p>Reproducible PRISMA 2020 + REGEMA master table compiling 22 empirical Spanish-speaking reports (21 independent cohorts) for the Copenhagen Burnout Inventory (CBI-19): verified DOIs, 0–100 subscale means/SDs (PB, WB, CB), sample Cronbach's α (pooled α = 0.87–0.91), and reliability induction flags. Accompanied by full R <code>metafor</code> replication code.</p>
-    <div class="sha">File: BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv · Size: 6,157 B · SHA-256: ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb</div>
-    <div class="btn-row">
-      <a class="btn" href="/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" download>Download REGEMA CBI-19 CSV ↓</a>
-      <button type="button" class="btn btn-soft" onclick="BivecCopy('ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb', this, '✓ SHA-256 copied')">Copy SHA-256</button>
-      <a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer">CBI-19 &amp; REGEMA DOI ↗</a>
-      <a class="btn btn-soft" href="/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" download>Download R metafor Script ↓</a>
-    </div>
-  
-</section>
-
-  <h2 style="font-size:1.18rem;margin:1.75rem 0 0.6rem;">Schema Overview (Croissant 1.0 Fields)</h2>
-<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
-    <table>
-      <thead><tr><th>File</th><th>Columns</th><th>License</th></tr></thead>
-      <tbody>
-        <tr><td><code>open_norms_es.csv</code></td><td><code>scale, stratum_id, weighted, n_stratum, stratum_mean, stratum_sd, raw_score, percentile_midrank, promis_t_prosetta, eap_theta_hisp, eap_se_theta, T_hisp_eap</code></td><td>CC BY 4.0</td></tr>
-        <tr><td><code>bf_es_norm_summary.csv</code></td><td><code>stratum, domain_code, domain_name, total_sample_n, mean, sd, cronbach_alpha, mcdonald_omega, sem, sample_provenance</code></td><td>CC BY-SA 4.0</td></tr>
-        <tr><td><code>hispanic_career_crosswalk_v1.csv</code></td><td><code>cluster_id, career_family_es, cine_f_2013, cine_f_label, riasec_primary, job_zone_range, onet_soc_anchors, isco08_codes, country_iso, country_name, currency, salary_reference, employability_reference, official_source, license</code></td><td>CC BY 4.0 / O*NET</td></tr>
-        <tr><td><code>BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv</code></td><td><code>study_id, short, year, country, sector_group, sector_detail, cohort_key, n_total, n_pb, n_wb, n_cb, scale, pb_m, pb_sd, wb_m, wb_sd, cb_m, cb_sd, a_pb, a_wb, a_cb, rel_induction, doi, source_note</code></td><td>CC BY 4.0</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 style="font-size:1.18rem;margin:1.5rem 0 0.6rem;">Load Directly in Python or R</h2>
-  <pre class="code-box" tabindex="0"><code id="codePyR"># Python (pandas)
+<div class="pr"><p class="pr-mig"><a href="/en/">BIVEC Open Lab</a> › Open data</p><div class="hero-head"><h1>Open psychometric datasets in Spanish</h1><p class="lead">Four free CSV files with norms and studies from Spanish-speaking people. They contain only group totals, never one person’s answers.</p></div>
+<section class="cta-caja"><h2>PHQ-9, PHQ-8 and GAD-7 norms (N = 275,908)</h2><p>Percentiles, means and PROMIS T equivalents for Peru, Colombia, Mexico, US Hispanic people and reference groups. The manual also analyses 64,745 people from Spain.</p><p><strong>What it is for:</strong> Compare a sample, teach how norms work or repeat the tables in your own code.</p><p class="sha">open_norms_es.csv · Size: 55 KB · Licence: CC BY 4.0<br>SHA-256: 13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da<br>Columns: scale, stratum_id, weighted, n_stratum, stratum_mean, stratum_sd, raw_score, percentile_midrank, promis_t_prosetta, eap_theta_hisp, eap_se_theta, T_hisp_eap</p><div class="cta-fila"><a class="btn" href="/test-phq-gad-es/archivos/open_norms_es.csv" download>Download CSV</a><button type="button" class="btn btn-soft" data-copia="13f0334158cc5d30bd26b77aae0fa70c8059a47e1ff9dc0324fc580f78c9b1da" data-ok="Copied">Copy SHA-256</button><a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer">DOI ↗</a></div></section>
+<section class="cta-caja"><h2>Big Five norms, IPIP-NEO-120 (N = 2,518)</h2><p>Means, standard deviations and reliability of the five traits in 15 Spanish-speaking countries, overall and by sex. It is an online convenience sample.</p><p><strong>What it is for:</strong> Turn raw scores in Spanish into T scores and check the reliability you should expect.</p><p class="sha">bf_es_norm_summary.csv · Size: 1.5 KB · Licence: CC BY-SA 4.0<br>SHA-256: 2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc<br>Columns: stratum, domain_code, domain_name, total_sample_n, mean, sd, cronbach_alpha, mcdonald_omega, sem, sample_provenance</p><div class="cta-fila"><a class="btn" href="/test-big-five-es/archivos/bf_es_norm_summary.csv" download>Download CSV</a><button type="button" class="btn btn-soft" data-copia="2830ae9379310a657231d60f9ffc44232e5c9e9b33800d0b54a21e4982072fcc" data-ok="Copied">Copy SHA-256</button><a class="btn btn-soft" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">DOI ↗</a></div></section>
+<section class="cta-caja"><h2>Careers and interests in 22 countries</h2><p>24 career families linked to Holland codes, ISCED-F, ISCO-08 and O*NET, with official salary references where they exist.</p><p><strong>What it is for:</strong> Build career guidance tools or link interests with jobs.</p><p class="sha">hispanic_career_crosswalk_v1.csv · Size: 284 KB · Licence: CC BY 4.0 / O*NET<br>SHA-256: d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad<br>Columns: cluster_id, career_family_es, cine_f_2013, cine_f_label, riasec_primary, job_zone_range, onet_soc_anchors, isco08_codes, country_iso, country_name, currency, salary_reference, employability_reference, official_source, license</p><div class="cta-fila"><a class="btn" href="/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv" download>Download CSV</a><button type="button" class="btn btn-soft" data-copia="d5150c78ce87e68970ffc9a83c5b43ad2954ff95cda6512a23083219659813ad" data-ok="Copied">Copy SHA-256</button><a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer">DOI ↗</a></div></section>
+<section class="cta-caja"><h2>Burnout CBI-19: reliability in 22 reports</h2><p>Means, deviations and Cronbach’s alpha from 22 reports with Spanish-speaking workers, with verified DOIs and R code.</p><p><strong>What it is for:</strong> Repeat the meta-analysis or add your own study.</p><p class="sha">BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv · Size: 6 KB · Licence: CC BY 4.0<br>SHA-256: ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb<br>Columns: study_id, short, year, country, sector_group, sector_detail, cohort_key, n_total, n_pb, n_wb, n_cb, scale, pb_m, pb_sd, wb_m, wb_sd, cb_m, cb_sd, a_pb, a_wb, a_cb, rel_induction, doi, source_note</p><div class="cta-fila"><a class="btn" href="/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" download>Download CSV</a><button type="button" class="btn btn-soft" data-copia="ea3e65e8eb6397f3d3d7b9663244ca1ca54d59fabb2c7951e0ab5130b15abaeb" data-ok="Copied">Copy SHA-256</button><a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer">DOI ↗</a></div></section>
+<section><h2>Load the files in Python or R</h2><pre tabindex="0"><code id="codigoPyR"># Python
 import pandas as pd
-df_phq    = pd.read_csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
-df_bf     = pd.read_csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
-df_voc    = pd.read_csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
-df_regema = pd.read_csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")
+df_phq = pd.read_csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
+df_bf = pd.read_csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
+df_voc = pd.read_csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
+df_cbi = pd.read_csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")
 
-# R (Base R)
-df_phq    &lt;- read.csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
-df_bf     &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
-df_voc    &lt;- read.csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
-df_regema &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")</code></pre>
-  <div class="btn-row" style="margin-bottom:1.25rem;">
-    <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codePyR').textContent, this, '✓ Code copied')">Copy Python / R snippet</button>
-    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Datasets: PHQ-9/GAD-7 Norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/', this, '✓ Citation copied')">Copy Dataset Citation (APA 7)</button>
-  </div>
-  <div class="bvc-autoria"><div class="byline">
-    <span>Curated by Jaime Alexander Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-26">Updated: Dec 26, 2026</time>
-  </div></div>
+# R
+df_phq &lt;- read.csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
+df_bf &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
+df_voc &lt;- read.csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
+df_cbi &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")</code></pre><p><button type="button" class="btn btn-soft btn-auto" data-copia="#" data-ok="Copied">Copy the code</button></p></section>
+<section><h2>How to cite</h2><p>Imbaquingo Castro, J. A. (2026). Open Spanish psychometric reference datasets (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/</p></section>
+<section class="cta-caja" style="margin-top:1.4rem"><p style="margin:0">These norms describe Spanish-speaking samples. Do not use them to score people who answered in English. The answers given to the English tests on this site are kept in a separate database and have not been published yet.</p></section></div>
 </main>
 
-<!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
   <div class="bvc-ftr-in">
     <div class="bvc-ftr-grid">
@@ -775,11 +330,17 @@ df_regema &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC
         <a href="/en/tools/psychometric-network-analysis/">Network psychometrics (EBICglasso)</a>
         <a href="/en/survey-data-cleaner/">Clean Google Forms surveys</a>
         <a href="/en/tools/">Free APA 7 calculators</a>
-        <a href="/app/" rel="nofollow">My account</a>
+        <a href="/en/plans/#planes">Plans and features</a>
+        <a href="/en/account/" rel="nofollow">My account</a>
       </div>
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Project and API</p>
+        <a href="/en/about/">About the project</a>
+        <a href="/en/privacy/">Privacy and anonymity</a>
+        <a href="/en/accessibility/">Accessibility (WCAG 2.1 AA)</a>
+        <a href="/en/terms/">Terms and refunds</a>
+        <a href="/en/api/">For developers (API and code)</a>
         <a href="/en/volunteering/">Online volunteering (4 stories)</a>
       </div>
       <div class="bvc-ftr-col">
@@ -796,6 +357,8 @@ df_regema &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC
     </div>
   </div>
 </footer>
-<!-- BIVEC:FOOTER:END -->
+
+<script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copia]");if(!b)return;var t=b.dataset.copia==="#"?document.getElementById("codigoPyR").textContent:b.dataset.copia;if(window.BivecCopy)window.BivecCopy(t,b,"✓ "+b.dataset.ok);});</script>
 </body>
 </html>
