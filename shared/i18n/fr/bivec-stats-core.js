@@ -990,7 +990,7 @@
     for (var i = 0; i < N; i++) {
       if (countMat[i].length !== K) return { error: "Toutes les lignes doivent avoir le même nombre de catégories." };
       for (var jc = 0; jc < K; jc++) {
-        if (!Number.isInteger(countMat[i][jc]) || countMat[i][jc] < 0) return { error: "Los conteos de jueces deben ser números enteros mayores o iguales a 0 (revisa fila " + (i + 1) + ")." };
+        if (!Number.isInteger(countMat[i][jc]) || countMat[i][jc] < 0) return { error: "Les nombres de juges doivent être des entiers supérieurs ou égaux à 0 (vérifiez la ligne  " + (i + 1) + ")." };
       }
       var rs = countMat[i].reduce(function (a, b) { return a + b; }, 0);
       if (rs !== n) return { error: "Fleiss exige le même nombre de juges (n = " + n + ") à chaque ligne (vérifiez la ligne " + (i + 1) + ")." };
@@ -1800,7 +1800,7 @@
     var ratio = Number(opts.ratio || 1);
 
     if (!Number.isFinite(effect) || effect <= 0) return { error: "La taille d'effet doit être strictement supérieure à 0." };
-    if (test === "t_ind" && (!Number.isFinite(ratio) || ratio <= 0)) return { error: "La razón n2/n1 debe ser un número positivo mayor a 0." };
+    if (test === "t_ind" && (!Number.isFinite(ratio) || ratio <= 0)) return { error: "Le rapport n2/n1 doit être un nombre supérieur à 0." };
     if (test === "corr" && effect >= 0.99) return { error: "Pour une corrélation r, saisissez une valeur entre 0,05 et 0,98." };
     if (!Number.isFinite(alpha) || alpha < 0.001 || alpha > 0.20) return { error: "Alpha (α) doit être compris entre 0,001 et 0,20." };
 

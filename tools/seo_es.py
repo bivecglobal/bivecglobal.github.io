@@ -3,7 +3,7 @@
 Uso: python3 tools/seo_es.py            (aplica; luego tools/espejo/todo.sh)
      python3 tools/seo_es.py img http://localhost:8788 [url...]   (vuelve a sacar las imágenes)"""
 import sys, os, re, json, io, html, subprocess, datetime
-A = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(A, 'espejo')); import espejo as e
+A = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(A, 'espejo')); import espejo as e, laminas
 D = e.SEO; IMJ = os.path.join(e.AQUI, 'imagenes.json'); E = lambda t: html.escape(t, quote=True); U = 'https://somosbivec.com'
 F = lambda u: 'index.html' if u == '/' else u[1:] + ('index.html' if u.endswith('/') else '.html')
 def imagenes(base, solo):
@@ -64,8 +64,12 @@ def aplica():
         b = re.search(r'  <url>\s*<loc>' + re.escape(U + u) + r'</loc>[\s\S]*?</url>', m).group(0); i = re.search(r'<img\b[^>]*src="([^"?]+\.(?:webp|png|jpg))', s[s.find('<main'):])
         if i and '<image:' not in b:
             r = os.path.normpath(os.path.join('/' + os.path.dirname(f), i[1])); m = m.replace(b, re.sub(r'\n\s*</url>', f'\n    <image:image>\n      <image:loc>{U}{r}</image:loc>\n    </image:image>\n  </url>', b)) if os.path.exists(e.RAIZ + r) else m
+    for es, r in e.RUTAS.items():  # láminas de fórmula en el mapa del sitio, para Google Imágenes
+        for l in e.LANGS:
+            g = r.get(l) and laminas.info(es.strip('/').split('/')[-1], l)
+            if g: m = re.sub(r'(<loc>' + re.escape(U + r[l]) + r'</loc>(?:(?!</url>)[\s\S])*?)(\n\s*</url>)', lambda x: x[1] + ('' if g['src'] in x[1] else f'\n    <image:image>\n      <image:loc>{U}{g["src"]}</image:loc>\n    </image:image>') + x[2], m, count=1)
     for es, r in e.RUTAS.items():  # páginas en otros idiomas que no salen del espejo
         for l in e.LANGS:
-            if r.get(l) and not r.get('espejo') and es in D['fuentes'] and es != '/escala-rosenberg/': n += e.escribe(r[l][1:] + 'index.html', e.con_fuentes(e.lee(r[l][1:] + 'index.html'), es, l))
+            if r.get(l) and not e.refleja(r, l) and es in D['fuentes'] and es != '/escala-rosenberg/': n += e.escribe(r[l][1:] + 'index.html', e.con_fuentes(e.lee(r[l][1:] + 'index.html'), es, l))
     e.escribe('sitemap.xml', m); print('páginas cambiadas:', n)
 imagenes(sys.argv[2], sys.argv[3:]) if sys.argv[1:2] == ['img'] else aplica()

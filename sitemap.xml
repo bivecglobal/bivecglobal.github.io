@@ -1811,6 +1811,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/alfa-cronbach-omega-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
@@ -1825,6 +1828,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-cronbach-alpha-mcdonald-omega.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/cronbach-alpha-mcdonald-omega-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
@@ -1841,6 +1847,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-v-de-aiken.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/v-de-aiken-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
@@ -1855,6 +1864,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-aikens-v-content-validity.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/aikens-v-content-validity-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
@@ -1901,6 +1913,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/tamanho-amostral-tcc-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
@@ -1915,6 +1930,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-sample-size-calculator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/sample-size-calculator-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
@@ -1931,6 +1949,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-qui-quadrado.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/qui-quadrado-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
@@ -1945,6 +1966,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-chi-square-calculator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/chi-square-calculator-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
@@ -1991,6 +2015,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-u-mann-whitney.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/u-mann-whitney-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
@@ -2005,6 +2032,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-mann-whitney-u.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/mann-whitney-u-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
@@ -2021,6 +2051,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-indice-mudanca-confiavel-rci.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/indice-mudanca-confiavel-rci-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
@@ -2035,6 +2068,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-reliable-change-index-rci.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/reliable-change-index-rci-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
@@ -2051,6 +2087,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-correlacao-spearman-pearson.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/correlacao-spearman-pearson-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/correlacion-spearman-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
@@ -2065,6 +2104,9 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-kappa-cohen-fleiss.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/kappa-cohen-fleiss-formula-tabela-interpretacao.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"/>
@@ -2152,6 +2194,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-alpha-cronbach-omega-mcdonald.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/alpha-cronbach-omega-mcdonald-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/alfa-cronbach-omega/"/>
@@ -2227,6 +2272,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/indice-changement-fiable-rci-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/indice-mudanca-confiavel-rci/"/>
@@ -2241,6 +2289,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-test-khi-deux.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/test-khi-deux-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/chi-cuadrado-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/qui-quadrado-apa7/"/>
@@ -2527,6 +2578,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-efeito-d-cohen.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/tamanho-efeito-d-cohen-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
@@ -2541,6 +2595,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-effect-size-cohens-d-hedges-g.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/effect-size-cohens-d-hedges-g-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
@@ -2557,6 +2614,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-taille-effet-d-cohen.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/taille-effet-d-cohen-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tamanho-efeito-d-cohen/"/>
@@ -2571,6 +2631,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-calculateur-taille-echantillon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/calculateur-taille-echantillon-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/"/>
@@ -2587,6 +2650,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-test-u-mann-whitney.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/test-u-mann-whitney-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/u-mann-whitney-apa7/"/>
@@ -2601,6 +2667,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-v-aiken-validite-contenu.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/v-aiken-validite-contenu-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/v-de-aiken/"/>
@@ -2632,6 +2701,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-spearman-pearson-correlation.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/spearman-pearson-correlation-formula-interpretation-table.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/correlacion-spearman-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
@@ -2646,6 +2718,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-correlation-spearman-pearson.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/correlation-spearman-pearson-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/correlacion-spearman-apa7/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/correlacao-spearman-pearson-apa7/"/>
@@ -2662,6 +2737,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-cohens-kappa-fleiss-kappa.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/cohens-kappa-fleiss-kappa-formula-interpretation-table.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"/>
@@ -2676,6 +2754,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-kappa-cohen-fleiss.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/kappa-cohen-fleiss-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kappa-cohen-fleiss/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/kappa-cohen-fleiss/"/>
@@ -2692,6 +2773,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-calculadora-kr20.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/calculadora-kr20-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-kr20/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/calculadora-kr20/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/calculadora-kr20/"/>
@@ -2707,6 +2791,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-kr-20-reliability-calculator.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/kr-20-reliability-calculator-formula-interpretation-table.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-kr20/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/calculadora-kr20/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/calculadora-kr20/"/>
@@ -2721,6 +2808,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-calcul-kr20-kuder-richardson.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/calcul-kr20-kuder-richardson-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-kr20/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/calculadora-kr20/"/>
@@ -2827,6 +2917,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-ave-confiabilidade-composta.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/ave-confiabilidade-composta-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/ave-fiabilidad-compuesta/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ave-confiabilidade-composta/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/ave-confiabilidade-composta/"/>
@@ -2841,6 +2934,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-ave-composite-reliability-calculator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/ave-composite-reliability-calculator-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/ave-fiabilidad-compuesta/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ave-confiabilidade-composta/"/>
@@ -2857,6 +2953,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-ave-fidelite-composite.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/ave-fidelite-composite-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/ave-fiabilidad-compuesta/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/ave-confiabilidade-composta/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/ave-confiabilidade-composta/"/>
@@ -2871,6 +2970,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-conversor-tamanho-efeito.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/conversor-tamanho-efeito-formula-tabela-interpretacao.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/conversor-tamano-efecto/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/conversor-tamanho-efeito/"/>
@@ -2887,6 +2989,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-effect-size-converter.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/effect-size-converter-formula-interpretation-table.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/conversor-tamano-efecto/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/conversor-tamanho-efeito/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/conversor-tamanho-efeito/"/>
@@ -2901,6 +3006,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-convertisseur-taille-effet.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/convertisseur-taille-effet-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/conversor-tamano-efecto/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/conversor-tamanho-efeito/"/>
@@ -2917,6 +3025,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-indice-de-lawshe-cvr.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/indice-de-lawshe-cvr-formula-tabela-interpretacao.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/indice-de-lawshe-cvr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-de-lawshe-cvr/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/indice-de-lawshe-cvr/"/>
@@ -2931,6 +3042,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-lawshe-content-validity-ratio-cvr.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/lawshe-content-validity-ratio-cvr-formula-interpretation-table.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/indice-de-lawshe-cvr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-de-lawshe-cvr/"/>
@@ -2947,6 +3061,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-indice-de-lawshe-cvr.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/indice-de-lawshe-cvr-formule-tableau-interpretation.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/indice-de-lawshe-cvr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/indice-de-lawshe-cvr/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/indice-de-lawshe-cvr/"/>
@@ -2961,6 +3078,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-normas-percentis-estaninos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/ferramentas/img/normas-percentis-estaninos-formula-tabela-interpretacao.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/normas-percentis-estaninos/"/>
@@ -2977,6 +3097,9 @@
     <image:image>
       <image:loc>https://somosbivec.com/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/tools/img/norms-percentiles-stanines-calculator-formula-interpretation-table.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/normas-percentis-estaninos/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/normas-percentis-estaninos/"/>
@@ -2991,6 +3114,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/outils/img/etalonnage-percentiles-stanines-formule-tableau-interpretation.webp</image:loc>
     </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/normas-percentis-estaninos/"/>

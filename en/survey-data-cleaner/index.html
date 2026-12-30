@@ -171,10 +171,10 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v435" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v436" />
   <style>#caApp{min-height:390px}@media(max-width:680px){#caApp{min-height:520px}}</style>
   <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v344" />
-  <script src="/shared/bivec-chrome.js?v=20261230v434" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261230v436" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/example-survey-data-cleaning.webp" />
@@ -182,8 +182,9 @@
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
-  <script src="/shared/bivec-movil.js?v=20261230v434" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261230v436" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/survey-data-cleaner/#webpage", "url": "https://somosbivec.com/en/survey-data-cleaner/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/example-survey-data-cleaning.webp", "url": "https://somosbivec.com/en/tools/img/example-survey-data-cleaning.webp", "width": 1200, "height": 662, "encodingFormat": "image/webp", "caption": "Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+<script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/survey-data-cleaner/#webpage", "url": "https://somosbivec.com/en/survey-data-cleaner/", "citation": [{"@type": "ScholarlyArticle", "name": "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577–596.", "sameAs": "https://doi.org/10.1146/annurev-psych-040422-045007"}, {"@type": "ScholarlyArticle", "name": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.", "sameAs": "https://doi.org/10.1037/a0028085"}]}</script>
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Skip to main content</a>
@@ -294,6 +295,7 @@
 
   <header class="ca-hero">
     <h1>Free Survey Data Cleaner: Convert Likert Text to Numbers &amp; Flag Bad Responses</h1>
+  <p class="bvc-simple" data-nivel>Replace “Strongly agree” with a number across your whole Excel file at once.</p>
     <p class="ca-lead">Convert Likert text ("Strongly Agree") into real numbers (1–5 or 1–7) and flag random or straightlined responses. 100% private in your browser and ready for Excel, SPSS, or Jamovi.</p>
   </header>
 
@@ -385,6 +387,7 @@
         <summary>Is it IRB-safe to clean my research dataset here? Does my CSV leave my computer?</summary>
         <p>Yes. Every calculation executes locally inside an isolated browser Web Worker. Zero bytes are transmitted to any server, which you can independently verify in your browser's DevTools Network tab.</p>
       </details>
+<!-- BIVEC:NIVELQ:INI --><details><summary>Why is my Cronbach’s alpha negative or very low?</summary><p>Most often because some questions are worded the other way round and were not reversed first, or because a group of people answered without reading. The tool finds the columns that go against the rest and lets you reverse them with one click to see how alpha and omega change.</p></details><details><summary>How do I remove test rows, duplicates or a “Total” row before the analysis?</summary><p>The reader sets aside title rows, test or incomplete rows and “Total” or “Average” rows at the end of the file. It also finds identical answers sent twice, and you decide whether to leave out the copy.</p></details><!-- BIVEC:NIVELQ:FIN -->
     </div>
 
     <h2>Next steps in BIVEC Open Lab</h2>
@@ -402,6 +405,8 @@
   </div>
 </details>
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/example-survey-data-cleaning.webp" width="1200" height="662" loading="lazy" decoding="async" alt="Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Actual output from this tool with its 300-response sample survey.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:NIVEL:INI --><section class="bvc-dudas" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">More about this tool</h2><h3 style="font-size:1.02rem;margin:1.15rem 0 .35rem;">Next step with your clean data</h3><ul style="margin:.3rem 0;padding-left:1.15rem;font-size:.95rem;line-height:1.65;max-width:72ch;"><li style="margin:.3rem 0;"><a href="/en/tools/cronbach-alpha-mcdonald-omega/">Cronbach’s alpha and omega</a>: is your questionnaire reliable?</li><li style="margin:.3rem 0;"><a href="/en/tools/shapiro-wilk-normality-test/">Normality test</a>: should you use Pearson and t, or Spearman and Mann-Whitney?</li><li style="margin:.3rem 0;"><a href="/en/tools/descriptive-statistics-correlation-table-apa7/">Descriptives and correlations</a>: your first two APA 7 tables in Word.</li><li style="margin:.3rem 0;"><a href="/en/tools/norms-percentiles-stanines-calculator/">Norms and percentiles</a>: turn scores into low, medium and high.</li></ul></section><!-- BIVEC:NIVEL:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Sources</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Ward, M. K., &amp; Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577–596. <a href="https://doi.org/10.1146/annurev-psych-040422-045007" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1146/annurev-psych-040422-045007</a></li><li style="margin:.35rem 0;">Meade, A. W., &amp; Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. <a href="https://doi.org/10.1037/a0028085" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1037/a0028085</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 </main>
 
 <!-- BIVEC:FOOTER:START -->

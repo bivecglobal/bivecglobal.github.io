@@ -249,8 +249,12 @@ def con_fuentes(s, es, l, extra=None):
         s = mete(s, 'BIVEC:FUENTES', f'<section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">{FUE[l]}</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;">{li}</ul></section>')
     can = re.search(r'rel="canonical" href="([^"]*)', s); o = dict(extra or {})
     if R: o['citation'] = [dict({'@type': 'ScholarlyArticle', 'name': t}, **({'sameAs': 'https://doi.org/' + d} if d else {})) for t, d in R]
-    if o and can: s = s.replace('</head>', '<script type="application/ld+json" data-bvc="ref">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': can.group(1) + '#webpage', 'url': can.group(1), **o}, ensure_ascii=False) + '</script>\n</head>', 1)
+    if o and can and es != '/nosotros/': s = s.replace('</head>', '<script type="application/ld+json" data-bvc="ref">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': can.group(1) + '#webpage', 'url': can.group(1), **o}, ensure_ascii=False) + '</script>\n</head>', 1)
     return s
+def con_nivel(s, es, l):
+    """Textos, preguntas y lámina que igualan la página con la española (nivel.py y laminas.py)."""
+    import nivel
+    return nivel.pon(s, es, l, mete)
 SOCIAL = {'/studio/': '/herramientas/bioplot-graficas-cientificas/', '/herramientas/': '/herramientas/alfa-cronbach-omega/', '/evaluacion/': '/big-five/'}
 def portada_social(s, es, l):
     """Páginas índice: al compartirlas sale una imagen real en su idioma."""
@@ -318,7 +322,7 @@ def arma(es, l, L):
     o = o.replace('href="/">Español', f'href="{es}">Español')
     for k in LANGS:
         if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
-    o = portada_social(con_imagen(con_local(o, es, l), RUTAS[es][l], l), es, l); o = con_fuentes(o, es, l)
+    o = portada_social(con_imagen(con_local(o, es, l), RUTAS[es][l], l), es, l); o = con_fuentes(con_nivel(o, es, l), es, l)
     o = re.sub(r'"/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7\.docx"( download)?', lambda _: '"' + RUTAS['/herramientas/formato-juicio-expertos-word/'][l] + '"', o)
     if es == '/voluntariado/': o = re.sub(r'\s*<p><a href="/segunda-mirada/resultados/"[\s\S]*?</p>', '', o)
     o = solido(o, l)
@@ -468,7 +472,7 @@ def todo(rutas=None):
                 if L.falta: faltan[f'{l} {es}'] = L.falta
     for es, r in RUTAS.items():
         for l, u in [('es', es)] + [(l, r[l]) for l in LANGS if r.get(l) and not refleja(r, l)]:
-            s = lee(u[1:] + 'index.html'); s = con_imagen(pon_alternos(s, es), u, l); n += escribe(u[1:] + 'index.html', s if l == 'es' else solido(s, l))
+            s = lee(u[1:] + 'index.html'); s = con_imagen(pon_alternos(s, es), u, l); s = s if l == 'es' else con_nivel(s, es, l); s = con_fuentes(s, es, l) if l != 'es' and es in SEO['fuentes'] and es != '/escala-rosenberg/' else s; n += escribe(u[1:] + 'index.html', s if l == 'es' else solido(s, l))
     return n + mapa(), faltan
 if __name__ == '__main__':
     o = sys.argv[1]
