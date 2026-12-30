@@ -4,7 +4,7 @@
   var $ = function (i) { return document.getElementById(i); }, T = window.BVC_CTA || {}, API = "https://api.somosbivec.com", K = "bivec:session";
   function dentro() { try { return !!localStorage.getItem(K); } catch (e) { return false; } }
   function aviso(t, mal) { var a = $("ctaAviso"); a.textContent = t || ""; a.style.color = mal ? "#B42318" : ""; }
-  function auth(f) { if (window.BivecAuth) return f(window.BivecAuth); var s = document.createElement("script"); s.src = "/shared/bivec-auth.js?v=20261230v420"; s.onload = function () { f(window.BivecAuth); }; document.head.appendChild(s); }
+  function auth(f) { if (window.BivecAuth) return f(window.BivecAuth); var s = document.createElement("script"); s.src = "/shared/bivec-auth.js?v=20261230v424"; s.onload = function () { f(window.BivecAuth); }; document.head.appendChild(s); }
   function logos() { if (window.BivecLogos) window.BivecLogos.pinta($("ctaLista"), { aviso: aviso, soloLista: true }); }
   function pinta() {
     var d = dentro(); $("ctaFuera").hidden = d; $("ctaDentro").hidden = !d; $("forgot").hidden = d; logos(); if (!d) return;

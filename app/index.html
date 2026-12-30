@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261230v423" defer></script>
-<script src="/shared/bivec-logos.js?v=20261230v423" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261230v424" defer></script>
+<script src="/shared/bivec-logos.js?v=20261230v424" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -1735,12 +1735,9 @@ async function logout() {
   try { await api("/api/auth/logout", { method: "POST" }); } catch(e) {}
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
-  try { localStorage.removeItem("bivec:report_logo_dataurl"); localStorage.removeItem("bivec:logos"); } catch(e) {}
-  try {
-    Object.keys(localStorage).forEach(function (k) {
-      if (k && k.indexOf("bivec:prl_unlocked:") === 0) localStorage.removeItem(k);
-    });
-  } catch(e) {}
+  // Nada de la cuenta se queda en el dispositivo: logo, nombre, registro, centro, plan ni informes a medio escribir.
+  try { ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:entitlements", "bivec:bfes_last_result"].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  [localStorage, sessionStorage].forEach(S => { try { Object.keys(S).forEach(k => { if (/^bivec:(prl_unlocked|informe_borrador):/.test(k)) S.removeItem(k); }); } catch(e) {} });
   setToken("");
   clearMeCache();
   state = null;

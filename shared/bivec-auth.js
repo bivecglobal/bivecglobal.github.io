@@ -241,6 +241,13 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function getToken() { try { return localStorage.getItem(SESS_KEY) || ""; } catch (e) { return ""; } }
   function setToken(tok) { try { if (tok) localStorage.setItem(SESS_KEY, tok); else localStorage.removeItem(SESS_KEY); } catch (e) {} }
+  /** Lo que la cuenta dejó en este dispositivo: logo, nombre, registro, centro y plan. Al salir se borran también los informes a medio escribir. */
+  function limpiaPrivado(salir) {
+    ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:report_defaults", "bivec:entitlements"].concat(salir ? ["bivec:bfes_last_result"] : []).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    [global.localStorage, global.sessionStorage].forEach(function (S) {
+      try { Object.keys(S).forEach(function (k) { if (k.indexOf("bivec:prl_unlocked:") === 0 || (salir && k.indexOf("bivec:informe_borrador:") === 0)) S.removeItem(k); }); } catch (e) {}
+    });
+  }
   function clearCache() { try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {} }
   function readCache() { try { return JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; } }
   function writeCache(st) { try { if (st) sessionStorage.setItem(CACHE_KEY, JSON.stringify(st)); } catch (e) {} }
@@ -310,7 +317,7 @@
       headers: { Authorization: "Bearer " + tok, Accept: "application/json" }
     });
     if (r.status === 401) {
-      setToken("");
+      setToken(""); limpiaPrivado(false);
       clearCache();
       syncGlobalUi({ signedIn: false, expired: true });
       return null;
@@ -441,12 +448,7 @@
         });
       } catch (e) {}
     }
-    try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch (e) {}
-    try {
-      Object.keys(localStorage).forEach(function (k) {
-        if (k && k.indexOf("bivec:prl_unlocked:") === 0) localStorage.removeItem(k);
-      });
-    } catch (e) {}
+    limpiaPrivado(true);
     setToken("");
     clearCache();
     syncGlobalUi({ signedIn: false });
@@ -854,6 +856,7 @@
     tryOneTap: tryOneTap,
     disableAutoSelect: disableAutoSelect,
     logout: logout,
+    limpiaPrivado: limpiaPrivado,
     me: function () { return _fetchMe(); },
     showToast: showToast,
     GOOGLE_CLIENT_ID: GOOGLE_CLIENT_ID

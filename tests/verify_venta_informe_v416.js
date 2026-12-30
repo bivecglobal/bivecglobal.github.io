@@ -28,3 +28,6 @@ console.log("OK cierre de tests v418");
 for (const f of ["shared/bivec-testes-pt.js", "shared/i18n/en/bivec-testes.js", "shared/i18n/fr/bivec-testes.js"]) assert(r(f).includes("cambiaPregunta(uno, it, cur, pct)") && r(f).includes("reservaAlto()"), f + ": sin saltos al responder");
 for (const f of ["test-phq-gad-es/phqgad-app.js", "test-burnout-cbi/cbi-app.js", "test-orientacion-vocacional/vocational-standalone.js", "test-big-five-es/bfes-app.js"]) assert(r(f).includes("window.BivecAlto("), f + ": reserva el alto de la pregunta");
 console.log("OK sin saltos v422");
+// v424: al cerrar sesión no queda en el dispositivo nada de la cuenta (logo, nombre, registro ni borradores).
+for (const f of ["shared/bivec-auth.js", "app/index.html"]) for (const k of ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "informe_borrador"]) assert(r(f).includes(k), f + ": al salir borra " + k);
+console.log("OK salida limpia v424");

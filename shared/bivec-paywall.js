@@ -1518,7 +1518,7 @@
     if (_bpwAuthScriptPromise) return _bpwAuthScriptPromise;
     _bpwAuthScriptPromise = new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = "/shared/bivec-auth.js?v=20261230v420";
+      s.src = "/shared/bivec-auth.js?v=20261230v424";
       s.async = true;
       s.onload = function () { global.BivecAuth ? resolve(global.BivecAuth) : reject(new Error("Auth unavailable")); };
       s.onerror = function () { _bpwAuthScriptPromise = null; reject(new Error("Auth load error")); };
