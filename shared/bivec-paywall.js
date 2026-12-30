@@ -162,6 +162,17 @@
     pt: ["Pedido registrado", "Código de acompanhamento:", "Recebemos seu pedido para", "Responderemos de lab@somosbivec.com em até 24 h úteis com as instruções de pagamento e ativação.", "Escrever agora", "Este relatório"]
   };
 
+  // Avisos cortos de la ventana y textos propios del pago por un solo informe, por idioma.
+  const AV_X = {
+    es: { prep: "Preparando pago...", envia: "Enviando...", correo: "Ingresa un correo válido para enviarte el enlace.", nombre: "Escribe tu nombre o el de tu centro.", nom2: "Ingresa tu nombre o institución (mínimo 2 caracteres).", clave: "Ingresa un correo válido y contraseña de al menos 8 caracteres.", noPago: "No se pudo iniciar el pago.", noEnvio: "No se pudo enviar la solicitud.", reg: "Crea tu cuenta para guardar este informe", log: "Inicia sesión para guardar este informe", desc: p => `Pago único de $${p} USD por este informe. Sin suscripción.` },
+    en: { prep: "Preparing payment...", envia: "Sending...", correo: "Enter a valid email so we can send you the link.", nombre: "Enter your name or your practice's name.", nom2: "Enter your name or institution (at least 2 characters).", clave: "Enter a valid email and a password of at least 8 characters.", noPago: "The payment could not be started.", noEnvio: "The request could not be sent.", reg: "Create your account to keep this report", log: "Sign in to keep this report", desc: p => `One-time payment of $${p} USD for this report. No subscription.` },
+    pt: { prep: "Preparando pagamento...", envia: "Enviando...", correo: "Digite um e-mail válido para receber o link.", nombre: "Digite seu nome ou o da sua clínica.", nom2: "Digite seu nome ou instituição (mínimo 2 caracteres).", clave: "Digite um e-mail válido e uma senha de pelo menos 8 caracteres.", noPago: "Não foi possível iniciar o pagamento.", noEnvio: "Não foi possível enviar o pedido.", reg: "Crie sua conta para guardar este relatório", log: "Entre para guardar este relatório", desc: p => `Pagamento único de $${p} USD por este relatório. Sem assinatura.` },
+    fr: { prep: "Préparation du paiement...", envia: "Envoi...", correo: "Saisissez une adresse e-mail valide pour recevoir le lien.", nombre: "Saisissez votre nom ou celui de votre cabinet.", nom2: "Saisissez votre nom ou établissement (2 caractères minimum).", clave: "Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.", noPago: "Le paiement n’a pas pu démarrer.", noEnvio: "La demande n’a pas pu être envoyée.", reg: "Créez votre compte pour garder ce rapport", log: "Connectez-vous pour garder ce rapport", desc: p => `Paiement unique de $${p} USD pour ce rapport. Sans abonnement.` }
+  };
+  const av = () => AV_X[getPwLang()] || AV_X.es;
+  /** Cuenta cada paso de la compra, sin datos personales. */
+  const mide = paso => { try { global.BivecOps.trackOnce("pago_" + paso + "_" + _ctx.activePlan); } catch (e) {} };
+
   function planSpec(planKey) {
     const X = PLAN_X[getPwLang()];
     if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass") return X[planKey](Boolean((_ctx || {}).esGrupo));
@@ -759,7 +770,7 @@
       trustPass: "One-time USD payment · No subscription · Official invoice/receipt & 14-day refund guarantee",
       trustPro: "Annual USD plan · Cancel anytime · Official international invoice & 14-day refund guarantee",
       reqBadge: "Direct activation", reqTitle: "Activate:",
-      reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and instant access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
+      reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and activate your access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
       reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
       reqOrgLbl: "Name, university, lab, or clinic", reqOrgPh: "e.g., State University Research Lab",
       reqBtn: "Request payment link & activation", reqProforma: "Download institutional Proforma PDF ↓",
@@ -1031,10 +1042,10 @@
           </div>
           <div class="bpw-field">
             <label for="bpwReqOrg">${esc(pwT.reqOrgLbl)}</label>
-            <input id="bpwReqOrg" type="text" autocomplete="organization" placeholder="${esc(pwT.reqOrgPh)}" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+            <input id="bpwReqOrg" type="text" autocomplete="organization" placeholder="${esc(pwT.reqOrgPh)}" value="${esc(_ctx.reqOrg || (_ctx.activePlan === "report_pass" ? "" : _ctx.workspaceName || _ctx.studyTitle) || "")}">
           </div>
           <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwReqBtn">${esc(pwT.reqBtn)}</button>
-          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">${esc(pwT.reqProforma)}</button>
+          ${_ctx.activePlan === "report_pass" ? "" : `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">${esc(pwT.reqProforma)}</button>`}
           <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.back)}</button>
         </form>
       `;
@@ -1057,11 +1068,11 @@
             <span>${esc(pwT.authHas)}</span><small>${esc(pwT.authHasSub)}</small>
           </button>
         </div>
-        <h3 id="bpwTitle" class="bpw-h">${esc(mode === "register"
+        <h3 id="bpwTitle" class="bpw-h">${esc(_ctx.activePlan === "report_pass" ? (mode === "register" ? av().reg : av().log) : mode === "register"
           ? (isPassAuth ? pwT.authRegPass : pwT.authRegPro)
           : (isPassAuth ? pwT.authLogPass : pwT.authLogPro))}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .75rem;line-height:1.45;">
-          ${esc(isPassAuth ? pwT.authDescPass : pwT.authDescPro)}
+          ${esc(_ctx.activePlan === "report_pass" ? av().desc(PRECIOS.informe) : isPassAuth ? pwT.authDescPass : pwT.authDescPro)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <div id="bpwGoogleWrap" style="margin:0 0 .65rem;">
@@ -1141,7 +1152,7 @@
         <span class="bpw-price">${esc(spec.price)}</span>
         <span class="bpw-term">${esc(spec.term)}</span>
       </div>
-      <div class="bpw-target"><span>${esc(targetLabel)}</span><strong>${esc(targetValue)}</strong></div>
+      ${_ctx.activePlan === "report_pass" ? "" : `<div class="bpw-target"><span>${esc(targetLabel)}</span><strong>${esc(targetValue)}</strong></div>`}
       ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
       ${_ctx.pendingPollRetry ? `<button type="button" class="bpw-btn bpw-btn-soft" style="margin-bottom:.55rem;" onclick="BivecPaywall._retryPollActivation()">${esc(pwT.retryVerifyBtn)}</button>` : ""}
       <ul class="bpw-list">
@@ -1149,7 +1160,7 @@
       </ul>
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
-      <div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">${esc(pwT.proformaLink)}</button></div>
+      ${_ctx.activePlan === "report_pass" ? "" : `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">${esc(pwT.proformaLink)}</button></div>`}
       ${switchFootHtml}
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;
@@ -1165,8 +1176,9 @@
   async function _startCheckout() {
     if (!_ctx || _ctx.busy) return;
     _ctx.error = "";
+    mide("toca");
     const btn = document.getElementById("bpwPayBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "Preparando pago..."; }
+    if (btn) { btn.disabled = true; btn.textContent = av().prep; }
     _ctx.busy = true;
 
     try {
@@ -1212,7 +1224,7 @@
         render();
         return;
       }
-      if (!resp.ok) throw new Error(data.error || "No se pudo iniciar el pago.");
+      if (!resp.ok) throw new Error(data.error || av().noPago);
 
       if (data.already_active) {
         _ctx.busy = false;
@@ -1375,11 +1387,11 @@
     const email = (document.getElementById("bpwReqEmail")?.value || "").trim();
     const org = (document.getElementById("bpwReqOrg")?.value || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      _ctx.error = "Ingresa un correo válido para enviarte el enlace.";
+      _ctx.error = av().correo;
       render(); return;
     }
     if (org.length < 2) {
-      _ctx.error = "Escribe tu nombre, clínica o institución.";
+      _ctx.error = av().nombre;
       render(); return;
     }
     _ctx.reqEmail = email;
@@ -1387,7 +1399,7 @@
     _ctx.error = "";
     _ctx.busy = true;
     const btn = document.getElementById("bpwReqBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "Enviando..."; }
+    if (btn) { btn.disabled = true; btn.textContent = av().envia; }
 
     try {
       const token = getSessionToken();
@@ -1405,13 +1417,14 @@
           plan_tier: _ctx.activePlan !== "pro_annual" ? "evento_pro" : "institucional",
           estimated_n: _ctx.activePlan === "report_pass" ? 1 : _ctx.activePlan === "study_pass" ? 500 : 2000,
           study_code: _ctx.studyCode || undefined,
-          notes: (_ctx.activePlan === "report_pass" ? `INFORME EDITABLE $${PRECIOS.informe}: ` : "") + `Solicitud inline desde ${_ctx.trigger || "app"}`
+          notes: (_ctx.activePlan === "report_pass" ? `INFORME EDITABLE $${PRECIOS.informe}: ` : "") + `Solicitud inline desde ${_ctx.trigger || "app"} · ${getPwLang()} · ${global.location.pathname}`
         })
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || "No se pudo enviar la solicitud.");
+      if (!r.ok) throw new Error(d.error || av().noEnvio);
       _ctx.busy = false;
       _ctx.requestCode = d.request_code || (_ctx.activePlan === "pro_annual" ? "BIVEC-PRO" : _ctx.activePlan === "report_pass" ? "BIVEC-INF" : "BIVEC-PASE");
+      mide("pide");
       _ctx.view = "request_sent";
       render();
     } catch (err) {
@@ -1428,12 +1441,12 @@
     const email = (document.getElementById("bpwAuthEmail")?.value || "").trim();
     const pw = (document.getElementById("bpwAuthPw")?.value || "");
     if (mode === "register" && name.length < 2) {
-      _ctx.error = "Ingresa tu nombre o institución (mínimo 2 caracteres).";
+      _ctx.error = av().nom2;
       _ctx.authEmail = email;
       render(); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pw.length < 8) {
-      _ctx.error = "Ingresa un correo válido y contraseña de al menos 8 caracteres.";
+      _ctx.error = av().clave;
       _ctx.authName = name; _ctx.authEmail = email;
       render(); return;
     }
@@ -1776,6 +1789,7 @@
     const bg = ensureModal();
     bg.classList.remove("bpw-behind");
     bg.classList.add("open");
+    if (!o.fromCheckoutReturn) mide("ve");
     if (!o.fromCheckoutReturn && !_bpwHistPushed) {
       try { history.pushState({ bpwModal: true }, ""); _bpwHistPushed = true; } catch (e) {}
     }

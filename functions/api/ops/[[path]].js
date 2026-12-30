@@ -323,7 +323,7 @@ export async function onRequest(context) {
     const admin = await verifyAdmin(request, env);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
 
-    const [topTools, dailyHits, recentFeedback, recentErrors, counts, contextSummary] = await Promise.all([
+    const [topTools, dailyHits, recentFeedback, recentErrors, counts, contextSummary, ventas] = await Promise.all([
       env.DB.prepare(
         `SELECT tool_slug, event_name, SUM(hits) AS total_hits, MAX(utc_day) AS last_day
          FROM funnel_telemetry
@@ -367,6 +367,13 @@ export async function onRequest(context) {
          ORDER BY n DESC
          LIMIT 25`
       ).all(),
+      // Informe individual: cuántas visitas llegan a cada paso, por idioma de la página.
+      env.DB.prepare(
+        `SELECT CASE WHEN tool_slug LIKE 'en/%' THEN 'en' WHEN tool_slug LIKE 'pt/%' THEN 'pt' WHEN tool_slug LIKE 'fr/%' THEN 'fr' ELSE 'es' END AS idioma, event_name AS paso, SUM(hits) AS n
+         FROM funnel_telemetry
+         WHERE utc_day >= date('now', '-90 days') AND (event_name = 'test_complete' OR event_name LIKE 'inf\\_%' ESCAPE '\\' OR event_name LIKE 'pago\\_%' ESCAPE '\\')
+         GROUP BY idioma, paso`
+      ).all(),
     ]);
 
     return json({
@@ -376,6 +383,7 @@ export async function onRequest(context) {
       contextSummary: contextSummary?.results || [],
       dailyHits: dailyHits?.results || [],
       topTools: topTools?.results || [],
+      ventas: ventas?.results || [],
       feedback: recentFeedback?.results || [],
       errors: recentErrors?.results || [],
     });

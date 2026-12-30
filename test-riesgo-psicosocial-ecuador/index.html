@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261229v367" />
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
   <script src="/shared/bivec-crisis.js?v=20261228p0" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261230v407" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261230v416" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -288,10 +288,10 @@
     if (!_psicoPanelPromise) {
       var v = "20261226v208";
       var urls = [
-        "/shared/bivec-paywall.js?v=20261230v407",
+        "/shared/bivec-paywall.js?v=20261230v416",
         "/shared/psicosocial-reports.js?v=" + v,
         "/shared/bivec-group-network.js?v=20261228v303",
-        "/shared/psicosocial-panel.js?v=20261229v376"
+        "/shared/psicosocial-panel.js?v=20261230v416"
       ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }

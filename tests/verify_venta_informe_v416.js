@@ -1,0 +1,14 @@
+// El informe individual: PDF gratis ya hecho, edición aparte y el pago de un solo informe primero, en todos los tests e idiomas.
+const assert = require("assert"), fs = require("fs"), r = f => fs.readFileSync(__dirname + "/../" + f, "utf8");
+const casos = { "test-burnout-cbi/cbi-app.js": 1, "test-phq-gad-es/phqgad-app.js": 1, "test-orientacion-vocacional/vocational-standalone.js": 1, "escala-rosenberg/index.html": 1, "shared/psicosocial-panel.js": 1, "shared/bivec-testes-pt.js": 1, "shared/i18n/en/bivec-testes.js": 1, "shared/i18n/fr/bivec-testes.js": 1 };
+for (const f of Object.keys(casos)) {
+  const s = r(f); assert(/directo: 1/.test(s), f + ": abre el PDF gratis ya hecho"); assert(s.includes("report_edit"), f + ": ofrece primero un solo informe");
+  assert(!/JSON\.parse\(localStorage\.getItem\("bivec:session"\)/.test(s), f + ": la sesión es un código, no un JSON");
+}
+const inf = r("shared/bivec-informe.js"), x = r("shared/bivec-informe-i18n.js"), pw = r("shared/bivec-paywall.js");
+for (const k of ["edTab", "guardarB", "ribDir", "prepPdf", "noVista", "guard30", "noGuard"]) { assert.strictEqual(inf.split(k + ': "').length, 3, "es y pt: " + k); assert.strictEqual(x.split(k + ': "').length, 3, "en y fr: " + k); }
+for (const e of ["inf_abre", "inf_edita", "inf_gratis", "inf_pagar"]) assert(inf.includes('mide("' + e + '")'), "se cuenta " + e);
+for (const e of ["ve", "toca", "pide"]) assert(pw.includes('mide("' + e + '")'), "se cuenta pago_" + e);
+assert(!pw.includes('textContent = "Enviando..."') && !pw.includes('textContent = "Preparando pago..."'), "avisos del pago en el idioma de la página");
+for (const f of ["shared/bivec-testes-pt.js", "shared/bivec-calc-i18n.js"]) assert(!/trackOnce\([^)]*[{]/.test(r(f)), f + ": el contador recibe un nombre, no un objeto");
+console.log("OK verify_venta_informe_v416");

@@ -6,6 +6,7 @@
     lang: "en", loc: "en-US", reg: "License or registration no.", dec: ".",
     paises: { US: "United States", CA: "Canada", GB: "United Kingdom", IE: "Ireland", AU: "Australia", NZ: "New Zealand", IN: "India", ZA: "South Africa", NG: "Nigeria", KE: "Kenya", GH: "Ghana", PH: "Philippines", SG: "Singapore", XX: "Other country" }, pais: "US",
     ui: {
+      edTab: "Edit + Word", guardarB: "Save", ribDir: "Write, add your logo and save for free. You only pay when you want to download it as Word and PDF.", prepPdf: "Preparing your PDF…", noVista: "The preview could not be shown, but you can download the PDF with the button above.", guard30: "Saved in this browser for 30 days.", noGuard: "It could not be saved in this browser.", alejar: "Zoom out", ampliar: "Zoom in",
       cerrar: "Close", pdfGratis: "Free PDF", tuMarcaWord: "Your logo + Word", logoFirma: "Logo and signature",
       bajarPdf: "Download PDF", bajarPdfGratis: "Download free PDF", desbloquear: "Unlock Word + PDF",
       confidencial: "Confidential", docConf: "Confidential report", completar: "Fill in", completarDe: "Fill in: ",
@@ -59,6 +60,7 @@
     lang: "fr", loc: "fr-FR", reg: "N° RPPS, ADELI ou d'ordre", dec: ",",
     paises: { FR: "France", BE: "Belgique", CH: "Suisse", CA: "Canada", LU: "Luxembourg", MA: "Maroc", DZ: "Algérie", TN: "Tunisie", SN: "Sénégal", CI: "Côte d'Ivoire", CM: "Cameroun", CD: "RD Congo", MG: "Madagascar", XX: "Autre pays" }, pais: "FR",
     ui: {
+      edTab: "Modifier + Word", guardarB: "Enregistrer", ribDir: "Écrivez, ajoutez votre logo et enregistrez gratuitement. Vous payez seulement pour télécharger le Word et le PDF.", prepPdf: "Préparation de votre PDF…", noVista: "L'aperçu n'a pas pu s'afficher, mais vous pouvez télécharger le PDF avec le bouton ci-dessus.", guard30: "Enregistré dans ce navigateur pendant 30 jours.", noGuard: "L'enregistrement dans ce navigateur a échoué.", alejar: "Réduire", ampliar: "Agrandir",
       cerrar: "Fermer", pdfGratis: "PDF gratuit", tuMarcaWord: "Votre logo + Word", logoFirma: "Logo et signature",
       bajarPdf: "Télécharger le PDF", bajarPdfGratis: "Télécharger le PDF gratuit", desbloquear: "Débloquer Word + PDF",
       confidencial: "Confidentiel", docConf: "Rapport confidentiel", completar: "Compléter", completarDe: "Compléter : ",

@@ -20,7 +20,8 @@
   function L(pt) {
     if (XI) return XI.ui;
     return pt ? {
-      cerrar: "Fechar", pdfGratis: "PDF Grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
+      edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão acima.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
+      cerrar: "Fechar", pdfGratis: "PDF grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
       bajarPdf: "Baixar PDF", bajarPdfGratis: "Baixar PDF grátis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Relatório confidencial", completar: "Preencher", completarDe: "Preencher: ",
       completarNom: "[Preencher: nome do profissional]", completarBox: "[Preencher]",
@@ -61,7 +62,8 @@
       iaPrompt5: "Redija em português do Brasil profissional, claro e breve: (1) síntese interpretativa de 4 linhas, (2) 2 conclusões prudentes e (3) 3 recomendações práticas para devolutiva.",
       ariaDlg: "Prévia do relatório", ariaModo: "Versão do relatório", dcLang: "pt-BR", wLang: "pt-BR"
     } : {
-      cerrar: "Cerrar", pdfGratis: "PDF Gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
+      edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
+      cerrar: "Cerrar", pdfGratis: "PDF gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
       bajarPdf: "Descargar PDF", bajarPdfGratis: "Descargar PDF gratis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Informe confidencial", completar: "Completar", completarDe: "Completar: ",
       completarNom: "[Completar: nombre del profesional]", completarBox: "[Completar]",
@@ -503,15 +505,20 @@
     var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0 })); } catch (e) {} };
     var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
 
+    var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? " · $" + global.BivecPrecios.informe : ""); };
+    // Cuántas personas llegan a cada paso (sin datos personales): abrir, editar, descargar gratis y tocar pagar.
+    var mide = function (ev) { try { global.BivecOps.trackOnce(ev); } catch (e) {} };
+    mide("inf_abre");
+
     function renderTop() {
       var P = pro(), top = el.querySelector(".bvi-top");
       if (!top) return;
       if (directo) {
         el.classList.toggle("libre", !P && modo === "free"); if (!P && modo === "free") el.classList.remove("lado");
-        top.innerHTML = '<button type="button" class="x" data-a="cerrar">Cerrar</button><b>' + esc(m.corto) + '</b>'
-          + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="Versión del informe"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">PDF gratis</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">Editar con mi marca</button></div>')
-          + (P || modo === "pro" ? '<button type="button" class="g bvi-solo" data-a="lado">Logo</button><button type="button" class="g" data-a="guardar">Guardar</button>' : "")
-          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">Descargar PDF</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + "Descargar" + (global.BivecPrecios ? " $" + global.BivecPrecios.informe : "") + "</button>" : '<button type="button" class="g p" data-a="libre">Descargar PDF gratis</button>');
+        top.innerHTML = '<button type="button" class="x" data-a="cerrar">' + esc(ui.cerrar) + '</button><b>' + esc(m.corto) + '</b>'
+          + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.edTab) + '</button></div>')
+          + (P || modo === "pro" ? '<button type="button" class="g bvi-solo" data-a="lado">Logo</button><button type="button" class="g" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
+          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>');
         return;
       }
       var ctas = "";
@@ -586,7 +593,7 @@
         + (crop || pt || XI ? "" : '<div id="bviLogos"></div>')
         + (P ? "" : (modo === "free"
             ? '<div class="bvi-pro"><b>' + esc(ui.vGratisTit) + '</b>' + esc(ui.vGratisBody) + '<button type="button" class="teal sm" data-modo="pro">' + esc(ui.probarPro) + '</button></div>'
-            : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + esc(ui.desbloquear) + '</button></div>'))
+            : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + (directo ? precioTxt() : esc(ui.desbloquear)) + '</button></div>'))
         + '<h3>' + esc(ui.quienFirma) + '</h3><p>' + esc(ui.quienFirmaSub) + '</p><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>'
         + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + "><span>" + esc(ui.incFirma) + "</span></label>"
         + (m.sinQr ? "" : '<label class="bvi-ck"><input type="checkbox" data-qr ' + (E.qr ? "checked" : "") + "><span>" + esc(ui.incQr) + "<br><small>" + esc(ui.incQrSub) + "</small></span></label>")
@@ -628,7 +635,7 @@
       var box = el.querySelector("#bviRibbons"); if (!box) return;
       var P = pro(), fn = faltan(m, E).length, html = "";
       if (!P && modo === "pro") {
-        html += '<div class="bvi-ribbon pro"><span>' + (directo ? "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF." : ui.ribPro) + '</span></div>';
+        html += '<div class="bvi-ribbon pro"><span>' + (directo ? esc(ui.ribDir) : ui.ribPro) + '</span></div>';
       } else if (!P && modo === "free") {
         html += '<div class="bvi-ribbon free"><span>' + ui.ribFree + '</span><button type="button" class="sm" data-modo="pro">' + esc(ui.verMiLogo) + '</button></div>';
       }
@@ -641,14 +648,14 @@
     /** El PDF gratis, tal como se va a descargar. Se hace una sola vez. */
     var libreB = null, nomLogo = "";
     async function pintaLibre() {
-      var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">Preparando tu PDF…</p>';
-      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="Alejar">−</button><button type="button" data-lupa="1" aria-label="Ampliar">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
-      catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.</p>'; }
+      var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">' + esc(ui.prepPdf) + '</p>';
+      try { libreB = await libre(m); if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="' + esc(ui.alejar) + '">−</button><button type="button" data-lupa="1" aria-label="' + esc(ui.ampliar) + '">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
+      catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">' + esc(ui.noVista) + '</p>'; }
     }
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v407"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v416"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaLado(); pintaHoja(); }
 
@@ -665,7 +672,7 @@
     el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div>';
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
-    function paga() { if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
+    function paga() { mide("inf_pagar"); if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
     pintaTodo(); el.querySelector("[data-a=cerrar]").focus();
     el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f != null) { e.preventDefault(); e.target.blur(); } });
@@ -686,7 +693,7 @@
     el.addEventListener("click", async function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.lupa) { var cz = el.querySelector(".bvi-pdf"); if (cz.zoom) cz.zoom(+b.dataset.lupa); return; }
-      if (b.dataset.modo) { modo = b.dataset.modo; pintaTodo(); return; }
+      if (b.dataset.modo) { modo = b.dataset.modo; if (modo === "pro") mide("inf_edita"); pintaTodo(); return; }
       if (b.dataset.crat && crop) { crop.ratio = b.dataset.crat; pintaLado(); return; }
       if (b.dataset.q) { var k = "s" + b.dataset.q; if (E.oculta[k]) delete E.oculta[k]; else E.oculta[k] = 1; guarda(); var s = el.querySelector(".bvi-hojas"), y = s.scrollTop; pintaHoja(); s.scrollTop = y; return; }
       if (b.dataset.fr) { var kf = b.dataset.fr, ed = el.querySelector('[data-t="' + kf + '"]'), va = ed.innerText.replace(/\u00A0/g, " ").trim(); if (va.indexOf(b.textContent) < 0) { E.texto[kf] = va ? va + " " + b.textContent : b.textContent; ed.textContent = E.texto[kf]; guarda(); pintaRibbons(); } b.disabled = true; return; }
@@ -696,8 +703,8 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          if (pt) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v407"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          if (pt || XI) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v416"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
         }
         return;
@@ -730,8 +737,8 @@
         } catch (x) { aviso(ui.iaErr, true); }
         return;
       }
-      if (a === "guardar") { guarda(); try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); aviso("Guardado en este navegador por 30 días."); } catch (x) { aviso("No se pudo guardar en este navegador.", true); } return; }
-      if (a === "libre") { b.disabled = true; try { libreB = libreB || await libre(m); await baja(libreB, m.archivo + ".pdf", 1); } catch (x) { aviso(x.message || "No se pudo generar el PDF.", true); } b.disabled = false; return; }
+      if (a === "guardar") { guarda(); try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); aviso(ui.guard30); } catch (x) { aviso(ui.noGuard, true); } return; }
+      if (a === "libre") { mide("inf_gratis"); b.disabled = true; try { libreB = libreB || await libre(m); await baja(libreB, m.archivo + ".pdf", 1); } catch (x) { aviso(x.message || ui.errGen, true); } b.disabled = false; return; }
       if (a === "cerrar") return cierra();
       if (a === "lado") return el.classList.toggle("lado");
       if (a === "falta") { el.classList.remove("lado"); var f = el.querySelector('[data-t="' + faltan(m, E)[0] + '"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } return; }

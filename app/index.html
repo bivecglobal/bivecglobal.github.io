@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261230v407" defer></script>
-<script src="/shared/bivec-logos.js?v=20261230v407" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261230v416" defer></script>
+<script src="/shared/bivec-logos.js?v=20261230v416" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -2117,6 +2117,11 @@ window.loadOpsAdminPanel = async function() {
       ? d.errors.map(e => `<tr><td style="font-size:0.76rem;color:var(--muted);">${esc((e.created_at || "").slice(0, 16))}</td><td>${esc(e.page_path)}</td><td style="white-space:normal;color:#991B1B;font-size:0.78rem;">${esc(e.error_msg)}</td><td style="font-size:0.76rem;">${esc(e.viewport || "")}</td></tr>`).join("")
       : `<tr><td colspan="4" style="color:#065F46;text-align:center;padding:1rem;">✅ 0 errores JavaScript reportados por usuarios.</td></tr>`;
 
+    // Informe individual: pasos de la venta por idioma. Los pasos «Ver» y «Tocar» suman los tres planes.
+    const V = d.ventas || [], suma = (re, l) => V.filter(v => v.idioma === l && re.test(v.paso)).reduce((t, v) => t + Number(v.n), 0);
+    const ventasRows = [["Terminan un test", /^test_complete$/], ["Abren el informe", /^inf_abre$/], ["Bajan el PDF gratis", /^inf_gratis$/], ["Entran a editar", /^inf_edita$/], ["Tocan descargar Word", /^inf_pagar$/], ["Ven la ventana de pago", /^pago_ve_/], ["Tocan pagar", /^pago_toca_/], ["Dejan su correo", /^pago_pide_/], ["Eligen un solo informe", /^pago_toca_report_pass$/], ["Eligen el pase", /^pago_toca_study_pass$/], ["Eligen el plan anual", /^pago_toca_pro_annual$/]]
+      .map(([t, re]) => `<tr><td>${t}</td>${["es", "pt", "en", "fr"].map(l => `<td><strong>${suma(re, l)}</strong></td>`).join("")}</tr>`).join("");
+
     box.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-bottom:1.15rem;">
         <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Usuarios D1</div><div class="kpi-v">${c.total_users ?? 0}</div></div>
@@ -2129,6 +2134,12 @@ window.loadOpsAdminPanel = async function() {
       <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;margin-bottom:1rem;overflow-x:auto;">
         <h3 style="margin:0 0 0.65rem;font-size:0.96rem;">💬 Buzón de Dudas, Fallos y Sugerencias (D1 user_feedback)</h3>
         <table><thead><tr><th>Tipo</th><th>Mensaje y contexto</th><th>Fecha (UTC)</th><th>Acción</th></tr></thead><tbody>${fbRows}</tbody></table>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;margin-bottom:1rem;overflow-x:auto;">
+        <h3 style="margin:0 0 0.35rem;font-size:0.96rem;">Informes: de terminar el test a pagar (90 días)</h3>
+        <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--muted);">Visitas que llegan a cada paso, sin datos personales. Se cuenta desde el 30 de diciembre de 2026. Con menos de 100 en una columna, todavía no compares idiomas.</p>
+        <table><thead><tr><th>Paso</th><th>Español</th><th>Portugués</th><th>Inglés</th><th>Francés</th></tr></thead><tbody>${ventasRows}</tbody></table>
       </div>
 
       <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;margin-bottom:1rem;overflow-x:auto;">

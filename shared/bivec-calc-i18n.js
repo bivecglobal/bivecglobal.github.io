@@ -600,7 +600,7 @@
 
         try {
           if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
-            global.BivecOps.trackOnce("tool_run", { lang: lang, tool: toolId, page_path: location.pathname });
+            global.BivecOps.trackOnce("tool_run");
           }
         } catch (e) {}
         document.getElementById("cCopyApa").addEventListener("click", function () {
@@ -621,7 +621,7 @@
             document.getElementById("cToast").textContent = T.wordOk;
             try {
               if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
-                global.BivecOps.trackOnce("export_download", { lang: lang, tool: toolId, format: "docx", page_path: location.pathname });
+                global.BivecOps.trackOnce("export_download");
               }
             } catch (e) {}
           }

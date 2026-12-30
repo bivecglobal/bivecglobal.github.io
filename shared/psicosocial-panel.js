@@ -504,7 +504,7 @@
         return false;
       };
       // Quien se evalúa por su cuenta puede editar; quien respondió para su empresa solo ve y guarda su copia.
-      if (cfg.editar) { B.abrir(mod, { pro: plan, aviso: toast, alPagar: function () { if (global.BivecPaywall) global.BivecPaywall.open({ trigger: "report_logo" }); } }); return null; }
+      if (cfg.editar) { B.abrir(mod, { directo: 1, pro: plan, aviso: toast, alPagar: function () { if (global.BivecPaywall) global.BivecPaywall.open({ trigger: "report_edit" }); } }); return null; }
       if (await B.pdf(mod, {})) toast("PDF descargado");
       return null;
     }

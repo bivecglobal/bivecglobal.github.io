@@ -1291,7 +1291,7 @@ function abrirInformeEditable() {
   if (!STATE.lastReport || !window.BivecInforme) return;
   const d = STATE.lastReport, st = (STATE.panelData && STATE.panelData.study) || {};
   window.BivecInforme.abrir(window.BivecInforme.modelos.phq({ res: d.res, preguntas: d.questions, respuestas: d.answers, opciones: OPT_LABELS, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, ambito: d.scope, edad: d.age, sexo: d.sex, pais: st.jurisdiction || (STATE.countryIso !== "NA" && STATE.countryIso) || STATE.geoIso }), {
-    pro: () => canEvaluatorLogo(), alPagar: () => openStudyPaywall("report_logo", async () => {}), aviso: (t, mal) => showToast(t, mal)
+    directo: 1, pro: () => canEvaluatorLogo(), alPagar: () => openStudyPaywall("report_edit", async () => {}), aviso: (t, mal) => showToast(t, mal)
   });
 }
 

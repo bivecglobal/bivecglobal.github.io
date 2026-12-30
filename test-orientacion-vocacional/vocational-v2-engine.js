@@ -741,7 +741,7 @@
   }
 
   function downloadParentSummaryDocx(opts) {
-    if (global.BivecInforme) return global.BivecInforme.abrir(modeloFamilia(opts), { pro: opts.pro, alPagar: opts.alPagar, aviso: opts.aviso });
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloFamilia(opts), { directo: 1, pro: opts.pro, alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildParentSummaryDocxBytes(opts);
     var safe = String((opts && opts.alias) || "Estudiante").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 24) || "Estudiante";
     triggerDownload(bytes, "Resumen_Familias_1Pag_" + safe + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
@@ -811,7 +811,7 @@
   }
 
   function downloadDeceInterviewScriptDocx(opts) {
-    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGuion(opts), { pro: opts.pro, alPagar: opts.alPagar, aviso: opts.aviso });
+    if (global.BivecInforme) return global.BivecInforme.abrir(modeloGuion(opts), { directo: 1, pro: opts.pro, alPagar: opts.alPagar, aviso: opts.aviso });
     var bytes = buildDeceInterviewScriptDocxBytes(opts);
     var safe = String((opts && opts.alias) || "Estudiante").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 24) || "Estudiante";
     triggerDownload(bytes, "Guion_Entrevista_DECE_15min_" + safe + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");

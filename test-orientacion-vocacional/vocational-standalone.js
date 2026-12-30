@@ -1235,7 +1235,7 @@
     if (!res) return;
     var portals = (state.extData && state.extData.official_portals && (state.extData.official_portals[state.country] || state.extData.official_portals.INT)) || [];
     window.BivecVocV2.downloadParentSummaryDocx({
-      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast, country: state.country,
+      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_edit"); }, aviso: showToast, country: state.country,
       result: res,
       enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
       triage: rec ? rec.triage : state.lastTriage,
@@ -1254,7 +1254,7 @@
     var res = rec ? rec.result : state.lastResult;
     if (!res) return;
     window.BivecVocV2.downloadDeceInterviewScriptDocx({
-      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast, country: state.country,
+      pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_edit"); }, aviso: showToast, country: state.country,
       result: res,
       enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
       triage: rec ? rec.triage : state.lastTriage,
@@ -1316,12 +1316,12 @@
   }
   function downloadIndividualDocx() {
     if (!state.lastResult || !window.BivecInforme) return;
-    window.BivecInforme.abrir(modeloInforme(), { pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast });
+    window.BivecInforme.abrir(modeloInforme(), { directo: 1, pro: isCurrentAccountPaid, alPagar: function () { openVocPaywall("report_edit"); }, aviso: showToast });
   }
   async function downloadPdf(btn) {
     if (!state.lastResult || !window.BivecInforme) return;
     var t = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = "Preparando..."; }
-    try { if (await window.BivecInforme.pdf(modeloInforme(), { pro: isCurrentAccountPaid(), alPagar: function () { openVocPaywall("report_logo"); } })) showToast("PDF descargado."); } catch (e) { showToast(e.message || "No se pudo generar el PDF.", true); }
+    try { if (await window.BivecInforme.pdf(modeloInforme(), { pro: isCurrentAccountPaid(), alPagar: function () { openVocPaywall("report_edit"); } })) showToast("PDF descargado."); } catch (e) { showToast(e.message || "No se pudo generar el PDF.", true); }
     if (btn) { btn.disabled = false; btn.textContent = t; }
   }
   /** Las tres partes del informe en pantalla: resumen, carreras y profundizar. */

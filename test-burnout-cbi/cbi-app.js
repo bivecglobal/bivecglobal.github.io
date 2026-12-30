@@ -1328,7 +1328,7 @@
   window.downloadCbiPdf = async function(){
     if(!ST.lastRes || !window.BivecInforme) return;
     var st = document.getElementById("expStatus"); st.textContent = "Preparando PDF...";
-    try { st.textContent = await window.BivecInforme.pdf(cbiModelo(), { pro: cbiEsPro(), alPagar: function(){ openCbiPaywall("report_logo"); } }) ? "PDF descargado." : ""; }
+    try { st.textContent = await window.BivecInforme.pdf(cbiModelo(), { pro: cbiEsPro(), alPagar: function(){ openCbiPaywall("report_edit"); } }) ? "PDF descargado." : ""; }
     catch(e){ st.textContent = e.message || "No se pudo generar el PDF."; }
   };
 
@@ -1470,7 +1470,7 @@
 
   window.downloadCbiDocx = function(){
     if(!ST.lastRes || !window.BivecInforme) return;
-    window.BivecInforme.abrir(cbiModelo(), { pro: cbiEsPro, alPagar: function(){ openCbiPaywall("report_logo"); }, aviso: showToast });
+    window.BivecInforme.abrir(cbiModelo(), { directo: 1, pro: cbiEsPro, alPagar: function(){ openCbiPaywall("report_edit"); }, aviso: showToast });
   };
 
   // B2B Executive Team Dashboard Rendering

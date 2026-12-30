@@ -123,7 +123,7 @@ check("5. PT-BR paywall copy, ?modo=aplicar external participant link, and zero-
   assert(pw.includes("Seu espaço tem o BIVEC Pro ativo"), "bivec-paywall.js missing localized pro_active PT-BR view");
   const ptJs = fs.readFileSync(path.join(ROOT, "shared/bivec-testes-pt.js"), "utf8");
   assert(ptJs.includes('get("modo") === "aplicar"') && ptJs.includes("bptApplyBar") && ptJs.includes("quiz-mode"), "bivec-testes-pt.js missing ?modo=aplicar clean mode");
-  assert(ptJs.includes('trigger: "informe_pt"') && !ptJs.includes('location.href = "/instituciones/#planes"'), "bivec-testes-pt.js must open PT paywall inline");
+  assert(ptJs.includes('trigger: "report_edit"') && !ptJs.includes('location.href = "/instituciones/#planes"'), "bivec-testes-pt.js must open PT paywall inline");
   assert(ptJs.includes("trackOps("), "bivec-testes-pt.js missing zero-PII telemetry hooks");
   const css = fs.readFileSync(path.join(ROOT, "shared/bivec-i18n-pages.css"), "utf8");
   assert(css.includes("--bpt-bg:#FFFFFF") && css.includes("--bpt-soft:#F8FAFC"), "bivec-i18n-pages.css must use canonical #FFFFFF/#F8FAFC palette");

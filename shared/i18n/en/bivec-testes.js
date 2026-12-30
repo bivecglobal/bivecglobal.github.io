@@ -19,23 +19,33 @@
   }
   function isPro() {
     try {
-      var s = JSON.parse(localStorage.getItem("bivec:session") || "null");
-      return !!(s && s.workspace && /^(pro|institutional|enterprise)$/i.test(s.workspace.plan || ""));
+      var d = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}"), n = JSON.parse(localStorage.getItem("bivec:entitlements") || "{}");
+      return d.plan === "pro" || d.pro === true || n.plan === "pro" || !!n.pro_active;
     } catch (e) { return false; }
   }
+  // Quien ya pagó y tiene la sesión abierta: se trae su plan para no volver a cobrarle.
+  function traePlan() {
+    try {
+      var t = localStorage.getItem("bivec:session"); if (!t) return;
+      fetch("https://api.somosbivec.com/api/me", { headers: { Authorization: "Bearer " + t } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+        var w = me && me.active_workspace; if (!w) return;
+        var d = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}"); d.plan = w.plan || "free"; localStorage.setItem("bivec:report_defaults", JSON.stringify(d));
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  traePlan(); if (global.addEventListener) global.addEventListener("bivec:entitlement-unlocked", traePlan);
   function openUpgrade() {
     var payload = {
-      trigger: "informe_en",
+      trigger: "report_edit",
       source: "informe_en",
-      feature: "Word report (.docx) + white label",
-      workspaceName: "Individual report"
+      feature: "Word report (.docx) + white label"
     };
     if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
       global.BivecPaywall.open(payload);
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v407";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v416";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -46,7 +56,7 @@
   function trackOps(ev, meta) {
     try {
       if (global.BivecOps && typeof global.BivecOps.trackOnce === "function") {
-        global.BivecOps.trackOnce(ev, Object.assign({ lang: "en", page_path: location.pathname }, meta || {}));
+        global.BivecOps.trackOnce(ev); // la página ya dice el idioma y el test
       }
     } catch (e) {}
   }
@@ -476,8 +486,8 @@
 
       document.getElementById("bptOpenReport").addEventListener("click", function () {
         if (!global.BivecInforme) { document.getElementById("bptToast").textContent = "Loading the report…"; return; }
-        trackOps("export_download", { test: testId, format: "report_open" });
         global.BivecInforme.abrir(mod, {
+          directo: 1,
           pro: isPro,
           alPagar: openUpgrade,
           aviso: function (msg) { var el = document.getElementById("bptToast"); if (el) el.textContent = msg; }
