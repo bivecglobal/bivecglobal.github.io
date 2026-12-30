@@ -8,7 +8,7 @@
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
-- Creador y mantenedor: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
+- Creador y mantenedor: Jaime Alexander Imbaquingo Castro — Psicólogo clínico (Especialización en Política, Análisis de Redes y Big Data, FLACSO Ecuador, desde marzo 2025 en curso · Mgtr. Psicología Clínica, UNEMI 2026 · Lic. Psicología, UTN 2022 · ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ · ResearchGate: https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro · Portafolio: https://alexandericastro.github.io/)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Datasets y Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
 - Código abierto reproducible: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
@@ -244,8 +244,8 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - [Riesgo Psicosocial Chile — CEAL-SM SUSESO y Ley Karin](https://somosbivec.com/riesgo-psicosocial-chile/): Intérprete de las 12 dimensiones CEAL-SM, cálculo de estado global, alerta Ley 21.643 (Ley Karin), Resumen gratuito (.docx) y Carpeta Oficial CdA (.zip: Word Maestro + Acta CdA + Carta Gantt 12m .xlsx).
 - [Riesgo Psicosocial España — F-PSICO 4.1 INSST y LPRL/ITSS 104/2021](https://somosbivec.com/riesgo-psicosocial-espana/): Intérprete de los 9 factores F-PSICO 4.1, Resumen gratuito (.docx) y Carpeta Oficial PRL (.zip: Informe Técnico PRL + Acta CSS + PAP 12m .xlsx).
 
-## 13. BIVEC Studio v21 (2026-12-27) — Clinical Biostatistics, 600 DPI Publication Figures & IRaMuTeQ / Reinert Web (ES · PT · EN · FR · DE)
-- **34 Surgical Monolingual URLs (5 Languages · Zero Server Uploads · 100% Browser-Local RAM):**
+## 13. BIVEC Studio v21 (2026-12-27) — Clinical Biostatistics, 600 DPI Publication Figures & IRaMuTeQ / Reinert Web (ES · PT · EN · FR)
+- **36 Monolingual URLs (4 Languages · Zero Server Uploads · 100% Browser-Local RAM):**
   - **Hubs (4):** `/studio/` (ES), `/pt/studio/` (PT), `/en/studio/` (EN, `x-default`), `/fr/studio/` (FR).
   - **Table 1 Clinical Baseline (4):** `/herramientas/tabla-1-clinica/`, `/pt/ferramentas/tabela-1-clinica/`, `/en/tools/table-1-generator/`, `/fr/outils/generateur-tableau-1/`. Auto Shapiro-Wilk (Royston AS R94), Mean±SD vs Median [IQR], Yang-Dalton (2012) SMD, CONSORT mode, row-level override.
   - **BioPlot 600 DPI Scientific Graphs (4):** `/herramientas/bioplot-graficas-cientificas/`, `/pt/ferramentas/bioplot-graficos-cientificos/`, `/en/tools/bioplot-scientific-graphs/`, `/fr/outils/bioplot-graphiques-scientifiques/`. Violin, Box, Bar & SuperPlots (Lord et al. 2020), Welch/Mann-Whitney/Dunn Holm/FDR brackets, Nature/Lancet/NEJM/APA mm presets, colorblind & B&W simulation, live `pt` preflight, Boomerang SVG.

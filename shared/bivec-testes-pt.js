@@ -48,7 +48,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v434";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v435";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -138,7 +138,7 @@
         pais: "BR", sug: sug, ficha: fichaBase,
         secciones: [
           { h: "Motivo da avaliação", b: [{ t: "texto", pide: "motivo da consulta e quem solicita o rastreio" }] },
-          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de domínio público (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de uso livre gratuito (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
           { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuações PHQ-9, GAD-7 e PHQ-ADS", filas: [
             { n: "PHQ-9 · Sintomas depressivos", v: res.phq9, max: 27, txt: res.phq9 + " de 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Ponto de corte orientativo: 10" },
             { n: "GAD-7 · Sintomas de ansiedade", v: res.gad7, max: 21, txt: res.gad7 + " de 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Ponto de corte orientativo: 10" },
@@ -146,7 +146,7 @@
           ] }, { t: "nota", x: "Verde: mínimo. Amarelo: leve. Laranja: moderado. Vermelho: moderadamente grave ou grave." }, { t: "fijo", n: "Item 9 (ideias de morte ou autolesão):", x: spec.options[item9].l + " (" + item9 + " de 3)." + (item9 > 0 ? " Requer avaliação clínica direta." : "") }] },
           { h: "Análise e integração clínica", b: [{ t: "texto", pide: "integração das pontuações com a entrevista e história clínica", x: sug.conclu[0] }] },
           { h: "Recomendações e encaminhamento", b: [{ t: "texto", pide: "plano, encaminhamento e data de retorno", x: rec.join("\n"), lista: 1 }].concat(item9 > 0 ? [{ t: "fijo", n: "Apoio imediato no Brasil:", x: "CVV — Centro de Valorização da Vida: Ligue 188 (24 horas, gratuito e sigiloso) ou acesse cvv.org.br. Emergência médica: SAMU 192." }] : []) },
-          { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: "PHQ-9 e GAD-7 são escalas de rastreio de domínio público (Pfizer) e não substituem diagnóstico médico ou psicológico. " + LIM }, { t: "fijo", x: CONF }] },
+          { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: "PHQ-9 e GAD-7 são escalas de rastreio de uso livre gratuito (Pfizer) e não substituem diagnóstico médico ou psicológico. " + LIM }, { t: "fijo", x: CONF }] },
           { anexo: 1, h: "Anexo: respostas por item", b: [{ t: "tabla", cab: ["Código", "Sintoma", "Resposta", "Pontos"], an: [12, 52, 24, 12], filas: res.rows, marca: spec.items.map(function (it) { return it.id === "PHQ9" && item9 > 0; }) }] }
         ]
       };

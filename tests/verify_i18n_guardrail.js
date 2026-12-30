@@ -221,6 +221,18 @@ check("R3", "Grafo hreflang recíproco, x-default, pt+pt-BR y sitemap.xml sin hu
     }
   }
 
+  // Verificar grafo de entidad consistente (FLACSO, UNEMI, ORCID, Scholar, Portafolio) en Nosotros/About 4 idiomas
+  const aboutPages = ["nosotros/index.html", "en/about/index.html", "pt/sobre/index.html", "fr/a-propos/index.html"];
+  for (const ap of aboutPages) {
+    const html = read(ap);
+    for (const token of ["FLACSO", "UNEMI", "0009-0001-3526-946X", "mNEt-mgAAAAJ", "alexandericastro.github.io"]) {
+      if (!html.includes(token)) errs.push(`${ap}: falta ${token}`);
+    }
+    if (ap === "nosotros/index.html" && html.includes('data-bvc="ref"')) {
+      errs.push("nosotros/index.html: contiene data-bvc=\"ref\" duplicado que trunca #person");
+    }
+  }
+
   assert.strictEqual(errs.length, 0, errs.slice(0, 10).join(" | "));
   return `${htmlAlts.size} clústeres HTML + ${smBlocks.length} URLs sitemap`;
 });
@@ -592,6 +604,17 @@ check("R10", "Sintaxis JS total en shared/ y functions/ + _redirects sin secuest
     if (fs.existsSync(idx)) {
       errs.push(`_redirects secuestra ruta existente en disco: ${src} -> ${dst}`);
     }
+  }
+  const logosFn = read("functions/api/mi/logos.js");
+  if (!logosFn.includes("badOrigin")) errs.push("functions/api/mi/logos.js debe validar badOrigin en mutaciones");
+  const vFn = read("functions/v/index.js");
+  if (!vFn.includes("CDN-Cache-Control")) errs.push("functions/v/index.js debe sobrescribir CDN-Cache-Control");
+  const swCtx = { window: {}, globalThis: {}, Math, Number, Float64Array, Array, Object, isFinite, isNaN };
+  swCtx.window = swCtx; swCtx.globalThis = swCtx;
+  vm.runInNewContext(read("shared/studio/bivec-studio-stats.js"), swCtx);
+  const swRes = swCtx.BivecStudioStats.shapiroWilk([1,2,3,4,5,6,7,8,9,10]);
+  if (!(swRes && swRes.p > 0.89 && swRes.p < 0.90)) {
+    errs.push(`BivecStudioStats.shapiroWilk(1..10) fuera de paridad R: p=${swRes && swRes.p}`);
   }
   assert.strictEqual(errs.length, 0, errs.join(" | "));
   return `${allRuntimeJs.length} archivos JS válidos`;

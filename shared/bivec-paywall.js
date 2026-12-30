@@ -295,7 +295,7 @@
             "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
             "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
             "Constancia verificable de aplicación anónima con QR (/v/) y logotipo propio sin marca BIVEC",
-            "Comprobante fiscal internacional con espacio para tu RFC y Razón Social (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
+            "Comprobante fiscal internacional con espacio para tu RFC y Razón Social (verifica tratamiento contable con tu asesor fiscal)"
           ],
           switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -536,7 +536,7 @@
             "Unlimited 600 DPI TIFF + editable Word (.docx) + R/Python Publication Kits across all 8 Studio modules",
             "Unlimited research projects and student theses throughout the year (100% browser-local, 0 bytes uploaded)",
             "Custom lab or clinic branding on reports + separate workspaces per project or research group",
-            "Cancel anytime · official international invoice/receipt & 14-day refund guarantee"
+            "Cancel anytime · international receipt (USD) & 14-day refund guarantee"
           ],
           switchLabel: "Just 1 study or manuscript? See One-Time Pass ($29 USD)",
           switchTo: "study_pass"
@@ -551,7 +551,7 @@
             "Pacotes ilimitados com TIFF 600 DPI, Word (.docx) editável e scripts R/Python nos 8 módulos do Studio",
             "Ideal para orientadores, grupos de pesquisa, mestrados e consultorias ao longo do ano inteiro",
             "Sua marca/logotipo nos relatórios + espaços separados por projeto, linha de pesquisa ou cliente",
-            "Cancele quando quiser · recibo fiscal internacional e garantia de reembolso de 14 dias"
+            "Cancele quando quiser · recibo internacional (USD) e garantia de reembolso de 14 dias"
           ],
           switchLabel: "Apenas 1 estudo ou artigo pontual? Ver Passe Único ($29 USD)",
           switchTo: "study_pass"
@@ -566,7 +566,7 @@
             "Packs Publication illimités (TIFF 600 DPI, Word .docx éditable, scripts R/Python) sur les 8 modules Studio",
             "Idéal pour équipes de recherche, directeurs de thèse et cliniques (100 % local, conforme RGPD)",
             "Logo personnalisé sur vos rapports + espaces dédiés par projet ou laboratoire",
-            "Résiliation libre à tout moment · facture internationale et garantie satisfait ou remboursé 14 jours"
+            "Résiliation libre à tout moment · reçu international (USD) et garantie satisfait ou remboursé 14 jours"
           ],
           switchLabel: "Un seul manuscrit ou étude ? Voir le Pass Unique ($29 USD)",
           switchTo: "study_pass"
@@ -581,7 +581,7 @@
             "Unbegrenzte Publikationspakete (600-DPI-TIFF, Word .docx, R-/Python-Skripte) in allen 8 Studio-Modulen",
             "Ideal für Arbeitsgruppen, Doktorandenbetreuung und Kliniken (100 % lokal im Browser, DSGVO-konform)",
             "Eigenes Institutslogo auf Berichten + getrennte Arbeitsbereiche pro Projekt oder Klinik",
-            "Jederzeit kündbar · offizielle internationale Rechnung & 14-Tage-Geld-zurück-Garantie"
+            "Jederzeit kündbar · internationale Quittung (USD) & 14-Tage-Geld-zurück-Garantie"
           ],
           switchLabel: "Nur eine einzelne Studie? Einmalpass ansehen ($29 USD)",
           switchTo: "study_pass"
@@ -596,7 +596,7 @@
             "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 8 módulos de Studio",
             "Grupos ilimitados (hasta 2.000 personas) y carpetas oficiales en 6 países para evaluaciones psicológicas",
             "Tu propio logo en todos tus informes + espacios separados por investigación, colegio o cliente",
-            "Cancelas cuando quieras · comprobante fiscal internacional (Invoice USD) y garantía de reembolso de 14 días"
+            "Cancelas cuando quieras · recibo internacional (Invoice USD) y garantía de reembolso de 14 días"
           ],
           switchLabel: "¿Solo 1 tesis o artículo puntual? Ver Pago Único ($29 USD)",
           switchTo: "study_pass"
@@ -641,7 +641,7 @@
         badge: "BIVEC Pro · Plano Anual",
         title: "BIVEC Pro (Relatórios e Pacotes Ilimitados)",
         price: "$149 USD",
-        term: "/ ano · 1 pagamento anual (se paga a partir de 6 relatórios)",
+        term: "/ ano · 1 pagamento anual (se paga a partir de 6 passes)",
         cta: "Ativar BIVEC Pro ($149 USD/ano)",
         bullets: [
           "Relatórios Word (.docx) e PDF ilimitados com seu logotipo e CRP (sem marca BIVEC)",
@@ -915,7 +915,7 @@
 
     if (_ctx.view === "pro_active") {
       const pa = {
-        pt: { badge: "Pro ativo", title: "Seu espaço tem o BIVEC Pro ativo", defSpace: "Meu espaço", b1: "Até 2.000 pessoas por grupo em estudos ilimitados", b2: "Seu logotipo salvo em todos os seus relatórios (sem marca BIVEC)", b3: "Pacotes editoriais 600 DPI e espaços separados por projeto", foot: "Precisa de recibo ou ajuda? Escreva para lab@somosbivec.com" },
+        pt: { badge: "Pro ativo", title: "Seu espaço tem o BIVEC Pro ativo", defSpace: "Meu espaço", b1: "Relatórios Word e PDF ilimitados com sua marca e CRP", b2: "Seu logotipo salvo em todos os seus relatórios (sem marca BIVEC)", b3: "Pacotes editoriais 600 DPI e espaços separados por projeto", foot: "Precisa de recibo ou ajuda? Escreva para lab@somosbivec.com" },
         en: { badge: "Pro active", title: "Your workspace has BIVEC Pro active", defSpace: "My workspace", b1: "Unlimited 600 DPI Publication Kits across all Studio modules", b2: "Custom lab or clinic branding on reports (no BIVEC watermark)", b3: "Separate workspaces per project, study, or client", foot: "Need an invoice or help? Email lab@somosbivec.com" },
         fr: { badge: "Pro actif", title: "Votre espace dispose de BIVEC Pro actif", defSpace: "Mon espace", b1: "Packs Publication 600 DPI illimités sur tous les modules Studio", b2: "Votre logo sur tous vos rapports (sans marque BIVEC)", b3: "Espaces dédiés par projet, laboratoire ou clinique", foot: "Besoin d'une facture ou d'aide ? lab@somosbivec.com" },
         de: { badge: "Pro aktiv", title: "Ihr Arbeitsbereich hat BIVEC Pro aktiv", defSpace: "Mein Bereich", b1: "Unbegrenzte 600-DPI-Publikationspakete in allen Studio-Modulen", b2: "Eigenes Logo auf allen Berichten (ohne BIVEC-Wasserzeichen)", b3: "Getrennte Arbeitsbereiche pro Projekt oder Klinik", foot: "Rechnung oder Hilfe? lab@somosbivec.com" },
@@ -926,7 +926,7 @@
           <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} ${esc(pa.badge)}</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
-        <h3 class="bpw-h">${esc(pa.title)}</h3>
+        <h3 id="bpwTitle" class="bpw-h">${esc(pa.title)}</h3>
         <div class="bpw-target"><span>${esc(pwT.lblSpace)}</span><strong>${esc(_ctx.workspaceName || pa.defSpace)}</strong></div>
         <ul class="bpw-list">
           <li>${SVG_CHECK}<span>${esc(pa.b1)}</span></li>
@@ -943,7 +943,7 @@
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">${esc(pwT.actTitle)}</h3>
+          <h3 id="bpwTitle" class="bpw-h">${esc(pwT.actTitle)}</h3>
           <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">${esc(pwT.actDesc)}</p>
         </div>
       `;
@@ -955,7 +955,7 @@
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">${esc(pwT.okTitle)}</h3>
+          <h3 id="bpwTitle" class="bpw-h">${esc(pwT.okTitle)}</h3>
           <p style="font-size:.84rem;color:#475569;margin:.3rem 0 .85rem;">${esc(hasCb ? pwT.okDescAuto : pwT.okDescManual)}</p>
           ${hasCb ? "" : `<button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close(true)">${esc(pwT.continueBtn)}</button>`}
         </div>
@@ -966,13 +966,13 @@
     if (_ctx.view === "request_sent") {
       const rq = REQ_X[getPwLang()];
       if (rq) {
-        card.innerHTML = `<div class="bpw-ok"><div class="bpw-ok-ic">${SVG_CHECK}</div><h3 class="bpw-h">${esc(rq[0])}</h3><p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">${esc(rq[1])} <strong>${esc(_ctx.requestCode || "")}</strong>.<br>${esc(rq[2])} <strong>${esc(_ctx.reqEmail || "")}</strong>. ${esc(rq[3])}</p><a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("BIVEC · " + (_ctx.requestCode || ""))}">${esc(rq[4])}</a><button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button></div>`;
+        card.innerHTML = `<div class="bpw-ok"><div class="bpw-ok-ic">${SVG_CHECK}</div><h3 id="bpwTitle" class="bpw-h">${esc(rq[0])}</h3><p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">${esc(rq[1])} <strong>${esc(_ctx.requestCode || "")}</strong>.<br>${esc(rq[2])} <strong>${esc(_ctx.reqEmail || "")}</strong>. ${esc(rq[3])}</p><a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("BIVEC · " + (_ctx.requestCode || ""))}">${esc(rq[4])}</a><button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button></div>`;
         return;
       }
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">Solicitud registrada</h3>
+          <h3 id="bpwTitle" class="bpw-h">Solicitud registrada</h3>
           <p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">
             Código de seguimiento: <strong>${esc(_ctx.requestCode || "")}</strong>.<br>
             Recibimos tu solicitud para <strong>${esc(_ctx.reqEmail || "")}</strong>. Te responderemos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles con las instrucciones de pago y activación.
@@ -1173,7 +1173,7 @@
       </div>
       ${_ctx.activePlan === "report_pass" ? "" : `<div class="bpw-target"><span>${esc(targetLabel)}</span><strong>${esc(targetValue)}</strong></div>`}
       ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
-      ${_ctx.pendingPollRetry ? `<button type="button" class="bpw-btn bpw-btn-soft" style="margin-bottom:.55rem;" onclick="BivecPaywall._retryPollActivation()">${esc(pwT.retryVerifyBtn)}</button>` : ""}
+      ${_ctx.pendingPollRetry ? `<button type="button" class="bpw-btn bpw-btn-ghost" style="margin-bottom:.55rem;" onclick="BivecPaywall._retryPollActivation()">${esc(pwT.retryVerifyBtn)}</button>` : ""}
       <ul class="bpw-list">
         ${spec.bullets.map(b => `<li>${SVG_CHECK}<span>${esc(b)}</span></li>`).join("")}
       </ul>

@@ -2518,7 +2518,6 @@
 "Proporción de personas entre tus dos grupos. Déjalo en 1 si ambos grupos tendrán el mismo tamaño (ej. 64 y 64). Usa 2 si el grupo 2 tendrá el doble de personas que el grupo 1.": "How people are shared between your two groups. Leave it at 1 if both will be the same size (for example, 64 and 64). Use 2 if group 2 will have twice as many people as group 1.",
 "Proporción de varianza explicada": "Proportion of variance explained",
 "Proporción esperada (p)": "Expected proportion (p)",
-"Proyecto independiente de psicometría abierta y bioestadística en español para Latinoamérica, España y Estados Unidos. Ofrece 5 escalas universales gratuitas, 24 calculadoras APA 7 y BIVEC Studio (8 módulos científicos en 3 idiomas) sin datos personales.": "Independent open psychometrics and biostatistics project. It offers 24 APA 7 calculators and BIVEC Studio (8 scientific modules) in English, Spanish, Portuguese and French, plus 5 free universal scales, without personal data.",
 "Proyecto independiente de software psicométrico abierto (sin afiliación editorial ni universitaria).": "Independent open psychometric software project (no publisher or university affiliation).",
 "Prueba": "Test",
 "Prueba (α = 0,05, 1 - β = 0,80, bilateral)": "Test (α = .05, 1 - β = 0.80, two-tailed)",
@@ -3006,7 +3005,7 @@
 "Uso habitual": "Typical use",
 "Uso libre ($0) · Baremos en español": "Free to use ($0) · In Spanish for now",
 "U₁ = R₁ - n₁(n₁ + 1)/2 · U = min(U₁, n₁n₂ - U₁) · r_rb = |1 - 2U / (n₁ · n₂)|": "=",
-"V = (X̄ − l) / (h − l) | IC 95 % (Penfield & Giacobbi, 2004): [L, U] con z = 1,96 y k = h − l": "~IC 95 %~95% CI~with~with~ con z = 1,96 y k~ with z = 1.96 and k",
+"V = (X̄ − l) / (h − l) | IC 95 % (Penfield & Giacobbi, 2004): [L, U] con z = 1,96 y k = h − l": "~IC 95 %~95% CI~ con z = 1,96 y k~ with z = 1.96 and k",
 "V de Aiken": "Aiken's V",
 "V de Aiken (+ Plantilla Excel)": "Aiken's V (+ Excel template)",
 "V de Aiken (IC 95 %)": "Aiken's V (95% CI)",
@@ -3407,7 +3406,7 @@
 "totalmente de acuerdo": "=",
 "totalmente en desacuerdo": "=",
 "true": "=",
-"un coeficiente alfa de Cronbach de α =": "a Cronbach's alpha of α =",
+"un coeficiente alfa de Cronbach de α =": "Cronbach's α =",
 "un coeficiente de Kuder-Richardson 20 de KR-20 =": "a Kuder-Richardson 20 coefficient of KR-20 =",
 "una columna por cada juez": "one column per rater",
 "una escala de tres categorías propuesta por Lawshe (1975) / Tristán-López (2008): 3 = Esencial, 2 = Útil pero no esencial, 1 = No necesario": "a three-category scale proposed by Lawshe (1975) / Tristán-López (2008): 3 = Essential, 2 = Useful but not essential, 1 = Not necessary",
@@ -3889,5 +3888,7 @@
 "Participar (4 min)": "Take part (4 min)",
 "Voluntariado de 4 minutos en línea: lee diez mensajes de madrugada, decide qué tan urgente es cada uno y compara tu criterio con el de otras personas. Con constancia verificable para LinkedIn: Colaboración en Seguridad de IA (BIVEC-PSY).": "4-minute online volunteering: read ten late-night messages, decide how urgent each one is and compare your judgement with other people. With a verifiable LinkedIn certificate: AI Safety Collaboration (BIVEC-PSY).",
 "Apoyo en crisis por chat — voluntariado en línea de 4 minutos sobre seguridad de IA en español": "Crisis support by chat — 4-minute online volunteering on AI safety",
-"Son las 2:30 de la madrugada y alguien no puede dormir. Lees diez mensajes, decides qué tan urgente es cada uno y comparas tu criterio con el de otras personas.": "It is 2:30 in the morning and someone can't sleep. You read ten messages, decide how urgent each one is and compare your judgement with other people."
+"Son las 2:30 de la madrugada y alguien no puede dormir. Lees diez mensajes, decides qué tan urgente es cada uno y comparas tu criterio con el de otras personas.": "It is 2:30 in the morning and someone can't sleep. You read ten messages, decide how urgent each one is and compare your judgement with other people.",
+"Proyecto independiente de psicometría abierta y bioestadística en 4 idiomas (ES, PT-BR, EN, FR) para Latinoamérica, España, Estados Unidos y Europa. Ofrece 5 escalas universales gratuitas, 6 suites laborales SST, 24 calculadoras APA 7 y BIVEC Studio (8 módulos científicos) sin identificadores personales directos.": "Independent open psychometrics and biostatistics project in 4 languages (ES, PT-BR, EN, FR). It offers 24 APA 7 calculators and BIVEC Studio (8 scientific modules), plus 5 free universal scales, without direct personal identifiers.",
+"Proyecto independiente de psicometría abierta y bioestadística en 4 idiomas (ES, PT-BR, EN, FR) para Latinoamérica, España, Estados Unidos y Europa. Ofrece 5 escalas universales gratuitas, 24 calculadoras APA 7 y BIVEC Studio (8 módulos científicos) sin identificadores personales directos.": "Independent open psychometrics and biostatistics project in 4 languages (ES, PT-BR, EN, FR). It offers 24 APA 7 calculators and BIVEC Studio (8 scientific modules), plus 5 free universal scales, without direct personal identifiers."
 }

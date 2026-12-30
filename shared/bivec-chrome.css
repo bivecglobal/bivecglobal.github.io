@@ -295,7 +295,7 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
   flex: 1; min-width: 0; border: none; outline: none; background: transparent;
   font: 500 15px/1.35 inherit; color: #0F172A; padding: 4px 0;
 }
-.bvc-cmdk-in::placeholder { color: #94A3B8; }
+.bvc-cmdk-in::placeholder { color: #64748B; }
 .bvc-cmdk-close {
   display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 8px; border: none;

@@ -9,11 +9,20 @@ const MAX_LOGOS = 12, MAX_LEN = 400000;
 const RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
 const TABLA = "CREATE TABLE IF NOT EXISTS user_logos (id TEXT NOT NULL, user_id TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', data TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, id), FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)";
 const hex = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex, nofollow" } });
+const badOrigin = req => {
+  const o = req.headers.get("Origin");
+  if (!o) return true;
+  try {
+    const u = new URL(o);
+    return !(u.origin === "https://somosbivec.com" || u.hostname === "localhost" || u.hostname === "127.0.0.1");
+  } catch { return true; }
+};
 
 export async function onRequest({ request, env }) {
   try {
     if (!["GET", "POST", "DELETE"].includes(request.method)) return json({ error: "Método no permitido." }, 405);
+    if ((request.method === "POST" || request.method === "DELETE") && badOrigin(request)) return json({ error: "Origen no permitido." }, 403);
     const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
     if (!token || token.length > 512) return json({ error: "Inicia sesión para ver tus logos." }, 401);
     const s = await env.DB.prepare("SELECT user_id FROM sessions WHERE token_hash = ?1 AND expires_at > ?2 AND created_at > ?2 - 7776000").bind(await hex(token), Math.floor(Date.now() / 1000)).first();

@@ -986,6 +986,9 @@
     if (n < 2) return { error: "Se requieren al menos 2 jueces por sujeto." };
     for (var i = 0; i < N; i++) {
       if (countMat[i].length !== K) return { error: "Todas las filas deben tener el mismo número de categorías." };
+      for (var jc = 0; jc < K; jc++) {
+        if (!Number.isInteger(countMat[i][jc]) || countMat[i][jc] < 0) return { error: "Los conteos de jueces deben ser números enteros mayores o iguales a 0 (revisa fila " + (i + 1) + ")." };
+      }
       var rs = countMat[i].reduce(function (a, b) { return a + b; }, 0);
       if (rs !== n) return { error: "Fleiss requiere el mismo número de jueces (n = " + n + ") en cada fila (revisa fila " + (i + 1) + ")." };
     }
@@ -1794,6 +1797,7 @@
     var ratio = Number(opts.ratio || 1);
 
     if (!Number.isFinite(effect) || effect <= 0) return { error: "El tamaño del efecto debe ser estrictamente mayor a 0." };
+    if (test === "t_ind" && (!Number.isFinite(ratio) || ratio <= 0)) return { error: "La razón n2/n1 debe ser un número positivo mayor a 0." };
     if (test === "corr" && effect >= 0.99) return { error: "Para correlación r, ingresa un valor entre 0,05 y 0,98." };
     if (!Number.isFinite(alpha) || alpha < 0.001 || alpha > 0.20) return { error: "Alfa (α) debe estar entre 0,001 y 0,20." };
 

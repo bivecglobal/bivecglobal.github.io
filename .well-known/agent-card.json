@@ -1,14 +1,14 @@
 {
   "protocolVersion": "1.0",
   "name": "BIVEC Open Lab Psychometrics Agent",
-  "description": "Zero-PII deterministic Spanish psychometrics, clinical safety routing (22 Hispanic jurisdictions), occupational psychosocial compliance (Mexico NOM-035-STPS-2018 & Ecuador MDT-58 SUT 2026), and APA 7 statistical calculation agent.",
+  "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 6 countries (MX, EC, CO, PE, CL, ES), zero-text support-network health metrics (FLACSO Ecuador calibration), and APA 7 statistical calculation agent.",
   "url": "https://api.somosbivec.com/mcp",
   "documentationUrl": "https://somosbivec.com/developers/",
   "provider": {
     "organization": "BIVEC Open Lab",
     "url": "https://somosbivec.com/"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
@@ -24,29 +24,36 @@
       "id": "score-clinical-phq-gad-es",
       "name": "Deterministic PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS Scoring & Crisis Routing",
       "description": "Exact ROUND_HALF_UP proration, Item-9 non-imputation guard, 22-jurisdiction Spanish crisis helplines, Hispanic norms (N=275,908), IRT-EAP RCI, and HL7 FHIR R4 Bundle.",
-      "tags": ["psychometrics", "phq-9", "gad-7", "fhir", "spanish", "clinical-safety"]
+      "tags": ["psychometrics", "phq-9", "gad-7", "fhir", "multilingual", "clinical-safety"]
     },
     {
       "id": "score-personality-vocational-burnout-es",
-      "name": "Big Five BF-ES, Holland O*NET Mini-IP & Burnout CBI-19 Scoring",
-      "description": "120-item Big Five (30 facets), 30-item Holland RIASEC with 6-country official graduate labor crosswalk, and 19-item Copenhagen Burnout Inventory.",
-      "tags": ["big-five", "riasec", "burnout", "cbi-19", "spanish"]
+      "name": "Big Five BF-ES, Holland O*NET Mini-IP, Burnout CBI-19 & Rosenberg RSES-10",
+      "description": "120-item Big Five (30 facets), 30-item Holland RIASEC with 6-country official graduate labor crosswalk, 19-item Copenhagen Burnout Inventory, and 10-item Rosenberg Self-Esteem Scale.",
+      "tags": ["big-five", "riasec", "burnout", "cbi-19", "rosenberg", "multilingual"]
     },
     {
       "id": "score-occupational-latam-compliance",
-      "name": "Mexico NOM-035-STPS-2018 & Ecuador MDT-58 Occupational Scoring",
-      "description": "Official DOF Guías I/II/III + Equation 1 sample size (Mexico) and MDT-58 + 3-level PEDVAL alert engine (Ecuador).",
-      "tags": ["nom-035", "mexico", "mdt-58", "ecuador", "occupational-health"]
+      "name": "6-Country Occupational Psychosocial Risk Suites (MX, EC, CO, PE, CL, ES)",
+      "description": "Mexico NOM-035-STPS-2018, Ecuador MDT-58 / SUT, Colombia Res. 2764, Peru SUNAFIL / Ley 29783, Chile CEAL-SM / Ley Karin, and Spain F-PSICO 4.1 INSST technical calculation support.",
+      "tags": ["nom-035", "mexico", "mdt-58", "ecuador", "colombia", "peru", "chile", "spain", "occupational-health"]
+    },
+    {
+      "id": "eval-bivec-psy-and-network-health",
+      "name": "BIVEC-PSY v1.0 AI Safety & Zero-Text Support Network Health",
+      "description": "480-scenario synthetic AI clinical safety taxonomy (BIVEC-01 to BIVEC-08) and zero-text peer-support network fragility analyzer calibrated on FLACSO Ecuador's 216,206-message empirical study (104 weeks).",
+      "tags": ["bivec-psy", "ai-safety", "flacso", "network-analysis", "zero-pii"]
     },
     {
       "id": "calc-psychometric-stats-apa7",
-      "name": "Deterministic Thesis & Psychometric Statistics (APA 7)",
-      "description": "Aiken V (+95% Penfield-Miller CI), Lawshe CVR (Wilson 2012), Cohen Kappa (Fleiss 1969 SE), Cronbach Alpha, and Cochran sample size.",
-      "tags": ["statistics", "apa7", "aiken-v", "lawshe-cvr", "cohen-kappa", "cronbach"]
+      "name": "Deterministic Thesis & Psychometric Statistics (APA 7 / ABNT / ISO 690)",
+      "description": "Aiken V (+95% Penfield-Miller CI), Lawshe CVR (Wilson 2012), Cohen/Fleiss Kappa, Cronbach Alpha, McDonald Omega, and Cochran sample size.",
+      "tags": ["statistics", "apa7", "abnt", "iso690", "aiken-v", "lawshe-cvr", "cohen-kappa", "cronbach"]
     }
   ],
   "interfaces": {
     "mcp": "https://api.somosbivec.com/mcp",
+    "mcpRegistry": "io.github.bivecglobal/bivec-psychometrics",
     "openapi": "https://api.somosbivec.com/openapi.json",
     "llmsTxt": "https://somosbivec.com/llms.txt",
     "aiCatalog": "https://somosbivec.com/.well-known/ai-catalog.json"

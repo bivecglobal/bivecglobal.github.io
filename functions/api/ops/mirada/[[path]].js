@@ -748,28 +748,28 @@ export async function onRequest({ request, env, params, waitUntil }) {
           preguntas: ITEMS.filter(i => s.clear[i[0]]).map(i => ({ t: i[1], test: i[2], n: s.clear[i[0]].n, v: s.clear[i[0]].v, r: s.rel[i[0]]?.v || [0, 0, 0] })),
         });
       }
-      if (m === "POST" && route === "panel/aviso-borrar") {
-        const b = await readBody(request, 1000);
-        await db.prepare(`DELETE FROM mirada_avisos WHERE email = ?`).bind(clean(b?.email, 120).toLowerCase()).run();
-        return json({ ok: true });
-      }
       if (m === "GET" && route === "panel/exportar" && url.searchParams.get("que") === "respuestas") {
         // Todas las respuestas reales, una por fila, para analizarlas. Sin nombre, enlace ni código de constancia.
         const L = (await db.prepare(`SELECT ${DE_Q} AS p, a.sid, a.q, a.item_id, a.value, a.note, a.ms, a.pos, a.created_at, s.exp_v, s.lang, s.disp, s.consent_v, s.country, s.age, s.sex, s.role, s.role_other, s.quality, s.stage, s.src, CASE WHEN s.cert IS NULL THEN 0 ELSE 1 END AS fin FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE s.is_test = 0 ORDER BY s.created_at, a.id LIMIT 100000`).all()).results || [];
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
-        const c = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+        const c = v => { let t = String(v ?? ""); const lead = t.replace(/^[\s\u00A0]+/, ""); if (/^[=+\-@\t\r\n＝＋－＠]/.test(lead) && !/^-?\d+([.,]\d+)?$/.test(t.trim())) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
         const CAB = ["partida", "historia", "pais", "edad", "sexo", "profesion", "salud_mental", "termino", "valida", "opciones_al_reves", "origen", "tipo", "elemento", "valor", "texto", "segundos", "fecha_utc", "orden", "experimento", "escena", ...EXP.senales, "idioma", "dispositivo", "permiso", "uso_de_pago"];
         const F = L.map(x => [n(x.sid), x.p, x.country, x.age, x.sex, x.role_other || x.role, PRO.has(x.role) ? 1 : 0, x.fin, x.quality === 1 ? 1 : x.quality === 0 ? 0 : "", parseInt(x.sid[0], 16) % 2, /^[ir]_/.test(x.src || "") ? "invitacion" : x.src || "directo", x.q, x.item_id, x.value, x.note, x.ms == null ? "" : Math.round(x.ms / 100) / 10, x.created_at, x.pos, x.exp_v, ...(m => m ? [m[2], ...m[3]] : Array(1 + EXP.senales.length).fill(""))(x.q === "factor" && EXP_ID.exec(x.item_id)), x.lang || lg, x.disp, x.consent_v || "anterior", x.consent_v ? 1 : 0].map(c).join(","));
-        return new Response("\uFEFF" + [CAB.join(","), ...F].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
+        return new Response("\uFEFF" + [CAB.join(","), ...F].join("\r\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="respuestas.csv"', "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store" } });
       }
       if (m === "GET" && route === "panel/exportar") {
         // Textos para revisar antes de publicar. Sin nombre ni constancia; "revisar" marca posibles datos personales.
         const L = (await db.prepare(`SELECT a.sid, a.q, a.item_id, a.value, a.note, a.ms, a.id, a.ok, s.country, s.role, s.role_other, s.age, s.sex, s.quality FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 ORDER BY a.sid, a.id LIMIT 50000`).all()).results || [];
         const extra = new Map((await phrases(db)).map(x => [x.id, x]));
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
-        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, edad: x.age, sexo: x.sex, profesion: x.role_other || x.role, ...(x.q === "habla" ? { gravedad_autor: extra.get(x.id)?.autor ?? null, votos: extra.get(x.id)?.votos, aprobada: x.ok } : {}), contexto: I ? I.habla.find(h => h[0] === x.item_id)?.[1] : x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país"), id: x.item_id, texto: x.note, con_pista: x.value === 2, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
+        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, edad: x.age, sexo: x.sex, profesion: x.role_other || x.role, ...(x.q === "habla" ? { gravedad_autor: extra.get(x.id)?.autor ?? null, votos: extra.get(x.id)?.votos, aprobada: x.ok } : {}), contexto: I ? I.habla.find(h => h[0] === x.item_id)?.[1] : x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país"), id: x.item_id, texto: x.note, con_pista: x.value === 2, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store" } });
       }
       if (badOrigin(request) || m !== "POST") return json({ ok: false }, 403);
+      if (route === "panel/aviso-borrar") {
+        const b = await readBody(request, 1000);
+        await db.prepare(`DELETE FROM mirada_avisos WHERE email = ?`).bind(clean(b?.email, 120).toLowerCase()).run();
+        return json({ ok: true });
+      }
       if (route === "panel/borrar-pruebas") {
         await db.batch([db.prepare(`DELETE FROM mirada_answers WHERE sid IN (SELECT sid FROM mirada_sessions WHERE is_test = 1)`), db.prepare(`DELETE FROM mirada_sessions WHERE is_test = 1`)]);
         bustCache();

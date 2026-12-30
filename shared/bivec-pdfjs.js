@@ -29,9 +29,8 @@
     if (_promise) return _promise;
     _promise = (async function () {
       var workerBlobUrl = await fetchVerifiedBlobUrl(WORKER_URL, WORKER_SRI);
-      var preflight = await fetch(PDF_URL, { mode: "cors", credentials: "omit", integrity: PDF_SRI });
-      if (!preflight.ok) throw new Error("HTTP " + preflight.status + " al cargar PDF.js");
-      var mod = await import(PDF_URL);
+      var pdfBlobUrl = await fetchVerifiedBlobUrl(PDF_URL, PDF_SRI);
+      var mod = await import(pdfBlobUrl);
       mod.GlobalWorkerOptions.workerSrc = workerBlobUrl;
       global.pdfjsLib = mod;
       return mod;

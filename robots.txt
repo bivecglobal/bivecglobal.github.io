@@ -3,39 +3,57 @@
 # para que todos los rastreadores (Googlebot, Bingbot, Applebot, DuckDuckBot) lean el noindex limpiamente.
 User-agent: *
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: GPTBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
 Disallow: /api/
 
 # Recursos estructurados para motores de búsqueda e IA:

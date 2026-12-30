@@ -227,34 +227,39 @@
     const a = new Float64Array(nn2 + 1);
     const c1 = [0.0, 0.221157, -0.147981, -2.07119, 4.434685, -2.706056];
     const c2 = [0.0, 0.042981, -0.293762, -1.752461, 5.682633, -3.582633];
-    const c3 = [0.544, -0.39978, 0.025054, -0.6714e-3];
+    const g = [-2.273, 0.459];
+    const c3 = [0.5440, -0.39978, 0.025054, -0.6714e-3];
     const c4 = [1.3822, -0.77857, 0.062767, -0.0020322];
     const c5 = [-1.5861, -0.31082, -0.083751, 0.0038915];
     const c6 = [-0.4803, -0.082676, 0.0030302];
 
     const an = n;
-    let summ2 = 0;
-    for (let i = 1; i <= nn2; i++) {
-      a[i] = normInv((i - 0.375) / (an + 0.25));
-      summ2 += a[i] * a[i];
-    }
-    summ2 *= 2;
-    const ssumm2 = Math.sqrt(summ2);
-    const rsn = 1 / Math.sqrt(an);
-    const a1 = poly(c1, rsn) - a[1] / ssumm2;
-
-    let i1, fac;
-    if (n > 5) {
-      i1 = 3;
-      const a2 = -a[2] / ssumm2 + poly(c2, rsn);
-      fac = Math.sqrt((summ2 - 2 * a[1] * a[1] - 2 * a[2] * a[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2));
-      a[2] = a2;
+    if (n === 3) {
+      a[1] = Math.SQRT1_2;
     } else {
-      i1 = 2;
-      fac = Math.sqrt((summ2 - 2 * a[1] * a[1]) / (1 - 2 * a1 * a1));
+      let summ2 = 0;
+      for (let i = 1; i <= nn2; i++) {
+        a[i] = normInv((i - 0.375) / (an + 0.25));
+        summ2 += a[i] * a[i];
+      }
+      summ2 *= 2;
+      const ssumm2 = Math.sqrt(summ2);
+      const rsn = 1 / Math.sqrt(an);
+      const a1 = poly(c1, rsn) - a[1] / ssumm2;
+
+      let i1, fac;
+      if (n > 5) {
+        i1 = 3;
+        const a2 = -a[2] / ssumm2 + poly(c2, rsn);
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1] - 2 * a[2] * a[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2));
+        a[2] = a2;
+      } else {
+        i1 = 2;
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1]) / (1 - 2 * a1 * a1));
+      }
+      a[1] = a1;
+      for (let i = i1; i <= nn2; i++) a[i] = -a[i] / fac;
     }
-    a[1] = a1;
-    for (let i = i1; i <= nn2; i++) a[i] = -a[i] / fac;
 
     // Normalize x by range & median to prevent overflow
     const xm = x[Math.floor(n / 2)];
@@ -273,7 +278,6 @@
     let w1 = 1 - W;
     let p;
     if (n === 3) {
-      const sqrth = Math.SQRT1_2;
       const stqr = 1.047198;
       p = Math.max(0, Math.min(1, 1.909859 * (Math.asin(Math.sqrt(W)) - stqr)));
     } else {
@@ -281,12 +285,12 @@
       const lnN = Math.log(an);
       let m, s;
       if (n <= 11) {
-        const gamma = poly(c3, an);
+        const gamma = poly(g, an);
         if (y >= gamma) { p = 1e-19; }
         else {
           const y2 = -Math.log(gamma - y);
-          m = poly(c4, an);
-          s = Math.exp(poly(c5, an));
+          m = poly(c3, an);
+          s = Math.exp(poly(c4, an));
           p = normSf((y2 - m) / s);
         }
       } else {
@@ -326,11 +330,12 @@
       const df = n1 + n2 - 2;
       const sp2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / df;
       const se = Math.sqrt(sp2 * (1 / n1 + 1 / n2));
-      const t = se > 0 ? (m1 - m2) / se : 0;
-      return { stat: t, df, p: se > 0 ? tTwoSidedP(t, df) : 1 };
+      if (se <= 0) return Math.abs(m1 - m2) > 1e-12 ? { stat: m1 > m2 ? Infinity : -Infinity, df, p: 0 } : { stat: 0, df, p: 1 };
+      const t = (m1 - m2) / se;
+      return { stat: t, df, p: tTwoSidedP(t, df) };
     }
     const se2 = v1 / n1 + v2 / n2;
-    if (se2 <= 0) return { stat: 0, df: n1 + n2 - 2, p: 1 };
+    if (se2 <= 0) return Math.abs(m1 - m2) > 1e-12 ? { stat: m1 > m2 ? Infinity : -Infinity, df: n1 + n2 - 2, p: 0 } : { stat: 0, df: n1 + n2 - 2, p: 1 };
     const t = (m1 - m2) / Math.sqrt(se2);
     const df = (se2 * se2) / ((v1 * v1) / (n1 * n1 * (n1 - 1)) + (v2 * v2) / (n2 * n2 * (n2 - 1)));
     return { stat: t, df, p: tTwoSidedP(t, df) };
@@ -373,8 +378,9 @@
     const df1 = clean.length - 1, df2 = N - clean.length;
     if (df2 <= 0) return { F: NaN, df1, df2, p: NaN, msWithin: NaN };
     const msB = ssB / df1, msW = ssW / df2;
-    const F = msW > 0 ? msB / msW : 0;
-    return { F, df1, df2, p: msW > 0 ? fSf(F, df1, df2) : 1, msWithin: msW };
+    if (msW <= 0) return msB > 1e-12 ? { F: Infinity, df1, df2, p: 0, msWithin: 0 } : { F: 0, df1, df2, p: 1, msWithin: 0 };
+    const F = msB / msW;
+    return { F, df1, df2, p: fSf(F, df1, df2), msWithin: msW };
   }
 
   function kruskalWallis(groups) {

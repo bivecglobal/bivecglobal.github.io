@@ -1,7 +1,7 @@
 /* BIVEC Open Lab — Banco de Instrumentos Psicológicos em Português do Brasil (PT-BR)
  * 5 escalas universais de uso livre / domínio público com referências brasileiras publicadas:
  *   1. Escala de Autoestima de Rosenberg (RSES-10 · Hutz & Zanon, 2011)
- *   2. PHQ-9 e GAD-7 (Santos et al., 2013; Moreno et al., 2016 · domínio público Pfizer)
+ *   2. PHQ-9 e GAD-7 (Santos et al., 2013; Moreno et al., 2016 · uso livre gratuito (Pfizer))
  *   3. Copenhagen Burnout Inventory (CBI-19 · Rocha et al., 2020; Moser et al., 2023)
  *   4. Orientação Vocacional Holland RIASEC (O*NET Mini-IP · 30 itens)
  *   5. Personalidade Big Five (IPIP-NEO-120 · Goldberg et al., 2006; Johnson, 2014)
@@ -45,7 +45,7 @@
     title: "PHQ-9 e GAD-7 — Depressão e Ansiedade",
     shortTitle: "PHQ-9 e GAD-7",
     subtitle: "16 itens · 2–3 min · Versão brasileira Pfizer (Santos et al., 2013; Moreno et al., 2016)",
-    ref: "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2001); Spitzer et al. (2006) — domínio público Pfizer. Validações Brasil: Santos et al. (2013), Cadernos de Saúde Pública, 29(8), 1533–1543 (N = 447, Pelotas/RS); Moreno et al. (2016), Temas em Psicologia, 24(1), 367–376 (n = 206).",
+    ref: "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2001); Spitzer et al. (2006) — uso livre gratuito (Pfizer). Validações Brasil: Santos et al. (2013), Cadernos de Saúde Pública, 29(8), 1533–1543 (N = 447, Pelotas/RS); Moreno et al. (2016), Temas em Psicologia, 24(1), 367–376 (n = 206).",
     prompt: "Durante as últimas 2 semanas, com que frequência você foi incomodado(a) por qualquer um dos problemas abaixo?",
     options: [
       { v: 0, l: "Nenhuma vez (0)" },
@@ -78,7 +78,7 @@
     title: "Teste de Burnout no Trabalho (CBI-19)",
     shortTitle: "Burnout CBI-19",
     subtitle: "19 itens · 3 min · Copenhagen Burnout Inventory (Kristensen et al., 2005)",
-    ref: "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). Work & Stress, 19(3), 192–207 (domínio público NFA Dinamarca). Estudos no Brasil: Rocha et al. (2020), Psicologia: Reflexão e Crítica, 33, 11 (n = 676); Moser et al. (2023), Trends in Psychiatry and Psychotherapy, 45, e20210362 (n = 1.054). Redação dos itens em português: BIVEC Open Lab.",
+    ref: "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). Work & Stress, 19(3), 192–207 (uso livre acadêmico (NFA Dinamarca)). Estudos no Brasil: Rocha et al. (2020), Psicologia: Reflexão e Crítica, 33, 11 (n = 676); Moser et al. (2023), Trends in Psychiatry and Psychotherapy, 45, e20210362 (n = 1.054). Redação dos itens em português: BIVEC Open Lab.",
     scales: {
       PB: { name: "Burnout Pessoal", sub: "Fadiga física e psicológica geral" },
       WB: { name: "Burnout Relacionado ao Trabalho", sub: "Desgaste atribuído à rotina profissional" },
