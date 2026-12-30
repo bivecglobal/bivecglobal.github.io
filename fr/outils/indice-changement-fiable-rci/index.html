@@ -117,7 +117,7 @@
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
-  <script src="/shared/i18n/fr/bivec-docx-apa7.js?v=20261229v395" defer></script>
+  <script src="/shared/i18n/fr/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <meta property="og:locale" content="fr_FR" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp" />
@@ -127,7 +127,7 @@
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
   <script src="/shared/bivec-movil.js?v=20261229v394" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
-  <script src="/shared/i18n/fr/bivec-accion.js?v=20261229v395" defer></script>
+  <script src="/shared/i18n/fr/bivec-accion.js?v=20261230v396" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/fr/outils/indice-changement-fiable-rci/#webpage", "url": "https://somosbivec.com/fr/outils/indice-changement-fiable-rci/", "inLanguage": "fr", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp", "url": "https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-indice-changement-fiable-rci.webp", "width": 1200, "height": 834, "encodingFormat": "image/webp", "caption": "Exemple de tableau APA 7 : Changement clinique fiable (RCI) entre T1 et T2 (PHQ-9 (Dépression))", "inLanguage": "fr", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
@@ -559,12 +559,12 @@ function calcRci() {
   var col = cls === "ok" ? "#0F766E" : (cls === "err" ? "#991B1B" : "#142B47");
   document.getElementById("chartBox").innerHTML =
     '<svg viewBox="0 0 360 135" style="width:100%;max-width:360px;height:auto;" role="img" aria-label="Graphique d\'évolution de T1 à T2">'
-    + (yCut !== null ? '<line x1="40" y1="' + yCut.toFixed(1) + '" x2="325" y2="' + yCut.toFixed(1) + '" stroke="#94A3B8" stroke-dasharray="5 4" stroke-width="1.5"/><text x="325" y="' + (yCut - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748B">Corte (' + cut + ')</text>' : '')
+    + (yCut !== null ? '<line x1="40" y1="' + yCut.toFixed(1) + '" x2="325" y2="' + yCut.toFixed(1) + '" stroke="#94A3B8" stroke-dasharray="5 4" stroke-width="1.5"/><text x="325" y="' + (yCut - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748B">Seuil (' + cut + ')</text>' : '')
     + '<line x1="95" y1="' + y1.toFixed(1) + '" x2="265" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>'
     + '<circle cx="95" cy="' + y1.toFixed(1) + '" r="6" fill="' + col + '"/><text x="95" y="' + (y1 - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">' + t1 + '</text>'
     + '<circle cx="265" cy="' + y2.toFixed(1) + '" r="6" fill="' + col + '"/><text x="265" y="' + (y2 - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">' + t2 + '</text>'
-    + '<text x="95" y="130" text-anchor="middle" font-size="11" fill="#475569">Sesión T1</text>'
-    + '<text x="265" y="130" text-anchor="middle" font-size="11" fill="#475569">Sesión T2</text>'
+    + '<text x="95" y="130" text-anchor="middle" font-size="11" fill="#475569">Séance T1</text>'
+    + '<text x="265" y="130" text-anchor="middle" font-size="11" fill="#475569">Séance T2</text>'
     + '</svg>';
 
   var pName = PRESETS[_activePreset].name;
@@ -636,6 +636,6 @@ function exportRciDocx() {
   calcRci();
 })();
 </script>
-<script src="/shared/i18n/fr/bivec-smart-input.js?v=20261229v395" defer></script>
+<script src="/shared/i18n/fr/bivec-smart-input.js?v=20261230v396" defer></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
       tabNN: "Red Neuronal",
       tabDiag: "Diagnóstico y Simulador",
       tabL3: "Nivel 3: IA Preentrenada",
-      tabCode: "Código MIT y APA 7",
+      tabCode: "Código y APA 7",
       kpiWinner: "Modelo Ganador",
       kpiLift: "Mejora vs. azar/media",
       kpiNN: "Tu Red Neuronal",
@@ -65,15 +65,15 @@
       l3Activate: "Descargar y ejecutar local",
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
-      dlModelJson: "Descargar Modelo MIT (.json)",
+      dlModelJson: "Descargar modelo (.json)",
       dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
       dlDocx: "Reporte Word (.docx)",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Toca el gráfico para ampliar en pantalla completa",
       apaTitle: "Párrafo metodológico TRIPOD-AI / APA 7 listo para tu tesis o artículo",
-      pyTitle: "Python reproducible (scikit-learn + PyTorch nn.Module · MIT)",
-      rTitle: "R reproducible (tidymodels · MIT)"
+      pyTitle: "Python reproducible (scikit-learn + PyTorch nn.Module )",
+      rTitle: "R reproducible (tidymodels )"
     },
     pt: {
       uploadBtn: "Enviar Excel / CSV / SPSS (.sav)",
@@ -106,7 +106,7 @@
       tabNN: "Rede Neural",
       tabDiag: "Diagnóstico e Simulador",
       tabL3: "Nível 3: IA Pré-treinada",
-      tabCode: "Código MIT e APA 7",
+      tabCode: "Código e APA 7",
       kpiWinner: "Modelo Vencedor",
       kpiLift: "Ganho vs. acaso/média",
       kpiNN: "Sua Rede Neural",
@@ -131,15 +131,15 @@
       l3Activate: "Baixar e executar local",
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
-      dlModelJson: "Baixar Modelo MIT (.json)",
+      dlModelJson: "Baixar modelo (.json)",
       dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
       dlDocx: "Relatório Word (.docx)",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Toque no gráfico para ampliar em tela cheia",
       apaTitle: "Texto metodológico TRIPOD-AI / APA 7 pronto para artigo",
-      pyTitle: "Python reproduzível (scikit-learn + PyTorch · MIT)",
-      rTitle: "R reproduzível (tidymodels · MIT)"
+      pyTitle: "Python reproduzível (scikit-learn + PyTorch )",
+      rTitle: "R reproduzível (tidymodels )"
     },
     en: {
       uploadBtn: "Upload Excel / CSV / SPSS (.sav)",
@@ -172,7 +172,7 @@
       tabNN: "Neural Network",
       tabDiag: "Diagnostics & What-If",
       tabL3: "Level 3: Pretrained AI",
-      tabCode: "MIT Code & APA 7",
+      tabCode: "Code & APA 7",
       kpiWinner: "Winning Model",
       kpiLift: "Lift vs. baseline",
       kpiNN: "Your Neural Net",
@@ -197,15 +197,15 @@
       l3Activate: "Download & run locally",
       codeCopy: "Copy",
       codeCopied: "✓ Copied",
-      dlModelJson: "Download MIT Model (.json)",
+      dlModelJson: "Download model (.json)",
       dlZip: "Anti-Reviewer 600 DPI (.zip)",
       dlDocx: "Word Report (.docx)",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Tap figure to inspect full screen",
       apaTitle: "TRIPOD-AI / APA 7 Methods & Results paragraph",
-      pyTitle: "Reproducible Python (scikit-learn + PyTorch nn.Module · MIT)",
-      rTitle: "Reproducible R (tidymodels · MIT)"
+      pyTitle: "Reproducible Python (scikit-learn + PyTorch nn.Module )",
+      rTitle: "Reproducible R (tidymodels )"
     },
     fr: {
       uploadBtn: "Importer Excel / CSV / SPSS (.sav)",
@@ -238,7 +238,7 @@
       tabNN: "Réseau Neuronal",
       tabDiag: "Diagnostic & Simulateur",
       tabL3: "Niveau 3 : IA Pré-entraînée",
-      tabCode: "Code MIT & APA 7",
+      tabCode: "Code & APA 7",
       kpiWinner: "Modèle Gagnant",
       kpiLift: "Gain vs. hasard/moy.",
       kpiNN: "Votre Réseau",
@@ -263,15 +263,15 @@
       l3Activate: "Télécharger et exécuter",
       codeCopy: "Copier",
       codeCopied: "✓ Copié",
-      dlModelJson: "Modèle MIT (.json)",
+      dlModelJson: "Modèle (.json)",
       dlZip: "Kit Anti-Relecteur 600 DPI (.zip)",
       dlDocx: "Rapport Word (.docx)",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Touchez le graphique pour agrandir",
       apaTitle: "Paragraphe TRIPOD-AI / APA 7 prêt à publier",
-      pyTitle: "Python reproductible (scikit-learn + PyTorch · MIT)",
-      rTitle: "R reproductible (tidymodels · MIT)"
+      pyTitle: "Python reproductible (scikit-learn + PyTorch )",
+      rTitle: "R reproductible (tidymodels )"
     },
     de: {
       uploadBtn: "Excel / CSV / SPSS (.sav) laden",
@@ -336,8 +336,8 @@
       dlSvg: "SVG",
       zoomHint: "Grafik antippen für Vollbild",
       apaTitle: "TRIPOD-AI / APA-7-Methodenabsatz",
-      pyTitle: "Reproduzierbares Python (scikit-learn + PyTorch · MIT)",
-      rTitle: "Reproduzierbares R (tidymodels · MIT)"
+      pyTitle: "Reproduzierbares Python (scikit-learn + PyTorch )",
+      rTitle: "Reproduzierbares R (tidymodels )"
     }
   };
 
@@ -1683,20 +1683,21 @@
       body.querySelector("#mlDlJson").addEventListener("click", () => {
         const jsonStr = global.BivecStudioML.serializeModelJson(r);
         const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-        global.BivecStudioExport.triggerDownload(blob, "bivec_mit_model.bivec-model.json");
+        global.BivecStudioExport.triggerDownload(blob, "bivec_modelo.bivec-model.json");
       });
 
       body.querySelector("#mlDlDocx").addEventListener("click", () => {
         if (!global.BivecStudioExport) return;
-        const tblHeaders = r.task === "unsupervised" ? ["Cluster", "n"] : ["Model", "Metric", "Score (CV)"];
+        const tblHeaders = r.task === "unsupervised" ? [this.tr("Grupo", "Cluster", "Grupo", "Groupe", "Cluster"), "n"] : [this.tr("Modelo", "Model", "Modelo", "Modèle", "Modell"), this.tr("Métrica", "Metric", "Métrica", "Mesure", "Metrik"), this.tr("Puntaje (validación cruzada)", "Score (cross-validation)", "Pontuação (validação cruzada)", "Score (validation croisée)", "Score (CV)")];
         const tblRows = r.task === "unsupervised"
           ? r.kmeans.counts.map((c, i) => [`Cluster ${i + 1}`, String(c)])
           : r.leaderboard.map(m => [m.label, m.metrics.primaryMetricName, m.metrics.primaryMetric.toFixed(3)]);
         const docxBlob = global.BivecStudioExport.buildManuscriptDocxBytes({
           moduleId: "neural_ml",
           lang: this.lang,
-          title: `BIVEC ML & Neural Studio Report — ${this.datasetName}`,
-          note: `TRIPOD-AI / MIT Local Validation (n=${r.nUsed})`,
+          tableNumber: this.tr("Tabla 1", "Table 1", "Tabela 1", "Tableau 1", "Tabelle 1"),
+          title: this.tr("Comparación de modelos de machine learning", "Comparison of machine learning models", "Comparação de modelos de machine learning", "Comparaison de modèles de machine learning", "Vergleich von Modellen") + ` (${this.datasetName})`,
+          note: this.tr("Validación cruzada interna, calculada en el navegador", "Internal cross-validation, computed in the browser", "Validação cruzada interna, calculada no navegador", "Validation croisée interne, calculée dans le navigateur", "Interne Kreuzvalidierung im Browser") + ` (n = ${r.nUsed}).`,
           headers: tblHeaders,
           rows: tblRows,
           methodsText: apa
@@ -1723,12 +1724,13 @@
             { tag: "Neural_Architecture_Loss", svgInfo: nnSvg },
             { tag: "Diagnostics", svgInfo: diagSvg }
           ],
-          tableTitle: `AutoML & Deep Neural Benchmark (${this.datasetName})`,
-          tableHeaders: r.task === "unsupervised" ? ["Cluster", "n"] : ["Model", "Primary Metric"],
+          tableNumber: this.tr("Tabla 1", "Table 1", "Tabela 1", "Tableau 1", "Tabelle 1"),
+          tableTitle: this.tr("Comparación de modelos de machine learning", "Comparison of machine learning models", "Comparação de modelos de machine learning", "Comparaison de modèles de machine learning", "Vergleich von Modellen") + ` (${this.datasetName})`,
+          tableHeaders: r.task === "unsupervised" ? [this.tr("Grupo", "Cluster", "Grupo", "Groupe", "Cluster"), "n"] : [this.tr("Modelo", "Model", "Modelo", "Modèle", "Modell"), this.tr("Métrica principal", "Primary metric", "Métrica principal", "Mesure principale", "Hauptmetrik")],
           tableRows: r.task === "unsupervised"
             ? r.kmeans.counts.map((c, i) => [`Cluster ${i + 1}`, String(c)])
             : r.leaderboard.map(m => [m.label, m.metrics.primaryMetric.toFixed(3)]),
-          tableNote: `100% browser-local MIT execution (seed=${r.seed}, n=${r.nUsed}).`,
+          tableNote: this.tr("Calculado en el navegador", "Computed in the browser", "Calculado no navegador", "Calculé dans le navigateur", "Im Browser berechnet") + ` (n = ${r.nUsed}, seed = ${r.seed}).`,
           methodsText: apa,
           pyScript: py,
           rScript: rCode

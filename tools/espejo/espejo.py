@@ -192,7 +192,7 @@ LOC = {'en': 'en-US', 'pt': 'pt-BR', 'fr': 'fr-FR'}
 PRUEBA = {'en': 'Work Burnout (CBI-19)', 'pt': 'Burnout no Trabalho (CBI-19)', 'fr': 'Burnout au travail (CBI-19)'}
 def codigo_pagina(s, l):
     s = s.replace('data-locale="es"', f'data-locale="{l}"').replace('lang: "es"', f'lang: "{l}"').replace('renderPillHtml(rec, "es")', f'renderPillHtml(rec, "{l}")')
-    s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l])
+    s = s.replace('Agotamiento Laboral (CBI-19)', PRUEBA[l]).replace('Sesión T', {'en': 'Session T', 'pt': 'Sessão T', 'fr': 'Séance T'}[l]).replace('>Corte (', {'en': '>Cutoff (', 'pt': '>Corte (', 'fr': '>Seuil ('}[l])
     s = s.replace('"indice-de-lawshe-cvr/" : "v-de-aiken/"', '"%s/" : "%s/"' % tuple(RUTAS[f'/herramientas/{x}/'][l].strip('/').split('/')[-1] for x in ('indice-de-lawshe-cvr', 'v-de-aiken')))
     if l == 'en': s = s.replace('[hdr.join(";")]', '[hdr.join(",")]').replace('concat(blanks).join(";")', 'concat(blanks).join(",")')  # Excel en inglés separa con coma
     s = re.sub(r'(matHeaders = \[[^\]]*)"DE"', lambda m: m.group(1) + '"' + {'en': 'SD', 'pt': 'DP', 'fr': 'ET'}[l] + '"', s)
@@ -356,6 +356,7 @@ def compartido(n, l, L):
             s = s.replace('.replace(".", ",");\n  }', ';\n  }', 1).replace('return "< 0,001";', 'return "< .001";').replace('return fmt(p, 3);', 'return fmtP0(p, 3);', 1)
             s = s.replace('else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1', 'else if (/^-?[1-9]\\d{0,2}(?:,\\d{3})+$/.test(s)) s = s.replace(/,/g, "");\n    else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1', 1)
     else:
+        if n == 'bivec-smart-input': s = s.replace('Sí / No', {'en': 'Yes / No', 'pt': 'Sim / Não', 'fr': 'Oui / Non'}[l])
         s = CAD.sub(lambda m: m.group(0)[0] + f(m.group(0)[1:-1], 'js' + m.group(0)[0]) + m.group(0)[-1] if es_texto_js(m.group(0)) or m.group(0) in ('" de "',) else m.group(0), s)
         s = re.sub(r'(["\'])(/herramientas/[^"\']*|/evaluacion/|/studio/)\1(?!\s*:)', lambda m: m.group(1) + ruta(m.group(2), l) + m.group(1), s)
     P = '(document.documentElement.getAttribute("data-es")||location.pathname)'

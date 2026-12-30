@@ -43,7 +43,7 @@
       ]
     },
     {
-      name: "Sí / No (1 / 0)",
+      name: "Yes / No (1 / 0)",
       pairs: [
         [/^no$|^falso$|^incorrecto$|^false$/i, 0],
         [/^s[ií]$|^verdadero$|^correcto$|^true$/i, 1]
@@ -105,7 +105,7 @@
       for (var c = 0; c < parts.length; c++) {
         var m = matchLikertValue(parts[c]);
         if (m) {
-          if (m.mapName.indexOf("Sí / No") === 0 && slug !== "calculadora-kr20") continue;
+          if (m.mapName.indexOf("Yes / No") === 0 && slug !== "calculadora-kr20") continue;
           hits++;
           if (!sample) sample = parts[c].trim();
           if (!mapName) mapName = m.mapName;

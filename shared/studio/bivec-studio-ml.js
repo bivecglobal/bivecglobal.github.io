@@ -954,7 +954,7 @@
       }
       const info = unscale(node.feat, node.thresh);
       const leftCond = info.isNum ? `${info.label} ≤ ${info.val.toFixed(2)}` : `${info.label} = No`;
-      const rightCond = info.isNum ? `${info.label} > ${info.val.toFixed(2)}` : `${info.label} = Sí`;
+      const rightCond = info.isNum ? `${info.label} > ${info.val.toFixed(2)}` : `${info.label} = ${{ en: "Yes", pt: "Sim", fr: "Oui" }[((typeof document !== "undefined" && document.documentElement.lang) || "es").slice(0, 2)] || "Sí"}`;
       walk(node.left, conds.concat([leftCond]));
       walk(node.right, conds.concat([rightCond]));
     }
@@ -2041,10 +2041,10 @@
     };
 
     const modelSpecs = [
-      { id: "baseline", label: "Baseline (Azar / Media)", family: "Benchmark", level: 0 },
+      { id: "baseline", label: { en: "Baseline (chance / mean)", pt: "Linha de base (acaso / média)", fr: "Référence (hasard / moyenne)" }[((typeof document !== "undefined" && document.documentElement.lang) || "es").slice(0, 2)] || "Línea base (azar / media)", family: "Benchmark", level: 0 },
       { id: "linear", label: task === "regression" ? "Ridge Regression (L2)" : "Logistic / Softmax (L2)", family: "Linear", level: 1 },
       { id: "cart", label: "Decision Tree (CART)", family: "Tree", level: 1 },
-      { id: "rf", label: "Random Forest (28 árboles)", family: "Ensemble", level: 1 },
+      { id: "rf", label: `Random Forest (28 ${{ en: "trees", pt: "árvores", fr: "arbres" }[((typeof document !== "undefined" && document.documentElement.lang) || "es").slice(0, 2)] || "árboles"})`, family: "Ensemble", level: 1 },
       { id: "gbdt", label: "Gradient Boosting (GBDT)", family: "Boosting", level: 1 },
       { id: "knn", label: "K-Nearest Neighbors", family: "Instance", level: 1 },
       { id: "deep_mlp", label: `Deep Neural Net [${nnCfg.hiddenLayers.join("-")}] (${nnCfg.activation})`, family: "Deep Learning", level: 2 }

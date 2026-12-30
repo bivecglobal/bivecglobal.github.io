@@ -30,7 +30,7 @@
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(titleText || "BIVEC ML Figure")}" style="max-width:100%;height:auto;display:block;background:#FFFFFF;font-family:${FONT};">` +
       `<rect x="0" y="0" width="${w}" height="${h}" fill="#FFFFFF"/>` +
       inner +
-      `<text x="${w - 14}" y="${h - 8}" text-anchor="end" font-size="9.5" fill="#94A3B8">BIVEC ML &amp; Neural Studio v25.0 (MIT · 100% Local)</text>` +
+      `<text x="${w - 14}" y="${h - 8}" text-anchor="end" font-size="9.5" fill="#94A3B8">BIVEC ML &amp; Neural Studio</text>` +
       `</svg>`;
     return { svg, widthPx: w, heightPx: h, widthMm: 180 };
   }

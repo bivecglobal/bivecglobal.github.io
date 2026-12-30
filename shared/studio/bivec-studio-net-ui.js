@@ -372,6 +372,12 @@
     if (lang === "en") {
       return `A cross-sectional Gaussian Graphical Model (GGM) was estimated using ${s.estimator === "ebic_glasso" ? `EBICglasso (γ = ${s.gamma}, optimal λ = ${s.optimal_lambda})` : "unregularized partial correlations"} over ${s.corr_method} correlations (N = ${s.n_complete}, ${s.n_nodes} nodes). The resulting network retained ${s.n_edges} of ${s.max_possible_edges} possible edges (density = ${densPct}%, global strength = ${s.global_strength.toFixed(2)}, ${s.positive_edges} positive and ${s.negative_edges} negative), with mean node predictability R² = ${r2Pct}%. The most central node by Strength was ${hub ? `${hub.label} (Strength = ${hub.strength.toFixed(2)}, R² = ${(hub.predictability_r2 * 100).toFixed(1)}%)` : "—"}. ${br ? `Across domains, the primary bridge node was ${br.label} (${br.community}, Bridge Strength = ${br.bridge_strength.toFixed(2)}).` : ""}`;
     }
+    if (lang === "pt") {
+      return `Estimou-se um modelo gráfico gaussiano (GGM) transversal com ${s.estimator === "ebic_glasso" ? `EBICglasso (γ = ${s.gamma}, λ ótimo = ${s.optimal_lambda})` : "correlações parciais diretas"} sobre a matriz de correlações ${s.corr_method} (N = ${s.n_complete}, ${s.n_nodes} nós). A rede manteve ${s.n_edges} de ${s.max_possible_edges} arestas possíveis (densidade = ${densPct}%, força global = ${s.global_strength.toFixed(2)}, ${s.positive_edges} positivas e ${s.negative_edges} negativas), com previsibilidade média R² = ${r2Pct}%. O nó mais central por força foi ${hub ? `${hub.label} (Força = ${hub.strength.toFixed(2)}, R² = ${(hub.predictability_r2 * 100).toFixed(1)}%)` : "—"}. ${br ? `Entre domínios, o principal sintoma ponte foi ${br.label} (${br.community}, Bridge Strength = ${br.bridge_strength.toFixed(2)}).` : ""}`;
+    }
+    if (lang === "fr") {
+      return `Un modèle graphique gaussien (GGM) transversal a été estimé par ${s.estimator === "ebic_glasso" ? `EBICglasso (γ = ${s.gamma}, λ optimal = ${s.optimal_lambda})` : "corrélations partielles directes"} à partir de la matrice de corrélations ${s.corr_method} (N = ${s.n_complete}, ${s.n_nodes} nœuds). Le réseau a conservé ${s.n_edges} des ${s.max_possible_edges} arêtes possibles (densité = ${densPct} %, force globale = ${s.global_strength.toFixed(2)}, ${s.positive_edges} positives et ${s.negative_edges} négatives), avec une prédictibilité moyenne R² = ${r2Pct} %. Le nœud le plus central selon la force est ${hub ? `${hub.label} (Force = ${hub.strength.toFixed(2)}, R² = ${(hub.predictability_r2 * 100).toFixed(1)} %)` : "—"}. ${br ? `Entre les domaines, le principal symptôme pont est ${br.label} (${br.community}, Bridge Strength = ${br.bridge_strength.toFixed(2)}).` : ""}`;
+    }
     return `Se estimó un modelo gráfico gaussiano (GGM) transversal mediante ${s.estimator === "ebic_glasso" ? `EBICglasso (γ = ${s.gamma}, λ óptimo = ${s.optimal_lambda})` : "correlaciones parciales directas"} sobre matriz de ${s.corr_method} (N = ${s.n_complete}, ${s.n_nodes} nodos). La red retuvo ${s.n_edges} de ${s.max_possible_edges} aristas posibles (densidad = ${densPct} %, fuerza global = ${s.global_strength.toFixed(2)}, ${s.positive_edges} positivas y ${s.negative_edges} negativas), con una predictibilidad media R² = ${r2Pct} %. El nodo más central por fuerza fue ${hub ? `${hub.label} (Fuerza = ${hub.strength.toFixed(2)}, R² = ${(hub.predictability_r2 * 100).toFixed(1)} %)` : "—"}. ${br ? `Entre dominios, el principal síntoma puente fue ${br.label} (${br.community}, Bridge Strength = ${br.bridge_strength.toFixed(2)}).` : ""}`;
   }
 
@@ -383,7 +389,7 @@ library(qgraph)
 library(bootnet)
 library(networktools)
 
-# df <- read.csv("tu_matriz_limpia.csv")
+# df <- read.csv("my_clean_matrix.csv")
 vars <- c(${vars})
 communities <- c(${comms})
 mat <- na.omit(df[, vars])
@@ -409,7 +415,7 @@ from bivec_psychometrics import analyze_psychometric_network
 
 labels = ${vars}
 communities = ${comms}
-# rows = [[...], ...]  # Matriz numérica N x ${res.nodes.length} sin PII
+# rows = [[...], ...]  # Numeric matrix N x ${res.nodes.length}, no personal data
 
 res = analyze_psychometric_network(
     rows=rows,
@@ -626,7 +632,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
     async function doExport(kind) {
       if (!state.result || !global.BivecStudioExport) return;
       const svg = currentSvgInfo();
-      const base = "BIVEC_Red_Psicometrica";
+      const base = { en: "BIVEC_Psychometric_Network", pt: "BIVEC_Rede_Psicometrica", fr: "BIVEC_Reseau_Psychometrique" }[lang] || "BIVEC_Red_Psicometrica";
       if (kind === "png") {
         await global.BivecStudioExport.downloadFreePng(svg, base + ".png");
         return;
@@ -642,8 +648,8 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       const apa = buildApaParagraph(state.result, lang);
       if (kind === "docx") {
         const bytes = global.BivecStudioExport.buildManuscriptDocxBytes({
-          title: "BIVEC Studio — Psicometría de Redes (EBICglasso)",
-          subtitle: `N = ${state.result.summary.n_complete} · ${state.result.summary.n_nodes} nodos · ${state.result.summary.n_edges} aristas`,
+          title: { en: "Psychometric network analysis (EBICglasso)", pt: "Psicometria de redes (EBICglasso)", fr: "Psychométrie de réseaux (EBICglasso)" }[lang] || "Psicometría de redes (EBICglasso)",
+          subtitle: `N = ${state.result.summary.n_complete} · ${state.result.summary.n_nodes} · ${state.result.summary.n_edges} ${T.edgesWord}`,
           headers,
           rows: tableRows,
           methodsText: apa,
@@ -846,7 +852,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       }
       root.innerHTML = `
         <div class="st-net-shell">
-          <aside class="st-net-side" aria-label="Configuración del análisis de red">
+          <aside class="st-net-side" aria-label="${esc({ en: "Network analysis settings", pt: "Configuração da análise de rede", fr: "Réglages de l’analyse de réseau" }[lang] || "Configuración del análisis de red")}">
             <details id="netCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
               <summary class="st-ctrl-sum">
                 <span>${esc(cfgNetTitle)}</span>
@@ -891,9 +897,9 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
                       <div class="st-net-field" style="margin-top:.55rem;">
                         <label for="netGammaSel">${esc(T.gammaLbl)}: <strong>${state.gamma.toFixed(2)}</strong></label>
                         <select id="netGammaSel" class="st-net-sel">
-                          <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (más aristas / exploratorio)</option>
-                          <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (equilibrado)</option>
-                          <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (estándar conservador)</option>
+                          <option value="0" ${state.gamma === 0 ? "selected" : ""}>0.00 (${{ en: "more edges / exploratory", pt: "mais arestas / exploratório", fr: "plus d’arêtes / exploratoire" }[lang] || "más aristas / exploratorio"})</option>
+                          <option value="0.25" ${state.gamma === 0.25 ? "selected" : ""}>0.25 (${{ en: "balanced", pt: "equilibrado", fr: "équilibré" }[lang] || "equilibrado"})</option>
+                          <option value="0.5" ${state.gamma === 0.5 ? "selected" : ""}>0.50 (${{ en: "conservative standard", pt: "padrão conservador", fr: "standard prudent" }[lang] || "estándar conservador"})</option>
                         </select>
                       </div>
                     </div>
