@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -209,7 +209,7 @@
   <div class="grid-2">
     <section class="card" aria-label="Variable input">
       <h2>1. Paste your columns from Excel</h2>
-      <div class="mini-guide">You can paste 1 or more columns of scores (with or without a title in the first row). Your data never leave your device. Is your survey in text? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Clean it and turn it into numbers here →</a></div>
+      <div class="mini-guide">You can paste 1 or more columns of scores (with or without a title in the first row). Your data never leave your device. Is your survey in text? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Clean it and turn it into numbers here</a></div>
       <textarea id="normInput" oninput="calcNormality()" spellcheck="false" placeholder="Copy your columns in Excel and paste them here. Example:&#10;Stress   Satisfaction&#10;42       68&#10;48       61&#10;53       55&#10;59       49" aria-label="Copy your columns in Excel and paste them here. Example:&#10;Stress   Satisfaction&#10;42       68&#10;48       61&#10;53       55&#10;59       49"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteNormClipboard()">Paste from Excel</button>
@@ -224,7 +224,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Your results will show up here right away</strong>
         <p>Copy your score columns in Excel and press <strong>Paste from Excel</strong>, or see a ready example in 1 click.</p>
-        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">See an example now →</button>
+        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">See an example now</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -252,7 +252,7 @@
 
         <div class="bridge">
           <strong>Next step:</strong> take these same data in 1 click to compute your correlation or compare your groups:
-          <div style="margin:0.55rem 0 0.3rem;"><button type="button" class="btn" style="min-height:38px;" onclick="sendNormToHyp()">Analyze correlation or groups with these data →</button></div>
+          <div style="margin:0.55rem 0 0.3rem;"><button type="button" class="btn" style="min-height:38px;" onclick="sendNormToHyp()">Analyze correlation or groups with these data</button></div>
         </div>
       </div>
     </section>
@@ -284,7 +284,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
   <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio</a>
     <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
     <a class="wb-next-link" href="/en/tools/">See all calculators</a>
   </div>

@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -108,7 +108,7 @@
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
-    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:820px) { .grid-2{grid-template-columns:minmax(0,1fr)} .row-3 { grid-template-columns:1fr 1fr; } .cross-grid { grid-template-columns:1fr; } }
   
@@ -240,7 +240,7 @@
   <h1>Aiken's V Calculator (Expert Judgment)</h1>
   <p class="bvc-simple">Do your experts approve the questions in your questionnaire? Paste their ratings and see.</p>
   <p class="lead" style="margin:0 0 0.85rem;">Paste your judges' ratings from Excel to see which questions pass and download your table in Word (APA 7).</p>
-  <div class="bvc-when-box"><strong>Haven't sent the form to your judges yet?</strong> Create a formal letter, a 1–4 item matrix and a certificate to sign with the <a href="/en/tools/expert-content-validity-form-word/" style="color:#142B47;font-weight:700;text-decoration:underline;">Expert Judgment Form Generator in Word (.docx) →</a></div>
+  <div class="bvc-when-box"><strong>Haven't sent the form to your judges yet?</strong> Create a formal letter, a 1–4 item matrix and a certificate to sign with the <a href="/en/tools/expert-content-validity-form-word/" style="color:#142B47;font-weight:700;text-decoration:underline;">Expert Judgment Form Generator in Word (.docx)</a></div>
 
   <div class="grid-2">
     <section class="card" aria-label="Expert judges matrix">
@@ -287,7 +287,7 @@
         <label class="btn btn-soft" style="cursor:pointer;">Upload CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadAikenCsv(this)" /></label>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inMatrix').value='';calcAiken()">Clear</button>
       </div>
-      <p style="font-size:0.79rem;color:var(--muted);margin:0.8rem 0 0;">Haven't sent your questionnaire to the judges yet? <a href="/en/tools/expert-content-validity-form-word/">Create the letter, rating form and certificate in Word →</a></p>
+      <p style="font-size:0.79rem;color:var(--muted);margin:0.8rem 0 0;">Haven't sent your questionnaire to the judges yet? <a href="/en/tools/expert-content-validity-form-word/">Create the letter, rating form and certificate in Word</a></p>
     </section>
 
     <section class="card" aria-label="Aiken's V results">
@@ -295,7 +295,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Your results will show up here right away</strong>
         <p>Copy your judges' rating table in Excel and press <strong>Paste from Excel</strong>, or look at an example with 5 judges.</p>
-        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now →</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -322,7 +322,7 @@
           <span id="stMsg" class="st-msg" role="status"></span>
         </div>
 
-        <div class="bridge"><strong>Have the judges approved your questions?</strong> Create the consent form for your pilot for free, then compute the reliability of your first answers.<br> <a href="/en/tools/cronbach-alpha-mcdonald-omega/">Compute Cronbach's alpha and omega →</a></div>
+        <div class="bridge"><strong>Have the judges approved your questions?</strong> Create the consent form for your pilot for free, then compute the reliability of your first answers.<br> <a href="/en/tools/cronbach-alpha-mcdonald-omega/">Compute Cronbach's alpha and omega</a></div>
       </div>
     </section>
   </div>
@@ -425,7 +425,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
   <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio</a>
     <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
     <a class="wb-next-link" href="/en/tools/">See all calculators</a>
   </div>

@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -109,7 +109,7 @@
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
-    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
   
@@ -245,7 +245,7 @@
     <section class="card" aria-label="Entrada de dados Likert">
       <h2>1. Cole as respostas do seu questionário</h2>
       <div class="field">
-        <div class="mini-guide">1 linha = 1 pessoa · 1 coluna = 1 pergunta (com ou sem títulos). Se a primeira coluna for um código ou número da pessoa, ela é ignorada sozinha. Seu Google Forms está em texto ("Concordo")? <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Transforme em números aqui →</a></div>
+        <div class="mini-guide">1 linha = 1 pessoa · 1 coluna = 1 pergunta (com ou sem títulos). Se a primeira coluna for um código ou número da pessoa, ela é ignorada sozinha. Seu Google Forms está em texto ("Concordo")? <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Transforme em números aqui</a></div>
         <textarea id="inData" oninput="calcRel()" spellcheck="false" placeholder="Copie suas células no Excel e cole aqui. Exemplo:&#10;Pergunta1   Pergunta2   Pergunta3   Pergunta4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2" aria-label="Copie suas células no Excel e cole aqui. Exemplo:&#10;Pergunta1   Pergunta2   Pergunta3   Pergunta4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2"></textarea>
       </div>
       <div class="btn-row">
@@ -269,7 +269,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Seus resultados aparecerão aqui na hora</strong>
         <p>Copie as colunas de respostas no Excel e toque em <strong>Colar do Excel</strong> ou teste com dados de exemplo.</p>
-        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Ver um exemplo agora →</button>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Ver um exemplo agora</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -307,15 +307,15 @@
 
   <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;" aria-label="Calculadoras de confiabilidade, limpeza Likert e AFC">
     <a href="/pt/limpeza-dados-questionario/" style="display:block;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alfa negativo ou muito baixo (&lt; 0,70)? →</strong>
+      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alfa negativo ou muito baixo (&lt; 0,70)?</strong>
       <span style="font-size:.82rem;color:#78350F;">Inverta itens negativos, converta texto do Google Forms em 1–5 e detecte respostas ao acaso antes de calcular α e ω.</span>
     </a>
     <a href="/pt/ferramentas/calculadora-kr20/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Sua prova é Sim/Não ou 0/1? Use a calculadora KR-20 →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Sua prova é Sim/Não ou 0/1? Use a calculadora KR-20</strong>
       <span style="font-size:.82rem;color:#475569;">Página própria para Kuder-Richardson 20 (KR-20), KR-21, dificuldade pⱼ e Word APA 7.</span>
     </a>
     <a href="/pt/ferramentas/ave-confiabilidade-composta/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Tem cargas de AFC? Use a calculadora AVE e CR →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Tem cargas de AFC? Use a calculadora AVE e CR</strong>
       <span style="font-size:.82rem;color:#475569;">Calcule a variância média extraída (AVE), √AVE (Fornell-Larcker) e a confiabilidade composta (CR / ω).</span>
     </a>
   </section>
@@ -419,7 +419,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
   <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/pt/studio/">Abrir o BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/pt/studio/">Abrir o BIVEC Studio</a>
     <a class="wb-next-link" href="/pt/limpeza-dados-questionario/">Limpar questionário</a>
     <a class="wb-next-link" href="/pt/ferramentas/">Ver todas as calculadoras</a>
   </div>
@@ -430,9 +430,9 @@
   <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Próximos passos recomendados">
     <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Próximas ferramentas recomendadas no BIVEC</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
-      <a href="/pt/ferramentas/kmo-bartlett/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO e esfericidade de Bartlett →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Valide a adequação amostral para AFE antes da confiabilidade</span></a>
-      <a href="/pt/ferramentas/calculadora-kr20/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Calculadora KR-20 (Sim/Não · 0/1) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Confiabilidade exata para provas dicotômicas com dificuldade por item</span></a>
-      <a href="/pt/ferramentas/tabela-descritivas-correlacoes-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Descritivas + Matriz APA 7 →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exporte a Tabela 1 e a Tabela 2 de resultados em um só Word</span></a>
+      <a href="/pt/ferramentas/kmo-bartlett/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO e esfericidade de Bartlett</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Valide a adequação amostral para AFE antes da confiabilidade</span></a>
+      <a href="/pt/ferramentas/calculadora-kr20/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Calculadora KR-20 (Sim/Não · 0/1)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Confiabilidade exata para provas dicotômicas com dificuldade por item</span></a>
+      <a href="/pt/ferramentas/tabela-descritivas-correlacoes-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Descritivas + Matriz APA 7</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exporte a Tabela 1 e a Tabela 2 de resultados em um só Word</span></a>
     </div>
   </section>
 </main>
@@ -778,8 +778,8 @@ function calcRel() {
     if (alpha >= 0.90) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade excelente (α ≥ 0,90), pronta para relatar no TCC."; }
     else if (alpha >= 0.80) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade boa (0,80–0,89), nível sólido para o seu estudo."; }
     else if (alpha >= 0.70) { vBox.className = "rel-verdict ok"; vBox.textContent = "Veredito: confiabilidade aceitável (0,70–0,79), cumpre o mínimo habitual."; }
-    else if (alpha >= 0.60) { vBox.className = "rel-verdict warn"; vBox.innerHTML = 'Veredito: confiabilidade questionável (0,60–0,69): veja a coluna “α se for retirada” ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">procure respostas ao acaso e itens invertidos no seu Excel →</a>'; }
-    else { vBox.className = "rel-verdict err"; vBox.innerHTML = 'Veredito: confiabilidade baixa ou negativa (&lt; 0,60): veja se há itens invertidos sem recodificar ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">limpe seu questionário Likert aqui →</a>'; }
+    else if (alpha >= 0.60) { vBox.className = "rel-verdict warn"; vBox.innerHTML = 'Veredito: confiabilidade questionável (0,60–0,69): veja a coluna “α se for retirada” ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">procure respostas ao acaso e itens invertidos no seu Excel</a>'; }
+    else { vBox.className = "rel-verdict err"; vBox.innerHTML = 'Veredito: confiabilidade baixa ou negativa (&lt; 0,60): veja se há itens invertidos sem recodificar ou <a href="/pt/limpeza-dados-questionario/" style="color:inherit;font-weight:700;text-decoration:underline;">limpe seu questionário Likert aqui</a>'; }
   }
 
   window._lastNegRel = { negIdx: negIdx, parsed: parsed };
@@ -809,7 +809,7 @@ function calcRel() {
     var btnLbl = "Inverter " + negItems.length + (negItems.length === 1 ? " item negativo" : " itens negativos") + " em 1 clique" + gainTxt;
     invBox.style.display = "block";
     invBox.innerHTML = "<strong>Alerta de item(ns) invertidos sem recodificar:</strong> " + negItems.map(function (s) { return "<code>" + s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code>"; }).join(", ") + " : correlação item-total negativa (<em>r &lt; 0</em>). Inverta esses itens antes de relatar a confiabilidade."
-      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/pt/limpeza-dados-questionario/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">Ou limpe seu Excel completo (itens invertidos + acaso) →</a></div>';
+      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/pt/limpeza-dados-questionario/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">Ou limpe seu Excel completo (itens invertidos + acaso)</a></div>';
   } else {
     invBox.style.display = "none";
   }
@@ -825,7 +825,7 @@ function calcRel() {
   var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "boa" : (alpha >= 0.70 ? "aceitável" : "baixa (revisar itens)"));
   window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
   if (isBinary && vBox) {
-    vBox.innerHTML = '✓ Matriz dicotômica (0/1) detectada: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/pt/ferramentas/calculadora-kr20/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir a calculadora KR-20 →</a>';
+    vBox.innerHTML = '✓ Matriz dicotômica (0/1) detectada: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/pt/ferramentas/calculadora-kr20/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir a calculadora KR-20</a>';
   }
   var coefLabel = isBinary
     ? "um coeficiente de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (equivalente a α em itens dicotômicos 0/1) e ω de McDonald = " + fmt(omega, 3)

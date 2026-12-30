@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -62,7 +62,7 @@
     .pill { height:36px; padding:0 0.8rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
     .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
     .res-hero { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; text-align:center; margin-bottom:1rem; }
-    .res-lbl { font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-2); }
+    .res-lbl { font-size:0.76rem; font-weight:600;   color:var(--muted-2); }
     .res-num { font-size:2.6rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
     .res-sub { font-size:0.82rem; color:var(--muted); }
     .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.95rem 1rem; font-size:0.84rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
@@ -389,7 +389,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
   <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio</a>
     <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
     <a class="wb-next-link" href="/en/tools/">See all calculators</a>
   </div>
@@ -530,7 +530,7 @@ function recalc() {
   var bridge = document.getElementById("bivecBridge");
   bridge.innerHTML = "<strong>Next step for your sample of n = " + nFinal.toLocaleString("en-US") + " people (any field or survey)</strong>"
     + "Create your consent form in 30 seconds or have experts review the questions of your own questionnaire."
-    + "<br><a href=\"/en/tools/aikens-v-content-validity/\">Validate a questionnaire with Aiken's V →</a>"
+    + "<br><a href=\"/en/tools/aikens-v-content-validity/\">Validate a questionnaire with Aiken's V</a>"
     + "<span style=\"display:block;margin-top:0.45rem;font-size:0.77rem;color:#475569;font-weight:400;\">Does your questionnaire measure something with several questions, such as burnout, motivation or satisfaction? Check first that its items work together with the <a href=\"/en/tools/cronbach-alpha-mcdonald-omega/\" style=\"margin-top:0;font-weight:600;\">Cronbach's alpha and omega calculator</a>.</span>";
 }
 function copyApa(btn) {

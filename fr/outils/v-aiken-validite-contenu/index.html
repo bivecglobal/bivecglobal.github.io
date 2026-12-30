@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/fr/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -108,7 +108,7 @@
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
-    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:820px) { .grid-2{grid-template-columns:minmax(0,1fr)} .row-3 { grid-template-columns:1fr 1fr; } .cross-grid { grid-template-columns:1fr; } }
   
@@ -239,7 +239,7 @@
   <h1>Calculateur du V d'Aiken (jugement d'experts)</h1>
   <p class="bvc-simple">Vos experts approuvent-ils les questions de votre questionnaire ? Collez leurs notes et voyez.</p>
   <p class="lead" style="margin:0 0 0.85rem;">Collez les notes de vos experts depuis Excel pour voir quelles questions sont acceptées et télécharger votre tableau dans Word (APA 7).</p>
-  <div class="bvc-when-box"><strong>Vous n'avez pas encore envoyé la grille à vos experts ?</strong> Créez la lettre officielle, la matrice d'items 1–4 et l'attestation à signer avec le <a href="/fr/outils/grille-validation-experts-word/" style="color:#142B47;font-weight:700;text-decoration:underline;">générateur de grille d'expertise en Word (.docx) →</a></div>
+  <div class="bvc-when-box"><strong>Vous n'avez pas encore envoyé la grille à vos experts ?</strong> Créez la lettre officielle, la matrice d'items 1–4 et l'attestation à signer avec le <a href="/fr/outils/grille-validation-experts-word/" style="color:#142B47;font-weight:700;text-decoration:underline;">générateur de grille d'expertise en Word (.docx)</a></div>
 
   <div class="grid-2">
     <section class="card" aria-label="Matrice des experts">
@@ -286,7 +286,7 @@
         <label class="btn btn-soft" style="cursor:pointer;">Importer un CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadAikenCsv(this)" /></label>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inMatrix').value='';calcAiken()">Effacer</button>
       </div>
-      <p style="font-size:0.79rem;color:var(--muted);margin:0.8rem 0 0;">Vous n'avez pas encore envoyé votre questionnaire aux experts ? <a href="/fr/outils/grille-validation-experts-word/">Créez la lettre, la grille et l'attestation en Word →</a></p>
+      <p style="font-size:0.79rem;color:var(--muted);margin:0.8rem 0 0;">Vous n'avez pas encore envoyé votre questionnaire aux experts ? <a href="/fr/outils/grille-validation-experts-word/">Créez la lettre, la grille et l'attestation en Word</a></p>
     </section>
 
     <section class="card" aria-label="Résultats du V d'Aiken">
@@ -294,7 +294,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Vos résultats s'afficheront ici aussitôt</strong>
         <p>Copiez le tableau de notes de vos experts dans Excel et appuyez sur <strong>Coller depuis Excel</strong>, ou regardez un exemple avec 5 experts.</p>
-        <button type="button" class="btn btn-soft" onclick="loadExample()">Voir un exemple →</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Voir un exemple</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -321,7 +321,7 @@
           <span id="stMsg" class="st-msg" role="status"></span>
         </div>
 
-        <div class="bridge"><strong>Vos questions sont-elles acceptées par les experts ?</strong> Créez gratuitement le formulaire de consentement du pilote, puis calculez la fidélité de vos premières réponses.<br> <a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Calculer l'alpha de Cronbach et l'oméga →</a></div>
+        <div class="bridge"><strong>Vos questions sont-elles acceptées par les experts ?</strong> Créez gratuitement le formulaire de consentement du pilote, puis calculez la fidélité de vos premières réponses.<br> <a href="/fr/outils/alpha-cronbach-omega-mcdonald/">Calculer l'alpha de Cronbach et l'oméga</a></div>
       </div>
     </section>
   </div>
@@ -424,7 +424,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
   <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio</a>
     <a class="wb-next-link" href="/fr/nettoyer-enquete-excel/">Nettoyer un questionnaire</a>
     <a class="wb-next-link" href="/fr/outils/">Voir tous les calculateurs</a>
   </div>

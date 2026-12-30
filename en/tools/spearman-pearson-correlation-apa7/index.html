@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -231,7 +231,6 @@
   <nav class="crumb" aria-label="Breadcrumb">
     <a href="/en/">Home</a> <span>/</span> <a href="/en/tools/">Calculators</a> <span>/</span> <span>Spearman correlation (APA 7)</span>
   </nav>
-  <div class="eyebrow">Correlation · Likert Scales · APA 7 Word · no personal data</div>
   <h1>Spearman (Rho) and Pearson Correlation Calculator in APA 7 Word</h1>
   <p class="bvc-simple">When one thing goes up, does the other go up too? Check it with two Excel columns.</p>
   <p class="lead">Paste 2 columns from Excel to see whether two variables rise or fall together, explained in plain words and ready to download in Word.</p>
@@ -241,7 +240,7 @@
   <div class="grid-2">
     <section class="card" aria-label="Spearman data input">
       <h2>1. Paste your 2 columns from Excel</h2>
-      <div class="mini-guide">Each row is one person: Column 1 = Variable X, Column 2 = Variable Y (with or without titles). Decimal points or commas both work. Is your survey still in Likert text? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Turn it into numbers here →</a></div>
+      <div class="mini-guide">Each row is one person: Column 1 = Variable X, Column 2 = Variable Y (with or without titles). Decimal points or commas both work. Is your survey still in Likert text? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Turn it into numbers here</a></div>
       <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Burnout_CBI   Anxiety_GAD7&#10;75            16&#10;62.5          13&#10;50            10&#10;25            5" aria-label="Burnout_CBI   Anxiety_GAD7&#10;75            16&#10;62.5          13&#10;50            10&#10;25            5"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteBox()">Paste from Excel</button>
@@ -255,7 +254,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Your result will show up here right away</strong>
         <p>Copy your two columns in Excel and press <strong>Paste from Excel</strong>, or load a thesis example with burnout and anxiety.</p>
-        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now →</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">See an example now</button>
       </div>
       <div id="resWrap" style="display:none;">
         <div class="kpi-grid">
@@ -318,7 +317,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
   <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio</a>
     <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
     <a class="wb-next-link" href="/en/tools/">See all calculators</a>
   </div>

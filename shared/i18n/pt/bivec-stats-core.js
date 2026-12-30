@@ -382,7 +382,7 @@
       }
       var parts = [];
       if (strippedIdCol) {
-        parts.push("excluímos a coluna de ID (“" + escH(strippedIdCol.name) + "”) para não distorcer os cálculos");
+        parts.push("excluimos la columna ID («" + escH(strippedIdCol.name) + "») para no distorsionar los cálculos");
       }
       if (recodedLikertCols && recodedLikertCols.length) {
         parts.push("convertemos " + recodedLikertCols.length + " " + (recodedLikertCols.length === 1 ? "columna" : "columnas") + " de texto Likert para valores numéricos");
@@ -1557,7 +1557,7 @@
     var cols = [];
     for (var c = 0; c < p; c++) {
       var col = rows.map(function (r) { return r[c]; });
-      if (variance(col) <= 1e-12) return { error: "A pergunta “" + headers[c] + "” tem exatamente a mesma resposta em todas as pessoas (variância zero). Retire-a antes de calcular o KMO." };
+      if (variance(col) <= 1e-12) return { error: "La pregunta «" + headers[c] + "» tiene exactamente la misma respuesta en todas las personas (varianza cero). Quítala antes de calcular KMO." };
       cols.push(col);
     }
     var R = [];
@@ -1866,7 +1866,7 @@
         if (Number.isFinite(v)) vals.push(v);
       }
       var n = vals.length;
-      if (n < 4) return { error: "A variável “" + headers[c] + "” tem menos de 4 dados numéricos válidos." };
+      if (n < 4) return { error: "La variable «" + headers[c] + "» tiene menos de 4 datos numéricos válidos." };
       var m = mean(vals), vVar = variance(vals), sd = Math.sqrt(vVar);
       var sorted = vals.slice().sort(function (a, b) { return a - b; });
       var m3 = 0, m4 = 0;

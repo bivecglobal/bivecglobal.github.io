@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -109,7 +109,7 @@
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
-    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
   
@@ -246,7 +246,7 @@
     <section class="card" aria-label="Likert data input">
       <h2>1. Paste your survey answers</h2>
       <div class="field">
-        <div class="mini-guide">1 row = 1 person · 1 column = 1 question (with or without titles). If the first column is a code or a person number, it is ignored on its own. Are your Google Forms answers text ("Agree")? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Turn them into numbers here →</a></div>
+        <div class="mini-guide">1 row = 1 person · 1 column = 1 question (with or without titles). If the first column is a code or a person number, it is ignored on its own. Are your Google Forms answers text ("Agree")? <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Turn them into numbers here</a></div>
         <textarea id="inData" oninput="calcRel()" spellcheck="false" placeholder="Copy your cells in Excel and paste them here. Example:&#10;Question1   Question2   Question3   Question4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2" aria-label="Copy your cells in Excel and paste them here. Example:&#10;Question1   Question2   Question3   Question4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2"></textarea>
       </div>
       <div class="btn-row">
@@ -270,7 +270,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Your results will show up here right away</strong>
         <p>Copy the answer columns in Excel and press <strong>Paste from Excel</strong>, or try with sample data.</p>
-        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">See an example now →</button>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">See an example now</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -308,15 +308,15 @@
 
   <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;" aria-label="Calculators for reliability, Likert cleaning and CFA">
     <a href="/en/survey-data-cleaner/" style="display:block;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Negative or very low alpha (&lt; .70)? →</strong>
+      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Negative or very low alpha (&lt; .70)?</strong>
       <span style="font-size:.82rem;color:#78350F;">Reverse negative items, turn Google Forms text into 1–5 and find random answers before computing α and ω.</span>
     </a>
     <a href="/en/tools/kr-20-reliability-calculator/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Is your test Yes/No or 0/1? Use the KR-20 calculator →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Is your test Yes/No or 0/1? Use the KR-20 calculator</strong>
       <span style="font-size:.82rem;color:#475569;">A page of its own for Kuder-Richardson 20 (KR-20), KR-21, item difficulty pⱼ and APA 7 Word.</span>
     </a>
     <a href="/en/tools/ave-composite-reliability-calculator/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Do you have CFA loadings? Use the AVE and CR calculator →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Do you have CFA loadings? Use the AVE and CR calculator</strong>
       <span style="font-size:.82rem;color:#475569;">Average variance extracted (AVE), √AVE (Fornell-Larcker) and composite reliability (CR / ω).</span>
     </a>
   </section>
@@ -420,7 +420,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Next step in BIVEC">
   <div><strong>Working with Excel or SPSS (.sav)?</strong> Clean your data or carry on in BIVEC Studio (100% local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/en/studio/">Open BIVEC Studio</a>
     <a class="wb-next-link" href="/en/survey-data-cleaner/">Clean survey data</a>
     <a class="wb-next-link" href="/en/tools/">See all calculators</a>
   </div>
@@ -431,9 +431,9 @@
   <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Recommended next steps">
     <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Recommended next tools in BIVEC</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
-      <a href="/en/tools/kmo-bartlett-test-calculator/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO and Bartlett's test of sphericity →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Check sampling adequacy for EFA before your reliability</span></a>
-      <a href="/en/tools/kr-20-reliability-calculator/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KR-20 calculator (Yes/No · 0/1) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exact reliability for dichotomous tests, with difficulty per item</span></a>
-      <a href="/en/tools/descriptive-statistics-correlation-table-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Descriptives + APA 7 matrix →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Export results Table 1 and Table 2 in a single Word file</span></a>
+      <a href="/en/tools/kmo-bartlett-test-calculator/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO and Bartlett's test of sphericity</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Check sampling adequacy for EFA before your reliability</span></a>
+      <a href="/en/tools/kr-20-reliability-calculator/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KR-20 calculator (Yes/No · 0/1)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exact reliability for dichotomous tests, with difficulty per item</span></a>
+      <a href="/en/tools/descriptive-statistics-correlation-table-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Descriptives + APA 7 matrix</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Export results Table 1 and Table 2 in a single Word file</span></a>
     </div>
   </section>
 </main>
@@ -779,8 +779,8 @@ function calcRel() {
     if (alpha >= 0.90) { vBox.className = "rel-verdict ok"; vBox.textContent = "Verdict: excellent reliability (α ≥ .90), ready to report in your thesis."; }
     else if (alpha >= 0.80) { vBox.className = "rel-verdict ok"; vBox.textContent = "Verdict: good reliability (.80–.89), a solid level for your study."; }
     else if (alpha >= 0.70) { vBox.className = "rel-verdict ok"; vBox.textContent = "Verdict: acceptable reliability (.70–.79), meets the usual minimum."; }
-    else if (alpha >= 0.60) { vBox.className = "rel-verdict warn"; vBox.innerHTML = 'Verdict: questionable reliability (.60–.69). Look at the “α if removed” column or <a href="/en/survey-data-cleaner/" style="color:inherit;font-weight:700;text-decoration:underline;">check your Excel for random answers and reversed items →</a>'; }
-    else { vBox.className = "rel-verdict err"; vBox.innerHTML = 'Verdict: low or negative reliability (&lt; .60). Check for reversed items that were not recoded or <a href="/en/survey-data-cleaner/" style="color:inherit;font-weight:700;text-decoration:underline;">clean your Likert survey here →</a>'; }
+    else if (alpha >= 0.60) { vBox.className = "rel-verdict warn"; vBox.innerHTML = 'Verdict: questionable reliability (.60–.69). Look at the “α if removed” column or <a href="/en/survey-data-cleaner/" style="color:inherit;font-weight:700;text-decoration:underline;">check your Excel for random answers and reversed items</a>'; }
+    else { vBox.className = "rel-verdict err"; vBox.innerHTML = 'Verdict: low or negative reliability (&lt; .60). Check for reversed items that were not recoded or <a href="/en/survey-data-cleaner/" style="color:inherit;font-weight:700;text-decoration:underline;">clean your Likert survey here</a>'; }
   }
 
   window._lastNegRel = { negIdx: negIdx, parsed: parsed };
@@ -810,7 +810,7 @@ function calcRel() {
     var btnLbl = "Reverse " + negItems.length + (negItems.length === 1 ? " negative item" : " negative items") + " in 1 click" + gainTxt;
     invBox.style.display = "block";
     invBox.innerHTML = "<strong>Reversed item(s) not recoded:</strong> " + negItems.map(function (s) { return "<code>" + s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code>"; }).join(", ") + " : negative item-total correlation (<em>r &lt; 0</em>). Reverse these items before reporting your reliability."
-      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/en/survey-data-cleaner/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">Or clean your whole Excel file (reversed items + random answers) →</a></div>';
+      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/en/survey-data-cleaner/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">Or clean your whole Excel file (reversed items + random answers)</a></div>';
   } else {
     invBox.style.display = "none";
   }
@@ -826,7 +826,7 @@ function calcRel() {
   var qual = alpha >= 0.90 ? "excellent" : (alpha >= 0.80 ? "good" : (alpha >= 0.70 ? "acceptable" : "low (check the items)"));
   window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
   if (isBinary && vBox) {
-    vBox.innerHTML = '✓ Dichotomous matrix (0/1) detected: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/en/tools/kr-20-reliability-calculator/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Open the KR-20 calculator →</a>';
+    vBox.innerHTML = '✓ Dichotomous matrix (0/1) detected: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/en/tools/kr-20-reliability-calculator/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Open the KR-20 calculator</a>';
   }
   var coefLabel = isBinary
     ? "a Kuder-Richardson 20 coefficient of KR-20 = " + fmt(alpha, 3) + " (equivalent to α for dichotomous 0/1 items) and McDonald's ω = " + fmt(omega, 3)

@@ -26,7 +26,7 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v391" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v404" />
   <script src="/shared/bivec-chrome.js?v=20261229v394" defer></script>
 <script src="/shared/i18n/fr/bivec-docx-apa7.js?v=20261230v396" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -109,7 +109,7 @@
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
-    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
   
@@ -269,7 +269,7 @@
       <div id="emptyReady" class="empty-ready">
         <strong>Vos résultats s'afficheront ici aussitôt</strong>
         <p>Copiez les colonnes de réponses dans Excel et appuyez sur <strong>Coller depuis Excel</strong>, ou essayez avec des données d'exemple.</p>
-        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Voir un exemple →</button>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Voir un exemple</button>
       </div>
 
       <div id="resWrap" style="display:none;">
@@ -307,15 +307,15 @@
 
   <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;" aria-label="Calculateurs de fidélité, nettoyage de Likert et AFC">
     <a href="/fr/nettoyer-enquete-excel/" style="display:block;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alpha négatif ou très bas (&lt; 0,70) ? →</strong>
+      <strong style="display:block;color:#92400E;font-size:.94rem;margin-bottom:.25rem;">Alpha négatif ou très bas (&lt; 0,70) ?</strong>
       <span style="font-size:.82rem;color:#78350F;">Inversez les items négatifs, convertissez le texte de Google Forms en 1–5 et repérez les réponses au hasard avant de calculer α et ω.</span>
     </a>
     <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Votre test est Oui/Non ou 0/1 ? Utilisez le calculateur KR-20 →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Votre test est Oui/Non ou 0/1 ? Utilisez le calculateur KR-20</strong>
       <span style="font-size:.82rem;color:#475569;">Une page dédiée au Kuder-Richardson 20 (KR-20), au KR-21, à la difficulté pⱼ et au Word APA 7.</span>
     </a>
     <a href="/fr/outils/ave-fidelite-composite/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
-      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Vous avez des saturations d'AFC ? Utilisez le calculateur AVE et CR →</strong>
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">Vous avez des saturations d'AFC ? Utilisez le calculateur AVE et CR</strong>
       <span style="font-size:.82rem;color:#475569;">Variance moyenne extraite (AVE), √AVE (Fornell-Larcker) et fiabilité composite (CR / ω).</span>
     </a>
   </section>
@@ -419,7 +419,7 @@
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Étape suivante dans BIVEC">
   <div><strong>Vous travaillez avec Excel ou SPSS (.sav) ?</strong> Nettoyez vos données ou continuez dans BIVEC Studio (100 % local).</div>
   <div class="wb-next-links">
-    <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio →</a>
+    <a class="wb-next-link is-studio" href="/fr/studio/">Ouvrir BIVEC Studio</a>
     <a class="wb-next-link" href="/fr/nettoyer-enquete-excel/">Nettoyer un questionnaire</a>
     <a class="wb-next-link" href="/fr/outils/">Voir tous les calculateurs</a>
   </div>
@@ -430,9 +430,9 @@
   <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Étapes suivantes conseillées">
     <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Outils suivants conseillés dans BIVEC</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
-      <a href="/fr/outils/kmo-test-bartlett/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO et sphéricité de Bartlett →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Vérifiez l'adéquation de l'échantillon pour l'AFE avant la fidélité</span></a>
-      <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Calculateur KR-20 (Oui/Non · 0/1) →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Fidélité exacte pour des tests dichotomiques, avec difficulté par item</span></a>
-      <a href="/fr/outils/tableau-descriptif-correlations-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Statistiques descriptives + matrice APA 7 →</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exportez les tableaux 1 et 2 de résultats dans un seul Word</span></a>
+      <a href="/fr/outils/kmo-test-bartlett/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">KMO et sphéricité de Bartlett</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Vérifiez l'adéquation de l'échantillon pour l'AFE avant la fidélité</span></a>
+      <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Calculateur KR-20 (Oui/Non · 0/1)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Fidélité exacte pour des tests dichotomiques, avec difficulté par item</span></a>
+      <a href="/fr/outils/tableau-descriptif-correlations-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Statistiques descriptives + matrice APA 7</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exportez les tableaux 1 et 2 de résultats dans un seul Word</span></a>
     </div>
   </section>
 </main>
@@ -825,7 +825,7 @@ function calcRel() {
   var qual = alpha >= 0.90 ? "excellente" : (alpha >= 0.80 ? "bonne" : (alpha >= 0.70 ? "acceptable" : "faible (vérifier les items)"));
   window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
   if (isBinary && vBox) {
-    vBox.innerHTML = '✓ Matrice dichotomique (0/1) détectée : KR-20 = ' + fmt(alpha, 3) + ' · <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Ouvrir le calculateur KR-20 →</a>';
+    vBox.innerHTML = '✓ Matrice dichotomique (0/1) détectée : KR-20 = ' + fmt(alpha, 3) + ' · <a href="/fr/outils/calcul-kr20-kuder-richardson/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Ouvrir le calculateur KR-20</a>';
   }
   var coefLabel = isBinary
     ? "un coefficient de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (équivalent à α pour des items dichotomiques 0/1) et ω de McDonald = " + fmt(omega, 3)
