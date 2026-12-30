@@ -613,6 +613,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       if (!state.result) return "";
       const uiLabels = {
         legPos: T.legPos, legNeg: T.legNeg, edgesWord: T.edgesWord, ringNote: T.ringNote,
+        svgTitle: { en: "Psychometric network (EBICglasso)", pt: "Rede psicométrica (EBICglasso)", fr: "Réseau psychométrique (EBICglasso)" }[lang], centSvgTitle: { en: "Centrality and bridge symptoms", pt: "Centralidade e sintomas ponte", fr: "Centralité et symptômes ponts" }[lang],
         p1Title: T.p1Title, p2Title: T.p2Title, centFoot: T.centFoot
       };
       return state.activeTab === "cent"
@@ -728,7 +729,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
             <div class="st-net-sim-chips">${chips || '<span class="st-net-chip">—</span>'}</div>`;
           }
           tabBody = `
-            <div class="st-net-svg-box" id="netSvgContainer" tabindex="0" role="group" aria-label="Grafo interactivo EBICglasso">${svgNet}</div>
+            <div class="st-net-svg-box" id="netSvgContainer" tabindex="0" role="group" aria-label="${esc({ en: "Interactive network graph", pt: "Grafo interativo da rede", fr: "Graphe interactif du réseau" }[lang] || "Grafo interactivo de la red")}">${svgNet}</div>
             <div class="st-net-sim">
               <div class="st-net-sim-hd">
                 <strong>${esc(T.simTitle)}</strong>
@@ -739,7 +740,8 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
             </div>`;
         } else if (state.activeTab === "cent") {
           const svgCent = CHARTS.renderCentralitySvg(res, {
-            uiLabels: { p1Title: T.p1Title, p2Title: T.p2Title, centFoot: T.centFoot }
+            uiLabels: { svgTitle: { en: "Psychometric network (EBICglasso)", pt: "Rede psicométrica (EBICglasso)", fr: "Réseau psychométrique (EBICglasso)" }[lang], centSvgTitle: { en: "Centrality and bridge symptoms", pt: "Centralidade e sintomas ponte", fr: "Centralité et symptômes ponts" }[lang],
+        p1Title: T.p1Title, p2Title: T.p2Title, centFoot: T.centFoot }
           });
           const sortedNodes = res.nodes.slice().sort((a, b) => (b.bridge_strength - a.bridge_strength) || (b.strength - a.strength));
           const rowsHtml = sortedNodes.map(n => `<tr>
