@@ -62,7 +62,7 @@
     var L1 = cfg.num ? numeros : util, v = hoja(file.name.slice(0, 40)), hojas = (ds.meta || {}).sheetNames || [];
     if (hojas.length > 1) { var l = crea("label", "bva-campo", "Planilha do Excel"), s = crea("select"); hojas.forEach(function (h, i) { var o = crea("option", "", h); o.value = i; o.selected = i === ds.meta.activeSheet; s.appendChild(o); }); s.onchange = function () { v.d.close(); columnas(file, +s.value); }; l.appendChild(s); v.c.appendChild(l); }
     if (L1.length < Math.min(cfg.n[0], cfg.g ? 1 : 99)) {
-      v.c.appendChild(crea("p", "", cfg.num && util.length ? "Las respuestas de este archivo están en texto, como «De acuerdo». Primero hay que pasarlas a números." : "Este arquivo não tem colunas suficientes para este cálculo."));
+      v.c.appendChild(crea("p", "", cfg.num && util.length ? "As respostas deste arquivo estão em texto, como “Concordo”. Primeiro é preciso transformá-las em números." : "Este arquivo não tem colunas suficientes para este cálculo."));
       if (cfg.num && util.length) { var a = crea("a", "bva-ir", "Transformar em números"); a.href = "/pt/limpeza-dados-questionario/"; v.p.appendChild(a); } return;
     }
     var rel = cfg.rel && $(cfg.rel) && $(cfg.rel).classList.contains("active"), grupos = cfg.g && !rel ? util.filter(function (c) { var u = (sc[c] || {}).nUnique; return u >= (cfg.n[0] > 2 ? 3 : 2) && u <= cfg.g; }) : [];

@@ -787,23 +787,23 @@
   }
 
   var NEXT_STEP_FLOW = {
-    "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Paso siguiente: Carta de consentimiento →" },
-    "/herramientas/consentimiento-informado-tesis/": { href: "/pt/ferramentas/ficha-juizes-especialistas-word/", label: "Paso siguiente: Formato Juicio de Expertos →" },
-    "/herramientas/formato-juicio-expertos-word/": { href: "/pt/ferramentas/v-de-aiken/", label: "Paso siguiente: Calcular V de Aiken →" },
-    "/herramientas/v-de-aiken/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Paso siguiente: Fiabilidad Alfa y Omega →" },
-    "/herramientas/indice-de-lawshe-cvr/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Paso siguiente: Fiabilidad Alfa y Omega →" },
-    "/herramientas/limpiar-encuestas-excel/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Paso siguiente: Calcular Alfa y Omega →" },
-    "/herramientas/alfa-cronbach-omega/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Paso siguiente: Prueba de Normalidad →" },
-    "/herramientas/calculadora-kr20/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Paso siguiente: Prueba de Normalidad →" },
-    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/pt/ferramentas/correlacao-spearman-pearson-apa7/", label: "Paso siguiente: Correlación Spearman / Pearson →" },
-    "/herramientas/correlacion-spearman-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Paso siguiente: Niveles Bajo/Medio/Alto →" },
-    "/herramientas/u-de-mann-whitney-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Paso siguiente: Tamaño del efecto (d / g) →" },
-    "/herramientas/t-de-student-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Paso siguiente: Tamaño del efecto (d / g) →" },
-    "/herramientas/prueba-wilcoxon-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Paso siguiente: Baremos y percentiles →" },
-    "/herramientas/anova-un-factor-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Paso siguiente: Tabla Descriptivos APA 7 →" },
-    "/herramientas/kruskal-wallis-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Paso siguiente: Baremos y percentiles →" },
-    "/herramientas/chi-cuadrado-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Paso siguiente: Tabla Descriptivos APA 7 →" },
-    "/herramientas/generador-baremos-percentiles/": { href: "/pt/avaliacao/", label: "Ver los 7 instrumentos validados gratis →" }
+    "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Próximo passo: Termo de consentimento →" },
+    "/herramientas/consentimiento-informado-tesis/": { href: "/pt/ferramentas/ficha-juizes-especialistas-word/", label: "Próximo passo: Formulário para juízes →" },
+    "/herramientas/formato-juicio-expertos-word/": { href: "/pt/ferramentas/v-de-aiken/", label: "Próximo passo: Calcular o V de Aiken →" },
+    "/herramientas/v-de-aiken/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Confiabilidade alfa e ômega →" },
+    "/herramientas/indice-de-lawshe-cvr/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Confiabilidade alfa e ômega →" },
+    "/herramientas/limpiar-encuestas-excel/": { href: "/pt/ferramentas/alfa-cronbach-omega/", label: "Próximo passo: Calcular alfa e ômega →" },
+    "/herramientas/alfa-cronbach-omega/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Próximo passo: Teste de normalidade →" },
+    "/herramientas/calculadora-kr20/": { href: "/pt/ferramentas/teste-normalidade-shapiro-wilk/", label: "Próximo passo: Teste de normalidade →" },
+    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/pt/ferramentas/correlacao-spearman-pearson-apa7/", label: "Próximo passo: Correlação de Spearman / Pearson →" },
+    "/herramientas/correlacion-spearman-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Níveis baixo/médio/alto →" },
+    "/herramientas/u-de-mann-whitney-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Próximo passo: Tamanho do efeito (d / g) →" },
+    "/herramientas/t-de-student-apa7/": { href: "/pt/ferramentas/tamanho-efeito-d-cohen/", label: "Próximo passo: Tamanho do efeito (d / g) →" },
+    "/herramientas/prueba-wilcoxon-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Normas e percentis →" },
+    "/herramientas/anova-un-factor-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
+    "/herramientas/kruskal-wallis-apa7/": { href: "/pt/ferramentas/normas-percentis-estaninos/", label: "Próximo passo: Normas e percentis →" },
+    "/herramientas/chi-cuadrado-apa7/": { href: "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/", label: "Próximo passo: Tabela de descritivas APA 7 →" },
+    "/herramientas/generador-baremos-percentiles/": { href: "/pt/avaliacao/", label: "Ver os testes gratuitos →" }
   };
 
   function showPostExportToast() {
@@ -813,7 +813,7 @@
     if (existing) existing.remove();
     var pth = String((document.documentElement.getAttribute("data-es")||location.pathname) || "/");
     if (!pth.endsWith("/")) pth += "/";
-    var next = NEXT_STEP_FLOW[pth] || { href: "/pt/avaliacao/", label: "Ver los 7 instrumentos gratis →" };
+    var next = NEXT_STEP_FLOW[pth] || { href: "/pt/avaliacao/", label: "Ver os testes gratuitos →" };
     var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
     var waMsg = "Olha esta ferramenta gratuita do BIVEC Open Lab (gera tabelas prontas em Word APA 7 sem instalar o SPSS): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);

@@ -125,7 +125,7 @@ check("8. Uniform v20261227v295 cache-busters across repo & zero raw color emoji
   }
   for (const [asset, set] of Object.entries(assets)) {
     const arr = Array.from(set);
-    assert(arr.length === 1 && /^202612\d\dv(?:29[5-9]|3\d\d)$/.test(arr[0]), `Expected uniform v295+ on ${asset}, got: ${arr.join(", ")}`);
+    assert(arr.length === 1 && /^202612\d\dv(?:29[5-9]|[3-9]\d\d)$/.test(arr[0]), `Expected uniform v295+ on ${asset}, got: ${arr.join(", ")}`);
   }
   assert(/bivec-ops\.js\?v=20261227v(?:29[5-9]|3\d\d)/.test(read("shared/bivec-chrome.js")), "bivec-chrome.js must load bivec-ops.js v295+");
   assert(parseFloat(JSON.parse(read("catalog-source.json")).release) >= 29.5, "catalog-source.json release must be >= 29.5");

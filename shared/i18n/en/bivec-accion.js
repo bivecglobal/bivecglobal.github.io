@@ -62,7 +62,7 @@
     var L1 = cfg.num ? numeros : util, v = hoja(file.name.slice(0, 40)), hojas = (ds.meta || {}).sheetNames || [];
     if (hojas.length > 1) { var l = crea("label", "bva-campo", "Excel sheet"), s = crea("select"); hojas.forEach(function (h, i) { var o = crea("option", "", h); o.value = i; o.selected = i === ds.meta.activeSheet; s.appendChild(o); }); s.onchange = function () { v.d.close(); columnas(file, +s.value); }; l.appendChild(s); v.c.appendChild(l); }
     if (L1.length < Math.min(cfg.n[0], cfg.g ? 1 : 99)) {
-      v.c.appendChild(crea("p", "", cfg.num && util.length ? "Las respuestas de este archivo están en texto, como «De acuerdo». Primero hay que pasarlas a números." : "This file does not have enough columns for this calculation."));
+      v.c.appendChild(crea("p", "", cfg.num && util.length ? "The answers in this file are text, such as “Agree”. They need to be turned into numbers first." : "This file does not have enough columns for this calculation."));
       if (cfg.num && util.length) { var a = crea("a", "bva-ir", "Turn them into numbers"); a.href = "/en/survey-data-cleaner/"; v.p.appendChild(a); } return;
     }
     var rel = cfg.rel && $(cfg.rel) && $(cfg.rel).classList.contains("active"), grupos = cfg.g && !rel ? util.filter(function (c) { var u = (sc[c] || {}).nUnique; return u >= (cfg.n[0] > 2 ? 3 : 2) && u <= cfg.g; }) : [];
