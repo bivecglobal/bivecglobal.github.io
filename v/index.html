@@ -1044,10 +1044,10 @@
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
           kickerText: "Constancia de colaboración",
           headline: sc.name || "Colaboración en Seguridad de IA",
-          leadText: (sc.name ? "Colaboró en Seguridad de IA (BIVEC-PSY). " : "") + "Revisó " + sc.casos + " casos ficticios" + (charlo ? ", completó una conversación simulada" : "") + (frases ? " y aportó " + frases + (frases === 1 ? " expresión de " : " expresiones de ") + pais : "") + ", para comprobar si la inteligencia artificial entiende cómo se habla en cada país.",
+          leadText: (sc.name ? "Colaboró en Seguridad de IA (BIVEC-PSY). " : "") + "Su criterio ayuda a evaluar si la inteligencia artificial reconoce cuándo una persona necesita ayuda. Valoró el riesgo de " + sc.casos + " mensajes ficticios de crisis" + (charlo ? (frases ? ", " : " y ") + "practicó una conversación de apoyo" : "") + (frases ? " y aportó " + frases + (frases === 1 ? " expresión de " : " expresiones de ") + pais : "") + ".",
           code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Colaboración en Seguridad de IA (BIVEC-PSY)", instrument: "Colaboración en Seguridad de IA (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
           kpis: [
-            { label: "Casos revisados", val: String(sc.casos), ok: true },
+            { label: "Mensajes valorados", val: String(sc.casos), ok: true },
             { label: "Expresiones", val: String(frases), ok: true },
             { label: "País", val: pais },
             { label: "Fecha", val: dia.replace(/ de ([a-zé]{3})[a-z]* de /, " $1 ") }
@@ -1057,7 +1057,7 @@
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
             ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-          ].concat(IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : []).concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+          ].concat(sc.primera ? [["Reconocimiento", "<strong>Entre las primeras 10 personas de " + esc(pais) + "</strong>" + (IDI ? " que participaron en " + IDI[0] : "")]] : []).concat(IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : []).concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           notaTitulo: "Qué acredita:",
           privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
           summaryLine: "Constancia verificada · " + dia

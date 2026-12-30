@@ -64,6 +64,10 @@ const RL = {CO:["/riesgo-psicosocial-colombia/","Resolución 2764 en Colombia"],
 const usa = () => `<h3 class="us">También puedes usar BIVEC</h3><a class="b alt" href="/evaluacion/?de=voluntariado">Aplicar un test gratis a otra persona</a>${RL[s.country] ? `<a class="b alt" href="${RL[s.country][0]}?de=voluntariado">Evaluar a un equipo de trabajo: ${RL[s.country][1]}</a>` : ""}`;
 const TITLE = "Colaboración en Seguridad de IA (BIVEC-PSY)";
 const en = () => s.country === "XX" ? "en tu país" : "en " + PAIS[s.country], de = () => s.country === "XX" ? "de tu país" : "de " + PAIS[s.country];
+/** Lo que dice la constancia: primero para qué sirve el aporte y después qué hizo la persona. */
+const IMPACTO = "Su criterio ayuda a evaluar si la inteligencia artificial reconoce cuándo una persona necesita ayuda.";
+const PERF = { psico_clinica: "Psicología clínica", psico_otra: "Psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante" };
+const hizoTxt = () => { const h = s.hizo || [], L = [`Valoró el riesgo de ${s.night.length} mensajes ficticios de crisis`, h.includes("charla") && "practicó una conversación de apoyo", h.includes("habla") && `aportó una expresión ${de()}`].filter(Boolean); return (L.length > 1 ? L.slice(0, -1).join(", ") + " y " + L.at(-1) : L[0]) + "."; };
 const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /** Reglas simples para saber cómo le escribieron al personaje: p pregunta directa, c consejo rápido, a acerca ayuda, e escucha. */
 const MOVES = {
@@ -134,7 +138,7 @@ function draw() {
       end.innerHTML = `<div class="up"><h2>Cómo acompañaste a ${n}</h2><ul class="mv">${L.map(([ok, a, no, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? a : no}</b>${ok ? "" : `<span>${x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="vuelve">Continuar</button></div>`;
     } else {
       const f = s.v === "hecho", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Colaboración en Seguridad de IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${s.night.length} casos ficticios de riesgo${(s.hizo || []).includes("charla") ? ", completó una conversación simulada" : ""}${(s.hizo || []).includes("habla") ? ` y aportó expresiones ${esc(de())}` : ""}. Contribución abierta.<br>${f ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      const cred = `<div class="cred"><span>BIVEC Open Lab · BIVEC-PSY</span><div><strong>Colaboración en Seguridad de IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b><span class="imp">${IMPACTO}</span></div><span>${f && s.primera ? `<span class="pri">Entre las primeras 10 personas ${esc(de())}</span><br>` : ""}${esc(hizoTxt())}<br>${PERF[s.role] ? PERF[s.role] + ", " : ""}${esc(paisTag)}<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
       if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
@@ -285,7 +289,7 @@ async function image() {
   const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
   const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
   x.fillStyle = "#fdf6ee"; fit("BIVEC Open Lab · Estándar BIVEC-PSY", 600, 26, 98); fit("Colaboración en", 800, 78, 212); fit("Seguridad de IA", 800, 78, 296); fit(s.name, 600, 44, 386);
-  fit(`Aporte verificado · ${paisTag} · ${s.night.length} casos revisados`, 400, 26, 446); fit("Contribución abierta sobre casos ficticios en español.", 400, 24, 484);
+  fit("Su criterio ayuda a evaluar si la IA reconoce", 400, 26, 446); fit("cuándo una persona necesita ayuda.", 400, 26, 484);
   fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
   const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-psy-colaboracion-ia.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: TITLE, text: sharePost() }); return; } catch (e) { if (e.name === "AbortError") return; } }
@@ -324,7 +328,7 @@ document.addEventListener("click", async e => {
     case "finh": s.hizo = [...(s.hizo || []), "habla"]; step(3, "extra", b); break;
     case "hecho": {
       b.disabled = true; b.textContent = "Creando…";
-      try { if (s.pend.length) await save(); const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, pub: s.pub, name: s.pub ? s.name.trim() : "", link: s.pub ? s.link.trim() : "" }) }), d = await r.json(); if (!d.ok) throw new Error(d.error); s.cert = d.cert; s.autoOk = !!d.auto_approved; s.v = "hecho"; tone(660, .6); tone(990, .9); draw(); }
+      try { if (s.pend.length) await save(); const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, pub: s.pub, name: s.pub ? s.name.trim() : "", link: s.pub ? s.link.trim() : "" }) }), d = await r.json(); if (!d.ok) throw new Error(d.error); s.cert = d.cert; s.autoOk = !!d.auto_approved; s.primera = !!d.primera; s.v = "hecho"; tone(660, .6); tone(990, .9); draw(); }
       catch (x) { b.disabled = false; b.textContent = "Recibir mi constancia"; $("err").textContent = x.message || "No se pudo crear. Intenta otra vez."; }
       break; }
     case "aviso": {
@@ -340,9 +344,9 @@ document.addEventListener("click", async e => {
           fmt, track: "mirada", fileBase: "bivec-psy-colaboracion-ia",
           kicker: "Estándar abierto BIVEC-PSY", pill: "Colaboración verificada",
           titleLines: "Colaboración en Seguridad de IA", name: s.name, countryName: paisTag,
-          meta: `Aporte verificado · ${paisTag} · ${s.night.length} casos revisados`,
+          meta: s.primera ? `Entre las primeras 10 personas ${de()}` : `${PERF[s.role] ? PERF[s.role] + ", " : ""}${paisTag}`,
           boxLabel: "Qué aporté hoy",
-          highlight: `Evalué ${s.night.length} mensajes ficticios de madrugada para saber cómo se entiende el riesgo en ${paisTag}.`,
+          highlight: `${IMPACTO} ${hizoTxt()}`,
           ctaPrompt: `¿Entiende la IA cómo se habla en ${paisTag} a las 2:30 a. m.? Hazlo gratis en 4 minutos en somosbivec.com/segunda-mirada`,
           cert: s.cert, shareTitle: TITLE, shareText: sharePost(), fallbackWide: image
         });

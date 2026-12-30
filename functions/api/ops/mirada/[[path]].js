@@ -245,6 +245,14 @@ async function buscaCert(env, code, sel, primero = "es") {
   if (fallo) throw fallo;
   return null;
 }
+/** Si está entre las 10 primeras personas de su país en ese idioma. Cuenta solo partidas reales y válidas con constancia, por orden de llegada. Las pruebas se calculan como si fueran la siguiente. */
+const PRIMERAS = 10;
+async function esPrimera(db, cert) {
+  try {
+    const r = await db.prepare(`SELECT s.country AS c, (SELECT COUNT(*) FROM mirada_sessions o WHERE o.country = s.country AND o.is_test = 0 AND o.quality = 1 AND o.cert LIKE 'BVC-SM-%' AND o.sid != s.sid AND (o.created_at < s.created_at OR (o.created_at = s.created_at AND o.sid < s.sid))) AS antes FROM mirada_sessions s WHERE s.cert = ? AND s.quality = 1`).bind(cert).first();
+    return !!r && r.c !== "XX" && r.antes < PRIMERAS;
+  } catch (e) { console.error("mirada primera", e?.message); return false; }
+}
 /** Nombres publicados de los cuatro idiomas, por fecha. */
 async function firmantes(env) {
   const L = await Promise.all(["es", ...Object.keys(IDIOMAS)].map(async l => { const base = l === "es" ? env.DB : env[IDIOMAS[l].db]; if (!base) return []; try { return (await base.prepare(`SELECT name, role, country, link, created_at, CASE WHEN cert LIKE 'BVC-CL-%' THEN 'claridad' WHEN cert LIKE 'BVC-AI-%' THEN 'auditoria' WHEN cert LIKE 'BVC-LN-%' THEN 'lineas' ELSE 'mirada' END AS programa FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || []; } catch (e) { if (l === "es") throw e; console.error("firmantes", l, e?.message); return []; } }));
@@ -573,7 +581,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE ? END, updated_at = datetime('now') WHERE sid = ?`)
         .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, pub ? rawName : null, pub ? 1 : 0, autoApproved, b.sid).run();
       memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0;
-      return json({ ok: true, cert, stage: s.stage, auto_approved: autoApproved === 1 });
+      return json({ ok: true, cert, stage: s.stage, auto_approved: autoApproved === 1, primera: cert.startsWith("BVC-SM-") && await esPrimera(db, cert) });
     }
 
     // Lista de avisos: tabla aparte, sin código de partida ni hora, para que no se pueda unir con las respuestas.
@@ -600,7 +608,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'charla') AS charla,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'habla') AS frases`, lg) : null;
       const prog = !s ? "" : String(s.cert || "").startsWith("BVC-CL-") ? "claridad" : String(s.cert || "").startsWith("BVC-AI-") ? "auditoria" : String(s.cert || "").startsWith("BVC-LN-") ? "lineas" : "mirada";
-      return s ? json({ valid: true, certificate: { ...s, programa: prog } }) : json({ valid: false }, 404);
+      const primera = !!s && prog === "mirada" && await esPrimera(s.idioma === "es" ? env.DB : env[IDIOMAS[s.idioma].db], s.cert);
+      return s ? json({ valid: true, certificate: { ...s, programa: prog, primera } }) : json({ valid: false }, 404);
     }
 
     // Cuántas personas válidas entraron por un enlace compartido. Solo devuelve un número.

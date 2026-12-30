@@ -57,7 +57,7 @@ def juego(l):
     ini = f'<div class="intro home"><span class="eyebrow">{T["eye"]}</span><h1>{T["h1"]}</h1><p>{T["sub"]}</p></div><ul class="perk">' + ''.join(f'<li><strong>{a}</strong>{b}</li>' for a, b in T['perk']) + f'</ul><button class="go" type="button" data-do="quien">{T["go"]}</button><p class="sm">{T["vn"]} <a href="{T["vol"]}#voluntariados">{T["mas"]}</a> · <a href="{T["cond"]}">{d["c"]}</a></p>'
     s = re.sub(r'(<main id="ui"[^>]*>)[\s\S]*?(</main>)', lambda m: m.group(1) + ini + m.group(2), s)
     s = re.sub(r'<noscript>[\s\S]*?</noscript>', lambda m: f'<noscript><div style="position:relative;padding:20px;max-width:560px;margin:auto;color:#fdf6ee"><img src="/voluntariado/img/noche.svg" width="420" height="360" alt="{X(d["a"])}" style="max-width:100%;height:auto;border-radius:16px"><p>{d["js"]} <a href="{T["vol"]}" style="color:#ffd08a">{d["v"]}</a>.</p></div></noscript>', s)
-    i = s.index('<script src="/shared/bivec-crisis.js'); s = s[:i] + '<script src="/shared/bivec-share-card.js?v=20261230i1"></script>\n<script src="/segunda-mirada/idiomas.js?v=1"></script></body></html>\n'
+    i = s.index('<script src="/shared/bivec-crisis.js'); s = s[:i] + '<script src="/shared/bivec-share-card.js?v=20261230i1"></script>\n<script src="/segunda-mirada/idiomas.js?v=2"></script></body></html>\n'
     # Tres etiquetas de arriba son más largas que en español: se permite que bajen de línea.
     s = s.replace('</style>', '.home .eyebrow{white-space:normal}</style>', 1)
     return e.escribe(u[1:] + 'index.html', e.pon_alternos(s, '/segunda-mirada/'))
@@ -68,5 +68,5 @@ def cond(l):
 def veri(l):
     d = {**VERI[l], 'u': e.RUTAS['/v/'][l]}
     m = f'{CSS_V}<div class="pr"><div class="hero-head"><h1>{d["h"]}</h1><p class="lead">{d["p"]}</p></div>\n<form id="vfForma" class="vf-f no-print"><label for="vfCodigo">{d["l"]}<input id="vfCodigo" name="c" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BVC-SM-0A1B2C3D4E"></label><button class="btn" type="submit">{d["b"]}</button></form>\n<div id="vfSale" aria-live="polite"></div></div>'
-    return p.pagina(d, l, '/v/', m, [{'@type': 'WebPage', 'name': d['h'], 'url': U + d['u'], 'description': d['d'], 'inLanguage': e.LANGS[l]['html']}], js='<script src="/shared/bivec-verifica-i18n.js?v=1" defer></script>')
+    return p.pagina(d, l, '/v/', m, [{'@type': 'WebPage', 'name': d['h'], 'url': U + d['u'], 'description': d['d'], 'inLanguage': e.LANGS[l]['html']}], js='<script src="/shared/bivec-verifica-i18n.js?v=2" defer></script>')
 if __name__ == '__main__': print('voluntariado 1:', sum(juego(l) + cond(l) + veri(l) for l in ('en', 'pt', 'fr')))
