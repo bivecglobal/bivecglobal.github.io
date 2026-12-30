@@ -302,7 +302,7 @@ def solido(s, l):
     def f(x):
         a, t = x.group(2), x.group(3); u = re.search(r'href="([^"]*)"', a)
         if not u or not otro(u.group(1)): return x.group(0)
-        if re.search(r'class="[^"]*(cross-card|btn|tool-card|bvc-st)', a) or re.search(r'<(strong|h3)\b', t): return ''
+        if re.search(r'class="[^"]*(cross-card|btn|tool-card|bvc-st|ini-vol-sec)', a) or re.search(r'<(strong|h3)\b', t): return ''
         v = re.sub(r'<[^>]+>', '', t).strip()
         return '\x00' if v[-1:] in '→↓↗' else x.group(1) + t
     m = re.sub(r'(\s*)<a\b([^>]*)>([\s\S]*?)</a>', f, m)
