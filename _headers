@@ -60,18 +60,26 @@ https://:branch.:project.pages.dev/*
 
 /*.webp
   ! Cache-Control
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=2592000
 
 /*.png
   ! Cache-Control
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=2592000
 
 /*.svg
   ! Cache-Control
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=2592000
 
 /*.pdf
   ! Cache-Control
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=86400
 
 # 11 PDFs estrella declarados en sitemap-docs.xml: indexables directamente (sin Link rel="canonical" que los expulsaba de Google)
@@ -103,6 +111,9 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: index, follow
 
 /nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf
+  X-Robots-Tag: index, follow
+
+/escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf
   X-Robots-Tag: index, follow
 
 /riesgo-psicosocial-ecuador/archivos/Cuadernillo_Oficial_MDT58_Ecuador_BIVEC.pdf
@@ -182,12 +193,6 @@ https://:branch.:project.pages.dev/*
   ! X-Robots-Tag
   X-Robots-Tag: index, follow
   Access-Control-Allow-Origin: *
-
-/*.xlsx
-  X-Robots-Tag: noindex, nofollow
-
-/*.docx
-  X-Robots-Tag: noindex, nofollow
 
 /*.sps
   X-Robots-Tag: noindex, nofollow

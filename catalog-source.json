@@ -7,8 +7,8 @@
   "api_url": "https://api.somosbivec.com",
   "inventory": {
     "sitemap_html_urls": 269,
-    "sitemap_pdf_urls": 11,
-    "total_public_urls": 280,
+    "sitemap_pdf_urls": 33,
+    "total_public_urls": 302,
     "languages": [
       "es",
       "en",

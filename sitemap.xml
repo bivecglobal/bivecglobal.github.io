@@ -84,9 +84,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/tesis/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/instituciones/</loc>
@@ -101,9 +104,12 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/informe-pdf-phq9-gad7-bivec.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>
@@ -118,13 +124,16 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/recursos</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -133,7 +142,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/colaborar/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -145,7 +154,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/nosotros/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/nosotros/"/>
@@ -178,7 +187,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/pdf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -187,7 +196,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/calificar-spss-excel/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -196,7 +205,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/seleccion-personal/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -216,7 +225,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tamano-muestral-tesis/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -233,7 +242,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/v-de-aiken/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -268,7 +277,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/alfa-cronbach-omega/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -285,7 +294,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -320,7 +329,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/recursos</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -366,7 +375,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -380,7 +389,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/contraste-hipotesis-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -423,61 +432,85 @@
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/adultos/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/salarios-oficiales-6-paises-bivec.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/orientadores-colegios/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/tabla-orientadores-colegios.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/hoja-test-de-holland-pdf-excel.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/modelo-informe-orientacion-vocacional-word/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/hoja-modelo-informe-orientacion-vocacional-word.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/test-chaside-pdf-excel/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/tabla-test-chaside-pdf-excel.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/holland-vs-chaside/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/alternativa-kuder-ippr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/tabla-alternativa-kuder-ippr.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/orientacion-vocacional/img/informe-test-vocacional-holland.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/recursos</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/correlacion-spearman-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-correlacion-spearman-apa7.webp</image:loc></image:image>
@@ -492,7 +525,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/chi-cuadrado-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-chi-cuadrado-cramer-apa7.webp</image:loc></image:image>
@@ -507,7 +540,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-mann-whitney-apa7.webp</image:loc></image:image>
@@ -522,7 +555,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/calculadora-kr20/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-calculadora-kr20-apa7.webp</image:loc></image:image>
@@ -537,7 +570,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/ave-fiabilidad-compuesta/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-ave-fiabilidad-compuesta-apa7.webp</image:loc></image:image>
@@ -552,7 +585,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/indice-de-lawshe-cvr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-indice-lawshe-cvr-tristan.webp</image:loc></image:image>
@@ -567,7 +600,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tamano-efecto-d-cohen/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp</image:loc></image:image>
@@ -582,7 +615,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kappa-cohen-fleiss/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-kappa-cohen-fleiss-apa7.webp</image:loc></image:image>
@@ -597,7 +630,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/conversor-tamano-efecto/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
     <image:image><image:loc>https://somosbivec.com/herramientas/img/guia-conversor-tamano-efecto-apa7.webp</image:loc></image:image>
@@ -629,16 +662,22 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/burnout-laboral/img/cbi19-vs-maslach-mbi-legal-tesis.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/burnout-laboral/pdf-excel-spss/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/burnout-laboral/img/hoja-pdf-excel-spss.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/burnout-laboral/empresas-equipos/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -653,13 +692,16 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-burnout-cbi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/burnout-laboral/img/informe-test-burnout-cbi.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-burnout-cbi/recursos</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -674,39 +716,57 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-nom-035/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/test-nom-035/img/hoja-test-nom-035.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/nom-035/recursos/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/hoja-recursos.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/nom-035/calculadora-muestra/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/matriz-guias-nom-035-ecuacion-1-stps.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/nom-035/politica-buzon/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/hoja-politica-buzon.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/nom-035/guia-1-ats/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/hoja-guia-1-ats.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/nom-035/informe-resultados-numeral-7-7/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/muestra-informe-numeral-7-7-nom-035-bivec.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/</loc>
@@ -719,37 +779,52 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-riesgo-psicosocial-ecuador/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/test-riesgo-psicosocial-ecuador/img/hoja-test-riesgo-psicosocial-ecuador.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/hoja-recursos.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/registro-sut-indicadores/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/entregables-sut-2026-informe-plan-anual-bivec.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/protocolo-acoso-laboral-mdt-2025-102-186/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/marco-normativo-ecuador-2026-de255-mdt-sut.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/t-de-student-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -763,7 +838,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -777,7 +852,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kruskal-wallis-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -791,7 +866,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/kmo-bartlett-online/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -805,7 +880,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/anova-un-factor-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -819,7 +894,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -833,7 +908,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/potencia-estadistica-gpower/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -847,7 +922,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -864,6 +939,9 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/escala-rosenberg/img/hoja-escala-rosenberg.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/escala-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/escala-rosenberg/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/rosenberg-self-esteem-scale/"/>
@@ -872,19 +950,25 @@
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-colombia/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-colombia/img/tabla-riesgo-psicosocial-colombia.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-peru/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-peru/img/tabla-riesgo-psicosocial-peru.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/limpiar-encuestas-excel/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -926,7 +1010,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/formato-juicio-expertos-word/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -940,21 +1024,30 @@
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-chile/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-espana/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/riesgo-psicosocial-espana/img/tabla-riesgo-psicosocial-espana.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/studio/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.97</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/studio/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/studio/"/>
@@ -1069,7 +1162,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/curva-roc-delong/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -1111,7 +1204,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/curva-kaplan-meier/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -1153,7 +1246,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/grafico-bland-altman/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -1195,7 +1288,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/iramuteq-web-reinert/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -1256,24 +1349,33 @@
   </url>
   <url>
     <loc>https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-tabla-1-clinica.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-iramuteq-web-reinert.webp</image:loc>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/"/>
@@ -1323,7 +1425,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/accesibilidad/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/"/>
@@ -1385,7 +1487,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/voluntariado/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1411,7 +1513,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/claridad/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1423,7 +1525,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/auditoria-ia/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1435,7 +1537,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/lineas-ayuda/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1447,7 +1549,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/segunda-mirada/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1459,7 +1561,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/segunda-mirada/resultados/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
     <image:image>
@@ -1483,7 +1585,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/embed/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

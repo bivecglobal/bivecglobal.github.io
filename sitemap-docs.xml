@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- 11 PDFs estrella canónicos indexables (4 Manuales Técnicos + 6 Cuadernillos A4 incluidos NOM-035 MX y MDT-58 EC + 1 Meta-Análisis PRISMA/REGEMA); archivos .xlsx/.docx excluidos por llevar noindex -->
+  <!-- Cuadernillos, manuales y plantillas (PDF, Excel y Word) que la gente busca por su nombre -->
   <url>
     <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
     <lastmod>2026-12-26</lastmod>
@@ -44,5 +44,93 @@
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Cuadernillo_Oficial_MDT58_Ecuador_BIVEC.pdf</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_V_de_Aiken_Juicio_Expertos.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia2_SinMacros_BIVEC.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia3_SinMacros_BIVEC.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/archivos/Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Anexo_Seguimiento_Trimestral_SUT_2026_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Plantilla_Autocalificable_MDT58_Ecuador_SinMacros_BIVEC.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/Modelo_Informe_Seleccion_Personal_BigFive_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-burnout-cbi/archivos/Consentimiento_Informado_Burnout_CBI19_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_Auto_Calificable_BIVEC.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Modelo_Informe_Psicologico_Clinico_Adultos_PHQ9_GAD7_BIVEC.docx</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

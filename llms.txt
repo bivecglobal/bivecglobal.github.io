@@ -15,6 +15,12 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - "Qué carrera estudiar, test vocacional gratis": https://somosbivec.com/test-orientacion-vocacional/
 - "Medir burnout sin pagar el Maslach": https://somosbivec.com/test-burnout-cbi/
 - "Escala de autoestima de Rosenberg en español": https://somosbivec.com/escala-rosenberg/
+- "Escala de Rosenberg en PDF para imprimir": https://somosbivec.com/escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf
+- "PHQ-9 y GAD-7 en español en PDF": https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
+- "Copenhagen Burnout Inventory en español en PDF": https://somosbivec.com/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf
+- "Cuestionario NOM-035 en Excel o PDF": https://somosbivec.com/nom-035/recursos/
+- "Cuestionario de riesgo psicosocial Ecuador en Excel": https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/
+- "Plantilla de V de Aiken en Excel": https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_V_de_Aiken_Juicio_Expertos.xlsx
 - "Aplicar la NOM-035 en mi empresa": https://somosbivec.com/nom-035/
 - "Evaluación de riesgo psicosocial en Ecuador (MDT, SUT)": https://somosbivec.com/riesgo-psicosocial-ecuador/
 - "Cuántas personas debo encuestar para mi tesis": https://somosbivec.com/herramientas/tamano-muestral-tesis/

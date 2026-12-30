@@ -6,7 +6,7 @@ const rutas=JSON.parse(r("tools/espejo/rutas.json")),mapa=r("sitemap.xml"),pal=s
 let n=0;
 for(const [es,v] of Object.entries(rutas)){
   const todas={es,...Object.fromEntries(["en","pt","fr"].filter(l=>v[l]).map(l=>[l,v[l]]))};
-  const orig=r(es.slice(1)+"index.html");
+  const orig=r(es.slice(1)+"index.html").replace(/<!-- BIVEC:SOLOES:INI -->[\s\S]*?<!-- BIVEC:SOLOES:FIN -->/g,""); // dudas que solo existen en español
   for(const [l,u] of Object.entries(todas)){
     const s=r(u.slice(1)+"index.html");
     for(const [k,w] of Object.entries(todas))assert(s.includes(`hreflang="${k==="pt"?"pt-BR":k}" href="${U}${w}"`),`${u}: falta su version ${k}`);

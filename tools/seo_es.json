@@ -1,0 +1,711 @@
+{
+ "refs": {
+  "aiken": [
+   "Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142.",
+   "10.1177/0013164485451012"
+  ],
+  "penfield": [
+   "Penfield, R. D., & Giacobbi, P. R., Jr. (2004). Applying a score confidence interval to Aiken's item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213–225.",
+   "10.1207/s15327841mpee0804_3"
+  ],
+  "lawshe": [
+   "Lawshe, C. H. (1975). A quantitative approach to content validity. Personnel Psychology, 28(4), 563–575.",
+   "10.1111/j.1744-6570.1975.tb01393.x"
+  ],
+  "wilson": [
+   "Wilson, F. R., Pan, W., & Schumsky, D. A. (2012). Recalculation of the critical values for Lawshe's content validity ratio. Measurement and Evaluation in Counseling and Development, 45(3), 197–210.",
+   "10.1177/0748175612440286"
+  ],
+  "cronbach": [
+   "Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297–334.",
+   "10.1007/BF02310555"
+  ],
+  "dunn_o": [
+   "Dunn, T. J., Baguley, T., & Brunsden, V. (2014). From alpha to omega: A practical solution to the pervasive problem of internal consistency estimation. British Journal of Psychology, 105(3), 399–412.",
+   "10.1111/bjop.12046"
+  ],
+  "mcneish": [
+   "McNeish, D. (2018). Thanks coefficient alpha, we'll take it from here. Psychological Methods, 23(3), 412–433.",
+   "10.1037/met0000144"
+  ],
+  "kuder": [
+   "Kuder, G. F., & Richardson, M. W. (1937). The theory of the estimation of test reliability. Psychometrika, 2(3), 151–160.",
+   "10.1007/BF02288391"
+  ],
+  "cochran": [
+   "Cochran, W. G. (1977). Sampling techniques (3rd ed.). Wiley.",
+   ""
+  ],
+  "shapiro": [
+   "Shapiro, S. S., & Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). Biometrika, 52(3–4), 591–611.",
+   "10.1093/biomet/52.3-4.591"
+  ],
+  "lilliefors": [
+   "Lilliefors, H. W. (1967). On the Kolmogorov-Smirnov test for normality with mean and variance unknown. Journal of the American Statistical Association, 62(318), 399–402.",
+   "10.1080/01621459.1967.10482916"
+  ],
+  "lakens": [
+   "Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863.",
+   "10.3389/fpsyg.2013.00863"
+  ],
+  "asa": [
+   "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133.",
+   "10.1080/00031305.2016.1154108"
+  ],
+  "spearman": [
+   "Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72–101.",
+   "10.2307/1412159"
+  ],
+  "bonett": [
+   "Bonett, D. G., & Wright, T. A. (2000). Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65(1), 23–28.",
+   "10.1007/BF02294183"
+  ],
+  "pearson": [
+   "Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. Philosophical Magazine, 50(302), 157–175.",
+   "10.1080/14786440009463897"
+  ],
+  "mchugh": [
+   "McHugh, M. L. (2013). The chi-square test of independence. Biochemia Medica, 23(2), 143–149.",
+   "10.11613/BM.2013.018"
+  ],
+  "mann": [
+   "Mann, H. B., & Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. The Annals of Mathematical Statistics, 18(1), 50–60.",
+   "10.1214/aoms/1177730491"
+  ],
+  "student": [
+   "Student. (1908). The probable error of a mean. Biometrika, 6(1), 1–25.",
+   "10.2307/2331554"
+  ],
+  "welch": [
+   "Welch, B. L. (1947). The generalization of 'Student's' problem when several different population variances are involved. Biometrika, 34(1–2), 28–35.",
+   "10.1093/biomet/34.1-2.28"
+  ],
+  "delacre": [
+   "Delacre, M., Lakens, D., & Leys, C. (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. International Review of Social Psychology, 30(1), 92–101.",
+   "10.5334/irsp.82"
+  ],
+  "wilcoxon": [
+   "Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.",
+   "10.2307/3001968"
+  ],
+  "kruskal": [
+   "Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583–621.",
+   "10.1080/01621459.1952.10483441"
+  ],
+  "dunn": [
+   "Dunn, O. J. (1964). Multiple comparisons using rank sums. Technometrics, 6(3), 241–252.",
+   "10.1080/00401706.1964.10490181"
+  ],
+  "tukey": [
+   "Tukey, J. W. (1949). Comparing individual means in the analysis of variance. Biometrics, 5(2), 99–114.",
+   "10.2307/3001913"
+  ],
+  "cohen92": [
+   "Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159.",
+   "10.1037/0033-2909.112.1.155"
+  ],
+  "faul": [
+   "Faul, F., Erdfelder, E., Lang, A.-G., & Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191.",
+   "10.3758/BF03193146"
+  ],
+  "joanes": [
+   "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183–189.",
+   "10.1111/1467-9884.00122"
+  ],
+  "fornell": [
+   "Fornell, C., & Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. Journal of Marketing Research, 18(1), 39–50.",
+   "10.1177/002224378101800104"
+  ],
+  "cohen60": [
+   "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
+   "10.1177/001316446002000104"
+  ],
+  "fleiss": [
+   "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382.",
+   "10.1037/h0031619"
+  ],
+  "landis": [
+   "Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1), 159–174.",
+   "10.2307/2529310"
+  ],
+  "kaiser": [
+   "Kaiser, H. F. (1974). An index of factorial simplicity. Psychometrika, 39(1), 31–36.",
+   "10.1007/BF02291575"
+  ],
+  "jacobson": [
+   "Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12–19.",
+   "10.1037/0022-006X.59.1.12"
+  ],
+  "yang": [
+   "Yang, D., & Dalton, J. E. (2012). A unified approach to measuring the effect size between two groups using SAS. SAS Global Forum, Paper 335-2012.",
+   ""
+  ],
+  "lord": [
+   "Lord, S. J., Velle, K. B., Mullins, R. D., & Fritz-Laylin, L. K. (2020). SuperPlots: Communicating reproducibility and variability in cell biology. Journal of Cell Biology, 219(6), e202001064.",
+   "10.1083/jcb.202001064"
+  ],
+  "delong": [
+   "DeLong, E. R., DeLong, D. M., & Clarke-Pearson, D. L. (1988). Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. Biometrics, 44(3), 837–845.",
+   "10.2307/2531595"
+  ],
+  "sun": [
+   "Sun, X., & Xu, W. (2014). Fast implementation of DeLong's algorithm for comparing the areas under correlated receiver operating characteristic curves. IEEE Signal Processing Letters, 21(11), 1389–1393.",
+   "10.1109/LSP.2014.2337313"
+  ],
+  "kaplan": [
+   "Kaplan, E. L., & Meier, P. (1958). Nonparametric estimation from incomplete observations. Journal of the American Statistical Association, 53(282), 457–481.",
+   "10.1080/01621459.1958.10501452"
+  ],
+  "bland": [
+   "Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. The Lancet, 327(8476), 307–310.",
+   "10.1016/S0140-6736(86)90837-8"
+  ],
+  "reinert": [
+   "Reinert, M. (1990). Alceste une méthodologie d'analyse des données textuelles et une application: Aurelia de Gérard de Nerval. Bulletin de Méthodologie Sociologique, 26(1), 24–54.",
+   "10.1177/075910639002600103"
+  ],
+  "camargo": [
+   "Camargo, B. V., & Justo, A. M. (2013). IRAMUTEQ: Um software gratuito para análise de dados textuais. Temas em Psicologia, 21(2), 513–518.",
+   "10.9788/TP2013.2-16"
+  ],
+  "collins": [
+   "Collins, G. S., Moons, K. G. M., Dhiman, P., et al. (2024). TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ, 385, e078378.",
+   "10.1136/bmj-2023-078378"
+  ],
+  "epskamp": [
+   "Epskamp, S., Borsboom, D., & Fried, E. I. (2018). Estimating psychological networks and their accuracy: A tutorial paper. Behavior Research Methods, 50(1), 195–212.",
+   "10.3758/s13428-017-0862-1"
+  ],
+  "jones": [
+   "Jones, P. J., Ma, R., & McNally, R. J. (2021). Bridge centrality: A network approach to understanding comorbidity. Multivariate Behavioral Research, 56(2), 353–367.",
+   "10.1080/00273171.2019.1614898"
+  ],
+  "haslbeck": [
+   "Haslbeck, J. M. B., & Waldorp, L. J. (2018). How well do network models predict observations? On the importance of predictability in network models. Behavior Research Methods, 50(2), 853–861.",
+   "10.3758/s13428-017-0910-x"
+  ],
+  "borsboom": [
+   "Borsboom, D., & Cramer, A. O. J. (2013). Network analysis: An integrative approach to the structure of psychopathology. Annual Review of Clinical Psychology, 9, 91–121.",
+   "10.1146/annurev-clinpsy-050212-185608"
+  ],
+  "ward": [
+   "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577–596.",
+   "10.1146/annurev-psych-040422-045007"
+  ],
+  "meade": [
+   "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.",
+   "10.1037/a0028085"
+  ],
+  "goldberg": [
+   "Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. Journal of Research in Personality, 40(1), 84–96.",
+   "10.1016/j.jrp.2005.08.007"
+  ],
+  "johnson": [
+   "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78–89.",
+   "10.1016/j.jrp.2014.05.003"
+  ],
+  "rosenberg": [
+   "Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.",
+   "10.1515/9781400876136"
+  ]
+ },
+ "fuentes": {
+  "/herramientas/v-de-aiken/": [
+   "aiken",
+   "penfield"
+  ],
+  "/herramientas/formato-juicio-expertos-word/": [
+   "aiken",
+   "lawshe"
+  ],
+  "/herramientas/indice-de-lawshe-cvr/": [
+   "lawshe",
+   "wilson"
+  ],
+  "/herramientas/alfa-cronbach-omega/": [
+   "cronbach",
+   "dunn_o",
+   "mcneish"
+  ],
+  "/herramientas/calculadora-kr20/": [
+   "kuder"
+  ],
+  "/herramientas/tamano-muestral-tesis/": [
+   "cochran",
+   "bonett"
+  ],
+  "/herramientas/prueba-normalidad-shapiro-wilk/": [
+   "shapiro",
+   "lilliefors"
+  ],
+  "/herramientas/contraste-hipotesis-apa7/": [
+   "asa",
+   "lakens"
+  ],
+  "/herramientas/correlacion-spearman-apa7/": [
+   "spearman",
+   "bonett"
+  ],
+  "/herramientas/chi-cuadrado-apa7/": [
+   "pearson",
+   "mchugh"
+  ],
+  "/herramientas/u-de-mann-whitney-apa7/": [
+   "mann"
+  ],
+  "/herramientas/t-de-student-apa7/": [
+   "student",
+   "welch",
+   "delacre"
+  ],
+  "/herramientas/prueba-wilcoxon-apa7/": [
+   "wilcoxon"
+  ],
+  "/herramientas/kruskal-wallis-apa7/": [
+   "kruskal",
+   "dunn"
+  ],
+  "/herramientas/anova-un-factor-apa7/": [
+   "tukey",
+   "lakens"
+  ],
+  "/herramientas/regresion-lineal-simple-apa7/": [
+   "cohen92"
+  ],
+  "/herramientas/potencia-estadistica-gpower/": [
+   "faul",
+   "cohen92"
+  ],
+  "/herramientas/tabla-descriptivos-correlaciones-apa7/": [
+   "joanes"
+  ],
+  "/herramientas/ave-fiabilidad-compuesta/": [
+   "fornell"
+  ],
+  "/herramientas/tamano-efecto-d-cohen/": [
+   "lakens",
+   "cohen92"
+  ],
+  "/herramientas/kappa-cohen-fleiss/": [
+   "cohen60",
+   "fleiss",
+   "landis"
+  ],
+  "/herramientas/conversor-tamano-efecto/": [
+   "lakens"
+  ],
+  "/herramientas/kmo-bartlett-online/": [
+   "kaiser"
+  ],
+  "/herramientas/calculadora-rci-cambio-clinico/": [
+   "jacobson"
+  ],
+  "/herramientas/tabla-1-clinica/": [
+   "yang"
+  ],
+  "/herramientas/bioplot-graficas-cientificas/": [
+   "lord"
+  ],
+  "/herramientas/curva-roc-delong/": [
+   "delong",
+   "sun"
+  ],
+  "/herramientas/curva-kaplan-meier/": [
+   "kaplan"
+  ],
+  "/herramientas/grafico-bland-altman/": [
+   "bland"
+  ],
+  "/herramientas/iramuteq-web-reinert/": [
+   "reinert",
+   "camargo"
+  ],
+  "/herramientas/machine-learning-redes-neuronales/": [
+   "collins"
+  ],
+  "/herramientas/psicometria-redes/": [
+   "epskamp",
+   "jones",
+   "haslbeck",
+   "borsboom"
+  ],
+  "/herramientas/limpiar-encuestas-excel/": [
+   "ward",
+   "meade"
+  ],
+  "/guias/limpiar-google-forms-likert-a-spss-sav/": [
+   "ward",
+   "meade"
+  ],
+  "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": [
+   "yang"
+  ],
+  "/guias/iramuteq-error-r-mac-windows-alternativa-online/": [
+   "reinert",
+   "camargo"
+  ],
+  "/big-five/pdf/": [
+   "goldberg",
+   "johnson"
+  ],
+  "/big-five/calificar-spss-excel/": [
+   "goldberg",
+   "johnson"
+  ],
+  "/big-five/seleccion-personal/": [
+   "goldberg",
+   "johnson"
+  ],
+  "/escala-rosenberg/": [
+   "rosenberg"
+  ]
+ },
+ "faq": {
+  "/test-orientacion-vocacional/": [
+   [
+    "¿Este test vocacional sirve para elegir carrera universitaria?",
+    "Sirve como punto de partida. Muestra qué tipo de actividades te interesan más según el modelo de Holland (RIASEC) y qué familias de carreras se relacionan con ellas. No decide por ti: conviene contrastarlo con tus notas, tu situación y una conversación con un orientador."
+   ],
+   [
+    "¿Cuántas preguntas tiene y cuánto dura?",
+    "Tiene 30 actividades que valoras según cuánto te gustaría hacerlas. Se responde en unos 4 minutos."
+   ],
+   [
+    "¿Es gratis y tengo que registrarme?",
+    "Es gratis y no pide nombre, correo ni registro para ver tu resultado."
+   ],
+   [
+    "¿En qué test se basa?",
+    "En el O*NET Mini Interest Profiler, del Departamento de Trabajo de Estados Unidos, basado en la teoría de John Holland."
+   ]
+  ],
+  "/test-phq-gad-es/": [
+   [
+    "¿Qué miden el PHQ-9 y el GAD-7?",
+    "El PHQ-9 pregunta por síntomas de depresión y el GAD-7 por síntomas de ansiedad, los dos sobre las últimas dos semanas."
+   ],
+   [
+    "¿Qué puntaje indica depresión o ansiedad?",
+    "En los dos cuestionarios, 10 puntos o más es el punto de corte más usado para recomendar una valoración profesional. El PHQ-9 va de 0 a 27 y el GAD-7 de 0 a 21."
+   ],
+   [
+    "¿El resultado es un diagnóstico?",
+    "No. Es una evaluación inicial: indica si conviene consultar. El diagnóstico lo hace un profesional de la salud."
+   ]
+  ],
+  "/test-burnout-cbi/": [
+   [
+    "¿Qué mide el test de burnout CBI?",
+    "El Copenhagen Burnout Inventory mide el desgaste en tres áreas: personal, relacionado con el trabajo y relacionado con las personas que atiendes. Tiene 19 preguntas."
+   ],
+   [
+    "¿Cómo se interpreta el puntaje?",
+    "Cada área va de 0 a 100. Menos de 50 se considera bajo, de 50 a 74 moderado y 75 o más alto. No es un diagnóstico."
+   ],
+   [
+    "¿En qué se diferencia del Maslach (MBI)?",
+    "El CBI es de uso libre y el MBI se compra por licencia. Miden conceptos parecidos, pero sus puntajes no se pueden convertir de uno a otro."
+   ]
+  ],
+  "/test-nom-035/": [
+   [
+    "¿Qué guía de la NOM-035 debo aplicar?",
+    "Depende del número de trabajadores del centro. Hasta 15: solo identificar acontecimientos traumáticos (Guía I). De 16 a 50: Guías I y II. Más de 50: Guías I y III."
+   ],
+   [
+    "¿Cuántas preguntas tiene cada cuestionario?",
+    "La Guía I tiene 20 preguntas, la Guía II tiene 46 y la Guía III tiene 72."
+   ],
+   [
+    "¿Puedo descargar el cuestionario en PDF o Excel?",
+    "Sí. En la página de recursos NOM-035 están los cuadernillos PDF y los Excel sin macros para calificar."
+   ]
+  ],
+  "/test-riesgo-psicosocial-ecuador/": [
+   [
+    "¿Cuántas preguntas tiene el cuestionario de riesgo psicosocial de Ecuador?",
+    "Tiene 58 preguntas repartidas en 8 dimensiones. Es el cuestionario del Ministerio del Trabajo."
+   ],
+   [
+    "¿El cuestionario es anónimo?",
+    "Sí. Se responde sin nombre, y los resultados se presentan por grupos."
+   ],
+   [
+    "¿Hay una versión en Excel o PDF?",
+    "Sí. En la página de recursos de Ecuador puedes bajar el cuadernillo en PDF y el Excel sin macros para tabular."
+   ]
+  ],
+  "/burnout-laboral/pdf-excel-spss/": [
+   [
+    "¿Dónde descargo el Copenhagen Burnout Inventory en español en PDF?",
+    "En esta página, gratis y sin registro. El PDF tiene 2 hojas: el cuestionario de 19 preguntas y la hoja de calificación."
+   ],
+   [
+    "¿Cómo se puntúa el CBI?",
+    "Cada respuesta se convierte a 0, 25, 50, 75 o 100 y se promedia por área. El ítem 13 se puntúa al revés."
+   ],
+   [
+    "¿Necesito permiso para usarlo en mi tesis?",
+    "Es un instrumento de uso libre. Cita a Kristensen et al. (2005) y la adaptación al español que uses."
+   ]
+  ],
+  "/burnout-laboral/empresas-equipos/": [
+   [
+    "¿Cómo medir el burnout en una empresa?",
+    "Aplica un cuestionario anónimo como el CBI a todo el equipo, revisa los promedios por área y no muestres resultados de grupos muy pequeños. Después acuerda cambios concretos en la carga de trabajo y vuelve a medir."
+   ],
+   [
+    "¿La empresa puede ver las respuestas de cada persona?",
+    "No conviene. Los resultados se presentan por grupos para que la gente responda con confianza."
+   ]
+  ],
+  "/herramientas/psicometria-redes/": [
+   [
+    "¿Qué es un análisis de redes en psicología?",
+    "Es una forma de ver los síntomas o rasgos como puntos conectados entre sí, en lugar de tratarlos como señales de una sola causa oculta. Cada línea es la relación entre dos puntos después de descontar los demás."
+   ],
+   [
+    "¿Cuántas personas necesito?",
+    "No hay un número único. Con pocas personas y muchos ítems la red es inestable. Usa una muestra grande para el número de ítems y comprueba la estabilidad antes de interpretar la centralidad."
+   ],
+   [
+    "¿Qué es EBICglasso?",
+    "Es el método que deja solo las conexiones con apoyo suficiente en los datos y borra las más débiles, para que la red sea más fácil de leer."
+   ]
+  ],
+  "/herramientas/v-de-aiken/": [
+   [
+    "¿Cómo se calcula la V de Aiken? Ejemplo resuelto",
+    "Cinco jueces califican un ítem de 1 a 4 y ponen 4, 4, 3, 4 y 4. El promedio es 3,8. Se resta la nota mínima y se divide entre el rango: V = (3,8 − 1) / (4 − 1) = 0,93. El ítem tiene una validez de contenido alta."
+   ],
+   [
+    "¿Cómo se interpreta la V de Aiken?",
+    "Va de 0 a 1. Cuanto más cerca de 1, más de acuerdo están los jueces en que el ítem es adecuado. En tesis se suele pedir 0,80 o más, y es mejor revisar también que el límite inferior del intervalo de confianza no sea muy bajo."
+   ],
+   [
+    "¿Se puede calcular la V de Aiken en SPSS?",
+    "SPSS no trae un botón para la V de Aiken, pero se calcula con una línea de sintaxis. Con cinco jueces en las columnas j1 a j5 y notas de 1 a 4: COMPUTE V = (MEAN(j1 TO j5) - 1) / 3. EXECUTE."
+   ],
+   [
+    "¿En qué se diferencia la V de Aiken del alfa de Cronbach?",
+    "La V de Aiken resume lo que opinan los expertos sobre el contenido, antes de aplicar el cuestionario. El alfa de Cronbach mide si las respuestas de las personas son consistentes entre sí, después de aplicarlo. En una tesis se suelen reportar las dos."
+   ]
+  ],
+  "/escala-rosenberg/": [
+   [
+    "¿Dónde descargo la Escala de Rosenberg en PDF?",
+    "En esta página, gratis y sin registro. El PDF tiene 2 hojas: el cuestionario de 10 preguntas y la hoja para calificarlo."
+   ],
+   [
+    "¿Cómo se califica la Escala de Rosenberg?",
+    "Suma los ítems 1, 2, 4, 6 y 7 tal como se marcaron. En los ítems 3, 5, 8, 9 y 10 resta la respuesta a 5. El total va de 10 a 40: hasta 25 es autoestima baja, de 26 a 29 media y de 30 a 40 elevada."
+   ],
+   [
+    "¿Se puede usar con adolescentes?",
+    "Sí. Rosenberg la creó en 1965 con estudiantes adolescentes. Si vas a aplicarla a menores, pide el consentimiento de sus padres o tutores y compara con valores de referencia de una edad parecida."
+   ]
+  ]
+ },
+ "oficial": {
+  "/riesgo-psicosocial-chile/": [
+   [
+    "SUSESO. Manual del método del cuestionario CEAL-SM / SUSESO (2.ª versión, 2023)",
+    "https://www.suseso.cl/606/articles-695449_recurso_4.pdf"
+   ]
+  ],
+  "/riesgo-psicosocial-espana/": [
+   [
+    "INSST. FPSICO, factores psicosociales: método de evaluación, versión 4.1 (2022)",
+    "https://www.insst.es/documentacion/catalogo-de-publicaciones/fpsico-factores-psicosociales-metodo-de-evaluacion-version-4.1-ano-2022"
+   ]
+  ],
+  "/riesgo-psicosocial-colombia/": [
+   [
+    "Ministerio del Trabajo de Colombia. Resolución 2764 de 2022",
+    "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=127124"
+   ]
+  ]
+ },
+ "img": {
+  "/test-big-five-es/": [
+   "/big-five/img/informe-pdf-test-big-five-bfes.webp",
+   "Informe PDF del test Big Five en español con el perfil de los cinco factores",
+   "Informe que descargas al terminar el test.",
+   "Así se ve tu informe"
+  ],
+  "/test-phq-gad-es/": [
+   "/phq-gad/img/informe-pdf-phq9-gad7-bivec.webp",
+   "Informe PDF de PHQ-9 y GAD-7 en español con los puntajes de depresión y ansiedad",
+   "Informe que descargas al terminar.",
+   "Así se ve tu informe"
+  ],
+  "/test-orientacion-vocacional/": [
+   "@bvi",
+   "Resultado del test vocacional de Holland (RIASEC) en español con los seis intereses",
+   "Parte de resultados del informe, con respuestas de ejemplo.",
+   "Así se ve tu informe"
+  ],
+  "/test-burnout-cbi/": [
+   "@bvi",
+   "Resultado del test de burnout CBI en español con las tres áreas de desgaste",
+   "Parte de resultados del informe, con respuestas de ejemplo.",
+   "Así se ve tu informe"
+  ],
+  "/escala-rosenberg/": [
+   "@pdf:escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf:1",
+   "Escala de Autoestima de Rosenberg en español en PDF: las 10 preguntas para imprimir",
+   "Primera hoja del PDF. La segunda trae la forma de calificar.",
+   "Descarga la Escala de Rosenberg en PDF"
+  ],
+  "/orientacion-vocacional/test-de-holland-pdf-excel/": [
+   "@pdf:test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf:1",
+   "Test de Holland (RIASEC) en PDF: cuadernillo de 30 actividades en español para imprimir",
+   "Primera hoja del cuadernillo PDF.",
+   "Así es el cuadernillo"
+  ],
+  "/burnout-laboral/pdf-excel-spss/": [
+   "@pdf:test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf:1",
+   "Copenhagen Burnout Inventory (CBI) en español en PDF: cuestionario de 19 preguntas para imprimir",
+   "Primera hoja del cuadernillo PDF.",
+   "Así es el cuadernillo"
+  ],
+  "/nom-035/guia-1-ats/": [
+   "@pdf:nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf:1",
+   "Cuestionario de eventos traumáticos NOM-035 (Guía I) en PDF para imprimir",
+   "Hoja de la Guía I del cuadernillo PDF.",
+   "Así es el cuestionario"
+  ],
+  "/nom-035/recursos/": [
+   "@pdf:nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf:2",
+   "Cuestionario NOM-035 en PDF: hoja de la Guía de Referencia II",
+   "Hoja del cuadernillo PDF con las guías I, II y III.",
+   "Así es el cuadernillo"
+  ],
+  "/test-nom-035/": [
+   "@pdf:nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf:3",
+   "Cuestionario NOM-035-STPS-2018: preguntas de la Guía de Referencia III",
+   "Las mismas preguntas, en el cuadernillo PDF.",
+   "El cuestionario en papel"
+  ],
+  "/test-riesgo-psicosocial-ecuador/": [
+   "@pdf:riesgo-psicosocial-ecuador/archivos/Cuadernillo_Oficial_MDT58_Ecuador_BIVEC.pdf:1",
+   "Cuestionario de riesgo psicosocial de Ecuador (58 preguntas) en PDF para imprimir",
+   "Las mismas preguntas, en el cuadernillo PDF.",
+   "El cuestionario en papel"
+  ],
+  "/riesgo-psicosocial-ecuador/recursos/": [
+   "@doc:Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.pdf:1",
+   "Ejemplo en Word del programa de riesgo psicosocial de Ecuador para el SUT, empresa de 60 empleados",
+   "Primera hoja del ejemplo en Word.",
+   "Así es el documento"
+  ],
+  "/nom-035/politica-buzon/": [
+   "@doc:Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.pdf:1",
+   "Política de prevención de riesgos psicosociales NOM-035 en Word, lista para completar",
+   "Primera hoja de la plantilla en Word.",
+   "Así es la plantilla"
+  ],
+  "/nom-035/informe-resultados-numeral-7-7/": [
+   "/nom-035/img/muestra-informe-numeral-7-7-nom-035-bivec.webp",
+   "Ejemplo de informe de resultados NOM-035 numeral 7.7",
+   "Muestra del informe.",
+   "Así se ve el informe"
+  ],
+  "/orientacion-vocacional/modelo-informe-orientacion-vocacional-word/": [
+   "@doc:Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.pdf:1",
+   "Modelo de informe de orientación vocacional en Word, primera hoja",
+   "Primera hoja del modelo en Word.",
+   "Así es el modelo"
+  ],
+  "/orientacion-vocacional/adultos/": [
+   "/orientacion-vocacional/img/salarios-oficiales-6-paises-bivec.webp",
+   "Salarios por familia de carreras en seis países hispanohablantes",
+   "Datos que acompañan tu resultado.",
+   "Salarios por país"
+  ],
+  "/orientacion-vocacional/orientadores-colegios/": [
+   "@tabla:1",
+   "Test vocacional para colegios: qué recibe el orientador según la modalidad",
+   "Resumen de las modalidades.",
+   "Resumen en una imagen"
+  ],
+  "/orientacion-vocacional/test-chaside-pdf-excel/": [
+   "@tabla:0",
+   "Equivalencia entre las letras del test CHASIDE y los códigos de Holland (RIASEC)",
+   "Equivalencia CHASIDE y Holland.",
+   "Resumen en una imagen"
+  ],
+  "/orientacion-vocacional/alternativa-kuder-ippr/": [
+   "@tabla:0",
+   "Alternativas de uso libre a los tests vocacionales Kuder, IPP-R y SDS",
+   "Comparación con los inventarios comerciales.",
+   "Resumen en una imagen"
+  ],
+  "/orientacion-vocacional/holland-vs-chaside/": [
+   "/orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp",
+   "Hexágono de Holland con los seis tipos de intereses vocacionales RIASEC",
+   "Modelo de Holland.",
+   "El modelo de Holland"
+  ],
+  "/riesgo-psicosocial-colombia/": [
+   "@tabla:1",
+   "Batería de riesgo psicosocial de Colombia: puntos de corte por nivel de riesgo",
+   "Puntos de corte por formulario.",
+   "Puntos de corte"
+  ],
+  "/riesgo-psicosocial-peru/": [
+   "@tabla:0",
+   "Matriz IPERC de riesgo psicosocial en Perú con ejemplo",
+   "Matriz de la herramienta con datos de ejemplo.",
+   "Así se ve la matriz"
+  ],
+  "/riesgo-psicosocial-chile/": [
+   "@tabla:0",
+   "Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas",
+   "Tabla de la herramienta con datos de ejemplo.",
+   "Así se ve la tabla"
+  ],
+  "/riesgo-psicosocial-espana/": [
+   "@tabla:0",
+   "Factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad",
+   "Tabla de la herramienta con datos de ejemplo.",
+   "Así se ve la tabla"
+  ],
+  "/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/": [
+   "@tabla:0",
+   "Reglamento SISAT de Ecuador: equipo de salud según número de trabajadores y nivel de riesgo",
+   "Resumen por categoría.",
+   "Resumen en una imagen"
+  ],
+  "/guias/limpiar-google-forms-likert-a-spss-sav/": [
+   "=/herramientas/limpiar-encuestas-excel/",
+   "Respuestas de Google Forms en escala Likert convertidas a números para SPSS",
+   "Resultado de la herramienta con datos de ejemplo.",
+   "Así queda tu base"
+  ],
+  "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": [
+   "=/herramientas/tabla-1-clinica/",
+   "Ejemplo de tabla sociodemográfica (Tabla 1) por grupo con valor p",
+   "Tabla hecha con datos de ejemplo.",
+   "Ejemplo de Tabla 1"
+  ],
+  "/guias/iramuteq-error-r-mac-windows-alternativa-online/": [
+   "=/herramientas/iramuteq-web-reinert/",
+   "Dendrograma de clases de palabras hecho en línea, sin instalar IRaMuTeQ ni R",
+   "Resultado con un texto de ejemplo.",
+   "Así se ve sin instalar nada"
+  ],
+  "/studio/": [
+   "=/herramientas/bioplot-graficas-cientificas/",
+   "Gráfica científica que compara grupos, hecha en BIVEC Studio",
+   "Gráfica hecha con datos de ejemplo.",
+   "Un ejemplo"
+  ],
+  "/tesis/": [
+   "=/herramientas/alfa-cronbach-omega/",
+   "Tabla APA 7 de fiabilidad para tesis: alfa de Cronbach y omega de McDonald",
+   "Tabla que descargas en Word.",
+   "Un ejemplo de tabla para tu tesis"
+  ]
+ }
+}

@@ -218,15 +218,32 @@ def mete(s, marca, bloque):
     return s
 def con_imagen(s, url, l):
     """Imagen real del resultado: visible en la página, elegida como imagen principal para Google Imágenes y al compartir."""
-    s = re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', s); d = IMG.get(url)
+    s0 = s; s = re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', s); d = IMG.get(url)
     if not d: return mete(s, 'BIVEC:EJEMPLO', '')
     U = 'https://somosbivec.com'; H = 'pt-BR' if l == 'pt' else l
-    s = mete(s, 'BIVEC:EJEMPLO', f'<section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">{TIT[l]}</h2><figure style="margin:0;"><img src="{d["src"]}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" alt="{E(d["alt"])}" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">{E(d["cap"])}</figcaption></figure></section>')
+    blo = f'<section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">{d.get("tit") or TIT[l]}</h2><figure style="margin:0;"><img src="{d["src"]}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" alt="{E(d["alt"])}" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">{E(d["cap"])}</figcaption></figure></section>'
+    if f'<!-- BIVEC:EJEMPLO:INI -->{blo}<!-- BIVEC:EJEMPLO:FIN -->' not in s: s = mete(s, 'BIVEC:EJEMPLO', blo)
     im = {'@type': 'ImageObject', 'contentUrl': U + d['src'], 'url': U + d['src'], 'width': d['w'], 'height': d['h'], 'encodingFormat': 'image/webp', 'caption': d['alt'], 'inLanguage': H, 'creditText': 'BIVEC Open Lab', 'creator': {'@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': U + '/'}}
     x = '<script type="application/ld+json" data-bvc="img">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': U + url + '#webpage', 'url': U + url, 'inLanguage': H, 'primaryImageOfPage': im}, ensure_ascii=False) + '</script>'
+    if x in s0 and f'<!-- BIVEC:EJEMPLO:INI -->{blo}<!-- BIVEC:EJEMPLO:FIN -->' in s0: return s0
     s = s.replace('</head>', x + '\n</head>', 1)
-    s = re.sub(r'((?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + U + d['src'], s)
+    if d.get('og') != 0: s = re.sub(r'((?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + U + d['src'], s)
     if 'max-image-preview:large' not in s: s = re.sub(r'(<link rel="canonical")', r'<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />\n  \1', s, count=1) if 'name="robots"' not in s else s
+    return s
+SEO = json.load(open(os.path.join(AQUI, '..', 'seo_es.json'), encoding='utf8'))
+FUE = {'es': 'Fuentes', 'en': 'Sources', 'pt': 'Fontes', 'fr': 'Sources'}
+def quita_seo(s):
+    s = re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="(?:faqes|ref)">[\s\S]*?</script>\n?', '', s)
+    return mete(mete(s, 'BIVEC:SOLOES', ''), 'BIVEC:FUENTES', '')
+def con_fuentes(s, es, l, extra=None):
+    """Fuentes con enlace a la publicación original (visibles y en datos estructurados). Mismas para los cuatro idiomas."""
+    s = mete(re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="ref">[\s\S]*?</script>\n?', '', s), 'BIVEC:FUENTES', ''); R = [SEO['refs'][k] for k in SEO['fuentes'].get(es, [])]; O = SEO['oficial'].get(es, []) if l == 'es' else []
+    if R or O:
+        li = ''.join(f'<li style="margin:.35rem 0;">{E(t)}' + (f' <a href="https://doi.org/{E(d)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/{E(d)}</a>' if d else '') + '</li>' for t, d in R) + ''.join(f'<li style="margin:.35rem 0;"><a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a></li>' for t, u in O)
+        s = mete(s, 'BIVEC:FUENTES', f'<section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">{FUE[l]}</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;">{li}</ul></section>')
+    can = re.search(r'rel="canonical" href="([^"]*)', s); o = dict(extra or {})
+    if R: o['citation'] = [dict({'@type': 'ScholarlyArticle', 'name': t}, **({'sameAs': 'https://doi.org/' + d} if d else {})) for t, d in R]
+    if o and can: s = s.replace('</head>', '<script type="application/ld+json" data-bvc="ref">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': can.group(1) + '#webpage', 'url': can.group(1), **o}, ensure_ascii=False) + '</script>\n</head>', 1)
     return s
 SOCIAL = {'/studio/': '/herramientas/bioplot-graficas-cientificas/', '/herramientas/': '/herramientas/alfa-cronbach-omega/', '/evaluacion/': '/big-five/'}
 def portada_social(s, es, l):
@@ -256,7 +273,7 @@ def pon_alternos(s, es):
     s = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\r?\n?', '', s)
     return re.sub(r'([ \t]*<link rel="canonical"[^>]*>)\r?\n', lambda m: m.group(1) + '\n' + alternos(es), s, count=1)
 def arma(es, l, L):
-    s = previo(es, lee(es[1:] + 'index.html')); cfg = LANGS[l]; cab, main, fin = partes(s); hdr, pie = plantilla(l)
+    s = quita_seo(previo(es, lee(es[1:] + 'index.html'))); cfg = LANGS[l]; cab, main, fin = partes(s); hdr, pie = plantilla(l)
     head = cab[:cab.index('<body')]; body = re.search(r'<body[^>]*>', cab).group(0)
     head = re.sub(r'<html lang="[^"]*"', f'<html lang="{cfg["html"]}" data-es="{es}"', head)
     head = re.sub(r'(<title>)([^<]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'txt'), head)
@@ -292,7 +309,7 @@ def arma(es, l, L):
     o = o.replace('href="/">Español', f'href="{es}">Español')
     for k in LANGS:
         if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
-    o = portada_social(con_imagen(con_local(o, es, l), RUTAS[es][l], l), es, l)
+    o = portada_social(con_imagen(con_local(o, es, l), RUTAS[es][l], l), es, l); o = con_fuentes(o, es, l)
     o = re.sub(r'"/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7\.docx"( download)?', lambda _: '"' + RUTAS['/herramientas/formato-juicio-expertos-word/'][l] + '"', o)
     if es == '/voluntariado/': o = re.sub(r'\s*<p><a href="/segunda-mirada/resultados/"[\s\S]*?</p>', '', o)
     o = solido(o, l)

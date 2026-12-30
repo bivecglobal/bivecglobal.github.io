@@ -1,4 +1,13 @@
 {
+ "/burnout-laboral/pdf-excel-spss/": {
+  "alt": "Copenhagen Burnout Inventory (CBI) en español en PDF: cuestionario de 19 preguntas para imprimir",
+  "cap": "Primera hoja del cuadernillo PDF.",
+  "h": 1210,
+  "og": 0,
+  "src": "/burnout-laboral/img/hoja-pdf-excel-spss.webp",
+  "tit": "Así es el cuadernillo",
+  "w": 1200
+ },
  "/en/big-five-personality-test/": {
   "alt": "Example Big Five personality test report with the five trait scores",
   "cap": "Results section of the report you get at the end, filled in with sample answers.",
@@ -270,6 +279,15 @@
   "cap": "Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10). Actual output from this tool with its sample data. Yours downloads in this same format.",
   "h": 675,
   "src": "/en/tools/img/apa7-table-example-wilcoxon-signed-rank.webp",
+  "w": 1200
+ },
+ "/escala-rosenberg/": {
+  "alt": "Escala de Autoestima de Rosenberg en español en PDF: las 10 preguntas para imprimir",
+  "cap": "Primera hoja del PDF. La segunda trae la forma de calificar.",
+  "h": 1697,
+  "og": 0,
+  "src": "/escala-rosenberg/img/hoja-escala-rosenberg.webp",
+  "tit": "Descarga la Escala de Rosenberg en PDF",
   "w": 1200
  },
  "/fr/echelle-estime-de-soi-rosenberg/": {
@@ -545,6 +563,33 @@
   "src": "/fr/img/exemple-rapport-phq-9-gad-7.webp",
   "w": 1200
  },
+ "/guias/como-hacer-tabla-1-clinica-sociodemografica-word/": {
+  "alt": "Ejemplo de tabla sociodemográfica (Tabla 1) por grupo con valor p",
+  "cap": "Tabla hecha con datos de ejemplo.",
+  "h": 934,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-tabla-1-clinica.webp",
+  "tit": "Ejemplo de Tabla 1",
+  "w": 1200
+ },
+ "/guias/iramuteq-error-r-mac-windows-alternativa-online/": {
+  "alt": "Dendrograma de clases de palabras hecho en línea, sin instalar IRaMuTeQ ni R",
+  "cap": "Resultado con un texto de ejemplo.",
+  "h": 821,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-iramuteq-web-reinert.webp",
+  "tit": "Así se ve sin instalar nada",
+  "w": 1200
+ },
+ "/guias/limpiar-google-forms-likert-a-spss-sav/": {
+  "alt": "Respuestas de Google Forms en escala Likert convertidas a números para SPSS",
+  "cap": "Resultado de la herramienta con datos de ejemplo.",
+  "h": 662,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-limpiar-encuesta-likert.webp",
+  "tit": "Así queda tu base",
+  "w": 1200
+ },
  "/herramientas/alfa-cronbach-omega/": {
   "alt": "Tabla APA 7 de ejemplo: Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12)",
   "cap": "Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -781,6 +826,105 @@
   "cap": "Coeficientes de validez de contenido V de Aiken e intervalos de confianza al 95 % (5 jueces expertos). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 705,
   "src": "/herramientas/img/ejemplo-tabla-apa7-v-de-aiken.webp",
+  "w": 1200
+ },
+ "/nom-035/guia-1-ats/": {
+  "alt": "Cuestionario de eventos traumáticos NOM-035 (Guía I) en PDF para imprimir",
+  "cap": "Hoja de la Guía I del cuadernillo PDF.",
+  "h": 1698,
+  "og": 0,
+  "src": "/nom-035/img/hoja-guia-1-ats.webp",
+  "tit": "Así es el cuestionario",
+  "w": 1200
+ },
+ "/nom-035/informe-resultados-numeral-7-7/": {
+  "alt": "Ejemplo de informe de resultados NOM-035 numeral 7.7",
+  "cap": "Muestra del informe.",
+  "h": 1500,
+  "og": 0,
+  "src": "/nom-035/img/muestra-informe-numeral-7-7-nom-035-bivec.webp",
+  "tit": "Así se ve el informe",
+  "w": 1200
+ },
+ "/nom-035/politica-buzon/": {
+  "alt": "Política de prevención de riesgos psicosociales NOM-035 en Word, lista para completar",
+  "cap": "Primera hoja de la plantilla en Word.",
+  "h": 827,
+  "og": 0,
+  "src": "/nom-035/img/hoja-politica-buzon.webp",
+  "tit": "Así es la plantilla",
+  "w": 1200
+ },
+ "/nom-035/recursos/": {
+  "alt": "Cuestionario NOM-035 en PDF: hoja de la Guía de Referencia II",
+  "cap": "Hoja del cuadernillo PDF con las guías I, II y III.",
+  "h": 1698,
+  "og": 0,
+  "src": "/nom-035/img/hoja-recursos.webp",
+  "tit": "Así es el cuadernillo",
+  "w": 1200
+ },
+ "/orientacion-vocacional/adultos/": {
+  "alt": "Salarios por familia de carreras en seis países hispanohablantes",
+  "cap": "Datos que acompañan tu resultado.",
+  "h": 900,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/salarios-oficiales-6-paises-bivec.webp",
+  "tit": "Salarios por país",
+  "w": 1600
+ },
+ "/orientacion-vocacional/alternativa-kuder-ippr/": {
+  "alt": "Alternativas de uso libre a los tests vocacionales Kuder, IPP-R y SDS",
+  "cap": "Comparación con los inventarios comerciales.",
+  "h": 565,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/tabla-alternativa-kuder-ippr.webp",
+  "tit": "Resumen en una imagen",
+  "w": 1200
+ },
+ "/orientacion-vocacional/holland-vs-chaside/": {
+  "alt": "Hexágono de Holland con los seis tipos de intereses vocacionales RIASEC",
+  "cap": "Modelo de Holland.",
+  "h": 900,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp",
+  "tit": "El modelo de Holland",
+  "w": 1600
+ },
+ "/orientacion-vocacional/modelo-informe-orientacion-vocacional-word/": {
+  "alt": "Modelo de informe de orientación vocacional en Word, primera hoja",
+  "cap": "Primera hoja del modelo en Word.",
+  "h": 1696,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/hoja-modelo-informe-orientacion-vocacional-word.webp",
+  "tit": "Así es el modelo",
+  "w": 1200
+ },
+ "/orientacion-vocacional/orientadores-colegios/": {
+  "alt": "Test vocacional para colegios: qué recibe el orientador según la modalidad",
+  "cap": "Resumen de las modalidades.",
+  "h": 660,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/tabla-orientadores-colegios.webp",
+  "tit": "Resumen en una imagen",
+  "w": 1200
+ },
+ "/orientacion-vocacional/test-chaside-pdf-excel/": {
+  "alt": "Equivalencia entre las letras del test CHASIDE y los códigos de Holland (RIASEC)",
+  "cap": "Equivalencia CHASIDE y Holland.",
+  "h": 908,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/tabla-test-chaside-pdf-excel.webp",
+  "tit": "Resumen en una imagen",
+  "w": 1200
+ },
+ "/orientacion-vocacional/test-de-holland-pdf-excel/": {
+  "alt": "Test de Holland (RIASEC) en PDF: cuadernillo de 30 actividades en español para imprimir",
+  "cap": "Primera hoja del cuadernillo PDF.",
+  "h": 1175,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/hoja-test-de-holland-pdf-excel.webp",
+  "tit": "Así es el cuadernillo",
   "w": 1200
  },
  "/pt/big-five/": {
@@ -1054,6 +1198,132 @@
   "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
   "h": 777,
   "src": "/pt/img/exemplo-relatorio-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-chile/": {
+  "alt": "Dimensiones del cuestionario CEAL-SM / SUSESO y medidas sugeridas",
+  "cap": "Tabla de la herramienta con datos de ejemplo.",
+  "h": 1148,
+  "og": 0,
+  "src": "/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp",
+  "tit": "Así se ve la tabla",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-colombia/": {
+  "alt": "Batería de riesgo psicosocial de Colombia: puntos de corte por nivel de riesgo",
+  "cap": "Puntos de corte por formulario.",
+  "h": 519,
+  "og": 0,
+  "src": "/riesgo-psicosocial-colombia/img/tabla-riesgo-psicosocial-colombia.webp",
+  "tit": "Puntos de corte",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-ecuador/recursos/": {
+  "alt": "Ejemplo en Word del programa de riesgo psicosocial de Ecuador para el SUT, empresa de 60 empleados",
+  "cap": "Primera hoja del ejemplo en Word.",
+  "h": 1101,
+  "og": 0,
+  "src": "/riesgo-psicosocial-ecuador/img/hoja-recursos.webp",
+  "tit": "Así es el documento",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/": {
+  "alt": "Reglamento SISAT de Ecuador: equipo de salud según número de trabajadores y nivel de riesgo",
+  "cap": "Resumen por categoría.",
+  "h": 909,
+  "og": 0,
+  "src": "/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp",
+  "tit": "Resumen en una imagen",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-espana/": {
+  "alt": "Factores de F-PSICO 4.1 con porcentaje de riesgo y prioridad",
+  "cap": "Tabla de la herramienta con datos de ejemplo.",
+  "h": 952,
+  "og": 0,
+  "src": "/riesgo-psicosocial-espana/img/tabla-riesgo-psicosocial-espana.webp",
+  "tit": "Así se ve la tabla",
+  "w": 1200
+ },
+ "/riesgo-psicosocial-peru/": {
+  "alt": "Matriz IPERC de riesgo psicosocial en Perú con ejemplo",
+  "cap": "Matriz de la herramienta con datos de ejemplo.",
+  "h": 677,
+  "og": 0,
+  "src": "/riesgo-psicosocial-peru/img/tabla-riesgo-psicosocial-peru.webp",
+  "tit": "Así se ve la matriz",
+  "w": 1200
+ },
+ "/studio/": {
+  "alt": "Gráfica científica que compara grupos, hecha en BIVEC Studio",
+  "cap": "Gráfica hecha con datos de ejemplo.",
+  "h": 925,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-bioplot-graficas-cientificas.webp",
+  "tit": "Un ejemplo",
+  "w": 1200
+ },
+ "/tesis/": {
+  "alt": "Tabla APA 7 de fiabilidad para tesis: alfa de Cronbach y omega de McDonald",
+  "cap": "Tabla que descargas en Word.",
+  "h": 675,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp",
+  "tit": "Un ejemplo de tabla para tu tesis",
+  "w": 1200
+ },
+ "/test-big-five-es/": {
+  "alt": "Informe PDF del test Big Five en español con el perfil de los cinco factores",
+  "cap": "Informe que descargas al terminar el test.",
+  "h": 823,
+  "og": 0,
+  "src": "/big-five/img/informe-pdf-test-big-five-bfes.webp",
+  "tit": "Así se ve tu informe",
+  "w": 1280
+ },
+ "/test-burnout-cbi/": {
+  "alt": "Resultado del test de burnout CBI en español con las tres áreas de desgaste",
+  "cap": "Parte de resultados del informe, con respuestas de ejemplo.",
+  "h": 932,
+  "og": 0,
+  "src": "/burnout-laboral/img/informe-test-burnout-cbi.webp",
+  "tit": "Así se ve tu informe",
+  "w": 1200
+ },
+ "/test-nom-035/": {
+  "alt": "Cuestionario NOM-035-STPS-2018: preguntas de la Guía de Referencia III",
+  "cap": "Las mismas preguntas, en el cuadernillo PDF.",
+  "h": 1698,
+  "og": 0,
+  "src": "/test-nom-035/img/hoja-test-nom-035.webp",
+  "tit": "El cuestionario en papel",
+  "w": 1200
+ },
+ "/test-orientacion-vocacional/": {
+  "alt": "Resultado del test vocacional de Holland (RIASEC) en español con los seis intereses",
+  "cap": "Parte de resultados del informe, con respuestas de ejemplo.",
+  "h": 1209,
+  "og": 0,
+  "src": "/orientacion-vocacional/img/informe-test-vocacional-holland.webp",
+  "tit": "Así se ve tu informe",
+  "w": 1200
+ },
+ "/test-phq-gad-es/": {
+  "alt": "Informe PDF de PHQ-9 y GAD-7 en español con los puntajes de depresión y ansiedad",
+  "cap": "Informe que descargas al terminar.",
+  "h": 823,
+  "og": 0,
+  "src": "/phq-gad/img/informe-pdf-phq9-gad7-bivec.webp",
+  "tit": "Así se ve tu informe",
+  "w": 1280
+ },
+ "/test-riesgo-psicosocial-ecuador/": {
+  "alt": "Cuestionario de riesgo psicosocial de Ecuador (58 preguntas) en PDF para imprimir",
+  "cap": "Las mismas preguntas, en el cuadernillo PDF.",
+  "h": 1698,
+  "og": 0,
+  "src": "/test-riesgo-psicosocial-ecuador/img/hoja-test-riesgo-psicosocial-ecuador.webp",
+  "tit": "El cuestionario en papel",
   "w": 1200
  }
 }
