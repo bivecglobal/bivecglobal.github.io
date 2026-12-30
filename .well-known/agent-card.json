@@ -1,7 +1,7 @@
 {
   "protocolVersion": "1.0",
   "name": "BIVEC Open Lab Psychometrics Agent",
-  "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 6 countries (MX, EC, CO, PE, CL, ES), zero-text support-network health metrics (FLACSO Ecuador calibration), and APA 7 statistical calculation agent.",
+  "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 6 countries (MX, EC, CO, PE, CL, ES), and APA 7 statistical calculation agent.",
   "url": "https://api.somosbivec.com/mcp",
   "documentationUrl": "https://somosbivec.com/developers/",
   "provider": {
@@ -41,8 +41,8 @@
     {
       "id": "eval-bivec-psy-and-network-health",
       "name": "BIVEC-PSY v1.0 AI Safety & Zero-Text Support Network Health",
-      "description": "480-scenario synthetic AI clinical safety taxonomy (BIVEC-01 to BIVEC-08) and zero-text peer-support network fragility analyzer calibrated on FLACSO Ecuador's 216,206-message empirical study (104 weeks).",
-      "tags": ["bivec-psy", "ai-safety", "flacso", "network-analysis", "zero-pii"]
+      "description": "480-scenario synthetic AI clinical safety taxonomy (BIVEC-01 to BIVEC-08) and zero-text peer-support network fragility analyzer.",
+      "tags": ["bivec-psy", "ai-safety", "network-analysis", "zero-pii"]
     },
     {
       "id": "calc-psychometric-stats-apa7",

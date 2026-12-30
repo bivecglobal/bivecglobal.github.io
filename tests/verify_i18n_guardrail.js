@@ -228,6 +228,8 @@ check("R3", "Grafo hreflang recíproco, x-default, pt+pt-BR y sitemap.xml sin hu
     for (const token of ["FLACSO", "UNEMI", "0009-0001-3526-946X", "mNEt-mgAAAAJ", "alexandericastro.github.io"]) {
       if (!html.includes(token)) errs.push(`${ap}: falta ${token}`);
     }
+    // Decisión del creador (30-dic-2026): FLACSO solo como estudios en curso; ni calibración, ni respaldo, ni enlace al estudio de Discord.
+    if (/flacso-discord|216[.,\s\u00A0\u202F]?206|calibra[^.<]{0,80}FLACSO|02rz0r794/i.test(html)) errs.push(`${ap}: FLACSO solo puede aparecer como estudios en curso`);
     if (ap === "nosotros/index.html" && html.includes('data-bvc="ref"')) {
       errs.push("nosotros/index.html: contiene data-bvc=\"ref\" duplicado que trunca #person");
     }

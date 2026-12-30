@@ -16,7 +16,7 @@
 | **Conectar IA sin alucinaciones** | [**API / MCP Oficial (`api.somosbivec.com`)**](https://github.com/bivecglobal/bivec-psychometrics) · [**`llms.txt`**](./llms.txt) | Motor determinista en Python, Servidor MCP (14 herramientas, 6 recursos, 3 prompts) y datasets Croissant 1.0 en Hugging Face. |
 | **Verificar integridad de resultados** | [**Registro Criptográfico `/v/` (`ES256` + `OpenTimestamps`)**](https://somosbivec.com/v/) | Verificación offline de integridad de archivos y constancias de recolección sin revelar identidad. |
 
-**Dirección científica:** Jaime Alexander Imbaquingo Castro (FLACSO Ecuador, en curso · Mgtr. UNEMI · UTN · ORCID `0009-0001-3526-946X`) · **BIVEC Open Lab** (Ecuador, 2026)
+**Dirección científica:** Jaime Alexander Imbaquingo Castro (Especialización en FLACSO Ecuador, en curso · Mgtr. UNEMI · UTN · ORCID `0009-0001-3526-946X`) · **BIVEC Open Lab** (Ecuador, 2026)
 
 ---
 
