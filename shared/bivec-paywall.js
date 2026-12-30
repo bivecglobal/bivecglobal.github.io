@@ -1220,6 +1220,7 @@
         },
         body: JSON.stringify({
           plan: _ctx.activePlan,
+          lang: getPwLang(),
           study_code: _ctx.studyCode || "",
           workspace_id: _ctx.workspaceId || "",
           trigger: _ctx.trigger || "unknown",

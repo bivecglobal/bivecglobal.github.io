@@ -3139,7 +3139,7 @@ function openPdfDocInModal(doc, fname, titleTxt) {
     const showEvalBar = Boolean(viewingFromPanel || (PANEL_CODE && !STUDY_CODE) || (!STUDY_CODE && _hasSessNow));
     if (showEvalBar && !isPanelPro()) {
       proBar.style.display = "flex";
-      proBar.innerHTML = `<span><strong>Personaliza tus PDFs:</strong> pon tu logo y quita la marca BIVEC en este informe.</span><button type="button" class="btn btn-soft btn-sm" onclick="openStudyPaywall('report_logo');">Poner tu logo ($29 / Pro) ›</button>`;
+      proBar.innerHTML = `<span><strong>Personaliza tus PDFs:</strong> pon tu logo y quita la marca BIVEC en este informe.</span><button type="button" class="btn btn-soft btn-sm" onclick="openStudyPaywall('report_edit');">Poner tu logo (desde $3) ›</button>`;
     } else {
       proBar.style.display = "none";
       proBar.innerHTML = "";

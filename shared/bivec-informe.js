@@ -61,7 +61,7 @@
       autoBtn: "Completar rascunho inteligente", irSig: "Ir ao próximo",
       prep: "Preparando…", wordOk: "Relatório Word baixado.", pdfOk: "PDF baixado.", errGen: "Não foi possível gerar o arquivo.",
       errGraf: "Não foi possível preparar o gráfico.", errPdfLib: "Não foi possível carregar o gerador de PDF. Verifique sua conexão.",
-      logoPuesto: "Logo aplicado ao relatório.", logoOkMsg: "Logo recortado e aplicado ao vivo.", logoBig: "O logo pesa mais de 4 MB. Use um arquivo menor.",
+      logoPuesto: "Logo aplicado ao relatório.", logoOkMsg: "Logo recortado e aplicado ao vivo.", logoGuardCta: "Logo aplicado e salvo na sua conta.", logoGuardNav: "Logo aplicado e salvo neste navegador.", logoGuardErr: "Logo aplicado, mas não foi salvo na sua lista: ", logoBig: "O logo pesa mais de 4 MB. Use um arquivo menor.",
       logoErr: "Não foi possível ler essa imagem. Tente PNG ou JPG.",
       draftOk: function (n) { return "Rascunho preenchido (" + n + " campos). Revise antes de assinar."; },
       draftFull: "Todos os textos já estão preenchidos.",
@@ -106,7 +106,7 @@
       autoBtn: "Completar borrador inteligente", irSig: "Ir al siguiente",
       prep: "Preparando…", wordOk: "Informe Word descargado.", pdfOk: "PDF descargado.", errGen: "No se pudo generar el archivo.",
       errGraf: "No se pudo preparar el gráfico.", errPdfLib: "No se pudo cargar el generador de PDF. Revisa tu conexión.",
-      logoPuesto: "Logo puesto en tu informe.", logoOkMsg: "Logo recortado y aplicado en vivo.", logoBig: "El logo pesa más de 4 MB. Usa uno más liviano.",
+      logoPuesto: "Logo puesto en tu informe.", logoOkMsg: "Logo recortado y aplicado en vivo.", logoGuardCta: "Logo puesto y guardado en tu cuenta.", logoGuardNav: "Logo puesto y guardado en este navegador.", logoGuardErr: "Logo puesto, pero no se guardó en tu lista: ", logoBig: "El logo pesa más de 4 MB. Usa uno más liviano.",
       logoErr: "No se pudo leer esa imagen. Prueba con PNG o JPG.",
       draftOk: function (n) { return "Borrador completado (" + n + " campos). Revísalo antes de firmar."; },
       draftFull: "Todos los textos ya están completos.",
@@ -616,7 +616,7 @@
         + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + '><span>' + esc(ui.soyPro) + '</span></label><label class="c">' + esc(ui.prof) + '<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="' + esc(ui.profPh) + '"></label><label class="c">' + esc(ui.pais) + '<select data-e="pais">' + Object.keys(paisesDe(pt)).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + paisesDe(pt)[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais, pt)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">' + esc(ui.centro) + '<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>';
       return datos + '<h3>' + esc(ui.tuLogo) + '</h3><p>' + esc(P ? ui.logoSubPro : ui.logoSubFree) + '</p><div class="bvi-logo' + (E.logo ? " tres" : "") + '">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Logo">' : "") + '<label class="bvi-b sm">' + esc(E.logo ? ui.cambiar : ui.subirLogo) + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label>' + (E.logo ? '<button type="button" class="sm" data-a="recortar">' + esc(ui.recortar) + '</button><button type="button" class="sm" data-a="sinlogo">' + esc(ui.quitar) + '</button>' : "") + "</div>"
         + cropHtml()
-        + (crop || pt || XI ? "" : '<details class="bvi-ml"' + (E.logo ? "" : " open") + '><summary>' + esc(ui.misLogos) + '</summary><div id="bviLogos"></div></details>')
+        + (crop ? "" : '<details class="bvi-ml"' + (E.logo ? "" : " open") + '><summary>' + esc(ui.misLogos) + '</summary><div id="bviLogos"></div></details>')
         + (P ? "" : (modo === "free"
             ? '<div class="bvi-pro"><b>' + esc(ui.vGratisTit) + '</b>' + esc(ui.vGratisBody) + '<button type="button" class="teal sm" data-modo="pro">' + esc(ui.probarPro) + '</button></div>'
             : '<div class="bvi-pro"><b>' + esc(ui.vProTit) + '</b>' + esc(ui.vProBody) + '<button type="button" class="teal sm" data-a="pagar">' + (directo ? precioTxt() : esc(ui.desbloquear)) + '</button></div>'))
@@ -693,7 +693,7 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v420"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v421"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
@@ -742,9 +742,8 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          if (pt || XI) { ponLogo(outUrl); aviso(ui.logoOkMsg); return; }
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v420"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
-          ponLogo(outUrl); aviso(fallo ? "Logo puesto, pero no se guardó en tu lista: " + fallo : enC ? "Logo puesto y guardado en tu cuenta." : "Logo puesto y guardado en este navegador.", !!fallo);
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v421"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;
       }
