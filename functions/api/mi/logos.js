@@ -15,7 +15,7 @@ const badOrigin = req => {
   if (!o) return true;
   try {
     const u = new URL(o);
-    return !(u.origin === "https://somosbivec.com" || u.hostname === "localhost" || u.hostname === "127.0.0.1");
+    return !(u.origin === "https://somosbivec.com" || u.origin === "https://www.somosbivec.com" || /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(u.origin) || u.hostname === "localhost" || u.hostname === "127.0.0.1");
   } catch { return true; }
 };
 

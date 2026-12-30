@@ -1976,10 +1976,18 @@
         if (!bestKm || km.silhouette > bestKm.silhouette) bestKm = km;
       }
 
-      // Level 2 Deep Autoencoder for Anomaly Detection
+      // Level 2 Deep Autoencoder for Anomaly Detection (internal 80/20 early-stopping split)
       const bottleneck = Math.max(2, Math.min(8, Math.floor(prep.dim / 2)));
       const encH = Math.max(bottleneck + 2, Math.min(32, prep.dim * 2));
-      const ae = yield* trainDeepNeuralNetwork(X, null, X, null, "autoencoder", 0, {
+      let XaeTr = X, XaeVal = null;
+      if (X.length >= 25) {
+        const aeIdx = Array.from({ length: X.length }, (_, i) => i);
+        shuffleInPlace(aeIdx, mulberry32(seed + 98));
+        const nVal = Math.max(5, Math.floor(X.length * 0.2));
+        XaeVal = aeIdx.slice(0, nVal).map(i => X[i]);
+        XaeTr = aeIdx.slice(nVal).map(i => X[i]);
+      }
+      const ae = yield* trainDeepNeuralNetwork(XaeTr, null, XaeVal, null, "autoencoder", 0, {
         hiddenLayers: [encH, bottleneck, encH],
         activation: opts.nnActivation || "tanh",
         dropout: 0.05,
@@ -2115,6 +2123,19 @@
       const Xva = transformMatrix(vaRows, foldPrep);
 
       const foldRng = mulberry32(seed + f * 101);
+      // Internal early-stopping holdout strictly inside Xtr (keeps outer fold Xva, yVa 100% leakage-free)
+      let XnnTr = Xtr, yNnTr = yTr, XnnEs = null, yNnEs = null;
+      if (Xtr.length >= 25) {
+        const innerFolds = makeFolds(yTr, task, 5, mulberry32(seed + f * 101 + 7));
+        const esSet = new Set(innerFolds[0]);
+        if (esSet.size >= 4 && Xtr.length - esSet.size >= 15) {
+          XnnTr = []; yNnTr = []; XnnEs = []; yNnEs = [];
+          for (let ii = 0; ii < Xtr.length; ii++) {
+            if (esSet.has(ii)) { XnnEs.push(Xtr[ii]); yNnEs.push(yTr[ii]); }
+            else { XnnTr.push(Xtr[ii]); yNnTr.push(yTr[ii]); }
+          }
+        }
+      }
       const trainedFold = {
         baseline: trainBaseline(Xtr, yTr, task, nClasses),
         linear: trainLinearModel(Xtr, yTr, task, nClasses, { lambda: 1.0 }),
@@ -2122,7 +2143,7 @@
         rf: yield* trainRandomForest(Xtr, yTr, task, nClasses, { nTrees: 24, maxDepth: 6 }, foldRng),
         gbdt: yield* trainGradientBoosting(Xtr, yTr, task, nClasses, { nEstimators: 28, lr: 0.12, maxDepth: 3 }, foldRng),
         knn: trainKNN(Xtr, yTr, task, nClasses),
-        deep_mlp: yield* trainDeepNeuralNetwork(Xtr, yTr, Xva, yVa, task, nClasses, { ...nnCfg, epochs: Math.min(nnCfg.epochs, 65) }, foldRng)
+        deep_mlp: yield* trainDeepNeuralNetwork(XnnTr, yNnTr, XnnEs, yNnEs, task, nClasses, { ...nnCfg, epochs: Math.min(nnCfg.epochs, 65) }, foldRng)
       };
 
       yield;
@@ -2470,7 +2491,7 @@ collect_metrics(res_rf)
     if (L === "de") {
       return `Gemäß TRIPOD-AI wurden sechs lokal ausgeführte Vorhersagemodelle (BIVEC Studio v27.0, MIT-Lizenz, Seed = ${res.seed}) zur Vorhersage von „${res.targetCol}“ bei n = ${res.nUsed} Fällen mittels datenleckfreier ${res.kFolds}-facher Kreuzvalidierung verglichen. Das beste Modell war ${w.label} mit ${mName} = ${mVal} (SD = ${w.foldSd.toFixed(3)}) gegenüber ${bVal} als Baseline. Das benutzerdefinierte tiefe neuronale Netz [${nn.dims.join("-")}] (${nn.activation}, Dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} Parameter, Adam) erreichte ${mName} = ${nnVal}. Wichtigste Prädiktoren laut Permutations-Wichtigkeit: ${top3}.`;
     }
-    return `Siguiendo las directrices TRIPOD-AI, se evaluaron seis modelos predictivos 100 % locales (BIVEC Studio v27.0, licencia MIT, semilla = ${res.seed}) para predecir «${res.targetCol}» en n = ${res.nUsed} observaciones mediante validación cruzada estratificada de ${res.kFolds} pliegues sin fuga de datos (imputación y estandarización ajustadas exclusivamente dentro de cada pliegue de entrenamiento). El modelo ganador fue ${w.label}, alcanzando ${mName} = ${mVal} (DE = ${w.foldSd.toFixed(3)}) frente a ${bVal} de la línea base. La red neuronal profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} parámetros entrenables, optimizador Adam) logró ${mName} = ${nnVal}. Los predictores más determinantes por importancia de permutación fueron: ${top3}.`;
+    return `Siguiendo las directrices TRIPOD-AI, se evaluaron seis modelos predictivos 100 % locales (BIVEC Studio v27.0, licencia MIT, semilla = ${res.seed}) para predecir «${res.targetCol}» en n = ${res.nUsed} observaciones mediante validación cruzada ${res.task === "regression" ? "" : "estratificada "}de ${res.kFolds} pliegues sin fuga de datos (imputación, estandarización y parada temprana ajustadas exclusivamente dentro de cada pliegue de entrenamiento). El modelo ganador fue ${w.label}, alcanzando ${mName} = ${mVal} (DE = ${w.foldSd.toFixed(3)}) frente a ${bVal} de la línea base. La red neuronal profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} parámetros entrenables, optimizador Adam) logró ${mName} = ${nnVal}. Los predictores más determinantes por importancia de permutación fueron: ${top3}.`;
   }
 
   function serializeModelJson(res) {

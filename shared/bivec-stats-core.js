@@ -1794,7 +1794,7 @@
     var targetPower = Number(opts.power || 0.80);
     var tails = Number(opts.tails || 2);
     var groupsOrDf = Number(opts.groupsOrDf || (test === "anova" ? 3 : 1));
-    var ratio = Number(opts.ratio || 1);
+    var ratio = (opts.ratio === undefined || opts.ratio === null || opts.ratio === "") ? 1 : Number(opts.ratio);
 
     if (!Number.isFinite(effect) || effect <= 0) return { error: "El tamaño del efecto debe ser estrictamente mayor a 0." };
     if (test === "t_ind" && (!Number.isFinite(ratio) || ratio <= 0)) return { error: "La razón n2/n1 debe ser un número positivo mayor a 0." };

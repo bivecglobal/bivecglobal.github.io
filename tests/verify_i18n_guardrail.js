@@ -353,6 +353,10 @@ check("R7", "Cero marcadores de texto español fugados en páginas i18n y shared
     }
     const ac = read(`shared/i18n/${l}/bivec-accion.js`);
     if (ac.includes("Subir Excel o CSV")) errs.push(`shared/i18n/${l}/bivec-accion.js: botón móvil en español`);
+    const sc = read(`shared/i18n/${l}/bivec-stats-core.js`);
+    if (sc.includes("Los conteos de jueces deben ser") || sc.includes("La razón n2/n1 debe ser")) {
+      errs.push(`shared/i18n/${l}/bivec-stats-core.js: mensaje de error de validación fugado en español`);
+    }
   }
   const ch = read("shared/bivec-chrome.js");
   if (!ch.includes("Data pasted from your clipboard") || !ch.includes("Dados colados") || !ch.includes("coll\\u00e9es")) {

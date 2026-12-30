@@ -287,7 +287,7 @@
       if (c.trigger === "nom035_b2b") {
         return {
           badge: "Suite NOM-035 México · Pago único",
-          title: "Carpeta Oficial NOM-035-STPS-2018 (Numeral 7.7)",
+          title: "Carpeta Técnica de Apoyo NOM-035-STPS-2018 (Numeral 7.7)",
           price: "$29 USD (~$580 MXN aprox.)",
           term: "pago único · sin suscripción · hasta 500 trabajadores",
           cta: "Desbloquear Carpeta NOM-035 ($29 USD)",
@@ -295,7 +295,7 @@
             "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
             "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
             "Constancia verificable de aplicación anónima con QR (/v/) y logotipo propio sin marca BIVEC",
-            "Comprobante fiscal internacional con espacio para tu RFC y Razón Social (verifica tratamiento contable con tu asesor fiscal)"
+            "Recibo internacional (USD) emitido por la pasarela con espacio para tu RFC y Razón Social (verifica tratamiento contable con tu asesor fiscal)"
           ],
           switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -304,7 +304,7 @@
       if (c.trigger === "mdt58_b2b") {
         return {
           badge: "Suite Ecuador SUT 2026 · Pago único",
-          title: "Carpeta Oficial SUT 2026 (MDT-58 + Plan Anual)",
+          title: "Carpeta Técnica de Apoyo SUT 2026 (MDT-58 + Plan Anual)",
           price: "$29 USD",
           term: "pago único · USD directo · sin suscripción · hasta 500 trabajadores",
           cta: "Desbloquear Carpeta SUT 2026 ($29 USD)",
@@ -321,7 +321,7 @@
       if (c.trigger === "peru_sunafil_b2b") {
         return {
           badge: "Suite Perú SUNAFIL · Pago único",
-          title: "Carpeta Oficial Inspección SUNAFIL (Ley 29783)",
+          title: "Carpeta Técnica de Apoyo SUNAFIL (Ley 29783)",
           price: "$29 USD",
           term: "pago único · sin suscripción · 100 % local (0 PII)",
           cta: "Desbloquear Carpeta SUNAFIL ($29 USD)",
@@ -338,7 +338,7 @@
       if (c.trigger === "colombia_pve_b2b") {
         return {
           badge: "Suite Colombia Res. 2764 · Pago único",
-          title: "Carpeta Oficial PVE Psicosocial (Res. 2764 / 2646)",
+          title: "Carpeta Técnica PVE Psicosocial (Res. 2764 / 2646)",
           price: "$29 USD",
           term: "pago único · sin suscripción · apoyo a Psicólogo Esp. SST",
           cta: "Desbloquear Carpeta PVE Colombia ($29 USD)",
@@ -498,7 +498,7 @@
           cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
             "Amplía 1 grupo hasta 500 personas en los 6 instrumentos con cuenta (4 universales + NOM-035 MX y MDT-58 EC)",
-            "Descarga todos los informes en 1 .zip + Carpeta Oficial Word/Excel (NOM-035 MX, MDT-58 EC, SUNAFIL PE, Res. 2764 CO, CEAL-SM CL o F-PSICO ES)",
+            "Descarga todos los informes en 1 .zip + Carpeta Técnica de apoyo Word/Excel (NOM-035 MX, MDT-58 EC, SUNAFIL PE, Res. 2764 CO, CEAL-SM CL o F-PSICO ES)",
             "Tu propio logo en los informes de ese grupo (sin marca BIVEC)",
             "Une 2 tests seguidos en 1 solo enlace (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)"
           ],
@@ -594,9 +594,9 @@
           cta: "Activar BIVEC Pro ($149 USD/año)",
           bullets: [
             "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 8 módulos de Studio",
-            "Grupos ilimitados (hasta 2.000 personas) y carpetas oficiales en 6 países para evaluaciones psicológicas",
+            "Grupos ilimitados (hasta 2.000 personas) y carpetas técnicas de apoyo en 6 países para evaluaciones psicosociales",
             "Tu propio logo en todos tus informes + espacios separados por investigación, colegio o cliente",
-            "Cancelas cuando quieras · recibo internacional (Invoice USD) y garantía de reembolso de 14 días"
+            "Cancelas cuando quieras · recibo internacional (USD) emitido por la pasarela y garantía de reembolso de 14 días"
           ],
           switchLabel: "¿Solo 1 tesis o artículo puntual? Ver Pago Único ($29 USD)",
           switchTo: "study_pass"
@@ -607,8 +607,8 @@
 
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas) + Carpetas Oficiales .zip en 6 países (MX NOM-035, EC MDT-58, CO Res. 2764, PE SUNAFIL, CL CEAL-SM y ES F-PSICO 4.1)",
-      "Informes de Evolución por paciente (T1 → Tn con cambio fiable RCI) ilimitados y sin marca",
+      "Grupos ilimitados (hasta 2.000 personas) + Carpetas Técnicas de apoyo .zip en 6 países (MX NOM-035, EC MDT-58, CO Res. 2764, PE SUNAFIL, CL CEAL-SM y ES F-PSICO 4.1)",
+      "Informes de Evolución longitudinal por participante (T1 → Tn con índice RCI) ilimitados y sin marca",
       "Tu propio logo en todos tus PDFs y Word (1 a 1 y grupales, sin marca BIVEC)",
       "2 tests seguidos en grupos ilimitados + espacios separados por centro, colegio o cliente"
     ];
@@ -617,7 +617,7 @@
     } else if (c.trigger === "evolution_pdf") {
       title = "PDFs de Evolución (T1 → Tn) ilimitados";
       bullets = [
-        "Descarga PDFs de Evolución clínica (gráfica T1 → Tn y cambio clínicamente fiable) sin límite",
+        "Descarga PDFs de Evolución longitudinal (gráfica T1 → Tn e índice de cambio fiable RCI) sin límite",
         "Tu propio logo en todos tus informes individuales y grupales (sin marca BIVEC)",
         "Grupos ilimitados (hasta 2.000 personas) + 2 tests en grupos + .zip completo",
         "Espacios separados por consultorio, colegio o cliente (Carpetas gratis siempre)"
@@ -724,8 +724,8 @@
       proTab: "BIVEC Pro", proSub: "$149 USD / ano", choosePlan: "Escolher plano",
       lblGroup: "Grupo:", lblKit: "Pacote:", lblApply: "Aplicado a:", lblSpace: "Espaço:",
       proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF →",
-      trustPass: "Pagamento único em USD · Sem assinatura · Recibo fiscal internacional e garantia de reembolso de 14 dias",
-      trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo fiscal internacional e garantia de 14 dias",
+      trustPass: "Pagamento único em USD · Sem assinatura · Recibo internacional (USD) e garantia de reembolso de 14 dias",
+      trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo internacional (USD) e garantia de 14 dias",
       reqBadge: "Ativação direta", reqTitle: "Ativar:",
       reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão ou PayPal) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
       reqEmailLbl: "Seu e-mail", reqEmailPh: "nome@instituicao.edu.br",
@@ -767,8 +767,8 @@
       proTab: "BIVEC Pro", proSub: "$149 USD / year", choosePlan: "Choose plan",
       lblGroup: "Group:", lblKit: "Bundle:", lblApply: "Applies to:", lblSpace: "Workspace:",
       proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF →",
-      trustPass: "One-time USD payment · No subscription · Official invoice/receipt & 14-day refund guarantee",
-      trustPro: "Annual USD plan · Cancel anytime · Official international invoice & 14-day refund guarantee",
+      trustPass: "One-time USD payment · No subscription · International receipt (USD) via checkout & 14-day refund guarantee",
+      trustPro: "Annual USD plan · Cancel anytime · International receipt (USD) via checkout & 14-day refund guarantee",
       reqBadge: "Direct activation", reqTitle: "Activate:",
       reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and activate your access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
       reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
@@ -810,8 +810,8 @@
       proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
       lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
       proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
-      trustPass: "Paiement unique en USD · Sans abonnement · Reçu international et remboursement garanti 14 jours",
-      trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Facture internationale et garantie 14 jours",
+      trustPass: "Paiement unique en USD · Sans abonnement · Reçu international (USD) et remboursement garanti 14 jours",
+      trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Reçu international (USD) et garantie 14 jours",
       reqBadge: "Activation directe", reqTitle: "Activer :",
       reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
       reqEmailLbl: "Votre adresse e-mail", reqEmailPh: "nom@universite.fr",
@@ -853,8 +853,8 @@
       proTab: "BIVEC Pro", proSub: "149 $ USD / Jahr", choosePlan: "Tarif wählen",
       lblGroup: "Gruppe:", lblKit: "Paket:", lblApply: "Gilt für:", lblSpace: "Bereich:",
       proformaLink: "Benötigen Sie ein Angebot für Lehrstuhl oder Verwaltung? Proforma-PDF laden →",
-      trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Rechnung (USt-fähig) & 14 Tage Geld-zurück-Garantie",
-      trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Rechnung & 14 Tage Garantie",
+      trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Quittung (USD) & 14 Tage Geld-zurück-Garantie",
+      trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Quittung (USD) & 14 Tage Garantie",
       reqBadge: "Direktaktivierung", reqTitle: "Freischalten:",
       reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte oder PayPal) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
       reqEmailLbl: "Ihre E-Mail-Adresse", reqEmailPh: "name@uni.de",
@@ -916,11 +916,11 @@
     if (_ctx.view === "pro_active") {
       const pa = {
         pt: { badge: "Pro ativo", title: "Seu espaço tem o BIVEC Pro ativo", defSpace: "Meu espaço", b1: "Relatórios Word e PDF ilimitados com sua marca e CRP", b2: "Seu logotipo salvo em todos os seus relatórios (sem marca BIVEC)", b3: "Pacotes editoriais 600 DPI e espaços separados por projeto", foot: "Precisa de recibo ou ajuda? Escreva para lab@somosbivec.com" },
-        en: { badge: "Pro active", title: "Your workspace has BIVEC Pro active", defSpace: "My workspace", b1: "Unlimited 600 DPI Publication Kits across all Studio modules", b2: "Custom lab or clinic branding on reports (no BIVEC watermark)", b3: "Separate workspaces per project, study, or client", foot: "Need an invoice or help? Email lab@somosbivec.com" },
-        fr: { badge: "Pro actif", title: "Votre espace dispose de BIVEC Pro actif", defSpace: "Mon espace", b1: "Packs Publication 600 DPI illimités sur tous les modules Studio", b2: "Votre logo sur tous vos rapports (sans marque BIVEC)", b3: "Espaces dédiés par projet, laboratoire ou clinique", foot: "Besoin d'une facture ou d'aide ? lab@somosbivec.com" },
-        de: { badge: "Pro aktiv", title: "Ihr Arbeitsbereich hat BIVEC Pro aktiv", defSpace: "Mein Bereich", b1: "Unbegrenzte 600-DPI-Publikationspakete in allen Studio-Modulen", b2: "Eigenes Logo auf allen Berichten (ohne BIVEC-Wasserzeichen)", b3: "Getrennte Arbeitsbereiche pro Projekt oder Klinik", foot: "Rechnung oder Hilfe? lab@somosbivec.com" },
-        es: { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com" }
-      }[_pwLang] || { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com" };
+        en: { badge: "Pro active", title: "Your workspace has BIVEC Pro active", defSpace: "My workspace", b1: "Unlimited 600 DPI Publication Kits across all Studio modules", b2: "Custom lab or clinic branding on reports (no BIVEC watermark)", b3: "Separate workspaces per project, study, or client", foot: "Need your receipt or help? Email lab@somosbivec.com" },
+        fr: { badge: "Pro actif", title: "Votre espace dispose de BIVEC Pro actif", defSpace: "Mon espace", b1: "Packs Publication 600 DPI illimités sur tous les modules Studio", b2: "Votre logo sur tous vos rapports (sans marque BIVEC)", b3: "Espaces dédiés par projet, laboratoire ou clinique", foot: "Besoin de votre reçu ou d'aide ? lab@somosbivec.com" },
+        de: { badge: "Pro aktiv", title: "Ihr Arbeitsbereich hat BIVEC Pro aktiv", defSpace: "Mein Bereich", b1: "Unbegrenzte 600-DPI-Publikationspakete in allen Studio-Modulen", b2: "Eigenes Logo auf allen Berichten (ohne BIVEC-Wasserzeichen)", b3: "Getrennte Arbeitsbereiche pro Projekt oder Klinik", foot: "Quittung oder Hilfe? lab@somosbivec.com" },
+        es: { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas tu recibo o ayuda? Escríbenos a lab@somosbivec.com" }
+      }[_pwLang] || { badge: "Pro activo", title: "Tu espacio tiene BIVEC Pro activo", defSpace: "Mi espacio", b1: "Hasta 2.000 personas por grupo en estudios ilimitados", b2: "Tu logo guardado en todos tus PDFs (sin marca BIVEC)", b3: "2 tests seguidos, descargas .zip completas y espacios separados", foot: "¿Necesitas tu recibo o ayuda? Escríbenos a lab@somosbivec.com" };
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} ${esc(pa.badge)}</span>

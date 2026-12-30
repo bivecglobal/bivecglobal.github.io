@@ -449,7 +449,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       }
       const st = [db.prepare(
         `INSERT INTO mirada_sessions (sid, country, role, stage, is_test, src, age, sex, role_other, exp_v, lang, disp, consent_v) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), role_other = CASE WHEN role = 'sin_dato' THEN excluded.role_other ELSE role_other END, role = CASE WHEN role = 'sin_dato' THEN excluded.role ELSE role END, age = COALESCE(age, excluded.age), sex = COALESCE(sex, excluded.sex), updated_at = datetime('now')`
+         ON CONFLICT(sid) DO UPDATE SET stage = MAX(stage, excluded.stage), role_other = CASE WHEN role = 'sin_dato' THEN excluded.role_other ELSE role_other END, role = CASE WHEN role = 'sin_dato' THEN excluded.role ELSE role END, age = COALESCE(age, excluded.age), sex = COALESCE(sex, excluded.sex), consent_v = COALESCE(consent_v, excluded.consent_v), updated_at = datetime('now')`
       ).bind(b.sid, country, role, stage, b.test ? 1 : 0, clean(b.src, 24).replace(/[^\w-]/g, "") || null, age, sex, other, EXPS[Number(b.exp)] ? Number(b.exp) : null, I ? lg : "es", DISP.has(b.disp) ? b.disp : null, b.cv === CONSENT_V ? CONSENT_V : null)];
       for (const r of rows) {
         const sql = r[0] === "claridad" || r[0] === "linea"
