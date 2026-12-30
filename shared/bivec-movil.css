@@ -360,3 +360,11 @@ html.bvm-js main .mini-bar-row{grid-template-columns:minmax(0,1.25fr) minmax(48p
 }
 @media (prefers-reduced-motion:reduce){.bvm-tabs,header.bvc-hdr,.mob-sticky,#bvcMobCompass{transition:none!important}}
 @media print{.bvm-tabs,.bvt-mas,.bvt-elige{display:none!important}table.bvt tr.bvt-x{display:table-row!important}}
+
+/* Botones en fila: dos cortos comparten línea; uno largo baja a la suya. Así ninguno queda en tres renglones. */
+@media(max-width:640px){
+html main :not(.start-wrap):not(.inst-card)>.btn-row:not([style*="none"]):not([hidden]){display:flex!important;flex-flow:row wrap!important}
+html main :not(.start-wrap):not(.inst-card)>.btn-row>.btn:not(.bva-sube):not(.btn-ancho):not(.btn-icon):not([style*="none"]):not([hidden]){flex:1 1 max-content!important;width:auto!important;max-width:100%!important;min-width:0}
+}
+input::placeholder{text-overflow:ellipsis}
+input:placeholder-shown{text-overflow:ellipsis}

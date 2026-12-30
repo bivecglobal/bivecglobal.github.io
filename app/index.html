@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261230v439" defer></script>
-<script src="/shared/bivec-logos.js?v=20261230v439" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261230v440" defer></script>
+<script src="/shared/bivec-logos.js?v=20261230v440" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261229v366" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -748,7 +748,7 @@
       </div>
       <div class="field" style="margin-bottom:0.85rem;">
         <label for="evJurisdiction">País (consentimiento legal y líneas de apoyo)</label>
-        <select id="evJurisdiction" onchange="onEvJurisdictionChange(this)" style="width:100%;height:39px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.83rem;color:var(--ink);"></select>
+        <select id="evJurisdiction" onchange="onEvJurisdictionChange(this)" style="width:100%;height:39px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;padding-right:2rem;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:#fff url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23475569%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E') no-repeat right .7rem center;font:inherit;font-size:0.83rem;color:var(--ink);"></select>
         <div id="evJurisdictionHint" style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;line-height:1.35;">Detectado automáticamente; puedes cambiarlo en 1 clic.</div>
       </div>
       <div id="evGrpOpts" style="display:none;">
@@ -1990,7 +1990,7 @@ async function loadMe(opts = {}) {
     const ma = document.getElementById("mainArea");
     if (ma && !state) {
       ma.innerHTML = `<div class="empty-card"><h3>Problema temporal de conexión</h3><p>${esc(e.message || "No se pudo conectar con el servidor.")} Tu sesión sigue activa.</p><button class="btn btn-sm" onclick="loadMe()">Reintentar</button></div>`;
-    }
+    } else if (ma) showToast("Sin conexión con tu cuenta. Ves lo último guardado en este aparato.", true);
   }
 }
 
@@ -2208,7 +2208,7 @@ function renderMain() {
         localStorage.setItem("bivec:ignore_telemetry", cur ? "0" : "1");
         const btn = document.getElementById("btnSelfTrackToggle");
         if (btn) btn.textContent = cur ? "Mis visitas: Contándose (excluir)" : "Mis visitas: Excluidas ✓";
-        toast(cur ? "Tus visitas en este navegador volverán a contarse." : "Tus visitas en este navegador quedan excluidas de métricas.");
+        showToast(cur ? "Tus visitas en este navegador volverán a contarse." : "Tus visitas en este navegador quedan excluidas de métricas.");
       } catch {}
     };
     el.innerHTML = `

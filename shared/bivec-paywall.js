@@ -1147,7 +1147,7 @@
       <div class="bpw-tabs${_ctx.trigger === "report_edit" ? " tres" : ""}" role="tablist" aria-label="${esc(pwT.choosePlan)}">
         ${_ctx.trigger === "report_edit" ? `<button type="button" role="tab" aria-selected="${_ctx.activePlan === "report_pass"}" class="bpw-tab ${_ctx.activePlan === "report_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('report_pass')"><span>${esc((REQ_X[getPwLang()] || [])[5] || "Este informe")}</span><small>$${PRECIOS.informe} USD</small></button>` : ""}
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
-          <span>${esc(pwT.passTab)}</span><small>${esc(pwT.passSub)}</small>
+          <span>${esc(pwT.passTab)}</span><small>${esc(_ctx.trigger === "report_edit" ? String(pwT.passSub).replace(/(USD).*$/, "$1") : pwT.passSub)}</small>
         </button>
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "pro_annual" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
           <span>${esc(pwT.proTab)}</span><small>${esc(pwT.proSub)}</small>

@@ -549,7 +549,7 @@
     } catch(e){
       if(errEl) errEl.textContent = e.message || "Error al generar enlace.";
     } finally {
-      if(btn){ btn.disabled = false; btn.textContent = isOne ? "Generar enlace para esta persona" : "Crear estudio grupal y generar enlaces"; }
+      if(btn){ btn.disabled = false; btn.textContent = isOne ? "Crear enlace" : "Crear grupo y enlace"; }
     }
   };
 

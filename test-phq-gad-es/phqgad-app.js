@@ -1034,7 +1034,7 @@ async function finalizeAndShowReport() {
     if (svBtn) {
       svBtn.style.display = !STATE.studyCode ? "" : "none";
       svBtn.disabled = false;
-      svBtn.textContent = hasSess ? "Guardar en mi cuenta" : "Guardar resultados gratis";
+      svBtn.textContent = hasSess ? "Guardar en mi cuenta" : "Guardar gratis";
     }
     const bridge = document.getElementById("soloSuiteBridge");
     if (bridge) bridge.style.display = (!STATE.studyCode && !STATE.panelCode && !(STATE.lastReport && STATE.lastReport.res.item9Alert)) ? "block" : "none";
@@ -1762,8 +1762,8 @@ function renderSelfLongitudinalTracker() {
   }
 
   html += `<div class="btn-row" style="margin:0;gap:0.5rem;">
-    <button type="button" class="btn btn-soft btn-sm" onclick="downloadFollowUpIcs()">Agendar recordatorio (14 días)</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="clearSelfHistory()">Borrar historial de este dispositivo</button>
+    <button type="button" class="btn btn-soft btn-sm" onclick="downloadFollowUpIcs()">Recordarme en 14 días</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="clearSelfHistory()">Borrar historial</button>
   </div>`;
 
   box.innerHTML = html;
@@ -2561,7 +2561,7 @@ async function createQuickSingle() {
     try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
-  finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Generar enlace para esta persona"; }
+  finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Crear enlace"; }
 }
 
 async function createRealStudy() {
@@ -2593,7 +2593,7 @@ async function createRealStudy() {
     try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
-  finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Crear estudio grupal y generar enlaces"; }
+  finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Crear grupo y enlace"; }
 }
 
 // ============================================================================

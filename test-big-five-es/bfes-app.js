@@ -851,9 +851,9 @@ function resetQuickCreatePanels() {
     if (el) el.textContent = "";
   });
   const b1 = document.getElementById("btnCreateOne");
-  if (b1) { b1.disabled = false; b1.textContent = "Generar enlace para esta persona"; }
+  if (b1) { b1.disabled = false; b1.textContent = "Crear enlace"; }
   const b2 = document.getElementById("btnCreateStudy");
-  if (b2) { b2.disabled = false; b2.textContent = "Crear estudio grupal y generar enlaces"; }
+  if (b2) { b2.disabled = false; b2.textContent = "Crear grupo y enlace"; }
   isCreatingStudy = false;
 }
 
@@ -968,7 +968,7 @@ async function createQuickSingle() {
     errEl.textContent = e.message || "Error de conexión. Intenta nuevamente.";
   } finally {
     isCreatingStudy = false;
-    btn.disabled = false; btn.textContent = "Generar enlace para esta persona";
+    btn.disabled = false; btn.textContent = "Crear enlace";
   }
 }
 
@@ -1012,7 +1012,7 @@ async function createRealStudy() {
     errEl.textContent = e.message || "Error de conexión al crear el estudio. Intenta nuevamente.";
   } finally {
     isCreatingStudy = false;
-    btn.disabled = false; btn.textContent = "Crear estudio grupal y generar enlaces";
+    btn.disabled = false; btn.textContent = "Crear grupo y enlace";
   }
 }
 
@@ -1815,7 +1815,7 @@ function renderReport(useStd, opts = {}) {
 
     <div class="btn-row no-print" style="margin-top:1rem;">
       ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva aplicación</button>` : ""}
-      ${(!STUDY_CODE || viewingFromPanel) ? `<a class="btn btn-ghost btn-sm" href="../big-five/">Guía del modelo Big Five</a>` : ""}
+      ${(!STUDY_CODE || viewingFromPanel) ? `<a class="btn btn-ghost btn-sm" href="../big-five/">Guía del test</a>` : ""}
       ${(!STUDY_CODE || viewingFromPanel) ? `<a class="btn btn-ghost btn-sm" href="./recursos">Documentación técnica y baremos</a>` : ""}
     </div>`;
 

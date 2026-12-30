@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v439";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v440";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -520,25 +520,29 @@
       if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + (testId === "phq_gad" ? "Parlez à cette personne aujourd’hui" : "Résultat élevé d’épuisement") + '</strong><p>' + (testId === "phq_gad" ? "Elle a indiqué des pensées de mort ou de se blesser à la question 9. En France, le 3114 répond gratuitement, 24 h/24. Ailleurs : findahelpline.com." : "Il vaut la peine d’en parler bientôt avec cette personne.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Résultat : ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Résultat qui vous a été envoyé. Réponses du " + esc(state.meta.fecha) + "." : "Calculé dans votre navigateur.") + '</p></div>'
-        + extra + cards
-        + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'À interpréter avec prudence' : 'Réponses cohérentes') + '.</strong> Temps par question : ' + num(cal.med / 1000, 1) + ' s. Réponses en moins de 1,2 s : ' + cal.rap + '%. Plus longue suite identique : ' + cal.run + '.' + (cal.mal ? ' Beaucoup de réponses ont été très rapides ou identiques. Il vaut mieux refaire le test calmement.' : '') + '</p>' : '<p class="bpt-cal">Exemple avec des réponses inventées.</p>')
-        + '<div class="bpt-actions">'
+        + (cal.hay ? '' : '<p class="bpt-cal">Exemple avec des réponses inventées.</p>')
+        + extra
+        + '<div class="bpt-actions bpt-acc1">'
         + (envia ? '<button type="button" class="bpt-btn pri" id="bptEnvia">Envoyer mon résultat</button>' : '')
         + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">Voir le rapport</button>'
         + '<button type="button" class="bpt-btn sec" id="bptXls">Télécharger l’Excel</button>'
         + '</div>'
         + (envia ? '<p class="bpt-nota">Toute personne qui ouvre le lien voit vos réponses. Envoyez-le seulement à qui vous l’a demandé.</p>' : '')
+        + cards
+        + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'À interpréter avec prudence' : 'Réponses cohérentes') + '.</strong> Temps par question : ' + num(cal.med / 1000, 1) + ' s. Réponses en moins de 1,2 s : ' + cal.rap + '%. Plus longue suite identique : ' + cal.run + '.' + (cal.mal ? ' Beaucoup de réponses ont été très rapides ou identiques. Il vaut mieux refaire le test calmement.' : '') + '</p>' : '')
         + '<details class="bpt-mas"><summary>Plus d’options</summary><div class="bpt-actions">'
         + '<button type="button" class="bpt-btn sec" id="bptCsv">Données pour SPSS (.csv)</button>'
         + '<button type="button" class="bpt-btn sec" id="bptReset">Refaire le test</button>'
         + '</div></details>'
         + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Vous voulez le faire passer à quelqu’un ?</h3><p>Vous envoyez le lien, la personne répond sur son téléphone et vous renvoie le résultat avec un bouton. Vous l’ouvrez et voyez le rapport complet. Sans compte. Pour un groupe, envoyez le même lien à tous et chacun renvoie le sien.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copier le lien à envoyer</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
-        + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
+        + '<p id="bptToast" class="bpt-toast flota" role="status" aria-live="polite"></p>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Référence :</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';
 
+      // El aviso flota sobre la página, esté donde esté el botón, y se va solo.
+      (function (t) { var r; new MutationObserver(function () { if (!t.textContent) return; clearTimeout(r); r = setTimeout(function () { t.textContent = ""; }, 4200); }).observe(t, { childList: true, characterData: true, subtree: true }); })(document.getElementById("bptToast"));
       document.getElementById("bptOpenReport").addEventListener("click", function () {
         if (!global.BivecInforme) { document.getElementById("bptToast").textContent = "Chargement du rapport…"; return; }
         global.BivecInforme.abrir(mod, {

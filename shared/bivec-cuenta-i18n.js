@@ -6,13 +6,20 @@
   function aviso(t, mal) { var a = $("ctaAviso"); a.textContent = t || ""; a.style.color = mal ? "#B42318" : ""; }
   function auth(f) { if (window.BivecAuth) return f(window.BivecAuth); var s = document.createElement("script"); s.src = "/shared/bivec-auth.js?v=20261230v425"; s.onload = function () { f(window.BivecAuth); }; document.head.appendChild(s); }
   function logos() { if (window.BivecLogos) window.BivecLogos.pinta($("ctaLista"), { aviso: aviso, soloLista: true }); }
+  // Si la cuenta no carga, se dice y se puede reintentar. Antes se quedaba en "Cargando" para siempre.
+  var F = { en: ["We couldn’t load your account", "Check your connection and try again. You are still signed in.", "Try again"], pt: ["Não conseguimos carregar sua conta", "Confira sua conexão e tente de novo. Sua sessão continua aberta.", "Tentar de novo"], fr: ["Votre compte n’a pas pu se charger", "Vérifiez votre connexion et réessayez. Vous restez connecté.", "Réessayer"] }[(document.documentElement.lang || "en").slice(0, 2)] || [];
+  var cargando = $("ctaNombre").textContent;
+  function falla() {
+    $("ctaNombre").textContent = F[0]; $("ctaPlan").textContent = "—"; var c = $("ctaCorreo"); c.setAttribute("role", "status"); c.textContent = F[1] + " ";
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.cssText = "display:flex;margin-top:.8rem"; b.textContent = F[2]; b.onclick = function () { $("ctaNombre").textContent = cargando; c.textContent = ""; $("ctaPlan").textContent = "…"; pinta(); }; c.appendChild(b);
+  }
   function pinta() {
     var d = dentro(); $("ctaFuera").hidden = d; $("ctaDentro").hidden = !d; $("forgot").hidden = d; logos(); if (!d) return;
     auth(function (A) { A.me().then(function (m) {
-      if (!m || !m.user) { if (!dentro()) pinta(); return; }
+      if (!m || !m.user) { if (!dentro()) pinta(); else falla(); return; }
       $("ctaNombre").textContent = m.user.name || m.user.email; $("ctaCorreo").textContent = m.user.email || "";
       $("ctaPlan").textContent = (m.workspaces || []).some(function (w) { return w && /^(pro|institutional|enterprise)$/i.test(w.plan || ""); }) ? T.pro : T.gratis;
-    }).catch(function () { $("ctaPlan").textContent = "—"; }); });
+    }).catch(falla); });
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-entra]"); if (b) auth(function (A) { A.open({ mode: b.dataset.entra, onSuccess: pinta }); }); });
   $("ctaSalir").addEventListener("click", function () { auth(function (A) { Promise.resolve(A.logout()).then(pinta, pinta); }); });

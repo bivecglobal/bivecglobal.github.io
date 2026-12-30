@@ -114,3 +114,10 @@ body.bpt-en-test .bvc-ejemplo{display:none!important}
 
 /* Reserva el alto antes de que cargue el test: lo de abajo no salta. */
 #bptTestRoot:empty { min-height: 100vh; }
+/* Aviso flotante del resultado: siempre a la vista, por encima del menú del celular. */
+.bpt-toast.flota{box-sizing:border-box;position:fixed;left:50%;bottom:24px;z-index:9995;transform:translateX(-50%);margin:0;min-height:0;width:max-content;max-width:min(460px,calc(100vw - 28px));padding:12px 16px;border-radius:12px;background:#0F172A;color:#fff;font-size:.92rem;line-height:1.4;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.3)}
+.bpt-toast.flota:empty{display:none}
+.bpt-acc1{margin:14px 0 18px}
+@media(max-width:820px){.bpt-toast.flota{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+.bpt-mas>summary{list-style:none;gap:8px}.bpt-mas>summary::-webkit-details-marker{display:none}
+.bpt-mas>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.bpt-mas[open]>summary::after{transform:translateY(2px) rotate(225deg)}

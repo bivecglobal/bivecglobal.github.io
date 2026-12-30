@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v439";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v440";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -520,25 +520,29 @@
       if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + (testId === "phq_gad" ? "Talk to this person today" : "High burnout result") + '</strong><p>' + (testId === "phq_gad" ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Result: ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Result sent to you. Answered on " + esc(state.meta.fecha) + "." : "Scored in your browser.") + '</p></div>'
-        + extra + cards
-        + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'Read this result with caution' : 'Consistent answers') + '.</strong> Time per question: ' + num(cal.med / 1000, 1) + ' s. Answers under 1.2 s: ' + cal.rap + '%. Longest identical run: ' + cal.run + '.' + (cal.mal ? ' Many answers were very fast or identical. It is worth repeating the test calmly.' : '') + '</p>' : '<p class="bpt-cal">Sample with made-up answers.</p>')
-        + '<div class="bpt-actions">'
+        + (cal.hay ? '' : '<p class="bpt-cal">Sample with made-up answers.</p>')
+        + extra
+        + '<div class="bpt-actions bpt-acc1">'
         + (envia ? '<button type="button" class="bpt-btn pri" id="bptEnvia">Send my result</button>' : '')
         + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">See the report</button>'
         + '<button type="button" class="bpt-btn sec" id="bptXls">Download Excel</button>'
         + '</div>'
         + (envia ? '<p class="bpt-nota">Anyone who opens the link sees all your answers. Send it only to the person who asked.</p>' : '')
+        + cards
+        + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'Read this result with caution' : 'Consistent answers') + '.</strong> Time per question: ' + num(cal.med / 1000, 1) + ' s. Answers under 1.2 s: ' + cal.rap + '%. Longest identical run: ' + cal.run + '.' + (cal.mal ? ' Many answers were very fast or identical. It is worth repeating the test calmly.' : '') + '</p>' : '')
         + '<details class="bpt-mas"><summary>More options</summary><div class="bpt-actions">'
         + '<button type="button" class="bpt-btn sec" id="bptCsv">Data for SPSS (.csv)</button>'
         + '<button type="button" class="bpt-btn sec" id="bptReset">Take it again</button>'
         + '</div></details>'
         + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Want to give it to someone else?</h3><p>You send the link, they answer on their phone and send the result back with one button. You open it and see the full report. No account needed. For a group, send everyone the same link and each person sends back their own.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copy link to send</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
-        + '<p id="bptToast" class="bpt-toast" aria-live="polite"></p>'
+        + '<p id="bptToast" class="bpt-toast flota" role="status" aria-live="polite"></p>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Reference:</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';
 
+      // El aviso flota sobre la página, esté donde esté el botón, y se va solo.
+      (function (t) { var r; new MutationObserver(function () { if (!t.textContent) return; clearTimeout(r); r = setTimeout(function () { t.textContent = ""; }, 4200); }).observe(t, { childList: true, characterData: true, subtree: true }); })(document.getElementById("bptToast"));
       document.getElementById("bptOpenReport").addEventListener("click", function () {
         if (!global.BivecInforme) { document.getElementById("bptToast").textContent = "Loading the report…"; return; }
         global.BivecInforme.abrir(mod, {

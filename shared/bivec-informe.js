@@ -499,8 +499,9 @@
     + ".bvi-ed{border-radius:5px;outline:1px dashed #B8C4D3;outline-offset:4px;margin:8px 0 13px;white-space:pre-wrap;min-height:22px;cursor:text}.bvi-ed:hover{background:#F8FAFC}.bvi-ed:focus{outline:2px solid #2563EB;background:#fff}.bvi-fi .bvi-ed{margin:0;outline-offset:1px;padding-left:4px}.bvi-ed:empty{background:#FFF3C4}.bvi-ed:empty::before{content:attr(data-pide);color:#6B5A16}.bvi-hoja .bvi-fi .bvi-ed:empty{background:none}.bvi-fi .bvi-ed:empty::before{color:#6B7786}"
     + ".bvi-hoja table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px}.bvi-hoja th{background:#1E3A5F;color:#fff;text-align:left;padding:7px 9px;border:1px solid #1E3A5F}.bvi-hoja td{padding:6px 9px;border:1px solid #DAE1EA;vertical-align:middle;color:#1B2430}.bvi-hoja tbody tr:nth-child(even) td{background:#F4F7FA}.bvi-hoja tr.m td{background:#EEF3F8!important}.bvi-hoja svg{display:block;width:100%;height:auto;margin:10px 0 12px}.bvi-hoja .nota{color:#5C6878;font-size:12.5px;margin:0 0 12px}.bvi-hoja .fijo{margin:0 0 11px}.bvi-firma{text-align:center;margin:54px auto 0;max-width:360px;border-top:1px solid #5C6878;padding-top:8px;font-size:13px;color:#5C6878}.bvi-firma b{display:block;color:#1B2430;font-size:14.5px}"
     + ".bvi-fr{margin:-4px 0 15px;font-family:Inter,-apple-system,sans-serif}.bvi-fr summary{display:inline-flex;align-items:center;min-height:38px;color:#0F766E;font-weight:600;font-size:13.5px;cursor:pointer;list-style:none}.bvi-fr summary::-webkit-details-marker{display:none}.bvi-fr summary::before{content:'+';margin-right:7px;font-size:18px}.bvi-fr[open] summary::before{content:'−'}.bvi-fr div{display:flex;flex-wrap:wrap;gap:7px}.bvi .bvi-fr button{min-height:38px;padding:7px 12px;font-size:13.5px;font-weight:500;text-align:left;justify-content:flex-start;line-height:1.35}.bvi .bvi-fr button[disabled]{opacity:.45;cursor:default}.bvi-qr{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;max-width:360px;border:1px dashed #B8C4D3;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#5C6878;text-align:left}.bvi-ck small{color:#5C6878;font-size:12.5px}"
-    + ".bvi-solo{display:none!important}.bvi-tb{overflow-x:auto}"
-    + "@media(max-width:860px){.bvi button,.bvi label.bvi-b{border-radius:12px!important}.bvi-top{gap:7px;padding:8px 10px}.bvi-top b{display:none}.bvi-modo{order:2;width:100%}.bvi-modo button{flex:1}.bvi-top .g{flex:1;padding:0 10px;font-size:13.5px}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:4;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 48px}.bvi-hoja{padding:20px 15px 36px;font-size:14.5px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:520px}.bvi-wm span{font-size:22px}}"
+    + ".bvi-solo{display:none!important}.bvi-tb{overflow-x:auto}.bvi-acc{display:contents}.bvi-top .x svg,.bvi-acc .ve{display:none}"
+    + ".bvi-avi{position:absolute;left:50%;bottom:24px;z-index:30;margin:0;width:max-content;max-width:min(460px,calc(100% - 28px));padding:12px 16px;border-radius:12px;background:#0F172A;color:#fff;font-size:14.5px;line-height:1.4;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,.3);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .18s,transform .18s;pointer-events:none}.bvi-avi.si{opacity:1;visibility:visible;transform:translate(-50%,0)}.bvi-avi.mal{background:#991B1B}@media(prefers-reduced-motion:reduce){.bvi-avi{transition:none}}"
+    + "@media(max-width:860px){.bvi button,.bvi label.bvi-b{border-radius:12px!important}.bvi{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}.bvi-top{gap:8px;padding:7px 10px 9px}.bvi-top b{min-width:0;font-size:16px}.bvi .bvi-top .x{width:44px;min-height:44px;padding:0;border:0;background:none}.bvi-top .x svg{display:block}.bvi-top .x span{display:none}.bvi .bvi-top .gua{flex:none;min-height:40px;padding:0 13px;background:none}.bvi-modo{order:2;width:100%}.bvi-modo button{flex:1;min-height:40px!important}.bvi-acc{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #DAE1EA;box-shadow:0 -4px 16px rgba(15,23,42,.06)}.bvi .bvi-acc .g{flex:1 1 auto;min-height:50px;padding:0 10px;font-size:15px}.bvi-acc .bvi-solo{flex:0 1 auto!important}.bvi.lado .bvi-acc .va,.bvi:not(.lado) .bvi-acc .ve{display:none}.bvi.lado .bvi-acc .ve{display:inline}.bvi-avi{bottom:calc(82px + env(safe-area-inset-bottom,0px))}.bvi-dat:not(:has(input)){flex-wrap:nowrap!important}.bvi-dat button{flex:none;white-space:nowrap}.bvi-lado>.bvi-solo{display:none!important}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:4;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 48px}.bvi-hoja{padding:20px 15px 36px;font-size:14.5px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:520px}.bvi-wm span{font-size:22px}}"
     + ".bvi-pdf,.bvi-lupa{display:none}.bvi.libre .bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi.libre .bvi-lado,.bvi.libre #bviRibbons,.bvi.libre .bvi-hoja{display:none!important}.bvi-top .g.teal{white-space:nowrap}.bvi.libre .bvi-hojas{height:100%;overflow:auto;padding:14px 10px 90px}.bvi.libre .bvi-pdf{display:block;max-width:860px;margin:0 auto}.bvi.libre .bvi-lupa{position:absolute;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;background:#fff;border-radius:14px;box-shadow:0 6px 22px #0f172a40;overflow:hidden}.bvi .bvi-lupa button{width:50px;min-height:46px;padding:0;border:0;border-radius:0!important;background:#fff;font-size:22px}.bvi-esp{text-align:center;color:#46536A;padding:70px 16px;margin:0}";
 
   var CANDADO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -527,7 +528,14 @@
     var crop = null; // { src, img, ratio, zoom, dx, dy, stripBg }
     var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", ui.ariaDlg);
     var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0, firma: E.eligio ? (E.firma ? 1 : 0) : lee(K_PROF).firma })); } catch (e) {} };
-    var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
+    // Los avisos salen sobre el informe. Antes iban a la página de atrás y nadie los veía.
+    var aviso = function (t, mal) {
+      if (!t) return; if (!act || act.el !== el) { if (o.aviso) o.aviso(t, mal); return; }
+      var c = el.querySelector(".bvi-avi"); c.className = "bvi-avi" + (mal ? " mal" : ""); c.textContent = t; void c.offsetWidth; c.classList.add("si");
+      clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove("si"); }, mal ? 6000 : 3600);
+    };
+    var CERRAR = function () { return '<button type="button" class="x" data-a="cerrar" aria-label="' + esc(ui.cerrar) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>' + esc(ui.cerrar) + '</span></button><b>' + esc(m.corto) + '</b>'; };
+    var LADO = function (t) { return '<button type="button" class="g bvi-solo" data-a="lado"><span class="va">' + esc(t) + '</span><span class="ve">' + esc(ui.volverHoja) + '</span></button>'; };
 
     var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? (XI && XI.lang === "fr" ? " · " + global.BivecPrecios.informe + "\u00a0$" : " · $" + global.BivecPrecios.informe) : ""); };
     // Cuántas personas llegan a cada paso (sin datos personales): abrir, editar, descargar gratis y tocar pagar.
@@ -539,10 +547,11 @@
       if (!top) return;
       if (directo) {
         el.classList.toggle("libre", !P && modo === "free"); if (!P && modo === "free") el.classList.remove("lado");
-        top.innerHTML = '<button type="button" class="x" data-a="cerrar">' + esc(ui.cerrar) + '</button><b>' + esc(m.corto) + '</b>'
+        top.innerHTML = CERRAR()
           + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.edTab) + '</button></div>')
-          + (P || modo === "pro" ? '<button type="button" class="g bvi-solo" data-a="lado">' + esc(m.firma === false ? "Logo" : ui.datBtn) + '</button><button type="button" class="g" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
-          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>');
+          + (P || modo === "pro" ? '<button type="button" class="g gua" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
+          + '<div class="bvi-acc">' + (P || modo === "pro" ? LADO(m.firma === false ? "Logo" : ui.datBtn) : "")
+          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>') + "</div>";
         return;
       }
       var ctas = "";
@@ -553,10 +562,9 @@
       } else {
         ctas = '<button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdfGratis) + '</button>';
       }
-      top.innerHTML = '<button type="button" class="x" data-a="cerrar">' + esc(ui.cerrar) + '</button><b>' + esc(m.corto) + '</b>'
+      top.innerHTML = CERRAR()
         + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.tuMarcaWord) + '</button></div>')
-        + '<button type="button" class="g bvi-solo" data-a="lado">' + esc(ui.logoFirma) + '</button>'
-        + ctas;
+        + '<div class="bvi-acc">' + LADO(ui.logoFirma) + ctas + "</div>";
     }
 
     function cropHtml() {
@@ -693,12 +701,12 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v439"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     /** En un dispositivo nuevo, el último logo guardado en la cuenta se pone solo. Si la persona lo quitó aquí, se respeta. */
     async function traeLogo() {
       try {
         if (E.logo || !localStorage.getItem("bivec:session") || localStorage.getItem("bivec:sin_logo")) return;
-        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v439");
+        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440");
         var L = await global.BivecLogos.lista(); if (!L.length || E.logo || !logoOk(L[0].data) || !act || act.el !== el) return;
         E.logo = L[0].data; localStorage.setItem("bivec:report_logo_dataurl", E.logo); if (!directo || pro() || modo === "pro") pintaTodo();
       } catch (e) {}
@@ -716,7 +724,7 @@
       img.src = dataUrl;
     }
 
-    el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-dat"></div><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div>';
+    el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-dat"></div><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div><p class="bvi-avi" role="status" aria-live="polite"></p>';
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
     function paga() { mide("inf_pagar"); if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
@@ -751,7 +759,7 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v439"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;

@@ -41,3 +41,12 @@
 .inf-mas>div{display:grid;gap:.4rem;margin-top:.5rem;min-width:230px}.inf-mas>div .btn{width:100%;min-height:46px;justify-content:flex-start;padding:0 1rem;font-size:.92rem;border-radius:10px;text-decoration:none}
 .inf-pista{margin:.6rem 0 0;font-size:.88rem;line-height:1.45;color:var(--muted,#5C6878)}
 @media(max-width:640px){.inf-uno>.btn,.inf-mas,.inf-mas>summary{width:100%;justify-content:center}}
+/* Celular: el nombre de cada escala en su línea; el nivel y el puntaje debajo, sin montarse. */
+@media(max-width:640px){
+.inf-card .kpi-card{grid-template-columns:auto minmax(0,1fr)!important;align-items:center;row-gap:.35rem}
+.inf-card .kpi-card .kpi-lbl,.inf-card .kpi-card .k-lbl{grid-column:1/-1;grid-row:1}
+.inf-card .kpi-card .kpi-band,.inf-card .kpi-card .k-band{grid-column:1;grid-row:2;justify-self:start}
+.inf-card .kpi-card .kpi-val,.inf-card .kpi-card .k-val{grid-column:2;grid-row:2;justify-self:end}
+.inf-card .s .stratum-pills{display:flex;width:100%;margin:.5rem 0 0!important}.inf-card .s .stratum-pills button{flex:1}
+#btnOneToggle,#btnGroupToggle{white-space:nowrap}
+}

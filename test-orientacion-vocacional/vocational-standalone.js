@@ -1539,7 +1539,7 @@
       .finally(function () {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = isOne ? "Generar enlace para esta persona" : "Crear estudio grupal y generar enlaces";
+          btn.textContent = isOne ? "Crear enlace" : "Crear grupo y enlace";
         }
       });
   }
