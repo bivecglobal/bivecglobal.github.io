@@ -24,3 +24,7 @@ for (const f of ["test-big-five-es/bfes-app.js", "test-burnout-cbi/cbi-app.js"])
 for (const f of ["shared/bivec-testes-pt.js", "shared/i18n/en/bivec-testes.js", "shared/i18n/fr/bivec-testes.js"]) { const s = r(f); for (const k of ["bptXls", "bptEnvia", "bptShareRes", "leeResultado()", "if (recebido) return; try"]) assert(s.includes(k), f + ": " + k); assert(s.includes('"#r="'), f + ": las respuestas viajan después de #"); }
 assert(r("escala-rosenberg/index.html").includes("abreRecibido()"), "Rosenberg recibe resultados");
 console.log("OK cierre de tests v418");
+// v422: responder no vuelve a dibujar la pantalla ni mueve las respuestas de sitio.
+for (const f of ["shared/bivec-testes-pt.js", "shared/i18n/en/bivec-testes.js", "shared/i18n/fr/bivec-testes.js"]) assert(r(f).includes("cambiaPregunta(uno, it, cur, pct)") && r(f).includes("reservaAlto()"), f + ": sin saltos al responder");
+for (const f of ["test-phq-gad-es/phqgad-app.js", "test-burnout-cbi/cbi-app.js", "test-orientacion-vocacional/vocational-standalone.js", "test-big-five-es/bfes-app.js"]) assert(r(f).includes("window.BivecAlto("), f + ": reserva el alto de la pregunta");
+console.log("OK sin saltos v422");

@@ -1295,7 +1295,7 @@ function renderQuestion() {
   document.getElementById("qCounter").textContent = `Bloque ${blockNum} de 4 · Pregunta ${inBlock} de 30`;
   const _remMin = Math.max(1, Math.ceil(((120 - idx - 1) * 7.5) / 60));
   document.getElementById("headerCounter").textContent = `Bloque ${blockNum}/4 · ${inBlock} de 30 · ~${_remMin} min`;
-  document.getElementById("qText").textContent = ITEMS[idx];
+  document.getElementById("qText").textContent = ITEMS[idx]; if (window.BivecAlto) window.BivecAlto(ITEMS);
   const endowedPct = answered <= 0 ? 0 : Math.min(100, Math.round((0.12 + 0.88 * Math.pow(answered / 120, 0.78)) * 100));
   document.getElementById("topBar").style.width = `${endowedPct}%`;
   document.getElementById("btnBack").disabled = (idx === 0);
@@ -1307,9 +1307,9 @@ function renderQuestion() {
       if (idx === 30) gSpan.innerHTML = "<strong>¡Bloque 1 completado!</strong> Ya llevas 1 de 4 bloques. Sigue con tu primera impresión.";
       else if (idx === 60) gSpan.innerHTML = "<strong>¡Mitad del camino!</strong> Ya completaste 2 de 4 bloques, vas muy bien.";
       else if (idx === 90) gSpan.innerHTML = "<strong>¡Último bloque (4 de 4)!</strong> Ya estás en la recta final para ver tu informe.";
-      else if (idx < 3) gSpan.innerHTML = "<strong>Responde según cómo eres habitualmente</strong>, no como te gustaría ser · tu primera impresión suele ser la más precisa.";
+      else gSpan.innerHTML = "<strong>Responde según cómo eres habitualmente</strong>, no como te gustaría ser · tu primera impresión suele ser la más precisa.";
     }
-    guide.classList.toggle("is-collapsed", quizGuideDismissed || (!isBlockStart && idx >= 3));
+    guide.classList.toggle("is-collapsed", quizGuideDismissed); // si se escondiera sola, todo subiría de golpe
   }
   const midHint = document.getElementById("scaleMidHint");
   if (midHint) midHint.classList.toggle("is-hidden", idx >= 3);

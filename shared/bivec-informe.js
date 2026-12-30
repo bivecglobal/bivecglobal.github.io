@@ -693,7 +693,7 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v422"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v423"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
@@ -742,7 +742,7 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v422"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v423"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;

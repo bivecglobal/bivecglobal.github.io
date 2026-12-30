@@ -575,9 +575,8 @@
     if (el("headerCounter")) el("headerCounter").textContent = (state.curIdx + 1) + " / 30 · ~" + _remV + " min";
     if (el("qCounter")) el("qCounter").textContent = "Pregunta " + (state.curIdx + 1) + " de 30";
     if (el("qText")) el("qText").textContent = item.text_es;
+    if (window.BivecAlto) window.BivecAlto(items.map(function (x) { return x.text_es; }));
     if (el("btnBack")) el("btnBack").disabled = (state.curIdx === 0);
-    var qg = el("qGuide");
-    if (qg && state.curIdx >= 3) qg.classList.add("is-collapsed");
     var smh = el("scaleMidHint");
     if (smh) smh.style.display = state.curIdx >= 3 ? "none" : "";
     var sh = el("swipeHint");

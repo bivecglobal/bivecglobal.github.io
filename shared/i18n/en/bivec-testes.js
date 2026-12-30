@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v422";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v423";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -406,20 +406,45 @@
       if (shTop) shTop.addEventListener("click", function () { copyApplyLink(shTop, document.getElementById("bptTopToast")); });
       wireForm();
     }
+    var ops = null; // las opciones que están en pantalla
+    function htmlOpciones(it, cur) { return optsFor(it).map(function (o) { var sel = cur != null && Number(cur) === o.v; return '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + o.v + '">' + esc(o.l) + '</button>'; }).join(""); }
+    function htmlSeguir(cur) { return cur != null ? '<button type="button" class="bpt-btn pri" data-act="next">Next</button>' : ''; }
+    /** Alto de la pregunta más larga (hasta 5 líneas): así las respuestas quedan siempre en el mismo sitio. */
+    function reservaAlto() {
+      var q = document.getElementById("bptQ"); if (!q) return; var c = q.cloneNode(false), m = 0; c.removeAttribute("id"); c.style.cssText = "position:absolute;visibility:hidden;min-height:0;margin:0;left:0;right:0;width:" + q.clientWidth + "px"; q.parentNode.appendChild(c);
+      var tope = parseFloat(getComputedStyle(q).lineHeight) * 5 + 2; spec.items.forEach(function (x) { c.textContent = x.t; c.classList.toggle("larga", x.t.length > 110); m = Math.max(m, Math.min(tope, c.offsetHeight)); }); c.remove(); q.style.minHeight = Math.ceil(m) + "px";
+    }
+    /** Pasar de pregunta cambia solo el texto, la barra y la marca. No se vuelve a dibujar la pantalla, para que nada salte. */
+    function cambiaPregunta(uno, it, cur, pct) {
+      uno.querySelector(".bpt-prog-top strong").textContent = state.page + 1; uno.querySelector(".bpt-prog-top>span:last-child").textContent = pct + "%";
+      var b = uno.querySelector(".bpt-bar"); b.setAttribute("aria-valuenow", state.page); b.firstElementChild.style.width = pct + "%";
+      var h = document.getElementById("bptQ"); h.textContent = it.t; h.classList.toggle("larga", it.t.length > 110);
+      var c = uno.querySelector(".bpt-opts"), o = optsFor(it);
+      if (o !== ops) { c.innerHTML = htmlOpciones(it, cur); ops = o; }
+      else c.querySelectorAll(".bpt-opt").forEach(function (x) { var on = cur != null && Number(cur) === Number(x.dataset.v); x.classList.toggle("sel", on); x.setAttribute("aria-checked", String(on)); });
+      var n = uno.querySelector("[data-act=next]"); if (n && cur == null) n.remove(); else if (!n && cur != null) uno.querySelector(".bpt-nav").insertAdjacentHTML("beforeend", htmlSeguir(cur));
+    }
     function renderPregunta() {
       var it = spec.items[state.page], cur = state.ans[it.id], pct = Math.round(state.page / N * 100);
+      var uno = root.querySelector(".bpt-uno"), q;
+      if (uno) {
+        cambiaPregunta(uno, it, cur, pct); visto = Date.now(); pausa = false; q = document.getElementById("bptQ"); q.focus({ preventScroll: true });
+        if (uno.getBoundingClientRect().top < 0 && q.getBoundingClientRect().top < 70) sube(); // solo si la pregunta quedó escondida arriba
+        return;
+      }
+      ops = optsFor(it);
       root.innerHTML = '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Question <strong>' + (state.page + 1) + '</strong> of ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
         + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
         + '<h2 class="bpt-qt" id="bptQ" tabindex="-1">' + esc(it.t) + '</h2><div class="bpt-opts" role="radiogroup" aria-labelledby="bptQ">'
-        + optsFor(it).map(function (o) { var sel = cur != null && Number(cur) === o.v; return '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + o.v + '">' + esc(o.l) + '</button>'; }).join("")
-        + '</div><div class="bpt-nav"><button type="button" class="bpt-btn sec" data-act="prev">Back</button>' + (cur != null ? '<button type="button" class="bpt-btn pri" data-act="next">Next</button>' : '') + '</div></div>';
-      visto = Date.now(); pausa = false; sube();
-      var q = document.getElementById("bptQ"); if (q && state.page) q.focus({ preventScroll: true });
-      root.querySelectorAll(".bpt-opt").forEach(function (b) { b.addEventListener("click", function () { responde(it, Number(b.dataset.v), b); }); });
-      root.querySelectorAll("[data-act]").forEach(function (b) { b.addEventListener("click", function () {
-        if (pausa) return;
-        if (b.dataset.act === "prev") { if (state.page) state.page--; else state.vista = "inicio"; render(); } else avanza();
-      }); });
+        + htmlOpciones(it, cur)
+        + '</div><div class="bpt-nav"><button type="button" class="bpt-btn sec" data-act="prev">Back</button>' + htmlSeguir(cur) + '</div></div>';
+      visto = Date.now(); pausa = false; document.getElementById("bptQ").classList.toggle("larga", it.t.length > 110); reservaAlto(); sube();
+      q = document.getElementById("bptQ"); if (q && state.page) q.focus({ preventScroll: true });
+      root.querySelector(".bpt-uno").addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b || pausa) return;
+        if (b.dataset.v != null) return responde(spec.items[state.page], Number(b.dataset.v), b);
+        if (b.dataset.act === "prev") { if (state.page) state.page--; else state.vista = "inicio"; render(); } else if (b.dataset.act === "next") avanza();
+      });
     }
     function responde(it, v, b) {
       if (pausa) return; pausa = true;
@@ -569,6 +594,7 @@
     }
 
     leeResultado(); render();
+    if (global.addEventListener) global.addEventListener("resize", reservaAlto);
   }
 
   global.BivecTestes = { mount: mount, scoreTest: scoreTest };

@@ -104,3 +104,10 @@ body.bpt-en-test .bpt-hero,body.bpt-en-test .bpt-crumb,body.bpt-en-test .bpt-seo
 .bpt-hero .bpt-badges{display:none!important}
 .bpt-hero h1{font-size:clamp(2rem,8vw,2.9rem)!important;letter-spacing:-.025em;line-height:1.08}
 .bpt-nota{margin:12px 0;color:var(--bpt-muted);font-size:.95rem;line-height:1.5}.bpt-otros{border:1px solid var(--bpt-line);border-radius:12px;padding:16px 18px;margin:20px 0 0}.bpt-otros h3{margin:0 0 4px;font-size:1.05rem}.bpt-otros p{margin:0 0 12px;line-height:1.5}
+/* Responder sin saltos: el botón no se encoge ni cambia el grosor de la letra, y debajo no queda nada que distraiga. */
+body.bpt-en-test .bvc-ejemplo{display:none!important}
+.bpt-uno .bpt-opt{transition:background-color .12s,border-color .12s,color .12s;font-weight:500!important;-webkit-tap-highlight-color:transparent}
+.bpt-uno .bpt-opt:active{transform:none!important}
+.bpt-uno .bpt-bar i{transition:width .2s ease-out}
+@media(hover:none){.bpt-uno .bpt-opt:not(.sel):hover{border-color:var(--bpt-line)}}
+.bpt-uno .bpt-qt.larga{font-size:1.08rem;line-height:1.35}

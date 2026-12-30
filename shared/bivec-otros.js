@@ -14,6 +14,15 @@
       this.onclick = function (e) { var a = e.target.closest("a"); if (a) mide(/grupo/.test(a.getAttribute("href")) ? "otros_grupo" : "otros_uno"); };
     }
   });
+  // Responder sin saltos: la pregunta reserva el alto de la más larga y las respuestas quedan siempre en el mismo sitio.
+  var medido = "";
+  w.BivecAlto = function (textos) {
+    var q = d.getElementById("qText"); if (!q || !q.clientWidth) return; q.classList.toggle("larga", q.textContent.length > 110);
+    var k = q.clientWidth + "|" + textos.length + "|" + textos[0]; if (k === medido) return; medido = k;
+    var c = q.cloneNode(false), m = 0; c.removeAttribute("id"); c.style.cssText = "position:absolute;visibility:hidden;min-height:0;margin:0;width:" + q.clientWidth + "px"; q.parentNode.appendChild(c);
+    textos.forEach(function (t) { c.textContent = t; c.classList.toggle("larga", t.length > 110); m = Math.max(m, c.offsetHeight); }); c.remove(); q.style.minHeight = Math.min(Math.ceil(m), Math.round(innerHeight * .26)) + "px";
+  };
+  if (d.getElementById("qText")) { var sq = d.createElement("style"); sq.textContent = ".q-text.larga{font-size:1.06rem!important;line-height:1.36!important}.opt-btn:active,.phq-opt:active,.scale-opt:active{transform:none!important}@media(max-width:600px){.head-in:has(.h-mid:not(:empty)) #headerBrandLink span{display:none}}"; d.head.appendChild(sq); }
   // ?aplicar=uno|grupo: abre directamente ese formulario en la pantalla de inicio.
   var ap = q.get("aplicar");
   if (ap === "uno" || ap === "grupo") {

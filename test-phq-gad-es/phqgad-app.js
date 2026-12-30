@@ -455,9 +455,7 @@ function renderQuestion() {
   document.getElementById("topBar").style.width = pct + "%";
   document.getElementById("headerCounter").textContent = `${q.scale} · ${STATE.qIdx + 1} / ${tot}`;
   document.getElementById("qCounter").textContent = `${q.scale} · Pregunta ${STATE.qIdx + 1} de ${tot}`;
-  document.getElementById("qText").textContent = q.text;
-  const gs = document.getElementById("qGuideSub");
-  if (gs) gs.classList.toggle("is-hidden", STATE.qIdx >= 2);
+  document.getElementById("qText").textContent = q.text; if (window.BivecAlto) window.BivecAlto(STATE.questions.map(x => x.text));
   const sw = document.getElementById("swipeHint");
   if (sw) sw.classList.toggle("is-hidden", STATE.qIdx === 0 || STATE.qIdx >= 4);
   const cur = STATE.answers[q.code];

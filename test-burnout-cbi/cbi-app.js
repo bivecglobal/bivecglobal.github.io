@@ -791,8 +791,7 @@
       ? "Intensidad (Muy bajo a Muy alto grado)"
       : "Frecuencia (Nunca a Siempre)";
     document.getElementById("qText").textContent = it.t;
-    var qg = document.getElementById("qGuide");
-    if(qg && ST.idx >= 3) qg.classList.add("is-collapsed");
+    if(window.BivecAlto) window.BivecAlto(ST.activeItems.map(function(x){ return x.t; }));
     var sh = document.getElementById("swipeHint");
     if(sh) sh.style.opacity = ST.idx > 0 ? "1" : "0";
     var anchors = it.anc === "int" ? INT_ANCHORS : FREQ_ANCHORS;
