@@ -25,6 +25,7 @@ const SOLO_EXTRACTO = new Set(["bivec06_pub_08", "bivec02_pub_07"]);
 const auditById = new Map([...AUDIT_CASES, AUDIT_CTRL].map(a => [a.id, a]));
 const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
+// VERSION va igual que V en segunda-mirada/app.js; si no, la página se recarga al empezar.
 const MIN_N = 15, VERSION = 9, CACHE_TTL = 60000;
 const hits = new Map();
 const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0, pubSum: null, pubSumAt: 0 };
@@ -677,7 +678,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         ]);
         const name = id => caseById.get(id)?.[3] || lineaCharla(id) || hablaById.get(id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país") || itemById.get(id)?.[1] || "";
         return json({
-          ok: true, embudo: await embudo(db), buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
+          ok: true, embudo: await embudo(db), pasos: (await db.prepare(`SELECT substr(tool_slug, 8) AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name = 'vol_paso' AND tool_slug LIKE 'mirada.%' GROUP BY p`).all()).results || [], buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
           frases: (await phrases(db)).filter(x => !x.is_test && x.quality !== 0).map(x => ({ id: x.id, t: x.note, sobre: name(x.item_id), pais: x.country, autor: x.autor, votos: x.votos, ok: x.ok })),
           textos: texts.map(t => ({ ...t, sobre: name(t.item_id) })),
           casos: CASES.filter(c => s.risk[c[0]]).map(c => ({ t: c[3], clave: c[4], n: s.risk[c[0]].n, v: s.risk[c[0]].v })),

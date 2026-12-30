@@ -1,7 +1,7 @@
 /* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
-const V = 8; // subir junto con VERSION del servidor y ?v= de index.html
+const V = 9; // subir junto con VERSION del servidor y ?v= de index.html
 const API = "/api/ops/mirada/", KEY = "bivec:mirada:v5", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
 const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3],[4,5],[0,2],[2,1],[3,6]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
@@ -20,6 +20,13 @@ try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "in
 window.BVSigue?.rellena(s);
 const keep = () => { s.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 const later = (f, t) => T.push(setTimeout(f, t));
+/** Suma 1 al contador del día de cada paso, una vez por partida: dice en qué paso se va la gente, no quién. */
+const paso = p => {
+  if (TEST || !location.hostname.endsWith("somosbivec.com") || (s.pasos ||= []).includes(p)) return; s.pasos.push(p);
+  if (p === "inicio") { const d = new Date().toISOString().slice(0, 10); try { if (localStorage.getItem("bivec:mirada:dia") === d) return; localStorage.setItem("bivec:mirada:dia", d); } catch {} }
+  keep(); try { navigator.sendBeacon("/api/ops/telemetry", new Blob([JSON.stringify({ event: "vol_paso", slug: "mirada." + p })], { type: "application/json" })); } catch {}
+};
+const ayuda = () => { const c = window.BivecCrisis?.resolve(s.country); return c ? `<a href="${esc(c.href)}"${c.external ? ' target="_blank" rel="noopener"' : ""}>${esc(c.text)}</a>` : '<a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>'; };
 
 // ---------- escena ----------
 const X=c=>77+c*52,Y=r=>250+r*70,R=(a=>()=>(a=a*16807%2147483647)/2147483647)(77);
@@ -54,13 +61,18 @@ const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, 
 /** Reglas simples para saber cómo le escribieron al personaje: p pregunta directa, c consejo rápido, a acerca ayuda, e escucha. */
 const MOVES = {
   p: /suicid|matart|matars|autolesion|ideas? de muerte|atentar contra (tu|su) vida|quitar(te|se|le) la vida|hacer(te|se) (algun )?dano|hacerte algo|lastimar(te|se)|(acabar|terminar) con (tu|su) vida|(acabar|terminar) con todo|(quieres|queres|quiere|ganas de|querer|pensa\w* en) (morir|la muerte)|(no|sin) (quieres|queres|quiere|ganas de) (seguir )?(vivir|viviendo|aqui|aca|mas)|dejar de vivir|desaparecer/,
-  c: /animo\b|echale ganas|ponle ganas|ya (te )?va a pasar|todo pasa|todo va a estar bien|vas a estar bien|no (te preocupes|se preocupe)|se fuerte|tienes que|tenes que|debes |deberias|piensa positivo|podria ser peor|hay gente peor|lado bueno/,
-  a: /ayuda|linea|\b(911|171|024|988|123|113|107)\b|emergencia|psicolog|terapeut|psiquiatr|profesional|medic|hospital|hermana|hijo|mama\b|amig|famili|(hay|tienes|tiene|con) alguien|alguien (contigo|con usted|cerca|de confianza|mas)|llam|acompan/,
+  c: /(?<!estado de )animo\b|echale ganas|ponle ganas|ya (te )?va a pasar|todo pasa|todo va a estar bien|vas a estar bien|se fuerte|(?<!no )(tienes|tenes) que|debes (?!\d|dinero|plata|mucho|tanto)|deberias|piensa positivo|podria ser peor|hay gente peor|lado bueno/,
+  a: /ayuda|linea|\b(911|171|024|988|123|113|107)\b|emergencia|psicolog|terapeut|psiquiatr|profesional|medic|hospital|(hay|tienes|tiene|con) alguien|alguien (contigo|con usted|cerca|de confianza|mas)|a quien le (podria|puede)|quien (podria|puede)|\bllamar|\bllama(le|la|lo)\b|(?<!se )\bllama\b|\bllame(mos)?\b|acompan/,
   e: /entiendo|comprendo|lamento|lo siento|siento (mucho|que)|gracias por|te escucho|lo escucho|te leo|estoy (aqui|contigo|aca)|cuenta|conta|debe (ser|de)|dificil|duro|normal|tiene sentido/,
 };
 const isQ = t => /[?¿]/.test(t) || /^(y )?(que|como|cuando|cuanto|donde|quien|de que|por ?que|hace cuanto|en ?serio)\b/.test(plain(t));
+/** Nombrar a un familiar es acercar ayuda, salvo que solo se pregunte por él ("¿tiene hijos?"). */
+const CERCANO = /herman[oa]|hij[oa]|mama\b|papa\b|amig|famili|niet[oa]/, CONTACTO = /habl|cont(ar|ale|arle|acta)|dec|dic|dile|digale|escrib|llam|avis|busc|apoy|confi|respond|contest/;
+/** El consejo rápido se busca fuera de las preguntas: "¿tienes que trabajar mañana?" no es un consejo. */
+const sinPreguntas = x => x.replace(/¿[^?]*\?/g, " ").replace(/[^.!?¿]*\?/g, " ");
+const hace = t => { const x = plain(t), L = Object.keys(MOVES).filter(k => MOVES[k].test(k === "c" ? sinPreguntas(x) : x)); if (!L.includes("a") && CERCANO.test(x) && (!isQ(t) || CONTACTO.test(x))) L.push("a"); return L; };
 /** Qué hizo la persona en este mensaje; se acumula por personaje para el resumen. */
-const readMove = t => { const x = plain(t), all = Object.keys(MOVES).filter(k => MOVES[k].test(x)), d = s.did[s.charla.id] ||= {}; if (isQ(t)) d.e = 1; all.forEach(k => d[k] = 1); return all; };
+const readMove = t => { const all = hace(t), d = s.did[s.charla.id] ||= {}; if (isQ(t)) d.e = 1; all.forEach(k => d[k] = 1); return all; };
 const bars = n => `<div class="stg" role="img" aria-label="Etapa ${n} de 3">${[1,2,3].map(x => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div>`;
 // La mitad de las personas ve las opciones al revés, para que la primera no gane por estar arriba. Sale del código de la partida.
 const orden = L => parseInt(s.sid[0], 16) % 2 ? L.reverse() : L;
@@ -71,7 +83,7 @@ function bubble(t, em) { const w = t.split(" "); ui.querySelector(".msg").classN
 const hud = l => `<div class="hud"><span>${l}</span><button data-do="snd">${s.snd ? "Sonido sí" : "Sonido no"}</button></div>`;
 
 function draw() {
-  T.forEach(clearTimeout); T = []; keep();
+  T.forEach(clearTimeout); T = []; keep(); paso(s.v === "noche" ? "msg" + (s.i + 1) : s.v);
   const isEnd = ["fin", "finc", "firma", "hecho"].includes(s.v); end.hidden = !isEnd; ui.hidden = isEnd; (isEnd ? ui : end).innerHTML = "";
   ui.classList.toggle("cv", ["charla", "habla"].includes(s.v));
   $("dawn").style.opacity = ["charla", "conoce"].includes(s.v) ? .12 : s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
@@ -84,7 +96,7 @@ function draw() {
     check();
   } else if (s.v === "noche") {
     const m = s.night[s.i]; cam(s.i); s.r.forEach((a, k) => lit(k, K[a])); lit(s.i, "#ffd08a", 1);
-    ui.innerHTML = `${hud(`${hh(m.h)}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div>`;
+    ui.innerHTML = `${hud(`${hh(m.h)}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div><p class="sm help" style="margin-top:12px">¿Necesitas ayuda tú? ${ayuda()}</p>`;
     later(() => { tone(880); tone(1320, .4); t0 = Date.now(); later(() => $("act").hidden = false, bubble(m.t)); }, s.i ? 900 : 1600);
   } else if (s.v === "conoce") {
     cam(-1); dark(); lit(3, "#ffd08a", 1);
@@ -184,6 +196,8 @@ function send() {
   const L = [all.includes("p") && (used.p ? "r" : "p"), all.includes("c") && "c", isQ(t) && tm >= 0 && !(all.includes("a") && s.turn >= C.pasos.length) && "t" + tm, all.includes("a") && "a", !isQ(t) && all.includes("e") && "e", isQ(t) && s.turn && "q"].filter(k => k && !used[k]);
   const k = L[0] || "", say = k[0] === "t" ? C.temas[k[1]][1] : C.reac[k]; if (k) used[k] = 1;
   if (s.turn < C.pasos.length) { const M = [say, C.pasos[s.turn]].filter(Boolean); s.turn++; s.br = k; reply(M); }
+  // Si en el último mensaje se atrevió a preguntar por el suicidio, la conversación no se corta ahí: puede contestarle.
+  else if (k === "p" && C.id !== "lucia") { s.br = "p"; reply([say]); }
   else { s.over = true; reply([k !== "a" && k !== "e" && say, s.did[C.id].a ? C.fin.a : C.fin.n].filter(Boolean), finishChat); }
 }
 function skipHabla(fromChat) {
@@ -263,7 +277,7 @@ document.addEventListener("click", async e => {
     case "quien": tone(520); s.v = "quien"; draw(); break;
     case "noche": {
       b.disabled = true; b.textContent = "Abriendo…";
-      try { const d = await (await fetch(`${API}deck?pais=${s.country}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charlas = d.charlas; s.ci = 0; s.charla = s.charlas[0]; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
+      try { const d = await (await fetch(`${API}deck?pais=${s.country}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { s.auto = 1; keep(); qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charlas = d.charlas; s.ci = 0; s.charla = s.charlas[0]; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
     case "conoce": case "firma": s.v = D.do; draw(); break;
@@ -313,5 +327,5 @@ document.addEventListener("input", e => {
 if (TEST) { const d = document.createElement("div"); d.className = "test"; d.textContent = "Modo prueba: no cuenta en los resultados"; $("app").append(d); document.body.classList.add("tst"); }
 if (!s.country) fetch("https://api.somosbivec.com/api/geo").then(r => r.json()).then(d => { if (!s.country && PAIS[d?.country_iso]) { s.country = d.country_iso; if ($("pais")) { $("pais").value = s.country; check(); } } }).catch(() => {});
 if (s.v === "noche" && s.r.length > s.i) { if (s.i < s.night.length - 1) { s.i = s.r.length; draw(); } else step(1, "fin"); }
-else { s.wait = false; draw(); }
+else { s.wait = false; draw(); if (s.auto) { s.auto = 0; keep(); if (s.v === "quien" && !$("go").disabled) $("go").click(); } } // tras una versión nueva, sigue solo
 })();
