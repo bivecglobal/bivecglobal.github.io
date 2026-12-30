@@ -489,6 +489,10 @@
    [
     "¿En qué se diferencia la V de Aiken del alfa de Cronbach?",
     "La V de Aiken resume lo que opinan los expertos sobre el contenido, antes de aplicar el cuestionario. El alfa de Cronbach mide si las respuestas de las personas son consistentes entre sí, después de aplicarlo. En una tesis se suelen reportar las dos."
+   ],
+   [
+    "¿Dónde descargo la plantilla de V de Aiken en Excel o el resultado en PDF?",
+    "La plantilla de Excel y la ficha para jueces en Word se bajan gratis en esta página. La tabla del resultado se descarga en Word; desde ahí puedes guardarla como PDF."
    ]
   ],
   "/escala-rosenberg/": [
@@ -503,6 +507,146 @@
    [
     "¿Se puede usar con adolescentes?",
     "Sí. Rosenberg la creó en 1965 con estudiantes adolescentes. Si vas a aplicarla a menores, pide el consentimiento de sus padres o tutores y compara con valores de referencia de una edad parecida."
+   ],
+   [
+    "¿Cómo se interpreta el resultado? Pequeño manual",
+    "Un total alto indica que la persona se valora de forma positiva. Uno bajo indica autocrítica frecuente y conviene explorar qué está pasando en su vida. La interpretación mejora si comparas con personas de edad y país parecidos. No es un diagnóstico."
+   ]
+  ],
+  "/phq-9/": [
+   [
+    "¿Qué es el PHQ-9 (Cuestionario de Salud del Paciente-9)?",
+    "Es un cuestionario de 9 preguntas sobre los síntomas de depresión de las últimas dos semanas. Su nombre en inglés es Patient Health Questionnaire-9."
+   ],
+   [
+    "¿Cómo se interpreta el puntaje?",
+    "El total va de 0 a 27: de 0 a 4 mínimo, de 5 a 9 leve, de 10 a 14 moderado, de 15 a 19 moderadamente grave y de 20 a 27 grave. Desde 10 conviene una valoración profesional. No es un diagnóstico."
+   ]
+  ],
+  "/herramientas/iramuteq-web-reinert/": [
+   [
+    "¿Dónde descargo IRaMuTeQ en español?",
+    "El programa original se baja gratis de su sitio oficial, iramuteq.org, y necesita tener R instalado. Esta página no es ese programa: es una alternativa en línea que hace la clasificación de Reinert sin descargar nada."
+   ],
+   [
+    "Tutorial: cómo usar esta alternativa a IRaMuTeQ",
+    "1. Sube tu Excel, Word o archivo de texto con las entrevistas o respuestas abiertas. 2. Elige la columna que quieres analizar. 3. Revisa las clases de palabras y las citas que las representan. 4. Descarga el gráfico y la tabla para tu trabajo."
+   ],
+   [
+    "¿Qué software usar para analizar entrevistas?",
+    "Si necesitas agrupar temas por las palabras que se repiten juntas, sirven IRaMuTeQ o esta herramienta. Si vas a codificar a mano, son más adecuados programas como ATLAS.ti o NVivo, que son de pago."
+   ]
+  ],
+  "/guias/iramuteq-error-r-mac-windows-alternativa-online/": [
+   [
+    "¿Se puede descargar IRaMuTeQ para Mac?",
+    "Sí. Descarga (download) la versión para Mac desde el sitio oficial, iramuteq.org. También necesitas R y XQuartz. Si no abre o da error, esta guía explica cómo resolverlo o cómo hacer el análisis en línea."
+   ]
+  ],
+  "/herramientas/alfa-cronbach-omega/": [
+   [
+    "¿Qué hago primero, la V de Aiken o el alfa de Cronbach?",
+    "Primero la V de Aiken: los expertos revisan si las preguntas son adecuadas. Después aplicas el cuestionario a un grupo piloto y calculas el alfa de Cronbach para ver si las respuestas son consistentes."
+   ]
+  ],
+  "/riesgo-psicosocial-ecuador/": [
+   [
+    "¿Qué acuerdo ministerial regula el riesgo psicosocial en Ecuador?",
+    "El Acuerdo Ministerial MDT-2025-102, reformado por el MDT-2025-186. Reemplazó al MDT-2017-0082, que ya no está vigente. Se aplica junto con el Decreto Ejecutivo 255 y el Acuerdo MDT-2024-196."
+   ]
+  ],
+  "/riesgo-psicosocial-ecuador/recursos/": [
+   [
+    "¿Dónde descargo el programa de prevención de riesgo psicosocial de Ecuador en Word?",
+    "En esta página, gratis. Es un ejemplo completo de una empresa simulada de 60 empleados. Cambia los datos resaltados por los de tu empresa antes de usarlo; no lo subas al SUT tal como está."
+   ]
+  ],
+  "/nom-035/": [
+   [
+    "¿Cómo cumplir la NOM-035 paso a paso?",
+    "1. Cuenta cuántas personas trabajan en el centro. 2. Escribe y difunde la política de prevención. 3. Abre un buzón de quejas. 4. Aplica la Guía I para detectar acontecimientos traumáticos. 5. Si son más de 15 personas, aplica la Guía II o la III. 6. Escribe el informe y el programa de acciones. 7. Guarda las evidencias y repite la evaluación al menos cada dos años."
+   ]
+  ],
+  "/orientacion-vocacional/": [
+   [
+    "¿Qué carreras corresponden a cada código de Holland?",
+    "Realista (R): ingenierías, mecánica, agronomía. Investigativo (I): medicina, biología, ciencia de datos. Artístico (A): diseño, música, arquitectura. Social (S): psicología, docencia, enfermería. Empresarial (E): administración, derecho, ventas. Convencional (C): contabilidad, finanzas, archivo. La mayoría de las personas combina dos o tres letras."
+   ]
+  ],
+  "/orientacion-vocacional/adultos/": [
+   [
+    "¿Qué carrera estudiar después de los 30?",
+    "Parte de lo que ya sabes hacer y de lo que te interesa hoy, no solo de lo que elegiste a los 18. El test vocacional gratuito te muestra tus áreas de interés. Después compara duración, costo, horario y salida laboral de dos o tres opciones reales en tu ciudad."
+   ]
+  ],
+  "/orientacion-vocacional/orientadores-colegios/": [
+   [
+    "¿Cómo aplicar un test vocacional a todo un curso?",
+    "1. Pide el consentimiento de los padres si son menores. 2. Abre el modo para colegios y crea el grupo. 3. Cada estudiante de bachillerato responde con un código, sin su nombre. 4. Descarga el informe del grupo y los individuales. 5. Habla del resultado con cada estudiante."
+   ]
+  ],
+  "/orientacion-vocacional/holland-vs-chaside/": [
+   [
+    "¿Qué test vocacional usar en una tesis?",
+    "Conviene uno con respaldo publicado, permiso de uso claro y validez conocida en tu población. El de Holland (O*NET Mini-IP) cumple mejor esos puntos que CHASIDE. Consulta siempre con tu tutor."
+   ]
+  ],
+  "/tesis/": [
+   [
+    "¿Dónde encuentro escalas psicológicas gratis con permiso para tesis?",
+    "En la tabla de esta página. Cada escala indica qué mide, para quién sirve, su licencia y cómo citarla. Si tu universidad pide un permiso escrito, usa el texto de la licencia como respaldo."
+   ],
+   [
+    "¿Cómo elijo un instrumento validado para mi tesis de psicología?",
+    "Comprueba cuatro cosas: que mida tu variable, que esté validado en tu idioma y país o en uno parecido, que su fiabilidad esté publicada y que puedas usarlo sin infringir su licencia."
+   ]
+  ],
+  "/herramientas/tabla-1-clinica/": [
+   [
+    "¿Cómo hacer la Tabla 1 de un artículo médico?",
+    "1. Pon en columnas los grupos que comparas y en filas las características de los participantes. 2. Usa media y desviación estándar si la variable es normal, o mediana y rango intercuartílico si no lo es. 3. Usa número y porcentaje en las categorías. 4. Explica en la nota qué prueba usaste. Esta herramienta hace los cuatro pasos con tu archivo."
+   ]
+  ],
+  "/herramientas/generador-baremos-percentiles/": [
+   [
+    "¿Cómo hacer baremos bajo, medio y alto en Excel?",
+    "Calcula los percentiles 33 y 66 de tus puntajes. Con los datos en A2:A201: =PERCENTIL(A2:A201;0,33) y =PERCENTIL(A2:A201;0,66). Hasta el primer valor es bajo, entre los dos es medio y por encima es alto. Esta página lo hace sola y te da la tabla lista."
+   ]
+  ],
+  "/burnout-laboral/meta-analisis-regema/": [
+   [
+    "¿Cuál es el alfa de Cronbach del CBI en español?",
+    "Depende del estudio y de la escala. Este metaanálisis del Copenhagen Burnout Inventory reúne los valores publicados en español y los combina; el resultado y su intervalo están en las tablas de esta página."
+   ]
+  ],
+  "/test-burnout-cbi/recursos": [
+   [
+    "¿Cómo puntuar el Copenhagen Burnout Inventory?",
+    "Convierte cada respuesta a 0, 25, 50, 75 o 100, invierte el ítem 13 y promedia por escala. El manual y los archivos de cálculo de esta página lo explican con ejemplos."
+   ]
+  ],
+  "/test-orientacion-vocacional/recursos": [
+   [
+    "¿El test de Holland tiene validez en español?",
+    "El manual reúne la evidencia disponible, cómo se tradujo el cuestionario y sus límites. Revísalo antes de usarlo en una investigación y cita la versión exacta que aplicaste."
+   ]
+  ],
+  "/colaborar/": [
+   [
+    "¿Cómo saber si mi base de encuestas tiene respuestas falsas?",
+    "Busca tres señales: personas que contestaron demasiado rápido, que marcaron lo mismo en casi todo o que se contradicen en preguntas parecidas. El limpiador de encuestas de BIVEC las marca por ti; tú decides si las quitas y lo explicas en tu método."
+   ]
+  ],
+  "/instituciones/": [
+   [
+    "¿Cuánto cuesta el software para aplicar tests psicológicos?",
+    "Las evaluaciones individuales y los grupos de hasta 200 personas son gratis. El Pase de Estudio cuesta 29 dólares, un solo pago. El plan Pro para psicólogos y centros cuesta 149 dólares al año."
+   ]
+  ],
+  "/studio/": [
+   [
+    "¿Puedo analizar datos de SPSS online gratis?",
+    "Sí. Abre tu archivo .sav, Excel o CSV en el navegador y haz tablas y gráficas para tu tesis. El archivo no sale de tu equipo."
    ]
   ]
  },
