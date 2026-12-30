@@ -289,7 +289,7 @@
     });
     var domains = spec.domains.map(function (d, di) {
       var raw = domSums[di];
-      var t = Math.max(20, Math.min(80, 50 + 10 * ((raw - d.mean) / d.sd)));
+      var t = Math.round(10 * Math.max(20, Math.min(80, 50 + 10 * ((raw - d.mean) / d.sd)))) / 10;
       var band = t < 45 ? "Baixo" : t <= 55 ? "Médio" : "Alto";
       var desc = t < 45 ? d.descLo : t <= 55 ? d.descMid : d.descHi;
       return { code: d.code, name: d.name, poleLo: d.poleLo, poleHi: d.poleHi, raw: raw, t: t, band: band, desc: desc };

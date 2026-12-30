@@ -78,3 +78,8 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /acerca/ /nosotros/ 301
 /preservacion/ /permanencia/ 301
 /test-phq-gad-es/archivos/Anexo1_Cuadernillo_PHQ9_GAD7_Imprimible.pdf /test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf 301
+# Direcciones del sitio anterior que los buscadores aún muestran
+/inicio / 301
+/inicio/ / 301
+/en/favicon.svg /favicon.svg 301
+/pt/favicon.svg /favicon.svg 301

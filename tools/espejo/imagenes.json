@@ -1,4 +1,46 @@
 {
+ "/en/big-five-personality-test/": {
+  "alt": "Example Big Five personality test report with the five trait scores",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 1174,
+  "src": "/en/img/big-five-personality-test-report-example.webp",
+  "w": 1200
+ },
+ "/en/burnout-test-cbi/": {
+  "alt": "Example Copenhagen Burnout Inventory (CBI) report with personal, work and client burnout scores",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 974,
+  "src": "/en/img/copenhagen-burnout-inventory-report-example.webp",
+  "w": 1200
+ },
+ "/en/holland-code-career-test/": {
+  "alt": "Example Holland code (RIASEC) career test report with the six interest scores",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 1263,
+  "src": "/en/img/holland-code-riasec-report-example.webp",
+  "w": 1200
+ },
+ "/en/phq-9-gad-7-test/": {
+  "alt": "Example PHQ-9 and GAD-7 report with depression and anxiety scores",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 777,
+  "src": "/en/img/phq-9-gad-7-report-example.webp",
+  "w": 1200
+ },
+ "/en/rosenberg-self-esteem-scale/": {
+  "alt": "Example Rosenberg Self-Esteem Scale report with the total score",
+  "cap": "Results section of the report you get at the end, filled in with sample answers.",
+  "h": 610,
+  "src": "/en/img/rosenberg-self-esteem-scale-report-example.webp",
+  "w": 1200
+ },
+ "/en/survey-data-cleaner/": {
+  "alt": "Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after",
+  "cap": "Actual output from this tool with its 300-response sample survey.",
+  "h": 662,
+  "src": "/en/tools/img/example-survey-data-cleaning.webp",
+  "w": 1200
+ },
  "/en/tools/aikens-v-content-validity/": {
   "alt": "Example APA 7 table: Aiken's V content validity coefficients and 95% confidence intervals (5 expert judges)",
   "cap": "Aiken's V content validity coefficients and 95% confidence intervals (5 expert judges). Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -209,6 +251,13 @@
   "src": "/en/tools/img/apa7-table-example-student-t-test.webp",
   "w": 1200
  },
+ "/en/tools/table-1-generator/": {
+  "alt": "Example: Table 1 with participant characteristics by group, p-values and SMD",
+  "cap": "Table 1 with participant characteristics by group, p-values and SMD. Actual output from this tool with its sample data. Yours downloads in this same format.",
+  "h": 932,
+  "src": "/en/tools/img/example-table-1-generator.webp",
+  "w": 1200
+ },
  "/en/tools/which-statistical-test-selector/": {
   "alt": "Example APA 7 table: Correlation between Academic_Stress and Performance (n = 15)",
   "cap": "Correlation between Academic_Stress and Performance (n = 15). Actual output from this tool with its sample data. Yours downloads in this same format.",
@@ -221,6 +270,20 @@
   "cap": "Wilcoxon signed-rank test between Pre_Stress and Post_Stress (n = 10). Actual output from this tool with its sample data. Yours downloads in this same format.",
   "h": 675,
   "src": "/en/tools/img/apa7-table-example-wilcoxon-signed-rank.webp",
+  "w": 1200
+ },
+ "/fr/echelle-estime-de-soi-rosenberg/": {
+  "alt": "Exemple de rapport de l’échelle d’estime de soi de Rosenberg avec le score total",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 610,
+  "src": "/fr/img/exemple-rapport-echelle-estime-de-soi-rosenberg.webp",
+  "w": 1200
+ },
+ "/fr/nettoyer-enquete-excel/": {
+  "alt": "Exemple d’enquête nettoyée : 300 réponses, valides et à vérifier, avec la fidélité avant et après",
+  "cap": "Résultat réel de cet outil avec son enquête d’exemple de 300 réponses.",
+  "h": 662,
+  "src": "/fr/outils/img/exemple-nettoyage-enquete-likert.webp",
   "w": 1200
  },
  "/fr/outils/alpha-cronbach-omega-mcdonald/": {
@@ -298,6 +361,13 @@
   "cap": "Étalonnage et répartition des niveaux pour Climat de travail (score total) (n = 30). Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
   "h": 675,
   "src": "/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp",
+  "w": 1200
+ },
+ "/fr/outils/generateur-tableau-1/": {
+  "alt": "Exemple : Tableau 1 des caractéristiques des participants par groupe, valeur p et SMD",
+  "cap": "Tableau 1 des caractéristiques des participants par groupe, valeur p et SMD. Résultat réel de cet outil avec ses données d’exemple. Le vôtre se télécharge dans ce même format.",
+  "h": 934,
+  "src": "/fr/outils/img/exemple-generateur-tableau-1.webp",
   "w": 1200
  },
  "/fr/outils/graphique-bland-altman/": {
@@ -447,6 +517,34 @@
   "src": "/fr/outils/img/exemple-tableau-apa7-v-aiken-validite-contenu.webp",
   "w": 1200
  },
+ "/fr/test-big-five/": {
+  "alt": "Exemple de rapport du test de personnalité Big Five avec les scores des cinq dimensions",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 1174,
+  "src": "/fr/img/exemple-rapport-test-big-five.webp",
+  "w": 1200
+ },
+ "/fr/test-burnout-cbi/": {
+  "alt": "Exemple de rapport du test de burnout CBI avec les scores personnel, professionnel et relationnel",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 974,
+  "src": "/fr/img/exemple-rapport-test-burnout-cbi.webp",
+  "w": 1200
+ },
+ "/fr/test-holland-riasec/": {
+  "alt": "Exemple de rapport du test d’orientation de Holland (RIASEC) avec les six scores d’intérêt",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 1452,
+  "src": "/fr/img/exemple-rapport-test-holland-riasec.webp",
+  "w": 1200
+ },
+ "/fr/test-phq-9-gad-7/": {
+  "alt": "Exemple de rapport PHQ-9 et GAD-7 avec les scores de dépression et d’anxiété",
+  "cap": "Partie des résultats du rapport que vous obtenez à la fin, remplie avec des réponses d’exemple.",
+  "h": 777,
+  "src": "/fr/img/exemple-rapport-phq-9-gad-7.webp",
+  "w": 1200
+ },
  "/herramientas/alfa-cronbach-omega/": {
   "alt": "Tabla APA 7 de ejemplo: Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12)",
   "cap": "Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -587,6 +685,13 @@
   "src": "/herramientas/img/ejemplo-tabla-apa7-kruskal-wallis.webp",
   "w": 1200
  },
+ "/herramientas/limpiar-encuestas-excel/": {
+  "alt": "Ejemplo de encuesta limpia: 300 respuestas, 257 válidas y 43 por revisar, con la fiabilidad antes y después",
+  "cap": "Resultado real de esta herramienta con su encuesta de ejemplo de 300 respuestas.",
+  "h": 662,
+  "src": "/herramientas/img/ejemplo-limpiar-encuesta-likert.webp",
+  "w": 1200
+ },
  "/herramientas/machine-learning-redes-neuronales/": {
   "alt": "Ejemplo: Resultado de un modelo de machine learning entrenado en el navegador",
   "cap": "Resultado de un modelo de machine learning entrenado en el navegador. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -636,6 +741,13 @@
   "src": "/herramientas/img/ejemplo-tabla-apa7-t-de-student.webp",
   "w": 1200
  },
+ "/herramientas/tabla-1-clinica/": {
+  "alt": "Ejemplo: Tabla 1 con las características de los participantes por grupo, valor p y SMD",
+  "cap": "Tabla 1 con las características de los participantes por grupo, valor p y SMD. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
+  "h": 934,
+  "src": "/herramientas/img/ejemplo-tabla-1-clinica.webp",
+  "w": 1200
+ },
  "/herramientas/tabla-descriptivos-correlaciones-apa7/": {
   "alt": "Tabla APA 7 de ejemplo: Estadísticos descriptivos, asimetría y curtosis de las variables del estudio",
   "cap": "Estadísticos descriptivos, asimetría y curtosis de las variables del estudio. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
@@ -669,6 +781,27 @@
   "cap": "Coeficientes de validez de contenido V de Aiken e intervalos de confianza al 95 % (5 jueces expertos). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.",
   "h": 705,
   "src": "/herramientas/img/ejemplo-tabla-apa7-v-de-aiken.webp",
+  "w": 1200
+ },
+ "/pt/big-five/": {
+  "alt": "Exemplo de relatório do teste de personalidade Big Five com a pontuação dos cinco fatores",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 1174,
+  "src": "/pt/img/exemplo-relatorio-teste-big-five.webp",
+  "w": 1200
+ },
+ "/pt/burnout-laboral/": {
+  "alt": "Exemplo de relatório do teste de burnout CBI com as pontuações pessoal, no trabalho e com clientes",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 974,
+  "src": "/pt/img/exemplo-relatorio-teste-burnout-cbi.webp",
+  "w": 1200
+ },
+ "/pt/escala-rosenberg/": {
+  "alt": "Exemplo de relatório da Escala de Autoestima de Rosenberg com a pontuação total",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 610,
+  "src": "/pt/img/exemplo-relatorio-escala-autoestima-rosenberg.webp",
   "w": 1200
  },
  "/pt/ferramentas/alfa-cronbach-omega/": {
@@ -839,6 +972,13 @@
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-regressao-linear-simples.webp",
   "w": 1200
  },
+ "/pt/ferramentas/tabela-1-clinica/": {
+  "alt": "Exemplo: Tabela 1 com as características dos participantes por grupo, valor de p e SMD",
+  "cap": "Tabela 1 com as características dos participantes por grupo, valor de p e SMD. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
+  "h": 934,
+  "src": "/pt/ferramentas/img/exemplo-tabela-1-clinica.webp",
+  "w": 1200
+ },
  "/pt/ferramentas/tabela-descritivas-correlacoes-apa7/": {
   "alt": "Exemplo de tabela APA 7: Estatísticas descritivas, assimetria e curtose das variáveis do estudo",
   "cap": "Estatísticas descritivas, assimetria e curtose das variáveis do estudo. Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.",
@@ -895,20 +1035,6 @@
   "src": "/pt/ferramentas/img/exemplo-tabela-apa7-v-de-aiken.webp",
   "w": 1200
  },
- "/herramientas/limpiar-encuestas-excel/": {
-  "alt": "Ejemplo de encuesta limpia: 300 respuestas, 257 válidas y 43 por revisar, con la fiabilidad antes y después",
-  "cap": "Resultado real de esta herramienta con su encuesta de ejemplo de 300 respuestas.",
-  "h": 662,
-  "src": "/herramientas/img/ejemplo-limpiar-encuesta-likert.webp",
-  "w": 1200
- },
- "/en/survey-data-cleaner/": {
-  "alt": "Example of a cleaned survey: 300 responses, valid ones and ones to review, with reliability before and after",
-  "cap": "Actual output from this tool with its 300-response sample survey.",
-  "h": 662,
-  "src": "/en/tools/img/example-survey-data-cleaning.webp",
-  "w": 1200
- },
  "/pt/limpeza-dados-questionario/": {
   "alt": "Exemplo de questionário limpo: 300 respostas, válidas e a revisar, com a confiabilidade antes e depois",
   "cap": "Resultado real desta ferramenta com o questionário de exemplo de 300 respostas.",
@@ -916,11 +1042,18 @@
   "src": "/pt/ferramentas/img/exemplo-limpeza-questionario-likert.webp",
   "w": 1200
  },
- "/fr/nettoyer-enquete-excel/": {
-  "alt": "Exemple d’enquête nettoyée : 300 réponses, valides et à vérifier, avec la fidélité avant et après",
-  "cap": "Résultat réel de cet outil avec son enquête d’exemple de 300 réponses.",
-  "h": 662,
-  "src": "/fr/outils/img/exemple-nettoyage-enquete-likert.webp",
+ "/pt/orientacao-vocacional/": {
+  "alt": "Exemplo de relatório do teste vocacional de Holland (RIASEC) com os seis interesses",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 1356,
+  "src": "/pt/img/exemplo-relatorio-teste-vocacional-riasec.webp",
+  "w": 1200
+ },
+ "/pt/phq-gad/": {
+  "alt": "Exemplo de relatório PHQ-9 e GAD-7 com a pontuação de depressão e ansiedade",
+  "cap": "Parte de resultados do relatório que você recebe no final, preenchida com respostas de exemplo.",
+  "h": 777,
+  "src": "/pt/img/exemplo-relatorio-phq-9-gad-7.webp",
   "w": 1200
  }
 }

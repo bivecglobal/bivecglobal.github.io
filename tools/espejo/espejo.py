@@ -212,7 +212,7 @@ def mete(s, marca, bloque):
     s = re.sub(r'\n?<!-- ' + marca + r':INI -->[\s\S]*?<!-- ' + marca + r':FIN -->', '', s)
     if not bloque: return s
     b = f'\n<!-- {marca}:INI -->{bloque}<!-- {marca}:FIN -->'
-    for m in (r'\s*<aside class="wb-next-strip', r'\s*<div class="bvc-fresh-meta"', r'\s*</main>'):
+    for m in (r'\s*<section class="bpt-faq"', r'\s*<aside class="wb-next-strip', r'\s*<div class="bvc-fresh-meta"', r'\s*</main>'):
         k = re.search(m, s)
         if k: return s[:k.start()] + b + s[k.start():]
     return s
@@ -228,6 +228,11 @@ def con_imagen(s, url, l):
     s = re.sub(r'((?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + U + d['src'], s)
     if 'max-image-preview:large' not in s: s = re.sub(r'(<link rel="canonical")', r'<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />\n  \1', s, count=1) if 'name="robots"' not in s else s
     return s
+SOCIAL = {'/studio/': '/herramientas/bioplot-graficas-cientificas/', '/herramientas/': '/herramientas/alfa-cronbach-omega/', '/evaluacion/': '/big-five/'}
+def portada_social(s, es, l):
+    """Páginas índice: al compartirlas sale una imagen real en su idioma."""
+    d = IMG.get(RUTAS.get(SOCIAL.get(es), {}).get(l))
+    return re.sub(r'((?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + 'https://somosbivec.com' + d['src'], s) if d else s
 def con_local(s, es, l):
     q = (LOCAL.get('paginas', {}).get(l) or {}).get(es)
     if not q: return s
@@ -287,7 +292,7 @@ def arma(es, l, L):
     o = o.replace('href="/">Español', f'href="{es}">Español')
     for k in LANGS:
         if k != l: o = re.sub(r'<a href="/' + k + r'/"([^>]*)>(English|Português|Français)', lambda m: f'<a href="{RUTAS[es][k]}"{m.group(1)}>{m.group(2)}', o)
-    o = con_imagen(con_local(o, es, l), RUTAS[es][l], l)
+    o = portada_social(con_imagen(con_local(o, es, l), RUTAS[es][l], l), es, l)
     o = re.sub(r'"/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7\.docx"( download)?', lambda _: '"' + RUTAS['/herramientas/formato-juicio-expertos-word/'][l] + '"', o)
     if es == '/voluntariado/': o = re.sub(r'\s*<p><a href="/segunda-mirada/resultados/"[\s\S]*?</p>', '', o)
     o = solido(o, l)

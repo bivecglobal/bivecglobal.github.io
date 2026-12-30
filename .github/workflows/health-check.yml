@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -90,6 +92,10 @@ jobs:
             if f.endswith("index.html") and not f.startswith(("app/", "planes/", "portada/", "segunda-mirada/panel/", "orientacion-vocacional/archivos/", "embed/linea-ayuda/")):
               rel = f[:-len("index.html")]
               urls.append("https://somosbivec.com/" + rel)
+          if "sitemap.xml" in changed:
+            import re, datetime
+            corte = (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
+            urls += [u for u, d in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([0-9-]+)", open("sitemap.xml", encoding="utf8").read()) if d >= corte]
           if not urls:
             print("IndexNow: no public HTML URLs modified")
             raise SystemExit(0)
@@ -97,7 +103,7 @@ jobs:
             "host": "somosbivec.com",
             "key": "7b72fed4dd2642beb8f8f5f8cfc640f1",
             "keyLocation": "https://somosbivec.com/7b72fed4dd2642beb8f8f5f8cfc640f1.txt",
-            "urlList": sorted(set(urls))[:100]
+            "urlList": sorted(set(urls))[:10000]
           }).encode("utf-8")
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
           with urllib.request.urlopen(req, timeout=15) as r:

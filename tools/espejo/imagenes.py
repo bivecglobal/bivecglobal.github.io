@@ -13,6 +13,7 @@ G = {  # gráficos de Studio: título por idioma
  'curva-roc-delong': ('#stMainSvgStage svg', {'es': 'Curva ROC con AUC y comparación de DeLong', 'en': 'ROC curve with AUC and DeLong comparison', 'pt': 'Curva ROC com AUC e comparação de DeLong', 'fr': 'Courbe ROC avec AUC et comparaison de DeLong'}),
  'grafico-bland-altman': ('#stMainSvgStage svg', {'es': 'Gráfico de Bland-Altman con sesgo y límites de acuerdo', 'en': 'Bland-Altman plot with bias and limits of agreement', 'pt': 'Gráfico de Bland-Altman com viés e limites de concordância', 'fr': 'Graphique de Bland-Altman avec biais et limites d’agrément'}),
  'iramuteq-web-reinert': ('#stMainSvgStage svg', {'es': 'Dendrograma de clases de palabras con el método Reinert', 'en': 'Word-class dendrogram using the Reinert method', 'pt': 'Dendrograma de classes de palavras com o método Reinert', 'fr': 'Dendrogramme des classes de mots selon la méthode Reinert'}),
+ 'tabla-1-clinica': ('#stPubTable', {'es': 'Tabla 1 con las características de los participantes por grupo, valor p y SMD', 'en': 'Table 1 with participant characteristics by group, p-values and SMD', 'pt': 'Tabela 1 com as características dos participantes por grupo, valor de p e SMD', 'fr': 'Tableau 1 des caractéristiques des participants par groupe, valeur p et SMD'}),
  'psicometria-redes': ('#netSvgContainer svg', {'es': 'Red psicométrica de síntomas con sus conexiones', 'en': 'Psychometric network of symptoms and their connections', 'pt': 'Rede psicométrica de sintomas e suas conexões', 'fr': 'Réseau psychométrique des symptômes et de leurs liens'}),
  'machine-learning-redes-neuronales': ('.ml-svg-card svg', {'es': 'Resultado de un modelo de machine learning entrenado en el navegador', 'en': 'Result of a machine learning model trained in the browser', 'pt': 'Resultado de um modelo de machine learning treinado no navegador', 'fr': 'Résultat d’un modèle de machine learning entraîné dans le navigateur'}),
 }
@@ -45,7 +46,7 @@ def main(base, solo):
                     sel, T = G[slug]; slug == 'formato-juicio-expertos-word' and (g.click('[role=tab]:nth-child(2)'), g.set_viewport_size({'width': 1400, 'height': 1400}), g.add_style_tag(content='#pvBox{max-height:none!important;width:1050px}#pvBox .pv-tbl th,#pvBox .pv-tbl td{overflow-wrap:normal;word-break:normal}'), g.wait_for_timeout(300)); tit = T[l]; pre = PRE[l][1]; alt = ALTG[l] + tit
                     v = g.query_selector(sel)
                     if not v: print('SIN GRAFICO', u); c.close(); continue
-                    v.scroll_into_view_if_needed(); png = v.screenshot(); import base64
+                    slug == 'tabla-1-clinica' and g.add_style_tag(content='#stPubTable button{display:none!important}'); v.scroll_into_view_if_needed(); png = v.screenshot(); import base64
                     w = f'<p class="n" style="font-family:Inter,sans-serif;margin-bottom:20px">{E(tit)}</p><img style="width:100%;height:auto" src="data:image/png;base64,{base64.b64encode(png).decode()}">'
                 h = c.new_page(); h.set_viewport_size({'width': 1200, 'height': 675});
                 h.set_content(f'<html lang="{l}"><style>{CSS}</style><div class="k">{w}<div class="p"><span>BIVEC Open Lab</span><span>somosbivec.com</span></div></div>'); h.wait_for_timeout(250)

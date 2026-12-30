@@ -23,6 +23,7 @@ def motor(l):
     if l == 'en': s = s.replace('.replace(".", ",")', '').replace('15 a 20', '15 to 20')
     else: s = s.replace('15 a 20', '15 à 20')
     s = s.replace('" de " + N + ")"', '" of " + N + ")"' if l == 'en' else '" sur " + N + ")"').replace("</strong> de '", "</strong> of '" if l == 'en' else "</strong> sur '").replace('" de 40 · "', '" of 40 · "' if l == 'en' else '" sur 40 · "')
+    s = s.replace('" de 20', '" of 20' if l == 'en' else '" sur 20').replace('"120 de 120"', '"120 of 120"' if l == 'en' else '"120 sur 120"')
     for n in ('27', '21', '48'): s = s.replace(f'" de {n} · "', f'" of {n} · "' if l == 'en' else f'" sur {n} · "')
     s = s.replace('" de 3)."', '" of 3)."' if l == 'en' else '" sur 3)."').replace('.join(" e ")', '.join(" and ")' if l == 'en' else '.join(" et ")').replace("'º · '", "' · '")
     return '/* Generado por tools/espejo/testes.py: no editar aquí. */\n' + s[s.index('(function'):]
@@ -67,13 +68,20 @@ def paginas(l):
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
   <script src="/shared/bivec-informe.js?v=20261229v394" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
-  <script src="/shared/i18n/{l}/bivec-testes.js?v={V}" defer></script>
+  <script src="/shared/i18n/{l}/bivec-testes.js?v=20261230v398" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>
 </body>
 </html>
 '''
-        o = e.pon_alternos(head, d['es']) + body; n += e.escribe(d['u'][1:] + 'index.html', o)
+        o = e.con_imagen(e.pon_alternos(head, d['es']) + body, d['u'], l); n += e.escribe(d['u'][1:] + 'index.html', o)
         print(l, k, 'palabras', len(re.sub(r'<[^>]+>', ' ', o[o.index('<main'):o.index('</main>')]).split()))
+    return n
+def imagenes():
+    """Tests en portugués: su imagen de ejemplo. Páginas índice: al compartirlas sale una imagen real en su idioma."""
+    n = 0
+    for u in ('/pt/big-five/', '/pt/phq-gad/', '/pt/burnout-laboral/', '/pt/escala-rosenberg/', '/pt/orientacao-vocacional/'): n += e.escribe(u[1:] + 'index.html', e.con_imagen(e.lee(u[1:] + 'index.html'), u, 'pt'))
+    for l in e.LANGS: f = e.RUTAS['/studio/'][l][1:] + 'index.html'; n += e.escribe(f, e.portada_social(e.lee(f), '/studio/', l))
     return n
 if __name__ == '__main__':
     for l in ('en', 'fr'): print(l, e.escribe(f'shared/i18n/{l}/bivec-testes.js', motor(l)), e.escribe(f'shared/i18n/{l}/bivec-testes-data.js', datos(l)), paginas(l))
+    print('imagenes', imagenes())
