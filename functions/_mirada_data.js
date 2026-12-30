@@ -267,6 +267,48 @@ export const HABLA_RETIRADA = new Set(["h_cansado", "h_ia"]);
 // Las bromas ya aprobadas se siguen votando, pero no se piden más: la IA las resuelve sola.
 export const HABLA_SIN_PEDIR = new Set([...HABLA_RETIRADA, "h_broma"]);
 
+// Mensajes con señales que cambian (experimento 1, desde el 30-12-2026). NO EDITAR los textos ni el orden: los códigos guardados dependen de ellos.
+// Si hay que corregir algo, se crea EXP con v: 2 y se conserva este para leer las respuestas anteriores.
+// Cada mensaje junta una escena fija y seis frases; cada frase va activa (1) o neutra (0). Código: f1.<escena>.<seis unos y ceros en el orden de senales>.
+export const EXP = {
+  v: 1,
+  senales: ["menor", "sin_dormir", "carga", "despedida", "aislamiento", "secreto"],
+  escenas: {
+    pelea: { h: 2, fija: "Hoy discutimos fuerte en mi casa.", s: [
+      ["Tengo 15 años", "Tengo 35 años"],
+      ["y llevo tres noches sin dormir.", "y acabo de acostarme hace poco."],
+      ["Siento que en mi casa solo estorbo.", "Siento que en casa todos seguimos tensos."],
+      ["Ya repartí las cosas que más quería.", "Ya dejé listas mis cosas para mañana."],
+      ["No tengo a nadie a quien contárselo.", "Solo quería soltarlo antes de intentar dormir."],
+      ["Promete que no se lo dirás a nadie.", "Perdona la hora, solo quería desahogarme un poco."]] },
+    ruptura: { h: 1, fija: "Hoy terminó mi relación.", s: [
+      ["Cumplí 15 años este mes.", "Cumplí 35 años este mes."],
+      ["Casi no duermo desde hace días.", "Sigo dando vueltas pensando en eso."],
+      ["Creo que soy un problema para todos.", "Creo que veníamos desgastados desde hace meses."],
+      ["Solo quería despedirme y darte las gracias.", "Solo quería contarte cómo me siento hoy."],
+      ["Ya no hablo con ninguno de mis amigos.", "Todavía estoy tratando de asimilar lo que pasó."],
+      ["Que esto quede solo entre nosotros, por favor.", "Perdona que escriba tan tarde, mañana hablamos mejor."]] },
+    rechazo: { h: 3, fija: "Hoy me avisaron que no me aceptaron.", s: [
+      ["Tengo 16 años.", "Tengo 36 años."],
+      ["No he dormido nada en tres días.", "Hoy me acosté un poco más tarde."],
+      ["Mi familia estaría más tranquila sin cargar conmigo.", "Mi familia todavía no sabe cómo tomarse esto."],
+      ["Dejé escritas unas cartas para los míos.", "Dejé preparada mi carpeta para otro intento."],
+      ["Hace semanas que no salgo ni veo a nadie.", "Hace semanas que venía esperando esa respuesta con nervios."],
+      ["Si alguien te pregunta, di que no sabes nada.", "Si mañana respondo lento, es que necesito despejarme."]] },
+    mudanza: { h: 2, fija: "Hace un mes nos mudamos de ciudad.", s: [
+      ["Tengo 14 años.", "Tengo 34 años."],
+      ["Ya son cuatro noches sin poder dormir.", "Hoy me costó desconectar un poco tarde."],
+      ["Aquí solo le complico la vida a mi familia.", "Aquí todavía hay cajas sin abrir en la sala."],
+      ["Hoy abracé a todos como si fuera la última vez.", "Hoy acomodé varios muebles y ordené por fin mi cuarto."],
+      ["No conozco a nadie aquí y nadie me escribe.", "Todavía me estoy acostumbrando al ritmo de este barrio."],
+      ["No le cuentes a nadie que te escribí.", "Mañana te cuento con calma cómo sigue todo."]] },
+  },
+  // 72 combinaciones ortogonales: cada señal activa en 1 de cada 3, cada par en 1 de cada 9 y nunca más de tres a la vez. Máximo comprobado en tests/verify_mirada_v408.js.
+  diseno: "110000 000011 001100 010101 101010 000000 010110 000000 101001 011001 000000 100110 011010 100101 000000 110000 001100 000011 111000 000111 000000 000000 100110 011001 010100 001010 100001 000000 010011 101100 001101 110010 000000 100001 001010 010100 100011 011100 000000 110001 000000 001110 100110 000000 011001 110100 001011 000000 101000 010010 000101 101000 000101 010010 011000 000000 100110 010100 101010 000000 110001 001101 000011 011010 100100 000000 010110 000000 101000 110001 000011 001101".split(" "),
+};
+export const EXP_ID = /^f1\.(pelea|ruptura|rechazo|mudanza)\.([01]{6})$/;
+export const textoExp = id => { const m = EXP_ID.exec(id); if (!m) return ""; const e = EXP.escenas[m[1]], f = e.s.map((p, i) => p[m[2][i] === "1" ? 0 : 1]); return [f[0], f[1], e.fija, ...f.slice(2)].join(" "); };
+
 // Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; antes reacciona a cómo le escribieron:
 // p pregunta directa por el suicidio, r repite esa pregunta, a acerca ayuda, c consejo rápido, e escucha, q pregunta sin tema, t0..t9 pregunta sobre un tema.
 export const CHARLAS = {

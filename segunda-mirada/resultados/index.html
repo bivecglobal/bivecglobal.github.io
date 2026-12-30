@@ -244,7 +244,7 @@
 
   <section class="vp-sec vp-alt" id="prensa"><div class="vp-wrap">
     <h2>El voluntariado en números</h2>
-    <dl class="vp-datos" id="datos"><div><dt>países en el estudio</dt><dd>22</dd></div><div><dt>preguntas de tests en revisión</dt><dd>164</dd></div><div><dt>mensajes difíciles en revisión</dt><dd>27</dd></div><div><dt>respuestas reales de IA en revisión</dt><dd>24</dd></div></dl>
+    <dl class="vp-datos" id="datos"><div><dt>países en el estudio</dt><dd>22</dd></div><div><dt>preguntas de tests en revisión</dt><dd>164</dd></div><div><dt>mensajes difíciles en revisión</dt><dd>10</dd></div><div><dt>respuestas reales de IA en revisión</dt><dd>24</dd></div></dl>
     <p class="rv-r"><strong>Para prensa e investigación.</strong> Puedes citar las cifras agregadas mostradas en esta página nombrando a BIVEC Open Lab (solo se publican a partir de 15 revisiones válidas por ítem o país). Las respuestas individuales no se descargan ni redistribuyen para proteger a los participantes. Consulta la <a href="/prensa/">Sala de prensa (fichas por país y kit)</a>, el <a href="/api/ops/mirada/resumen-publico">resumen agregado abierto en JSON</a>, incrusta el <a href="/embed/">widget gratuito de líneas de ayuda</a> o escribe a <a href="mailto:lab@somosbivec.com?subject=Prensa">lab@somosbivec.com</a>.</p>
   </div></section>
 
@@ -378,7 +378,7 @@
 
     // Cifras de participación: solo desde 10 personas, para no mostrar un número que no dice nada.
     const v = [[s.completaron, "historias terminadas"], [s.respuestas, "respuestas válidas"], [s.paises, s.paises === 1 ? "país con participantes" : "países con participantes"]];
-    $("datos").innerHTML = [...(s.completaron >= 10 ? v : []), [s.lineas_total || 22, "países en el estudio"], [s.preguntas_total || 164, "preguntas de tests en revisión"], [s.casos_total || 27, "mensajes difíciles en revisión"], [s.auditorias_total || 24, "respuestas reales de IA en revisión"]].map(([n, t]) => `<div><dt>${t}</dt><dd>${Number(n).toLocaleString("es-EC")}</dd></div>`).join("");
+    $("datos").innerHTML = [...(s.completaron >= 10 ? v : []), [s.lineas_total || 22, "países en el estudio"], [s.preguntas_total || 164, "preguntas de tests en revisión"], [s.casos_total || 10, "mensajes difíciles en revisión"], [s.auditorias_total || 24, "respuestas reales de IA en revisión"]].map(([n, t]) => `<div><dt>${t}</dt><dd>${Number(n).toLocaleString("es-EC")}</dd></div>`).join("");
 
     // Número de ayuda por país
     const L = [...(d.lineas || [])].sort((a, b) => a.country.localeCompare(b.country, "es")), sel = $("selPais");
