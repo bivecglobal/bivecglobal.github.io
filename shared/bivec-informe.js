@@ -693,8 +693,17 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v424"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
-    function ponLogo(u) { E.logo = u; try { localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v425"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    /** En un dispositivo nuevo, el último logo guardado en la cuenta se pone solo. Si la persona lo quitó aquí, se respeta. */
+    async function traeLogo() {
+      try {
+        if (E.logo || !localStorage.getItem("bivec:session") || localStorage.getItem("bivec:sin_logo")) return;
+        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v425");
+        var L = await global.BivecLogos.lista(); if (!L.length || E.logo || !logoOk(L[0].data) || !act || act.el !== el) return;
+        E.logo = L[0].data; localStorage.setItem("bivec:report_logo_dataurl", E.logo); if (!directo || pro() || modo === "pro") pintaTodo();
+      } catch (e) {}
+    }
+    function ponLogo(u) { E.logo = u; try { localStorage.removeItem("bivec:sin_logo"); localStorage.setItem("bivec:report_logo_dataurl", u); } catch (x) {} modo = "pro"; crop = null; el.classList.remove("lado"); pintaTodo(); }
     function pintaTodo() { renderTop(); pintaDatos(); pintaLado(); pintaHoja(); }
 
     function abrirRecorte(dataUrl) {
@@ -711,7 +720,7 @@
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
     function paga() { mide("inf_pagar"); if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
-    pintaTodo(); el.querySelector("[data-a=cerrar]").focus();
+    pintaTodo(); el.querySelector("[data-a=cerrar]").focus(); traeLogo();
     el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f != null) { e.preventDefault(); e.target.blur(); } });
     el.addEventListener("input", function (e) {
@@ -742,12 +751,12 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v424"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v425"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;
       }
-      if (a === "sinlogo") { E.logo = ""; crop = null; try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch (x) {} pintaTodo(); return; }
+      if (a === "sinlogo") { E.logo = ""; crop = null; try { localStorage.setItem("bivec:sin_logo", "1"); localStorage.removeItem("bivec:report_logo_dataurl"); } catch (x) {} pintaTodo(); return; }
       if (a === "autollenar") {
         var filled = 0;
         m.secciones.forEach(function (sec, si) {
