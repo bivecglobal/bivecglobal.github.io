@@ -136,7 +136,7 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     "bivec-movil.js": { set: new Set(), want: "20261230v436" },
     "bivec-studio-ui.js": { set: new Set(), want: "20261230v436" },
     "bivec-studio-ml-ui.js": { set: new Set(), want: "20261230v436" },
-    "bivec-studio-net-ui.js": { set: new Set(), want: "20261230v397" },
+    "bivec-studio-net-ui.js": { set: new Set(), want: "20261230v437" },
     "cleaner-ui.js": { set: new Set(), want: "20261229v394" },
     "bivec-workbench.css": { set: new Set(), want: "20261229v395" },
     "bivec-smart-input.js": { set: new Set(), want: "20261229v367" },

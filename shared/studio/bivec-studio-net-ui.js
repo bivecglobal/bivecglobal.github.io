@@ -64,6 +64,7 @@
       legNeg: "− Protectora",
       edgesWord: "aristas",
       ringNote: "Anillo exterior = R² (ámbar = nodo puente)",
+      svgTitle: "Red psicométrica (EBICglasso)", ariaCent: "Gráfico de centralidad", ariaAri: "Principales aristas parciales", ariaDom: "Resumen por dominio", ariaTab: "Tabla de centralidad y puentes",
       p1Title: "Fuerza (Strength)",
       p2Title: "Centralidad Puente (Bridge Strength)",
       centFoot: "Ordenado por Bridge Strength (Jones et al., 2021) · Ámbar = principales nodos puente",
@@ -132,6 +133,7 @@
       legNeg: "− Protective",
       edgesWord: "edges",
       ringNote: "Outer ring = R² predictability (amber = top bridge)",
+      svgTitle: "Psychometric network (EBICglasso)", ariaCent: "Centrality chart", ariaAri: "Main partial edges", ariaDom: "Summary by domain", ariaTab: "Centrality and bridges table",
       p1Title: "Node Strength",
       p2Title: "Bridge Strength (Cross-Domain)",
       centFoot: "Ranked by Bridge Strength (Jones et al., 2021) · Amber = top cross-domain bridges",
@@ -200,6 +202,7 @@
       legNeg: "− Protetora",
       edgesWord: "arestas",
       ringNote: "Anel externo = R² (âmbar = nó ponte)",
+      svgTitle: "Rede psicométrica (EBICglasso)", ariaCent: "Gráfico de centralidade", ariaAri: "Principais arestas parciais", ariaDom: "Resumo por domínio", ariaTab: "Tabela de centralidade e pontes",
       p1Title: "Força (Strength)",
       p2Title: "Centralidade Ponte (Bridge)",
       centFoot: "Ordenado por Bridge Strength (Jones et al., 2021) · Âmbar = principais nós ponte",
@@ -268,6 +271,7 @@
       legNeg: "− Protectrice",
       edgesWord: "arêtes",
       ringNote: "Anneau externe = R² (ambre = nœud pont)",
+      svgTitle: "Réseau psychométrique (EBICglasso)", ariaCent: "Graphique de centralité", ariaAri: "Principales arêtes partielles", ariaDom: "Résumé par domaine", ariaTab: "Tableau de centralité et de ponts",
       p1Title: "Force (Strength)",
       p2Title: "Centralité Pont (Bridge)",
       centFoot: "Trié par Bridge Strength (Jones et al., 2021) · Ambre = principaux nœuds ponts",
@@ -710,7 +714,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         if (state.activeTab === "net") {
           const svgNet = CHARTS.renderNetworkSvg(res, {
             activeNodeIdx: state.activeNodeIdx,
-            uiLabels: { legPos: T.legPos, legNeg: T.legNeg, edgesWord: T.edgesWord, ringNote: T.ringNote }
+            uiLabels: { legPos: T.legPos, legNeg: T.legNeg, edgesWord: T.edgesWord, ringNote: T.ringNote, svgTitle: T.svgTitle }
           });
           const simOpts = `<option value="-1">${esc(T.simNone)}</option>` +
             res.nodes.map(n => `<option value="${n.index}" ${state.activeNodeIdx === n.index ? "selected" : ""}>${n.index + 1}. ${esc(n.label)} [${esc(n.community)}]${n.is_top_bridge ? " · " + T.bridgeTag : ""}</option>`).join("");
@@ -754,8 +758,8 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
             <td>${n.is_top_bridge ? `<span class="st-net-badge bridge">${esc(T.bridgeTag)}</span> ` : ""}${n.is_top_hub ? `<span class="st-net-badge hub">${esc(T.hubTag)}</span>` : ""}</td>
           </tr>`).join("");
           tabBody = `
-            <div class="st-net-svg-box" tabindex="0" role="group" aria-label="Gráfico de centralidad">${svgCent}</div>
-            <div class="st-net-tbl-wrap" style="margin-top:.9rem;" tabindex="0" role="group" aria-label="Tabla de centralidad y puentes">
+            <div class="st-net-svg-box" tabindex="0" role="group" aria-label="${esc(T.ariaCent)}">${svgCent}</div>
+            <div class="st-net-tbl-wrap" style="margin-top:.9rem;" tabindex="0" role="group" aria-label="${esc(T.ariaTab)}">
               <table class="st-net-tbl">
                 <thead><tr><th>${esc(T.colNode)}</th><th>${esc(T.colComm)}</th><th>${esc(T.colStr)}</th><th>${esc(T.colEi)}</th><th>${esc(T.colBStr)}</th><th>${esc(T.colR2)}</th><th>${esc(T.colRole)}</th></tr></thead>
                 <tbody>${rowsHtml}</tbody>
@@ -776,13 +780,13 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
             <td><strong>${c.bridge_load.toFixed(3)}</strong></td>
           </tr>`).join("");
           tabBody = `
-            <div class="st-net-tbl-wrap" tabindex="0" role="group" aria-label="Resumen por dominio">
+            <div class="st-net-tbl-wrap" tabindex="0" role="group" aria-label="${esc(T.ariaDom)}">
               <table class="st-net-tbl">
                 <thead><tr><th>${esc(T.colComm)}</th><th>Nodos</th><th>R̄²</th><th>Fuerza interna</th><th>Carga puente</th></tr></thead>
                 <tbody>${commRows}</tbody>
               </table>
             </div>
-            <div class="st-net-tbl-wrap" style="margin-top:.9rem;" tabindex="0" role="group" aria-label="Principales aristas parciales">
+            <div class="st-net-tbl-wrap" style="margin-top:.9rem;" tabindex="0" role="group" aria-label="${esc(T.ariaAri)}">
               <table class="st-net-tbl">
                 <thead><tr><th>${esc(T.colPair)}</th><th>${esc(T.colComm)}</th><th>${esc(T.colW)}</th><th>${esc(T.colType)}</th></tr></thead>
                 <tbody>${edgeRows}</tbody>
