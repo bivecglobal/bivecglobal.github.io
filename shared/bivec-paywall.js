@@ -387,7 +387,7 @@
         };
       }
       if (c.trigger === "studio_manuscript_pass") {
-        const lang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+        const lang = getPwLang();
         const L = {
           en: {
             badge: "BIVEC Studio · One-Time Pass",
@@ -400,9 +400,7 @@
               "Editable Word (.docx) with Table 1 / results, figure legend, and ready-to-paste Methods paragraph",
               "Matching reproducible R (.R) and Python (.py) scripts with your exact analysis settings",
               "Offline SHA-256 verification certificate (0 bytes uploaded · 100% browser-local)"
-            ],
-            switchLabel: "Publishing multiple papers or consulting? See BIVEC Pro ($149 USD/year)",
-            switchTo: "pro_annual"
+            ]
           },
           pt: {
             badge: "BIVEC Studio · Passe Único",
@@ -415,29 +413,25 @@
               "Word (.docx) editável com Tabela 1 / resultados, legenda e texto de Métodos pronto para tese ou artigo",
               "Scripts reprodutíveis em R (.R) e Python (.py) com os parâmetros exatos da sua análise",
               "Certificado offline SHA-256 de processamento local (0 bytes enviados · apto CEP/CONEP e LGPD)"
-            ],
-            switchLabel: "Publica vários estudos ou orienta alunos? Ver BIVEC Pro ($149 USD/ano)",
-            switchTo: "pro_annual"
+            ]
           },
           fr: {
             badge: "BIVEC Studio · Pass Unique",
             title: "Pack Publication (.zip) — Prêt pour Revue",
-            price: "$29 USD (~27 €)",
+            price: "29\u00a0$ USD",
             term: "paiement unique · sans abonnement · 100 % local (RGPD)",
-            cta: "Débloquer le Pack Publication ($29 USD)",
+            cta: "Débloquer le Pack Publication (29\u00a0$ USD)",
             bullets: [
               "Figures prêtes pour revue : TIFF 600 DPI sans perte + PNG 600 DPI + SVG vectoriel éditable",
               "Document Word (.docx) éditable : Tableau 1 / résultats, légende et paragraphe Méthodes & Résultats",
               "Scripts reproductibles R (.R) + Python (.py) correspondant exactement à vos paramètres",
               "Certificat hors-ligne SHA-256 de traitement local (0 octet envoyé · conforme RGPD / IRB)"
-            ],
-            switchLabel: "Plusieurs manuscrits ou équipe ? Voir BIVEC Pro ($149 USD/an)",
-            switchTo: "pro_annual"
+            ]
           },
           de: {
             badge: "BIVEC Studio · Einmalpass",
             title: "Publikationspaket (.zip) — Druckfertig",
-            price: "$29 USD (~27 €)",
+            price: "$29 USD",
             term: "einmalige Zahlung · kein Abo · 100 % lokal (DSGVO)",
             cta: "Publikationspaket freischalten ($29 USD)",
             bullets: [
@@ -445,9 +439,7 @@
               "Editierbares Word-Dokument (.docx) mit Tabelle 1, Abbildungslegende und fertigem Methodenteil",
               "Reproduzierbare R- (.R) und Python-Skripte (.py) exakt passend zu Ihren Einstellungen",
               "Offline-SHA-256-Prüfzertifikat für lokale Verarbeitung (0 Bytes hochgeladen · DSGVO-konform)"
-            ],
-            switchLabel: "Mehrere Studien oder Forschungsgruppe? BIVEC Pro ansehen ($149 USD/Jahr)",
-            switchTo: "pro_annual"
+            ]
           },
           es: {
             badge: "BIVEC Studio · Pago único",
@@ -460,9 +452,7 @@
               "Word (.docx) editable con Tabla 1 / resultados, pie de figura y párrafo de Métodos listo para pegar",
               "Código reproducible en R (.R) y Python (.py) con los parámetros exactos de tu análisis",
               "Certificado local SHA-256 que demuestra procesamiento sin subir archivos (apto comité de ética)"
-            ],
-            switchLabel: "¿Publicas varios artículos o asesoras tesis? Ver BIVEC Pro ($149 USD/año)",
-            switchTo: "pro_annual"
+            ]
           }
         };
         return L[lang] || L.es;
@@ -534,7 +524,7 @@
 
     // pro_annual
     if (c.trigger === "studio_manuscript_pass") {
-      const lang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+      const lang = getPwLang();
       const PRO_L = {
         en: {
           badge: "BIVEC Pro · Annual Plan",
@@ -543,7 +533,7 @@
           term: "/ year · 1 annual payment (pays for itself from 6 papers)",
           cta: "Activate BIVEC Pro ($149 USD/year)",
           bullets: [
-            "Unlimited 600 DPI TIFF + editable Word (.docx) + R/Python Publication Kits across all 6 Studio modules",
+            "Unlimited 600 DPI TIFF + editable Word (.docx) + R/Python Publication Kits across all 8 Studio modules",
             "Unlimited research projects and student theses throughout the year (100% browser-local, 0 bytes uploaded)",
             "Custom lab or clinic branding on reports + separate workspaces per project or research group",
             "Cancel anytime · official international invoice/receipt & 14-day refund guarantee"
@@ -558,7 +548,7 @@
           term: "/ ano · 1 pagamento anual (se paga a partir de 6 estudos)",
           cta: "Ativar BIVEC Pro ($149 USD/ano)",
           bullets: [
-            "Pacotes ilimitados com TIFF 600 DPI, Word (.docx) editável e scripts R/Python nos 6 módulos do Studio",
+            "Pacotes ilimitados com TIFF 600 DPI, Word (.docx) editável e scripts R/Python nos 8 módulos do Studio",
             "Ideal para orientadores, grupos de pesquisa, mestrados e consultorias ao longo do ano inteiro",
             "Sua marca/logotipo nos relatórios + espaços separados por projeto, linha de pesquisa ou cliente",
             "Cancele quando quiser · recibo fiscal internacional e garantia de reembolso de 14 dias"
@@ -573,7 +563,7 @@
           term: "/ an · 1 paiement annuel (rentabilisé dès 6 études)",
           cta: "Activer BIVEC Pro ($149 USD/an)",
           bullets: [
-            "Packs Publication illimités (TIFF 600 DPI, Word .docx éditable, scripts R/Python) sur les 6 modules Studio",
+            "Packs Publication illimités (TIFF 600 DPI, Word .docx éditable, scripts R/Python) sur les 8 modules Studio",
             "Idéal pour équipes de recherche, directeurs de thèse et cliniques (100 % local, conforme RGPD)",
             "Logo personnalisé sur vos rapports + espaces dédiés par projet ou laboratoire",
             "Résiliation libre à tout moment · facture internationale et garantie satisfait ou remboursé 14 jours"
@@ -588,7 +578,7 @@
           term: "/ Jahr · 1 Jahreszahlung (amortisiert sich ab 6 Studien)",
           cta: "BIVEC Pro aktivieren ($149 USD/Jahr)",
           bullets: [
-            "Unbegrenzte Publikationspakete (600-DPI-TIFF, Word .docx, R-/Python-Skripte) in allen Studio-Modulen",
+            "Unbegrenzte Publikationspakete (600-DPI-TIFF, Word .docx, R-/Python-Skripte) in allen 8 Studio-Modulen",
             "Ideal für Arbeitsgruppen, Doktorandenbetreuung und Kliniken (100 % lokal im Browser, DSGVO-konform)",
             "Eigenes Institutslogo auf Berichten + getrennte Arbeitsbereiche pro Projekt oder Klinik",
             "Jederzeit kündbar · offizielle internationale Rechnung & 14-Tage-Geld-zurück-Garantie"
@@ -603,7 +593,7 @@
           term: "/ año · 1 pago anual (se amortiza desde el 6.º estudio)",
           cta: "Activar BIVEC Pro ($149 USD/año)",
           bullets: [
-            "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 6 módulos de Studio",
+            "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 8 módulos de Studio",
             "Grupos ilimitados (hasta 2.000 personas) y carpetas oficiales en 6 países para evaluaciones psicológicas",
             "Tu propio logo en todos tus informes + espacios separados por investigación, colegio o cliente",
             "Cancelas cuando quieras · comprobante fiscal internacional (Invoice USD) y garantía de reembolso de 14 días"
@@ -1032,7 +1022,16 @@
     }
 
     if (_ctx.view === "request_form") {
-      const targetTxt = _ctx.activePlan === "report_pass" ? `${(REQ_X[getPwLang()] || [])[5] || "Este informe"} ($${PRECIOS.informe} USD)` : _ctx.activePlan === "study_pass"
+      const studioScopeReq = {
+        en: "BIVEC Studio · all 8 modules",
+        pt: "BIVEC Studio · os 8 módulos",
+        fr: "BIVEC Studio · les 8 modules",
+        de: "BIVEC Studio · alle 8 Module",
+        es: "BIVEC Studio · los 8 módulos"
+      }[getPwLang()] || "BIVEC Studio · los 8 módulos";
+      const targetTxt = _ctx.trigger === "studio_manuscript_pass"
+        ? `${studioScopeReq} (${planSpec("study_pass").price})`
+        : _ctx.activePlan === "report_pass" ? `${(REQ_X[getPwLang()] || [])[5] || "Este informe"} ($${PRECIOS.informe} USD)` : _ctx.activePlan === "study_pass"
         ? `${pwT.passTab} (${pwT.passSub})`
         : `${pwT.proTab} (${pwT.proSub})`;
       card.innerHTML = `
@@ -1119,22 +1118,32 @@
 
     // Default: contextual offer view
     const spec = planSpec(_ctx.activePlan);
+    const isStudioSingle = _ctx.trigger === "studio_manuscript_pass";
+    const studioAll8 = {
+      en: "BIVEC Studio · all 8 modules",
+      pt: "BIVEC Studio · os 8 módulos",
+      fr: "BIVEC Studio · les 8 modules",
+      de: "BIVEC Studio · alle 8 Module",
+      es: "BIVEC Studio · los 8 módulos"
+    }[getPwLang()] || "BIVEC Studio · los 8 módulos";
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
     const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? pwT.lblGroup : (isLocalPrl ? pwT.lblKit : (_ctx.activePlan === "study_pass" ? pwT.lblApply : pwT.lblSpace));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
-      : (isLocalPrl
-          ? (_ctx.studyTitle || spec.title)
-          : (_ctx.activePlan === "study_pass"
-              ? (_ctx.workspaceName || "BIVEC")
-              : (_ctx.workspaceName || "BIVEC")));
+      : (isStudioSingle
+          ? studioAll8
+          : (isLocalPrl
+              ? (_ctx.studyTitle || spec.title)
+              : (_ctx.activePlan === "study_pass"
+                  ? (_ctx.workspaceName || "BIVEC")
+                  : (_ctx.workspaceName || "BIVEC"))));
 
     const sampleBtnHtml = (_ctx.trigger === "study_zip" && _ctx.activePlan === "study_pass" && typeof _ctx.onSampleZip === "function" && Number(_ctx.totalN || 0) > 5)
       ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">${esc(av().muestra5)}</button>`
       : "";
 
-    const planTabsHtml = _ctx.lockPlan ? "" : `
+    const planTabsHtml = (_ctx.lockPlan || isStudioSingle) ? "" : `
       <div class="bpw-tabs${_ctx.trigger === "report_edit" ? " tres" : ""}" role="tablist" aria-label="${esc(pwT.choosePlan)}">
         ${_ctx.trigger === "report_edit" ? `<button type="button" role="tab" aria-selected="${_ctx.activePlan === "report_pass"}" class="bpw-tab ${_ctx.activePlan === "report_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('report_pass')"><span>${esc((REQ_X[getPwLang()] || [])[5] || "Este informe")}</span><small>$${PRECIOS.informe} USD</small></button>` : ""}
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
@@ -1145,7 +1154,7 @@
         </button>
       </div>`;
 
-    const switchFootHtml = _ctx.lockPlan && spec.switchTo
+    const switchFootHtml = (_ctx.lockPlan && !isStudioSingle && spec.switchTo)
       ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${esc(spec.switchTo)}')">${esc(spec.switchLabel)}</button></div>`
       : "";
 
@@ -1170,7 +1179,7 @@
       </ul>
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
-      ${_ctx.activePlan === "report_pass" ? "" : `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">${esc(pwT.proformaLink)}</button></div>`}
+      ${(_ctx.activePlan === "report_pass" || isStudioSingle) ? "" : `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">${esc(pwT.proformaLink)}</button></div>`}
       ${switchFootHtml}
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;
@@ -1747,6 +1756,12 @@
 
   function _switchPlan(nextPlan) {
     if (!_ctx) return;
+    if (_ctx.trigger === "studio_manuscript_pass") {
+      _ctx.activePlan = "study_pass";
+      _ctx.error = "";
+      render();
+      return;
+    }
     _ctx.activePlan = nextPlan === "pro_annual" || nextPlan === "report_pass" ? nextPlan : "study_pass";
     _ctx.error = "";
     render();
@@ -1773,7 +1788,9 @@
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
       "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "studio_manuscript_pass"
     ]);
-    const defaultPlan = trigger === "report_edit" ? "report_pass" : (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
+    const defaultPlan = trigger === "report_edit" ? "report_pass"
+      : trigger === "studio_manuscript_pass" ? "study_pass"
+      : (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
       : (studyTriggers.has(trigger) ? "study_pass" : "pro_annual");
 

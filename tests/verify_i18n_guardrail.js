@@ -433,13 +433,69 @@ check("R8", "Pruebas runtime de BivecI18n, Cmd+K, Paywall ($3/$29/$149 en EN/PT/
   }
   assert(!/needsSession\s*=\s*_ctx\.activePlan\s*!==\s*"study_pass"/.test(pwCode), "bivec-paywall.js no debe exigir cuenta/contraseña para report_pass ($3/$5)");
 
+  // 8c-studio. Paywall Studio ($29 único para los 8 módulos, sin pestañas ni $149 ni proforma abajo) en ES/EN/PT/FR
+  const studioUrls = {
+    es: "/herramientas/kaplan-meier-supervivencia/",
+    en: "/en/tools/kaplan-meier-survival/",
+    pt: "/pt/ferramentas/sobrevivencia-kaplan-meier/",
+    fr: "/fr/outils/survie-kaplan-meier/"
+  };
+  const studioHtmlLangs = { es: "es", en: "en", pt: "pt-BR", fr: "fr" };
+  const studioExpected = {
+    es: { scope: "BIVEC Studio · los 8 módulos", price: "$29 USD" },
+    en: { scope: "BIVEC Studio · all 8 modules", price: "$29 USD" },
+    pt: { scope: "BIVEC Studio · os 8 módulos", price: "$29 USD" },
+    fr: { scope: "BIVEC Studio · les 8 modules", price: "29\u00a0$ USD" }
+  };
+  for (const l of ["es", "en", "pt", "fr"]) {
+    const cardEl = { innerHTML: "", querySelector: () => null };
+    const modalEl = { id: "bivecPaywallModal", classList: { add() {}, remove() {} }, querySelector: (sel) => (sel === ".bpw-card" ? cardEl : null) };
+    const sandbox = {
+      console,
+      URL,
+      URLSearchParams,
+      CustomEvent: function () {},
+      setTimeout: () => 0,
+      clearTimeout: () => {},
+      localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      location: { pathname: studioUrls[l], href: SITE + studioUrls[l], search: "", hash: "" },
+      history: { replaceState() {}, pushState() {} },
+      dispatchEvent() {},
+      addEventListener() {},
+      fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ enabled: false }) }),
+      document: {
+        documentElement: { lang: studioHtmlLangs[l], classList: { toggle() {} } },
+        head: { appendChild() {} },
+        body: { appendChild() {} },
+        getElementById: (id) => (id === "bivecPaywallModal" ? modalEl : id === "bivecPaywallCard" ? cardEl : null),
+        createElement: () => ({ id: "", textContent: "", setAttribute() {}, addEventListener() {}, appendChild() {}, classList: { add() {}, remove() {} } }),
+        createTreeWalker: () => ({ nextNode: () => null }),
+        addEventListener() {}
+      }
+    };
+    sandbox.window = sandbox;
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(i18nCode, sandbox);
+    vm.runInContext(pwCode, sandbox);
+    sandbox.BivecPaywall.open({ trigger: "studio_manuscript_pass", studyTitle: "BIVEC Studio · Kaplan-Meier" });
+    const htmlOut = cardEl.innerHTML;
+    assert(htmlOut.includes(studioExpected[l].scope), `Studio paywall [${l}] debe indicar alcance "${studioExpected[l].scope}"`);
+    assert(htmlOut.includes(studioExpected[l].price), `Studio paywall [${l}] debe mostrar precio "${studioExpected[l].price}"`);
+    assert(!htmlOut.includes("bpw-tabs"), `Studio paywall [${l}] no debe mostrar pestañas de planes`);
+    assert(!htmlOut.includes("149"), `Studio paywall [${l}] no debe mencionar $149`);
+    assert(!htmlOut.includes("_openProformaForm"), `Studio paywall [${l}] no debe mostrar enlace extra de proforma debajo del botón`);
+    assert(!htmlOut.includes("Kaplan-Meier"), `Studio paywall [${l}] no debe hacer parecer que $29 aplica solo a Kaplan-Meier`);
+  }
+
   // 8d. Crisis multilingual runtime
   const crisis = require(path.join(ROOT, "shared/bivec-crisis.js"));
   assert(crisis.resolve("BR", null, "pt").text.includes("188"), "Crisis BR/pt debe mostrar 188");
   assert(crisis.resolve("FR", null, "fr").text.includes("3114"), "Crisis FR/fr debe mostrar 3114");
   assert(crisis.resolve("GB", null, "en").text.includes("116 123"), "Crisis GB/en debe mostrar 116 123");
   assert(crisis.resolve("US", null, "en").text.includes("988"), "Crisis US/en debe mostrar 988");
-  return "BivecI18n + Cmd+K + Paywall (9 vistas) + Crisis OK";
+  return "BivecI18n + Cmd+K + Paywall (13 vistas) + Crisis OK";
 });
 
 // R9: Unicidad de ?v= en assets compartidos + generadores sin conflicto
