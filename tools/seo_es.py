@@ -32,6 +32,12 @@ def imagenes(base, solo):
                 src = guarda(Image.open(io.BytesIO(h.query_selector('.k').screenshot())), u, 'tabla'); h.close()
             w, h_ = Image.open(e.RAIZ + src).size; J[u] = {'src': src, 'w': w, 'h': h_, 'alt': alt, 'cap': cap, 'tit': tit, 'og': 0}; print(u, src, w, h_, os.path.getsize(e.RAIZ + src) // 1024, 'KB')
     json.dump(J, open(IMJ, 'w', encoding='utf8'), ensure_ascii=False, indent=1, sort_keys=True)
+def junta_faq(s, q):
+    """Si la página ya tiene preguntas desplegables, mete las nuevas al final de esa lista con su mismo diseño."""
+    i = s.find('<main'); L = [m for m in re.finditer(r'<details([^>]*)>\s*<summary([^>]*)>([^<]*\?)[\s\S]*?</summary>\s*<(p|div)([^>]*)>[\s\S]*?</\4>\s*</details>', s[i:]) if '<details' not in m.group(0)[8:]]
+    if not L: return None
+    m = L[-1]; r = re.search(r'\?([\s\S]*?)</summary>', m.group(0)).group(1); at = re.sub(r'\s(?:open|id="[^"]*")', '', m.group(1)); f = i + m.end()
+    return s[:f] + '\n<!-- BIVEC:SOLOES:INI -->' + ''.join(f'<details{at}><summary{m.group(2)}>{E(p)}{r}</summary><{m.group(4)}{m.group(5)}>{E(t)}</{m.group(4)}></details>' for p, t in q) + '<!-- BIVEC:SOLOES:FIN -->' + s[f:]
 def aplica():
     m = e.lee('sitemap.xml'); hoy = datetime.date.today().isoformat(); n = 0
     for u in re.findall(r'<loc>' + U + r'(/[^<]*)</loc>\s*<lastmod>', m):
@@ -42,7 +48,9 @@ def aplica():
         if u in D['img'] and u in e.IMG: s = e.con_imagen(s, u, 'es')
         q = D['faq'].get(u)
         if q:
-            s = e.mete(s, 'BIVEC:SOLOES', '<section class="bvc-dudas" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dudas frecuentes</h2>' + ''.join(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:.95rem;line-height:1.65;max-width:72ch;">{E(r)}</p>' for p, r in q) + '</section>')
+            ya = junta_faq(s, q)
+            if ya: s = ya
+            else: s = e.mete(s, 'BIVEC:SOLOES', '<section class="bvc-dudas" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dudas frecuentes</h2>' + ''.join(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:.95rem;line-height:1.65;max-width:72ch;">{E(r)}</p>' for p, r in q) + '</section>')
             if 'FAQPage' not in s: s = s.replace('</head>', '<script type="application/ld+json" data-bvc="faqes">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': p, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for p, r in q]}, ensure_ascii=False) + '</script>\n</head>', 1)
         if u.startswith('/test-'): s = re.sub(r'<style data-bvc="quiz">[\s\S]*?</style>\n?', '', s).replace('</head>', '<style data-bvc="quiz">body.quiz-mode .bvc-ejemplo,body.quiz-mode .bvc-dudas{display:none}</style>\n</head>', 1)
         ld = ''.join(re.findall(r'<script type="application/ld\+json"(?: data-bvc="(?:img|faqes)")?>([\s\S]*?)</script>', s)); x = {}

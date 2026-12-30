@@ -358,6 +358,14 @@
   ],
   "/escala-rosenberg/": [
    "rosenberg"
+  ],
+  "/guias/iramuteq-tutorial-paso-a-paso/": [
+   "reinert",
+   "camargo"
+  ],
+  "/big-five/interpretar-resultados/": [
+   "johnson",
+   "goldberg"
   ]
  },
  "faq": {
@@ -479,10 +487,6 @@
     "Cinco jueces califican un ítem de 1 a 4 y ponen 4, 4, 3, 4 y 4. El promedio es 3,8. Se resta la nota mínima y se divide entre el rango: V = (3,8 − 1) / (4 − 1) = 0,93. El ítem tiene una validez de contenido alta."
    ],
    [
-    "¿Cómo se interpreta la V de Aiken?",
-    "Va de 0 a 1. Cuanto más cerca de 1, más de acuerdo están los jueces en que el ítem es adecuado. El mínimo habitual es 0,70, y muchas tesis piden 0,80. Es mejor revisar también que el límite inferior del intervalo de confianza no sea muy bajo."
-   ],
-   [
     "¿Se puede calcular la V de Aiken en SPSS?",
     "SPSS no trae un botón para la V de Aiken, pero se calcula con una línea de sintaxis. Con cinco jueces en las columnas j1 a j5 y notas de 1 a 4: COMPUTE V = (MEAN(j1 TO j5) - 1) / 3. EXECUTE."
    ],
@@ -507,10 +511,6 @@
    [
     "¿Se puede usar con adolescentes?",
     "Sí. Rosenberg la creó en 1965 con estudiantes adolescentes. Si vas a aplicarla a menores, pide el consentimiento de sus padres o tutores y compara con valores de referencia de una edad parecida."
-   ],
-   [
-    "¿Cómo se interpreta el resultado? Pequeño manual",
-    "Un total alto indica que la persona se valora de forma positiva. Uno bajo indica autocrítica frecuente y conviene explorar qué está pasando en su vida. La interpretación mejora si comparas con personas de edad y país parecidos. No es un diagnóstico."
    ]
   ],
   "/phq-9/": [
@@ -521,16 +521,16 @@
    [
     "¿Cómo se interpreta el puntaje?",
     "El total va de 0 a 27: de 0 a 4 mínimo, de 5 a 9 leve, de 10 a 14 moderado, de 15 a 19 moderadamente grave y de 20 a 27 grave. Desde 10 conviene una valoración profesional. No es un diagnóstico."
+   ],
+   [
+    "¿Por qué veo distintos números para saber si hubo un cambio real?",
+    "Porque depende de qué tan variados son los puntajes del grupo con el que comparas y de qué tan preciso es el test en ese grupo. En el PHQ-9 hacen falta 5 puntos con los datos de Perú (encuesta cara a cara) y de 6 a 7 con los de Cali, Colombia. Si no sabes cuál usar, toma 7: es lo más prudente."
    ]
   ],
   "/herramientas/iramuteq-web-reinert/": [
    [
     "¿Dónde descargo IRaMuTeQ en español?",
     "El programa original se baja gratis de su sitio oficial, iramuteq.org, y necesita tener R instalado. Esta página no es ese programa: es una alternativa en línea que hace la clasificación de Reinert sin descargar nada."
-   ],
-   [
-    "Tutorial: cómo usar esta alternativa a IRaMuTeQ",
-    "1. Sube tu Excel, Word o archivo de texto con las entrevistas o respuestas abiertas. 2. Elige la columna que quieres analizar. 3. Revisa las clases de palabras y las citas que las representan. 4. Descarga el gráfico y la tabla para tu trabajo."
    ],
    [
     "¿Qué software usar para analizar entrevistas?",
@@ -647,6 +647,18 @@
    [
     "¿Puedo analizar datos de SPSS online gratis?",
     "Sí. Abre tu archivo .sav, Excel o CSV en el navegador y haz tablas y gráficas para tu tesis. El archivo no sale de tu equipo."
+   ]
+  ],
+  "/gad-7/": [
+   [
+    "¿Por qué veo distintos números para saber si hubo un cambio real?",
+    "Porque depende de qué tan variados son los puntajes del grupo con el que comparas y de qué tan preciso es el test en ese grupo. En el GAD-7 hacen falta de 3 a 4 puntos con la encuesta en español de Estados Unidos, de 5 a 6 con universitarios de Colombia y de 6 a 7 con adultos de Cali. Si no sabes cuál usar, toma 7: es lo más prudente."
+   ]
+  ],
+  "/herramientas/calculadora-rci-cambio-clinico/": [
+   [
+    "¿Por qué aquí sale 5,6 para el PHQ-9 y en otra página 6 o 7?",
+    "Porque depende de qué tan variados son los puntajes del grupo con el que comparas y de qué tan preciso es el test en ese grupo. La calculadora empieza con una desviación de 5,40 y una fiabilidad de 0,86. Cámbialas por las de tu grupo. Si no las tienes, usa 7 puntos en el PHQ-9 y en el GAD-7, que es lo más prudente."
    ]
   ]
  },
@@ -850,6 +862,24 @@
    "Tabla APA 7 de fiabilidad para tesis: alfa de Cronbach y omega de McDonald",
    "Tabla que descargas en Word.",
    "Un ejemplo de tabla para tu tesis"
+  ],
+  "/nom-035/guia-2/": [
+   "=/nom-035/recursos/",
+   "Cuestionario NOM-035 Guía II en PDF para imprimir, 46 preguntas",
+   "Hoja del cuadernillo PDF.",
+   "Así es el cuestionario en papel"
+  ],
+  "/nom-035/guia-3/": [
+   "=/test-nom-035/",
+   "Cuestionario NOM-035 Guía III en PDF para imprimir, 72 preguntas",
+   "Hoja del cuadernillo PDF.",
+   "Así es el cuestionario en papel"
+  ],
+  "/guias/iramuteq-tutorial-paso-a-paso/": [
+   "=/herramientas/iramuteq-web-reinert/",
+   "Dendrograma de IRaMuTeQ con cuatro temas y sus palabras más propias",
+   "Resultado con los textos de práctica.",
+   "Así se ve el dendrograma"
   ]
  }
 }

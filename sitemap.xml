@@ -3317,6 +3317,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/developers/"/>
   </url>
   <url>
+    <loc>https://somosbivec.com/nom-035/guia-3/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://somosbivec.com/test-nom-035/img/hoja-test-nom-035.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/guia-2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://somosbivec.com/nom-035/img/hoja-recursos.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/guias/iramuteq-tutorial-paso-a-paso/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/ejemplo-iramuteq-web-reinert.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/big-five/interpretar-resultados/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://somosbivec.com/en/datasets/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>

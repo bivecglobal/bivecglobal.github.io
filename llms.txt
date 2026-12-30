@@ -20,6 +20,10 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - "Copenhagen Burnout Inventory en español en PDF": https://somosbivec.com/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf
 - "Cuestionario NOM-035 en Excel o PDF": https://somosbivec.com/nom-035/recursos/
 - "Cuestionario de riesgo psicosocial Ecuador en Excel": https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/
+- "NOM-035 Guía III, 72 preguntas y calificación": https://somosbivec.com/nom-035/guia-3/
+- "NOM-035 Guía II, 46 preguntas y calificación": https://somosbivec.com/nom-035/guia-2/
+- "Tutorial de IRaMuTeQ en español": https://somosbivec.com/guias/iramuteq-tutorial-paso-a-paso/
+- "Cómo interpretar el test Big Five": https://somosbivec.com/big-five/interpretar-resultados/
 - "Plantilla de V de Aiken en Excel": https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_V_de_Aiken_Juicio_Expertos.xlsx
 - "Aplicar la NOM-035 en mi empresa": https://somosbivec.com/nom-035/
 - "Evaluación de riesgo psicosocial en Ecuador (MDT, SUT)": https://somosbivec.com/riesgo-psicosocial-ecuador/

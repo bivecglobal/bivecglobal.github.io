@@ -581,6 +581,15 @@
   "tit": "Así se ve sin instalar nada",
   "w": 1200
  },
+ "/guias/iramuteq-tutorial-paso-a-paso/": {
+  "alt": "Dendrograma de IRaMuTeQ con cuatro temas y sus palabras más propias",
+  "cap": "Resultado con los textos de práctica.",
+  "h": 821,
+  "og": 0,
+  "src": "/herramientas/img/ejemplo-iramuteq-web-reinert.webp",
+  "tit": "Así se ve el dendrograma",
+  "w": 1200
+ },
  "/guias/limpiar-google-forms-likert-a-spss-sav/": {
   "alt": "Respuestas de Google Forms en escala Likert convertidas a números para SPSS",
   "cap": "Resultado de la herramienta con datos de ejemplo.",
@@ -835,6 +844,24 @@
   "og": 0,
   "src": "/nom-035/img/hoja-guia-1-ats.webp",
   "tit": "Así es el cuestionario",
+  "w": 1200
+ },
+ "/nom-035/guia-2/": {
+  "alt": "Cuestionario NOM-035 Guía II en PDF para imprimir, 46 preguntas",
+  "cap": "Hoja del cuadernillo PDF.",
+  "h": 1698,
+  "og": 0,
+  "src": "/nom-035/img/hoja-recursos.webp",
+  "tit": "Así es el cuestionario en papel",
+  "w": 1200
+ },
+ "/nom-035/guia-3/": {
+  "alt": "Cuestionario NOM-035 Guía III en PDF para imprimir, 72 preguntas",
+  "cap": "Hoja del cuadernillo PDF.",
+  "h": 1698,
+  "og": 0,
+  "src": "/test-nom-035/img/hoja-test-nom-035.webp",
+  "tit": "Así es el cuestionario en papel",
   "w": 1200
  },
  "/nom-035/informe-resultados-numeral-7-7/": {
