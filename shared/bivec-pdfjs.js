@@ -29,8 +29,10 @@
     if (_promise) return _promise;
     _promise = (async function () {
       var workerBlobUrl = await fetchVerifiedBlobUrl(WORKER_URL, WORKER_SRI);
-      var pdfBlobUrl = await fetchVerifiedBlobUrl(PDF_URL, PDF_SRI);
-      var mod = await import(pdfBlobUrl);
+      // El módulo se comprueba y se importa desde su dirección: la política de seguridad (script-src) no admite blob: y la vista previa quedaría vacía.
+      var previo = await fetch(PDF_URL, { mode: "cors", credentials: "omit", integrity: PDF_SRI });
+      if (!previo.ok) throw new Error("HTTP " + previo.status + " al cargar PDF.js");
+      var mod = await import(PDF_URL);
       mod.GlobalWorkerOptions.workerSrc = workerBlobUrl;
       global.pdfjsLib = mod;
       return mod;

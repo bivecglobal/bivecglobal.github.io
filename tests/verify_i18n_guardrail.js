@@ -221,6 +221,9 @@ check("R3", "Grafo hreflang recíproco, x-default, pt+pt-BR y sitemap.xml sin hu
     }
   }
 
+  // La vista previa del PDF: importar un módulo desde blob: exige script-src blob:, que la política de la web no permite.
+  if (/import\(\s*\w*[bB]lob/.test(read("shared/bivec-pdfjs.js")) && !/script-src[^;]*blob:/.test(read("_headers"))) errs.push("bivec-pdfjs.js importa un blob: bloqueado por la CSP; la vista previa del informe quedaría vacía");
+
   // Verificar grafo de entidad consistente (FLACSO, UNEMI, ORCID, Scholar, Portafolio) en Nosotros/About 4 idiomas
   const aboutPages = ["nosotros/index.html", "en/about/index.html", "pt/sobre/index.html", "fr/a-propos/index.html"];
   for (const ap of aboutPages) {

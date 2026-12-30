@@ -83,6 +83,7 @@ body.quiz-mode .bpt-apply-bar{display:flex}
 .bpt-datos dt{font-weight:700;color:#0F172A}.bpt-datos dd{margin:2px 0 0;color:#64748B;font-size:.92rem}
 .bpt-mas{margin:0 0 16px}.bpt-mas summary{cursor:pointer;font-weight:600;color:#0F172A;padding:8px 0;min-height:44px;display:flex;align-items:center}
 .bpt-cons{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:#F1F5F9;color:#334155;font-size:.95rem;line-height:1.5;cursor:pointer}
+.bpt-cons+.bpt-cons{margin-top:10px}
 .bpt-cons.falta{outline:2px solid #DC2626}
 .bpt-cons input{width:22px;height:22px;min-width:22px;margin:1px 0 0;accent-color:#142B47}
 .bpt-nav-ini{display:grid!important;gap:10px;margin-top:14px}

@@ -30,7 +30,7 @@
     return pt ? {
       xEsc: "Escala", xPun: "Pontuação", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respostas", xComp: "Verificar", xCod: "Código", xEnl: "Link", xTxt: "Abra o link e compare as pontuações com as deste arquivo. A BIVEC não recebe nomes nem pontuações.", xSin: "Não foi possível criar o código. Baixe o arquivo de novo com conexão à internet.",
       datBtn: "Dados e logo", sinDat: "Sem nome de profissional nem assinatura.", conDat: "Assina: ", ponDat: "Adicionar dados", camDat: "Alterar dados", persona: "Pessoa avaliada (opcional)", soyPro: "Sou profissional: incluir meu nome e assinatura", proAviso: "Escreva seu nome para que a assinatura apareça.", listoDat: "Atualizar PDF", misLogos: "Meus logos salvos", ponFirma: "Adicionar minha assinatura",
-      edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão acima.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
+      edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
       cerrar: "Fechar", pdfGratis: "PDF grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
       bajarPdf: "Baixar PDF", bajarPdfGratis: "Baixar PDF grátis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Relatório confidencial", completar: "Preencher", completarDe: "Preencher: ",
@@ -75,7 +75,7 @@
     } : {
       xEsc: "Escala", xPun: "Puntaje", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respuestas", xComp: "Comprobar", xCod: "Código", xEnl: "Enlace", xTxt: "Abre el enlace y compara los puntajes con los de este archivo. BIVEC no recibe nombres ni puntajes.", xSin: "No se pudo crear el código. Descarga el archivo otra vez con conexión a internet.",
       datBtn: "Datos y logo", sinDat: "Sin nombre de profesional ni firma.", conDat: "Firma: ", ponDat: "Añadir datos", camDat: "Cambiar datos", persona: "Persona evaluada (opcional)", soyPro: "Soy profesional: poner mi nombre y firma", proAviso: "Escribe tu nombre para que salga la firma.", listoDat: "Actualizar PDF", misLogos: "Mis logos guardados", ponFirma: "Añadir mi firma",
-      edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón de arriba.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
+      edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
       cerrar: "Cerrar", pdfGratis: "PDF gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
       bajarPdf: "Descargar PDF", bajarPdfGratis: "Descargar PDF gratis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Informe confidencial", completar: "Completar", completarDe: "Completar: ",
@@ -682,7 +682,7 @@
     var libreB = null, nomLogo = "";
     async function pintaLibre() {
       var c = el.querySelector(".bvi-pdf"); if (c.dataset.ok) return; c.dataset.ok = 1; c.innerHTML = '<p class="bvi-esp" role="status">' + esc(ui.prepPdf) + '</p>';
-      var turno = c._t = (c._t || 0) + 1; try { var hecho = await libre(m, E); if (turno !== c._t) return; libreB = hecho; if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261229v394"); await global.BivecVisor.enLinea(libreB, c); if (el.querySelector(".bvi-lupa")) return; var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="' + esc(ui.alejar) + '">−</button><button type="button" data-lupa="1" aria-label="' + esc(ui.ampliar) + '">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
+      var turno = c._t = (c._t || 0) + 1; try { var hecho = await libre(m, E); if (turno !== c._t) return; libreB = hecho; if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261230v442"); await global.BivecVisor.enLinea(libreB, c); if (el.querySelector(".bvi-lupa")) return; var l = document.createElement("div"); l.className = "bvi-lupa"; l.innerHTML = '<button type="button" data-lupa="-1" aria-label="' + esc(ui.alejar) + '">−</button><button type="button" data-lupa="1" aria-label="' + esc(ui.ampliar) + '">+</button>'; el.querySelector(".bvi-cuerpo").appendChild(l); }
       catch (e) { delete c.dataset.ok; c.innerHTML = '<p class="bvi-esp">' + esc(ui.noVista) + '</p>'; }
     }
     /** Franja del PDF gratis: dice si lleva firma y deja añadir los datos ahí mismo, sin obligar a nadie. */
@@ -701,12 +701,12 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v442"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     /** En un dispositivo nuevo, el último logo guardado en la cuenta se pone solo. Si la persona lo quitó aquí, se respeta. */
     async function traeLogo() {
       try {
         if (E.logo || !localStorage.getItem("bivec:session") || localStorage.getItem("bivec:sin_logo")) return;
-        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440");
+        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v442");
         var L = await global.BivecLogos.lista(); if (!L.length || E.logo || !logoOk(L[0].data) || !act || act.el !== el) return;
         E.logo = L[0].data; localStorage.setItem("bivec:report_logo_dataurl", E.logo); if (!directo || pro() || modo === "pro") pintaTodo();
       } catch (e) {}
@@ -759,7 +759,7 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v440"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261230v442"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;
@@ -818,7 +818,7 @@
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
     var ui = L(isPt(m));
-    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261229v394"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
+    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261230v442"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
     var con = function () { return pdfDoc(m, E, true, null, true).then(function (d) { return d.output("blob"); }); };
     var P = global.BivecVisor.pdf(libre, m.archivo + ".pdf", { titulo: m.corto, versiones: pro || !paga ? null : [{ t: ui.verGratis }, { t: E.logo ? ui.verLogo : ui.verSinMarca, muestra: 1, blob: con, boton: ui.verPlanes, alTocar: paga }] });
     if (conLogo) { var v = document.querySelector('.bvz [data-ver="1"]'); if (v) v.click(); }
