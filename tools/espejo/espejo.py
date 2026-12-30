@@ -258,7 +258,7 @@ def arma(es, l, L):
     head = re.sub(r'((?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content=")([^"]*)', lambda m: m.group(1) + pon_t(L, m.group(2), 'cab'), head)
     head = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', lambda m: '<script type="application/ld+json">' + enlaces(json.dumps(ld_lengua(ld_cambia(sin_ajenos(sin_img(json.loads(m.group(1))), l), L), cfg['html']), ensure_ascii=False), l) + '</script>', head)
     head = re.sub(r'[ \t]*<meta property="og:locale:alternate"[^>]*>\r?\n', '', head).replace('content="es_ES"', f'content="{cfg["og"]}"')
-    head = head.replace('../../favicon.svg', '/favicon.svg')
+    head = re.sub(r'(href|src)="(?:\.\./)+(favicon\.svg|apple-touch-icon\.png|shared/)', r'\1="/\2', head)
     U = 'https://somosbivec.com'
     head = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")[^"]*', lambda m: m.group(1) + U + RUTAS[es][l], head)
     head = pon_alternos(head, es)

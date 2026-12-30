@@ -489,6 +489,8 @@ body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abri
 body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Ocultar ▴"; }
 html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Open guide ▾"; }
 html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Hide ▴"; }
+html[lang^="fr"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Ouvrir le guide ▾"; }
+html[lang^="fr"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Masquer ▴"; }
 html[lang^="pt"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abrir guia ▾"; }
 html[lang^="pt"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Ocultar ▴"; }
 body[data-bvc-workbench="1"] main .wb-seo-fold-body { padding: 0 16px 16px; border-top: 1px solid var(--wb-line); }

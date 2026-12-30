@@ -4,7 +4,7 @@ Textos en propias/textos.py; el diseño sale de instituciones/index.html. Uso: p
 import re, os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'propias'))
 import espejo as e, textos as t, datos
-X = html.escape; U = 'https://somosbivec.com'; V = e.VER
+X = html.escape; U = 'https://somosbivec.com'; V = e.VER; MOV = re.search(r'bivec-movil\.js\?v=\w+', e.lee('index.html')).group(0)
 CSS = '''<style>.pr{max-width:760px;margin:0 auto}.pr .hero-head{text-align:left;margin:0 0 1.4rem;max-width:none}.pr .lead{margin:0}.pr h2{font-size:1.18rem;margin:1.9rem 0 .5rem;letter-spacing:-.015em}.pr p,.pr li{font-size:1rem;line-height:1.7}.pr p{margin:0 0 .8rem}.pr ul{margin:0 0 .8rem;padding-left:1.15rem}.pr li{margin:0 0 .45rem}.pr main a,.pr section a:not(.btn){color:var(--brand);text-decoration:underline;text-underline-offset:2px}.pr-mig{font-size:.86rem;color:var(--muted);margin:0 0 1rem}.pr-mig a{color:var(--ok);font-weight:600}.pr-uno{margin:1.2rem auto 0;max-width:720px;text-align:center;font-size:.95rem;color:var(--muted)}.pr-uno strong{color:var(--ink)}.acc-box>summary{min-height:48px}.acc-body p{font-size:.95rem;line-height:1.65;margin:.9rem 0 0;color:var(--muted)}.cta-caja{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.25rem;margin:0 0 1rem}.cta-caja h2{margin:0 0 .4rem}.cta-fila{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}.cta-fila .btn{width:auto;min-height:44px}.cta-ir{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.pr section .cta-ir a{display:block;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:inherit}.cta-ir strong{display:block;color:var(--ink)}.cta-ir span{font-size:.88rem;color:var(--muted)}.cta-campo{width:100%;max-width:340px;height:46px;padding:0 .8rem;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}.sha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;overflow-wrap:anywhere;background:var(--subtle);border-radius:8px;padding:.6rem .7rem;margin:0 0 .7rem}.pr pre{overflow:auto;background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.9rem;font-size:.8rem;line-height:1.55}@media(max-width:820px){.tiers-grid{grid-template-columns:1fr}}</style>'''
 def cabeza(d, l, es, ld, indexa=True, alt=None):
     s = e.lee('instituciones/index.html'); h = s[:s.index('<body')]; h = re.sub(r'<html[^>]*>', f'<html lang="{e.LANGS[l]["html"]}">', h)
@@ -17,13 +17,14 @@ def cabeza(d, l, es, ld, indexa=True, alt=None):
     h = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^>]*>\r?\n?', '', h)
     if es in e.RUTAS: h = e.pon_alternos(h, es)
     elif alt: h = re.sub(r'([ \t]*<link rel="canonical"[^>]*>)\r?\n', lambda m: m.group(1) + '\n' + ''.join(f'  <link rel="alternate" hreflang="{k}" href="{U}{p}" />\n' for k, p in alt), h, count=1)
+    h = re.sub(r'\s*<script src="\.\./shared/[^>]*></script>', '', h).replace('"../', '"/')
     if ld: h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': ld + [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'BIVEC Open Lab', 'item': f'{U}/{l}/'}, {'@type': 'ListItem', 'position': 2, 'name': d['c'], 'item': U + d['u']}]}]}, ensure_ascii=False) + '</script>\n</head>')
     return h.replace('</head>', CSS + '\n</head>')
 def nb(x, l): return ''.join(p if p[:1] == '<' else re.sub(r'(?<=\S) (?=[;:!?»%$])', '\u00a0', re.sub(r'« ', '«\u00a0', p)) for p in re.split(r'(<[^>]+>)', x)) if l == 'fr' else x
 def pagina(d, l, es, main, ld, js='', **k):
     H, F = e.plantilla(l); sal = {'en': 'Skip to main content', 'pt': 'Pular para o conteúdo principal', 'fr': 'Aller au contenu principal'}[l]
     H = H.replace(' aria-current="page"', '')
-    o = cabeza(d, l, es, ld, **k) + f'<body>\n<a class="bvc-skip-link" href="#main-content">{sal}</a>\n{H}<main id="main-content" data-medida="amplia">\n{nb(main, l)}\n</main>\n{F}\n<script src="/shared/bivec-movil.js?v={V}" defer></script>\n{js}\n</body>\n</html>\n'
+    o = cabeza(d, l, es, ld, **k) + f'<body>\n<a class="bvc-skip-link" href="#main-content">{sal}</a>\n{H}<main id="main-content" data-medida="amplia">\n{nb(main, l)}\n</main>\n{F}\n<script src="/shared/{MOV}" defer></script>\n{js}\n</body>\n</html>\n'
     return e.escribe(d['u'][1:] + 'index.html', o)
 def planes(l):
     d = t.PLAN[l]; c = ''

@@ -38,7 +38,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261229v394";
+    sc.src = "/shared/bivec-paywall.js?v=20261229v395";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -313,7 +313,7 @@
     var spec = DATA[testId];
     var STORE = "bivec:pt_test_v1:" + testId;
     var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, rts: {}, vista: "inicio", ok: false, dona: false, pais: "", edad: "", done: false };
-    try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
+    try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && !(Date.now() - saved.t < 864e5)) { localStorage.removeItem(STORE); saved = null; } if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
     var N = spec.items.length, visto = 0, avisos = 0, ultimoAviso = -25, pausa = false;
 
     var isApplyMode = false;
@@ -342,7 +342,7 @@
         done();
       }
     }
-    function save() { try { localStorage.setItem(STORE, JSON.stringify({ ans: state.ans, meta: state.meta, rts: state.rts })); } catch (e) {} }
+    function save() { try { localStorage.setItem(STORE, JSON.stringify({ t: Date.now(), ans: state.ans, meta: state.meta, rts: state.rts })); } catch (e) {} }
     function answeredCount() { return spec.items.filter(function (it) { return state.ans[it.id] != null; }).length; }
 
     function optsFor(it) {
