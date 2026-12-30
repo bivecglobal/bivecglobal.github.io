@@ -44,3 +44,5 @@ footer.bvc-ftr{margin-top:0}
 .vp-hero .vp-van{margin:1.1rem 0 0;font-size:1.05rem;color:#fff}.vp-hero .vp-van a{color:#ffd08a;font-weight:600}.vp-hero .vp-van strong{color:#ffd08a}
 .vp-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem 2rem;margin:1.4rem 0 1.6rem}.vp-datos div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.vp-datos dd{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:var(--navy)}.vp-datos dt{color:var(--mut);line-height:1.35;margin-top:.3rem}[data-theme="dark"] .vp-datos dd{color:#f1f5f9}[data-theme="dark"] .vp-datos dt{color:#c3cede}
 .vp-edif span{white-space:nowrap}@media(min-width:801px) and (max-width:1000px){.vp-edif{gap:22px 12px;padding:16px 14px 28px}.vp-edif span{font-size:.78rem;padding:.12rem .45rem}}@media(max-width:360px){.vp-edif span{font-size:.76rem}}
+/* Las etiquetas traducidas son más largas: bajan de línea en vez de salirse de la pantalla. */
+.vp-edif span{white-space:normal;max-width:100%}
