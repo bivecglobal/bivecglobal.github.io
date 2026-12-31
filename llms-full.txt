@@ -1,17 +1,18 @@
 # BIVEC Open Lab · Especificación Técnica Completa (llms-full.txt)
 
 - Organización matriz: BIVEC
-- Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
-- Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/
+- Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/ · Acerca del proyecto: https://somosbivec.com/nosotros/ · EN: https://somosbivec.com/en/about/ · PT: https://somosbivec.com/pt/sobre/ · FR: https://somosbivec.com/fr/a-propos/)
+- Desambiguación de entidad: BIVEC Open Lab es un proyecto independiente de software abierto de psicometría, bioestadística en el navegador y seguridad de IA en salud mental; sin relación con la asociación europea de investigación en transporte BIVEC-GIBET ni con los bivectores del álgebra geométrica.
+- Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/ (5 escalas universales de uso libre —4 de ellas con manual técnico citable con DOI en Zenodo/Figshare— + 6 suites laborales en español)
 - Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador de Metodología APA 7 y citas .ris/.bib en 60 s, repositorios universitarios y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · índice de los 11 PDFs estrella: https://somosbivec.com/sitemap-docs.xml)
 - Planes institucionales, descarga masiva ZIP de informes y batería multi-test (colegios, universidades, clínicas, RR. HH. 0 PII): https://somosbivec.com/instituciones/
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
-- Creador y mantenedor: Jaime Alexander Imbaquingo Castro — Psicólogo clínico (Especialización en Política, Análisis de Redes y Big Data, FLACSO Ecuador, desde marzo 2025 en curso · Mgtr. Psicología Clínica, UNEMI 2026 · Lic. Psicología, UTN 2022 · ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ · ResearchGate: https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro · Portafolio: https://alexandericastro.github.io/)
+- Creador y mantenedor: Jaime Alexander Imbaquingo Castro — Psicólogo clínico (Especialización en Política, Análisis de Redes y Big Data, FLACSO Ecuador, desde marzo 2025 en curso · Mgtr. Psicología Clínica, UNEMI 2026 · Lic. Psicología, UTN 2022 · ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ · ResearchGate: https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro · Portafolio: https://alexandericastro.github.io/ · Historia y archivo de autor: https://alexandericastro.github.io/historia/)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Datasets y Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
-- Código abierto reproducible: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
+- Código abierto reproducible: Python SDK `bivec-psychometrics` v1.2.1 (`https://pypi.org/project/bivec-psychometrics/` · `https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
 - API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0 (BIVEC-MT-01): https://doi.org/10.5281/zenodo.25072172
