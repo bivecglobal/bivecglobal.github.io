@@ -170,7 +170,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 
 /* Workspace Morphing (v29.5): Collapse promo hero when data is loaded */
 body.ca-active-results .ca-hero { margin-bottom:0.65rem; }
-body.ca-active-results .ca-hero h1 { font-size:clamp(1.04rem, 2vw, 1.24rem); margin:0; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.ca-active-results .ca-hero h1 { font-size:clamp(1.04rem, 2vw, 1.24rem); margin:0; line-height:1.25; }
 body.ca-active-results .ca-hero .ca-lead { display:none; }
 body.ca-active-results .ca-steps { display:none; }
 

@@ -44,15 +44,14 @@ check("2. Survey Cleaner causal order (tiers + options above download) & 1 King 
   const css = read("shared/careless-audit/cleaner-ui.css");
   const idxTiers = js.indexOf('<div class="ca-tiers"');
   const idxOpts = js.indexOf('<details class="ca-opts-dd">');
-  const idxKing = js.indexOf('id="caDlXlsxBtn"');
-  const idxMore = js.indexOf('<details class="ca-more-dd">');
-  assert(idxTiers > 0 && idxOpts > 0 && idxKing > 0 && idxMore > 0, "Missing causal export blocks");
-  assert(idxTiers < idxOpts && idxOpts < idxKing && idxKing < idxMore, "Causal order violated: tiers -> options -> king button -> more formats");
-  assert(js.includes('class="ca-btn ca-btn-king" id="caDlXlsxBtn"'), "Primary CTA must use ca-btn-king");
+  const idxFinal = js.indexOf("BivecFinal.html(");
+  assert(idxTiers > 0 && idxOpts > 0 && idxFinal > 0, "Missing causal export blocks");
+  assert(idxTiers < idxOpts && idxOpts < idxFinal, "Causal order violated: tiers -> options -> closing block");
+  assert(js.includes("pri: { a: 'id=\"caDlXlsxBtn\"'"), "Clean Excel must be the primary action of the closing block");
   for (const id of ["caDlCsvBtn", "caDlWordBtn", "caQuickCopyBtn", "caOpenStudioBtn"]) {
     assert(js.includes(`id="${id}"`), `Missing secondary action ${id} inside More Formats menu`);
   }
-  assert(css.includes(".ca-dl-split") && css.includes(".ca-more-menu") && css.includes(".ca-opts-dd"), "Missing CSS rules for split download & collapsible options");
+  assert(css.includes(".ca-opts-dd"), "Missing CSS rules for split download & collapsible options");
 });
 
 // 3. Cleaner Numeric KPI 4, Compact Validity Strip & Reason Chips

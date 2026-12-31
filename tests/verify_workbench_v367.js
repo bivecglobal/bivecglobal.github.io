@@ -51,7 +51,7 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n
   for (const rel of [...esTools, ...i18nTools]) {
     const h = read(rel);
     assert(h.includes('data-bvc-workbench="1"'), `${rel} missing data-bvc-workbench="1"`);
-    assert(h.includes('/shared/bivec-workbench.css?v=20261231v458'), `${rel} missing v367 bivec-workbench.css`);
+    assert(h.includes('/shared/bivec-workbench.css?v=20261231v460'), `${rel} missing v367 bivec-workbench.css`);
     assert(!/<details\b[^>]*\bopen\b(?![^>]*(?:st-ctrl|ca-opts|ca-more|bvc-st-idioma))/.test(h), `${rel} still has open FAQ <details open>`);
   }
 });
@@ -88,7 +88,7 @@ check("3. Mobile WhatsApp nags removed from bivec-chrome.js & cleaner-ui.js; Cle
 
 check("4. Studio Core, ML & Psychometric Networks: honest demo banner, free primary CTA, Layer-1 verdicts, folded PhD controls, unified sessionStorage grid", () => {
   const stUi = read("shared/studio/bivec-studio-ui.js");
-  assert(stUi.includes('class="wb-demo-pill"') && stUi.includes('id="stPrimaryFreeBtn"') && stUi.includes('class="st-btn st-btn-pro"'), "bivec-studio-ui.js missing demo pill or honest 3-tier export bar");
+  assert(stUi.includes('class="wb-demo-pill"') && stUi.includes('id="stPrimaryFreeBtn"') && stUi.includes("BivecFinal.html(") && stUi.includes('id="stDlZipPro"'), "bivec-studio-ui.js missing demo pill or honest 3-tier export bar");
 
   const mlUi = read("shared/studio/bivec-studio-ml-ui.js");
   assert(mlUi.includes("Array.isArray(parsed.grid)") && mlUi.includes("grid, meta:"), "bivec-studio-ml-ui.js must read and write unified compact grid schema in sessionStorage");
@@ -132,13 +132,13 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     assert(!m, `Forbidden raw emoji "${m && m[0]}" found in ${rel}`);
   }
   const assets = {
-    "bivec-chrome.js": { set: new Set(), want: "20261231v458" },
-    "bivec-movil.js": { set: new Set(), want: "20261231v458" },
-    "bivec-studio-ui.js": { set: new Set(), want: "20261231v458" },
-    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261231v458" },
-    "bivec-studio-net-ui.js": { set: new Set(), want: "20261231v458" },
-    "cleaner-ui.js": { set: new Set(), want: "20261231v458" },
-    "bivec-workbench.css": { set: new Set(), want: "20261231v458" },
+    "bivec-chrome.js": { set: new Set(), want: "20261231v460" },
+    "bivec-movil.js": { set: new Set(), want: "20261231v460" },
+    "bivec-studio-ui.js": { set: new Set(), want: "20261231v460" },
+    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261231v460" },
+    "bivec-studio-net-ui.js": { set: new Set(), want: "20261231v460" },
+    "cleaner-ui.js": { set: new Set(), want: "20261231v460" },
+    "bivec-workbench.css": { set: new Set(), want: "20261231v460" },
     "bivec-smart-input.js": { set: new Set(), want: "20261229v367" },
   };
   (function walk(dir) {

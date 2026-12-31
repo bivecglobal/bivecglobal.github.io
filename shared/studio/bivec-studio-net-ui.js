@@ -958,15 +958,10 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
                   <button type="button" role="tab" aria-selected="${state.activeTab === "edges"}" class="st-net-tab ${state.activeTab === "edges" ? "active" : ""}" data-tab="edges">${esc(T.tabEdges)}</button>
                   <button type="button" role="tab" aria-selected="${state.activeTab === "code"}" class="st-net-tab ${state.activeTab === "code" ? "active" : ""}" data-tab="code">${esc(T.tabCode)}</button>
                 </div>
-                <div class="st-net-act-row">
-                  <button type="button" class="st-net-btn-sm" data-exp="png">${esc(T.dlPng)}</button>
-                  <button type="button" class="st-net-btn-sm" data-exp="svg">${esc(T.dlSvg)}</button>
-                  <button type="button" class="st-net-btn-sm" data-exp="docx">${esc(T.dlDocx)}</button>
-                  <button type="button" class="st-net-btn-sm primary" data-exp="zip">${esc(T.dlZip)}</button>
-                </div>
               </div>
               ${tabBody}
               <div class="st-net-note">${esc(T.caveat)}</div>
+              ${res && window.BivecFinal ? window.BivecFinal.html({ ej: state.isDemo, pri: { a: 'data-exp="png"', x: { en: "Download image (PNG)", pt: "Baixar imagem (PNG)", fr: "Télécharger l'image (PNG)" }[lang] || "Descargar imagen (PNG)", k: "png" }, ops: [{ a: 'data-exp="docx"', x: T.dlDocx, k: "word" }, { a: 'data-exp="svg"', x: T.dlSvg, k: "svg" }], kit: { a: 'data-exp="zip"' } }) : ""}
             </div>
           </div>
         </div>`;

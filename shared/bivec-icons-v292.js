@@ -161,7 +161,7 @@
     var txt = (btn.textContent || "").trim();
     if (!txt || btn.querySelector("svg")) return "";
     if (/pegar|paste|colar|coller|einfügen/i.test(txt)) return "paste";
-    if (/subir|cargar|upload|carregar|importer|hochladen/i.test(txt)) return "upload";
+    if (/(^|\s)(subir|cargar|upload|enviar|carregar|importer|hochladen)\b/i.test(txt)) return "upload";
     if (/cita\s+apa|citar\s+bivec|cite/i.test(txt)) return "quote";
     if (/\.zip\b|paquete|pacote|bundle|paket|kit\b/i.test(txt)) return "archive";
     if (/\b(png|tiff|jpg|jpeg)\b/i.test(txt)) return "image";
@@ -191,10 +191,10 @@
 
   function decorateActionButtons(root) {
     var scope = root || document;
-    var btns = scope.querySelectorAll(".btn-row button, .btn-row a.btn, .btn-row label.btn, .st-export-actions button, .st-dl-dd > summary, .st-dl-menu button, .bvc-st-bar button, .bvc-st-bar label.st-btn, .bvc-st-bar label.bvc-st-btn, .ml-svg-bar button, button.st-zoom-btn");
+    var btns = scope.querySelectorAll(".bvf button, .btn-row button, .btn-row a.btn, .btn-row label.btn, .st-export-actions button, .st-dl-dd > summary, .st-dl-menu button, .bvc-st-bar button, .bvc-st-bar label.st-btn, .bvc-st-bar label.bvc-st-btn, .ml-svg-bar button, button.st-zoom-btn");
     for (var i = 0; i < btns.length; i++) {
       var btn = btns[i];
-      if (btn.getAttribute("data-bvc-ico") || btn.querySelector("svg")) continue;
+      if (btn.getAttribute("data-bvc-ico") || btn.hasAttribute("data-bvf-pega") || btn.querySelector("svg")) continue;
       var kind = iconKindForButton(btn);
       if (!kind) continue;
       btn.setAttribute("data-bvc-ico", kind);

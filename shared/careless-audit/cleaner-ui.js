@@ -1320,18 +1320,16 @@ export function mountCarelessCleaner(rootEl) {
           </div>
         </details>
 
-        <div class="ca-dl-row ca-dl-split">
-          <button type="button" class="ca-btn ca-btn-king" id="caDlXlsxBtn">${icoDl}<span>${escHtml(t.dlXlsx)}</span></button>
-          <details class="ca-more-dd">
-            <summary class="ca-btn ca-btn-soft">${escHtml(moreFmtLbl)} ${icoChev}</summary>
-            <div class="ca-more-menu" role="menu">
-              <button type="button" id="caDlCsvBtn">${icoCsv}<span>${escHtml(t.dlCsv)}</span></button>
-              <button type="button" id="caDlWordBtn">${icoDoc}<span>${escHtml(t.dlWord)}</span></button>
-              <button type="button" id="caQuickCopyBtn">${icoCopy}<span>${escHtml(t.dlApa)}</span></button>
-              <button type="button" id="caOpenStudioBtn" class="is-accent">${icoStudio}<span>${escHtml(studioLbl)}</span></button>
-            </div>
-          </details>
-        </div>
+        ${window.BivecFinal ? window.BivecFinal.html({
+          ej: !state.isRealFile,
+          pri: { a: 'id="caDlXlsxBtn"', x: t.dlXlsx, k: 'limpio' },
+          ops: [
+            { a: 'id="caDlCsvBtn"', x: t.dlCsv, k: 'csv' },
+            { a: 'id="caDlWordBtn"', x: t.dlWord, k: 'tabla' },
+            { a: 'id="caQuickCopyBtn"', x: t.dlApa, k: 'texto' },
+            { a: 'id="caOpenStudioBtn"', x: studioLbl, k: 'studio' }
+          ]
+        }) : ''}
       </div>
 
       <!-- Row-by-Row Inspector (Desktop table -> Mobile cards <= 680px with visible Keep/Exclude button) -->

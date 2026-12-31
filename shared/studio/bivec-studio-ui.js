@@ -1874,40 +1874,25 @@
         : "";
       const primaryFreeIsTable = this.moduleId === "table1" || !this.lastSvgInfo;
       const primaryFreeLbl = primaryFreeIsTable
-        ? ({ es: "Copiar tabla Word (gratis)", en: "Copy Word table (free)", pt: "Copiar tabela Word (grátis)", fr: "Copier tableau Word (gratuit)", de: "Word-Tabelle kopieren (gratis)" }[this.lang] || "Copy Word table (free)")
-        : ({ es: "Descargar PNG gratis", en: "Download free PNG", pt: "Baixar PNG grátis", fr: "Télécharger PNG gratuit", de: "PNG gratis laden" }[this.lang] || "Download free PNG");
-      const moreFormatsLbl = ({ es: "Más formatos", en: "More formats", pt: "Mais formatos", fr: "Plus de formats", de: "Weitere Formate" }[this.lang] || "More formats");
-      const proShortLbl = ({ es: "Kit revista 600 DPI (.zip)", en: "600 DPI Journal Kit (.zip)", pt: "Kit revista 600 DPI (.zip)", fr: "Kit revue 600 DPI (.zip)", de: "Journal-Kit 600 DPI (.zip)" }[this.lang] || "600 DPI Journal Kit (.zip)");
-      const proHintLbl = ({
-        es: "Kit revista ($29 pago único): TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R y Python reproducibles.",
-        en: "Journal Kit ($29 one-time): 600 DPI TIFF (Elsevier/Nature) + APA 7 Word + reproducible R & Python scripts.",
-        pt: "Kit revista ($29 pagamento único): TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R e Python reproduzíveis.",
-        fr: "Kit revue (29\u00a0$ paiement unique) : TIFF 600 DPI (Elsevier/Nature) + Word APA 7 + scripts R et Python reproductibles.",
-        de: "Journal-Kit (29 $ einmalig): 600 DPI TIFF (Elsevier/Nature) + APA-7 Word + reproduzierbare R- & Python-Skripte."
-      }[this.lang] || "Journal Kit ($29 one-time): 600 DPI TIFF (Elsevier/Nature) + APA 7 Word + reproducible R & Python scripts.");
-      const chkIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-      const exportStrip = isErrorState ? "" : `
-        <div class="st-export-row">
-          <div class="st-export-actions">
-            <button type="button" class="st-btn st-btn-primary" id="stPrimaryFreeBtn">${esc(primaryFreeLbl)}</button>
-            <details class="st-dl-dd" id="stFreeMenu">
-              <summary class="st-btn">${esc(moreFormatsLbl)} ▾</summary>
-              <div class="st-dl-menu">
-                ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">${esc(t.dlPngFree)}</button>` : ""}
-                ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">${esc(t.dlSvgFree)}</button>` : ""}
-                <button type="button" id="stCopyTblFree">${esc(t.copyTable)}</button>
-                ${hasRows ? `<button type="button" id="stExportSavBtn">${esc(t.exportSav)}</button>` : ""}
-                <button type="button" id="stProformaBtn">${esc(t.proformaBtn)}</button>
-              </div>
-            </details>
-            <button type="button" class="st-btn st-btn-pro" id="stDlZipPro" title="${esc(t.dlZipPro)}">${esc(proShortLbl)}</button>
-          </div>
-          <div class="st-cite-mini">
-            <span>${chkIco} ${esc(t.verifiedParity)}</span>
-            <button type="button" class="st-ov-btn" id="stQuickCiteBtn">${esc(t.copyApa)}</button>
-          </div>
-          <p class="st-pro-hint" style="flex:1 0 100%;margin:0;font-size:.82rem;color:var(--st-muted-2,#5C6878);line-height:1.5;">${esc(proHintLbl)} <button type="button" id="stKitVer" style="border:0;background:none;padding:12px 0;color:#0F766E;font:600 .86rem/1.3 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;">${esc({ es: "Ver qué trae", en: "See what is inside", pt: "Ver o que vem", fr: "Voir le contenu" }[this.lang] || "See what is inside")}</button></p>
-        </div>`;
+        ? ({ es: "Copiar tabla para Word", en: "Copy table for Word", pt: "Copiar tabela para Word", fr: "Copier le tableau pour Word", de: "Word-Tabelle kopieren (gratis)" }[this.lang] || "Copy table for Word")
+        : ({ es: "Descargar imagen (PNG)", en: "Download image (PNG)", pt: "Baixar imagem (PNG)", fr: "Télécharger l'image (PNG)", de: "PNG gratis laden" }[this.lang] || "Download image (PNG)");
+      // Cierre común a todas las herramientas (shared/bivec-final.js): una acción principal, lo demás explicado y el kit de pago aparte
+      const cita = { a: 'id="stQuickCiteBtn"', x: t.copyApa, k: "cita" };
+      const btnPrimary = 'id="stPrimaryFreeBtn"';
+      const exportStrip = isErrorState || !global.BivecFinal ? "" : global.BivecFinal.html({
+        ej: isDemoNow,
+        pri: { a: btnPrimary, x: primaryFreeLbl, k: primaryFreeIsTable ? "tabla" : "png" },
+        ops: [
+          primaryFreeIsTable ? null : { a: 'id="stCopyTblFree"', x: t.copyTable, k: "tabla" },
+          primaryFreeIsTable && this.lastSvgInfo ? { a: 'id="stDlPngFree"', x: t.dlPngFree, k: "png" } : null,
+          this.lastSvgInfo ? { a: 'id="stDlSvgFree"', x: t.dlSvgFree, k: "svg" } : null,
+          hasRows ? { a: 'id="stExportSavBtn"', x: t.exportSav, k: "sav" } : null,
+          cita,
+          { a: 'id="stProformaBtn"', x: t.proformaBtn, k: "proforma" }
+        ],
+        kit: { a: 'id="stDlZipPro"' },
+        nota: t.verifiedParity
+      });
 
       el.innerHTML = demoBannerHtml + tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
 
@@ -2007,8 +1992,6 @@
       });
       const btnZip = el.querySelector("#stDlZipPro");
       if (btnZip) btnZip.addEventListener("click", () => this.handleAntiReviewerZip());
-      const btnVer = el.querySelector("#stKitVer");
-      if (btnVer) btnVer.addEventListener("click", () => this.handleAntiReviewerZip());
       const btnProf = el.querySelector("#stProformaBtn");
       if (btnProf) btnProf.addEventListener("click", () => {
         closeMenu();

@@ -67,7 +67,7 @@
       codeCopied: "✓ Copiado",
       dlModelJson: "Descargar modelo (.json)",
       dlZip: "Kit revista 600 DPI (.zip)",
-      dlDocx: "Reporte Word (.docx)",
+      dlDocx: "Descargar informe en Word",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Toca el gráfico para ampliar en pantalla completa",
@@ -133,7 +133,7 @@
       codeCopied: "✓ Copiado",
       dlModelJson: "Baixar modelo (.json)",
       dlZip: "Kit revista 600 DPI (.zip)",
-      dlDocx: "Relatório Word (.docx)",
+      dlDocx: "Baixar relatório em Word",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Toque no gráfico para ampliar em tela cheia",
@@ -199,7 +199,7 @@
       codeCopied: "✓ Copied",
       dlModelJson: "Download model (.json)",
       dlZip: "600 DPI Journal Kit (.zip)",
-      dlDocx: "Word Report (.docx)",
+      dlDocx: "Download Word report",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Tap figure to inspect full screen",
@@ -265,7 +265,7 @@
       codeCopied: "✓ Copié",
       dlModelJson: "Modèle (.json)",
       dlZip: "Kit revue 600 DPI (.zip)",
-      dlDocx: "Rapport Word (.docx)",
+      dlDocx: "Télécharger le rapport Word",
       dlPng: "PNG",
       dlSvg: "SVG",
       zoomHint: "Touchez le graphique pour agrandir",
@@ -1134,6 +1134,7 @@
       else if (this.activeTab === "diag") this.renderTabDiag(body, r);
       else if (this.activeTab === "l3") this.renderTabLevel3(body);
       else if (this.activeTab === "code") this.renderTabCode(body, r);
+      if (r && this.activeTab !== "l3") this.ponFinal(body, r);
     }
 
     wrapSvgBlock(svgInfo, idKey, baseFileName) {
@@ -1643,12 +1644,6 @@
       const rCode = global.BivecStudioML.generateRCode(r);
 
       body.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <button type="button" class="st-mini-btn" id="mlDlJson" style="background:#7C3AED;color:#FFF;border-color:#7C3AED;padding:8px 13px;">${esc(t.dlModelJson)}</button>
-          <button type="button" class="st-mini-btn" id="mlDlDocx" style="padding:8px 13px;">${esc(t.dlDocx)}</button>
-          <button type="button" class="st-mini-btn" id="mlDlZip" style="background:#0F172A;color:#FFF;border-color:#0F172A;padding:8px 13px;">${esc(t.dlZip)}</button>
-        </div>
-
         <div style="padding:12px 14px;border-radius:10px;background:#F0FDFA;border:1px solid #99F6E4;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
             <strong style="font-size:.84rem;color:#0F766E;">${esc(t.apaTitle)}</strong>
@@ -1685,6 +1680,18 @@
         });
       });
 
+    }
+
+    // Cierre común (shared/bivec-final.js), visible en todas las pestañas con resultado
+    ponFinal(tab, r) {
+      if (!global.BivecFinal) return;
+      const t = this.t;
+      const apa = global.BivecStudioML.generateApaTripodText(r, this.lang);
+      const py = global.BivecStudioML.generatePythonCode(r);
+      const rCode = global.BivecStudioML.generateRCode(r);
+      const body = document.createElement("div");
+      body.innerHTML = global.BivecFinal.html({ ej: this.isDemoDataset, pri: { a: 'id="mlDlDocx"', x: t.dlDocx, k: "word" }, ops: [{ a: 'id="mlDlJson"', x: t.dlModelJson, k: "modelo" }], kit: { a: 'id="mlDlZip"' } });
+      tab.appendChild(body);
       body.querySelector("#mlDlJson").addEventListener("click", () => {
         const jsonStr = global.BivecStudioML.serializeModelJson(r);
         const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });

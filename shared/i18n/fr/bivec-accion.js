@@ -111,8 +111,8 @@
   }
   function calculadora() {
     if (!caja) return;
-    caja.addEventListener("input", function (e) { if (e.isTrusted) ejemplo = false; });
-    D.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("main button"); if (b && !b.closest(".bva-hoja") && /ejemplo|^probar|google forms/i.test(b.textContent)) ejemplo = true; }, true);
+    caja.addEventListener("input", function (e) { if (e.isTrusted) ejemplo = false; }); D.addEventListener("input", function (e) { if (e.isTrusted && e.target.closest && e.target.closest("[class*=wb-si]")) ejemplo = false; });
+    D.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("main button"); if (b && !b.closest(".bva-hoja") && /ejemplo|exemplo|exemple|example|^\s*(probar|try|testar|essayer)\s|google forms/i.test(b.textContent) && !/^\s*cop/i.test(b.textContent)) ejemplo = true; else if (b && /^\s*(pegar|paste|colar|coller)/i.test(b.textContent)) ejemplo = false; }, true);
     // bivec-smart-input.js ya pone la pestaña «Subir Excel / CSV»: se usa esa, sin repetir el botón
     var tab = $('.wb-si-tab[data-mode="upload"]');
     if (tab) {
@@ -153,6 +153,7 @@
       if (!falta.length) return ve(ver) ? null : ["Voir mon résultat", "", function () { ver.click(); }];
       if (falta.some(ve)) return null; n = it.length - falta.length; return [n ? "Continuer : " + n + " sur " + it.length : "Passer le test gratuitement", "", function () { falta[0].scrollIntoView({ block: "center", behavior: "smooth" }); }];
     }
+    if ($$(".bvf-t,.bvf-pri button").some(ve)) return null;
     if ((i = $(FI))) { l = i.closest("label") || i.parentNode; if (usado || ve(l)) return null; return [SUBE, FLECHA, function () { i.click(); }]; }
     if (P === "/fr/studio/" && bSube) return scrollY < 200 || ve(bSube) ? null : [SUBE, FLECHA, function () { bSube.click(); }];
     if (!slug) return null;
@@ -173,6 +174,8 @@
     if ($(FI) == null) { var n = 0, z = setInterval(function () { mira(); if ($(FI) || ++n > 20) clearInterval(z); }, 300); }
     mira();
   }
+  // Para el cierre común (bivec-final.js): si lo que se ve es un ejemplo, y cómo subir o pegar los datos propios
+  window.BivecSubir = { ejemplo: function () { return !!(caja && bSube && ejemplo && caja.value.trim()); }, sube: function () { if (bSube) bSube.click(); }, pega: function () { if (!caja) return; var p = $('.wb-si-tab[data-mode="paste"]'); if (p) p.click(); caja.scrollIntoView({ block: "center", behavior: "smooth" }); caja.focus({ preventScroll: true }); caja.select(); } };
   function ya() { calculadora(); portal(); recibe(); boton(); }
   if (D.readyState !== "complete") D.addEventListener("DOMContentLoaded", ya); else ya();
 })();

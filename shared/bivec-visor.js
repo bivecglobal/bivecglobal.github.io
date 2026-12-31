@@ -63,7 +63,7 @@
   function pdfjs() {
     if (w.pdfjsLib) return Promise.resolve(w.pdfjsLib);
     if (w.BivecLoadPdfJs) return w.BivecLoadPdfJs();
-    espera = espera || new Promise(function (ok, mal) { var s = d.createElement("script"); s.src = "/shared/bivec-pdfjs.js?v=20261231v458"; s.onload = ok; s.onerror = function () { espera = null; mal(new Error("sin visor")); }; d.head.appendChild(s); });
+    espera = espera || new Promise(function (ok, mal) { var s = d.createElement("script"); s.src = "/shared/bivec-pdfjs.js?v=20261231v460"; s.onload = ok; s.onerror = function () { espera = null; mal(new Error("sin visor")); }; d.head.appendChild(s); });
     return espera.then(function () { return w.BivecLoadPdfJs(); });
   }
   /** Vuelve a dibujar las páginas a la vista con la nitidez del tamaño elegido. */
