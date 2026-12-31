@@ -1,6 +1,6 @@
 /* BIVEC: el botón que toca ahora, siempre a mano.
    1) Subir Excel, CSV o SPSS en las calculadoras (antes solo se podía pegar) y elegir las columnas.
-   2) En el celular, un solo botón fijo sobre la barra, y solo cuando el botón de la página no se ve.
+   2) En el celular, un botón fijo sobre la barra solo para llevar al test o al resultado; nunca encima de lo que se lee.
    Los archivos se leen en el navegador: nada se envía. */
 (function () {
   "use strict";
@@ -144,7 +144,7 @@
   function ve(e) { if (!e || !e.offsetWidth || (e.checkVisibility && !e.checkVisibility())) return false; var r = e.getBoundingClientRect(); return r.bottom > 8 && r.top < innerHeight - 76; }
   function hay(e) { return e && e.offsetWidth > 0 && !e.disabled; }
   function estado() {
-    var a = $(".mob-sticky a"), i, r, l, n, t;
+    var a = $(".mob-sticky a"), r, l, n, t;
     if (a) { t = new URL(a.href).pathname; if (scrollY < 200 || $$("main a[href]").some(function (x) { return x.pathname === t && ve(x); })) return null; return [/aplicar/i.test(a.textContent) ? "Hacer el test" : "Hacer el test gratis", "", function () { location.href = a.href; }]; }
     if ((l = $("#rsesList"))) {
       r = $("#rsesRes"); var it = $$(".rses-item", l), falta = it.filter(function (x) { return !$("[aria-checked=true]", x); }), ver = $("[onclick*='checkRsesResult']"), w = $("[onclick*='dlRsesDocx']");
@@ -153,12 +153,11 @@
       if (falta.some(ve)) return null; n = it.length - falta.length; return [n ? "Seguir: van " + n + " de " + it.length : "Hacer el test gratis", "", function () { falta[0].scrollIntoView({ block: "center", behavior: "smooth" }); }];
     }
     if ($$(".bvf-t,.bvf-pri button").some(ve)) return null;
-    if ((i = $(FI))) { l = i.closest("label") || i.parentNode; if (usado || ve(l)) return null; return [SUBE, FLECHA, function () { i.click(); }]; }
-    if (P === "/studio/" && bSube) return scrollY < 200 || ve(bSube) ? null : [SUBE, FLECHA, function () { bSube.click(); }];
+    // Subir datos y descargar NO flotan: tapaban la tabla que se está leyendo. Están al inicio y en el cierre de cada herramienta.
     if (!slug) return null;
-    var dw = $$("main button[onclick*='ocx(']").filter(hay)[0];
-    if (caja) { if (caja.value.trim() && !ejemplo && dw) { var hr = $$("main h2").filter(function (x) { return caja.compareDocumentPosition(x) & 4 && x.offsetWidth; })[0]; if (hr && hr.getBoundingClientRect().top > innerHeight * .55) return ["Ver el resultado", "", function () { hr.scrollIntoView({ block: "start", behavior: "smooth" }); }]; return ve(dw) ? null : ["Descargar Word", BAJA, function () { dw.click(); }]; } if (!bSube || $$(".bva-sube,.bva-tab").some(ve) || caja.offsetParent && ve(caja)) return null; return [SUBE, FLECHA, function () { bSube.click(); }]; }
-    return usado && dw && !ve(dw) ? ["Descargar Word", BAJA, function () { dw.click(); }] : null;
+    if (!caja || !caja.value.trim() || ejemplo) return null;
+    var hr = $$("main h2").filter(function (x) { return caja.compareDocumentPosition(x) & 4 && x.offsetWidth; })[0];
+    return hr && hr.getBoundingClientRect().top > innerHeight * .55 && $$("main button[onclick*='ocx(']").filter(hay)[0] ? ["Ver el resultado", "", function () { hr.scrollIntoView({ block: "start", behavior: "smooth" }); }] : null;
   }
   function mira() {
     if (!fijo) return; var f = $("footer"), e = mq.matches && !H.classList.contains("bvm-teclado") && !(f && f.getBoundingClientRect().top < innerHeight - 60) && !$("dialog[open]") ? estado() : null;

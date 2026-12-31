@@ -495,3 +495,8 @@ html[data-theme="dark"]:not(#_) body:not(#_) .h-suite-pill:not(.signed){color:#E
 html:not(#_) body:not(#_):has(>footer){min-height:100vh!important;min-height:100dvh!important;box-sizing:border-box}
 html:not(#_) body:not(#_)>footer{position:sticky!important;top:100vh!important}
 }
+/* 23. Tabla 1 en celular: filas de título del mismo alto que las demás y el cambio Media/Mediana alineado con su nombre. */
+@media screen and (max-width:680px){
+html:not(#_):not(#_) body:not(#_):not(#_) main tr:is(.st-row-head,.st-row-sub)>td:nth-child(n+2){white-space:nowrap!important}
+html:not(#_):not(#_) body:not(#_):not(#_) main tr.st-row-head>td:first-child .st-ov-btn{display:flex!important;width:max-content!important;margin:.3rem 0 0!important}
+}

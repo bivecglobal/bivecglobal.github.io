@@ -131,7 +131,7 @@ check("3. shared/bivec-test-advisor.js recommends correct parametric vs non-para
 // 4. Wiring across Cleaner, Studio, ML Studio & Colaborar
 check("4. 0-PII Shield wired across Cleaner (ES/EN/PT + Worker), Studio, ML Studio & Colaborar", () => {
   ["herramientas/limpiar-encuestas-excel/index.html", "en/survey-data-cleaner/index.html", "pt/limpeza-dados-questionario/index.html", "colaborar/index.html"].forEach((f) => {
-    assert(read(f).includes("/shared/bivec-pii-guard.js?v=20261231v466"), `${f} missing bivec-pii-guard.js`);
+    assert(read(f).includes("/shared/bivec-pii-guard.js?v=20261231v467"), `${f} missing bivec-pii-guard.js`);
   });
   assert(read("shared/careless-audit/core/exporters.js").includes("BivecPiiGuard"), "exporters.js missing BivecPiiGuard");
   assert(read("shared/careless-audit/cleaner-ui.js").includes("BivecPiiGuard.renderBannerHtml"), "cleaner-ui.js missing PII banner");
