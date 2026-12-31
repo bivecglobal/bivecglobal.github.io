@@ -415,17 +415,4 @@ html.bvm-js .bvc-ftr-col{border-color:rgba(255,255,255,.16)!important}
 html.bvm-js .bvc-ftr-col .bvc-ftr-h::after{border-color:#5EEAD4!important}
 }
 @media(max-width:480px){html .std-hero-band .kpi-num{font-size:1rem!important;overflow-wrap:normal!important;word-break:normal!important}}
-/* encabezado de los tests con la marca (la pantalla de preguntas queda tranquila, sin franja) */
-@media screen{
-html body:not(.quiz-mode) header.no-print:has(>.head-in){background:#142B47!important;border-bottom:3px solid #14B8A6!important;color:#FFFFFF}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink,html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink span{color:#FFFFFF!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink .b-sub{color:#B6C6D8!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink svg rect:first-of-type{fill:#FFFFFF!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink svg path{fill:#142B47!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) .h-suite-pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.26)!important;color:#FFFFFF!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) .q-theme-btn{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important;color:#FFFFFF!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) .h-mid{color:#DCE6F0!important}
-html body:not(.quiz-mode) header.no-print:has(>.head-in) .study-tag{background:rgba(255,255,255,.14)!important;color:#FFFFFF!important}
-html[data-theme="dark"] body:not(.quiz-mode) header.no-print:has(>.head-in){background:#0B1829!important}
-}
 /* TABLAS443:FIN */
