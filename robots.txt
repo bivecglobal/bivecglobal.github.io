@@ -56,12 +56,69 @@ Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
 
+User-agent: ChatGPT-User
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
+User-agent: SemanticScholarBot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+
 # Recursos estructurados para motores de búsqueda e IA:
 # https://somosbivec.com/llms.txt
 # https://somosbivec.com/llms-full.txt
 # https://somosbivec.com/.well-known/ai-catalog.json
 # https://somosbivec.com/.well-known/mcp/server-card.json
 # https://somosbivec.com/.well-known/agent-card.json
+# https://somosbivec.com/.well-known/ai-plugin.json
 # https://somosbivec.com/instruments.json
+# https://somosbivec.com/codemeta.json
+# https://somosbivec.com/feed.xml
 Sitemap: https://somosbivec.com/sitemap.xml
 Sitemap: https://somosbivec.com/sitemap-docs.xml

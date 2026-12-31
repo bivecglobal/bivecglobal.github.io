@@ -117,5 +117,8 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - Python SDK (`bivec-psychometrics` v1.2.1, PyPI, MIT, 0 deps): https://pypi.org/project/bivec-psychometrics/
 - Official MCP Registry: io.github.bivecglobal/bivec-psychometrics
 - Remote MCP Streamable HTTP (15 tools, incl. `score_nom035_mx`, `score_mdt58_ec`, `calc_psychometric_stats_es`, `analyze_support_network_health`): https://api.somosbivec.com/mcp
+- MCP Server Card (SEP-2127): https://somosbivec.com/.well-known/mcp/server-card.json
 - OpenAPI 3.1 Spec: https://api.somosbivec.com/openapi.json
+- Software Metadata (CodeMeta 2.0): https://somosbivec.com/codemeta.json
+- Release & Dataset Updates Feed (Atom 1.0): https://somosbivec.com/feed.xml
 - GitHub Organization: https://github.com/bivecglobal

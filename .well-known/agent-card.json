@@ -3,10 +3,19 @@
   "name": "BIVEC Open Lab Psychometrics Agent",
   "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 6 countries (MX, EC, CO, PE, CL, ES), and APA 7 statistical calculation agent.",
   "url": "https://api.somosbivec.com/mcp",
+  "iconUrl": "https://somosbivec.com/logo-bivec-512.png",
   "documentationUrl": "https://somosbivec.com/developers/",
   "provider": {
     "organization": "BIVEC Open Lab",
-    "url": "https://somosbivec.com/"
+    "url": "https://somosbivec.com/",
+    "sameAs": [
+      "https://github.com/bivecglobal",
+      "https://pypi.org/project/bivec-psychometrics/",
+      "https://huggingface.co/bivec-open-lab",
+      "https://zenodo.org/communities/psicometria-abierta",
+      "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+      "https://orcid.org/0009-0001-3526-946X"
+    ]
   },
   "version": "1.2.1",
   "capabilities": {
@@ -53,9 +62,12 @@
   ],
   "interfaces": {
     "mcp": "https://api.somosbivec.com/mcp",
+    "mcpServerCard": "https://somosbivec.com/.well-known/mcp/server-card.json",
     "mcpRegistry": "io.github.bivecglobal/bivec-psychometrics",
     "openapi": "https://api.somosbivec.com/openapi.json",
+    "pypi": "https://pypi.org/project/bivec-psychometrics/",
     "llmsTxt": "https://somosbivec.com/llms.txt",
-    "aiCatalog": "https://somosbivec.com/.well-known/ai-catalog.json"
+    "aiCatalog": "https://somosbivec.com/.well-known/ai-catalog.json",
+    "codemeta": "https://somosbivec.com/codemeta.json"
   }
 }

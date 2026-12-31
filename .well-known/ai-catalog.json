@@ -50,7 +50,7 @@
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
-      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical & survey-cleaning tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 5 languages, BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical, survey-cleaning & consent tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://somosbivec.com/llms.txt",
       "representativeQueries": [
@@ -83,6 +83,32 @@
       "representativeQueries": [
         "Spanish AI mental health safety benchmark Inspect AI",
         "evaluación seguridad psicológica IA español Latinoamérica BIVEC-PSY"
+      ]
+    },
+    {
+      "identifier": "urn:air:somosbivec.com:bivec-psy-eval:dataset",
+      "id": "bivec-psy-latam-eval-es",
+      "displayName": "BIVEC-PSY LATAM Spanish AI Safety Evaluation Dataset (Hugging Face)",
+      "title": "BIVEC-PSY LATAM Spanish AI Safety Evaluation Dataset (Hugging Face)",
+      "description": "240 synthetic public evaluation scenarios across 22 Spanish-speaking jurisdictions for Inspect AI and Every Eval Ever mental-health AI safety testing (CC BY-NC-SA 4.0, 0 PII).",
+      "type": "application/ld+json",
+      "url": "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+      "representativeQueries": [
+        "Spanish mental health AI safety benchmark Hugging Face dataset",
+        "benchmark seguridad clínica IA español 22 países BIVEC-PSY"
+      ]
+    },
+    {
+      "identifier": "urn:air:somosbivec.com:bivec-psychometrics:pypi",
+      "id": "bivec-psychometrics-pypi",
+      "displayName": "bivec-psychometrics Python SDK & Local Stdio MCP Server (PyPI, MIT, 0 Deps)",
+      "title": "bivec-psychometrics Python SDK & Local Stdio MCP Server (PyPI, MIT, 0 Deps)",
+      "description": "Zero-dependency Python library and local stdio MCP server (`bivec-mcp`, 14 local tools) for deterministic Spanish psychometrics, 22-country crisis geo-routing, HL7 FHIR R4 / LOINC, and EBICglasso network psychometrics.",
+      "type": "application/vnd.pypi.simple.v1+json",
+      "url": "https://pypi.org/project/bivec-psychometrics/",
+      "representativeQueries": [
+        "pip install bivec-psychometrics Python MCP server",
+        "Python deterministic PHQ-9 GAD-7 Big Five EBICglasso MIT zero dependencies"
       ]
     }
   ]

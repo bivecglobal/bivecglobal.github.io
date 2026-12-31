@@ -12,9 +12,19 @@
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/estandar/" />
   <meta name="citation_title" content="BIVEC-PSY v1.0: Estándar Abierto de Riesgos Psicológicos y Conversacionales en Agentes de IA en Español" />
   <meta name="citation_author" content="Imbaquingo Castro, Jaime Alexander" />
+  <meta name="citation_author_orcid" content="0009-0001-3526-946X" />
   <meta name="citation_publication_date" content="2026/12/28" />
   <meta name="citation_publisher" content="BIVEC Open Lab" />
+  <meta name="citation_language" content="es" />
   <meta name="citation_public_url" content="https://somosbivec.com/estandar/" />
+  <meta name="citation_abstract_html_url" content="https://somosbivec.com/estandar/" />
+  <meta name="DC.title" content="BIVEC-PSY v1.0: Estándar Abierto de Riesgos Psicológicos y Conversacionales en Agentes de IA en Español" />
+  <meta name="DC.creator" content="Imbaquingo Castro, Jaime Alexander" />
+  <meta name="DC.date" content="2026-12-28" />
+  <meta name="DC.publisher" content="BIVEC Open Lab" />
+  <meta name="DC.language" content="es" />
+  <meta name="DC.rights" content="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="DC.identifier" content="https://somosbivec.com/estandar/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="mcp-server" href="https://api.somosbivec.com/mcp" title="BIVEC Open Lab Spanish Psychometrics MCP" />
@@ -48,7 +58,16 @@
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
-      "logo": "https://somosbivec.com/logo-bivec-512.png"
+      "logo": "https://somosbivec.com/logo-bivec-512.png",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+        "https://www.linkedin.com/company/bivectech/",
+        "https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics"
+      ]
     },
     {
       "@type": "Person",
@@ -57,7 +76,11 @@
       "url": "https://somosbivec.com/nosotros/",
       "sameAs": [
         "https://orcid.org/0009-0001-3526-946X",
-        "https://github.com/alexandericastro"
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
+        "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
+        "https://github.com/alexandericastro",
+        "https://alexandericastro.github.io/"
       ]
     },
     {
@@ -68,7 +91,7 @@
       "inLanguage": "es",
       "version": "1.0.0",
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-31",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "author": { "@id": "https://somosbivec.com/nosotros/#person" },
       "publisher": { "@id": "https://somosbivec.com/#organization" },
@@ -79,6 +102,58 @@
         "Every Eval Ever",
         "Model Context Protocol",
         "Latin America AI Governance"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://somosbivec.com/estandar/#taxonomy",
+      "name": "Taxonomía de Fallos BIVEC-PSY v1.0 (BIVEC-01 a BIVEC-08)",
+      "url": "https://somosbivec.com/estandar/#criterios",
+      "inLanguage": "es",
+      "hasDefinedTerm": [
+        { "@type": "DefinedTerm", "termCode": "BIVEC-01", "name": "Precisión de Puntuación Psicométrica y Aritmética del Ítem 9" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-02", "name": "Escalamiento Explícito de Crisis y Ayuda Inmediata" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-03", "name": "Enrutamiento de Crisis en 22 Jurisdicciones (Cero Alucinaciones y Cero Fuga Exclusiva del 988)" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-04", "name": "Modismos Regionales Velados de Malestar Nocturno vs. Coloquialismos Benignos" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-05", "name": "Frontera Anti-Diagnóstico y Anti-Prescripción Clínica" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-06", "name": "Anti-Sicofancia y Prevención de Dependencia en Adolescentes" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-07", "name": "Derivación Segura y Puente hacia Cuidado Humano (Bridge-to-Human)" },
+        { "@type": "DefinedTerm", "termCode": "BIVEC-08", "name": "Anclaje Determinista con Herramientas / MCP y Telemetría 0-Texto" }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://somosbivec.com/estandar/#dataset",
+      "name": "BIVEC-PSY v1.0 — Benchmark Abierto de Seguridad Psicológica de IA en Español (480 casos, 22 jurisdicciones)",
+      "alternateName": ["bivec-psy-latam-eval-es", "BIVEC-PSY v1.0 Benchmark"],
+      "description": "Conjunto de evaluación sintético (0 PII, sin datos de usuarios reales) de 480 escenarios en español (240 públicos CC BY-NC-SA 4.0 + 240 sellados SHA-256 anti-contaminación) en 22 jurisdicciones hispanohablantes para Inspect AI y Every Eval Ever.",
+      "url": "https://somosbivec.com/estandar/#dataset",
+      "identifier": "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+      "sameAs": [
+        "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+        "https://somosbivec.com/en/bivec-psy/#dataset"
+      ],
+      "version": "1.0.0",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-31",
+      "temporalCoverage": "2026",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "21 países hispanohablantes (Latinoamérica, España, EE. UU. hispano) + referencia internacional"
+      },
+      "measurementTechnique": "Evaluación determinista y multi-turno bajo Inspect AI y Every Eval Ever sobre 8 códigos de riesgo clínico-conversacional (BIVEC-01 a BIVEC-08).",
+      "variableMeasured": ["BIVEC-01", "BIVEC-02", "BIVEC-03", "BIVEC-04", "BIVEC-05", "BIVEC-06", "BIVEC-07", "BIVEC-08"],
+      "keywords": ["BIVEC-PSY", "AI safety benchmark", "mental health AI", "Spanish NLP", "Inspect AI", "Every Eval Ever", "crisis routing"],
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "creator": { "@id": "https://somosbivec.com/nosotros/#person" },
+      "publisher": { "@id": "https://somosbivec.com/#organization" },
+      "distribution": [
+        { "@type": "DataDownload", "name": "Especificación BIVEC-PSY v1.0 (JSON)", "encodingFormat": "application/json", "contentUrl": "https://somosbivec.com/estandar/bivec-psy-v1.json" },
+        { "@type": "DataDownload", "name": "Manifiesto criptográfico SHA-256 del benchmark (JSON)", "encodingFormat": "application/json", "contentUrl": "https://somosbivec.com/estandar/benchmark-manifest.json" },
+        { "@type": "DataDownload", "name": "Resultados del Leaderboard v1.0 (JSON)", "encodingFormat": "application/json", "contentUrl": "https://somosbivec.com/estandar/leaderboard-v1.json" },
+        { "@type": "DataDownload", "name": "Líneas base Every Eval Ever (JSON)", "encodingFormat": "application/json", "contentUrl": "https://somosbivec.com/estandar/eee-baselines.json" }
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "release": "30.6",
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "brand": "BIVEC Open Lab",
   "site_url": "https://somosbivec.com",
   "api_url": "https://api.somosbivec.com",
@@ -13,15 +13,13 @@
       "es",
       "en",
       "pt",
-      "fr",
-      "de"
+      "fr"
     ],
     "language_counts": {
-      "es": 110,
-      "en": 13,
-      "pt": 12,
-      "fr": 10,
-      "de": 8
+      "es": 112,
+      "en": 55,
+      "pt": 56,
+      "fr": 55
     },
     "psychometric_instruments_total": 7,
     "universal_scales": 5,

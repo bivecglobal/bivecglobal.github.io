@@ -38,6 +38,7 @@
   <meta name="twitter:title" content="BIVEC Open Lab | Psicometría abierta para Latinoamérica y España" />
   <meta name="twitter:description" content="Instrumentos validados en español, informes PDF al instante y bases limpias para tesis, consulta y equipos." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <link rel="alternate" type="application/atom+xml" title="BIVEC Open Lab — Releases, DOIs &amp; Datasets" href="https://somosbivec.com/feed.xml" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,7 +56,7 @@
         "@id": "https://somosbivec.com/#organization"
       },
       "inLanguage": "es",
-      "dateModified": "2026-12-27"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "Organization",
@@ -81,13 +82,17 @@
         "APA 7 Statistical Reporting",
         "Occupational Psychosocial Risk (NOM-035, MDT-58)",
         "Clinical Biostatistics",
-        "Text Clustering (Reinert Method)"
+        "Text Clustering (Reinert Method)",
+        "Mental-Health AI Safety (BIVEC-PSY)"
       ],
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://pypi.org/project/bivec-psychometrics/",
         "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta"
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+        "https://www.linkedin.com/company/bivectech/",
+        "https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics"
       ],
       "founder": {
         "@id": "https://somosbivec.com/nosotros/#person"
@@ -97,12 +102,28 @@
       "@type": "SoftwareApplication",
       "@id": "https://somosbivec.com/#software",
       "name": "BIVEC Open Lab & BIVEC Studio",
+      "softwareVersion": "1.9.0",
+      "description": "Zero-upload browser-local open psychometrics, 24 APA 7 statistical calculators, 8 BIVEC Studio biostatistics/ML/Reinert/EBICglasso modules, and deterministic MCP/REST API in 4 languages.",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "Psychometrics and Biostatistics Web Suite",
       "operatingSystem": "Web Browser (100% Client-Side)",
       "url": "https://somosbivec.com/",
+      "license": "https://opensource.org/licenses/MIT",
+      "screenshot": "https://somosbivec.com/og-bivec.png",
       "inLanguage": ["es", "en", "pt", "fr"],
       "isAccessibleForFree": true,
+      "featureList": [
+        "5 universal open psychological tests (Big Five IPIP-NEO-120, PHQ-9/GAD-7, Holland RIASEC, Burnout CBI-19, Rosenberg RSES-10)",
+        "24 browser-local APA 7 statistical calculators with Word (.docx) export",
+        "8 BIVEC Studio modules (Table 1, BioPlot 600 DPI, ROC/DeLong, Kaplan-Meier, Bland-Altman, IRaMuTeQ Reinert, ML/DNN, EBICglasso Psychometric Networks)",
+        "6 LATAM & Spain workplace psychosocial risk suites (NOM-035, MDT-58, Res. 2764, SUNAFIL, CEAL-SM, F-PSICO 4.1)",
+        "Deterministic REST API, Python SDK (bivec-psychometrics), and 15-tool Remote MCP Server"
+      ],
+      "sameAs": [
+        "https://github.com/bivecglobal/bivecglobal.github.io",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec"
+      ],
       "offers": {
         "@type": "AggregateOffer",
         "lowPrice": "0",
@@ -114,6 +135,9 @@
           { "@type": "Offer", "name": "Pase de Estudio (pago único · hasta 500 evaluados + ZIP + logo)", "price": "29", "priceCurrency": "USD" },
           { "@type": "Offer", "name": "BIVEC Pro Anual (grupos ilimitados hasta 2.000 + multi-espacio)", "price": "149", "priceCurrency": "USD" }
         ]
+      },
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
       },
       "publisher": {
         "@id": "https://somosbivec.com/#organization"

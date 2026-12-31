@@ -26,5 +26,65 @@ def cuerpo(l):
     cod = '# Python\nimport pandas as pd\n' + '\n'.join(f'{a[5]} = pd.read_csv("{W}{a[0]}")' for a in A) + '\n\n# R\n' + '\n'.join(f'{a[5]} &lt;- read.csv("{W}{a[0]}")' for a in A)
     o += f'<section><h2>{d["co"]}</h2><pre tabindex="0"><code id="codigoPyR">{cod}</code></pre><p><button type="button" class="btn btn-soft btn-auto" data-copia="#" data-ok="{d["ok"]}">{d["cc"]}</button></p></section>\n<section><h2>{d["ci"]}</h2><p>{cita(l)}</p></section>\n'
     return o + f'<section class="cta-caja" style="margin-top:1.4rem"><p style="margin:0">{d["av"]}</p></section></div>'
+META_DS = [
+    dict(id='open-norms-es', ver='1.0.0', pub='2026-12-20', mod='2026-12-25', temp='2015/2026',
+         geo='Peru, Mexico, Colombia, Spain, and United States (Hispanic population)',
+         tech='Stratified weighted population surveys and psychometric calibration (PHQ-9 LOINC 44249-1, GAD-7 LOINC 69737-5, PHQ-ADS-16; PROsetta Stone PROMIS T crosswalk and IRT-EAP).',
+         same=['https://doi.org/10.6084/m9.figshare.35444722', 'https://huggingface.co/datasets/bivec-open-lab/open-norms-es'],
+         kw=['PHQ-9', 'PHQ-8', 'GAD-7', 'PHQ-ADS', 'Hispanic norms', 'PROMIS T', 'psychometrics']),
+    dict(id='bf-es-norms', ver='1.3.0', pub='2026-12-12', mod='2026-12-18', temp='2014/2026',
+         geo='Latin America and Spain (15 Spanish-speaking countries)',
+         tech='Spanish adaptation of IPIP-NEO-120 (120 items, 5 OCEAN domains, 30 facets; Cronbach alpha, McDonald omega, SEM, and T-score calibration).',
+         same=['https://doi.org/10.5281/zenodo.25072172', 'https://github.com/bivecglobal/test-big-five-es'],
+         kw=['Big Five', 'IPIP-NEO-120', 'OCEAN', 'Spanish norms', 'personality', 'psychometrics']),
+    dict(id='hispanic-career-crosswalk', ver='1.1.0', pub='2026-12-20', mod='2026-12-21', temp='2019/2026',
+         geo='22 Spanish-speaking jurisdictions (Latin America, Spain, US Hispanic)',
+         tech='Crosswalk mapping O*NET-SOC 2019 Holland RIASEC profiles to 24 UNESCO ISCED-F 2013 career families, ISCO-08 codes, and official graduate labor statistics.',
+         same=['https://doi.org/10.6084/m9.figshare.35481298', 'https://github.com/bivecglobal/bivec-vocacional-riasec-es'],
+         kw=['Holland RIASEC', 'O*NET Mini-IP', 'ISCED-F', 'ISCO-08', 'vocational guidance', 'Spanish careers']),
+    dict(id='cbi19-regema', ver='1.5.0', pub='2026-12-22', mod='2026-12-23', temp='2013/2026',
+         geo='Latin America and Spain (Spanish-speaking worker cohorts)',
+         tech='PRISMA 2020 systematic review and REGEMA random-effects reliability generalization meta-analysis (Bonett 2002, REML + Knapp-Hartung) of Spanish CBI-19 studies.',
+         same=['https://doi.org/10.6084/m9.figshare.35481310', 'https://somosbivec.com/burnout-laboral/meta-analisis-regema/'],
+         kw=['CBI-19', 'Copenhagen Burnout Inventory', 'REGEMA', 'PRISMA 2020', 'meta-analysis', 'reliability']),
+]
 def ld(l):
-    return [{'@type': 'Dataset', 'name': ti, 'description': q, 'url': W + D[l]['u'], 'inLanguage': 'es', 'isAccessibleForFree': True, 'license': 'https://creativecommons.org/licenses/by-sa/4.0/' if 'SA' in a[3] else 'https://creativecommons.org/licenses/by/4.0/', 'sameAs': a[4], 'creator': {'@type': 'Person', 'name': 'Jaime Alexander Imbaquingo Castro', 'sameAs': 'https://orcid.org/0009-0001-3526-946X'}, 'distribution': {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': W + a[0], 'sha256': a[2]}} for a, (ti, q, _) in zip(A, D[l]['x'])]
+    page_url = W + D[l]['u']
+    ds = []
+    for a, (ti, q, _), col, md in zip(A, D[l]['x'], C, META_DS):
+        ds_url = page_url + '#' + md['id']
+        ds.append({
+            '@type': 'Dataset',
+            '@id': ds_url,
+            'name': ti,
+            'description': f"{q} SHA-256: {a[2]}.",
+            'url': ds_url,
+            'identifier': a[4],
+            'version': md['ver'],
+            'datePublished': md['pub'],
+            'dateModified': md['mod'],
+            'inLanguage': 'es',
+            'isAccessibleForFree': True,
+            'license': 'https://creativecommons.org/licenses/by-sa/4.0/' if 'SA' in a[3] else 'https://creativecommons.org/licenses/by/4.0/',
+            'sameAs': md['same'],
+            'keywords': md['kw'],
+            'temporalCoverage': md['temp'],
+            'spatialCoverage': {'@type': 'Place', 'name': md['geo']},
+            'measurementTechnique': md['tech'],
+            'variableMeasured': [v.strip() for v in col.split(',')],
+            'creator': {'@id': f'{W}/nosotros/#person', '@type': 'Person', 'name': 'Jaime Alexander Imbaquingo Castro', 'sameAs': 'https://orcid.org/0009-0001-3526-946X'},
+            'publisher': {'@id': f'{W}/#organization', '@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': f'{W}/'},
+            'includedInDataCatalog': {'@id': page_url + '#catalog'},
+            'distribution': {'@type': 'DataDownload', 'name': a[0].split('/')[-1], 'encodingFormat': 'text/csv', 'contentSize': a[1], 'contentUrl': W + a[0]},
+        })
+    cat = {
+        '@type': 'DataCatalog',
+        '@id': page_url + '#catalog',
+        'name': D[l]['h'],
+        'description': D[l]['d'],
+        'url': page_url,
+        'inLanguage': l,
+        'publisher': {'@id': f'{W}/#organization', '@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': f'{W}/'},
+        'dataset': [{'@id': x['@id']} for x in ds],
+    }
+    return [cat] + ds

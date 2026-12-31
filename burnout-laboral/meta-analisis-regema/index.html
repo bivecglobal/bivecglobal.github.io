@@ -34,10 +34,19 @@
   <meta name="twitter:image" content="https://somosbivec.com/burnout-laboral/img/og-burnout-cbi19.png" />
   <meta name="citation_title" content="Generalización de la fiabilidad (REGEMA) y valores de referencia ocupacionales del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios" />
   <meta name="citation_author" content="Imbaquingo Castro, Jaime Alexander" />
+  <meta name="citation_author_orcid" content="0009-0001-3526-946X" />
   <meta name="citation_publication_date" content="2026/12/22" />
   <meta name="citation_technical_report_institution" content="BIVEC Open Lab" />
   <meta name="citation_language" content="es" />
+  <meta name="citation_abstract_html_url" content="https://somosbivec.com/burnout-laboral/meta-analisis-regema/" />
   <meta name="citation_pdf_url" content="https://somosbivec.com/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf" />
+  <meta name="DC.title" content="Generalización de la fiabilidad (REGEMA) y valores de referencia ocupacionales del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios" />
+  <meta name="DC.creator" content="Imbaquingo Castro, Jaime Alexander" />
+  <meta name="DC.date" content="2026-12-22" />
+  <meta name="DC.publisher" content="BIVEC Open Lab" />
+  <meta name="DC.language" content="es" />
+  <meta name="DC.rights" content="https://creativecommons.org/licenses/by/4.0/" />
+  <meta name="DC.identifier" content="https://somosbivec.com/burnout-laboral/meta-analisis-regema/" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +67,8 @@
         "url": "https://somosbivec.com/nosotros/",
         "sameAs": [
           "https://orcid.org/0009-0001-3526-946X",
-          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+          "https://github.com/alexandericastro"
         ]
       },
       "publisher": {
@@ -81,20 +91,52 @@
       "name": "Base maestra verificada del Meta-análisis REGEMA del CBI-19 en Español (v1.5)",
       "description": "Tabla maestra abierta en formato CSV con 22 informes primarios hispanohablantes del Copenhagen Burnout Inventory (2013 a 2026), métricas 0-100, tamaños muestrales por subescala (n_pb, n_wb, n_cb), alfas muestrales, inducción de fiabilidad y DOIs verificados.",
       "url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
+      "identifier": "https://doi.org/10.6084/m9.figshare.35481310",
+      "sameAs": [
+        "https://doi.org/10.6084/m9.figshare.35481310",
+        "https://somosbivec.com/test-burnout-cbi/recursos#dataset"
+      ],
+      "version": "1.5.0",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-23",
+      "temporalCoverage": "2013/2026",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "España y América Latina (22 informes, 21 cohortes hispanohablantes)"
+      },
+      "measurementTechnique": "Revisión sistemática PRISMA 2020 y meta-análisis de generalización de la fiabilidad (REGEMA, transformación de Bonett 2002, REML + ajuste Knapp-Hartung en R metafor).",
+      "variableMeasured": [
+        "study_id", "year", "country", "sector_group", "n_total", "n_pb", "n_wb", "n_cb",
+        "pb_m", "pb_sd", "wb_m", "wb_sd", "cb_m", "cb_sd", "a_pb", "a_wb", "a_cb", "rel_induction", "doi"
+      ],
+      "keywords": ["REGEMA", "PRISMA 2020", "CBI-19", "Copenhagen Burnout Inventory", "meta-análisis", "fiabilidad", "metafor"],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
+          "name": "Base maestra Meta-análisis REGEMA CBI-19 v1.5 (CSV)",
           "encodingFormat": "text/csv",
           "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv"
         },
         {
           "@type": "DataDownload",
+          "name": "Manuscrito PDF Meta-análisis REGEMA CBI-19 v1.5",
           "encodingFormat": "application/pdf",
           "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Script reproducible R metafor REGEMA v1.5 (.R)",
+          "encodingFormat": "text/plain",
+          "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R"
         }
       ]
     },

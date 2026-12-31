@@ -38,6 +38,7 @@
   <meta name="twitter:title" content="API Psicométrica Determinista en Español y Python SDK | BIVEC" />
   <meta name="twitter:description" content="pip install bivec-psychometrics · OpenAPI 3.1, Remote MCP, HL7 FHIR R4 / LOINC y datasets abiertos." />
   <meta name="twitter:image" content="https://somosbivec.com/developers/img/og-developers.png" />
+  <link rel="alternate" type="application/atom+xml" title="BIVEC Open Lab — Releases, DOIs &amp; Datasets" href="https://somosbivec.com/feed.xml" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +53,10 @@
         "https://github.com/bivecglobal",
         "https://pypi.org/project/bivec-psychometrics/",
         "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta"
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+        "https://www.linkedin.com/company/bivectech/",
+        "https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics"
       ]
     },
     {
@@ -63,18 +67,26 @@
       "sameAs": [
         "https://orcid.org/0009-0001-3526-946X",
         "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-        "https://github.com/alexandericastro"
+        "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
+        "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
+        "https://github.com/alexandericastro",
+        "https://alexandericastro.github.io/"
       ]
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://somosbivec.com/developers/#python-sdk",
       "name": "bivec-psychometrics",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
       "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
       "url": "https://pypi.org/project/bivec-psychometrics/",
+      "sameAs": [
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+        "https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics"
+      ],
       "author": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
@@ -86,9 +98,16 @@
       "@type": "WebAPI",
       "@id": "https://somosbivec.com/developers/#api",
       "name": "BIVEC Psychometrics REST API & Remote MCP Server",
+      "description": "Zero-PII deterministic REST API (OpenAPI 3.1) and 15-tool Remote MCP Server (Streamable HTTP) for Spanish psychometrics, Hispanic norms (N=275,908), 22-country crisis helplines, HL7 FHIR R4 / LOINC, NOM-035, MDT-58, and APA 7 statistics.",
       "documentation": "https://api.somosbivec.com/openapi.json",
       "url": "https://api.somosbivec.com/",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
       "termsOfService": "https://somosbivec.com/terminos/",
+      "sameAs": [
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+        "https://somosbivec.com/.well-known/mcp/server-card.json"
+      ],
       "provider": {
         "@id": "https://somosbivec.com/#organization"
       }
@@ -100,7 +119,7 @@
       "url": "https://somosbivec.com/developers/",
       "inLanguage": "es",
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-31",
       "author": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
@@ -629,14 +648,14 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
     <div class="bvc-infobox" role="region" aria-label="Ficha técnica de BIVEC Open Lab">
       <div class="bvc-infobox-hd">
         <strong>Ficha técnica · BIVEC Open Lab (API, PyPI y MCP)</strong>
-        <span>v1.2.0 · Rev. 2026-12-28</span>
+        <span>v1.2.1 · Rev. 2026-12-31</span>
       </div>
       <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table class="bvc-infobox-tbl">
         <tbody>
           <tr><th scope="row">Tipo de entidad</th><td>Proyecto independiente de software psicométrico abierto (sin afiliación editorial ni universitaria).</td></tr>
           <tr><th scope="row">Mantenedor</th><td>Jaime Alexander Imbaquingo Castro · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X ↗</a></td></tr>
           <tr><th scope="row">Escalas primarias</th><td>IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014), PHQ-9/PHQ-8 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006), O*NET® Mini-IP RIASEC (Holland, 1997; Rounds et al., 2016) y CBI-19 (Kristensen et al., 2005; Molinero Ruiz et al., 2013).</td></tr>
-          <tr><th scope="row">PyPI y Registro MCP</th><td><code>bivec-psychometrics</code> v1.2.0 (MIT, 0 deps · incluye <code>network_safety.py</code> y <code>BIVEC-PSY v1.0</code>) · <code>io.github.bivecglobal/bivec-psychometrics</code> (SEP-2127 · OpenAPI 3.1 · HL7 FHIR R4 / LOINC).</td></tr>
+          <tr><th scope="row">PyPI y Registro MCP</th><td><code>bivec-psychometrics</code> v1.2.1 (MIT, 0 deps · incluye <code>network_safety.py</code> y <code>BIVEC-PSY v1.0</code>) · <code>io.github.bivecglobal/bivec-psychometrics</code> (SEP-2127 · OpenAPI 3.1 · HL7 FHIR R4 / LOINC).</td></tr>
           <tr><th scope="row">Hito abierto (2026)</th><td>Primera distribución abierta en español que combina paquete determinista en PyPI, servidor en el Registro Oficial MCP y baremos hispanohablantes con metadatos Croissant 1.0 en Hugging Face (<code>bivec-open-lab/open-norms-es</code>).</td></tr>
           <tr><th scope="row">Baremos de terceros</th><td>PHQ-9/8 y GAD-7: archivo N = 275.908 en 5 países (264.011 estrictos en español: PE, MX, CO, ES, EE. UU. hispano + 11.897 ref. internacional; estratificados por modalidad CAPI vs digital); Big Five: N = 2.518 en 15 países (muestra online por conveniencia IPIP-NEO-120, Johnson 2014); CBI-19: síntesis REGEMA de 22 informes.</td></tr>
           <tr><th scope="row">DOIs de archivo</th><td>Zenodo <code>10.5281/zenodo.25072172</code> · Figshare <code>10.6084/m9.figshare.35444722</code>, <code>35481298</code>, <code>35481310</code>.</td></tr>

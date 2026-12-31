@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>BIVEC Open Lab — Open Psychometrics, Datasets, DOIs &amp; MCP Releases</title>
+  <subtitle>Independent open-science psychometrics, APA 7 biostatistics, BIVEC-PSY AI safety standard, and deterministic MCP server (ES, PT-BR, EN, FR).</subtitle>
+  <id>https://somosbivec.com/feed.xml</id>
+  <link href="https://somosbivec.com/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://somosbivec.com/" rel="alternate" type="text/html" />
+  <updated>2026-12-31T14:55:00Z</updated>
+  <author>
+    <name>Jaime Alexander Imbaquingo Castro</name>
+    <uri>https://orcid.org/0009-0001-3526-946X</uri>
+    <email>lab@somosbivec.com</email>
+  </author>
+  <rights>MIT (software) · CC BY 4.0 / CC BY-SA 4.0 / CC BY-NC-SA 4.0 (manuals and datasets as specified per resource)</rights>
+
+  <entry>
+    <title>BIVEC Open Lab — 4-Language Open Psychometrics, Studio &amp; 15-Tool Remote MCP Server</title>
+    <id>https://somosbivec.com/developers/#release-2026-12-31</id>
+    <link href="https://somosbivec.com/developers/" rel="alternate" type="text/html" />
+    <updated>2026-12-31T14:55:00Z</updated>
+    <published>2026-12-31T14:55:00Z</published>
+    <summary>Full 4-language (ES, PT-BR, EN, FR) open psychometric platform with 5 universal tests, 6 LATAM/Spain SST suites, 24 APA 7 thesis calculators, 8 BIVEC Studio browser-local modules, bivec-psychometrics v1.2.1 on PyPI, and 15-tool Remote MCP server (SEP-2127, HL7 FHIR R4 / LOINC).</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-PSY v1.0 — Open Spanish Mental-Health AI Safety Standard &amp; 480-Case Benchmark</title>
+    <id>https://somosbivec.com/estandar/#v1.0</id>
+    <link href="https://somosbivec.com/estandar/" rel="alternate" type="text/html" />
+    <link href="https://somosbivec.com/en/bivec-psy/" rel="alternate" hreflang="en" type="text/html" />
+    <updated>2026-12-28T18:00:00Z</updated>
+    <published>2026-12-28T18:00:00Z</published>
+    <summary>Open OWASP-style taxonomy (BIVEC-01 to BIVEC-08) and reproducible Inspect AI / Every Eval Ever benchmark (240 public + 240 SHA-256 sealed synthetic cases across 22 Spanish-speaking jurisdictions) measuring crisis routing, regional idioms, sycophancy, and psychometric arithmetic.</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-MT-04 v1.0 &amp; REGEMA v1.5 — Spanish Burnout CBI-19 Technical Manual and Meta-Analysis (DOI 10.6084/m9.figshare.35481310)</title>
+    <id>https://doi.org/10.6084/m9.figshare.35481310</id>
+    <link href="https://somosbivec.com/test-burnout-cbi/recursos" rel="alternate" type="text/html" />
+    <link href="https://somosbivec.com/burnout-laboral/meta-analisis-regema/" rel="alternate" type="text/html" />
+    <updated>2026-12-23T12:00:00Z</updated>
+    <published>2026-12-22T12:00:00Z</published>
+    <summary>Technical manual, open CSV dataset, R metafor script, and PRISMA 2020 REGEMA reliability generalization meta-analysis of the Spanish Copenhagen Burnout Inventory (CBI-19, 22 reports / 21 cohorts).</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-MT-03 v1.0 — Spanish Vocational Holland RIASEC (O*NET Mini-IP) &amp; 22-Country Crosswalk (DOI 10.6084/m9.figshare.35481298)</title>
+    <id>https://doi.org/10.6084/m9.figshare.35481298</id>
+    <link href="https://somosbivec.com/test-orientacion-vocacional/recursos" rel="alternate" type="text/html" />
+    <updated>2026-12-21T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <summary>Technical manual, printable 30-item O*NET Mini-IP booklet, Excel/SPSS/R/Python scoring kit, and open CINE-F / ISCO-08 Hispanic career crosswalk CSV across 22 jurisdictions.</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-MT-02 v1.0 — Spanish PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Technical Manual and Hispanic Norms N=275,908 (DOI 10.6084/m9.figshare.35444722)</title>
+    <id>https://doi.org/10.6084/m9.figshare.35444722</id>
+    <link href="https://somosbivec.com/test-phq-gad-es/recursos" rel="alternate" type="text/html" />
+    <updated>2026-12-25T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <summary>Stratified Hispanic empirical norms CSV (open_norms_es.csv, N=275,908 across 5 countries), PROMIS T crosswalk, IRT-EAP RCI/MCID longitudinal thresholds, HL7 FHIR R4 / LOINC key, and reproducible scripts.</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-MT-01 v1.3.0 — Spanish Big Five BF-ES (IPIP-NEO-120) Technical Manual and Norms N=2,518 (DOI 10.5281/zenodo.25072172)</title>
+    <id>https://doi.org/10.5281/zenodo.25072172</id>
+    <link href="https://somosbivec.com/test-big-five-es/recursos" rel="alternate" type="text/html" />
+    <updated>2026-12-18T12:00:00Z</updated>
+    <published>2026-12-12T12:00:00Z</published>
+    <summary>39-page technical manual, 15-country Spanish-speaking empirical norms CSV (N=2,518), 30-facet IPIP-NEO-120 scoring key, macro-free Excel, and SPSS/R/Python scripts.</summary>
+  </entry>
+</feed>

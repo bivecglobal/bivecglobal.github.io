@@ -74,6 +74,8 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 # Direcciones que los robots e IA piden y no existían
 /.well-known/agent.json /.well-known/agent-card.json 301
 /ai.txt /llms.txt 301
+/openapi.json https://api.somosbivec.com/openapi.json 301
+/server.json /.well-known/mcp/server-card.json 301
 /docs /developers/ 301
 /acerca/ /nosotros/ 301
 /preservacion/ /permanencia/ 301
