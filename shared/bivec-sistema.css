@@ -93,3 +93,5 @@ html[data-theme="dark"]:not(#_) body:not(#_) .mob-top{background:#0B1829!importa
 html:not(#_) body:not(#_) main .mode-pills .mp-btn{padding-inline:.3rem!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 html:not(#_) body:not(#_) :is(.f-chip,.pill-sm){min-height:40px!important;border-radius:999px!important;font-size:.875rem!important;font-weight:600!important}
 }
+/* botón de Google: sin franja blanca en modo oscuro */
+iframe[src*="accounts.google.com"]{color-scheme:light!important}
