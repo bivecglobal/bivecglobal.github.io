@@ -280,7 +280,11 @@ html[data-theme="dark"]:not(#_) body:not(#_) :is(.wb-si-tab,.auth-tab,.seg-tab,.
 html[data-theme="dark"]:not(#_) body:not(#_) main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) :is(.btn-row,.ini-cta)>a:first-child{background:#2DD4BF!important;border-color:#2DD4BF!important;color:#06141F!important}
 html[data-theme="dark"]:not(#_) body:not(#_) main a.tool-card:not(.bvp-riel *){border-color:rgba(255,255,255,.1)!important}
 html[data-theme="dark"]:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary:not(.inst-card *),.btn-mini,.bpt-btn.sec,.st-btn:not(.st-btn-primary),.ca-btn-soft,.w-cta-alt,.ini-b.alt,.tbl-a:not(.main),.wb-next-link,.st-ov-btn,.st-mini-btn,.st-zoom-btn,.st-net-btn-sm:not(.active,.on,.is-on,[aria-pressed=true]),.wb-si-preset-btn,.demo-sim-btn,.csel-btn,.bvt-mas):not([class*=danger],[class*=-red],[style*=background],[aria-pressed=true],.active):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell,.oscuro) *){background:#24344A!important;border-color:rgba(255,255,255,.08)!important;color:#EAF0F7!important}
+}
+@media screen and (min-width:681px){
 html[data-theme="dark"]:not(#_) body:not(#_) main .inst-card .btn-secondary{background:#24344A!important;border-color:rgba(255,255,255,.08)!important;color:#EAF0F7!important}
+}
+@media screen{
 html[data-theme="dark"]:not(#_) body:not(#_) .bvcc-btn.soft{background:#24344A!important;border-color:rgba(255,255,255,.08)!important;color:#EAF0F7!important}
 }
 @media(prefers-reduced-motion:reduce){html:not(#_) body:not(#_) :is(.btn,.btn-primary,.btn-secondary,.bpt-btn,.st-btn,.ini-b,.vp-btn,.bvcc-btn,.bva-btn,.bpw-btn,.f-btn,.f-chip,.pill-sm,.tool-tab,.mob-fab,.bva-fijo,.opt-btn,.scale-opt,.phq-opt,.bpt-opt,.tool-card,.cluster-card,.sub-link-card,.st-hub-card,.eval-card,.bvm-tabs *){transition:none!important;transform:none!important}}
