@@ -335,11 +335,11 @@ function updateStartHint() {
     sh.style.display = "block";
     sh.innerHTML = '● Sesión activa · Las evaluaciones a 1 persona o grupos se guardarán directo en <a href="../app/" style="text-decoration:underline;" rel="nofollow">Mi cuenta</a>.';
     if (rst) rst.style.display = "none";
-    if (bLbl) bLbl.textContent = "Aplicar para mí";
+    if (bLbl) bLbl.textContent = "Empezar el test";
   } else {
     sh.style.display = "none";
     if (rst) rst.style.display = "none";
-    if (bLbl) bLbl.textContent = "Aplicar para mí";
+    if (bLbl) bLbl.textContent = "Empezar el test";
   }
 }
 

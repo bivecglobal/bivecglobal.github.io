@@ -89,7 +89,7 @@ test("IRaMuTeQ ES/EN use human-goal H1s and /en/ pages have 0 French CHD/UCE acr
   const enIr = fs.readFileSync(path.join(ROOT, "en/tools/iramuteq-reinert-web/index.html"), "utf8");
   const enSt = fs.readFileSync(path.join(ROOT, "en/studio/index.html"), "utf8");
   const enHome = fs.readFileSync(path.join(ROOT, "en/index.html"), "utf8");
-  assert(esIr.includes("Agrupa respuestas abiertas y entrevistas en temas"), "Spanish IRaMuTeQ H1 not humanized");
+  assert(/<h1[^>]*>[^<]*IRaMuTeQ[^<]*<\/h1>/.test(esIr), "Spanish IRaMuTeQ H1 must name the tool people search for");
   assert(enIr.includes("Cluster Open-Ended Survey Responses"), "English IRaMuTeQ H1 not humanized");
   assert(!/\b(CHD|UCE)\b/.test(enIr), "French acronym CHD/UCE leaked in en/tools/iramuteq-reinert-web/index.html");
   assert(!/\b(CHD|UCE)\b/.test(enSt), "French acronym CHD/UCE leaked in en/studio/index.html");

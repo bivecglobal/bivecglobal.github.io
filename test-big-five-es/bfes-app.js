@@ -1053,7 +1053,7 @@ function syncStartUI() {
   const playIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
   if (n > 0 && n < 120) { b1.innerHTML = `${playIcon}<span>Continuar (${n} de 120)</span>`; b2.style.display = "inline-flex"; }
   else if (n === 120) { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Finalizar y enviar" : "Ver informe"}</span>`; b2.style.display = "inline-flex"; }
-  else { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"}</span>`; b2.style.display = "none"; }
+  else { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Iniciar evaluación" : "Empezar el test"}</span>`; b2.style.display = "none"; }
   document.getElementById("topBar").style.width = `${Math.round((n / 120) * 100)}%`;
   const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
   const hsb = document.getElementById("headerSuiteBtn");

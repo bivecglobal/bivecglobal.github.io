@@ -151,13 +151,20 @@
   }
 
   // Load SVG string into an HTMLImageElement cleanly
+  // Un nombre de variable raro (un & suelto, &nbsp; o un carácter invisible copiado de Excel) no puede impedir la descarga.
+  const ENT = { nbsp: "\u00a0", ndash: "–", mdash: "—", middot: "·", times: "×", minus: "−", alpha: "α", beta: "β", omega: "ω", chi: "χ", le: "≤", ge: "≥" };
+  function limpiaSvg(t) {
+    return String(t || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+      .replace(/&([a-z]+);/gi, (m, n) => /^(amp|lt|gt|quot|apos)$/.test(n) ? m : (ENT[n] || "&amp;" + n + ";"))
+      .replace(/&(?!(?:#\d+|#x[\da-f]+|[a-z]+);)/gi, "&amp;");
+  }
   function loadSvgImage(svgText) {
     return new Promise((resolve, reject) => {
-      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const blob = new Blob([limpiaSvg(svgText)], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("La figura no se pudo convertir en imagen")); };
       img.src = url;
     });
   }
@@ -286,7 +293,7 @@
         };
         // Primero se ve qué trae el kit, con los datos de la persona; si la muestra no carga, se abre el pago directamente.
         try {
-          if (!global.BivecStudioKit) await new Promise((ok, mal) => { const s = document.createElement("script"); s.src = "/shared/studio/bivec-studio-kit.js?v=20261231v461"; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+          if (!global.BivecStudioKit) await new Promise((ok, mal) => { const s = document.createElement("script"); s.src = "/shared/studio/bivec-studio-kit.js?v=20261231v463"; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
           global.BivecStudioKit.abre(ctx, paga);
         } catch (e) { paga(); }
       }

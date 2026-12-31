@@ -456,3 +456,37 @@ html:not(#_) body:not(#_) main .bvf-mast+.bvf{margin-top:.75rem!important}
 }
 @media screen and (max-width:680px){html:not(#_) body:not(#_) main .ca-diag-head .ca-btn{padding-inline:.7rem!important}}
 @media screen{html:not(#_) body:not(#_) main label.st-col-chip{justify-content:flex-start!important;text-align:left!important;gap:.6rem!important}}
+/* 21. Entrada de los tests en celular: título, cuánto dura, aceptar y empezar caben en la primera pantalla. Lo opcional va después del botón. */
+@media screen and (max-width:680px){
+html:not(#_) body:not(#_) main .start-wrap:not([style*="none"]):not(.screen:not(.active)){display:flex!important;flex-direction:column!important;align-items:stretch!important;padding-top:.35rem!important}
+html:not(#_) body:not(#_) main .start-wrap>:is(h1,p,div,details){min-width:0}
+html:not(#_) body:not(#_) main .start-wrap>:is(#vocTopConfigRow,#vocBankSelectorBox,#cbiAdvOpts,#demoPillBar){order:1;margin:.9rem 0 0!important}
+html:not(#_) body:not(#_) main .start-wrap>:is(#startFoot,#bfSeoGuide,#researchOptBox,[id*=SeoGuide]){order:2}
+html:not(#_) body:not(#_) main .start-wrap>h1{font-size:1.5rem!important;line-height:1.2!important;margin:0 0 .5rem!important}
+html:not(#_) body:not(#_) main .start-wrap>.start-sub{font-size:.9375rem!important;line-height:1.5!important;margin:0 0 .75rem!important}
+html:not(#_) body:not(#_) main .start-wrap>.start-meta{display:flex!important;flex-flow:row wrap!important;gap:.3rem 1.1rem!important;align-items:center;padding:0!important;border:0!important;margin:0 0 .85rem!important}
+html:not(#_) body:not(#_) main .start-meta>div{font-size:0!important;margin:0!important;flex:0 0 auto}
+html:not(#_) body:not(#_) main .start-meta>div:nth-child(n+3):not(:has(button)),html:not(#_) body:not(#_) main .start-meta>div:has(button)>strong{display:none!important}
+html:not(#_) body:not(#_) main .start-meta>div>strong{font-size:.875rem!important;margin:0!important}
+html:not(#_) body:not(#_) main .start-meta>div>button{font-size:.875rem!important;height:auto!important;min-height:32px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:3px}
+html:not(#_) body:not(#_) main .start-wrap>.consent-row{margin:0 0 .8rem!important;padding:.8rem .9rem!important}
+html:not(#_) body:not(#_):has(.bpt-ini) main .bpt-hero{margin-bottom:.4rem!important}
+html:not(#_) body:not(#_):has(.bpt-ini) main .bpt-hero .lead{font-size:1rem!important;line-height:1.5!important;margin-bottom:.5rem!important}
+html:not(#_) body:not(#_) main .bpt-ini{display:flex!important;flex-direction:column!important}
+html:not(#_) body:not(#_) main .bpt-ini>.bpt-mas{order:1;margin-top:1rem!important}
+html:not(#_) body:not(#_) main .bpt-ini .bpt-datos{display:flex!important;flex-flow:row wrap!important;gap:.3rem 1.1rem!important;margin:0 0 .85rem!important}
+html:not(#_) body:not(#_) main .bpt-ini .bpt-datos>div:nth-child(n+3),html:not(#_) body:not(#_) main .bpt-ini .bpt-datos dd{display:none!important}
+html:not(#_) body:not(#_) main .bpt-ini .bpt-cons{padding:.75rem .9rem!important;line-height:1.42!important;font-size:.875rem!important}
+}
+@media screen and (max-width:680px){
+html:not(#_) body:not(#_) main .start-meta>div#startFichaMeta{margin:0!important}
+html:not(#_) body:not(#_) main .start-meta .btn{color:#142B47!important;width:auto!important;border-radius:0!important}
+html:not(#_) body:not(#_) main .start-wrap .mode-pills-3>.mp-btn{padding:.42rem .7rem!important;min-height:44px!important}
+html:not(#_) body:not(#_) main .start-wrap>.btn-row>#btnGroupCta{grid-column:1/-1!important}
+html[data-theme="dark"]:not(#_) body:not(#_) main .start-meta .btn{color:#E6EEF7!important}
+}
+/* Entrar a la cuenta no compite con empezar el test: es un enlace, no el botón principal. */
+@media screen{
+html:not(#_) body:not(#_) .h-suite-pill:not(.signed){background:transparent!important;color:#142B47!important;box-shadow:none!important;border:1px solid #CBD5E1!important}
+html[data-theme="dark"]:not(#_) body:not(#_) .h-suite-pill:not(.signed){color:#E6EEF7!important;border-color:rgba(255,255,255,.22)!important}
+}

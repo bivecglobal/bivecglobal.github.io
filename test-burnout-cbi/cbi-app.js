@@ -189,7 +189,7 @@
         if(chk) chk.checked = true;
       }
     } else {
-      if(lbl) lbl.textContent = ST.studyCode ? "Comenzar evaluación" : "Aplicar para mí";
+      if(lbl) lbl.textContent = ST.studyCode ? "Comenzar evaluación" : "Empezar el test";
       if(btnC) btnC.style.display = "none";
       if(hint){
         if(!ST.studyCode && getSessTok()){

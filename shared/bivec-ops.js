@@ -234,6 +234,9 @@
       const markSelfDone = () => {
         try { localStorage.setItem("bivec:last_self_test", JSON.stringify({ slug, path: location.pathname || "/", ts: Date.now() })); } catch {}
       };
+      // Ver un ejemplo no es terminar un test: solo cuenta como terminado si antes se respondió.
+      const empezo = () => { try { return !!sessionStorage.getItem(`bvc_ops_ev_test_start_${slug}`); } catch { return true; } };
+      const termina = () => { if (empezo()) { trackOnce("test_complete", slug); trackOnce("result_viewed", slug); markSelfDone(); } else trackOnce("ejemplo_visto", slug); };
       const scanStages = () => {
         const b = document.body;
         if (b && b.classList.contains("quiz-mode")) trackOnce("test_start", slug);
@@ -241,13 +244,10 @@
           trackOnce("test_start", slug);
         }
         if (isVisible(document.getElementById("view-finish")) || isVisible(document.getElementById("scrFinish")) || isVisible(document.getElementById("scrReceipt"))) {
-          trackOnce("test_complete", slug);
-          markSelfDone();
+          if (empezo()) { trackOnce("test_complete", slug); markSelfDone(); }
         }
         if (isVisible(document.getElementById("view-report")) || isVisible(document.getElementById("scrResult")) || isVisible(document.getElementById("rsesRes"))) {
-          trackOnce("test_complete", slug);
-          trackOnce("result_viewed", slug);
-          markSelfDone();
+          termina();
         }
       };
       const obs = new MutationObserver(scanStages);
@@ -261,14 +261,14 @@
 
     // Track download/export clicks across tests, calculators & Studio (zero PII)
     document.addEventListener("click", (e) => {
-      const el = e.target && e.target.closest ? e.target.closest("a[download], button[onclick]") : null;
+      const el = e.target && e.target.closest ? e.target.closest("a[download], button[onclick], .bvf button") : null;
       if (!el) return;
       if (el.hasAttribute("download")) {
         trackOnce("export_download", slug);
         return;
       }
       const oc = el.getAttribute("onclick") || "";
-      if (/(?:downloadPDF|downloadExcel|exportSingleCsv|downloadIndividual|dlRsesDocx|dl[A-Z]\w*(?:Docx|Zip|Pdf|Csv|Excel|Summary)|exportWord|exportDocx)/i.test(oc)) {
+      if (el.closest(".bvf") ? /pdf|word|excel|csv|spss|png|zip|descargar|download|baixar|t[ée]l[ée]charger/i.test(el.textContent) : /(?:downloadPDF|downloadExcel|exportSingleCsv|downloadIndividual|dlRsesDocx|dl[A-Z]\w*(?:Docx|Zip|Pdf|Csv|Excel|Summary)|exportWord|exportDocx)/i.test(oc)) {
         trackOnce("export_download", slug);
       }
     }, true);

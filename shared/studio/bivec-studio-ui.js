@@ -1174,7 +1174,7 @@
       }
       let activePiiScan = null;
       if (!this.state.activeDatasetId && !this.piiDismissed && this.state.dataset && Array.isArray(this.state.dataset.columns) && this.state.dataset.columns.length) {
-        if (ensureAuxScript("/shared/bivec-pii-guard.js?v=20261231v461", "BivecPiiGuard", () => this.renderDynamic())) {
+        if (ensureAuxScript("/shared/bivec-pii-guard.js?v=20261231v463", "BivecPiiGuard", () => this.renderDynamic())) {
           activePiiScan = global.BivecPiiGuard.scanTable(this.state.dataset.columns, this.state.dataset.rows || [], { lang: this.lang });
           if (activePiiScan && activePiiScan.hasPii) {
             banners += global.BivecPiiGuard.renderBannerHtml(activePiiScan, this.lang, {

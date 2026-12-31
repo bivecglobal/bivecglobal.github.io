@@ -360,7 +360,7 @@
         hint.textContent = "Progreso guardado automáticamente en este dispositivo (" + n + " de 30).";
       }
     } else {
-      if (lbl) lbl.textContent = state.classroomMode ? "Iniciar evaluación de alumno" : "Aplicar para mí";
+      if (lbl) lbl.textContent = state.classroomMode ? "Iniciar evaluación de alumno" : "Empezar el test";
       if (rst) rst.style.display = "none";
       if (hint) {
         if (getSessionToken()) {
