@@ -3730,39 +3730,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/v/"/>
   </url>
   <url>
-    <loc>https://somosbivec.com/en/datasets/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/pt/dados-abertos/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/fr/donnees-ouvertes/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
-  </url>
-  <url>
     <loc>https://somosbivec.com/pt/phq-9/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -3851,5 +3818,38 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/gad-7-anxiety-test/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-anxiete-gad-7/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/datasets/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/dados-abertos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/donnees-ouvertes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/dados-abertos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
   </url>
 </urlset>

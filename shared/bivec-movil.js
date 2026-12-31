@@ -295,3 +295,19 @@
   window.BivecMovil = { tablas: tablas };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", ya); else ya();
 })();
+/* Menús de la barra: se corren lo justo para no salirse de la pantalla, en cualquier ancho */
+(function (D) {
+  "use strict";
+  function acomoda() {
+    var W = D.documentElement.clientWidth;
+    D.querySelectorAll(".bvc-nav-item").forEach(function (n) {
+      var d = n.querySelector(".bvc-dd"); if (!d || !d.offsetWidth) return;
+      var r = n.getBoundingClientRect(), w = d.offsetWidth, x = r.left + r.width / 2 - w / 2;
+      var dx = x < 12 ? 12 - x : x + w > W - 12 ? W - 12 - x - w : 0;
+      d.style.setProperty("--bvc-dx", Math.round(dx) + "px");
+    });
+  }
+  function ini() { acomoda(); addEventListener("resize", acomoda, { passive: true }); addEventListener("load", acomoda); if (D.fonts && D.fonts.ready) D.fonts.ready.then(acomoda);
+    var h = D.querySelector(".bvc-nav"); if (h) ["pointerover", "focusin", "click"].forEach(function (e) { h.addEventListener(e, acomoda, { passive: true }); }); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", ini); else ini();
+})(document);

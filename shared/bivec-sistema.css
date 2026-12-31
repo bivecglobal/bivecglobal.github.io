@@ -5,7 +5,7 @@
 @media(max-width:680px){:root{--bs-alto:48px;--bs-chico:40px}}
 @media screen{
 /* 1 · forma de todos los botones */
-html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog],.app-shell,.shell,.start-wrap) :is(.btn,.btn-primary,.btn-secondary,.btn-mini,.bpt-btn,.st-btn,.st-net-run,.ml-train-cta,.ca-btn,.ca-drop-cta,.ini-b,.bvc-g-btn,.w-cta,.bvc-app-bridge-cta,.csel-btn,.vp-btn,.bva-fijo,.bvp-idx,.bvp-cta>a,.bvp-cta>button,.bvp-prueba>a,.bvt-mas):not(.btn-sm,.btn-xs,.chico,.ca-btn-sm,.inst-card .btn-secondary){display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:auto!important;min-height:var(--bs-alto)!important;padding:.5rem 1.15rem!important;border-radius:12px!important;font-family:inherit;font-size:.9375rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important}
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog],.app-shell,.shell,.start-wrap) :is(.btn,.btn-primary,.btn-secondary,.btn-mini,.bpt-btn,.st-btn,.st-net-run,.ml-train-cta,.ca-btn,.ca-drop-cta,.ini-b,.bvc-g-btn,.w-cta,.bvc-app-bridge-cta,.csel-btn,.vp-btn,.bva-fijo,.bvp-cta>a,.bvp-cta>button,.bvp-prueba>a):not([hidden],.btn-sm,.btn-xs,.chico,.ca-btn-sm,.inst-card .btn-secondary){display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:auto!important;min-height:var(--bs-alto)!important;padding:.5rem 1.15rem!important;border-radius:12px!important;font-family:inherit;font-size:.9375rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important}
 html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn-sm,.btn-xs,.ca-btn-sm,.ini-b.chico,.wb-next-link,.st-ov-btn,.st-mini-btn,.st-zoom-btn,.st-net-btn-sm,.tbl-a,.copy-btn,.wb-si-preset-btn,.demo-sim-btn,#stDemoUploadBtn,#netDemoUpBtn,#mlDemoUpBtn){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:auto!important;min-height:var(--bs-chico)!important;padding:.35rem .85rem!important;border-radius:12px!important;font-family:inherit;font-size:.875rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important}
 /* 2 · color: principal y secundario (sobre fondo azul o con color propio de aviso no se tocan) */
 html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn,.btn-primary,.bpt-btn.pri,.st-btn-primary,.st-net-run,.ml-train-cta,.ca-btn,.ca-drop-cta,.ini-b,.bvc-g-btn,.w-cta,.bvc-app-bridge-cta,.tbl-a.main,#stDemoUploadBtn,#netDemoUpBtn,#mlDemoUpBtn,.bvp-prueba>a):not(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary,.ca-btn-soft,.w-cta-alt,.alt,.claro,.sec,[class*=danger],[class*=-red],[style*=background],:disabled):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell,.oscuro) *){background:var(--bs-azul)!important;border:1px solid var(--bs-azul)!important;color:#FFFFFF!important}
@@ -151,3 +151,19 @@ html:not(#_) body:not(#_) main .st-panel-ctrl>.st-ctrl-wrap{padding:0!important}
 html:not(#_) body:not(#_) main :is(.st-net-side,.st-net-main,.st-net-grid,.st-net-grid>*,.st-ctrl-wrap,.bvc-st-grid>*){min-width:0!important;max-width:100%!important}
 html:not(#_) body:not(#_) main .st-ctrl-sum>*{min-width:0!important;flex-shrink:1!important;white-space:normal!important}
 }
+/* 15 · anchos intermedios (tablet y "vista de computador" en el celular) */
+html:not(#_) body:not(#_) :is(.bvp-idx,.bvt-mas)[class]{border-radius:12px!important;font-weight:600!important}
+@media screen and (min-width:681px){html:not(#_) body:not(#_) :is(.bvp-idx,.bvt-mas,.bvm-tabs,.bvt-elige){display:none!important}}
+@media screen{
+/* sin dibujos de fondo en los encabezados: chocaban con tarjetas y textos */
+html:not(#_) body:not(#_)::after{background-image:none!important}
+/* los menús nunca se salen de la pantalla (bivec-movil.js calcula --bvc-dx) */
+.bvc-hdr .bvc-dd{margin-left:var(--bvc-dx,0px);max-width:calc(100vw - 24px)}
+html:not(#_) body:not(#_) main .dl-actions .btn{padding-inline:.6rem!important;white-space:nowrap}
+}
+@media screen and (min-width:681px) and (max-width:1180px){
+html:not(#_) body:not(#_) main .ev-fila{flex-wrap:wrap}
+html:not(#_) body:not(#_) main .ev-fila .ev-txt{flex:1 1 60%}
+html:not(#_) body:not(#_) main .ev-fila .btn-row{flex:1 1 100%;display:flex!important;justify-content:flex-start;padding-left:calc(40px + 1rem)}
+}
+@media screen and (min-width:681px){html:not(#_) body:not(#_) main .dl-actions{grid-template-columns:auto minmax(258px,auto)!important}}
