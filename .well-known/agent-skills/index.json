@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "bivec-psychometrics",
+      "type": "skill-md",
+      "description": "Deterministic zero-PII Spanish/multilingual psychometric scoring (PHQ-9, GAD-7, Big Five, CBI-19, Holland RIASEC, RSES-10, NOM-035 MX, MDT-58 EC), 22-jurisdiction crisis routing, HL7 FHIR R4 / LOINC bundles, Hispanic norms (N = 275,908), and APA 7 statistics.",
+      "url": "/.well-known/agent-skills/bivec-psychometrics/SKILL.md",
+      "digest": "sha256:4691da4cae6eafce2ec2d971c6b36e7d7116be41b109e4bcfa770b8c28c53717"
+    }
+  ]
+}

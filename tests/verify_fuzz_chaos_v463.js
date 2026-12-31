@@ -190,7 +190,43 @@ async function main() {
     assert.ok(s.includes('id="bptLiveCrisis"'), `${f} missing immediate Item-9 #bptLiveCrisis banner during quiz`);
   }
 
-  console.log("PASS: verify_fuzz_chaos_v463 (14 R-parity checks, Bland-Altman/SPSS fixes, API resilience, WCAG AA & 3-lang crisis tel: locks).");
+  // 6. NIST StRD 500-digit benchmark + 4-lang DOCX XML sanitization + Wycheproof 64-byte ECDSA + funding.json / agent-skills SHA-256
+  const numAcc4 = [100000000.2, ...Array.from({ length: 500 }, () => [100000000.1, 100000000.3]).flat()];
+  near("NIST NumAcc4 Core mean", Core.mean(numAcc4), 100000000.2, 1e-5);
+  near("NIST NumAcc4 Core sd", Math.sqrt(Core.variance(numAcc4)), 0.1, 1e-6);
+  near("NIST NumAcc4 Studio sd", St.sd(numAcc4), 0.1, 1e-6);
+  const norrisX = [0.2,337.4,118.2,884.6,10.1,226.5,666.3,996.3,448.6,777.0,558.2,0.4,0.6,775.5,666.9,338.0,447.5,11.6,556.0,228.1,995.8,887.6,120.2,0.3,0.3,556.8,339.1,887.2,999.0,779.0,11.1,118.3,229.2,669.1,448.9,0.5];
+  const norrisY = [0.1,338.8,118.1,888.0,9.2,228.1,668.5,998.5,449.1,778.9,559.2,0.3,0.1,778.1,668.8,339.3,448.9,10.8,557.7,228.3,998.0,888.8,119.6,0.3,0.6,557.6,339.3,888.0,998.5,778.9,10.2,117.6,228.9,668.4,449.2,0.2];
+  const nr = Core.calcLinearRegression(norrisX, norrisY);
+  near("NIST Norris b0", nr.b0, -0.262323073774029, 1e-9);
+  near("NIST Norris b1", nr.b1, 1.00211681802045, 1e-10);
+  near("NIST Norris r2", nr.r2, 0.999993745883712, 1e-11);
+
+  for (const df of [
+    "shared/bivec-docx-apa7.js",
+    "shared/i18n/en/bivec-docx-apa7.js",
+    "shared/i18n/pt/bivec-docx-apa7.js",
+    "shared/i18n/fr/bivec-docx-apa7.js",
+    "shared/bivec-informe.js"
+  ]) {
+    const s = fs.readFileSync(path.join(ROOT, df), "utf8");
+    assert.ok(s.includes("\\uFFFE\\uFFFF") && s.includes("\\uD800-\\uDBFF"), `${df} missing ISO 29500 U+FFFE/lone-surrogate XML sanitizer`);
+  }
+
+  const vHtml = fs.readFileSync(path.join(ROOT, "v/index.html"), "utf8");
+  assert.ok(vHtml.includes("sigBytes.length !== 64"), "v/index.html missing explicit 64-byte P-256 signature length guard");
+
+  const funding = JSON.parse(fs.readFileSync(path.join(ROOT, "funding.json"), "utf8"));
+  assert.equal(funding.version, "v1.0.0");
+  assert.ok(fs.readFileSync(path.join(ROOT, ".well-known/funding-manifest-urls"), "utf8").includes("https://somosbivec.com/funding.json"));
+
+  const crypto = require("node:crypto");
+  const skillIdx = JSON.parse(fs.readFileSync(path.join(ROOT, ".well-known/agent-skills/index.json"), "utf8"));
+  const skillBuf = fs.readFileSync(path.join(ROOT, ".well-known/agent-skills/bivec-psychometrics/SKILL.md"));
+  const wantDigest = "sha256:" + crypto.createHash("sha256").update(skillBuf).digest("hex");
+  assert.equal(skillIdx.skills[0].digest, wantDigest, "agent-skills/index.json SHA-256 digest mismatch with SKILL.md");
+
+  console.log("PASS: verify_fuzz_chaos_v463 (14 R-parity, NIST StRD, 4-lang DOCX ISO 29500, Wycheproof ECDSA, funding.json, agent-skills SHA-256, WCAG AA & crisis tel:).");
 }
 
 main().catch((e) => {

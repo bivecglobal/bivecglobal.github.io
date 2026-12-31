@@ -752,6 +752,7 @@
     try {
       var pubKey = await crypto.subtle.importKey("jwk", BIVEC_PUB_JWK, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
       var sigBytes = b64UrlToBytes(parts[1]);
+      if (!sigBytes || sigBytes.length !== 64) return { ok: false, reason: "sig" };
       var valid = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pubKey, sigBytes, new TextEncoder().encode(parts[0]));
       if (!valid) return { ok: false, reason: "sig" };
       var payload = JSON.parse(new TextDecoder().decode(b64UrlToBytes(parts[0])));

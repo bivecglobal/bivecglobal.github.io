@@ -1,0 +1,68 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Jaime Alexander Imbaquingo Castro",
+    "email": "contacto@somosbivec.com",
+    "description": "Clinical psychologist, network-analysis researcher, and independent maintainer of BIVEC Open Lab — open-source zero-PII psychometric infrastructure, APA 7 statistical tools, Hispanic/Latin American norms, and 22-jurisdiction Spanish crisis safety benchmarks.",
+    "webpageUrl": {
+      "url": "https://somosbivec.com/nosotros/",
+      "wellKnown": "https://somosbivec.com/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "bivec-open-lab",
+      "name": "BIVEC Open Lab (somosbivec.com & bivec-psychometrics)",
+      "description": "Zero-PII open-science psychometric and statistical infrastructure in Spanish, English, Portuguese, and French: deterministic PyPI library (bivec-psychometrics), official MCP server, 27 APA 7 statistical calculators, BIVEC Studio, Croissant 1.0 Hispanic norms (N = 275,908), and the BIVEC-PSY AI crisis safety benchmark across 22 Spanish-speaking jurisdictions.",
+      "webpageUrl": {
+        "url": "https://somosbivec.com/",
+        "wellKnown": "https://somosbivec.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/bivecglobal/bivec-psychometrics",
+        "wellKnown": "https://somosbivec.com/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT",
+        "spdx:CC-BY-4.0"
+      ],
+      "tags": [
+        "open-science",
+        "psychometrics",
+        "mental-health",
+        "ai-safety",
+        "statistics",
+        "latin-america",
+        "privacy",
+        "mcp"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bivec-institutional",
+        "type": "other",
+        "address": "https://somosbivec.com/instituciones/",
+        "description": "Institutional sponsorship, open-science grants, and self-service institutional plans supporting free open-access research infrastructure."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "open-infrastructure-grant",
+        "status": "active",
+        "name": "Open Psychometrics & AI Crisis Safety Infrastructure Grant",
+        "description": "Funds ongoing maintenance of open Hispanic/Latin American norms, zero-dependency Python/JS psychometric engines, 22-country crisis routing verification, and free open-access tools for students and clinicians.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bivec-institutional"
+        ]
+      }
+    ],
+    "history": []
+  }
+}

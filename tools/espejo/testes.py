@@ -69,7 +69,7 @@ def paginas(l):
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261231v463" />
   <script src="/shared/bivec-paywall.js?v={V}" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261231v463" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261231v465" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes.js?v=20261231v464" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>
