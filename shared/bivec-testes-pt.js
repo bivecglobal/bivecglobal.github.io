@@ -548,7 +548,7 @@
         + extra
         + '<div class="bpt-actions bpt-acc1">'
         + (envia ? '<button type="button" class="bpt-btn pri" id="bptEnvia">Enviar meu resultado</button>' : '')
-        + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">Ver relatório</button>'
+        + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">Baixar relatório PDF / Word</button>'
         + '<button type="button" class="bpt-btn sec" id="bptXls">Baixar Excel</button>'
         + '</div>'
         + (envia ? '<p class="bpt-nota">Quem abrir o link vê todas as suas respostas. Envie só para quem pediu.</p>' : '')
@@ -564,6 +564,8 @@
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Referência científica:</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';
+      // Oculta a prévia estática pré-teste para não roubar foco do botão de PDF/Word após concluir.
+      if (cal.hay) { try { document.querySelectorAll(".bvc-ejemplo").forEach(function (el) { el.style.display = "none"; }); } catch (e) {} }
 
       // El aviso flota sobre la página, esté donde esté el botón, y se va solo.
       (function (t) { var r; new MutationObserver(function () { if (!t.textContent) return; clearTimeout(r); r = setTimeout(function () { t.textContent = ""; }, 4200); }).observe(t, { childList: true, characterData: true, subtree: true }); })(document.getElementById("bptToast"));
@@ -595,6 +597,7 @@
         if (recebido) { location.href = location.pathname; return; }
         state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25; donado = "";
         try { localStorage.removeItem(STORE); } catch (e) {}
+        try { document.querySelectorAll(".bvc-ejemplo").forEach(function (el) { el.style.display = ""; }); } catch (e) {}
         render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }

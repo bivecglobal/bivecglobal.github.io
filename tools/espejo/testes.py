@@ -71,7 +71,7 @@ def paginas(l):
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
   <script src="/shared/bivec-informe.js?v=20261231v461" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
-  <script src="/shared/i18n/{l}/bivec-testes.js?v=20261231v461" defer></script>
+  <script src="/shared/i18n/{l}/bivec-testes.js?v=20261231v462" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>
 </body>
 </html>

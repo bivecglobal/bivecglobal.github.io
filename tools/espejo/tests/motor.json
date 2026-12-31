@@ -1039,9 +1039,9 @@
   "~Enviar meu resultado~Send my result",
   "~Enviar meu resultado~Envoyer mon résultat"
  ],
- "\" id=\"bptOpenReport\">Ver relatório</button>": [
-  "~Ver relatório~See the report",
-  "~Ver relatório~Voir le rapport"
+ "\" id=\"bptOpenReport\">Baixar relatório PDF / Word</button>": [
+  "~Baixar relatório PDF / Word~Download PDF / Word report",
+  "~Baixar relatório PDF / Word~Télécharger le rapport PDF / Word"
  ],
  "<button type=\"button\" class=\"bpt-btn sec\" id=\"bptXls\">Baixar Excel</button>": [
   "~Baixar Excel~Download Excel",

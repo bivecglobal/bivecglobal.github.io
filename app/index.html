@@ -1739,7 +1739,8 @@ async function logout() {
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
   // Nada de la cuenta se queda en el dispositivo: logo, nombre, registro, centro, plan ni informes a medio escribir.
-  try { ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:entitlements", "bivec:sin_logo", "bivec:bfes_last_result"].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  try { ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:entitlements", "bivec:sin_logo", "bivec:bfes_last_result", "bivec:last_self_test"].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  try { sessionStorage.removeItem("bivec:from_test"); } catch(e) {}
   [localStorage, sessionStorage].forEach(S => { try { Object.keys(S).forEach(k => { if (/^bivec:(prl_unlocked|informe_borrador):/.test(k)) S.removeItem(k); }); } catch(e) {} });
   setToken("");
   clearMeCache();
@@ -1747,7 +1748,46 @@ async function logout() {
   window.location.href = "../evaluacion/?logout=1";
 }
 
-// Captura ?claim=CODE#key=KEY, ?mode=register y #reset=TOKEN al arrancar
+function detectSelfTestContext() {
+  const catalog = {
+    mdt58:      { fam: "mdt58",      short: "MDT-58",              label: "Riesgo Psicosocial MDT-58 (Ecuador)",    tab: "group", path: "/test-riesgo-psicosocial-ecuador/" },
+    nom035:     { fam: "nom035",     short: "NOM-035",             label: "NOM-035-STPS-2018 (México)",             tab: "group", path: "/test-nom-035/" },
+    "bf-es":    { fam: "bf-es",      short: "Big Five",            label: "Personalidad Big Five (BF-ES)",          tab: "one",   path: "/test-big-five-es/" },
+    vocacional: { fam: "vocacional", short: "Vocacional Holland",  label: "Orientación Vocacional (Holland)",       tab: "one",   path: "/test-orientacion-vocacional/" },
+    burnout:    { fam: "burnout",    short: "Burnout CBI-19",      label: "Burnout Laboral (CBI-19)",               tab: "group", path: "/test-burnout-cbi/" },
+    "phq-gad":  { fam: "phq-gad",    short: "PHQ-9 / GAD-7",       label: "Depresión y Ansiedad (PHQ-9 / GAD-7)",   tab: "one",   path: "/test-phq-gad-es/" }
+  };
+  const fromPath = (p) => {
+    const s = String(p || "").toLowerCase();
+    if (/riesgo-psicosocial-ecuador/.test(s)) return catalog.mdt58;
+    if (/nom-035/.test(s)) return catalog.nom035;
+    if (/big-five/.test(s)) return catalog["bf-es"];
+    if (/orientacion-vocacional/.test(s)) return catalog.vocacional;
+    if (/burnout/.test(s)) return catalog.burnout;
+    if (/phq-gad/.test(s)) return catalog["phq-gad"];
+    return null;
+  };
+  try {
+    const ft = JSON.parse(sessionStorage.getItem("bivec:from_test") || "null");
+    if (ft && ft.fam && catalog[ft.fam]) return { ...catalog[ft.fam], completed: Boolean(ft.completed) };
+  } catch(e) {}
+  try {
+    const last = JSON.parse(localStorage.getItem("bivec:last_self_test") || "null");
+    if (last && last.ts && (Date.now() - Number(last.ts)) < 7 * 86400000) {
+      const hit = fromPath(last.path || last.slug);
+      if (hit) return { ...hit, completed: true };
+    }
+  } catch(e) {}
+  try {
+    const bf = JSON.parse(localStorage.getItem("bivec:bfes_last_result") || "null");
+    if (bf && bf.ts && (Date.now() - Number(bf.ts)) < 7 * 86400000) {
+      return { ...catalog["bf-es"], completed: true };
+    }
+  } catch(e) {}
+  return null;
+}
+
+// Captura ?claim=CODE#key=KEY, ?mode=register, #reset=TOKEN y contexto del test de origen al arrancar
 (function captureBootParams() {
   try {
     const sp = new URLSearchParams(location.search);
@@ -1755,15 +1795,16 @@ async function logout() {
     const qNueva = (sp.get("nueva") || "").trim().toLowerCase();
     const qInst = (sp.get("inst") || "").trim().toLowerCase();
     const isGroupIntent = qView === "grupos" || qView === "grupo" || qNueva === "group";
+    const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es", nom035: "nom035", "nom-035": "nom035", mdt58: "mdt58", "mdt-58": "mdt58", ecuador: "mdt58" };
+    const famLblMap = { burnout: "Burnout Laboral (CBI-19)", vocacional: "Orientación Vocacional (Holland)", "phq-gad": "Depresión y Ansiedad (PHQ-9 / GAD-7)", "bf-es": "Personalidad Big Five (BF-ES)", nom035: "NOM-035-STPS-2018 (México)", mdt58: "Riesgo Psicosocial MDT-58 (Ecuador)" };
     if ((sp.get("mode") === "register" || isGroupIntent || Boolean(qInst)) && !getToken()) setAuthMode("register");
     if (isGroupIntent || qView === "one" || qInst) {
-      const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es", nom035: "nom035", "nom-035": "nom035", mdt58: "mdt58", "mdt-58": "mdt58", ecuador: "mdt58" };
-      const famLblMap = { burnout: "Burnout Laboral (CBI-19)", vocacional: "Orientación Vocacional (Holland)", "phq-gad": "Depresión y Ansiedad (PHQ-9 / GAD-7)", "bf-es": "Personalidad Big Five (BF-ES)", nom035: "NOM-035-STPS-2018 (México)", mdt58: "Riesgo Psicosocial MDT-58 (Ecuador)" };
       const resolvedFam = famMap[qInst] || "";
       sessionStorage.setItem("bivec:pending_new_eval", JSON.stringify({
         tab: isGroupIntent ? "group" : "one",
         family: resolvedFam
       }));
+      if (resolvedFam) sessionStorage.setItem("bivec:from_test", JSON.stringify({ fam: resolvedFam, completed: false }));
       if (!getToken()) {
         const ctxEl = document.getElementById("authCtxBanner");
         if (ctxEl) {
@@ -1772,6 +1813,38 @@ async function logout() {
             ? `Inicia sesión o crea tu cuenta gratis para crear ${modeTxt} de ${famLblMap[resolvedFam]}.`
             : `Inicia sesión o crea tu cuenta gratis para abrir ${modeTxt} y guardar informes.`;
           ctxEl.style.display = "block";
+        }
+      }
+    } else {
+      // Si llegó pulsando "Iniciar sesión" o "Mi cuenta" desde un test abierto, conservar contexto sin forzar modal.
+      let refFam = "";
+      try {
+        if (document.referrer) {
+          const ru = new URL(document.referrer);
+          if (ru.origin === location.origin) {
+            const rp = ru.pathname.toLowerCase();
+            if (/riesgo-psicosocial-ecuador/.test(rp)) refFam = "mdt58";
+            else if (/nom-035/.test(rp)) refFam = "nom035";
+            else if (/big-five/.test(rp)) refFam = "bf-es";
+            else if (/orientacion-vocacional/.test(rp)) refFam = "vocacional";
+            else if (/burnout/.test(rp)) refFam = "burnout";
+            else if (/phq-gad/.test(rp)) refFam = "phq-gad";
+          }
+        }
+      } catch(_) {}
+      if (refFam) {
+        let wasDone = false;
+        try {
+          const last = JSON.parse(localStorage.getItem("bivec:last_self_test") || "null");
+          if (last && last.ts && (Date.now() - Number(last.ts)) < 7 * 86400000) wasDone = true;
+        } catch(_) {}
+        sessionStorage.setItem("bivec:from_test", JSON.stringify({ fam: refFam, completed: wasDone }));
+        if (!getToken()) {
+          const ctxEl = document.getElementById("authCtxBanner");
+          if (ctxEl) {
+            ctxEl.textContent = `Crea tu cuenta gratis o inicia sesión para aplicar ${famLblMap[refFam]} a 1 persona o a un grupo y gestionar sus informes.`;
+            ctxEl.style.display = "block";
+          }
         }
       }
     }
@@ -2459,7 +2532,28 @@ function renderMain() {
   let bodyHtml = "";
   const canAssignExisting = proj && (state.studies || []).some(s => s.project_id !== proj.id && !s2AllSet.has(s.code));
   if (!baseList.length) {
-    bodyHtml = `
+    const srcCtx = !proj ? detectSelfTestContext() : null;
+    if (srcCtx) {
+      const grpFirst = srcCtx.tab === "group";
+      const priTab = grpFirst ? "group" : "one";
+      const secTab = grpFirst ? "one" : "group";
+      const priLbl = grpFirst ? `Crear enlace grupal (${srcCtx.short})` : `Evaluar a 1 persona (${srcCtx.short})`;
+      const secLbl = grpFirst ? `1 Persona (${srcCtx.short})` : "Grupo";
+      bodyHtml = `
+      <div class="empty-card">
+        <h3>${srcCtx.completed ? `Tu resultado individual de ${esc(srcCtx.short)} se queda en tu navegador` : `Continúa con ${esc(srcCtx.label)}`}</h3>
+        <p>${srcCtx.completed
+          ? `Por privacidad, las pruebas que respondes para ti no se suben a la nube. Desde <strong>${esc(ws.name)}</strong> puedes crear un enlace para evaluar a otra persona o a un grupo, o volver a tu resultado para bajar el PDF.`
+          : `Crea en un clic tu enlace de <strong>${esc(srcCtx.label)}</strong> para enviarlo a una persona o a un grupo. Todo se guarda en <strong>${esc(ws.name)}</strong>.`}</p>
+        <div class="btn-row" style="justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-sm" style="min-height:44px;" onclick="openNewEvalModal('${priTab}','${esc(srcCtx.fam)}')">${esc(priLbl)}</button>
+          <button class="btn btn-ghost btn-sm" style="min-height:44px;" onclick="openNewEvalModal('${secTab}','${esc(srcCtx.fam)}')">${esc(secLbl)}</button>
+          <a class="btn btn-soft btn-sm" style="min-height:44px;" href="${esc(srcCtx.path)}">← Volver al test / PDF</a>
+        </div>
+        <div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--muted);">¿Quieres ver cómo se ve una cuenta con informes y respuestas? <a href="/app/?ejemplo=1" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abrir cuenta de ejemplo</a></div>
+      </div>`;
+    } else {
+      bodyHtml = `
       <div class="empty-card">
         <h3>${proj ? "Esta carpeta aún está vacía" : "Crea tu primera evaluación"}</h3>
         <p>${proj ? `Crea una nueva evaluación o agrega evaluaciones que ya hiciste a <strong>${esc(proj.name)}</strong>.` : `Envía un enlace a una persona o a un grupo. Todo se guarda en <strong>${esc(ws.name)}</strong>.`}</p>
@@ -2468,8 +2562,9 @@ function renderMain() {
           <button class="btn btn-ghost btn-sm" style="min-height:44px;" onclick="openNewEvalModal('group')">Grupo</button>
           ${canAssignExisting ? `<button class="btn btn-soft btn-sm" style="min-height:44px;" onclick="openAddToFolderModal('${esc(proj.id)}')">+ Agregar existentes</button>` : ""}
         </div>
-        ${!proj ? `<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--muted);">¿Quieres ver un informe terminado antes de crear el tuyo? <a href="/evaluacion/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abre “Ver muestra” en cualquier test</a></div>` : ""}
+        ${!proj ? `<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--muted);">¿Quieres ver un informe terminado antes de crear el tuyo? <a href="/app/?ejemplo=1" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abrir cuenta de ejemplo</a> · <a href="/evaluacion/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Ver los tests</a></div>` : ""}
       </div>`;
+    }
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
     const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad", vocacional: "Orientación Vocacional", burnout: "Burnout (CBI-19)", nom035: "NOM-035 (México)", mdt58: "MDT-58 (Ecuador)" };

@@ -136,9 +136,11 @@
   function isTelemetryIgnored() {
     try {
       if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return true;
+      if (navigator.webdriver === true) return true;
+      if (/bot|crawl|spider|slurp|yandex|googlebot|bingbot|claude-agent|headless|bivec-?audit|bivec-seo-auditor/i.test(navigator.userAgent || "")) return true;
       if (localStorage.getItem(IGNORE_KEY) === "1") return true;
       const uRaw = localStorage.getItem("bivec:user") || "";
-      if (/alex\.imba95@gmail\.com|lab@somosbivec\.com/i.test(uRaw) && localStorage.getItem(IGNORE_KEY) !== "0") {
+      if (/alex\.imba95@gmail\.com|alex\.imab95@gmail\.com|lab@somosbivec\.com/i.test(uRaw) && localStorage.getItem(IGNORE_KEY) !== "0") {
         localStorage.setItem(IGNORE_KEY, "1");
         return true;
       }
@@ -166,7 +168,8 @@
 
   function trackOnce(eventName, slug) {
     const ev = String(eventName || "tool_run").trim();
-    const sl = String(slug || cleanSlug()).trim();
+    const rawSl = (typeof slug === "string") ? slug.trim() : "";
+    const sl = (rawSl && !/^\[object\s/i.test(rawSl)) ? rawSl : cleanSlug();
     const key = `bvc_ops_ev_${ev}_${sl}`;
     try {
       if (sessionStorage.getItem(key)) return;
@@ -228,6 +231,9 @@
     };
 
     if (isTestPage) {
+      const markSelfDone = () => {
+        try { localStorage.setItem("bivec:last_self_test", JSON.stringify({ slug, path: location.pathname || "/", ts: Date.now() })); } catch {}
+      };
       const scanStages = () => {
         const b = document.body;
         if (b && b.classList.contains("quiz-mode")) trackOnce("test_start", slug);
@@ -236,10 +242,12 @@
         }
         if (isVisible(document.getElementById("view-finish")) || isVisible(document.getElementById("scrFinish")) || isVisible(document.getElementById("scrReceipt"))) {
           trackOnce("test_complete", slug);
+          markSelfDone();
         }
         if (isVisible(document.getElementById("view-report")) || isVisible(document.getElementById("scrResult")) || isVisible(document.getElementById("rsesRes"))) {
           trackOnce("test_complete", slug);
           trackOnce("result_viewed", slug);
+          markSelfDone();
         }
       };
       const obs = new MutationObserver(scanStages);

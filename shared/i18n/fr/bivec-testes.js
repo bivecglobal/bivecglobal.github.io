@@ -545,7 +545,7 @@
         + extra
         + '<div class="bpt-actions bpt-acc1">'
         + (envia ? '<button type="button" class="bpt-btn pri" id="bptEnvia">Envoyer mon résultat</button>' : '')
-        + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">Voir le rapport</button>'
+        + '<button type="button" class="bpt-btn ' + (envia ? "sec" : "pri") + '" id="bptOpenReport">Télécharger le rapport PDF / Word</button>'
         + '<button type="button" class="bpt-btn sec" id="bptXls">Télécharger l’Excel</button>'
         + '</div>'
         + (envia ? '<p class="bpt-nota">Toute personne qui ouvre le lien voit vos réponses. Envoyez-le seulement à qui vous l’a demandé.</p>' : '')
@@ -561,6 +561,8 @@
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Référence :</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';
+      // Oculta a prévia estática pré-teste para não roubar foco do botão de PDF/Word após concluir.
+      if (cal.hay) { try { document.querySelectorAll(".bvc-ejemplo").forEach(function (el) { el.style.display = "none"; }); } catch (e) {} }
 
       // El aviso flota sobre la página, esté donde esté el botón, y se va solo.
       (function (t) { var r; new MutationObserver(function () { if (!t.textContent) return; clearTimeout(r); r = setTimeout(function () { t.textContent = ""; }, 4200); }).observe(t, { childList: true, characterData: true, subtree: true }); })(document.getElementById("bptToast"));
@@ -592,6 +594,7 @@
         if (recebido) { location.href = location.pathname; return; }
         state.ans = {}; state.rts = {}; state.page = 0; state.done = false; state.vista = "inicio"; avisos = 0; ultimoAviso = -25; donado = "";
         try { localStorage.removeItem(STORE); } catch (e) {}
+        try { document.querySelectorAll(".bvc-ejemplo").forEach(function (el) { el.style.display = ""; }); } catch (e) {}
         render(); root.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }

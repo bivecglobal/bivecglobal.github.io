@@ -181,6 +181,10 @@ export async function onRequest(context) {
     if (!isAllowedOrigin(request)) {
       return json({ ok: false, error: "Forbidden origin" }, 403);
     }
+    const ua = request.headers.get("User-Agent") || "";
+    if (!ua || /bot|crawl|spider|slurp|yandex|bingbot|googlebot|duckduck|applebot|petalbot|bytespider|ahrefs|semrush|claude-agent|gptbot|oai-searchbot|perplexity|headless|curl\/|python|wget|axios|go-http|node-fetch|lighthouse|bivec-?audit|bivec-seo-auditor|nexus 5x|compatible\)|chrome\/(?:99|108)\./i.test(ua)) {
+      return json({ ok: true, ignored: "bot" }, 200);
+    }
     const ip = getClientIp(request);
     if (!checkRateLimit(`tel:${ip}`, 60, 60 * 1000)) {
       return json({ ok: true, throttled: true }, 202);
@@ -189,7 +193,10 @@ export async function onRequest(context) {
       const body = await readJsonCapped(request);
       if (!body || typeof body !== "object") return json({ ok: false }, 400);
       const ev = cleanStr(body.event || "view", 40).toLowerCase().replace(/[^a-z0-9_\-]/g, "");
-      const slug = cleanStr(body.slug || body.page_path || "/", 120);
+      const rawSlug = typeof body.slug === "string" ? body.slug.trim() : "";
+      const safeRaw = (rawSlug && !/^\[object\s/i.test(rawSlug)) ? rawSlug : "";
+      const fallbackPath = cleanPath(body.page_path || "/").replace(/^\/+|\/+$/g, "") || "home";
+      const slug = cleanStr(safeRaw || fallbackPath, 120);
       const utcDay = new Date().toISOString().slice(0, 10);
 
       if (ev === "js_error") {
