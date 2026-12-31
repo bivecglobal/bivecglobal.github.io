@@ -368,3 +368,64 @@ html main :not(.start-wrap):not(.inst-card)>.btn-row>.btn:not(.bva-sube):not(.bt
 }
 input::placeholder{text-overflow:ellipsis}
 input:placeholder-shown{text-overflow:ellipsis}
+/* TABLAS443:INICIO */
+.bvt-ab,.bvt-pre,.bvt-desl{display:none}
+@media (max-width:680px){
+/* sin parches: el fondo de la celda no se hereda de la tabla de PC */
+html.bvm-js main table.bvt :is(td,th):not(.bvt-c):not(.bvt-b):not(.bvt-o){background:none!important}
+html.bvm-js main table.bvt>caption{background:none!important}
+/* filas que se abren: el nombre siempre a la vista; el resto, al tocar */
+html.bvm-js main table.bvt-abre>tbody{border-top:2px solid #142B47}
+html.bvm-js main table.bvt-abre>tbody>tr{position:relative;padding:0 0 1.1rem!important;gap:.85rem .9rem;border-bottom:1px solid #DDE5EE!important}
+html.bvm-js main table.bvt-abre>tbody>tr:last-child{border-bottom:1px solid #DDE5EE!important}
+html.bvm-js main table.bvt-abre>tbody>tr:not(.bvt-on){padding:0!important}
+html.bvm-js main table.bvt-abre>tbody>tr:not(.bvt-on)>:not(.bvt-t){display:none!important}
+html.bvm-js main table.bvt-abre .bvt-t{position:relative!important;order:-1;min-height:56px;padding:.9rem 44px .9rem 0!important;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:.2rem;font-size:1.02rem!important;font-weight:650!important}
+html.bvm-js main table.bvt-abre .bvt-t :is(code,strong){font-family:inherit!important;font-size:inherit!important;background:none!important;border:0!important;padding:0!important}
+html.bvm-js main table.bvt-abre .bvt-on>.bvt-t{padding-bottom:.1rem!important}
+html.bvm-js main table.bvt-abre .bvt-pre{display:block;align-self:stretch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;font-size:.86rem;font-weight:400;line-height:1.4;color:#5C6878}
+html.bvm-js main table.bvt-abre .bvt-on .bvt-pre{display:none}
+html.bvm-js main table.bvt-abre .bvt-ab{display:block;position:absolute;inset:0;width:100%;min-height:0!important;margin:0;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;-webkit-tap-highlight-color:rgba(20,184,166,.14)}
+html.bvm-js main table.bvt-abre .bvt-ab::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid #0F766E;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s}
+html.bvm-js main table.bvt-abre .bvt-on .bvt-ab::after{margin-top:-2px;transform:rotate(225deg)}
+html.bvm-js main table.bvt-abre .bvt-t a{position:relative;z-index:1}
+/* resultados: siguen siendo tabla, ajustados al ancho */
+html.bvm-js main .bvt-fija table .bvt-nw{white-space:nowrap!important}
+html.bvm-js main .bvt-fija table{width:100%}
+html.bvm-js main .bvt-fija.bvt-ap table :is(th,td){padding:.5rem .28rem!important;font-size:.76rem!important;letter-spacing:-.01em}
+html.bvm-js main .bvt-fija.bvt-ap table tr>:first-child{padding-left:.55rem!important}
+html.bvm-js main .bvt-fija.bvt-ap3{margin-inline:-11px!important;width:auto!important;max-width:none!important}
+html.bvm-js main .bvt-fija.bvt-ap3 table :is(th,td){padding-inline:.17rem!important}
+html.bvm-js main .bvt-fija.bvt-ap3 table tr>:first-child{padding-left:.4rem!important}
+html.bvm-js main .bvt-fija.bvt-ap table td>*{font-size:inherit!important}
+html.bvm-js main .bvt-fija.bvt-ap table td>:is(span,b,strong)[class]{padding:.12rem .34rem!important;line-height:1.3!important}
+html.bvm-js main .bvt-fija.bvt-sig:not(.bvt-fin){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
+.bvt-desl{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;margin:.45rem 0 .2rem!important;font-size:.82rem;line-height:1.3;color:#5C6878}
+.bvt-desl svg{flex:none;color:#0F766E}
+}
+/* encabezado de tabla con el color de la marca, en cualquier pantalla */
+html body main :is(.tbl-wrap,.guide-tbl-wrap,.bvc-tbl-scroll,.bpt-tbl-wrap):not(.bvt-w)>table:not([style*="border-top"])>thead th{background:#E6EEF6!important;color:#142B47!important;border-bottom:2px solid #142B47!important}
+html[data-theme="dark"] body main :is(.tbl-wrap,.guide-tbl-wrap,.bvc-tbl-scroll,.bpt-tbl-wrap):not(.bvt-w)>table:not([style*="border-top"])>thead th{background:#1B2C46!important;color:#E3ECF6!important;border-bottom-color:#2DD4BF!important}
+/* barra de abajo: la sección actual se marca con el turquesa del logo */
+@media (max-width:680px){
+.bvm-tabs a,.bvm-tabs button{position:relative}
+html.bvm-con body .bvc-hdr .bvc-actions>:is(.bvc-tema,.bvc-menu-btn,#bvmNada),html[data-theme="dark"].bvm-con body .bvc-hdr .bvc-actions>:is(.bvc-tema,.bvc-menu-btn,#bvmNada){background:none!important;border-color:transparent!important;width:44px!important;height:44px!important}
+.bvm-tabs [aria-current]::before{content:"";position:absolute;top:-1px;left:50%;width:34px;height:3px;margin-left:-17px;border-radius:0 0 3px 3px;background:#14B8A6}
+html.bvm-js .bvc-ftr-col{border-color:rgba(255,255,255,.16)!important}
+html.bvm-js .bvc-ftr-col .bvc-ftr-h::after{border-color:#5EEAD4!important}
+}
+@media(max-width:480px){html .std-hero-band .kpi-num{font-size:1.02rem!important;overflow-wrap:normal!important;word-break:normal!important}}
+/* encabezado de los tests con la marca (la pantalla de preguntas queda tranquila, sin franja) */
+@media screen{
+html body:not(.quiz-mode) header.no-print:has(>.head-in){background:#142B47!important;border-bottom:3px solid #14B8A6!important;color:#FFFFFF}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink,html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink span{color:#FFFFFF!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink .b-sub{color:#B6C6D8!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink svg rect:first-of-type{fill:#FFFFFF!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) #headerBrandLink svg path{fill:#142B47!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) .h-suite-pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.26)!important;color:#FFFFFF!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) .q-theme-btn{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important;color:#FFFFFF!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) .h-mid{color:#DCE6F0!important}
+html body:not(.quiz-mode) header.no-print:has(>.head-in) .study-tag{background:rgba(255,255,255,.14)!important;color:#FFFFFF!important}
+html[data-theme="dark"] body:not(.quiz-mode) header.no-print:has(>.head-in){background:#0B1829!important}
+}
+/* TABLAS443:FIN */

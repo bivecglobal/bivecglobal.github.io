@@ -390,7 +390,7 @@ const K_QTHEME = "bivec:quiz_theme";
 function syncThemeColorMeta() {
   const m = document.getElementById("metaThemeColor");
   if (!m) return;
-  if (!document.body.classList.contains("quiz-mode")) { m.content = "#FFFFFF"; return; }
+  if (!document.body.classList.contains("quiz-mode")) { m.content = "#142B47"; return; }
   m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#F6F5F1";
 }
 function applyQuizTheme(isNight) {
@@ -2101,7 +2101,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261230v442"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261230v445"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");

@@ -832,3 +832,36 @@ html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar..."}
 html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher..."}
 @media(min-width:1360px){html:lang(en) .bvc-cmdk-trigger::after{content:"Search tools & tests"}html:lang(pt) .bvc-cmdk-trigger::after{content:"Buscar teste ou Studio"}html:lang(fr) .bvc-cmdk-trigger::after{content:"Chercher un outil"}}
 @media(min-width:901px) and (max-width:1023px){.bvc-lang summary span{display:none}}
+/* MARCA:INICIO — Una sola firma en todas las páginas, sacada del logo: azul marino con la barra turquesa. */
+html header.bvc-hdr,html header#siteHeader.bvc-hdr{box-sizing:border-box;background:#142B47!important;border-bottom:3px solid #14B8A6!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html footer.bvc-ftr{background:#142B47!important;border-top:3px solid #14B8A6!important;color:#C9D6E6!important}
+html[data-theme="dark"] header.bvc-hdr,html[data-theme="dark"] header#siteHeader.bvc-hdr,html[data-theme="dark"] footer.bvc-ftr{background:#0B1829!important}
+html :is(.bvc-hdr,.bvc-ftr) .bvc-mark rect:first-child{fill:#FFFFFF}
+html :is(.bvc-hdr,.bvc-ftr) .bvc-mark path{fill:#142B47}
+html :is(.bvc-hdr-in>.bvc-brand,.bvc-ftr-about>.bvc-brand) .bvc-brand-p{color:#FFFFFF!important}
+html :is(.bvc-hdr-in>.bvc-brand,.bvc-ftr-about>.bvc-brand) .bvc-brand-a{color:#B9C9DC!important}
+html .bvc-hdr-in>.bvc-nav>.bvc-nav-link,html .bvc-hdr-in>.bvc-nav>.bvc-nav-item>.bvc-nav-trigger{color:#D7E2EE!important}
+html .bvc-hdr-in>.bvc-nav>.bvc-nav-link:hover,html .bvc-hdr-in>.bvc-nav>.bvc-nav-item>.bvc-nav-trigger:hover,html .bvc-hdr-in>.bvc-nav>.bvc-nav-item.is-open>.bvc-nav-trigger{color:#FFFFFF!important;background:rgba(255,255,255,.12)!important}
+html .bvc-hdr-in>.bvc-nav>.bvc-nav-link.is-active,html .bvc-hdr-in>.bvc-nav>.bvc-nav-item>.bvc-nav-trigger.is-active{color:#FFFFFF!important;box-shadow:inset 0 -2px 0 #14B8A6;border-radius:8px 8px 0 0}
+html .bvc-hdr .bvc-actions>:is(.bvc-cmdk-trigger,.bvc-tema,.bvc-acct-btn,#navAccountBtn,.bvc-menu-btn),html .bvc-hdr .bvc-actions summary{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important;color:#FFFFFF!important}
+html .bvc-hdr .bvc-actions>:is(.bvc-cmdk-trigger,.bvc-tema,.bvc-acct-btn,#navAccountBtn,.bvc-menu-btn):hover,html .bvc-hdr .bvc-actions summary:hover{background:rgba(255,255,255,.18)!important}
+html .bvc-hdr .bvc-cmdk-trigger::after{color:#C9D6E6!important}
+html .bvc-hdr .bvc-cmdk-kbd{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important;color:#D7E2EE!important}
+html :is(.bvc-hdr-in,.bvc-ftr) :focus-visible{outline-color:#5EEAD4!important}
+html .bvc-ftr :is(p,a,span,div){color:#C9D6E6!important;border-color:rgba(255,255,255,.16)!important}
+html .bvc-ftr .bvc-ftr-h,html .bvc-ftr a:hover{color:#FFFFFF!important}
+html .bvc-ftr .bvc-ftr-mail{color:#5EEAD4!important}
+/* Portadas: el mismo azul como fondo */
+html body main :is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero){background:#142B47!important;border:0!important}
+html[data-theme="dark"] body main :is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero){background:#0F2038!important}
+html body main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) h1{color:#FFFFFF!important}
+html body main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) :is(p,li,.hero-meta,.hero-meta span,.hero-specs span){color:#D3DEEB!important}
+html body main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) :is(strong,p a,.hero-meta a){color:#FFFFFF!important;text-decoration-color:#5EEAD4!important}
+html body main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) :is(.btn-row,.ini-cta)>a:first-child{background:#2DD4BF!important;border-color:#2DD4BF!important;color:#0B1829!important}
+html body main :is(.hero-copy,.dev-hero>div:first-child,.std-hero>div:first-child,.pr-hero>div:first-child,.em-hero>.wrap,.hero-band .hero>div:first-child) :is(.btn-row,.ini-cta)>a:not(:first-child){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.24)!important;color:#FFFFFF!important}
+html body main .hero-band .hero-checks svg{color:#5EEAD4}
+html body main .hero-band .ini-proof{background:none!important;border-color:rgba(255,255,255,.18)!important;box-shadow:none!important}
+html body main .hero-band .ini-proof>div{border-color:rgba(255,255,255,.18)!important;background:none!important}
+html body main .hero-band .ini-proof strong{color:#FFFFFF!important}html body main .hero-band .ini-proof span{color:#C9D6E6!important}
+@media print{html header.bvc-hdr,html footer.bvc-ftr{display:none!important}}
+/* MARCA:FIN */

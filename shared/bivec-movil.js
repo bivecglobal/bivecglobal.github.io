@@ -68,8 +68,18 @@
       pon(ot[0]);
     }
     var hs = F.map(function (r) { return r.offsetHeight; }), alta = hs.reduce(function (a, b) { return a + b; }, 0) / F.length, pareja = Math.max.apply(null, hs) < Math.min.apply(null, hs) * 1.7;
-    if (!cmp && !planes && !grupo && !t.querySelector(USA) && F.length > 2 && F.length <= 14 && alta > 190 && pareja && t.tBodies.length === 1) {
-      t.classList.add("bvt-riel"); t.tBodies[0].tabIndex = 0; w.parentNode.insertBefore(puntos(t.tBodies[0], F.length), w.nextSibling); return;
+    // Filas largas: se leen como una lista que se abre. Nada queda fuera de la pantalla.
+    if (!cmp && !planes && !grupo && !t.querySelector(USA) && F.length > 2 && alta > 165) {
+      t.classList.add("bvt-abre");
+      F.forEach(function (r, i) {
+        var c = r.querySelector(".bvt-t"); if (!c) return;
+        var nom = txt(c), p = Array.prototype.filter.call(r.cells, function (x) { return x !== c && !x.classList.contains("bvt-n") && txt(x); })[0];
+        if (p) { var s = D.createElement("span"); s.className = "bvt-pre no-print"; s.setAttribute("aria-hidden", "true"); s.textContent = txt(p); c.appendChild(s); }
+        var b = D.createElement("button"); b.type = "button"; b.className = "bvt-ab no-print"; b.setAttribute("aria-label", nom); c.appendChild(b);
+        var pon = function (v) { r.classList.toggle("bvt-on", v); b.setAttribute("aria-expanded", String(v)); }; pon(!i);
+        b.onclick = function () { pon(!r.classList.contains("bvt-on")); };
+      });
+      if (F.length <= 12) return;
     }
     if (F.length > 8 && !t.querySelector("input,select")) {
       var m = D.createElement("button"), ab = false; m.type = "button"; m.className = "bvt-mas no-print"; m.setAttribute("aria-expanded", "false");
@@ -77,7 +87,18 @@
       m.onclick = function () { ab = !ab; po(); if (!ab) w.scrollIntoView({ block: "start" }); }; po(); w.parentNode.insertBefore(m, w.nextSibling);
     }
   }
-  function tablas() { if (!mq.matches) return; var N = Array.prototype.filter.call(D.querySelectorAll("main table"), function (t) { return !t.__bvt && t.offsetParent; }); if (N.length) enClaro(function () { N.forEach(function (t) { try { tabla(t); } catch (e) {} }); }); }
+  // Tablas de resultados: primero se intenta que quepan enteras; si no, la primera columna queda fija y el borde avisa que hay más.
+  function ajusta(w) {
+    var t = w.querySelector("table"); if (!t || !w.clientWidth) return;
+    Array.prototype.slice.call(t.querySelectorAll("tbody td,tbody th"), 0, 600).forEach(function (c) { if (c.children.length < 2 && txt(c).length <= 9) c.classList.add("bvt-nw"); });
+    w.classList.remove("bvt-ap", "bvt-ap3", "bvt-sig");
+    if (w.scrollWidth > w.clientWidth + 1) { w.classList.add("bvt-ap"); if (w.scrollWidth > w.clientWidth + 1 && w.scrollWidth - w.clientWidth < 64) { w.classList.add("bvt-ap3"); if (w.scrollWidth > w.clientWidth + 1) w.classList.remove("bvt-ap3"); } if (w.scrollWidth > w.clientWidth + 1) w.classList.add("bvt-sig"); }
+    var h = w.nextElementSibling; h = h && h.classList.contains("bvt-desl") ? h : null;
+    if (!w.classList.contains("bvt-sig")) { if (h) h.remove(); return; }
+    if (!h) { h = D.createElement("p"); h.className = "bvt-desl no-print"; h.innerHTML = '<span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; h.firstChild.textContent = { es: "Desliza la tabla para ver más", en: "Swipe the table to see more", pt: "Deslize a tabela para ver mais", fr: "Faites glisser le tableau" }[L] || ""; w.parentNode.insertBefore(h, w.nextSibling); }
+    if (!w.__ds) { w.__ds = 1; w.addEventListener("scroll", function () { w.classList.toggle("bvt-fin", w.scrollLeft + w.clientWidth >= w.scrollWidth - 4); }, { passive: true }); }
+  }
+  function tablas() { if (!mq.matches) return; var N = Array.prototype.filter.call(D.querySelectorAll("main table"), function (t) { return !t.__bvt && t.offsetParent; }); if (N.length) enClaro(function () { N.forEach(function (t) { try { tabla(t); } catch (e) {} }); }); Array.prototype.forEach.call(D.querySelectorAll("main .bvt-fija"), function (w) { var t = w.querySelector("table"); if (t && w.__aj !== t && t.offsetParent) { w.__aj = t; ajusta(w); } }); }
 
   // Cajas: en el celular se quitan marcos repetidos. Varias fichas iguales pasan a lista o a riel deslizable.
   var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,a.tool-card,.ini-nec,.ini-tests,.tiers-grid,.tier-card,[role=tablist],[role=radiogroup],[data-caja=fija]";

@@ -393,7 +393,7 @@
   function syncThemeColorMeta() {
     var m = el("metaThemeColor");
     if (!m) return;
-    if (!document.body.classList.contains("quiz-mode")) { m.content = "#FFFFFF"; return; }
+    if (!document.body.classList.contains("quiz-mode")) { m.content = "#142B47"; return; }
     m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#F6F5F1";
   }
   function applyQuizTheme(isNight) {
