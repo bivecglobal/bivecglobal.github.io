@@ -201,29 +201,34 @@
     function renderCalc() {
       var S = stats();
       if (st.tab === "z") {
-        var cum = S.normCdf(st.z);
+        var zv = isFinite(st.z) ? Math.max(-10, Math.min(10, st.z)) : 0;
+        var cum = S.normCdf(zv);
         var right = 1 - cum;
-        var two = S.normSf2(Math.abs(st.z));
+        var two = S.normSf2(Math.abs(zv));
         outEl.innerHTML =
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.zCumLbl) + '</span><span class="bev-kpi-val">' + cum.toFixed(5) + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.zRightLbl) + '</span><span class="bev-kpi-val">' + right.toFixed(5) + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.zTwoLbl) + '</span><span class="bev-kpi-val">' + two.toFixed(5) + '</span></div>';
       } else if (st.tab === "t") {
+        var dfT = Math.max(1, Math.min(100000, parseInt(st.df, 10) || 1));
         var pTwo = st.tails === 2 ? st.alpha : Math.min(0.9999, st.alpha * 2);
-        var tc = S.invT(pTwo, Math.max(1, st.df));
+        var tc = S.invT(pTwo, dfT);
         outEl.innerHTML =
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (t)</span><span class="bev-kpi-val">' + tc.toFixed(4) + '</span></div>' +
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + st.df + ' / ' + st.alpha + '</span></div>';
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (t)</span><span class="bev-kpi-val">' + (isFinite(tc) ? tc.toFixed(4) : "—") + '</span></div>' +
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + dfT + ' / ' + st.alpha + '</span></div>';
       } else if (st.tab === "chi") {
-        var xc = S.invChi2(st.alpha, Math.max(1, st.df));
+        var dfC = Math.max(1, Math.min(10000, parseInt(st.df, 10) || 1));
+        var xc = S.invChi2(st.alpha, dfC);
         outEl.innerHTML =
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (χ²)</span><span class="bev-kpi-val">' + xc.toFixed(4) + '</span></div>' +
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + st.df + ' / ' + st.alpha + '</span></div>';
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (χ²)</span><span class="bev-kpi-val">' + (isFinite(xc) ? xc.toFixed(4) : "—") + '</span></div>' +
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + dfC + ' / ' + st.alpha + '</span></div>';
       } else {
-        var fc = S.invF(st.fAlpha, Math.max(1, st.df1), Math.max(1, st.df2));
+        var d1 = Math.max(1, Math.min(1000, parseInt(st.df1, 10) || 1));
+        var d2 = Math.max(1, Math.min(10000, parseInt(st.df2, 10) || 1));
+        var fc = S.invF(st.fAlpha, d1, d2);
         outEl.innerHTML =
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (F)</span><span class="bev-kpi-val">' + fc.toFixed(4) + '</span></div>' +
-          '<div class="bev-kpi"><span class="bev-kpi-lbl">df₁, df₂ / α</span><span class="bev-kpi-val">' + st.df1 + ', ' + st.df2 + ' / ' + st.fAlpha + '</span></div>';
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (F)</span><span class="bev-kpi-val">' + (isFinite(fc) ? fc.toFixed(4) : "—") + '</span></div>' +
+          '<div class="bev-kpi"><span class="bev-kpi-lbl">df₁, df₂ / α</span><span class="bev-kpi-val">' + d1 + ', ' + d2 + ' / ' + st.fAlpha + '</span></div>';
       }
     }
 
@@ -231,16 +236,16 @@
       var hlRow = -1, hlCol = -1;
       if (st.tab === "z") {
         currentTable = buildZTable();
-        var az = Math.abs(st.z);
-        if (az <= 3.49) {
-          hlRow = Math.floor(az * 10 + 1e-9);
-          hlCol = Math.round((az * 100) % 10) + 1;
+        var zR = Math.round(Math.abs(isFinite(st.z) ? st.z : 0) * 100);
+        if (zR <= 349) {
+          hlRow = Math.floor(zR / 10);
+          hlCol = (zR % 10) + 1;
         }
         headEl.innerHTML = '<h3 style="margin:0;font-size:1rem;">' + esc(T.tabs.z) + '</h3>';
       } else if (st.tab === "t") {
         currentTable = buildTTable();
         hlRow = currentTable.dfs.indexOf(st.df);
-        var a2 = st.tails === 2 ? st.alpha : st.alpha * 2;
+        var a2 = Math.round((st.tails === 2 ? st.alpha : st.alpha * 2) * 10000) / 10000;
         hlCol = currentTable.alphas.indexOf(a2) + 1;
         headEl.innerHTML = '<h3 style="margin:0;font-size:1rem;">' + esc(T.tabs.t) + '</h3>';
       } else if (st.tab === "chi") {

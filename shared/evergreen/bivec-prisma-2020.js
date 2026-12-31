@@ -305,15 +305,16 @@
     var W = isFull ? 1060 : 760;
     var H = 690;
 
-    var idTotal = st.db + st.reg;
-    var remTotal = st.dup + st.auto + st.remOther;
+    var num = function (v) { var n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; };
+    var idTotal = num(st.db) + num(st.reg);
+    var remTotal = num(st.dup) + num(st.auto) + num(st.remOther);
     var screened = Math.max(0, idTotal - remTotal);
-    var sought = Math.max(0, screened - st.exclTitle);
-    var assessed = Math.max(0, sought - st.notRet);
+    var sought = Math.max(0, screened - num(st.exclTitle));
+    var assessed = Math.max(0, sought - num(st.notRet));
     var parsedExcl = parseReasons(st.exclReasons);
 
-    var otherTotal = st.otherWeb + st.otherOrg + st.otherCit;
-    var otherAssessed = Math.max(0, otherTotal - st.otherNotRet);
+    var otherTotal = num(st.otherWeb) + num(st.otherOrg) + num(st.otherCit);
+    var otherAssessed = Math.max(0, otherTotal - num(st.otherNotRet));
     var parsedOtherExcl = parseReasons(st.otherExcl);
 
     var parts = [];

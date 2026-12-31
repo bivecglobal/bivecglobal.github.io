@@ -87,14 +87,20 @@ const EVERGREEN_PATHS = [
     const K = ctx.BivecOoxmlKit;
     assert.strictEqual(K.xmlEsc('A&B <C> "D"\x00'), "A&amp;B &lt;C&gt; &quot;D&quot;");
     const xlsx = K.buildXlsxBytes([
-      { name: "Data", rows: [["ID", "Score"], [1, 14.5], [2, 18]] },
-      { name: "Dictionary", rows: [["Var", "Label"], ["Score", "PHQ-9 & GAD-7"]] }
+      { name: "Very Long Sheet Name [1]*?/\\ ABCDEFGHIJKLMNOPQRSTUVWXYZ", rows: [["ID", "Score"], [1, 14.5], [2, 18]] },
+      { name: "Very Long Sheet Name [1]*?/\\ ABCDEFGHIJKLMNOPQRSTUVWXYZ", rows: [["Var", "Label"], ["Score", "PHQ-9 & GAD-7"]] }
     ]);
     assert(xlsx instanceof Uint8Array && xlsx.length > 500, "xlsx too small");
     assert.strictEqual(xlsx[0], 0x50);
     assert.strictEqual(xlsx[1], 0x4b);
     const xlsxTxt = Buffer.from(xlsx).toString("latin1");
     assert(xlsxTxt.includes("xl/workbook.xml") && xlsxTxt.includes("xl/worksheets/sheet1.xml") && xlsxTxt.includes("xl/worksheets/sheet2.xml"), "Missing expected xlsx entries");
+    const sNames = [...xlsxTxt.matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1]);
+    assert.strictEqual(new Set(sNames).size, 2, `Duplicate sheet name collision: ${JSON.stringify(sNames)}`);
+
+    // OWASP A03 CSV Formula Injection shield (neutralizes formulas while preserving negative numbers)
+    const csvSafe = K.toCsvString(["A", "B", "C"], [["=CMD|' /C calc'!A0", "+1+1", "-3.14"]]);
+    assert(csvSafe.includes("'=CMD") && csvSafe.includes("'+1+1") && csvSafe.includes(",-3.14"), `CSV formula shield failed: ${csvSafe}`);
 
     const tinyPng = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
     const docx = K.buildDocxBytes({

@@ -319,47 +319,60 @@
       });
 
       if (state.tab === "preview") {
-        var q = state.query.trim().toLowerCase();
-        var filtered = q ? rows.filter(function (r) {
-          for (var c = 0; c < cols.length; c++) {
-            if (String(r[cols[c]] == null ? "" : r[cols[c]]).toLowerCase().indexOf(q) !== -1) return true;
-          }
-          return false;
-        }) : rows;
-        var total = filtered.length;
-        var maxPage = Math.max(0, Math.ceil(total / state.pageSize) - 1);
-        if (state.page > maxPage) state.page = maxPage;
-        var start = state.page * state.pageSize;
-        var end = Math.min(total, start + state.pageSize);
-        var slice = filtered.slice(start, end);
+        function renderPreviewTable() {
+          var q = state.query.trim().toLowerCase();
+          var filtered = q ? rows.filter(function (r) {
+            for (var c = 0; c < cols.length; c++) {
+              if (String(r[cols[c]] == null ? "" : r[cols[c]]).toLowerCase().indexOf(q) !== -1) return true;
+            }
+            return false;
+          }) : rows;
+          var total = filtered.length;
+          var maxPage = Math.max(0, Math.ceil(total / state.pageSize) - 1);
+          if (state.page > maxPage) state.page = maxPage;
+          var start = state.page * state.pageSize;
+          var end = Math.min(total, start + state.pageSize);
+          var slice = filtered.slice(start, end);
 
-        var html =
+          var pInfo = tabBody.querySelector("#savPageInfo");
+          var pPrev = tabBody.querySelector("#savPrev");
+          var pNext = tabBody.querySelector("#savNext");
+          var tWrap = tabBody.querySelector("#savPreviewBody");
+          if (pInfo) pInfo.textContent = T.showing.replace("{a}", total ? start + 1 : 0).replace("{b}", end).replace("{n}", total);
+          if (pPrev) pPrev.disabled = state.page <= 0;
+          if (pNext) pNext.disabled = state.page >= maxPage;
+          if (tWrap) {
+            tWrap.innerHTML = '<div class="bev-tbl-scroll" tabindex="0"><table class="bev-tbl"><thead><tr>' +
+              cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join("") +
+            '</tr></thead><tbody>' +
+              slice.map(function (r) {
+                return '<tr>' + cols.map(function (c) {
+                  var v = r[c];
+                  return '<td>' + esc(v == null ? "" : v) + '</td>';
+                }).join("") + '</tr>';
+              }).join("") +
+            '</tbody></table></div>';
+          }
+        }
+
+        tabBody.innerHTML =
           '<div class="bev-row" style="justify-content:space-between;margin-bottom:0.75rem;">' +
             '<input type="search" id="savSearch" class="bev-input" style="max-width:340px;" value="' + esc(state.query) + '" placeholder="' + esc(T.searchPh) + '" aria-label="' + esc(T.searchPh) + '" />' +
             '<div class="bev-row" style="font-size:0.8125rem;color:var(--bev-muted);">' +
-              '<span>' + esc(T.showing.replace("{a}", total ? start + 1 : 0).replace("{b}", end).replace("{n}", total)) + '</span>' +
-              '<button type="button" class="bev-btn" id="savPrev"' + (state.page <= 0 ? ' disabled' : '') + '>' + esc(T.prev) + '</button>' +
-              '<button type="button" class="bev-btn" id="savNext"' + (state.page >= maxPage ? ' disabled' : '') + '>' + esc(T.next) + '</button>' +
+              '<span id="savPageInfo"></span>' +
+              '<button type="button" class="bev-btn" id="savPrev">' + esc(T.prev) + '</button>' +
+              '<button type="button" class="bev-btn" id="savNext">' + esc(T.next) + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="bev-tbl-scroll" tabindex="0"><table class="bev-tbl"><thead><tr>' +
-            cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join("") +
-          '</tr></thead><tbody>' +
-            slice.map(function (r) {
-              return '<tr>' + cols.map(function (c) {
-                var v = r[c];
-                return '<td>' + esc(v == null ? "" : v) + '</td>';
-              }).join("") + '</tr>';
-            }).join("") +
-          '</tbody></table></div>';
-        tabBody.innerHTML = html;
+          '<div id="savPreviewBody"></div>';
 
         var sIn = tabBody.querySelector("#savSearch");
-        if (sIn) sIn.addEventListener("input", function () { state.query = sIn.value; state.page = 0; renderTab(); });
+        if (sIn) sIn.addEventListener("input", function () { state.query = sIn.value; state.page = 0; renderPreviewTable(); });
         var pBtn = tabBody.querySelector("#savPrev");
-        if (pBtn) pBtn.addEventListener("click", function () { state.page = Math.max(0, state.page - 1); renderTab(); });
+        if (pBtn) pBtn.addEventListener("click", function () { state.page = Math.max(0, state.page - 1); renderPreviewTable(); });
         var nBtn = tabBody.querySelector("#savNext");
-        if (nBtn) nBtn.addEventListener("click", function () { state.page++; renderTab(); });
+        if (nBtn) nBtn.addEventListener("click", function () { state.page++; renderPreviewTable(); });
+        renderPreviewTable();
       } else if (state.tab === "dict") {
         var vLabels = (ds.meta && ds.meta.variableLabels) || {};
         var valLabels = (ds.meta && ds.meta.valueLabels) || {};

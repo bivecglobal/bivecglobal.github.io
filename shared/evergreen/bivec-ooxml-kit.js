@@ -144,10 +144,18 @@
     var wbSheets = [];
     var wbRels = [];
 
+    var usedNames = Object.create(null);
     for (var s = 0; s < sheets.length; s++) {
       var sh = sheets[s];
       var sid = s + 1;
-      var sname = safeSheetName(sh.name, "Sheet" + sid);
+      var baseName = safeSheetName(sh.name, "Sheet" + sid);
+      var sname = baseName;
+      var dupIdx = 2;
+      while (usedNames[sname.toLowerCase()]) {
+        var suf = "_" + dupIdx++;
+        sname = baseName.slice(0, 31 - suf.length) + suf;
+      }
+      usedNames[sname.toLowerCase()] = true;
       ctOverrides.push('<Override PartName="/xl/worksheets/sheet' + sid + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
       wbSheets.push('<sheet name="' + xmlEsc(sname) + '" sheetId="' + sid + '" r:id="rId' + sid + '"/>');
       wbRels.push('<Relationship Id="rId' + sid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + sid + '.xml"/>');
@@ -419,6 +427,10 @@
   function toCsvString(headers, rows) {
     function esc(v) {
       var s = String(v == null ? "" : v);
+      // OWASP CSV Formula Injection shield: neutralize formula triggers (=, +, @, tab, CR, or non-numeric -)
+      if (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-\s*\d+(?:[.,]\d+)?(?:e[+-]?\d+)?$/i.test(s.trim()))) {
+        s = "'" + s;
+      }
       if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
       return s;
     }

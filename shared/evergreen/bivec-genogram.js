@@ -302,7 +302,10 @@
               Object.keys(T.rels).map(function (k) { return '<option value="' + k + '">' + esc(T.rels[k]) + '</option>'; }).join("") +
             '</select></div>' +
             '<button type="button" class="bev-btn" id="gnAddRel" style="width:100%;">' + esc(T.addRelBtn) + '</button>' +
-            '<button type="button" class="bev-btn" id="gnReset" style="width:100%;margin-top:0.55rem;">' + esc(T.resetBtn) + '</button>' +
+            '<div class="bev-grid-2" style="margin-top:0.55rem;">' +
+              '<button type="button" class="bev-btn" id="gnReset">' + esc(T.resetBtn) + '</button>' +
+              '<button type="button" class="bev-btn" id="gnClear">' + esc(lang === "es" ? "Limpiar lienzo" : lang === "pt" ? "Limpar diagrama" : lang === "fr" ? "Tout effacer" : "Clear canvas") + '</button>' +
+            '</div>' +
           '</div>' +
           '<div>' +
             '<div class="bev-panel">' +
@@ -371,11 +374,17 @@
     root.querySelector("#gnAddRel").addEventListener("click", function () {
       var f = parseInt(selFrom.value, 10), t = parseInt(selTo.value, 10);
       if (!f || !t || f === t) return;
-      data.rels.push({ from: f, to: t, type: root.querySelector("#gnRType").value || "couple" });
+      var rtype = root.querySelector("#gnRType").value || "couple";
+      data.rels = data.rels.filter(function (r) {
+        return !((r.from === f && r.to === t) || (r.from === t && r.to === f));
+      });
+      data.rels.push({ from: f, to: t, type: rtype });
       render();
     });
 
     root.querySelector("#gnReset").addEventListener("click", function () { data = sampleData(lang); render(); });
+    var clrBtn = root.querySelector("#gnClear");
+    if (clrBtn) clrBtn.addEventListener("click", function () { data = { seq: 1, members: [], rels: [] }; render(); });
     root.querySelector("#gnDlSvg").addEventListener("click", function () {
       if (lastSvg) global.BivecOoxmlKit.triggerDownload(lastSvg.svg, "BIVEC_Genogram_" + lang + ".svg", "image/svg+xml;charset=utf-8");
     });

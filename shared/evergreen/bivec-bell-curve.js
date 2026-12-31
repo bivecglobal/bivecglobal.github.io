@@ -91,6 +91,8 @@
 
   function convertFromZ(z) {
     var S = global.BivecStatsCore;
+    z = Number(z);
+    if (!isFinite(z)) z = 0;
     z = Math.max(-3.5, Math.min(3.5, z));
     var p = S.normCdf(z) * 100;
     var t = 50 + 10 * z;
@@ -234,17 +236,19 @@
       stage.innerHTML = lastSvg.svg + '<p style="margin:0.55rem 0 0;font-size:0.8125rem;color:#475569;">' + esc(T.areaBelow.replace("{p}", v.p.toFixed(1)).replace("{q}", (100 - v.p).toFixed(1))) + '</p>';
     }
 
-    inputs.slider.addEventListener("input", function () { curZ = parseFloat(inputs.slider.value) || 0; updateAll("slider"); });
-    inputs.z.addEventListener("input", function () { curZ = parseFloat(inputs.z.value) || 0; updateAll("z"); });
-    inputs.t.addEventListener("input", function () { curZ = ((parseFloat(inputs.t.value) || 50) - 50) / 10; updateAll("t"); });
+    inputs.slider.addEventListener("input", function () { var n = parseFloat(inputs.slider.value); if (!isFinite(n)) return; curZ = n; updateAll("slider"); });
+    inputs.z.addEventListener("input", function () { var n = parseFloat(inputs.z.value); if (!isFinite(n)) return; curZ = n; updateAll("z"); });
+    inputs.t.addEventListener("input", function () { var n = parseFloat(inputs.t.value); if (!isFinite(n)) return; curZ = (n - 50) / 10; updateAll("t"); });
     inputs.p.addEventListener("input", function () {
-      var pv = Math.max(0.0005, Math.min(0.9995, (parseFloat(inputs.p.value) || 50) / 100));
+      var n = parseFloat(inputs.p.value);
+      if (!isFinite(n)) return;
+      var pv = Math.max(0.0005, Math.min(0.9995, n / 100));
       curZ = global.BivecStatsCore.invNorm(pv);
       updateAll("p");
     });
-    inputs.iq15.addEventListener("input", function () { curZ = ((parseFloat(inputs.iq15.value) || 100) - 100) / 15; updateAll("iq15"); });
-    inputs.iq16.addEventListener("input", function () { curZ = ((parseFloat(inputs.iq16.value) || 100) - 100) / 16; updateAll("iq16"); });
-    inputs.sc.addEventListener("input", function () { curZ = ((parseFloat(inputs.sc.value) || 10) - 10) / 3; updateAll("sc"); });
+    inputs.iq15.addEventListener("input", function () { var n = parseFloat(inputs.iq15.value); if (!isFinite(n)) return; curZ = (n - 100) / 15; updateAll("iq15"); });
+    inputs.iq16.addEventListener("input", function () { var n = parseFloat(inputs.iq16.value); if (!isFinite(n)) return; curZ = (n - 100) / 16; updateAll("iq16"); });
+    inputs.sc.addEventListener("input", function () { var n = parseFloat(inputs.sc.value); if (!isFinite(n)) return; curZ = (n - 10) / 3; updateAll("sc"); });
 
     root.querySelector("#bcDlSvg").addEventListener("click", function () {
       if (!lastSvg) return;
