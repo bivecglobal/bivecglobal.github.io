@@ -37,7 +37,11 @@
       docTitle: "Tabla de Estadísticos Descriptivos (APA 7)",
       docNote: "Nota. Generado localmente sin subir datos mediante BIVEC Open Lab (somosbivec.com). DE = desviación estándar.",
       noNum: "No se detectaron columnas numéricas para resumir.",
-      loadedMsg: "Archivo «{name}» cargado en memoria local ({rows} filas · {cols} variables)."
+      loadedMsg: "Archivo «{name}» cargado en memoria local ({rows} filas · {cols} variables).",
+      pasteBtn: "Pegar desde Excel / Google Sheets",
+      pastePh: "Pega aquí filas copiadas directamente desde Excel, Google Sheets o CSV (primera fila = encabezados)...",
+      pasteLoad: "Cargar tabla pegada",
+      pasteErr: "Pega al menos una fila de encabezados y una fila de datos."
     },
     en: {
       badges: ["0 bytes uploaded · 100% in browser", "Open .sav / .zsav without SPSS", "Also converts Excel / CSV → .sav"],
@@ -73,7 +77,11 @@
       docTitle: "Descriptive Statistics Table (APA 7)",
       docNote: "Note. Generated locally with zero data upload via BIVEC Open Lab (somosbivec.com). SD = standard deviation.",
       noNum: "No numeric columns detected for descriptive statistics.",
-      loadedMsg: "File \"{name}\" loaded locally ({rows} rows · {cols} variables)."
+      loadedMsg: "File \"{name}\" loaded locally ({rows} rows · {cols} variables).",
+      pasteBtn: "Paste from Excel / Google Sheets",
+      pastePh: "Paste rows copied directly from Excel, Google Sheets, or CSV (first row = headers)...",
+      pasteLoad: "Load pasted table",
+      pasteErr: "Please paste at least one header row and one data row."
     },
     pt: {
       badges: ["0 bytes enviados · 100% no navegador", "Abre .sav / .zsav sem ter SPSS", "Também converte Excel / CSV → .sav"],
@@ -109,7 +117,11 @@
       docTitle: "Tabela de Estatísticas Descritivas",
       docNote: "Nota. Gerado localmente sem envio de dados via BIVEC Open Lab (somosbivec.com). DP = desvio-padrão.",
       noNum: "Nenhuma coluna numérica detectada para resumo.",
-      loadedMsg: "Arquivo «{name}» carregado localmente ({rows} linhas · {cols} variáveis)."
+      loadedMsg: "Arquivo «{name}» carregado localmente ({rows} linhas · {cols} variáveis).",
+      pasteBtn: "Colar do Excel / Google Planilhas",
+      pastePh: "Cole aqui linhas copiadas diretamente do Excel, Google Planilhas ou CSV (primeira linha = cabeçalhos)...",
+      pasteLoad: "Carregar tabela colada",
+      pasteErr: "Cole pelo menos uma linha de cabeçalho e uma linha de dados."
     },
     fr: {
       badges: ["0 octet envoyé · 100 % dans le navigateur", "Ouvre .sav / .zsav sans SPSS", "Convertit aussi Excel / CSV → .sav"],
@@ -145,7 +157,11 @@
       docTitle: "Tableau des statistiques descriptives (APA 7)",
       docNote: "Note. Généré localement sans téléversement via BIVEC Open Lab (somosbivec.com). ÉT = écart-type.",
       noNum: "Aucune colonne numérique détectée.",
-      loadedMsg: "Fichier « {name} » chargé localement ({rows} lignes · {cols} variables)."
+      loadedMsg: "Fichier « {name} » chargé localement ({rows} lignes · {cols} variables).",
+      pasteBtn: "Coller depuis Excel / Google Sheets",
+      pastePh: "Collez ici des lignes copiées depuis Excel, Google Sheets ou CSV (1re ligne = en-têtes)...",
+      pasteLoad: "Charger le tableau collé",
+      pasteErr: "Collez au moins une ligne d'en-tête et une ligne de données."
     }
   };
 
@@ -156,6 +172,9 @@
   function numVal(v) {
     if (v === null || v === undefined || v === "") return NaN;
     if (typeof v === "number") return isFinite(v) ? v : NaN;
+    if (global.BivecOoxmlKit && global.BivecOoxmlKit.parseLocaleNumber) {
+      return global.BivecOoxmlKit.parseLocaleNumber(v);
+    }
     var s = String(v).trim().replace(",", ".");
     if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
     var n = Number(s);
@@ -196,6 +215,37 @@
     return out;
   }
 
+  function computeDictStats(ds) {
+    var cols = ds.columns || [];
+    var rows = ds.rows || [];
+    var vLabels = (ds.meta && ds.meta.variableLabels) || {};
+    var valLabels = (ds.meta && ds.meta.valueLabels) || {};
+    return cols.map(function (c, idx) {
+      var sch = (ds.schema && ds.schema[c]) || {};
+      var valid = 0;
+      var sampleVals = [];
+      for (var r = 0; r < rows.length; r++) {
+        var v = rows[r][c];
+        if (v !== null && v !== undefined && String(v).trim() !== "") {
+          valid++;
+          if (sampleVals.length < 3 && sampleVals.indexOf(String(v)) === -1) sampleVals.push(String(v));
+        }
+      }
+      var miss = rows.length - valid;
+      var vl = valLabels[c];
+      var cats = vl ? Object.keys(vl).slice(0, 4).map(function (k) { return k + "=" + vl[k]; }).join(", ") : sampleVals.join(", ");
+      return {
+        idx: idx + 1,
+        col: c,
+        label: vLabels[c] || c,
+        type: sch.type || "text",
+        valid: valid,
+        miss: miss,
+        cats: cats
+      };
+    });
+  }
+
   function makeSampleDataset(lang) {
     var groups = lang === "en" ? ["Control", "Intervention"] : lang === "pt" ? ["Controle", "Intervenção"] : lang === "fr" ? ["Témoin", "Intervention"] : ["Control", "Intervención"];
     var sexes = lang === "en" ? ["Female", "Male"] : lang === "pt" ? ["Feminino", "Masculino"] : lang === "fr" ? ["Femme", "Homme"] : ["Femenino", "Masculino"];
@@ -226,13 +276,13 @@
       rows.push(obj);
     }
     var labels = {};
-    labels[cols[0]] = "Participant ID";
+    labels[cols[0]] = lang === "es" ? "ID del participante" : lang === "pt" ? "ID do participante" : lang === "fr" ? "ID du participant" : "Participant ID";
     labels[cols[1]] = lang === "es" ? "Condición del estudio" : lang === "pt" ? "Condição do estudo" : lang === "fr" ? "Condition de l'étude" : "Study arm";
     labels[cols[3]] = lang === "es" ? "Edad (años)" : lang === "pt" ? "Idade (anos)" : lang === "fr" ? "Âge (ans)" : "Age (years)";
-    labels[cols[4]] = "PHQ-9 Baseline (0–27)";
-    labels[cols[5]] = "PHQ-9 Follow-up (0–27)";
-    labels[cols[6]] = "GAD-7 Baseline (0–21)";
-    labels[cols[7]] = "GAD-7 Follow-up (0–21)";
+    labels[cols[4]] = lang === "es" ? "PHQ-9 Basal (0–27)" : lang === "pt" ? "PHQ-9 Inicial (0–27)" : lang === "fr" ? "PHQ-9 Initial (0–27)" : "PHQ-9 Baseline (0–27)";
+    labels[cols[5]] = lang === "es" ? "PHQ-9 Seguimiento (0–27)" : lang === "pt" ? "PHQ-9 Seguimento (0–27)" : lang === "fr" ? "PHQ-9 Suivi (0–27)" : "PHQ-9 Follow-up (0–27)";
+    labels[cols[6]] = lang === "es" ? "GAD-7 Basal (0–21)" : lang === "pt" ? "GAD-7 Inicial (0–21)" : lang === "fr" ? "GAD-7 Initial (0–21)" : "GAD-7 Baseline (0–21)";
+    labels[cols[7]] = lang === "es" ? "GAD-7 Seguimiento (0–21)" : lang === "pt" ? "GAD-7 Seguimento (0–21)" : lang === "fr" ? "GAD-7 Suivi (0–21)" : "GAD-7 Follow-up (0–21)";
     return global.BivecStudioIO.buildDatasetObject(cols, rows, {
       fileName: "bivec_sample_clinical_N60.sav",
       source: "sav",
@@ -261,8 +311,15 @@
             '<div class="bev-row bev-row--stack-sm" style="justify-content:center;">' +
               '<button type="button" class="bev-btn bev-btn--primary" id="savPickBtn">' + esc(T.chooseBtn) + '</button>' +
               '<button type="button" class="bev-btn" id="savSampleBtn">' + esc(T.sampleBtn) + '</button>' +
+              '<button type="button" class="bev-btn" id="savPasteToggle" aria-expanded="false">' + esc(T.pasteBtn) + '</button>' +
             '</div>' +
             '<input type="file" id="savFileInput" accept=".sav,.zsav,.xlsx,.csv,.tsv,.txt" hidden />' +
+          '</div>' +
+          '<div id="savPasteBox" class="bev-paste-box" hidden>' +
+            '<textarea id="savPasteArea" class="bev-textarea" rows="4" placeholder="' + esc(T.pastePh) + '" aria-label="' + esc(T.pasteBtn) + '"></textarea>' +
+            '<div class="bev-row" style="margin-top:0.55rem;">' +
+              '<button type="button" class="bev-btn bev-btn--primary" id="savPasteLoad">' + esc(T.pasteLoad) + '</button>' +
+            '</div>' +
           '</div>' +
           '<div id="savStatus" aria-live="polite"></div>' +
         '</div>' +
@@ -295,6 +352,9 @@
     var wsEl = root.querySelector("#savWorkspace");
     var kpisEl = root.querySelector("#savKpis");
     var tabBody = root.querySelector("#savTabBody");
+    var pasteToggle = root.querySelector("#savPasteToggle");
+    var pasteBox = root.querySelector("#savPasteBox");
+    var pasteArea = root.querySelector("#savPasteArea");
 
     function setStatus(msg, kind) {
       if (!msg) { statusEl.innerHTML = ""; return; }
@@ -374,23 +434,9 @@
         if (nBtn) nBtn.addEventListener("click", function () { state.page++; renderPreviewTable(); });
         renderPreviewTable();
       } else if (state.tab === "dict") {
-        var vLabels = (ds.meta && ds.meta.variableLabels) || {};
-        var valLabels = (ds.meta && ds.meta.valueLabels) || {};
-        var trs = cols.map(function (c, idx) {
-          var sch = (ds.schema && ds.schema[c]) || {};
-          var valid = 0;
-          var sampleVals = [];
-          for (var r = 0; r < rows.length; r++) {
-            var v = rows[r][c];
-            if (v !== null && v !== undefined && String(v).trim() !== "") {
-              valid++;
-              if (sampleVals.length < 3 && sampleVals.indexOf(String(v)) === -1) sampleVals.push(String(v));
-            }
-          }
-          var miss = rows.length - valid;
-          var vl = valLabels[c];
-          var cats = vl ? Object.keys(vl).slice(0, 4).map(function (k) { return k + "=" + vl[k]; }).join(", ") : sampleVals.join(", ");
-          return '<tr><td>' + (idx + 1) + '</td><td><strong>' + esc(c) + '</strong></td><td>' + esc(vLabels[c] || c) + '</td><td>' + esc(sch.type || "text") + '</td><td>' + valid + '</td><td>' + miss + '</td><td>' + esc(cats) + '</td></tr>';
+        var dStats = computeDictStats(ds);
+        var trs = dStats.map(function (d) {
+          return '<tr><td>' + d.idx + '</td><td><strong>' + esc(d.col) + '</strong></td><td>' + esc(d.label) + '</td><td>' + esc(d.type) + '</td><td>' + d.valid + '</td><td>' + d.miss + '</td><td>' + esc(d.cats) + '</td></tr>';
         }).join("");
         tabBody.innerHTML = '<div class="bev-tbl-scroll" tabindex="0"><table class="bev-tbl"><thead><tr>' +
           T.dictCols.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join("") +
@@ -449,6 +495,35 @@
     root.querySelector("#savPickBtn").addEventListener("click", function () { fileInput.click(); });
     fileInput.addEventListener("change", function () { if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]); });
 
+    pasteToggle.addEventListener("click", function () {
+      var opening = pasteBox.hidden;
+      pasteBox.hidden = !opening;
+      pasteToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening && pasteArea) pasteArea.focus();
+    });
+
+    root.querySelector("#savPasteLoad").addEventListener("click", function () {
+      var raw = (pasteArea.value || "").trim();
+      if (!raw || raw.indexOf("\n") === -1) {
+        setStatus(T.pasteErr, "err");
+        return;
+      }
+      try {
+        var ds = global.BivecStudioIO.parseDelimitedText(raw);
+        if (!ds || !ds.columns || !ds.columns.length || !ds.rows || !ds.rows.length) {
+          setStatus(T.pasteErr, "err");
+          return;
+        }
+        ds.meta = ds.meta || {};
+        ds.meta.fileName = "pasted_table.tsv";
+        pasteBox.hidden = true;
+        pasteToggle.setAttribute("aria-expanded", "false");
+        loadDataset(ds);
+      } catch (err) {
+        setStatus(T.pasteErr, "err");
+      }
+    });
+
     drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("is-drag"); });
     drop.addEventListener("dragleave", function () { drop.classList.remove("is-drag"); });
     drop.addEventListener("drop", function (e) {
@@ -489,10 +564,8 @@
           return (!isNaN(n) && String(v).trim() !== "") ? n : (v == null ? "" : String(v));
         });
       }));
-      var vLabels = (state.ds.meta && state.ds.meta.variableLabels) || {};
-      var dictRows = [T.dictCols].concat(cols.map(function (c, idx) {
-        var sch = (state.ds.schema && state.ds.schema[c]) || {};
-        return [idx + 1, c, vLabels[c] || c, sch.type || "text", state.ds.rows.length, 0, ""];
+      var dictRows = [T.dictCols].concat(computeDictStats(state.ds).map(function (d) {
+        return [d.idx, d.col, d.label, d.type, d.valid, d.miss, d.cats];
       }));
       var descRows = [T.descCols].concat(state.desc.map(function (d) {
         return [d.col, d.n, Number(d.mean.toFixed(3)), Number(d.sd.toFixed(3)), Number(d.med.toFixed(3)), Number(d.min.toFixed(3)), Number(d.max.toFixed(3))];
@@ -547,6 +620,6 @@
     });
   }
 
-  global.BivecSavConverter = { mount: mount, computeDescriptives: computeDescriptives };
+  global.BivecSavConverter = { mount: mount, computeDescriptives: computeDescriptives, computeDictStats: computeDictStats };
   if (typeof module !== "undefined" && module.exports) module.exports = global.BivecSavConverter;
 })(typeof window !== "undefined" ? window : globalThis);

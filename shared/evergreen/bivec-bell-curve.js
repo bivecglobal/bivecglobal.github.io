@@ -21,7 +21,10 @@
       dlDocx: "Exportar a Word (.docx)",
       docTitle: "Equivalencia Psicométrica y Curva Normal",
       docCols: ["Escala", "Valor equivalente"],
-      docNote: "Nota. Conversión exacta bajo distribución normal estándar (BIVEC Open Lab, somosbivec.com)."
+      docNote: "Nota. Conversión exacta bajo distribución normal estándar (BIVEC Open Lab, somosbivec.com).",
+      copyBtn: "Copiar equivalencias",
+      copied: "¡Copiado!",
+      iqShort: "CI"
     },
     en: {
       badges: ["7 psychometric scales synced live", "Export 600 DPI PNG · SVG · Word (.docx)", "100% local in browser"],
@@ -41,7 +44,10 @@
       dlDocx: "Export to Word (.docx)",
       docTitle: "Psychometric Score Conversion & Normal Curve",
       docCols: ["Scale", "Equivalent score"],
-      docNote: "Note. Exact standard normal conversion generated locally with BIVEC Open Lab (somosbivec.com)."
+      docNote: "Note. Exact standard normal conversion generated locally with BIVEC Open Lab (somosbivec.com).",
+      copyBtn: "Copy equivalents",
+      copied: "Copied!",
+      iqShort: "IQ"
     },
     pt: {
       badges: ["7 escalas psicométricas sincronizadas", "Baixar PNG 600 DPI · SVG · Word (.docx)", "100% local no navegador"],
@@ -61,7 +67,10 @@
       dlDocx: "Exportar para Word (.docx)",
       docTitle: "Conversão Psicométrica e Curva Normal",
       docCols: ["Escala", "Valor equivalente"],
-      docNote: "Fonte: Conversão exata pela distribuição normal padrão via BIVEC Open Lab (somosbivec.com)."
+      docNote: "Fonte: Conversão exata pela distribuição normal padrão via BIVEC Open Lab (somosbivec.com).",
+      copyBtn: "Copiar equivalências",
+      copied: "Copiado!",
+      iqShort: "QI"
     },
     fr: {
       badges: ["7 échelles psychométriques synchronisées", "Export PNG 600 DPI · SVG · Word (.docx)", "100 % local dans le navigateur"],
@@ -81,12 +90,23 @@
       dlDocx: "Exporter en Word (.docx)",
       docTitle: "Conversion Psychométrique et Courbe Normale",
       docCols: ["Échelle", "Valeur équivalente"],
-      docNote: "Note. Conversion exacte selon la loi normale centrée réduite via BIVEC Open Lab (somosbivec.com)."
+      docNote: "Note. Conversion exacte selon la loi normale centrée réduite via BIVEC Open Lab (somosbivec.com).",
+      copyBtn: "Copier les équivalences",
+      copied: "Copié !",
+      iqShort: "QI"
     }
   };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function parseDec(v) {
+    if (global.BivecOoxmlKit && global.BivecOoxmlKit.parseLocaleNumber) {
+      return global.BivecOoxmlKit.parseLocaleNumber(v);
+    }
+    var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
+    return isFinite(n) ? n : NaN;
   }
 
   function convertFromZ(z) {
@@ -136,7 +156,7 @@
     var axes = [
       { y: baseY + 24, lbl: "Z", fn: function (tk) { return (tk > 0 ? "+" : "") + tk; } },
       { y: baseY + 48, lbl: "T", fn: function (tk) { return String(50 + 10 * tk); } },
-      { y: baseY + 72, lbl: "IQ15", fn: function (tk) { return String(100 + 15 * tk); } },
+      { y: baseY + 72, lbl: (T && T.iqShort) || "IQ", fn: function (tk) { return String(100 + 15 * tk); } },
       { y: baseY + 96, lbl: "%", fn: function (tk) { return (global.BivecStatsCore.normCdf(tk) * 100).toFixed(tk === 0 ? 0 : 1); } }
     ].map(function (ax) {
       var row = '<text x="16" y="' + ax.y + '" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">' + ax.lbl + '</text>';
@@ -164,7 +184,7 @@
           '<rect x="' + tipX.toFixed(1) + '" y="' + tipY.toFixed(1) + '" width="166" height="72" rx="8" fill="#142B47"/>' +
           '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 21).toFixed(1) + '" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">P = ' + v.p.toFixed(1) + '%</text>' +
           '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 41).toFixed(1) + '" font-family="Inter, Arial, sans-serif" font-size="12" fill="#A7F3D0">Z = ' + (v.z >= 0 ? '+' : '') + v.z.toFixed(2) + ' · T = ' + v.t.toFixed(1) + '</text>' +
-          '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 59).toFixed(1) + '" font-family="Inter, Arial, sans-serif" font-size="12" fill="#E2E8F0">IQ = ' + v.iq15.toFixed(0) + ' · St = ' + v.stanine + '</text>' +
+          '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 59).toFixed(1) + '" font-family="Inter, Arial, sans-serif" font-size="12" fill="#E2E8F0">' + ((T && T.iqShort) || "IQ") + ' = ' + v.iq15.toFixed(0) + ' · St = ' + v.stanine + '</text>' +
           axes +
         '</svg>'
     };
@@ -176,6 +196,15 @@
     var T = COPY[lang] || COPY.es;
     var curZ = 1.0;
     var lastSvg = null;
+    var presets = [
+      { lbl: "Z = −2", z: -2 },
+      { lbl: "Z = −1", z: -1 },
+      { lbl: "Z = 0 (" + T.iqShort + " 100)", z: 0 },
+      { lbl: "Z = +1 (" + T.iqShort + " 115)", z: 1 },
+      { lbl: "Z = +2 (" + T.iqShort + " 130)", z: 2 },
+      { lbl: T.iqShort + " 70", z: -2 },
+      { lbl: T.iqShort + " 85", z: -1 }
+    ];
 
     root.innerHTML =
       '<div class="bev-app">' +
@@ -187,13 +216,18 @@
             '<label for="bcSlider">' + esc(T.sliderLbl) + '</label>' +
             '<input type="range" id="bcSlider" min="-3.5" max="3.5" step="0.01" value="1.00" style="width:100%;accent-color:var(--bev-teal);" />' +
           '</div>' +
+          '<div class="bev-chips">' +
+            presets.map(function (pr) {
+              return '<button type="button" class="bev-chip" data-bc-preset="' + pr.z + '">' + esc(pr.lbl) + '</button>';
+            }).join("") +
+          '</div>' +
           '<div class="bev-grid-3">' +
-            '<div class="bev-field"><label for="bcZ">' + esc(T.zLbl) + '</label><input type="number" step="0.01" min="-3.5" max="3.5" id="bcZ" class="bev-input" /></div>' +
-            '<div class="bev-field"><label for="bcT">' + esc(T.tLbl) + '</label><input type="number" step="0.1" min="15" max="85" id="bcT" class="bev-input" /></div>' +
-            '<div class="bev-field"><label for="bcP">' + esc(T.pLbl) + '</label><input type="number" step="0.1" min="0.1" max="99.9" id="bcP" class="bev-input" /></div>' +
-            '<div class="bev-field"><label for="bcIq15">' + esc(T.iq15Lbl) + '</label><input type="number" step="1" min="48" max="152" id="bcIq15" class="bev-input" /></div>' +
-            '<div class="bev-field"><label for="bcIq16">' + esc(T.iq16Lbl) + '</label><input type="number" step="1" min="44" max="156" id="bcIq16" class="bev-input" /></div>' +
-            '<div class="bev-field"><label for="bcSc">' + esc(T.scLbl) + '</label><input type="number" step="0.5" min="1" max="19" id="bcSc" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcZ">' + esc(T.zLbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcZ" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcT">' + esc(T.tLbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcT" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcP">' + esc(T.pLbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcP" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcIq15">' + esc(T.iq15Lbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcIq15" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcIq16">' + esc(T.iq16Lbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcIq16" class="bev-input" /></div>' +
+            '<div class="bev-field"><label for="bcSc">' + esc(T.scLbl) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="bcSc" class="bev-input" /></div>' +
           '</div>' +
           '<div class="bev-kpis" id="bcKpis"></div>' +
           '<div class="bev-svg-stage" id="bcStage"></div>' +
@@ -201,6 +235,7 @@
             '<button type="button" class="bev-btn bev-btn--primary" id="bcDlPng">' + esc(T.dlPng) + '</button>' +
             '<button type="button" class="bev-btn" id="bcDlSvg">' + esc(T.dlSvg) + '</button>' +
             '<button type="button" class="bev-btn bev-btn--teal" id="bcDlDocx">' + esc(T.dlDocx) + '</button>' +
+            '<button type="button" class="bev-btn" id="bcCopyBtn">' + esc(T.copyBtn) + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -216,6 +251,7 @@
     };
     var kpis = root.querySelector("#bcKpis");
     var stage = root.querySelector("#bcStage");
+    var copyBtn = root.querySelector("#bcCopyBtn");
 
     function updateAll(source) {
       var v = convertFromZ(curZ);
@@ -236,19 +272,36 @@
       stage.innerHTML = lastSvg.svg + '<p style="margin:0.55rem 0 0;font-size:0.8125rem;color:#475569;">' + esc(T.areaBelow.replace("{p}", v.p.toFixed(1)).replace("{q}", (100 - v.p).toFixed(1))) + '</p>';
     }
 
-    inputs.slider.addEventListener("input", function () { var n = parseFloat(inputs.slider.value); if (!isFinite(n)) return; curZ = n; updateAll("slider"); });
-    inputs.z.addEventListener("input", function () { var n = parseFloat(inputs.z.value); if (!isFinite(n)) return; curZ = n; updateAll("z"); });
-    inputs.t.addEventListener("input", function () { var n = parseFloat(inputs.t.value); if (!isFinite(n)) return; curZ = (n - 50) / 10; updateAll("t"); });
+    inputs.slider.addEventListener("input", function () { var n = parseDec(inputs.slider.value); if (!isFinite(n)) return; curZ = n; updateAll("slider"); });
+    inputs.z.addEventListener("input", function () { var n = parseDec(inputs.z.value); if (!isFinite(n)) return; curZ = n; updateAll("z"); });
+    inputs.t.addEventListener("input", function () { var n = parseDec(inputs.t.value); if (!isFinite(n)) return; curZ = (n - 50) / 10; updateAll("t"); });
     inputs.p.addEventListener("input", function () {
-      var n = parseFloat(inputs.p.value);
+      var n = parseDec(inputs.p.value);
       if (!isFinite(n)) return;
       var pv = Math.max(0.0005, Math.min(0.9995, n / 100));
       curZ = global.BivecStatsCore.invNorm(pv);
       updateAll("p");
     });
-    inputs.iq15.addEventListener("input", function () { var n = parseFloat(inputs.iq15.value); if (!isFinite(n)) return; curZ = (n - 100) / 15; updateAll("iq15"); });
-    inputs.iq16.addEventListener("input", function () { var n = parseFloat(inputs.iq16.value); if (!isFinite(n)) return; curZ = (n - 100) / 16; updateAll("iq16"); });
-    inputs.sc.addEventListener("input", function () { var n = parseFloat(inputs.sc.value); if (!isFinite(n)) return; curZ = (n - 10) / 3; updateAll("sc"); });
+    inputs.iq15.addEventListener("input", function () { var n = parseDec(inputs.iq15.value); if (!isFinite(n)) return; curZ = (n - 100) / 15; updateAll("iq15"); });
+    inputs.iq16.addEventListener("input", function () { var n = parseDec(inputs.iq16.value); if (!isFinite(n)) return; curZ = (n - 100) / 16; updateAll("iq16"); });
+    inputs.sc.addEventListener("input", function () { var n = parseDec(inputs.sc.value); if (!isFinite(n)) return; curZ = (n - 10) / 3; updateAll("sc"); });
+
+    root.querySelectorAll("[data-bc-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var z = parseFloat(btn.getAttribute("data-bc-preset"));
+        if (!isFinite(z)) return;
+        curZ = z;
+        updateAll("");
+      });
+    });
+
+    copyBtn.addEventListener("click", function () {
+      var v = convertFromZ(curZ);
+      var txt = "Z = " + v.z.toFixed(2) + " | T = " + v.t.toFixed(1) + " | P = " + v.p.toFixed(1) + "% | " + T.iqShort + "(15) = " + v.iq15.toFixed(0) + " | " + T.iqShort + "(16) = " + v.iq16.toFixed(0) + " | Sc = " + v.sc.toFixed(1) + " | St = " + v.stanine + " (" + T.bands[v.bandIdx] + ")";
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.copyTextWithFeedback) {
+        global.BivecOoxmlKit.copyTextWithFeedback(copyBtn, txt, T.copied, T.copyBtn);
+      }
+    });
 
     root.querySelector("#bcDlSvg").addEventListener("click", function () {
       if (!lastSvg) return;

@@ -98,9 +98,18 @@ const EVERGREEN_PATHS = [
     const sNames = [...xlsxTxt.matchAll(/<sheet name="([^"]+)"/g)].map((m) => m[1]);
     assert.strictEqual(new Set(sNames).size, 2, `Duplicate sheet name collision: ${JSON.stringify(sNames)}`);
 
-    // OWASP A03 CSV Formula Injection shield (neutralizes formulas while preserving negative numbers)
-    const csvSafe = K.toCsvString(["A", "B", "C"], [["=CMD|' /C calc'!A0", "+1+1", "-3.14"]]);
-    assert(csvSafe.includes("'=CMD") && csvSafe.includes("'+1+1") && csvSafe.includes(",-3.14"), `CSV formula shield failed: ${csvSafe}`);
+    // OWASP A03 CSV Formula Injection shield (neutralizes direct & leading-space formulas while preserving negative numbers)
+    const csvSafe = K.toCsvString(["A", "B", "C", "D"], [["=CMD|' /C calc'!A0", " =HYPERLINK(\"x\",\"y\")", " -1+1", "-3.14"]]);
+    assert(csvSafe.includes("'=CMD") && csvSafe.includes("' =HYPERLINK") && csvSafe.includes("' -1+1") && csvSafe.includes(",-3.14"), `CSV formula shield failed: ${csvSafe}`);
+
+    // International locale number parser (ES/PT/FR commas, unicode minus, full-width IME, EU/US/FR thousands)
+    assert.strictEqual(K.parseLocaleNumber("1,96"), 1.96);
+    assert.strictEqual(K.parseLocaleNumber("\u22121,96"), -1.96);
+    assert.strictEqual(K.parseLocaleNumber("1.234,56"), 1234.56);
+    assert.strictEqual(K.parseLocaleNumber("1,234.56"), 1234.56);
+    assert.strictEqual(K.parseLocaleNumber("1\u00A0234,50"), 1234.5);
+    assert.strictEqual(K.parseLocaleNumber("－１９２．９３"), -192.93);
+    assert(Number.isNaN(K.parseLocaleNumber("-")));
 
     const tinyPng = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
     const docx = K.buildDocxBytes({
@@ -119,10 +128,10 @@ const EVERGREEN_PATHS = [
     assert.strictEqual(docx[1], 0x4b);
     const docxTxt = Buffer.from(docx).toString("latin1");
     assert(docxTxt.includes("word/document.xml") && docxTxt.includes("word/media/image1.png"), "Missing expected docx entries");
-    return `xlsx ${xlsx.length} B, docx ${docx.length} B`;
+    return `xlsx ${xlsx.length} B, docx ${docx.length} B + locale parser OK`;
   });
 
-  await check("2. Binary SPSS .sav round-trip + descriptives calculation", async () => {
+  await check("2. Binary SPSS .sav round-trip + descriptives + dictionary stats calculation", async () => {
     const IO = ctx.BivecStudioIO;
     const cols = ["id", "arm", "age", "phq9"];
     const rows = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, arm: i % 2 === 0 ? "Control" : "Interv", age: 20 + (i % 15), phq9: 4 + (i % 12) }));
@@ -134,29 +143,32 @@ const EVERGREEN_PATHS = [
     assert(parsed.columns.includes("phq9"), "Missing phq9 column after .sav round-trip");
     const desc = ctx.BivecSavConverter.computeDescriptives(parsed);
     assert(desc.length >= 3, "Expected at least 3 numeric descriptives");
+    const dStats = ctx.BivecSavConverter.computeDictStats({ columns: ["x"], rows: [{ x: "1,5" }, { x: "" }, { x: "2,5" }] });
+    assert.strictEqual(dStats[0].valid, 2);
+    assert.strictEqual(dStats[0].miss, 1);
     return `round-trip ${parsed.rows.length} rows x ${parsed.columns.length} cols`;
   });
 
-  await check("3. PRISMA 2020 SVG & exclusion reasons across 4 languages", () => {
+  await check("3. PRISMA 2020 SVG & diverse exclusion reason syntaxes across 4 languages", () => {
     const P = ctx.BivecPrisma2020;
-    const reasons = P.parseReasons("Wrong population: 14\nNo control group: 9\nAbstract only: 5");
-    assert.strictEqual(reasons.list.length, 3);
-    assert.strictEqual(reasons.total, 28);
+    const reasons = P.parseReasons("Wrong population: 14\nNo control group (n = 9)\nAbstract only (5)\nLanguage [n=3]\nDuplicate 2");
+    assert.strictEqual(reasons.list.length, 5);
+    assert.strictEqual(reasons.total, 33);
     const sample = {
       mode: "full",
       db: 840, reg: 60, dup: 210, auto: 30, remOther: 10,
-      exclScreen: 540, notRet: 12,
-      reasons: "Wrong outcome: 42\nProtocol only: 20\nNon-target design: 14",
+      exclTitle: 540, notRet: 12,
+      exclReasons: "Wrong outcome: 42\nProtocol only (n=20)\nNon-target design (14)",
       incStudies: 22, incReports: 24,
       otherWeb: 18, otherOrg: 12, otherCit: 15, otherNotRet: 5,
-      otherReasons: "Duplicate of database: 32\nOut of scope: 6"
+      otherExcl: "Duplicate of database (32)\nOut of scope: 6"
     };
     for (const l of ["es", "en", "pt", "fr"]) {
       const out = P.buildSvg(sample, l);
       assert(out.svg.startsWith("<svg") && out.svg.endsWith("</svg>"), `Invalid PRISMA SVG for ${l}`);
       assert(out.svg.includes("840") && out.svg.includes("22"), `Missing counts in PRISMA SVG for ${l}`);
     }
-    return "4 languages SVG OK";
+    return "4 languages SVG + 5 student syntaxes OK";
   });
 
   await check("4. Statistical Tables (Z, t, chi2, F) R-parity checks", () => {

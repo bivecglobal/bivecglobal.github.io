@@ -23,7 +23,10 @@
       printBtn: "Imprimir / Guardar PDF (hoja de examen)",
       xlsxBtn: "Descargar tabla en Excel (.xlsx)",
       fAlpha05: "Tabla F (α = 0.05)",
-      fAlpha01: "Tabla F (α = 0.01)"
+      fAlpha01: "Tabla F (α = 0.01)",
+      copyBtn: "Copiar valor crítico",
+      copied: "¡Copiado!",
+      tapHint: "Tip: toca cualquier celda de la tabla para seleccionarla arriba."
     },
     en: {
       badges: ["Exact R-parity math", "Z · Student's t · Chi-Square (χ²) · F", "Printable 1-page PDF + Excel"],
@@ -45,13 +48,16 @@
       printBtn: "Print / Save 1-Page Exam PDF",
       xlsxBtn: "Download table as Excel (.xlsx)",
       fAlpha05: "F Table (α = 0.05)",
-      fAlpha01: "F Table (α = 0.01)"
+      fAlpha01: "F Table (α = 0.01)",
+      copyBtn: "Copy critical value",
+      copied: "Copied!",
+      tapHint: "Tip: click any table cell to inspect its exact value above."
     },
     pt: {
       badges: ["Precisão exata verificada vs. R", "Z · t de Student · Qui-Quadrado (χ²) · F", "PDF imprimível (1 página) + Excel"],
       tabs: { z: "Tabela Z (Normal)", t: "Tabela t de Student", chi: "Tabela Qui-Quadrado (χ²)", f: "Tabela F de Snedecor" },
       calcTitle: "Buscador exato de valor crítico e p-valor",
-      zInput: "Valor Z (ex. 1.96)",
+      zInput: "Valor Z (ex. 1,96)",
       dfInput: "Graus de liberdade (gl)",
       df1Input: "gl numerador (gl₁)",
       df2Input: "gl denominador (gl₂)",
@@ -67,13 +73,16 @@
       printBtn: "Imprimir / Salvar PDF (folha de prova)",
       xlsxBtn: "Baixar tabela em Excel (.xlsx)",
       fAlpha05: "Tabela F (α = 0.05)",
-      fAlpha01: "Tabela F (α = 0.01)"
+      fAlpha01: "Tabela F (α = 0.01)",
+      copyBtn: "Copiar valor crítico",
+      copied: "Copiado!",
+      tapHint: "Dica: clique em qualquer célula da tabela para selecioná-la acima."
     },
     fr: {
       badges: ["Précision exacte vérifiée vs R", "Z · t de Student · Khi-deux (χ²) · F", "PDF imprimable (1 page) + Excel"],
       tabs: { z: "Table Z (Normale)", t: "Table t de Student", chi: "Table Khi-deux (χ²)", f: "Table F de Fisher" },
       calcTitle: "Calcul exact de valeur critique et valeur p",
-      zInput: "Score Z (ex. 1.96)",
+      zInput: "Score Z (ex. 1,96)",
       dfInput: "Degrés de liberté (ddl)",
       df1Input: "ddl numérateur (ddl₁)",
       df2Input: "ddl dénominateur (ddl₂)",
@@ -89,7 +98,10 @@
       printBtn: "Imprimer / Enregistrer en PDF (1 page)",
       xlsxBtn: "Télécharger la table en Excel (.xlsx)",
       fAlpha05: "Table F (α = 0.05)",
-      fAlpha01: "Table F (α = 0.01)"
+      fAlpha01: "Table F (α = 0.01)",
+      copyBtn: "Copier la valeur critique",
+      copied: "Copié !",
+      tapHint: "Astuce : cliquez sur une cellule du tableau pour la sélectionner ci-dessus."
     }
   };
 
@@ -99,6 +111,14 @@
 
   function stats() {
     return global.BivecStatsCore;
+  }
+
+  function parseDec(v) {
+    if (global.BivecOoxmlKit && global.BivecOoxmlKit.parseLocaleNumber) {
+      return global.BivecOoxmlKit.parseLocaleNumber(v);
+    }
+    var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
+    return isFinite(n) ? n : NaN;
   }
 
   function buildZTable() {
@@ -167,6 +187,7 @@
     var T = COPY[lang] || COPY.es;
     var st = { tab: "z", z: 1.96, df: 20, df1: 3, df2: 24, alpha: 0.05, tails: 2, fAlpha: 0.05 };
     var currentTable = null;
+    var lastCopyText = "";
 
     root.innerHTML =
       '<div class="bev-app">' +
@@ -185,18 +206,25 @@
           '<div class="bev-row bev-row--stack-sm" style="margin-top:0.75rem;">' +
             '<button type="button" class="bev-btn bev-btn--primary" id="stPrintBtn">' + esc(T.printBtn) + '</button>' +
             '<button type="button" class="bev-btn" id="stXlsxBtn">' + esc(T.xlsxBtn) + '</button>' +
+            '<button type="button" class="bev-btn" id="stCopyBtn">' + esc(T.copyBtn) + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="bev-panel">' +
-          '<div id="stTableHead" class="bev-row" style="justify-content:space-between;margin-bottom:0.65rem;"></div>' +
+          '<div id="stTableHead" class="bev-row" style="justify-content:space-between;margin-bottom:0.45rem;"></div>' +
+          '<p class="no-print" style="margin:0 0 0.65rem;font-size:0.8125rem;color:var(--bev-muted);">' + esc(T.tapHint) + '</p>' +
           '<div id="stTableWrap" class="bev-tbl-scroll" tabindex="0" role="region" aria-label="' + esc(T.tabs.z) + '"></div>' +
         '</div>' +
       '</div>';
+
+    if (global.BivecOoxmlKit && global.BivecOoxmlKit.guardWheelNumbers) {
+      global.BivecOoxmlKit.guardWheelNumbers(root);
+    }
 
     var ctrlEl = root.querySelector("#stCalcControls");
     var outEl = root.querySelector("#stCalcOut");
     var headEl = root.querySelector("#stTableHead");
     var wrapEl = root.querySelector("#stTableWrap");
+    var copyBtn = root.querySelector("#stCopyBtn");
 
     function renderCalc() {
       var S = stats();
@@ -205,6 +233,7 @@
         var cum = S.normCdf(zv);
         var right = 1 - cum;
         var two = S.normSf2(Math.abs(zv));
+        lastCopyText = "Z = " + zv.toFixed(2) + " | P(Z <= z) = " + cum.toFixed(5) + " | P(Z > z) = " + right.toFixed(5) + " | 2-tailed p = " + two.toFixed(5);
         outEl.innerHTML =
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.zCumLbl) + '</span><span class="bev-kpi-val">' + cum.toFixed(5) + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.zRightLbl) + '</span><span class="bev-kpi-val">' + right.toFixed(5) + '</span></div>' +
@@ -213,12 +242,14 @@
         var dfT = Math.max(1, Math.min(100000, parseInt(st.df, 10) || 1));
         var pTwo = st.tails === 2 ? st.alpha : Math.min(0.9999, st.alpha * 2);
         var tc = S.invT(pTwo, dfT);
+        lastCopyText = "t(df=" + dfT + ", alpha=" + st.alpha + ", " + (st.tails === 2 ? "2-tailed" : "1-tailed") + ") = " + (isFinite(tc) ? tc.toFixed(4) : "—");
         outEl.innerHTML =
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (t)</span><span class="bev-kpi-val">' + (isFinite(tc) ? tc.toFixed(4) : "—") + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + dfT + ' / ' + st.alpha + '</span></div>';
       } else if (st.tab === "chi") {
         var dfC = Math.max(1, Math.min(10000, parseInt(st.df, 10) || 1));
         var xc = S.invChi2(st.alpha, dfC);
+        lastCopyText = "chi2(df=" + dfC + ", alpha=" + st.alpha + ") = " + (isFinite(xc) ? xc.toFixed(4) : "—");
         outEl.innerHTML =
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (χ²)</span><span class="bev-kpi-val">' + (isFinite(xc) ? xc.toFixed(4) : "—") + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">df / α</span><span class="bev-kpi-val">' + dfC + ' / ' + st.alpha + '</span></div>';
@@ -226,6 +257,7 @@
         var d1 = Math.max(1, Math.min(1000, parseInt(st.df1, 10) || 1));
         var d2 = Math.max(1, Math.min(10000, parseInt(st.df2, 10) || 1));
         var fc = S.invF(st.fAlpha, d1, d2);
+        lastCopyText = "F(df1=" + d1 + ", df2=" + d2 + ", alpha=" + st.fAlpha + ") = " + (isFinite(fc) ? fc.toFixed(4) : "—");
         outEl.innerHTML =
           '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(T.critLbl) + ' (F)</span><span class="bev-kpi-val">' + (isFinite(fc) ? fc.toFixed(4) : "—") + '</span></div>' +
           '<div class="bev-kpi"><span class="bev-kpi-lbl">df₁, df₂ / α</span><span class="bev-kpi-val">' + d1 + ', ' + d2 + ' / ' + st.fAlpha + '</span></div>';
@@ -234,6 +266,7 @@
 
     function renderTable() {
       var hlRow = -1, hlCol = -1;
+      wrapEl.setAttribute("aria-label", T.tabs[st.tab] || T.tabs.z);
       if (st.tab === "z") {
         currentTable = buildZTable();
         var zR = Math.round(Math.abs(isFinite(st.z) ? st.z : 0) * 100);
@@ -277,22 +310,57 @@
         currentTable.rows.map(function (row, rIdx) {
           return '<tr>' + row.map(function (cell, cIdx) {
             var cls = (rIdx === hlRow && cIdx === hlCol) ? ' class="is-hl"' : '';
-            return cIdx === 0 ? '<th scope="row">' + esc(cell) + '</th>' : '<td' + cls + '>' + esc(cell) + '</td>';
+            return cIdx === 0 ? '<th scope="row">' + esc(cell) + '</th>' : '<td' + cls + ' data-clickable="1" data-r="' + rIdx + '" data-c="' + cIdx + '">' + esc(cell) + '</td>';
           }).join("") + '</tr>';
         }).join("") +
         '</tbody></table>';
     }
 
+    wrapEl.addEventListener("click", function (e) {
+      var td = e.target.closest && e.target.closest("td[data-clickable='1']");
+      if (!td || !currentTable) return;
+      var rIdx = parseInt(td.getAttribute("data-r"), 10);
+      var cIdx = parseInt(td.getAttribute("data-c"), 10);
+      if (st.tab === "z") {
+        st.z = Number(((rIdx / 10) + ((cIdx - 1) / 100)).toFixed(2));
+        var zIn = ctrlEl.querySelector("#stZ");
+        if (zIn) zIn.value = st.z.toFixed(2);
+      } else if (st.tab === "t") {
+        st.df = currentTable.dfs[rIdx] || st.df;
+        var aVal = currentTable.alphas[cIdx - 1];
+        if (aVal) { st.tails = 2; st.alpha = aVal; }
+        renderControls();
+      } else if (st.tab === "chi") {
+        st.df = currentTable.dfs[rIdx] || st.df;
+        var cAlpha = currentTable.alphas[cIdx - 1];
+        if (cAlpha) st.alpha = cAlpha;
+        renderControls();
+      } else {
+        st.df2 = currentTable.df2s[rIdx] || st.df2;
+        st.df1 = currentTable.df1s[cIdx - 1] || st.df1;
+        renderControls();
+      }
+      renderCalc();
+      renderTable();
+    });
+
     function renderControls() {
       if (st.tab === "z") {
         ctrlEl.innerHTML =
-          '<div class="bev-field"><label for="stZ">' + esc(T.zInput) + '</label><input type="number" step="0.01" min="-4" max="4" id="stZ" class="bev-input" value="' + st.z + '" /></div>';
-        ctrlEl.querySelector("#stZ").addEventListener("input", function (e) { st.z = parseFloat(e.target.value) || 0; renderCalc(); renderTable(); });
+          '<div class="bev-field"><label for="stZ">' + esc(T.zInput) + '</label><input type="text" inputmode="decimal" autocomplete="off" id="stZ" class="bev-input" value="' + st.z + '" /></div>';
+        ctrlEl.querySelector("#stZ").addEventListener("input", function (e) {
+          var parsed = parseDec(e.target.value);
+          if (!isFinite(parsed)) return;
+          st.z = parsed;
+          renderCalc();
+          renderTable();
+        });
       } else if (st.tab === "t") {
+        var tAlphas = [0.20, 0.10, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
         ctrlEl.innerHTML =
-          '<div class="bev-field"><label for="stDf">' + esc(T.dfInput) + '</label><input type="number" min="1" max="10000" id="stDf" class="bev-input" value="' + st.df + '" /></div>' +
+          '<div class="bev-field"><label for="stDf">' + esc(T.dfInput) + '</label><input type="number" min="1" max="100000" id="stDf" class="bev-input" value="' + st.df + '" /></div>' +
           '<div class="bev-field"><label for="stAlpha">' + esc(T.alphaInput) + '</label><select id="stAlpha" class="bev-select">' +
-            [0.10, 0.05, 0.02, 0.01, 0.005, 0.001].map(function (a) { return '<option value="' + a + '"' + (st.alpha === a ? ' selected' : '') + '>' + a + '</option>'; }).join("") +
+            tAlphas.map(function (a) { return '<option value="' + a + '"' + (st.alpha === a ? ' selected' : '') + '>' + a + '</option>'; }).join("") +
           '</select></div>' +
           '<div class="bev-field"><label for="stTails">' + esc(T.tailsInput) + '</label><select id="stTails" class="bev-select">' +
             '<option value="2"' + (st.tails === 2 ? ' selected' : '') + '>' + esc(T.twoTail) + '</option>' +
@@ -347,6 +415,11 @@
       var rows = [currentTable.headers].concat(currentTable.rows);
       var bytes = global.BivecOoxmlKit.buildXlsxBytes([{ name: st.tab.toUpperCase() + "_Table", rows: rows }]);
       global.BivecOoxmlKit.triggerDownload(bytes, "BIVEC_Table_" + st.tab.toUpperCase() + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    });
+    copyBtn.addEventListener("click", function () {
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.copyTextWithFeedback) {
+        global.BivecOoxmlKit.copyTextWithFeedback(copyBtn, lastCopyText, T.copied, T.copyBtn);
+      }
     });
 
     renderAll();

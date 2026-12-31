@@ -427,8 +427,10 @@
   function toCsvString(headers, rows) {
     function esc(v) {
       var s = String(v == null ? "" : v);
-      // OWASP CSV Formula Injection shield: neutralize formula triggers (=, +, @, tab, CR, or non-numeric -)
-      if (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-\s*\d+(?:[.,]\d+)?(?:e[+-]?\d+)?$/i.test(s.trim()))) {
+      var trimmed = s.replace(/^[\s\u00A0]+/, "");
+      // OWASP A03 CSV Formula Injection shield: neutralize direct or leading-space formula triggers while preserving pure negative numbers
+      var isPureNegNum = /^-\s*\d+(?:[.,]\d+)?(?:e[+-]?\d+)?$/i.test(trimmed);
+      if (/^[=+@\t\r]/.test(s) || /^[=+@]/.test(trimmed) || (/^-/.test(trimmed) && !isPureNegNum)) {
         s = "'" + s;
       }
       if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
@@ -439,6 +441,121 @@
     return "\uFEFF" + out.join("\r\n");
   }
 
+  // International decimal parser: handles ES/PT/FR comma decimals, unicode minus (−), full-width IME digits, and EU/US/FR thousands separators
+  function parseLocaleNumber(val) {
+    if (typeof val === "number") return isFinite(val) ? val : NaN;
+    if (val === null || val === undefined) return NaN;
+    var s = String(val);
+    // Normalize full-width digits & symbols (IME) + unicode minus / en-dash / em-dash
+    s = s.replace(/[\uFF10-\uFF19]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    })
+    .replace(/\uFF0E/g, ".")
+    .replace(/\uFF0C/g, ",")
+    .replace(/\uFF0B/g, "+")
+    .replace(/[\uFF0D\u2212\u2013\u2014]/g, "-")
+    .replace(/[\u00A0\u202F]/g, " ")
+    .trim();
+    if (!s) return NaN;
+    // Strip French/SI grouping spaces strictly between digits (e.g. "1 234,56" -> "1234,56")
+    s = s.replace(/(?<=\d) +(?=\d)/g, "");
+    // Guard fallback for engines without lookbehind (just in case)
+    while (/\d +\d/.test(s)) s = s.replace(/(\d) +(\d)/g, "$1$2");
+
+    var hasDot = s.indexOf(".") !== -1;
+    var hasComma = s.indexOf(",") !== -1;
+    if (hasDot && hasComma) {
+      // Whichever appears last is the decimal separator (1.234,56 vs 1,234.56)
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else {
+        s = s.replace(/,/g, "");
+      }
+    } else if (hasComma) {
+      var commas = s.match(/,/g);
+      if (commas && commas.length > 1) {
+        s = s.replace(/,/g, "");
+      } else {
+        s = s.replace(",", ".");
+      }
+    } else if (hasDot) {
+      var dots = s.match(/\./g);
+      if (dots && dots.length > 1) {
+        s = s.replace(/\./g, "");
+      }
+    }
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  // Prevent accidental mouse-wheel mutation of focused <input type="number"> while scrolling pages
+  function guardWheelNumbers(rootEl) {
+    if (!rootEl || rootEl.__bvcWheelGuarded) return;
+    rootEl.__bvcWheelGuarded = true;
+    rootEl.addEventListener("wheel", function () {
+      var ae = typeof document !== "undefined" ? document.activeElement : null;
+      if (ae && ae.tagName === "INPUT" && ae.type === "number" && rootEl.contains(ae)) {
+        ae.blur();
+      }
+    }, { passive: true });
+  }
+
+  // Reliable 1-click clipboard copy with fallback and live button feedback
+  function copyTextWithFeedback(btn, text, copiedLabel, origLabel) {
+    function flash() {
+      if (!btn) return;
+      var restore = origLabel || btn.getAttribute("data-orig-lbl") || btn.textContent;
+      if (!btn.getAttribute("data-orig-lbl")) btn.setAttribute("data-orig-lbl", restore);
+      btn.textContent = copiedLabel || "Copied!";
+      clearTimeout(btn.__bvcCopyTimer);
+      btn.__bvcCopyTimer = setTimeout(function () {
+        btn.textContent = btn.getAttribute("data-orig-lbl") || restore;
+      }, 1700);
+    }
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(function () {
+        fallbackCopy(text);
+        flash();
+      });
+    } else {
+      fallbackCopy(text);
+      flash();
+    }
+    function fallbackCopy(t) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = t;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+  }
+
+  // Strictly ephemeral tab-only draft memory (sessionStorage, 0-PII, cleared on Reset/Clear)
+  function saveDraft(key, data) {
+    try {
+      if (typeof sessionStorage !== "undefined") sessionStorage.setItem("bivec:ev:" + key, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function loadDraft(key) {
+    try {
+      if (typeof sessionStorage === "undefined") return null;
+      var raw = sessionStorage.getItem("bivec:ev:" + key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function clearDraft(key) {
+    try {
+      if (typeof sessionStorage !== "undefined") sessionStorage.removeItem("bivec:ev:" + key);
+    } catch (e) {}
+  }
+
   global.BivecOoxmlKit = {
     xmlEsc: xmlEsc,
     buildZip: buildZip,
@@ -446,7 +563,13 @@
     buildDocxBytes: buildDocxBytes,
     triggerDownload: triggerDownload,
     svgToPng: svgToPng,
-    toCsvString: toCsvString
+    toCsvString: toCsvString,
+    parseLocaleNumber: parseLocaleNumber,
+    guardWheelNumbers: guardWheelNumbers,
+    copyTextWithFeedback: copyTextWithFeedback,
+    saveDraft: saveDraft,
+    loadDraft: loadDraft,
+    clearDraft: clearDraft
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = global.BivecOoxmlKit;

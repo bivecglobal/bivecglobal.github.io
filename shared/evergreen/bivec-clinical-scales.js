@@ -26,7 +26,13 @@
       pclBorderline: "Zona limítrofe (31–32). Conviene valoración clínica para confirmar o descartar sintomatología postraumática.",
       pclBelow: "Por debajo del punto de corte provisional de TEPT (< 31). Si existen síntomas molestos, consulta con un profesional.",
       yes: "Sí",
-      no: "No"
+      no: "No",
+      docCols: ["Escala / Subescala", "Puntaje", "Nivel / Estado"],
+      pclPosShort: "Tamizaje positivo",
+      pclBelowShort: "Bajo punto de corte",
+      pclGe2Lbl: "Ítems ≥2: ",
+      copySummary: "Copiar resumen clínico",
+      copied: "¡Copiado!"
     },
     en: {
       badges: ["Public Domain · Free clinical use", "100% private in browser (0-PII)", "Instant score + PDF / Word"],
@@ -49,7 +55,13 @@
       pclBorderline: "Borderline range (31–32). Clinical evaluation is advised to confirm whether symptom criteria are met.",
       pclBelow: "Below provisional PTSD screening cut-off (< 31). Discuss any distressing symptoms with a qualified clinician.",
       yes: "Yes",
-      no: "No"
+      no: "No",
+      docCols: ["Scale / Subscale", "Score", "Level / Status"],
+      pclPosShort: "Positive screen",
+      pclBelowShort: "Below cut-off",
+      pclGe2Lbl: "Items ≥2: ",
+      copySummary: "Copy clinical summary",
+      copied: "Copied!"
     },
     pt: {
       badges: ["Domínio público · Uso clínico livre", "100% privado no navegador (0 PII)", "Resultado imediato + PDF / Word"],
@@ -72,7 +84,13 @@
       pclBorderline: "Faixa limítrofe (31–32). Recomenda-se avaliação clínica especializada.",
       pclBelow: "Abaixo do ponto de corte provisório para TEPT (< 31). Converse com um profissional se houver sofrimento.",
       yes: "Sim",
-      no: "Não"
+      no: "Não",
+      docCols: ["Escala / Subescala", "Escore", "Nível / Situação"],
+      pclPosShort: "Rastreio positivo",
+      pclBelowShort: "Abaixo do corte",
+      pclGe2Lbl: "Itens ≥2: ",
+      copySummary: "Copiar resumo clínico",
+      copied: "Copiado!"
     },
     fr: {
       badges: ["Domaine public · Usage clinique libre", "100 % privé dans le navigateur (0 PII)", "Score immédiat + PDF / Word"],
@@ -96,7 +114,13 @@
       pclBorderline: "Zone limite (31–32). Une évaluation clinique est recommandée.",
       pclBelow: "Sous le seuil provisoire de TSPT (< 31). Parlez-en à un professionnel si des symptômes persistent.",
       yes: "Oui",
-      no: "Non"
+      no: "Non",
+      docCols: ["Échelle / Sous-échelle", "Score", "Niveau / Statut"],
+      pclPosShort: "Dépistage positif",
+      pclBelowShort: "Sous le seuil",
+      pclGe2Lbl: "Items ≥2 : ",
+      copySummary: "Copier le résumé clinique",
+      copied: "Copié !"
     }
   };
 
@@ -466,7 +490,15 @@
     var S = SCALES[scaleId];
     var items = S.items[lang] || S.items.es;
     var opts = scaleId === "gds15" ? [T.no, T.yes] : (S.opts[lang] || S.opts.es);
+    var draftKey = "scale:" + scaleId + ":" + lang;
     var answers = new Array(items.length).fill(null);
+    var saved = global.BivecOoxmlKit && global.BivecOoxmlKit.loadDraft ? global.BivecOoxmlKit.loadDraft(draftKey) : null;
+    if (Array.isArray(saved) && saved.length === items.length) {
+      for (var si = 0; si < items.length; si++) {
+        var sv = saved[si];
+        if (typeof sv === "number" && sv >= 0 && sv < opts.length) answers[si] = sv;
+      }
+    }
 
     root.innerHTML =
       '<div class="bev-app">' +
@@ -474,17 +506,19 @@
           T.badges.map(function (b, i) { return '<span class="bev-badge' + (i === 0 ? ' bev-badge--ok' : '') + '">' + esc(b) + '</span>'; }).join("") +
         '</div>' +
         '<div class="bev-panel no-print">' +
-          '<div class="bev-row" style="justify-content:space-between;margin-bottom:0.6rem;">' +
+          '<div class="bev-row" style="justify-content:space-between;margin-bottom:0.5rem;">' +
             '<p style="margin:0;font-weight:600;">' + esc(S.prompt[lang] || S.prompt.es) + '</p>' +
             '<span id="csProg" class="bev-badge">' + esc(T.progress.replace("{a}", 0).replace("{n}", items.length)) + '</span>' +
           '</div>' +
+          '<div class="bev-prog-bar" aria-hidden="true"><div class="bev-prog-fill" id="csProgFill"></div></div>' +
           '<div class="bev-q-list" id="csList">' +
             items.map(function (txt, idx) {
               return '<div class="bev-q-card" data-qi="' + idx + '">' +
                 '<p class="bev-q-txt">' + (idx + 1) + '. ' + esc(txt) + '</p>' +
                 '<div class="bev-q-opts" role="group" aria-label="Item ' + (idx + 1) + '">' +
                   opts.map(function (ol, val) {
-                    return '<button type="button" class="bev-opt-btn" data-q="' + idx + '" data-v="' + val + '" aria-pressed="false">' + esc(ol) + '</button>';
+                    var on = answers[idx] === val;
+                    return '<button type="button" class="bev-opt-btn" data-q="' + idx + '" data-v="' + val + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ol) + '</button>';
                   }).join("") +
                 '</div>' +
               '</div>';
@@ -500,13 +534,19 @@
       '</div>';
 
     var progEl = root.querySelector("#csProg");
+    var progFill = root.querySelector("#csProgFill");
     var errEl = root.querySelector("#csErr");
     var resEl = root.querySelector("#csResult");
 
-    function updateProg() {
+    function updateProg(persist) {
       var done = answers.filter(function (v) { return v !== null; }).length;
       progEl.textContent = T.progress.replace("{a}", done).replace("{n}", items.length);
+      if (progFill) progFill.style.width = Math.round((done / Math.max(1, items.length)) * 100) + "%";
+      if (persist && global.BivecOoxmlKit && global.BivecOoxmlKit.saveDraft) {
+        global.BivecOoxmlKit.saveDraft(draftKey, answers);
+      }
     }
+    updateProg(false);
 
     root.querySelector("#csList").addEventListener("click", function (e) {
       var btn = e.target.closest && e.target.closest(".bev-opt-btn");
@@ -519,7 +559,7 @@
       card.querySelectorAll(".bev-opt-btn").forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
-      updateProg();
+      updateProg(true);
     });
 
     function crisisHtml() {
@@ -578,11 +618,11 @@
         var cl = S.clusterLabels[lang] || S.clusterLabels.es;
         var msg = p.positive ? T.pclPositive : p.borderline ? T.pclBorderline : T.pclBelow;
         var kind = p.positive ? "err" : p.borderline ? "warn" : "ok";
-        docRows.push(["PCL-5 Total", p.total + " / 80", p.positive ? "Positive screen" : "Below cut-off"]);
-        docRows.push([cl[0], p.B.sum + " / 20", "≥2 items: " + p.B.ge2]);
-        docRows.push([cl[1], p.C.sum + " / 8", "≥2 items: " + p.C.ge2]);
-        docRows.push([cl[2], p.D.sum + " / 28", "≥2 items: " + p.D.ge2]);
-        docRows.push([cl[3], p.E.sum + " / 24", "≥2 items: " + p.E.ge2]);
+        docRows.push(["PCL-5 Total", p.total + " / 80", p.positive ? T.pclPosShort : T.pclBelowShort]);
+        docRows.push([cl[0], p.B.sum + " / 20", T.pclGe2Lbl + p.B.ge2]);
+        docRows.push([cl[1], p.C.sum + " / 8", T.pclGe2Lbl + p.C.ge2]);
+        docRows.push([cl[2], p.D.sum + " / 28", T.pclGe2Lbl + p.D.ge2]);
+        docRows.push([cl[3], p.E.sum + " / 24", T.pclGe2Lbl + p.E.ge2]);
         bodyHtml =
           '<div class="bev-kpis">' +
             '<div class="bev-kpi"><span class="bev-kpi-lbl">PCL-5 Total (0–80)</span><span class="bev-kpi-val">' + p.total + ' / 80</span></div>' +
@@ -606,6 +646,7 @@
       }
 
       var scaleLabel = scaleId === "dass21" ? "DASS-21" : scaleId === "pcl5" ? "PCL-5" : "GDS-15";
+      var summaryText = scaleLabel + " — BIVEC Open Lab\n" + docRows.map(function (rw) { return rw.join(": "); }).join("\n") + "\n" + T.disclaimer;
       resEl.hidden = false;
       resEl.innerHTML =
         '<div class="bev-panel">' +
@@ -616,15 +657,22 @@
           '<div class="bev-row bev-row--stack-sm no-print">' +
             '<button type="button" class="bev-btn bev-btn--primary" id="csPrintBtn">' + esc(T.printBtn) + '</button>' +
             '<button type="button" class="bev-btn" id="csDocxBtn">' + esc(T.docxBtn) + '</button>' +
+            '<button type="button" class="bev-btn" id="csCopyBtn">' + esc(T.copySummary) + '</button>' +
           '</div>' +
         '</div>';
 
       resEl.querySelector("#csPrintBtn").addEventListener("click", function () { window.print(); });
+      var copyBtn = resEl.querySelector("#csCopyBtn");
+      copyBtn.addEventListener("click", function () {
+        if (global.BivecOoxmlKit && global.BivecOoxmlKit.copyTextWithFeedback) {
+          global.BivecOoxmlKit.copyTextWithFeedback(copyBtn, summaryText, T.copied, T.copySummary);
+        }
+      });
       resEl.querySelector("#csDocxBtn").addEventListener("click", function () {
         var bytes = global.BivecOoxmlKit.buildDocxBytes({
           blocks: [
             { type: "title", text: scaleLabel + " — BIVEC Open Lab" },
-            { type: "table", headers: ["Scale / Subscale", "Score", "Level / Status"], rows: docRows },
+            { type: "table", headers: T.docCols, rows: docRows },
             { type: "note", text: T.disclaimer + " (somosbivec.com)" }
           ]
         });
@@ -635,12 +683,13 @@
 
     root.querySelector("#csResetBtn").addEventListener("click", function () {
       answers = new Array(items.length).fill(null);
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.clearDraft) global.BivecOoxmlKit.clearDraft(draftKey);
       root.querySelectorAll(".bev-opt-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       root.querySelectorAll(".bev-q-card").forEach(function (c) { c.classList.remove("is-missing"); });
       errEl.innerHTML = "";
       resEl.hidden = true;
       resEl.innerHTML = "";
-      updateProg();
+      updateProg(false);
     });
   }
 

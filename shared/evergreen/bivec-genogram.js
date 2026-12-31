@@ -157,13 +157,16 @@
 
   function buildSvg(data, T) {
     if (typeof T === "string" || !T) T = COPY[T] || COPY.es;
-    var W = 820, H = 510;
-    var rowY = [90, 220, 355, 455];
     var byGen = [[], [], [], []];
     data.members.forEach(function (m) {
       var g = Math.max(0, Math.min(3, m.gen));
       byGen[g].push(m);
     });
+    var maxInGen = Math.max(1, byGen[0].length, byGen[1].length, byGen[2].length, byGen[3].length);
+    // Dynamic SVG width prevents horizontal label collisions even with 8-16 members in a single generation
+    var W = Math.max(820, maxInGen * 124 + 140);
+    var H = 524;
+    var rowY = [90, 220, 355, 455];
     var pos = {};
     for (var g = 0; g < 4; g++) {
       var arr = byGen[g];
@@ -248,15 +251,23 @@
         parts.push('<line x1="' + (p.x + 16) + '" y1="' + (p.y - 16) + '" x2="' + (p.x - 16) + '" y2="' + (p.y + 16) + '" stroke="#334155" stroke-width="2"/>');
       }
       if (m.age) {
-        parts.push('<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">' + esc(m.age) + '</text>');
+        parts.push('<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">' + esc(m.age) + '</text>');
       }
-      parts.push('<text x="' + p.x + '" y="' + (p.y + r + 18) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">' + esc(m.name) + '</text>');
+      parts.push('<text x="' + p.x + '" y="' + (p.y + r + 18) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">' + esc(m.name) + '</text>');
       if (m.note) {
-        parts.push('<text x="' + p.x + '" y="' + (p.y + r + 33) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#0F766E">' + esc(m.note) + '</text>');
+        parts.push('<text x="' + p.x + '" y="' + (p.y + r + 33) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#0F766E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">' + esc(m.note) + '</text>');
       }
     });
 
-    parts.push('<text x="' + (W / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#64748B">' + esc(T.legend) + '</text>');
+    // Two-line legend so long French/Spanish/Portuguese legend text never touches canvas edges
+    var legParts = String(T.legend || "").split(" · ");
+    var half = Math.ceil(legParts.length / 2);
+    var leg1 = legParts.slice(0, half).join(" · ");
+    var leg2 = legParts.slice(half).join(" · ");
+    parts.push('<text x="' + (W / 2) + '" y="' + (H - 26) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#64748B">' + esc(leg1) + '</text>');
+    if (leg2) {
+      parts.push('<text x="' + (W / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" fill="#64748B">' + esc(leg2) + '</text>');
+    }
     parts.push('</svg>');
     return { svg: parts.join(""), width: W, height: H };
   }
@@ -265,7 +276,14 @@
     var root = document.getElementById(rootId);
     if (!root) return;
     var T = COPY[lang] || COPY.es;
+    var draftKey = "genogram:" + lang;
+    var relsHeading = lang === "es" ? "Vínculos actuales" : lang === "pt" ? "Vínculos atuais" : lang === "fr" ? "Liens actuels" : "Current relationships";
+    var clearLbl = lang === "es" ? "Limpiar lienzo" : lang === "pt" ? "Limpar diagrama" : lang === "fr" ? "Tout effacer" : "Clear canvas";
     var data = sampleData(lang);
+    var saved = global.BivecOoxmlKit && global.BivecOoxmlKit.loadDraft ? global.BivecOoxmlKit.loadDraft(draftKey) : null;
+    if (saved && Array.isArray(saved.members) && Array.isArray(saved.rels)) {
+      data = saved;
+    }
     var lastSvg = null;
 
     root.innerHTML =
@@ -304,7 +322,7 @@
             '<button type="button" class="bev-btn" id="gnAddRel" style="width:100%;">' + esc(T.addRelBtn) + '</button>' +
             '<div class="bev-grid-2" style="margin-top:0.55rem;">' +
               '<button type="button" class="bev-btn" id="gnReset">' + esc(T.resetBtn) + '</button>' +
-              '<button type="button" class="bev-btn" id="gnClear">' + esc(lang === "es" ? "Limpiar lienzo" : lang === "pt" ? "Limpar diagrama" : lang === "fr" ? "Tout effacer" : "Clear canvas") + '</button>' +
+              '<button type="button" class="bev-btn" id="gnClear">' + esc(clearLbl) + '</button>' +
             '</div>' +
           '</div>' +
           '<div>' +
@@ -319,6 +337,8 @@
             '<div class="bev-panel">' +
               '<h3 style="margin:0 0 0.65rem;font-size:0.95rem;">' + esc(T.membersTitle) + '</h3>' +
               '<div id="gnList" class="bev-row" style="gap:0.45rem;"></div>' +
+              '<h3 style="margin:1rem 0 0.6rem;font-size:0.95rem;">' + esc(relsHeading) + '</h3>' +
+              '<div id="gnRelList" class="bev-row" style="gap:0.45rem;"></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -326,19 +346,38 @@
 
     var stage = root.querySelector("#gnStage");
     var listEl = root.querySelector("#gnList");
+    var relListEl = root.querySelector("#gnRelList");
     var selFrom = root.querySelector("#gnFrom");
     var selTo = root.querySelector("#gnTo");
 
-    function render() {
+    function render(persist) {
+      if (persist && global.BivecOoxmlKit && global.BivecOoxmlKit.saveDraft) {
+        global.BivecOoxmlKit.saveDraft(draftKey, data);
+      }
       lastSvg = buildSvg(data, T);
       stage.innerHTML = lastSvg.svg;
+      var prevF = selFrom.value, prevT = selTo.value;
       var opts = data.members.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + ' (G' + (m.gen + 1) + ')</option>'; }).join("");
       selFrom.innerHTML = opts;
       selTo.innerHTML = opts;
-      if (data.members.length > 1) selTo.value = String(data.members[1].id);
+      var idSet = {};
+      var nameById = {};
+      data.members.forEach(function (m) { idSet[String(m.id)] = true; nameById[m.id] = m.name; });
+      if (idSet[prevF]) selFrom.value = prevF;
+      if (idSet[prevT]) selTo.value = prevT;
+      else if (data.members.length > 1) selTo.value = String(data.members[1].id);
+
       listEl.innerHTML = data.members.map(function (m) {
-        return '<span class="bev-badge">' + esc(m.name) + (m.age ? ' (' + esc(m.age) + ')' : '') +
-          ' <button type="button" data-del="' + m.id + '" aria-label="' + esc(T.delBtn + ' ' + m.name) + '" style="border:none;background:transparent;color:inherit;cursor:pointer;font-weight:800;padding:0 0.25rem;">×</button></span>';
+        return '<span class="bev-badge bev-badge--pill">' + esc(m.name) + (m.age ? ' (' + esc(m.age) + ')' : '') +
+          '<button type="button" class="bev-badge-del" data-del="' + m.id + '" aria-label="' + esc(T.delBtn + ' ' + m.name) + '">×</button></span>';
+      }).join("");
+
+      relListEl.innerHTML = data.rels.map(function (r, idx) {
+        var aName = nameById[r.from] || ("#" + r.from);
+        var bName = nameById[r.to] || ("#" + r.to);
+        var rLbl = (T.rels[r.type] || r.type).split("(")[0].trim();
+        return '<span class="bev-badge bev-badge--pill">' + esc(aName + " — " + bName + " · " + rLbl) +
+          '<button type="button" class="bev-badge-del" data-del-rel="' + idx + '" aria-label="' + esc(T.delBtn + ' ' + aName + ' ' + bName) + '">×</button></span>';
       }).join("");
     }
 
@@ -348,10 +387,20 @@
       var id = parseInt(b.getAttribute("data-del"), 10);
       data.members = data.members.filter(function (m) { return m.id !== id; });
       data.rels = data.rels.filter(function (r) { return r.from !== id && r.to !== id; });
-      render();
+      render(true);
     });
 
-    root.querySelector("#gnAddBtn").addEventListener("click", function () {
+    relListEl.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-del-rel]");
+      if (!b) return;
+      var idx = parseInt(b.getAttribute("data-del-rel"), 10);
+      if (idx >= 0 && idx < data.rels.length) {
+        data.rels.splice(idx, 1);
+        render(true);
+      }
+    });
+
+    function addMember() {
       var name = (root.querySelector("#gnName").value || "").trim() || ("M" + data.seq);
       data.members.push({
         id: data.seq++,
@@ -368,7 +417,20 @@
       root.querySelector("#gnNote").value = "";
       root.querySelector("#gnIdx").checked = false;
       root.querySelector("#gnDec").checked = false;
-      render();
+      render(true);
+    }
+
+    root.querySelector("#gnAddBtn").addEventListener("click", addMember);
+    ["#gnName", "#gnAge", "#gnNote"].forEach(function (sel) {
+      var inp = root.querySelector(sel);
+      if (inp) {
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            addMember();
+          }
+        });
+      }
     });
 
     root.querySelector("#gnAddRel").addEventListener("click", function () {
@@ -379,12 +441,16 @@
         return !((r.from === f && r.to === t) || (r.from === t && r.to === f));
       });
       data.rels.push({ from: f, to: t, type: rtype });
-      render();
+      render(true);
     });
 
-    root.querySelector("#gnReset").addEventListener("click", function () { data = sampleData(lang); render(); });
+    root.querySelector("#gnReset").addEventListener("click", function () {
+      data = sampleData(lang);
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.clearDraft) global.BivecOoxmlKit.clearDraft(draftKey);
+      render(false);
+    });
     var clrBtn = root.querySelector("#gnClear");
-    if (clrBtn) clrBtn.addEventListener("click", function () { data = { seq: 1, members: [], rels: [] }; render(); });
+    if (clrBtn) clrBtn.addEventListener("click", function () { data = { seq: 1, members: [], rels: [] }; render(true); });
     root.querySelector("#gnDlSvg").addEventListener("click", function () {
       if (lastSvg) global.BivecOoxmlKit.triggerDownload(lastSvg.svg, "BIVEC_Genogram_" + lang + ".svg", "image/svg+xml;charset=utf-8");
     });
@@ -408,7 +474,7 @@
       });
     });
 
-    render();
+    render(false);
   }
 
   global.BivecGenogram = { mount: mount, buildSvg: buildSvg };

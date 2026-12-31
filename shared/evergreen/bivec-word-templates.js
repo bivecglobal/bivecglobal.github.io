@@ -130,10 +130,12 @@
         pt: [["S — Subjetivo", "Relato do paciente, sintomas percebidos, acontecimentos da semana, tarefas combinadas:"], ["O — Objetivo", "Observação clínica, afeto, escores de escalas aplicadas (ex.: PHQ-9 / GAD-7 / DASS-21):"], ["A — Avaliação", "Síntese clínica, evolução desde a última sessão, avaliação de risco:"], ["P — Plano", "Intervenções realizadas, encaminhamentos, combinação para a próxima sessão:"]],
         fr: [["S — Subjectif", "Propos du patient, symptômes rapportés, événements de la semaine, retour sur les exercices :"], ["O — Objectif", "Observations cliniques, affects, scores d'échelles (ex. PHQ-9 / GAD-7 / DASS-21) :"], ["A — Analyse", "Hypothèses cliniques, évolution depuis la dernière séance, évaluation du risque :"], ["P — Plan", "Interventions menées, objectifs inter-séances, date du prochain rendez-vous :"]]
       }[lang];
+      var soapH = { es: ["SOAP", "Registro clínico"], en: ["SOAP", "Clinical notes"], pt: ["SOAP", "Registro clínico"], fr: ["SOAP", "Notes cliniques"] }[lang] || ["SOAP", "Clinical notes"];
+      var soapNote = { es: "BIVEC Open Lab · Plantilla editable 0-PII (somosbivec.com)", en: "BIVEC Open Lab · 0-PII Editable Template (somosbivec.com)", pt: "BIVEC Open Lab · Modelo editável 0-PII (somosbivec.com)", fr: "BIVEC Open Lab · Modèle éditable 0-PII (somosbivec.com)" }[lang] || "BIVEC Open Lab (somosbivec.com)";
       return Object.assign({}, margins, {
         blocks: headerBlock.concat([
-          { type: "table", headers: ["SOAP", "Notes / Registro"], rows: S },
-          { type: "note", text: "BIVEC Open Lab · 0-PII Editable Template (somosbivec.com)" }
+          { type: "table", headers: soapH, rows: S },
+          { type: "note", text: soapNote }
         ])
       });
     }
@@ -145,11 +147,12 @@
         pt: ["1. Situação", "2. Emoção (0–100%)", "3. Pensamento automático", "4. Evidências a favor", "5. Evidências contra", "6. Pensamento alternativo", "7. Emoção final (%)"],
         fr: ["1. Situation", "2. Émotion (0–100%)", "3. Pensée automatique", "4. Arguments pour", "5. Arguments contre", "6. Pensée alternative", "7. Émotion finale (%)"]
       }[lang];
+      var cbtNote = { es: "BIVEC Open Lab · Registro de Pensamientos TCC · CC BY 4.0 (somosbivec.com)", en: "BIVEC Open Lab · CBT Worksheet · CC BY 4.0 (somosbivec.com)", pt: "BIVEC Open Lab · Registro de Pensamentos RPD · CC BY 4.0 (somosbivec.com)", fr: "BIVEC Open Lab · Fiche TCC · CC BY 4.0 (somosbivec.com)" }[lang] || "BIVEC Open Lab · CC BY 4.0 (somosbivec.com)";
       var blankRows = [1, 2, 3, 4].map(function () { return ["", "", "", "", "", "", ""]; });
       return Object.assign({}, margins, {
         blocks: headerBlock.concat([
           { type: "table", headers: cols, rows: blankRows },
-          { type: "note", text: "BIVEC Open Lab · CBT Worksheet · CC BY 4.0 (somosbivec.com)" }
+          { type: "note", text: cbtNote }
         ])
       });
     }
@@ -178,12 +181,27 @@
       pt: [["1. Meus sinais precoces de alerta", "Pensamentos, sensações físicas ou comportamentos de aviso:"], ["2. Estratégias internas (sozinho/a)", "Respiração, caminhada, música, água fria, anotação:"], ["3. Pessoas ou lugares seguros", "Nome e telefone de 2 contatos de confiança:"], ["4. Profissionais e apoio gratuito 24h", "Psicólogo(a) / Brasil CVV 188 · SAMU 192 · Portugal 213 544 545"], ["5. Tornar meu ambiente mais seguro agora", "Passos concretos para afastar meios de risco:"]],
       fr: [["1. Mes signes d'alerte précoces", "Pensées, sensations physiques ou comportements d'alerte :"], ["2. Stratégies d'apaisement en autonomie", "Respiration, marche, musique, eau fraîche, écriture :"], ["3. Proches ou lieux ressources", "Nom et téléphone de 2 personnes de confiance :"], ["4. Professionnels et lignes gratuites 24h/24", "Praticien / France 3114 · Belgique 0800 32 123 · Suisse 143 · Québec 988"], ["5. Sécuriser mon environnement immédiat", "Étapes concrètes pour éloigner les moyens à risque :"]]
     }[lang];
+    var sfH = { es: ["Paso", "Mi plan"], en: ["Step", "My plan"], pt: ["Etapa", "Meu plano"], fr: ["Étape", "Mon plan"] }[lang] || ["Step", "My plan"];
+    var sfNote = { es: "BIVEC Open Lab · Tarjeta de Seguridad y Afrontamiento · CC BY 4.0 (somosbivec.com)", en: "BIVEC Open Lab · Personal Safety & Coping Card · CC BY 4.0 (somosbivec.com)", pt: "BIVEC Open Lab · Cartão de Plano de Segurança · CC BY 4.0 (somosbivec.com)", fr: "BIVEC Open Lab · Plan Personnel de Sécurité · CC BY 4.0 (somosbivec.com)" }[lang] || "BIVEC Open Lab · CC BY 4.0 (somosbivec.com)";
     return Object.assign({}, margins, {
       blocks: headerBlock.concat([
-        { type: "table", headers: ["Step / Paso", "My Plan / Mi Plan"], rows: SF },
-        { type: "note", text: "BIVEC Open Lab · Personal Safety & Coping Card · CC BY 4.0 (somosbivec.com)" }
+        { type: "table", headers: sfH, rows: SF },
+        { type: "note", text: sfNote }
       ])
     });
+  }
+
+  function previewSections(id, lang) {
+    var marginTxt = lang === "pt"
+      ? "Margens oficiais ABNT (3 cm sup/esq, 2 cm inf/dir)"
+      : lang === "fr" ? "Marges 2,54 cm (APA 7 / ISO 690)" : lang === "en" ? "Official 1-inch (2.54 cm) margins" : "Márgenes oficiales 2,54 cm (1 pulg.)";
+    var dummy = buildTemplateSpec(id, lang, { title: "T", author: "A", inst: "I", date: "D" });
+    var items = [marginTxt];
+    (dummy.blocks || []).forEach(function (b) {
+      if (b.type === "h1" || b.type === "h2") items.push(b.text);
+      else if (b.type === "table" && b.headers) items.push(b.headers.join(" · "));
+    });
+    return items.slice(0, 7);
   }
 
   function mount(rootId, lang) {
@@ -191,6 +209,9 @@
     if (!root) return;
     var T = COPY[lang] || COPY.es;
     var today = new Date().toISOString().slice(0, 10);
+    var draftKey = "tpl:" + lang;
+    var saved = global.BivecOoxmlKit && global.BivecOoxmlKit.loadDraft ? global.BivecOoxmlKit.loadDraft(draftKey) : null;
+    var prevLabel = lang === "es" ? "Ver estructura y márgenes incluidos" : lang === "pt" ? "Ver estrutura e margens incluídas" : lang === "fr" ? "Voir la structure et les marges incluses" : "Preview included sections & margins";
 
     root.innerHTML =
       '<div class="bev-app">' +
@@ -200,23 +221,42 @@
         '<div class="bev-panel bev-panel--subtle">' +
           '<h2 style="margin:0 0 0.75rem;font-size:1rem;">' + esc(T.customTitle) + '</h2>' +
           '<div class="bev-grid-2">' +
-            '<div class="bev-field"><label for="wtTitle">' + esc(T.fTitle) + '</label><input id="wtTitle" class="bev-input" placeholder="' + esc(T.defTitle) + '" /></div>' +
-            '<div class="bev-field"><label for="wtAuthor">' + esc(T.fAuthor) + '</label><input id="wtAuthor" class="bev-input" placeholder="' + esc(T.defAuthor) + '" /></div>' +
-            '<div class="bev-field"><label for="wtInst">' + esc(T.fInst) + '</label><input id="wtInst" class="bev-input" placeholder="' + esc(T.defInst) + '" /></div>' +
-            '<div class="bev-field"><label for="wtDate">' + esc(T.fDate) + '</label><input id="wtDate" class="bev-input" value="' + today + '" /></div>' +
+            '<div class="bev-field"><label for="wtTitle">' + esc(T.fTitle) + '</label><input id="wtTitle" class="bev-input" placeholder="' + esc(T.defTitle) + '" value="' + esc((saved && saved.title) || "") + '" /></div>' +
+            '<div class="bev-field"><label for="wtAuthor">' + esc(T.fAuthor) + '</label><input id="wtAuthor" class="bev-input" placeholder="' + esc(T.defAuthor) + '" value="' + esc((saved && saved.author) || "") + '" /></div>' +
+            '<div class="bev-field"><label for="wtInst">' + esc(T.fInst) + '</label><input id="wtInst" class="bev-input" placeholder="' + esc(T.defInst) + '" value="' + esc((saved && saved.inst) || "") + '" /></div>' +
+            '<div class="bev-field"><label for="wtDate">' + esc(T.fDate) + '</label><input id="wtDate" class="bev-input" value="' + esc((saved && saved.date) || today) + '" /></div>' +
           '</div>' +
         '</div>' +
         '<div class="bev-card-grid">' +
           T.cards.map(function (c) {
+            var secs = previewSections(c.id, lang);
             return '<article class="bev-card">' +
               '<span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--bev-teal);">' + esc(c.kicker) + '</span>' +
               '<h3>' + esc(c.title) + '</h3>' +
               '<p>' + esc(c.desc) + '</p>' +
-              '<button type="button" class="bev-btn bev-btn--primary" data-tpl="' + esc(c.id) + '" style="margin-top:0.35rem;">' + esc(T.dlBtn) + '</button>' +
+              '<details class="bev-preview"><summary>' + esc(prevLabel) + '</summary><ul>' +
+                secs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") +
+              '</ul></details>' +
+              '<button type="button" class="bev-btn bev-btn--primary" data-tpl="' + esc(c.id) + '" style="margin-top:0.45rem;">' + esc(T.dlBtn) + '</button>' +
             '</article>';
           }).join("") +
         '</div>' +
       '</div>';
+
+    function persistMeta() {
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.saveDraft) {
+        global.BivecOoxmlKit.saveDraft(draftKey, {
+          title: root.querySelector("#wtTitle").value || "",
+          author: root.querySelector("#wtAuthor").value || "",
+          inst: root.querySelector("#wtInst").value || "",
+          date: root.querySelector("#wtDate").value || today
+        });
+      }
+    }
+    ["#wtTitle", "#wtAuthor", "#wtInst", "#wtDate"].forEach(function (sel) {
+      var el = root.querySelector(sel);
+      if (el) el.addEventListener("input", persistMeta);
+    });
 
     root.addEventListener("click", function (e) {
       var btn = e.target.closest && e.target.closest("[data-tpl]");

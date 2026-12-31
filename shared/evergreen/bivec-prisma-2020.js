@@ -264,13 +264,21 @@
     var list = [];
     var total = 0;
     for (var i = 0; i < lines.length; i++) {
-      var m = lines[i].match(/^(.*?)[=:–-]\s*(\d+)\s*$/);
+      var ln = lines[i];
+      // Support real-world academic/student formats:
+      // "Reason = 14", "Reason: 14", "Reason - 14", "Reason (n=14)", "Reason (n = 14)", "Reason (14)", "Reason [n = 14]", "Reason, n=14", "Reason   14"
+      var m =
+        ln.match(/^(.*?)\s*[\(\[]\s*(?:n\s*[=:]\s*)?(\d+)\s*[\)\]]\s*$/i) ||
+        ln.match(/^(.*?)[,;]\s*n\s*[=:]\s*(\d+)\s*$/i) ||
+        ln.match(/^(.*?)[=:–—-]\s*(?:n\s*[=:]\s*)?(\d+)\s*$/i) ||
+        ln.match(/^(.*\S)\s+(\d+)\s*$/);
       if (m) {
         var n = parseInt(m[2], 10) || 0;
-        list.push({ label: m[1].trim(), n: n });
+        var cleanLbl = m[1].replace(/[\s,;:–—-]+$/, "").trim() || ln;
+        list.push({ label: cleanLbl, n: n });
         total += n;
       } else {
-        list.push({ label: lines[i], n: 0 });
+        list.push({ label: ln, n: 0 });
       }
     }
     return { list: list, total: total };
@@ -278,6 +286,11 @@
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function fitLabel(s, maxLen) {
+    var t = String(s == null ? "" : s);
+    return t.length > maxLen ? t.slice(0, maxLen - 1) + "…" : t;
   }
 
   function drawBox(x, y, w, h, lines, opts) {
@@ -303,19 +316,29 @@
     var S = T.svg;
     var isFull = st.mode === "full";
     var W = isFull ? 1060 : 760;
-    var H = 690;
 
     var num = function (v) { var n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; };
-    var idTotal = num(st.db) + num(st.reg);
-    var remTotal = num(st.dup) + num(st.auto) + num(st.remOther);
+    var vDb = num(st.db), vReg = num(st.reg), vDup = num(st.dup), vAuto = num(st.auto), vRemO = num(st.remOther);
+    var vExT = num(st.exclTitle), vNotR = num(st.notRet), vIncS = num(st.incStudies), vIncR = num(st.incReports);
+    var vOWeb = num(st.otherWeb), vOOrg = num(st.otherOrg), vOCit = num(st.otherCit), vONot = num(st.otherNotRet);
+
+    var idTotal = vDb + vReg;
+    var remTotal = vDup + vAuto + vRemO;
     var screened = Math.max(0, idTotal - remTotal);
-    var sought = Math.max(0, screened - num(st.exclTitle));
-    var assessed = Math.max(0, sought - num(st.notRet));
+    var sought = Math.max(0, screened - vExT);
+    var assessed = Math.max(0, sought - vNotR);
     var parsedExcl = parseReasons(st.exclReasons);
 
-    var otherTotal = num(st.otherWeb) + num(st.otherOrg) + num(st.otherCit);
-    var otherAssessed = Math.max(0, otherTotal - num(st.otherNotRet));
+    var otherTotal = vOWeb + vOOrg + vOCit;
+    var otherAssessed = Math.max(0, otherTotal - vONot);
     var parsedOtherExcl = parseReasons(st.otherExcl);
+
+    // Dynamically expand Assessed/Excluded box height if > 6 exclusion reasons (up to 12 shown cleanly)
+    var visibleReasons = parsedExcl.list.slice(0, 12);
+    var extraRows = Math.max(0, visibleReasons.length - 6);
+    var assessedH = 156 + extraRows * 18;
+    var incY = 404 + assessedH + 18;
+    var H = incY + 112;
 
     var parts = [];
     parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
@@ -335,21 +358,21 @@
         '<text x="' + cx + '" y="' + cy + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" text-anchor="middle" dominant-baseline="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#142B47">' + esc(label) + '</text>';
     }
     parts.push(phaseBar(70, 118, S.pId, "#CCFBF1"));
-    parts.push(phaseBar(206, 354, S.pScr, "#E2E8F0"));
-    parts.push(phaseBar(578, 92, S.pInc, "#D1FAE5"));
+    parts.push(phaseBar(206, (404 + assessedH) - 206, S.pScr, "#E2E8F0"));
+    parts.push(phaseBar(incY, 92, S.pInc, "#D1FAE5"));
 
     // Identification boxes
     parts.push(drawBox(70, 70, 305, 118, [
       S.idTitle,
-      S.idDb.replace("{n}", st.db),
-      S.idReg.replace("{n}", st.reg)
+      S.idDb.replace("{n}", vDb),
+      S.idReg.replace("{n}", vReg)
     ], { align: "left", boldFirst: true, stroke: "#0F766E" }));
 
     parts.push(drawBox(425, 70, 305, 118, [
       S.remTitle,
-      S.remDup.replace("{n}", st.dup),
-      S.remAuto.replace("{n}", st.auto),
-      S.remOther.replace("{n}", st.remOther)
+      S.remDup.replace("{n}", vDup),
+      S.remAuto.replace("{n}", vAuto),
+      S.remOther.replace("{n}", vRemO)
     ], { align: "left", boldFirst: true, stroke: "#64748B", fill: "#F8FAFC" }));
 
     parts.push(drawArrow(375, 129, 425, 129));
@@ -357,46 +380,46 @@
 
     // Screening row 1
     parts.push(drawBox(70, 206, 305, 74, S.screened.replace("{n}", screened).split("\n"), { boldFirst: true }));
-    parts.push(drawBox(425, 206, 305, 74, S.excludedScr.replace("{n}", st.exclTitle).split("\n"), { stroke: "#64748B", fill: "#F8FAFC" }));
+    parts.push(drawBox(425, 206, 305, 74, S.excludedScr.replace("{n}", vExT).split("\n"), { stroke: "#64748B", fill: "#F8FAFC" }));
     parts.push(drawArrow(375, 243, 425, 243));
     parts.push(drawArrow(222, 280, 222, 304));
 
     // Sought for retrieval
     parts.push(drawBox(70, 304, 305, 74, S.sought.replace("{n}", sought).split("\n"), { boldFirst: true }));
-    parts.push(drawBox(425, 304, 305, 74, S.notRet.replace("{n}", st.notRet).split("\n"), { stroke: "#64748B", fill: "#F8FAFC" }));
+    parts.push(drawBox(425, 304, 305, 74, S.notRet.replace("{n}", vNotR).split("\n"), { stroke: "#64748B", fill: "#F8FAFC" }));
     parts.push(drawArrow(375, 341, 425, 341));
     parts.push(drawArrow(222, 378, 222, 404));
 
     // Assessed for eligibility + exclusion reasons
-    parts.push(drawBox(70, 404, 305, 156, S.assessed.replace("{n}", assessed).split("\n"), { boldFirst: true }));
+    parts.push(drawBox(70, 404, 305, assessedH, S.assessed.replace("{n}", assessed).split("\n"), { boldFirst: true }));
     var exclLines = [S.exclFull + " (n = " + parsedExcl.total + ")"].concat(
-      parsedExcl.list.slice(0, 6).map(function (it) { return "• " + it.label + " (n = " + it.n + ")"; })
+      visibleReasons.map(function (it) { return "• " + fitLabel(it.label, 28) + " (n = " + it.n + ")"; })
     );
-    parts.push(drawBox(425, 404, 305, 156, exclLines, { align: "left", boldFirst: true, stroke: "#64748B", fill: "#F8FAFC" }));
-    parts.push(drawArrow(375, 482, 425, 482));
-    parts.push(drawArrow(222, 560, 222, 578));
+    parts.push(drawBox(425, 404, 305, assessedH, exclLines, { align: "left", boldFirst: true, stroke: "#64748B", fill: "#F8FAFC" }));
+    parts.push(drawArrow(375, 404 + Math.round(assessedH / 2), 425, 404 + Math.round(assessedH / 2)));
+    parts.push(drawArrow(222, 404 + assessedH, 222, incY));
 
     // Included box
-    var incLines = S.included.replace("{s}", st.incStudies).replace("{r}", st.incReports).split("\n");
-    parts.push(drawBox(70, 578, 305, 92, incLines, { boldFirst: true, stroke: "#0F766E", fill: "#ECFDF5" }));
+    var incLines = S.included.replace("{s}", vIncS).replace("{r}", vIncR).split("\n");
+    parts.push(drawBox(70, incY, 305, 92, incLines, { boldFirst: true, stroke: "#0F766E", fill: "#ECFDF5" }));
 
     // Optional Other Methods right column
     if (isFull) {
       parts.push(drawBox(755, 70, 285, 118, [
         S.otherId,
-        S.oWeb.replace("{n}", st.otherWeb),
-        S.oOrg.replace("{n}", st.otherOrg),
-        S.oCit.replace("{n}", st.otherCit)
+        S.oWeb.replace("{n}", vOWeb),
+        S.oOrg.replace("{n}", vOOrg),
+        S.oCit.replace("{n}", vOCit)
       ], { align: "left", boldFirst: true, stroke: "#0F766E" }));
       parts.push(drawArrow(897, 188, 897, 304));
       parts.push(drawBox(755, 304, 285, 74, S.sought.replace("{n}", otherTotal).split("\n"), { boldFirst: true }));
       parts.push(drawArrow(897, 378, 897, 404));
-      var oExclLines = [S.assessed.replace("{n}", otherAssessed).replace("\n", " "), S.notRet.replace("{n}", st.otherNotRet).replace("\n", " "), S.exclFull + " (n = " + parsedOtherExcl.total + ")"].concat(
-        parsedOtherExcl.list.slice(0, 3).map(function (it) { return "• " + it.label + " (n = " + it.n + ")"; })
+      var oExclLines = [S.assessed.replace("{n}", otherAssessed).replace("\n", " "), S.notRet.replace("{n}", vONot).replace("\n", " "), S.exclFull + " (n = " + parsedOtherExcl.total + ")"].concat(
+        parsedOtherExcl.list.slice(0, 4).map(function (it) { return "• " + fitLabel(it.label, 24) + " (n = " + it.n + ")"; })
       );
-      parts.push(drawBox(755, 404, 285, 156, oExclLines, { align: "left", boldFirst: true, stroke: "#64748B", fill: "#F8FAFC" }));
+      parts.push(drawBox(755, 404, 285, assessedH, oExclLines, { align: "left", boldFirst: true, stroke: "#64748B", fill: "#F8FAFC" }));
       // Connect Other Methods into Included
-      parts.push('<path d="M 897 560 L 897 624 L 375 624" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#prismaArr)"/>');
+      parts.push('<path d="M 897 ' + (404 + assessedH) + ' L 897 ' + (incY + 46) + ' L 375 ' + (incY + 46) + '" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#prismaArr)"/>');
     }
 
     parts.push('</svg>');
@@ -415,6 +438,7 @@
     var root = document.getElementById(rootId);
     if (!root) return;
     var T = COPY[lang] || COPY.es;
+    var draftKey = "prisma:" + lang;
     var initState = function () {
       return {
         mode: "std",
@@ -436,6 +460,12 @@
       };
     };
     var st = initState();
+    var saved = global.BivecOoxmlKit && global.BivecOoxmlKit.loadDraft ? global.BivecOoxmlKit.loadDraft(draftKey) : null;
+    if (saved && typeof saved === "object") {
+      Object.keys(st).forEach(function (k) {
+        if (saved[k] !== undefined && saved[k] !== null) st[k] = saved[k];
+      });
+    }
 
     function numField(id, label, val) {
       return '<div class="bev-field"><label for="' + id + '">' + esc(label) + '</label><input type="number" min="0" step="1" id="' + id + '" class="bev-input" value="' + val + '" /></div>';
@@ -447,8 +477,8 @@
           T.badges.map(function (b, i) { return '<span class="bev-badge' + (i === 0 ? ' bev-badge--ok' : '') + '">' + esc(b) + '</span>'; }).join("") +
         '</div>' +
         '<div class="bev-tabs" role="tablist">' +
-          '<button type="button" class="bev-tab is-active" role="tab" data-pmode="std" aria-selected="true">' + esc(T.modeStd) + '</button>' +
-          '<button type="button" class="bev-tab" role="tab" data-pmode="full" aria-selected="false">' + esc(T.modeFull) + '</button>' +
+          '<button type="button" class="bev-tab' + (st.mode !== "full" ? " is-active" : "") + '" role="tab" data-pmode="std" aria-selected="' + (st.mode !== "full" ? "true" : "false") + '">' + esc(T.modeStd) + '</button>' +
+          '<button type="button" class="bev-tab' + (st.mode === "full" ? " is-active" : "") + '" role="tab" data-pmode="full" aria-selected="' + (st.mode === "full" ? "true" : "false") + '">' + esc(T.modeFull) + '</button>' +
         '</div>' +
         '<div class="bev-split">' +
           '<div class="bev-panel">' +
@@ -465,7 +495,7 @@
             '<h2 style="margin:1rem 0 0.7rem;font-size:1rem;">' + esc(T.secInc) + '</h2>' +
             numField("prIncS", T.fIncStudies, st.incStudies) +
             numField("prIncR", T.fIncReports, st.incReports) +
-            '<div id="prOtherBox" hidden>' +
+            '<div id="prOtherBox"' + (st.mode === "full" ? '' : ' hidden') + '>' +
               '<h2 style="margin:1rem 0 0.7rem;font-size:1rem;">' + esc(T.secOther) + '</h2>' +
               numField("prOWeb", T.fOtherWeb, st.otherWeb) +
               numField("prOOrg", T.fOtherOrg, st.otherOrg) +
@@ -492,6 +522,10 @@
         '</div>' +
       '</div>';
 
+    if (global.BivecOoxmlKit && global.BivecOoxmlKit.guardWheelNumbers) {
+      global.BivecOoxmlKit.guardWheelNumbers(root);
+    }
+
     var lastRender = null;
     var stage = root.querySelector("#prStage");
     var checkEl = root.querySelector("#prCheck");
@@ -507,8 +541,11 @@
       st.otherExcl = (root.querySelector("#prOExc") || {}).value || "";
     }
 
-    function render() {
+    function render(persist) {
       readInputs();
+      if (persist && global.BivecOoxmlKit && global.BivecOoxmlKit.saveDraft) {
+        global.BivecOoxmlKit.saveDraft(draftKey, st);
+      }
       otherBox.hidden = st.mode !== "full";
       lastRender = buildSvg(st, T);
       stage.innerHTML = lastRender.svg;
@@ -529,19 +566,25 @@
           x.setAttribute("aria-selected", on ? "true" : "false");
           x.classList.toggle("is-active", on);
         });
-        render();
+        render(true);
       });
     });
 
     root.querySelectorAll("input, textarea").forEach(function (el) {
-      el.addEventListener("input", render);
+      el.addEventListener("input", function () { render(true); });
     });
 
     root.querySelector("#prResetBtn").addEventListener("click", function () {
       st = initState();
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.clearDraft) global.BivecOoxmlKit.clearDraft(draftKey);
       var map = { prDb: st.db, prReg: st.reg, prDup: st.dup, prAuto: st.auto, prRemO: st.remOther, prExT: st.exclTitle, prNotR: st.notRet, prReas: st.exclReasons, prIncS: st.incStudies, prIncR: st.incReports, prOWeb: st.otherWeb, prOOrg: st.otherOrg, prOCit: st.otherCit, prONot: st.otherNotRet, prOExc: st.otherExcl };
       Object.keys(map).forEach(function (k) { var el = root.querySelector("#" + k); if (el) el.value = map[k]; });
-      render();
+      root.querySelectorAll("[data-pmode]").forEach(function (x) {
+        var on = x.getAttribute("data-pmode") === "std";
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        x.classList.toggle("is-active", on);
+      });
+      render(false);
     });
 
     root.querySelector("#prDlSvg").addEventListener("click", function () {
@@ -572,15 +615,12 @@
 
     var citeBtn = root.querySelector("#prCopyCite");
     citeBtn.addEventListener("click", function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(T.citeText).then(function () {
-          citeBtn.textContent = T.copied;
-          setTimeout(function () { citeBtn.textContent = T.copyCite; }, 1600);
-        }).catch(function () {});
+      if (global.BivecOoxmlKit && global.BivecOoxmlKit.copyTextWithFeedback) {
+        global.BivecOoxmlKit.copyTextWithFeedback(citeBtn, T.citeText, T.copied, T.copyCite);
       }
     });
 
-    render();
+    render(false);
   }
 
   global.BivecPrisma2020 = { mount: mount, buildSvg: buildSvg, parseReasons: parseReasons };
