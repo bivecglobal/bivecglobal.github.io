@@ -13,7 +13,7 @@
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Datasets y Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
 - Código abierto reproducible: Python SDK `bivec-psychometrics` v1.2.1 (`https://pypi.org/project/bivec-psychometrics/` · `https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
-- API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
+- API REST v1 y Servidor Remote MCP (15 herramientas en vivo, 0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0 (BIVEC-MT-01): https://doi.org/10.5281/zenodo.25072172
 - Registro Figshare / DataCite PHQ-GAD-ES (BIVEC-MT-02 v1.0): https://doi.org/10.6084/m9.figshare.35444722
@@ -231,7 +231,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Colombia Resolución 2764/2022 Technical Suite: https://somosbivec.com/riesgo-psicosocial-colombia/
 - Peru SUNAFIL Ley 29783 IPERC Suite: https://somosbivec.com/riesgo-psicosocial-peru/
 - 8 New Standalone APA 7 Calculators: /herramientas/t-de-student-apa7/, /herramientas/prueba-wilcoxon-apa7/, /herramientas/kruskal-wallis-apa7/, /herramientas/kmo-bartlett-online/, /herramientas/anova-un-factor-apa7/, /herramientas/regresion-lineal-simple-apa7/, /herramientas/potencia-estadistica-gpower/, /herramientas/tabla-descriptivos-correlaciones-apa7/
-- 3 New MCP Tools (total 14): score_nom035_mx, score_mdt58_ec, calc_psychometric_stats_es
+- 3 New MCP Tools (total 14 en v19.0; 15 en producción desde v1.2.0 con `analyze_support_network_health`): score_nom035_mx, score_mdt58_ec, calc_psychometric_stats_es
 
 ## v20.1 Expansion (2026-12-26) — Survey Data Cleaner & Likert-to-Numeric Engine (CarelessAudit v1.0.0)
 - Spanish canonical URL: https://somosbivec.com/herramientas/limpiar-encuestas-excel/

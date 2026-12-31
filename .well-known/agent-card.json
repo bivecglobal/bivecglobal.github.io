@@ -8,7 +8,7 @@
     "organization": "BIVEC Open Lab",
     "url": "https://somosbivec.com/"
   },
-  "version": "1.2.0",
+  "version": "1.2.1",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
