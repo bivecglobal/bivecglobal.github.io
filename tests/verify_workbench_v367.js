@@ -40,9 +40,9 @@ const i18nTools = [
   "pt/limpeza-dados-questionario/index.html",
 ].filter(exists);
 
-check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n tools", () => {
-  assert.strictEqual(esTools.length, 35, `Expected 35 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 108, `Expected 108 i18n tools, got ${i18nTools.length}`);
+check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 41 ES + 126 i18n tools", () => {
+  assert.strictEqual(esTools.length, 41, `Expected 41 ES tools, got ${esTools.length}`);
+  assert.strictEqual(i18nTools.length, 126, `Expected 126 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");
@@ -56,7 +56,7 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n
   }
 });
 
-check("2. All 26 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
+check("2. All 32 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
   assert(exists("shared/bivec-smart-input.js"), "Missing shared/bivec-smart-input.js");
   const siJs = read("shared/bivec-smart-input.js");
   assert(siJs.includes("detectLikertText") && siJs.includes("convertLikertText") && siJs.includes("GROUP_SLUGS"), "bivec-smart-input.js missing Likert rescue or Long->Wide pivot");
@@ -65,7 +65,7 @@ check("2. All 26 standalone ES calculators load bivec-smart-input.js, have clean
   for (const rel of esTools) {
     const h = read(rel);
     const isCleaner = h.includes("cleaner-ui.js");
-    const isStudio = !isCleaner && h.includes("bivec-studio");
+    const isStudio = !isCleaner && /bivec-studio-(?:ui|ml|net)/.test(h);
     if (!isCleaner && !isStudio) {
       calcCount++;
       assert(h.includes("/shared/bivec-smart-input.js?v=20261229v367"), `${rel} missing bivec-smart-input.js`);
@@ -73,7 +73,7 @@ check("2. All 26 standalone ES calculators load bivec-smart-input.js, have clean
       assert(!(h.includes("bvc-fresh-meta") && h.includes('<div class="bvc-autoria">')), `${rel} still has duplicate author byline`);
     }
   }
-  assert.strictEqual(calcCount, 26, `Expected 26 standalone ES calculators, got ${calcCount}`);
+  assert.strictEqual(calcCount, 32, `Expected 32 standalone ES calculators, got ${calcCount}`);
 });
 
 check("3. Mobile WhatsApp nags removed from bivec-chrome.js & cleaner-ui.js; Cleaner SEO folded in ES/EN/PT", () => {

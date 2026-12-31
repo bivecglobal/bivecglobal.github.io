@@ -102,7 +102,7 @@ test("Declutter: Studio/ML top pricing banner removed, herramientas streamlined,
   assert(!read("shared/studio/bivec-studio-ml-ui.js").includes("pricingNote"), "ML top pricing banner must be removed");
 
   const toolsIdx = read("herramientas/index.html");
-  assert((toolsIdx.match(/class="tool-card"/g) || []).length === 33, "herramientas/index.html must list 33 tools");
+  assert((toolsIdx.match(/class="tool-card"/g) || []).length === 39, "herramientas/index.html must list 39 tools");
   assert(toolsIdx.includes('<details id="secMirror"'), "SPSS verification table must be folded into <details>");
   assert(!toolsIdx.includes("¿No sabes qué prueba elegir? Elige tu objetivo en 1 clic:"), "Duplicate 6-box section above cards must be replaced");
 

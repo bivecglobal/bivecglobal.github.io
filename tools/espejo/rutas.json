@@ -312,5 +312,50 @@
   "en": "/en/gad-7-anxiety-test/",
   "pt": "/pt/gad-7/",
   "fr": "/fr/test-anxiete-gad-7/"
+ },
+ "/herramientas/convertir-sav-spss-a-excel/": {
+  "en": "/en/tools/spss-sav-to-excel-viewer/",
+  "pt": "/pt/ferramentas/converter-sav-spss-para-excel/",
+  "fr": "/fr/outils/convertir-sav-spss-en-excel/"
+ },
+ "/herramientas/diagrama-prisma-2020/": {
+  "en": "/en/tools/prisma-2020-flow-diagram-generator/",
+  "pt": "/pt/ferramentas/fluxograma-prisma-2020/",
+  "fr": "/fr/outils/diagramme-flux-prisma-2020/"
+ },
+ "/herramientas/tablas-estadisticas-z-t-chi-f/": {
+  "en": "/en/tools/statistical-tables-z-t-chi-f/",
+  "pt": "/pt/ferramentas/tabelas-estatisticas-z-t-qui-f/",
+  "fr": "/fr/outils/tables-statistiques-z-t-khi-f/"
+ },
+ "/herramientas/campana-psicometrica-percentiles-ci/": {
+  "en": "/en/tools/psychometric-bell-curve-converter/",
+  "pt": "/pt/ferramentas/curva-normal-psicometrica-qi/",
+  "fr": "/fr/outils/courbe-normale-psychometrique-qi/"
+ },
+ "/test-dass-21/": {
+  "en": "/en/dass-21-test/",
+  "pt": "/pt/teste-dass-21/",
+  "fr": "/fr/test-dass-21/"
+ },
+ "/test-pcl-5/": {
+  "en": "/en/pcl-5-ptsd-test/",
+  "pt": "/pt/teste-pcl-5/",
+  "fr": "/fr/test-pcl-5/"
+ },
+ "/test-gds-15/": {
+  "en": "/en/gds-15-geriatric-depression-scale/",
+  "pt": "/pt/teste-gds-15/",
+  "fr": "/fr/test-gds-15/"
+ },
+ "/herramientas/generador-genograma-familiar/": {
+  "en": "/en/tools/family-genogram-maker/",
+  "pt": "/pt/ferramentas/gerador-genograma-familiar/",
+  "fr": "/fr/outils/generateur-genogramme-familial/"
+ },
+ "/herramientas/plantillas-word-tesis-clinica/": {
+  "en": "/en/tools/free-apa7-word-clinical-templates/",
+  "pt": "/pt/ferramentas/modelos-word-tcc-abnt-clinica/",
+  "fr": "/fr/outils/modeles-word-memoire-clinique/"
  }
 }
