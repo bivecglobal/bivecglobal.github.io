@@ -695,7 +695,7 @@
         if (turno !== c._t) return;
         libreB = hecho;
         if (!el.classList.contains("libre") || c.clientWidth <= 0) { delete c.dataset.ok; return; }
-        if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261231v455");
+        if (!global.BivecVisor || !global.BivecVisor.enLinea) await trae("/shared/bivec-visor.js?v=20261231v461");
         if (turno !== c._t || !el.classList.contains("libre") || c.clientWidth <= 0) { delete c.dataset.ok; return; }
         var np = await global.BivecVisor.enLinea(libreB, c);
         if (!np) { delete c.dataset.ok; return; }
@@ -721,12 +721,12 @@
     function pintaHoja() { if (directo && !pro() && modo === "free") { pintaLibre(); return; } var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); pintaRibbons(); }
     function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); if (crop) wireCropCanvas(); pintaLogos(); }
     /** Lista de logos de la persona: en su cuenta si inició sesión, si no en este navegador. */
-    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v460"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
+    async function pintaLogos() { var c = el.querySelector("#bviLogos"); if (!c) return; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v461"); global.BivecLogos.pinta(c, { aviso: aviso, alUsar: function (u) { ponLogo(u); aviso(ui.logoPuesto); } }); } catch (e) { c.innerHTML = ""; } }
     /** En un dispositivo nuevo, el último logo guardado en la cuenta se pone solo. Si la persona lo quitó aquí, se respeta. */
     async function traeLogo() {
       try {
         if (E.logo || !localStorage.getItem("bivec:session") || localStorage.getItem("bivec:sin_logo")) return;
-        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v460");
+        if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v461");
         var L = await global.BivecLogos.lista(); if (!L.length || E.logo || !logoOk(L[0].data) || !act || act.el !== el) return;
         E.logo = L[0].data; localStorage.setItem("bivec:report_logo_dataurl", E.logo); if (!directo || pro() || modo === "pro") pintaTodo();
       } catch (e) {}
@@ -779,7 +779,7 @@
       if (a === "cropok" && crop) {
         var outUrl = dibujaCrop(true);
         if (outUrl) {
-          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v460"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
+          var enC = null, fallo = ""; try { if (!global.BivecLogos) await trae("/shared/bivec-logos.js?v=20261231v461"); enC = await global.BivecLogos.guarda(outUrl, nomLogo); } catch (x) { fallo = x.message; }
           ponLogo(outUrl); aviso(fallo ? ui.logoGuardErr + fallo : enC ? ui.logoGuardCta : ui.logoGuardNav, !!fallo);
         }
         return;
@@ -838,7 +838,7 @@
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
     var ui = L(isPt(m));
-    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261231v455"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
+    var libre = (await pdfDoc(m, E, pro)).output("blob"); if (!global.BivecVisor) { try { await trae("/shared/bivec-visor.js?v=20261231v461"); } catch (e) { return baja(libre, m.archivo + ".pdf"); } }
     var con = function () { return pdfDoc(m, E, true, null, true).then(function (d) { return d.output("blob"); }); };
     var P = global.BivecVisor.pdf(libre, m.archivo + ".pdf", { titulo: m.corto, versiones: pro || !paga ? null : [{ t: ui.verGratis }, { t: E.logo ? ui.verLogo : ui.verSinMarca, muestra: 1, blob: con, boton: ui.verPlanes, alTocar: paga }] });
     if (conLogo) { var v = document.querySelector('.bvz [data-ver="1"]'); if (v) v.click(); }

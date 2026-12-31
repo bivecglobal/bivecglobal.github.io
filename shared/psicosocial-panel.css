@@ -66,7 +66,7 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 
 .pp-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .pp-pill {
-  display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 700;
   padding: 3px 10px; border-radius: 999px; background: #edf3fa; color: #142b47;
 }
 .pp-pill.ok { background: #ecfdf5; color: #0f766e; }
@@ -75,7 +75,7 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 .pp-pill.danger { background: #fef2f2; color: #b91c1c; }
 
 .pp-status-btn {
-  display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px; font-size: 0.8125rem; font-weight: 600;
   padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; font-family: inherit;
 }
 .pp-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
@@ -86,7 +86,7 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 .pp-kpi-txt { font-size: 0.875rem; color: #475569; font-weight: 500; }
 .pp-chip-btn {
   border: 1px solid #cbd5e1; background: #f8fafc; color: #142b47; border-radius: 999px;
-  padding: 4px 10px; font-size: .75rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  padding: 4px 10px; font-size: 0.8125rem; font-weight: 700; cursor: pointer; font-family: inherit;
 }
 .pp-chip-btn.danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 .pp-chip-btn.teal { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
@@ -136,8 +136,8 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 
 /* Proportional Risk Gauge & Stacked Distribution */
 .pp-dist-bar { display: flex; height: 22px; border-radius: 12px; overflow: hidden; background: #e2e8f0; margin: 8px 0 8px; }
-.pp-dist-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff; overflow: hidden; white-space: nowrap; }
-.pp-dist-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: .78rem; color: #475569; margin-bottom: 8px; }
+.pp-dist-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 700; color: #fff; overflow: hidden; white-space: nowrap; }
+.pp-dist-leg { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8125rem; color: #475569; margin-bottom: 8px; }
 .pp-dist-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
 
 .pp-bar-row { margin: 10px 0; }
@@ -149,11 +149,11 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 .pp-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 14px; }
 table.pp-tbl { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 table.pp-tbl th, table.pp-tbl td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-table.pp-tbl th { background: #f8fafc; color: #142b47; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+table.pp-tbl th { background: #f8fafc; color: #142b47; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 
 .pp-resp-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .pp-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pp-fpill { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 999px; padding: 5px 11px; font-size: .78rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.pp-fpill { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 999px; padding: 5px 11px; font-size: 0.8125rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 .pp-fpill.active { background: #142b47; border-color: #142b47; color: #fff; }
 .pp-search { min-height: 36px; padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 12px; font-family: inherit; font-size: 0.8125rem; min-width: 190px; }
 .pp-resp-card {
@@ -165,9 +165,9 @@ table.pp-tbl th { background: #f8fafc; color: #142b47; font-size: .74rem; font-w
 
 .pp-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 @media (max-width: 600px) { .pp-form-grid { grid-template-columns: 1fr; } }
-.pp-field label { display: block; font-size: .76rem; font-weight: 600; color: #475569; margin-bottom: 3px; }
+.pp-field label { display: block; font-size: 0.8125rem; font-weight: 600; color: #475569; margin-bottom: 3px; }
 .pp-field input, .pp-field select { width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 12px; font-family: inherit; font-size: 0.875rem; background: #fff; color: #0f172a; }
-.pp-field-sec { grid-column: 1 / -1; font-size: .74rem; font-weight: 700; color: #142b47; text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
+.pp-field-sec { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 700; color: #142b47; text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
 
 .pp-modal-bg {
   position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,.48);
@@ -195,9 +195,9 @@ table.pp-tbl th { background: #f8fafc; color: #142b47; font-size: .74rem; font-w
 .pp-kpi-card {
   background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #142b47; border-radius: 12px; padding: 12px 13px;
 }
-.pp-kpi-card small { display: block; font-size: .69rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+.pp-kpi-card small { display: block; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
 .pp-kpi-card strong { display: block; font-size: 1.25rem; font-weight: 700; color: #142b47; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
-.pp-kpi-card span { display: block; font-size: .74rem; color: #475569; line-height: 1.35; }
+.pp-kpi-card span { display: block; font-size: 0.8125rem; color: #475569; line-height: 1.35; }
 .pp-pb-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .pp-pb-item { border: 1px solid #e2e8f0; border-left: 4px solid #142b47; border-radius: 12px; padding: 12px 14px; background: #fcfdff; }
 .pp-pb-item h3 { margin: 0 0 4px; font-size: 0.875rem; color: #0f172a; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }

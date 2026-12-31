@@ -58,14 +58,14 @@ const REASON_LABELS = {
 
 const I18N = {
   fr: {
-    steps: ['1. Déposer le fichier', '2. Vérification', '3. Résultats et téléchargement'],
-    dropTitle: 'Déposez ici votre enquête Excel (.xlsx) ou CSV',
-    dropSub: 'Fonctionne avec Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo et LimeSurvey.',
-    dropBtn: 'Choisir un fichier sur mon appareil',
-    dropFormats: 'Formats : .xlsx, .csv, .tsv · Sans compte · Jusqu\'à 50 000 lignes dans votre navigateur',
-    lockText: 'Privé : votre fichier ne quitte jamais votre appareil · 0 octet envoyé · tout se passe dans votre navigateur',
-    demoPrompt: 'Vous voulez essayer avant d\'ouvrir votre enquête ?',
-    demoBtn: 'Essayer avec une enquête d\'exemple de 300 lignes',
+    steps: ['1. Fichier', '2. Vérification', '3. Résultat'],
+    dropTitle: 'Importez votre enquête Excel ou CSV',
+    dropSub: 'Fonctionne avec Google Forms, Microsoft Forms, Qualtrics, REDCap, KoBo et LimeSurvey.',
+    dropBtn: 'Choisir un fichier',
+    dropFormats: '.xlsx, .csv ou .tsv, jusqu\'à 50 000 lignes.',
+    lockText: 'Votre fichier ne quitte pas votre appareil.',
+    demoPrompt: 'Pas encore d\'enquête ?',
+    demoBtn: 'Essayer avec un exemple',
     mobTitle: 'Votre fichier Excel est sur votre ordinateur ?',
     mobSub: 'Regardez l\'exemple ici ou envoyez-vous ce lien pour l\'ouvrir sur l\'ordinateur.',
     mobWa: 'M\'envoyer le lien par WhatsApp',
@@ -73,8 +73,8 @@ const I18N = {
     waText: 'À ouvrir sur l\'ordinateur pour convertir le texte Likert de Google Forms en chiffres et nettoyer l\'enquête, sans rien envoyer : ',
     parsing: 'Lecture du fichier dans votre navigateur...',
     auditing: 'Contrôle des réponses et calcul de la fidélité...',
-    newFile: 'Ouvrir un autre fichier',
-    editColsBtn: 'Ajuster les colonnes et items inversés',
+    newFile: 'Changer de fichier',
+    editColsBtn: 'Ajuster les colonnes',
     sheetLabel: 'Feuille Excel :',
     customTitle: 'Des questions utilisent une échelle de texte personnalisée',
     customSub: 'Classez les options de la plus basse (1) à la plus haute pour les convertir automatiquement :',
@@ -91,11 +91,11 @@ const I18N = {
     noItemsSub: 'Si votre classeur a plusieurs onglets, changez de feuille ci-dessus ou choisissez les colonnes à la main.',
     kpiValid: 'Réponses valides',
     kpiReview: 'À vérifier',
-    kpiRel: 'Fidélité après nettoyage',
+    kpiRel: 'Fidélité',
     kpiConv: 'Conversion prête',
-    kpiScaleNum: 'Nombres vérifiés',
-    kpiTextToNum: 'Texte → nombres',
-    kpiTimeOk: 'Durée vérifiée',
+    kpiScaleNum: 'Questions',
+    kpiTextToNum: 'Du texte au nombre',
+    kpiTimeOk: 'Avec temps de réponse',
     relStable: 'Stable',
     relImproved: 'Améliorée',
     relShifted: 'A changé : présentez les deux',
@@ -128,14 +128,14 @@ const I18N = {
     attrWarnTitle: 'Équilibre des groupes :',
     attrWarnSub: 'Un groupe a perdu bien plus de réponses que les autres. Présentez les résultats bruts et nettoyés.',
     breakdownTitle: 'Quels signaux avons-nous trouvés ?',
-    breakdownHint: 'Nombre d\'alertes par type dans l\'échantillon. En mode Recommandé, une ligne n\'est à vérifier que si au moins 2 signaux indépendants concordent (ou si tout est identique).',
+    breakdownHint: 'Combien de fois chaque signal est apparu. Un seul ne suffit pas pour signaler une ligne.',
     breakdownEmpty: 'Aucune anomalie à ce niveau.',
-    inspectorTitle: 'Vérification ligne par ligne (vous décidez)',
+    inspectorTitle: 'Vérifiez ligne par ligne',
     filterFlagged: 'Signalées',
     filterAll: 'Toutes les lignes',
-    thRow: 'Ligne Excel', thStatus: 'État', thReasons: 'Raisons en clair', thSample: 'Premières réponses', thAction: 'Décision',
+    thRow: 'Ligne Excel', thStatus: 'État', thReasons: 'Raisons', thSample: 'Premières réponses', thAction: 'Décision',
     stValid: 'Valide', stReview: 'À vérifier',
-    btnKeep: 'Garder comme valide', btnExclude: 'Exclure',
+    btnKeep: 'Garder', btnExclude: 'Exclure',
     sensTitle: 'Tableau de sensibilité avant et après',
     thScale: 'Échelle', thN: 'N', thMean: 'Moyenne (ET)', thAlpha: 'Alpha (α)', thOmega: 'Oméga (ω)', thImpact: 'Effet',
     apaTableNote: 'Note. Statistiques descriptives et cohérence interne avant et après le contrôle multi-indicateurs (Ward et Meade, 2023).',
@@ -196,14 +196,14 @@ const I18N = {
     }
   },
   es: {
-    steps: ['1. Sube tu archivo', '2. Diagnóstico', '3. Resultados y descarga'],
-    dropTitle: 'Arrastra aquí tu Excel (.xlsx) o CSV de encuesta',
-    dropSub: 'Funciona con Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo y LimeSurvey.',
-    dropBtn: 'Elegir archivo desde mi equipo',
-    dropFormats: 'Formatos: .xlsx, .csv, .tsv · Sin límite artificial · Hasta 50 000 filas en tu navegador',
-    lockText: '100 % privado en tu navegador: tu archivo nunca sale de tu equipo · Apto IRB / CEISH / LOPDP / GDPR',
-    demoPrompt: '¿Quieres probar antes de subir tu encuesta?',
-    demoBtn: 'Probar con encuesta de ejemplo (300 respuestas)',
+    steps: ['1. Archivo', '2. Revisión', '3. Resultado'],
+    dropTitle: 'Sube tu encuesta en Excel o CSV',
+    dropSub: 'Sirve con Google Forms, Microsoft Forms, Qualtrics, REDCap, KoBo y LimeSurvey.',
+    dropBtn: 'Elegir archivo',
+    dropFormats: '.xlsx, .csv o .tsv, hasta 50.000 filas.',
+    lockText: 'Tu archivo no sale de tu equipo.',
+    demoPrompt: '¿Aún no tienes una encuesta?',
+    demoBtn: 'Probar con un ejemplo',
     mobTitle: '¿Tu archivo Excel está en tu computadora?',
     mobSub: 'Prueba cómo funciona aquí en tu celular o envíate el enlace por WhatsApp para abrirlo en tu PC.',
     mobWa: 'Enviarme este enlace por WhatsApp',
@@ -211,8 +211,8 @@ const I18N = {
     waText: 'Abrir en mi PC para pasar Google Forms a números y limpiar encuestas Excel gratis (100 % privado): ',
     parsing: 'Leyendo archivo localmente en tu navegador...',
     auditing: 'Analizando respuestas y fiabilidad...',
-    newFile: 'Cargar otro archivo',
-    editColsBtn: 'Ajustar columnas e ítems inversos',
+    newFile: 'Cambiar archivo',
+    editColsBtn: 'Ajustar columnas',
     sheetLabel: 'Hoja de Excel:',
     customTitle: 'Encontramos preguntas con una escala propia',
     customSub: 'Ordénalas de menor (1) a mayor para convertirlas automáticamente a números:',
@@ -229,11 +229,11 @@ const I18N = {
     noItemsSub: 'Si tu archivo tiene varias pestañas, selecciona otra hoja arriba o marca manualmente qué columnas deseas analizar.',
     kpiValid: 'Respuestas válidas',
     kpiReview: 'Para revisar',
-    kpiRel: 'Fiabilidad limpia',
+    kpiRel: 'Fiabilidad',
     kpiConv: 'Conversión lista',
-    kpiScaleNum: 'Numérico validado',
-    kpiTextToNum: 'Texto → números',
-    kpiTimeOk: 'Tiempo analizado',
+    kpiScaleNum: 'Preguntas',
+    kpiTextToNum: 'De texto a número',
+    kpiTimeOk: 'Con tiempo de respuesta',
     relStable: 'Estable',
     relImproved: 'Mejoró',
     relShifted: 'Cambió: reporta ambos',
@@ -266,14 +266,14 @@ const I18N = {
     attrWarnTitle: 'Aviso de balance entre grupos:',
     attrWarnSub: 'Un grupo perdió proporcionalmente más respuestas que otro. Reporta los resultados con y sin exclusiones en tu tesis o artículo.',
     breakdownTitle: '¿Qué señales encontramos?',
-    breakdownHint: 'Conteo de alertas individuales en toda la muestra. En modo Recomendado, una fila solo se marca para revisar si acumula 2 o más señales distintas (o repite siempre la misma opción).',
+    breakdownHint: 'Cuántas veces apareció cada señal. Una sola no basta para marcar una fila.',
     breakdownEmpty: 'No se detectaron alertas con el nivel actual.',
-    inspectorTitle: 'Revisión fila por fila (decisión humana)',
+    inspectorTitle: 'Revisa fila por fila',
     filterFlagged: 'Para revisar',
     filterAll: 'Todas',
-    thRow: 'Fila Excel', thStatus: 'Estado', thReasons: 'Motivos (lenguaje claro)', thSample: 'Primeras respuestas', thAction: 'Decisión',
+    thRow: 'Fila Excel', thStatus: 'Estado', thReasons: 'Motivos', thSample: 'Primeras respuestas', thAction: 'Decisión',
     stValid: 'Válida', stReview: 'Revisar',
-    btnKeep: 'Incluir como válida', btnExclude: 'Excluir',
+    btnKeep: 'Incluir', btnExclude: 'Excluir',
     sensTitle: 'Comparativa Antes vs. Después de limpiar',
     thScale: 'Escala', thN: 'N', thMean: 'Media (DE)', thAlpha: 'Alfa (α)', thOmega: 'Omega (ω)', thImpact: 'Impacto',
     apaTableNote: 'Nota. Comparación de estadísticos descriptivos y consistencia interna entre la muestra bruta y la depurada mediante criterios convergentes multi-indicador (Ward y Meade, 2023).',
@@ -334,14 +334,14 @@ const I18N = {
     }
   },
   pt: {
-    steps: ['1. Envie sua planilha', '2. Diagnóstico', '3. Resultados e download'],
-    dropTitle: 'Arraste aqui sua planilha Excel (.xlsx) ou CSV do questionário',
-    dropSub: 'Compatível com Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo e LimeSurvey.',
-    dropBtn: 'Escolher arquivo do computador',
-    dropFormats: 'Formatos: .xlsx, .csv, .tsv · Sem cadastro · Até 50 000 linhas no seu navegador',
-    lockText: '100 % privado no navegador: seu arquivo nunca sai do computador · Apto CEP / CONEP / LGPD / GDPR',
-    demoPrompt: 'Quer testar antes de enviar sua base?',
-    demoBtn: 'Testar com questionário de exemplo (300 respostas)',
+    steps: ['1. Arquivo', '2. Revisão', '3. Resultado'],
+    dropTitle: 'Envie seu questionário em Excel ou CSV',
+    dropSub: 'Funciona com Google Forms, Microsoft Forms, Qualtrics, REDCap, KoBo e LimeSurvey.',
+    dropBtn: 'Escolher arquivo',
+    dropFormats: '.xlsx, .csv ou .tsv, até 50.000 linhas.',
+    lockText: 'Seu arquivo não sai do seu dispositivo.',
+    demoPrompt: 'Ainda não tem um questionário?',
+    demoBtn: 'Testar com um exemplo',
     mobTitle: 'Sua planilha Excel está no computador?',
     mobSub: 'Teste o exemplo aqui no celular ou envie o link para o seu WhatsApp para abrir no PC.',
     mobWa: 'Enviar este link para meu WhatsApp',
@@ -349,8 +349,8 @@ const I18N = {
     waText: 'Abrir no PC para transformar Google Forms em números e fazer limpeza de dados grátis (100 % privado): ',
     parsing: 'Lendo planilha localmente no navegador...',
     auditing: 'Analisando respostas e consistência...',
-    newFile: 'Carregar outro arquivo',
-    editColsBtn: 'Ajustar colunas e itens invertidos',
+    newFile: 'Trocar arquivo',
+    editColsBtn: 'Ajustar colunas',
     sheetLabel: 'Aba do Excel:',
     customTitle: 'Encontramos perguntas com escala própria',
     customSub: 'Ordene do menor (1) ao maior para converter automaticamente em números:',
@@ -367,11 +367,11 @@ const I18N = {
     noItemsSub: 'Se o Excel tiver várias abas, troque a aba acima ou selecione manualmente as colunas.',
     kpiValid: 'Respostas válidas',
     kpiReview: 'Para revisar',
-    kpiRel: 'Fiabilidade limpa',
+    kpiRel: 'Confiabilidade',
     kpiConv: 'Conversão pronta',
-    kpiScaleNum: 'Numérico validado',
-    kpiTextToNum: 'Texto → números',
-    kpiTimeOk: 'Tempo analisado',
+    kpiScaleNum: 'Perguntas',
+    kpiTextToNum: 'De texto a número',
+    kpiTimeOk: 'Com tempo de resposta',
     relStable: 'Estável',
     relImproved: 'Melhorou',
     relShifted: 'Mudou: reporte ambos',
@@ -404,14 +404,14 @@ const I18N = {
     attrWarnTitle: 'Aviso de equilíbrio entre grupos:',
     attrWarnSub: 'Um grupo perdeu proporcionalmente mais respostas que outro. Reporte os resultados com e sem exclusões no TCC ou artigo.',
     breakdownTitle: 'Quais sinais encontramos?',
-    breakdownHint: 'Contagem de alertas individuais na amostra. No modo Recomendado, uma linha só vai para revisão se acumular 2 ou mais sinais independentes (ou repetir sempre a mesma opção).',
+    breakdownHint: 'Quantas vezes cada sinal apareceu. Um só não basta para marcar uma linha.',
     breakdownEmpty: 'Nenhum alerta encontrado com o critério atual.',
-    inspectorTitle: 'Revisão linha por linha (decisão humana)',
+    inspectorTitle: 'Revise linha por linha',
     filterFlagged: 'Para revisar',
     filterAll: 'Todas',
-    thRow: 'Linha Excel', thStatus: 'Status', thReasons: 'Motivos (linguagem clara)', thSample: 'Primeiras respostas', thAction: 'Decisão',
+    thRow: 'Linha Excel', thStatus: 'Status', thReasons: 'Motivos', thSample: 'Primeiras respostas', thAction: 'Decisão',
     stValid: 'Válida', stReview: 'Revisar',
-    btnKeep: 'Incluir como válida', btnExclude: 'Excluir',
+    btnKeep: 'Incluir', btnExclude: 'Excluir',
     sensTitle: 'Comparativo Antes vs. Depois da limpeza',
     thScale: 'Escala', thN: 'N', thMean: 'Média (DP)', thAlpha: 'Alfa (α)', thOmega: 'Ômega (ω)', thImpact: 'Impacto',
     apaTableNote: 'Nota. Estatísticas descritivas e consistência interna antes e depois da triagem convergente multi-indicador (Ward & Meade, 2023).',
@@ -472,14 +472,14 @@ const I18N = {
     }
   },
   en: {
-    steps: ['1. Drop file', '2. Auto-check', '3. Results & download'],
-    dropTitle: 'Drop your survey Excel (.xlsx) or CSV file here',
-    dropSub: 'Works with Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo, and LimeSurvey.',
-    dropBtn: 'Choose file from your device',
-    dropFormats: 'Formats: .xlsx, .csv, .tsv · No account · Up to 50,000 rows locally in your browser',
-    lockText: '100% private in your browser: your file never leaves your computer · 0 bytes uploaded · 100% local in your browser',
-    demoPrompt: 'Want to test before loading your own survey?',
-    demoBtn: 'Try built-in 300-row sample survey',
+    steps: ['1. File', '2. Check', '3. Result'],
+    dropTitle: 'Upload your survey in Excel or CSV',
+    dropSub: 'Works with Google Forms, Microsoft Forms, Qualtrics, REDCap, KoBo and LimeSurvey.',
+    dropBtn: 'Choose file',
+    dropFormats: '.xlsx, .csv or .tsv, up to 50,000 rows.',
+    lockText: 'Your file never leaves your device.',
+    demoPrompt: 'No survey yet?',
+    demoBtn: 'Try an example',
     mobTitle: 'Is your Excel file on your computer?',
     mobSub: 'Preview the built-in sample here or send this link to yourself so you can open it on desktop.',
     mobWa: 'Send link to myself via WhatsApp',
@@ -487,8 +487,8 @@ const I18N = {
     waText: 'Open on desktop to convert Google Forms Likert text to numbers and clean survey data locally (0-upload): ',
     parsing: 'Reading file locally in your browser...',
     auditing: 'Screening responses and computing reliability...',
-    newFile: 'Load another file',
-    editColsBtn: 'Adjust columns & reverse items',
+    newFile: 'Change file',
+    editColsBtn: 'Adjust columns',
     sheetLabel: 'Excel sheet:',
     customTitle: 'We found questions using a custom text scale',
     customSub: 'Order the options from lowest (1) to highest to convert them into numbers automatically:',
@@ -504,12 +504,12 @@ const I18N = {
     noItemsTitle: 'No numeric or Likert survey columns were found on this sheet',
     noItemsSub: 'If your workbook has multiple tabs, switch sheets above or manually pick columns to include.',
     kpiValid: 'Valid responses',
-    kpiReview: 'Flagged to review',
-    kpiRel: 'Clean reliability',
+    kpiReview: 'To review',
+    kpiRel: 'Reliability',
     kpiConv: 'Conversion ready',
-    kpiScaleNum: 'Numeric verified',
-    kpiTextToNum: 'Text → numbers',
-    kpiTimeOk: 'Duration checked',
+    kpiScaleNum: 'Questions',
+    kpiTextToNum: 'From text to number',
+    kpiTimeOk: 'With response time',
     relStable: 'Stable',
     relImproved: 'Improved',
     relShifted: 'Shifted: report both',
@@ -542,14 +542,14 @@ const I18N = {
     attrWarnTitle: 'Subgroup balance warning:',
     attrWarnSub: 'One subgroup lost disproportionately more responses. Report both raw and screened results transparently.',
     breakdownTitle: 'What signals were found?',
-    breakdownHint: 'Individual alert counts across the sample. Under Recommended mode, a row is only flagged for review when 2+ independent signals converge (or answers are completely flat).',
+    breakdownHint: 'How often each signal appeared. One alone is not enough to flag a row.',
     breakdownEmpty: 'No anomalies flagged under the selected tier.',
-    inspectorTitle: 'Row-by-row review (human-in-the-loop)',
+    inspectorTitle: 'Review row by row',
     filterFlagged: 'Flagged',
     filterAll: 'All rows',
-    thRow: 'Excel Row', thStatus: 'Status', thReasons: 'Plain-language reasons', thSample: 'First answers', thAction: 'Decision',
+    thRow: 'Excel Row', thStatus: 'Status', thReasons: 'Reasons', thSample: 'First answers', thAction: 'Decision',
     stValid: 'Valid', stReview: 'Review',
-    btnKeep: 'Include as valid', btnExclude: 'Exclude',
+    btnKeep: 'Include', btnExclude: 'Exclude',
     sensTitle: 'Before vs. After Sensitivity Table',
     thScale: 'Scale', thN: 'N', thMean: 'Mean (SD)', thAlpha: 'Alpha (α)', thOmega: 'Omega (ω)', thImpact: 'Impact',
     apaTableNote: 'Note. Descriptive statistics and internal consistency before and after convergent multi-indicator screening (Ward & Meade, 2023).',
@@ -660,13 +660,13 @@ const HELP_TIPS = {
     signals: 'Contradictoire : réponses opposées à des questions très proches. Atypique : combinaison de réponses très rare dans le groupe. Répétée : même option cochée plusieurs fois de suite.',
     sens: 'Compare vos moyennes et votre fidélité avant et après le retrait des lignes signalées. « Stable » veut dire que le nettoyage ne déforme pas vos résultats.',
     sha: 'Le code SHA-256 est l\'empreinte unique de votre fichier d\'origine. Il sert seulement si une revue vous demande de prouver que le tableau vient bien de ce fichier.',
-    acadSummary: 'Pour un mémoire ou un article : tableau avant/après et paragraphe APA 7',
-    acadPill: 'Facultatif · Pour un mémoire ou un article',
+    acadSummary: 'Pour votre mémoire : tableau avant/après et paragraphe APA 7',
+    acadPill: 'Facultatif',
     acadIntro: 'Si vous voulez seulement l\'Excel ou le CSV propre, passez cette partie. Pour un mémoire ou un article, le tableau comparatif et le texte de méthode sont prêts ici.',
-    techSummary: 'Détails techniques pour les évaluateurs et R',
-    techPill: 'Facultatif · Avancé',
+    techSummary: 'Détails techniques et code R',
+    techPill: 'Facultatif',
     techIntro: 'Rien à toucher ici pour utiliser votre base propre. Cette zone s\'adresse aux évaluateurs qui demandent un script R, un réglage par pays ou le manifeste SHA-256.',
-    safeOrigin: 'Votre fichier d\'origine n\'est jamais modifié. Si vous rechargez la page, déposez-le à nouveau (2 secondes).'
+    safeOrigin: 'Votre fichier d\'origine n\'est pas modifié.'
   },
   es: {
     rel: 'Mide si tus preguntas son coherentes entre sí (va de 0 a 1; arriba de 0,70 suele ser bueno). Si tu encuesta mezcla varios temas distintos, calcula la fiabilidad por separado para cada tema.',
@@ -675,13 +675,13 @@ const HELP_TIPS = {
     signals: 'Contradictorio: respondió cosas opuestas en preguntas muy parecidas. Atípico: su combinación de respuestas es muy inusual frente al resto del grupo. Repetida: marcó la misma opción muchas veces seguidas.',
     sens: 'Compara tus promedios y fiabilidad antes y después de quitar las filas marcadas. Si dice "Estable", limpiar esos casos no distorsiona tus resultados.',
     sha: 'El código SHA-256 es la huella digital única de tu archivo Excel original (no de BIVEC). Sirve solo si una revista científica te pide demostrar que la tabla salió de ese archivo sin alterarlo.',
-    acadSummary: 'Para tesis o artículo: Comparativa Antes vs. Después y párrafo APA 7',
-    acadPill: 'Opcional · Solo si entregas tesis o paper',
+    acadSummary: 'Para tu tesis: tabla antes y después, y párrafo APA 7',
+    acadPill: 'Opcional',
     acadIntro: 'Si solo necesitas tu Excel o CSV limpio para trabajar, puedes saltar esta sección. Si estás haciendo una tesis o artículo, aquí tienes la comparativa y el texto metodológico listos.',
-    techSummary: 'Detalles técnicos para revisores científicos y R',
-    techPill: 'Opcional · Avanzado',
+    techSummary: 'Detalles técnicos y código R',
+    techPill: 'Opcional',
     techIntro: 'No necesitas tocar nada aquí para usar tu encuesta limpia. Esta zona es solo para revisores académicos que piden código en R, ajustes por país o manifiesto SHA-256.',
-    safeOrigin: 'Tu archivo original nunca se modifica. Si recargas la página, solo vuelve a subirlo (tarda 2 segundos).'
+    safeOrigin: 'Tu archivo original no se modifica.'
   },
   pt: {
     rel: 'Mede se as perguntas são coerentes entre si (vai de 0 a 1; acima de 0,70 costuma ser bom). Se o questionário mistura vários temas, calcule a fiabilidade separadamente por tema.',
@@ -690,13 +690,13 @@ const HELP_TIPS = {
     signals: 'Contraditório: respondeu coisas opostas em perguntas parecidas. Atípico: padrão de respostas muito incomum frente ao resto do grupo. Repetida: marcou a mesma opção várias vezes seguidas.',
     sens: 'Compara suas médias e fiabilidade antes e depois de remover as linhas marcadas. Se indicar "Estável", a limpeza não distorceu os resultados.',
     sha: 'O código SHA-256 é a impressão digital única do seu arquivo original. Serve apenas para comprovar rastreabilidade em revisões científicas.',
-    acadSummary: 'Para TCC ou artigo: Comparativo Antes vs. Depois e texto ABNT / APA 7',
-    acadPill: 'Opcional · Só para TCC ou pesquisa',
+    acadSummary: 'Para seu TCC: tabela antes e depois, e texto ABNT / APA 7',
+    acadPill: 'Opcional',
     acadIntro: 'Se você só precisa do Excel ou CSV limpo, pode pular esta parte. Se estiver escrevendo TCC ou artigo, aqui estão a tabela comparativa e a redação prontas.',
-    techSummary: 'Detalhes técnicos para revisores científicos e R',
-    techPill: 'Opcional · Avançado',
+    techSummary: 'Detalhes técnicos e código R',
+    techPill: 'Opcional',
     techIntro: 'Você não precisa alterar nada aqui para usar seu Excel limpo. Área destinada apenas a revisores que pedem script R ou manifesto SHA-256.',
-    safeOrigin: 'Seu arquivo original nunca é alterado. Se recarregar a página, basta enviar novamente (leva 2 segundos).'
+    safeOrigin: 'Seu arquivo original não é alterado.'
   },
   en: {
     rel: 'Measures how consistently your items hang together (0 to 1; above 0.70 is typically good). If your survey mixes several topics, check reliability separately for each topic.',
@@ -705,13 +705,13 @@ const HELP_TIPS = {
     signals: 'Inconsistent/contradiction: opposite answers on similar questions. Unusual: response pattern stands far out from the rest of the sample. Repeated: same option clicked many times in a row.',
     sens: 'Compares means and reliability before vs. after removing flagged rows. "Stable" means screening did not distort your results.',
     sha: 'The SHA-256 hash is a unique digital fingerprint of your original file, useful only if a journal reviewer asks for file provenance.',
-    acadSummary: 'For thesis or journal paper: Before vs. After Table & APA 7 Paragraph',
-    acadPill: 'Optional · Academic reporting',
+    acadSummary: 'For your thesis: before and after table, and APA 7 paragraph',
+    acadPill: 'Optional',
     acadIntro: 'If you only need your clean Excel or CSV, you can skip this section. If you are writing a thesis or paper, your sensitivity table and methods text are ready here.',
-    techSummary: 'Technical details for peer reviewers & R',
-    techPill: 'Optional · Advanced',
+    techSummary: 'Technical details and R code',
+    techPill: 'Optional',
     techIntro: 'You do not need to touch anything here to use your clean dataset. This drawer is only for reviewers who ask for an R script, country calibration, or SHA-256 manifest.',
-    safeOrigin: 'Your original file is never modified. If you refresh the page, just drop it again (takes 2 seconds).'
+    safeOrigin: 'Your original file is not modified.'
   }
 };
 
@@ -1013,9 +1013,9 @@ export function mountCarelessCleaner(rootEl) {
     const names = ds?.diagnostics?.sheetNames || [];
     if (names.length <= 1) return '';
     const cur = ds.diagnostics.sheetIndex || 0;
-    return `<label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:600;">
+    return `<label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8125rem;font-weight:600;">
       ${escHtml(t.sheetLabel)}
-      <select id="caSheetSel" style="min-height:34px;border:1px solid #CBD5E1;border-radius:8px;padding:0 0.5rem;font:inherit;">
+      <select id="caSheetSel" style="min-height:34px;border:1px solid #CBD5E1;border-radius:12px;padding:0 0.5rem;font:inherit;">
         ${names.map((nm, idx) => `<option value="${idx}"${idx === cur ? ' selected' : ''}>${escHtml(nm)}</option>`).join('')}
       </select>
     </label>`;
@@ -1043,7 +1043,7 @@ export function mountCarelessCleaner(rootEl) {
         const base = grp.startZero ? 0 : 1;
         html += `<div class="ca-card">
           <h3>${escHtml(t.customTitle)} (${grp.columns.length})</h3>
-          <p style="font-size:0.85rem;color:var(--ca-muted);margin:0 0 0.5rem;">${escHtml(t.customSub)}</p>
+          <p style="font-size:0.875rem;color:var(--ca-muted);margin:0 0 0.5rem;">${escHtml(t.customSub)}</p>
           ${grp.ignored ? `<div class="ca-alert ca-alert-warn">${escHtml(t.ignoreCustom)}</div>` : `
           <div class="ca-rank-list">
             ${grp.labels.map((lbl, i) => `<div class="ca-rank-item">
@@ -1057,7 +1057,7 @@ export function mountCarelessCleaner(rootEl) {
           </div>`}
           <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-top:0.6rem;">
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-rank-inv="${gIdx}">${escHtml(t.invertOrder)}</button>
-            <label style="font-size:0.82rem;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+            <label style="font-size:0.8125rem;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
               <input type="checkbox" data-rank-zero="${gIdx}" ${grp.startZero ? 'checked' : ''} /> ${escHtml(t.startZero)}
             </label>
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-rank-ign="${gIdx}">${escHtml(t.ignoreCustom)}</button>
@@ -1071,8 +1071,8 @@ export function mountCarelessCleaner(rootEl) {
       const desc = m.distinctK.map(k => `${m.counts[k]} (${k} pts)`).join(' + ');
       html += `<div class="ca-card">
         <h3>${escHtml(t.mixedTitle)}: ${escHtml(desc)}</h3>
-        <p style="font-size:0.85rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.mixedSub)}</p>
-        <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;">
+        <p style="font-size:0.875rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.mixedSub)}</p>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.875rem;">
           <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
             <input type="radio" name="caMixedMode" value="split" ${state.mixedSplitMode === 'split' ? 'checked' : ''} /> <strong>${escHtml(t.mixedSplit)}</strong>
           </label>
@@ -1094,7 +1094,7 @@ export function mountCarelessCleaner(rootEl) {
 
     return `<div class="ca-card" id="caColsCard">
       <h3>${escHtml(t.colsTitle)}</h3>
-      <p style="font-size:0.82rem;color:var(--ca-muted);margin:0 0 0.5rem;">${escHtml(t.colsTip)}</p>
+      <p style="font-size:0.8125rem;color:var(--ca-muted);margin:0 0 0.5rem;">${escHtml(t.colsTip)}</p>
       <div class="ca-col-scroll"><table class="ca-tbl">
         <thead><tr><th>✓</th><th>${escHtml(t.thCol)}</th><th>${escHtml(t.thType)}</th><th>${escHtml(t.thRev)}</th></tr></thead>
         <tbody>
@@ -1105,14 +1105,14 @@ export function mountCarelessCleaner(rootEl) {
             const isAtt = attRe.test(c.name) || attRe.test(c.questionLabel || '');
             return `<tr>
               <td><input type="checkbox" data-col-inc="${c.index}" ${active ? 'checked' : ''} /></td>
-              <td><strong>${escHtml(c.name)}</strong>${isAtt ? ` <span class="ca-badge ca-badge-warn">${escHtml(t.attHint)}</span>` : ''}${c.questionLabel ? `<div style="font-size:0.75rem;color:var(--ca-muted);">${escHtml(c.questionLabel.slice(0, 75))}</div>` : ''}</td>
+              <td><strong>${escHtml(c.name)}</strong>${isAtt ? ` <span class="ca-badge ca-badge-warn">${escHtml(t.attHint)}</span>` : ''}${c.questionLabel ? `<div style="font-size:0.8125rem;color:var(--ca-muted);">${escHtml(c.questionLabel.slice(0, 75))}</div>` : ''}</td>
               <td>${c.textLikertMapping ? `1–${c.k || 5} ${escHtml(t.lblTextSuffix)}` : (c.k ? `${c.min ?? 1}–${c.max ?? c.k}` : c.role)}</td>
               <td>${matJ >= 0 ? `<button type="button" class="ca-btn ca-btn-sm ${isRev ? '' : 'ca-btn-soft'}" data-col-rev="${matJ}">${escHtml(isRev ? t.btnRevYes : t.btnRevNo)}</button>` : '-'}</td>
             </tr>`;
           }).join('')}
         </tbody>
       </table></div>
-      <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.83rem;margin:0.65rem 0;cursor:pointer;">
+      <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.8125rem;margin:0.65rem 0;cursor:pointer;">
         <input type="checkbox" id="caUnipolarChk" ${(state.unipolarOverride !== undefined ? state.unipolarOverride : Boolean(state.audit?.unipolarProtected)) ? 'checked' : ''} />
         <span>${escHtml(t.techUnipolar)}</span>
       </label>
@@ -1302,7 +1302,7 @@ export function mountCarelessCleaner(rootEl) {
           ${['lenient', 'moderate', 'strict'].map(tk => {
             const cnt = a.sensitivity[tk].nExcluded;
             const modCnt = a.sensitivity.moderate.nExcluded;
-            const star = tk === 'moderate' ? '★ ' : '';
+            const star = '';
             const cntTxt = (tk === 'lenient' && cnt === modCnt) ? `(=${cnt})` : `· ${cnt}`;
             return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} ${cntTxt}</button>`;
           }).join('')}
@@ -1358,13 +1358,13 @@ export function mountCarelessCleaner(rootEl) {
                 <td class="ca-c-row"><strong>#${snip.originalRow}</strong>${snip.duration !== null ? ` <span class="ca-c-dur">${snip.duration}s</span>` : ''}</td>
                 <td class="ca-c-st"><span class="ca-badge ${kept ? 'ca-badge-ok' : 'ca-badge-warn'}">${escHtml(kept ? t.stValid : t.stReview)}</span></td>
                 <td class="ca-c-rsn">${reasonsHtml}</td>
-                <td class="ca-c-smp">${escHtml(snip.sample)}</td>
+                <td class="ca-c-smp" data-r="${escHtml(t.thSample)}">${escHtml(snip.sample)}</td>
                 <td class="ca-c-act"><button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-row-toggle="${r.i}">${escHtml(kept ? t.btnExclude : t.btnKeep)}</button></td>
               </tr>`;
             }).join('')}
           </tbody>
         </table></div>
-        ${totalPages > 1 ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;font-size:0.8rem;color:var(--ca-muted);">
+        ${totalPages > 1 ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;font-size:0.8125rem;color:var(--ca-muted);">
           <span>${pageStart + 1}–${Math.min(pageStart + pageSize, allFilteredRows.length)} / ${allFilteredRows.length}</span>
           <div style="display:flex;gap:0.4rem;">
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-page-dir="-1" ${state.inspectorPage <= 0 ? 'disabled' : ''}>←</button>
@@ -1376,8 +1376,8 @@ export function mountCarelessCleaner(rootEl) {
       <!-- Signal Breakdown -->
       <div class="ca-card">
         <h3>${escHtml(t.breakdownTitle)}${helpTip(ht.signals)}</h3>
-        ${t.breakdownHint ? `<p style="font-size:0.82rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.breakdownHint)}</p>` : ''}
-        ${activeBuckets.length === 0 ? `<p style="font-size:0.86rem;color:var(--ca-muted);margin:0;">${escHtml(t.breakdownEmpty)}</p>` : `
+        ${t.breakdownHint ? `<p style="font-size:0.8125rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.breakdownHint)}</p>` : ''}
+        ${activeBuckets.length === 0 ? `<p style="font-size:0.875rem;color:var(--ca-muted);margin:0;">${escHtml(t.breakdownEmpty)}</p>` : `
           <div class="ca-bars">${activeBuckets.map(([bk, cnt]) => `
             <div class="ca-bar-row">
               <span>${escHtml(t.buckets[bk] || bk)}</span>
@@ -1392,7 +1392,7 @@ export function mountCarelessCleaner(rootEl) {
         <div class="ca-details-body">
           <p class="ca-details-intro">${escHtml(ht.acadIntro)}</p>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
-            <h3 style="margin:0;font-size:0.95rem;">${escHtml(t.sensTitle)}${helpTip(ht.sens)}</h3>
+            <h3 style="margin:0;font-size:0.9375rem;">${escHtml(t.sensTitle)}${helpTip(ht.sens)}</h3>
             ${!state.bootDone ? `<button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caBootBtn" ${state.bootLoading ? 'disabled' : ''}>${escHtml(state.bootLoading ? t.bootRunning : t.bootBtn)}</button>` : '<span class="ca-badge ca-badge-ok">✓ Bootstrap IC 95 %</span>'}
           </div>
           <div class="ca-tbl-wrap"><table class="ca-tbl">
@@ -1411,7 +1411,7 @@ export function mountCarelessCleaner(rootEl) {
                   <td>${sens.nRaw} → ${counts.nClean}</td>
                   <td>${fmtLocaleNum(sc.meanRaw, 2, locale)} (${fmtLocaleNum(sc.sdRaw, 2, locale)}) → ${fmtLocaleNum(sc.meanClean, 2, locale)} (${fmtLocaleNum(sc.sdClean, 2, locale)})</td>
                   <td>${fmtLocaleNum(sc.alphaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.alphaClean, 3, locale)}</strong>${escHtml(ciAl)}</td>
-                  <td>${multiOm ? '<span style="color:var(--ca-muted);font-size:0.78rem;">N/A (multidim.)</span>' : `${fmtLocaleNum(sc.omegaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.omegaClean, 3, locale)}</strong>${escHtml(ciOm)}`}</td>
+                  <td>${multiOm ? '<span style="color:var(--ca-muted);font-size:0.8125rem;">N/A (multidim.)</span>' : `${fmtLocaleNum(sc.omegaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.omegaClean, 3, locale)}</strong>${escHtml(ciOm)}`}</td>
                   <td><span class="ca-badge ${shift ? 'ca-badge-warn' : 'ca-badge-ok'}">${escHtml(shift ? t.relShifted : t.relStable)}</span></td>
                 </tr>`;
               }).join('')}
@@ -1419,7 +1419,7 @@ export function mountCarelessCleaner(rootEl) {
           </table></div>
 
           <div style="margin-top:1.15rem;">
-            <h3 style="margin:0 0 0.5rem;font-size:0.95rem;">${escHtml(t.proseTitle)}</h3>
+            <h3 style="margin:0 0 0.5rem;font-size:0.9375rem;">${escHtml(t.proseTitle)}</h3>
             <div class="ca-tabs">
               ${Object.entries(t.tabs).map(([tk, lbl]) => `<button type="button" class="ca-tab ${state.proseTab === tk ? 'is-on' : ''}" data-prose="${tk}">${escHtml(lbl)}</button>`).join('')}
             </div>
@@ -1446,7 +1446,7 @@ export function mountCarelessCleaner(rootEl) {
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlJsonBtn">${escHtml(t.dlJson)}</button>
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlRawCsvBtn">${escHtml(t.dlRawCsv)}</button>
           </div>
-          <p style="font-size:0.76rem;color:var(--ca-muted);margin:0.5rem 0 0;word-break:break-all;">
+          <p style="font-size:0.8125rem;color:var(--ca-muted);margin:0.5rem 0 0;word-break:break-all;">
             CarelessAudit v${escHtml(a.engineVersion)} (MIT) · SHA-256: <code>${escHtml(ds.sha256 || 'local')}</code>${helpTip(ht.sha)}
           </p>
         </div>

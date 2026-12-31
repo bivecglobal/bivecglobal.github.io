@@ -19,15 +19,15 @@
 .st-net-vars-box { max-height: 225px; overflow-y: auto; overflow-x: hidden; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.42rem; background: #F8FAFC; display: flex; flex-direction: column; gap: 0.32rem; }
 .st-net-var-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 70px; gap: 0.38rem; align-items: center; padding: 0.24rem 0.35rem; border-radius: 7px; background: #FFFFFF; border: 1px solid #E2E8F0; min-width: 0; }
 .st-net-var-row label { font-size: 0.8125rem; font-weight: 600; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; min-width: 0; }
-.st-net-comm-inp { width: 100%; box-sizing: border-box; padding: 0.2rem 0.34rem; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.78rem; font-weight: 600; color: #142B47; background: #F8FAFC; min-width: 0; }
+.st-net-comm-inp { width: 100%; box-sizing: border-box; padding: 0.2rem 0.34rem; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.8125rem; font-weight: 600; color: #142B47; background: #F8FAFC; min-width: 0; }
 
 .st-net-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
 .st-net-kpi { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #142B47; border-radius: 12px; padding: 0.75rem 0.85rem; min-width: 0; }
 .st-net-kpi.is-bridge { border-top-color: #D97706; }
 .st-net-kpi.is-teal { border-top-color: #0F766E; }
-.st-net-kpi-lbl { display: block; font-size: 0.78rem; font-weight: 600; color: #475569; margin-bottom: 0.22rem; }
+.st-net-kpi-lbl { display: block; font-size: 0.8125rem; font-weight: 600; color: #475569; margin-bottom: 0.22rem; }
 .st-net-kpi-val { display: block; font-size: 1rem; font-weight: 700; color: #0F172A; line-height: 1.24; overflow-wrap: anywhere; }
-.st-net-kpi-sub { display: block; font-size: 0.78rem; color: #475569; margin-top: 0.2rem; }
+.st-net-kpi-sub { display: block; font-size: 0.8125rem; color: #475569; margin-top: 0.2rem; }
 
 .st-net-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 0.9rem 1rem; min-width: 0; }
 .st-net-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0.35rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.65rem; margin-bottom: 0.85rem; max-width: 100%; }

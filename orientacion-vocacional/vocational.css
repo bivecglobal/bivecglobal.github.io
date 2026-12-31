@@ -43,7 +43,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -230,7 +230,7 @@ body {
   border-radius: 12px;
   padding: 0.8rem 0.95rem;
 }
-.voc-kpi-card small { display: block; font-size: 0.74rem; color: var(--v-muted); font-weight: 600; }
+.voc-kpi-card small { display: block; font-size: 0.8125rem; color: var(--v-muted); font-weight: 600; }
 .voc-kpi-card strong { font-size: 1.375rem; color: var(--v-brand); font-variant-numeric: tabular-nums; }
 
 .voc-bat-bar {
@@ -360,7 +360,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -395,7 +395,7 @@ body {
   border-radius: 12px;
   border: 1px solid var(--v-line-s);
   background: #FFFFFF;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--v-ink);
   cursor: pointer;
@@ -406,7 +406,7 @@ body {
   line-height: 1.1;
   font-family: inherit;
 }
-.voc-opt-mini span { font-size: 0.64rem; font-weight: 500; color: var(--v-muted); }
+.voc-opt-mini span { font-size: 0.8125rem; font-weight: 500; color: var(--v-muted); }
 .voc-opt-mini.is-sel { background: var(--v-teal); color: #FFFFFF; border-color: var(--v-teal); }
 .voc-opt-mini.is-sel span { color: #CCFBF1; }
 .voc-stage-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
@@ -464,7 +464,7 @@ body {
 .voc-bar-top { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.22rem; }
 .voc-bar-track { height: 9px; border-radius: 999px; background: var(--v-line); overflow: hidden; }
 .voc-bar-fill { height: 100%; background: var(--v-brand); border-radius: 999px; }
-.voc-bar-desc { margin: 0.2rem 0 0; font-size: 0.77rem; color: var(--v-muted); }
+.voc-bar-desc { margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--v-muted); }
 
 /* Connected Big Five panel */
 .voc-b5-connected-pill {
@@ -473,7 +473,7 @@ body {
   gap: 0.35rem;
   padding: 0.22rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   background: var(--v-teal-soft);
   color: var(--v-teal);
@@ -498,7 +498,7 @@ body {
 .voc-diag-card p { margin: 0; color: var(--v-muted); }
 .voc-diag-watch { background: var(--v-warn-bg); border-color: #FDE68A; border-left: 4px solid var(--v-warn-bd); }
 .voc-diag-ok { background: var(--v-teal-soft); border-color: #99F6E4; border-left: 4px solid var(--v-teal); }
-.voc-diag-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+.voc-diag-tag { display: inline-block; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
 
 /* Career cards */
 .voc-careers-grid {
@@ -517,8 +517,8 @@ body {
   gap: 0.5rem;
 }
 .voc-career-head { display: flex; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
-.voc-rank-pill { font-size: 0.75rem; font-weight: 700; background: #EEF3F9; color: var(--v-brand); padding: 0.2rem 0.55rem; border-radius: 999px; }
-.voc-code-pill { font-size: 0.73rem; font-weight: 600; color: var(--v-muted); background: var(--v-sub); border: 1px solid var(--v-line); padding: 0.16rem 0.5rem; border-radius: 999px; }
+.voc-rank-pill { font-size: 0.8125rem; font-weight: 700; background: #EEF3F9; color: var(--v-brand); padding: 0.2rem 0.55rem; border-radius: 999px; }
+.voc-code-pill { font-size: 0.8125rem; font-weight: 600; color: var(--v-muted); background: var(--v-sub); border: 1px solid var(--v-line); padding: 0.16rem 0.5rem; border-radius: 999px; }
 .voc-career-card h4 { margin: 0; font-size: 1rem; line-height: 1.3; color: var(--v-ink); }
 .voc-labor-kpi {
   display: grid;
@@ -529,12 +529,12 @@ body {
   border-radius: 12px;
   padding: 0.6rem 0.75rem;
 }
-.voc-labor-kpi small { display: block; font-size: 0.71rem; color: var(--v-muted); }
+.voc-labor-kpi small { display: block; font-size: 0.8125rem; color: var(--v-muted); }
 .voc-labor-kpi strong { font-size: 0.8125rem; color: var(--v-ink); }
 .voc-career-sub, .voc-career-b5 { margin: 0; font-size: 0.8125rem; color: var(--v-muted); line-height: 1.48; }
 .voc-watch-txt { color: var(--v-warn-ink); }
 .voc-src-bar { font-size: 0.8125rem; color: var(--v-muted); background: var(--v-sub); border: 1px solid var(--v-line); border-radius: 12px; padding: 0.7rem 0.9rem; margin-top: 0.6rem; }
-.voc-nc-pill { font-size: 0.78rem; color: var(--v-warn-ink); background: var(--v-warn-bg); border: 1px solid #FDE68A; border-radius: 12px; padding: 0.55rem 0.8rem; margin-top: 0.5rem; }
+.voc-nc-pill { font-size: 0.8125rem; color: var(--v-warn-ink); background: var(--v-warn-bg); border: 1px solid #FDE68A; border-radius: 12px; padding: 0.55rem 0.8rem; margin-top: 0.5rem; }
 .voc-note-box { background: var(--v-sub); border: 1px solid var(--v-line); border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.875rem; color: var(--v-muted); }
 
 /* Export / Classroom / APA Citation Cards */
@@ -569,7 +569,7 @@ body {
   gap: 0.7rem;
   margin: 0.8rem 0;
 }
-.voc-field label { display: block; font-size: 0.77rem; font-weight: 600; color: var(--v-muted); margin-bottom: 0.25rem; }
+.voc-field label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--v-muted); margin-bottom: 0.25rem; }
 .voc-field input, .voc-field select { width: 100%; }
 
 /* Tables, Editorial Blocks & Satellite Cards */
@@ -599,7 +599,7 @@ body {
 .voc-card-link:hover { border-color: var(--v-brand); background: var(--v-sub); }
 .voc-card-link strong { font-size: 0.9375rem; color: var(--v-ink); }
 .voc-card-link span { font-size: 0.8125rem; color: var(--v-muted); line-height: 1.45; }
-.voc-card-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--v-teal); }
+.voc-card-tag { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--v-teal); }
 
 .voc-fig { margin: 1.25rem 0; border: 1px solid var(--v-line); border-radius: 16px; overflow: hidden; background: #FFFFFF; }
 .voc-fig img { width: 100%; height: auto; display: block; }
@@ -616,7 +616,7 @@ body {
   border: 1px solid var(--v-line);
   border-radius: 12px;
   background: var(--v-sub);
-  font-size: 0.79rem;
+  font-size: 0.8125rem;
   color: var(--v-muted);
   line-height: 1.55;
   overflow-wrap: anywhere;

@@ -106,10 +106,10 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v460" />
-  <script src="/shared/bivec-chrome.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v461" />
+  <script src="/shared/bivec-chrome.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261231v461" defer></script>
   <script src="/shared/bivec-prl-factory.js?v=20261231v455" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -120,7 +120,7 @@
     main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
     .crumb{font-size:0.8125rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
     .crumb a{color:var(--muted)} .crumb a:hover{color:var(--brand);text-decoration:underline}
-    .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.25rem .74rem;border-radius:999px;margin-bottom:.7rem}
+    .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:0.8125rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.25rem .74rem;border-radius:999px;margin-bottom:.7rem}
     h1{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:700;letter-spacing:-.028em;line-height:1.14;margin:0 0 .6rem;color:var(--ink)}
     h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:2rem 0 .65rem;color:var(--ink)}
     .lead{font-size:1rem;color:var(--muted);max-width:74ch;margin:0 0 1.2rem}
@@ -135,7 +135,7 @@
     .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
     .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.85rem 0 1rem}
     .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem}
-    .kpi span{display:block;font-size:.73rem;color:var(--muted);font-weight:600}
+    .kpi span{display:block;font-size:0.8125rem;color:var(--muted);font-weight:600}
     .kpi strong{font-size:1.125rem;color:var(--brand);font-variant-numeric:tabular-nums}
     .field{margin-bottom:.75rem}
     .field label{display:block;font-size:0.8125rem;font-weight:700;color:var(--muted);margin-bottom:.28rem}
@@ -143,7 +143,7 @@
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:.85rem 0 1rem}
     table{width:100%;border-collapse:collapse;font-size:0.8125rem;min-width:560px}
     th,td{padding:.55rem .72rem;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:middle}
-    th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:.77rem}
+    th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:0.8125rem}
     .btn-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;text-decoration:none}
     .btn:hover{background:var(--brand-hover)}
@@ -164,10 +164,10 @@
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v460" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v460" />
-  <script src="/shared/bivec-movil.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-imagen.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v461" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v461" />
+  <script src="/shared/bivec-movil.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261231v461" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/riesgo-psicosocial-chile/#webpage", "url": "https://somosbivec.com/riesgo-psicosocial-chile/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "url": "https://somosbivec.com/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp", "width": 1200, "height": 1635, "encodingFormat": "image/webp", "caption": "Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bivec-section="tests" data-serie="riesgo">
@@ -314,7 +314,7 @@
     <div style="background:linear-gradient(135deg,#0F243E 0%,#142B47 100%);color:#fff;border-radius:16px;padding:1.2rem 1.3rem;margin-top:.75rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.55rem;">
         <strong style="font-size:1rem;letter-spacing:-0.015em;">Paquete Técnico Comité de Aplicación CEAL-SM (.zip editable · local en tu navegador)</strong>
-        <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
+        <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:0.8125rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
       </div>
       <p style="margin:0 0 .85rem;font-size:0.875rem;color:#E2E8F0;line-height:1.55;">Ahorra horas de redacción al CdA y entrega a tu OAL/DT una carpeta impecable: <strong>1) Informe Maestro 12 Dimensiones Word (.docx)</strong> con matriz de medidas en el origen y articulación Ley Karin, <strong>2) Borrador de Acta del Comité de Aplicación (CdA) firmable (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) con 3 hojas</strong> (12 dimensiones, Carta Gantt 12 meses e Indicadores) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
       <div class="btn-row" style="margin:0;">
@@ -360,7 +360,7 @@
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Así se ve la tabla</h2><figure style="margin:0;"><img src="/riesgo-psicosocial-chile/img/tabla-riesgo-psicosocial-chile.webp" width="1200" height="1635" loading="lazy" decoding="async" alt="Las 12 dimensiones del cuestionario CEAL-SM / SUSESO con medidas sugeridas (ejemplo)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Tabla de la herramienta con datos de ejemplo.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 <!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;"><a href="https://www.suseso.cl/606/articles-695449_recurso_4.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">SUSESO. Manual del método del cuestionario CEAL-SM / SUSESO (2.ª versión, 2023)</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
-  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-26">26 dic 2026</time></span><span>Fuentes: Protocolo de Vigilancia CEAL-SM SUSESO, Ley N.° 16.744 y Ley N.° 21.643 (Chile)</span></div>
+  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.8125rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-26">26 dic 2026</time></span><span>Fuentes: Protocolo de Vigilancia CEAL-SM SUSESO, Ley N.° 16.744 y Ley N.° 21.643 (Chile)</span></div>
 
   <section class="bvc-sst-plan-bridge" aria-label="Planes y proforma institucional" style="margin:1.75rem 0 1.25rem;padding:1.1rem 1.25rem;background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.85rem;">
     <div style="flex:1;min-width:240px;"><strong style="display:block;font-size:0.9375rem;color:#142B47;margin-bottom:.2rem;">¿Necesitas cotización o proforma oficial para Chile (CEAL-SM)?</strong><span style="font-size:0.8125rem;color:#334155;">Compara planes por tamaño de empresa, pago único anual sin suscripción y descarga tu proforma PDF al instante.</span></div>
@@ -476,7 +476,7 @@
     if (!tb) return;
     tb.innerHTML = CL_DIMS.map(function (d, i) {
       var bg = d.lvl === "Alto" ? "#FEF2F2;color:#991B1B;border-color:#FCA5A5" : (d.lvl === "Medio" ? "#FFFBEB;color:#92400E;border-color:#FCD34D" : "#ECFDF5;color:#065F46;border-color:#6EE7B7");
-      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:.73rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:12px;font-weight:700;font-size:0.8125rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Sin mayoría'" + (d.lvl === "Sin mayoría" ? " selected" : "") + ">Sin mayoría (0 puntos)</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><span style='display:inline-flex;align-items:center;gap:4px;white-space:nowrap;'><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:72px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:12px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /><span>%</span></span></td><td style='font-size:0.8125rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
+      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:0.8125rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:12px;font-weight:700;font-size:0.8125rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Sin mayoría'" + (d.lvl === "Sin mayoría" ? " selected" : "") + ">Sin mayoría (0 puntos)</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><span style='display:inline-flex;align-items:center;gap:4px;white-space:nowrap;'><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:72px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:12px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /><span>%</span></span></td><td style='font-size:0.8125rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
     }).join("");
 
     var g = evalClGlobal();

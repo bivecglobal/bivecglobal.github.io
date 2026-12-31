@@ -165,9 +165,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v460" />
-  <script src="/shared/bivec-chrome.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-final.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v461" />
+  <script src="/shared/bivec-chrome.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-final.js?v=20261231v461" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -180,29 +180,29 @@
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
     a { color:inherit; text-decoration:none; }
     main { max-width:920px; margin:0 auto; padding:2.8rem 1.25rem 4.5rem; }
-    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.8125rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
     h1 { font-size:clamp(1.75rem, 3.6vw, 2.35rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
     .lead { font-size:1rem; color:var(--muted); max-width:64ch; margin:0 0 1.75rem; }
     .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .card h2 { font-size:1rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
-    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.8125rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
     .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
     .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:12px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.875rem; color:var(--ink); }
     .one-liner strong { color:var(--ok); }
     .adv-opt { border:1px solid var(--line); border-radius:12px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
     .adv-opt summary { font-size:0.8125rem; font-weight:600; color:var(--brand); cursor:pointer; }
     .adv-opt[open] summary { margin-bottom:0.75rem; }
-    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
+    caption { caption-side:top; text-align:left; font-size:0.8125rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .field { margin-bottom:0.95rem; }
     .field label { display:block; font-size:0.8125rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
-    .field small { display:block; font-size:0.75rem; color:var(--muted-2); margin-top:0.24rem; }
+    .field small { display:block; font-size:0.8125rem; color:var(--muted-2); margin-top:0.24rem; }
     .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid var(--line-strong); border-radius:12px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
     .pill-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
     .pill { height:36px; padding:0 0.8rem; border-radius:12px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
     .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
     .res-hero { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; text-align:center; margin-bottom:1rem; }
-    .res-lbl { font-size:0.76rem; font-weight:600;   color:var(--muted-2); }
+    .res-lbl { font-size:0.8125rem; font-weight:600;   color:var(--muted-2); }
     .res-num { font-size:2.6rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
     .res-sub { font-size:0.8125rem; color:var(--muted); }
     .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.95rem 1rem; font-size:0.8125rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
@@ -236,7 +236,7 @@
     .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.875rem; color:var(--brand); margin-bottom:0.2rem; }
-    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .cross-card span { display:block; font-size:0.8125rem; color:var(--muted); line-height:1.45; }
     .status-msg { font-size:0.8125rem; color:var(--ok); font-weight:600; }
     @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   
@@ -249,12 +249,12 @@
     .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
     .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
     .bvc-br-card strong{display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.18rem;}
-    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-card span{display:block;font-size:0.8125rem;color:#475569;line-height:1.42;}
     .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.8125rem;color:#475569;}
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
-  <script src="/shared/bivec-docx-apa7.js?v=20261231v460" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261231v461" defer></script>
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="es_US" />
   <meta property="og:locale:alternate" content="es_MX" />
@@ -267,13 +267,13 @@
   <meta name="twitter:image" content="https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tamano-muestral-tesis.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v460" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v460" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261231v460" />
-  <script src="/shared/bivec-movil.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-imagen.js?v=20261231v460" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v460">
-  <script src="/shared/bivec-accion.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v461" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v461" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261231v461" />
+  <script src="/shared/bivec-movil.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261231v461" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v461">
+  <script src="/shared/bivec-accion.js?v=20261231v461" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/tamano-muestral-tesis/#webpage", "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tamano-muestral-tesis.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tamano-muestral-tesis.webp", "width": 1200, "height": 729, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Parámetros y cálculo del tamaño muestral (fórmula de Cochran)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/tamano-muestral-tesis/#webpage", "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/", "citation": [{"@type": "ScholarlyArticle", "name": "Cochran, W. G. (1977). Sampling techniques (3rd ed.). Wiley."}, {"@type": "ScholarlyArticle", "name": "Bonett, D. G., & Wright, T. A. (2000). Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65(1), 23–28.", "sameAs": "https://doi.org/10.1007/BF02294183"}]}</script>
 </head>
@@ -553,7 +553,7 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.8125rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 </main>
 
 <script>
@@ -633,7 +633,7 @@ function recalc() {
   bridge.innerHTML = "<strong>Siguiente paso para tu muestra de n = " + nFinal.toLocaleString("es-ES") + " personas (cualquier carrera o encuesta)</strong>"
     + "Genera en 30 segundos tu acta ética adaptada a tu país o valida las preguntas de tu cuestionario propio por juicio de expertos."
     + "<br><a href=\"/herramientas/consentimiento-informado-tesis/\">Generar Consentimiento Informado (Word/PDF)</a> · <a href=\"/herramientas/v-de-aiken/\">Validar encuesta con V de Aiken</a>"
-    + "<span style=\"display:block;margin-top:0.45rem;font-size:0.77rem;color:#475569;font-weight:400;\">¿Tu estudio evalúa personalidad Big Five, depresión/ansiedad (PHQ-9/GAD-7), orientación vocacional, burnout o autoestima? También puedes usar nuestros <a href=\"/evaluacion/\" style=\"margin-top:0;font-weight:600;\">7 instrumentos abiertos gratuitos</a>.</span>";
+    + "<span style=\"display:block;margin-top:0.45rem;font-size:0.8125rem;color:#475569;font-weight:400;\">¿Tu estudio evalúa personalidad Big Five, depresión/ansiedad (PHQ-9/GAD-7), orientación vocacional, burnout o autoestima? También puedes usar nuestros <a href=\"/evaluacion/\" style=\"margin-top:0;font-weight:600;\">7 instrumentos abiertos gratuitos</a>.</span>";
 }
 function copyApa(btn) {
   var txt = document.getElementById("apaOut").textContent;

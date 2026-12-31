@@ -73,7 +73,7 @@ table.bvt-ok th,table.bvt-ok td{white-space:normal!important;min-width:0!importa
 
 /* ---------- barra de navegación abajo ---------- */
 .bvm-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:57;background:#FFFFFF;border-top:1px solid #E2E8F0;padding:0 4px env(safe-area-inset-bottom,0px);transition:transform .22s ease}
-.bvm-tabs a,.bvm-tabs button{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#5C6878;font-family:inherit;font-weight:500;font-size:.72rem;line-height:1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bvm-tabs a,.bvm-tabs button{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#5C6878;font-family:inherit;font-weight:500;font-size:0.8125rem;line-height:1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bvm-tabs [aria-current]{color:#142B47;font-weight:700}
 .bvm-tabs svg{width:23px;height:23px}
 .bvm-tabs [aria-current] svg{stroke-width:2.3}
@@ -392,7 +392,7 @@ html.bvm-js main table.bvt-abre .bvt-t a{position:relative;z-index:1}
 /* resultados: siguen siendo tabla, ajustados al ancho */
 html.bvm-js main .bvt-fija table .bvt-nw{white-space:nowrap!important}
 html.bvm-js main .bvt-fija table{width:100%}
-html.bvm-js main .bvt-fija.bvt-ap table :is(th,td){padding:.5rem .28rem!important;font-size:.76rem!important;letter-spacing:-.01em}
+html.bvm-js main .bvt-fija.bvt-ap table :is(th,td){padding:.5rem .28rem!important;font-size:0.8125rem!important;letter-spacing:-.01em}
 html.bvm-js main .bvt-fija.bvt-ap table tr>:first-child{padding-left:.55rem!important}
 html.bvm-js main .bvt-fija.bvt-ap3{margin-inline:-11px!important;width:auto!important;max-width:none!important}
 html.bvm-js main .bvt-fija.bvt-ap3 table :is(th,td){padding-inline:.17rem!important}

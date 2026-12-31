@@ -1169,12 +1169,12 @@
             `Parcours suggéré (${dsG.nRows} lignes · ${numN} numériques · ${likertN} Likert · ${openN} texte ouvert) :`,
             `Empfohlener Ablauf (${dsG.nRows} Zeilen · ${numN} numerisch · ${likertN} Likert · ${openN} Freitext):`
           );
-          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span><strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
+          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span><strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:0.875rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
         }
       }
       let activePiiScan = null;
       if (!this.state.activeDatasetId && !this.piiDismissed && this.state.dataset && Array.isArray(this.state.dataset.columns) && this.state.dataset.columns.length) {
-        if (ensureAuxScript("/shared/bivec-pii-guard.js?v=20261227v294", "BivecPiiGuard", () => this.renderDynamic())) {
+        if (ensureAuxScript("/shared/bivec-pii-guard.js?v=20261231v461", "BivecPiiGuard", () => this.renderDynamic())) {
           activePiiScan = global.BivecPiiGuard.scanTable(this.state.dataset.columns, this.state.dataset.rows || [], { lang: this.lang });
           if (activePiiScan && activePiiScan.hasPii) {
             banners += global.BivecPiiGuard.renderBannerHtml(activePiiScan, this.lang, {
@@ -1296,7 +1296,7 @@
         const chk = (selectedArr || []).includes(c);
         const sparkHtml = info.spark && info.spark.length
           ? `<span class="st-spark">${info.spark.map(h => `<span style="height:${Math.max(2, Math.round(h * 13))}px"></span>`).join("")}</span>`
-          : `<span style="font-size:.69rem;color:#64748B;flex-shrink:0;">${info.nUnique || ""}</span>`;
+          : `<span style="font-size:0.8125rem;color:#64748B;flex-shrink:0;">${info.nUnique || ""}</span>`;
         return `<label class="st-col-chip${chk ? " checked" : ""}" title="${esc(info.label)}">
           <span class="st-col-chip-main">
             <input type="checkbox" class="${cls}" value="${esc(c)}" aria-label="${esc(info.label)}"${chk ? " checked" : ""} />
@@ -1734,14 +1734,14 @@
                   <button type="button" class="st-class-pill${!act ? " active" : ""}" data-cls-pick="">${esc(t.allClasses)}</button>
                   ${cls.map(c => `<button type="button" class="st-class-pill${act === c.id ? " active" : ""}" data-cls-pick="${c.id}">${esc(c.label)} (${formatCellNum(c.pct, 0, sep)}%)</button>`).join("")}
                 </div>
-                ${illustPills.length ? `<div class="st-illust-row"><strong>${esc(t.illustLabel || "*Variables:")}</strong>${illustPills.map(iv => `<span class="st-illust-pill">${esc(iv.cls)} · *${esc(String(iv.tag).replace(/^\*+/, ""))} (χ²=${formatCellNum(iv.chi2, 1, sep)})</span>`).join("")}</div>` : ""}
-                <div style="font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.5rem;">${esc(t.quotesTitle)}</div>
+                ${illustPills.length ? `<details class="st-illust"><summary>${esc(String(t.illustLabel || "Variables").replace(/[\s:*()]+$/, ""))} (${illustPills.length})</summary><div class="st-illust-row">${illustPills.map(iv => `<span class="st-illust-pill">${esc(iv.cls)} · *${esc(String(iv.tag).replace(/^\*+/, ""))} (χ²=${formatCellNum(iv.chi2, 1, sep)})</span>`).join("")}</div></details>` : ""}
+                <div style="font-size:.9375rem;font-weight:700;margin:.9rem 0 .5rem;">${esc(t.quotesTitle)}</div>
                 <div class="st-quotes-grid">
                   ${quotes.map(q => {
                     const txt = this.highlightQuoteUnicode(q.text, q.hits);
                     const quoteStr = `[${q.docId}, ${q.classLabel}, χ²=${q.score}] "${q.text}"`;
                     return `<div class="st-quote-card">
-                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}"></button></div>
+                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}" aria-label="${esc(t.copyQuote)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
                       <div>${txt}</div>
                     </div>`;
                   }).join("")}
@@ -1756,17 +1756,17 @@
               <span>${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
               <span style="display:inline-flex;align-items:center;gap:.5rem;">
                 <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-0.15em;\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>" : ""} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
-                <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")}</span>
+                <span style="font-size:0.8125rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")}</span>
               </span>
             </summary>
             <div class="st-preprint-grid">
               <label>${esc(t.presetLabel)}
-                <select class="st-select" id="stPresetSel" style="min-height:32px;font-size:.76rem;">
+                <select class="st-select" id="stPresetSel" style="min-height:32px;font-size:0.8125rem;">
                   ${presets.map(p => `<option value="${p.id}"${o.presetId === p.id ? " selected" : ""}>${esc(presL[p.id] || p.label)}</option>`).join("")}
                 </select>
               </label>
               <label>${esc(t.paletteLabel)}
-                <select class="st-select" id="stPalSel" style="min-height:32px;font-size:.76rem;">
+                <select class="st-select" id="stPalSel" style="min-height:32px;font-size:0.8125rem;">
                   <option value="okabe"${o.palette==="okabe"?" selected":""}>${esc(pals.okabe || "Okabe-Ito")}</option>
                   <option value="nature"${o.palette==="nature"?" selected":""}>${esc(pals.nature || "Nature / Science")}</option>
                   <option value="lancet"${o.palette==="lancet"?" selected":""}>${esc(pals.lancet || "The Lancet")}</option>
@@ -1775,14 +1775,14 @@
                 </select>
               </label>
               <label>${esc(t.fontScaleLabel || "Font size")}
-                <select class="st-select" id="stFontScaleSel" style="min-height:32px;font-size:.76rem;">
+                <select class="st-select" id="stFontScaleSel" style="min-height:32px;font-size:0.8125rem;">
                   <option value="1"${Number(o.fontScale||1)===1?" selected":""}>${esc(fOpts["1"] || "100%")}</option>
                   <option value="1.15"${Number(o.fontScale)===1.15?" selected":""}>${esc(fOpts["1.15"] || "+15%")}</option>
                   <option value="1.3"${Number(o.fontScale)===1.3?" selected":""}>${esc(fOpts["1.3"] || "+30%")}</option>
                 </select>
               </label>
               <label>${esc(t.cbLabel)}
-                <select class="st-select" id="stCbSel" style="min-height:32px;font-size:.76rem;">
+                <select class="st-select" id="stCbSel" style="min-height:32px;font-size:0.8125rem;">
                   <option value="normal"${o.colorblind==="normal"?" selected":""}>${esc(t.cbNormal)}</option>
                   <option value="deuter"${o.colorblind==="deuter"?" selected":""}>${esc(t.cbDeuter)}</option>
                   <option value="protan"${o.colorblind==="protan"?" selected":""}>${esc(t.cbProtan)}</option>
@@ -1791,7 +1791,7 @@
                 </select>
               </label>
               <label>${esc(t.outLangLabel)}
-                <select class="st-select" id="stOutLangSel" style="min-height:32px;font-size:.76rem;">
+                <select class="st-select" id="stOutLangSel" style="min-height:32px;font-size:0.8125rem;">
                   <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
                   <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
                   <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
@@ -1801,7 +1801,7 @@
             </div>
           </details>`;
         } else {
-          bodyHtml = `<p style="color:#64748B;font-size:.86rem;">${esc(t.noData)}</p>`;
+          bodyHtml = `<p style="color:#64748B;font-size:0.875rem;">${esc(t.noData)}</p>`;
         }
       } else if (tab === "table") {
         const mat = this.buildTableMatrix();
@@ -1842,7 +1842,7 @@
             <button type="button" class="st-btn st-btn-sm" id="stCopyBibBtn">${esc(t.copyBib)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stDlRisBtn">${esc(risLbl)}</button>
           </div>
-          <div style="font-size:.8rem;line-height:1.55;color:var(--st-muted,#475569);background:var(--st-subtle,#F8FAFC);border:1px solid var(--st-line,#E2E8F0);border-radius:9px;padding:.75rem .9rem;overflow-wrap:anywhere;">
+          <div style="font-size:0.8125rem;line-height:1.55;color:var(--st-muted,#475569);background:var(--st-subtle,#F8FAFC);border:1px solid var(--st-line,#E2E8F0);border-radius:12px;padding:.75rem .9rem;overflow-wrap:anywhere;">
             <div><strong>APA 7:</strong> ${esc(cites.apa)}</div>${extraPreview}
           </div>`;
       } else if (tab === "code") {
@@ -1870,7 +1870,7 @@
         de: ["Sie sehen einen Beispieldatensatz.", "Laden Sie Ihre eigene Excel- oder SPSS-Datei (.sav) für echte Analysen hoch.", "Meine Datei laden"]
       }[this.lang] || ["You are viewing a sample dataset.", "Upload your own Excel or SPSS (.sav) file to analyze your real data.", "Upload my file"];
       const demoBannerHtml = isDemoNow
-        ? `<div class="wb-demo-pill" role="status"><div><strong>${esc(demoL[0])}</strong> ${esc(demoL[1])}</div><button type="button" id="stDemoUploadBtn">${esc(demoL[2])}</button></div>`
+        ? `<div class="wb-demo-pill" role="status"><strong>${esc(demoL[0])}</strong></div>`
         : "";
       const primaryFreeIsTable = this.moduleId === "table1" || !this.lastSvgInfo;
       const primaryFreeLbl = primaryFreeIsTable

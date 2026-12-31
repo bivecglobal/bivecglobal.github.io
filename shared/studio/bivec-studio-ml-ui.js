@@ -511,7 +511,7 @@
       const head = this.tr("Estás viendo un ejemplo de prueba.", "You are viewing a sample dataset.", "Você está vendo um exemplo de teste.", "Vous consultez un exemple de démonstration.", "Sie sehen einen Beispieldatensatz.");
       const sub = this.tr("Sube tu propio Excel o SPSS (.sav) para entrenar modelos con tus datos reales.", "Upload your own Excel or SPSS (.sav) file to train models on your real data.", "Envie seu Excel ou SPSS (.sav) para treinar modelos com seus dados reais.", "Importez votre Excel ou SPSS (.sav) pour entraîner vos modèles.", "Laden Sie Ihre eigene Excel- oder SPSS-Datei (.sav) für echte Analysen hoch.");
       const btnLbl = this.tr("Subir mi archivo", "Upload my file", "Enviar meu arquivo", "Importer mon fichier", "Meine Datei laden");
-      box.innerHTML = `<div class="wb-demo-pill" role="status"><div><strong>${esc(head)}</strong> ${esc(sub)}</div><button type="button" id="mlDemoUpBtn">${esc(btnLbl)}</button></div>`;
+      box.innerHTML = `<div class="wb-demo-pill" role="status"><strong>${esc(head)}</strong></div>`;
       const btn = box.querySelector("#mlDemoUpBtn");
       if (btn) btn.addEventListener("click", () => {
         const fi = this.root.querySelector("#mlFileIn");
@@ -529,7 +529,7 @@
       if (!global.BivecPiiGuard) {
         if (!document.querySelector('script[data-bvc-pii="1"]')) {
           const s = document.createElement("script");
-          s.src = "/shared/bivec-pii-guard.js?v=20261227v294";
+          s.src = "/shared/bivec-pii-guard.js?v=20261231v461";
           s.async = true;
           s.setAttribute("data-bvc-pii", "1");
           s.onload = () => this.renderPiiBanner();
@@ -597,11 +597,11 @@
                 ${esc(t.uploadBtn)}
                 <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" aria-label="${esc(t.uploadBtn)}" />
               </label>
-              <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;word-break:break-word;"></span>
+              <span id="mlDsMeta" style="font-size:0.8125rem;color:#475569;font-weight:600;word-break:break-word;"></span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;flex:1 1 240px;justify-content:flex-end;">
-              <label for="mlDemoSel" style="font-size:.76rem;color:#64748B;font-weight:600;white-space:nowrap;">${esc(t.demoLabel)}:</label>
-              <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;min-width:0;max-width:100%;flex:1 1 180px;">${demoOpts}</select>
+              <label for="mlDemoSel" style="font-size:0.8125rem;color:#64748B;font-weight:600;white-space:nowrap;">${esc(t.demoLabel)}:</label>
+              <select id="mlDemoSel" style="padding:8px 10px;border-radius:12px;border:1px solid #CBD5E1;font-size:0.8125rem;background:#FFF;color:#0F172A;min-width:0;max-width:100%;flex:1 1 180px;">${demoOpts}</select>
             </div>
           </div>
           <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>
@@ -621,7 +621,7 @@
               <div>
                 <div class="st-field">
                   <label for="mlTargetSel">${esc(t.targetLbl)}</label>
-                  <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.86rem;background:#FFF;"></select>
+                  <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:12px;border:1px solid #CBD5E1;font-size:0.875rem;background:#FFF;"></select>
                 </div>
                 <div class="st-field" style="margin-top:10px;">
                   <label for="mlPredSearch">${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
@@ -652,7 +652,7 @@
                     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
                       <div class="st-field">
                         <label for="mlActSel">${esc(t.actLbl)}</label>
-                        <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                        <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:12px;border:1px solid #CBD5E1;font-size:0.8125rem;">
                           <option value="relu">ReLU</option>
                           <option value="gelu">GELU (Transformer)</option>
                           <option value="leaky_relu">LeakyReLU</option>
@@ -670,7 +670,7 @@
                       </div>
                       <div class="st-field">
                         <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
-                        <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                        <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:12px;border:1px solid #CBD5E1;font-size:0.8125rem;">
                           <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
                           <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
                         </select>
@@ -684,7 +684,7 @@
           </details>
         </div>
 
-        <div id="mlErrorBox" style="display:none;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:.86rem;margin-bottom:14px;"></div>
+        <div id="mlErrorBox" style="display:none;padding:12px 14px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:0.875rem;margin-bottom:14px;"></div>
 
         <div id="mlOutputArea" class="bvc-st-panel">
           <div id="mlVerdictBox"></div>
@@ -887,7 +887,7 @@
       wrap.style.display = "block";
       const opts = meta.sheetNames.map(s => `<option value="${esc(s)}"${s === meta.sheetName ? " selected" : ""}>${esc(s)}</option>`).join("");
       const sheetLbl = this.tr("Hoja Excel:", "Excel sheet:", "Planilha Excel:", "Feuille Excel :", "Excel-Blatt:");
-      wrap.innerHTML = `<label for="mlSheetSel" style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">${esc(sheetLbl)}</label><select id="mlSheetSel" aria-label="${esc(sheetLbl)}" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
+      wrap.innerHTML = `<label for="mlSheetSel" style="font-size:0.8125rem;font-weight:700;color:#334155;margin-right:8px;">${esc(sheetLbl)}</label><select id="mlSheetSel" aria-label="${esc(sheetLbl)}" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:0.8125rem;">${opts}</select>`;
       wrap.querySelector("#mlSheetSel").addEventListener("change", async e => {
         const nextDs = await global.BivecStudioIO.parseXlsxBuffer(meta.rawBuffer, { sheetName: e.target.value, fileName: meta.fileName });
         nextDs.meta.rawBuffer = meta.rawBuffer;
@@ -1238,7 +1238,7 @@
         <div class="ml-table-wrap" style="margin-bottom:14px;" tabindex="0">
           <table class="ml-tbl"><thead><tr>${headCols}</tr></thead><tbody>${rowsHtml}</tbody></table>
         </div>
-        <h2 style="margin:8px 0 4px;font-size:.96rem;color:#0F172A;">${esc(this.t.rulesTitle)}</h2>
+        <h2 style="margin:8px 0 4px;font-size:0.9375rem;color:#0F172A;">${esc(this.t.rulesTitle)}</h2>
         <div class="ml-rules-grid">${rulesHtml}</div>
       `;
       this.wireSvgInteractions(body);
@@ -1271,7 +1271,7 @@
         const outW = this.tr("Atípico (&gt; P95)", "Outlier (&gt; P95)", "Atípico (&gt; P95)", "Atypique (&gt; P95)", "Ausreißer (&gt; P95)");
         const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>${rowW} #${a.rowIndex}</td><td>${clW} ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>${outW}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
-          <h2 style="margin:8px 0 8px;font-size:.96rem;">${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h2>
+          <h2 style="margin:8px 0 8px;font-size:0.9375rem;">${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h2>
           <div class="ml-table-wrap" tabindex="0" role="group" aria-label="Results table"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Caso", "Case", "Caso", "Cas", "Fall"))}</th><th>${clW}</th><th>${esc(this.tr("Error MSE", "MSE Error", "Erro MSE", "Erreur MSE", "MSE-Fehler"))}</th><th>${esc(this.tr("Estado", "Status", "Estado", "Statut", "Status"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
@@ -1299,8 +1299,8 @@
         <div style="border:1.5px solid #CBD5E1;border-radius:12px;padding:14px;background:#F8FAFC;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <h2 style="margin:0;font-size:.96rem;color:#0F172A;">${esc(this.t.simTitle)}</h2>
-              <p style="margin:3px 0 0;font-size:.78rem;color:#475569;">${esc(this.t.simSub)}</p>
+              <h2 style="margin:0;font-size:0.9375rem;color:#0F172A;">${esc(this.t.simTitle)}</h2>
+              <p style="margin:3px 0 0;font-size:0.8125rem;color:#475569;">${esc(this.t.simSub)}</p>
             </div>
             <div style="display:flex;gap:6px;">
               <button type="button" class="st-mini-btn${!this.simUseNN ? " active" : ""}" id="mlSimUseWin">${esc(this.t.simWinner)}</button>
@@ -1346,12 +1346,12 @@
 
       box.innerHTML = `
         <div>
-          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#475569;font-weight:700;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
-          <div style="font-size:1.55rem;font-weight:800;margin-top:4px;color:#0F766E;">${mainDisplay}</div>
-          <div style="font-size:.75rem;color:#334155;margin-top:4px;">${esc(this.tr("Objetivo", "Target", "Alvo", "Cible", "Ziel"))}: ${esc(this.lastRes.targetCol)}</div>
+          <div style="font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;color:#475569;font-weight:700;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
+          <div style="font-size:1.55rem;font-weight:700;margin-top:4px;color:#0F766E;">${mainDisplay}</div>
+          <div style="font-size:0.8125rem;color:#334155;margin-top:4px;">${esc(this.tr("Objetivo", "Target", "Alvo", "Cible", "Ziel"))}: ${esc(this.lastRes.targetCol)}</div>
         </div>
         <div>
-          <div style="font-size:.74rem;font-weight:700;color:#334155;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
+          <div style="font-size:0.8125rem;font-weight:700;color:#334155;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
           ${driversHtml}
         </div>
       `;
@@ -1372,7 +1372,7 @@
           <span class="ml-hw-pill ok">${tr("0 bytes de datos subidos · $0 servidor", "0 data bytes uploaded · $0 server", "0 bytes de dados enviados · $0 servidor", "0 octet de données envoyé · 0 $ serveur", "0 Datenbytes hochgeladen · 0 $ Server")}</span>
         </div>
       `;
-      const cdnDisclosure = `<div style="padding:9px 12px;border-radius:9px;background:#F8FAFC;border:1px solid #CBD5E1;color:#334155;font-size:.78rem;line-height:1.45;margin-bottom:10px;">${tr(
+      const cdnDisclosure = `<div style="padding:9px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #CBD5E1;color:#334155;font-size:0.8125rem;line-height:1.45;margin-bottom:10px;">${tr(
         "<strong>Transparencia de red (Nivel 3 opcional):</strong> Niveles 1 y 2 son 100 % sin red. Al pulsar <em>Activar</em> abajo, tu navegador descarga el código <code>@huggingface/transformers</code> y los pesos abiertos Apache-2.0 (~23–68 MB) desde <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> a tu caché local (lote de hasta 300 textos / 512 carac.). <strong>Tus textos jamás salen de tu equipo.</strong>",
         "<strong>Network transparency (opt-in Level 3):</strong> Levels 1 & 2 are 100% offline. Clicking <em>Activate</em> below downloads <code>@huggingface/transformers</code> and Apache-2.0 model weights (~23–68 MB) from <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> into your browser cache (up to 300 texts / 512 chars). <strong>Your text data never leaves your device.</strong>",
         "<strong>Transparência de rede (Nível 3 opcional):</strong> Níveis 1 e 2 são 100% offline. Ao clicar em <em>Ativar</em> abaixo, o navegador baixa <code>@huggingface/transformers</code> e os pesos Apache-2.0 (~23–68 MB) de <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> para o cache local (até 300 textos / 512 carac.). <strong>Seus textos nunca saem do seu dispositivo.</strong>",
@@ -1382,18 +1382,18 @@
 
       const colPicker = textCols.length
         ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-             <label for="mlTextColSel" style="font-size:.8rem;font-weight:700;color:#334155;">${esc(t.l3TextCol)}:</label>
-             <select id="mlTextColSel" aria-label="${esc(t.l3TextCol)}" style="padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.84rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
+             <label for="mlTextColSel" style="font-size:0.8125rem;font-weight:700;color:#334155;">${esc(t.l3TextCol)}:</label>
+             <select id="mlTextColSel" aria-label="${esc(t.l3TextCol)}" style="padding:7px 10px;border-radius:12px;border:1px solid #CBD5E1;font-size:0.8125rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
              <button type="button" id="mlRunInstantNlp" class="st-mini-btn" style="background:#0F766E;color:#FFF;border-color:#0F766E;padding:8px 12px;">${esc(t.l3RunInstant)}</button>
            </div>`
-        : `<div style="padding:12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.84rem;margin-bottom:12px;">${esc(t.l3NoText)}</div>`;
+        : `<div style="padding:12px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:0.8125rem;margin-bottom:12px;">${esc(t.l3NoText)}</div>`;
 
       body.innerHTML = `
-        <p style="margin:0 0 10px;font-size:.84rem;color:#334155;line-height:1.5;">${esc(t.l3Intro)}</p>
+        <p style="margin:0 0 10px;font-size:0.8125rem;color:#334155;line-height:1.5;">${esc(t.l3Intro)}</p>
         ${hwHtml}
         ${cdnDisclosure}
         ${colPicker}
-        <h2 style="margin:6px 0 4px;font-size:.96rem;color:#0F172A;">${esc(t.l3OptInTitle)}</h2>
+        <h2 style="margin:6px 0 4px;font-size:0.9375rem;color:#0F172A;">${esc(t.l3OptInTitle)}</h2>
         <div class="ml-model-cards">
           <div class="ml-model-card">
             <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX / ${this.hw.hasWebGPU ? "WebGPU" : "WASM"}</span>
@@ -1410,7 +1410,7 @@
             <button type="button" class="st-mini-btn" id="mlBtnHfSent" ${!textCols.length ? "disabled" : ""}>${esc(t.l3Activate)}</button>
           </div>
         </div>
-        <div id="mlL3Status" style="font-size:.8rem;color:#475569;margin-bottom:10px;"></div>
+        <div id="mlL3Status" style="font-size:0.8125rem;color:#475569;margin-bottom:10px;"></div>
         <div id="mlL3Output"></div>
       `;
 
@@ -1644,17 +1644,17 @@
       const rCode = global.BivecStudioML.generateRCode(r);
 
       body.innerHTML = `
-        <div style="padding:12px 14px;border-radius:10px;background:#F0FDFA;border:1px solid #99F6E4;margin-bottom:14px;">
+        <div style="padding:12px 14px;border-radius:12px;background:#F0FDFA;border:1px solid #99F6E4;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F766E;">${esc(t.apaTitle)}</strong>
+            <strong style="font-size:0.8125rem;color:#0F766E;">${esc(t.apaTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="apa">${esc(t.codeCopy)}</button>
           </div>
-          <p id="mlApaText" style="margin:0;font-size:.84rem;line-height:1.55;color:#0F172A;">${esc(apa)}</p>
+          <p id="mlApaText" style="margin:0;font-size:0.8125rem;line-height:1.55;color:#0F172A;">${esc(apa)}</p>
         </div>
 
         <div style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F172A;">${esc(t.pyTitle)}</strong>
+            <strong style="font-size:0.8125rem;color:#0F172A;">${esc(t.pyTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="py">${esc(t.codeCopy)}</button>
           </div>
           <pre class="ml-code-box" id="mlPyBox">${esc(py)}</pre>
@@ -1662,7 +1662,7 @@
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F172A;">${esc(t.rTitle)}</strong>
+            <strong style="font-size:0.8125rem;color:#0F172A;">${esc(t.rTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="r">${esc(t.codeCopy)}</button>
           </div>
           <pre class="ml-code-box" id="mlRBox">${esc(rCode)}</pre>

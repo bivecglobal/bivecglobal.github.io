@@ -31,46 +31,46 @@
       .bpw-card{width:100%;max-width:448px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.1rem 1.3rem;color:#0F172A;font-family:Inter,InterFallback,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;position:relative;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;}
       .bpw-card button,.bpw-card input,.bpw-card select{font-family:inherit;}
       .bpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.5rem;}
-      .bpw-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.71rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#142B47;background:#EEF2F7;padding:.24rem .6rem;border-radius:999px;}
-      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:40px;height:40px;margin:-6px -6px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;}
+      .bpw-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:0.8125rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#142B47;background:#EEF2F7;padding:.24rem .6rem;border-radius:999px;}
+      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:40px;height:40px;margin:-6px -6px 0 0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;}
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
-      .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#0F172A;margin:0 0 .25rem;}
+      .bpw-h{font-size:1.0625rem;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#0F172A;margin:0 0 .25rem;}
       .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;background:#EEF3F8;padding:3px;border-radius:12px;margin:0 0 .75rem;}
       .bpw-tabs.tres{grid-template-columns:repeat(3,minmax(0,1fr));}
-      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:9px;min-height:38px;padding:.34rem .5rem;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
-      .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
+      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:12px;min-height:38px;padding:.34rem .5rem;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
+      .bpw-tab small{font-size:0.8125rem;font-weight:500;color:#475569;}
       .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
       .bpw-tab.active small{color:#0F766E;font-weight:600;}
-      .bpw-free-note{margin-top:.6rem;padding:.52rem .7rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;font-size:.73rem;line-height:1.42;color:#475569;text-align:left;}
+      .bpw-free-note{margin-top:.6rem;padding:.52rem .7rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;font-size:0.8125rem;line-height:1.42;color:#475569;text-align:left;}
       .bpw-free-note strong{color:#0F172A;}
       .bpw-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .5rem;margin:.25rem 0 .65rem;}
-      .bpw-price{font-size:1.48rem;font-weight:800;color:#142B47;letter-spacing:-.02em;white-space:nowrap;}
-      .bpw-term{font-size:.8rem;color:#64748B;font-weight:500;}
-      .bpw-target{display:flex;align-items:center;gap:.45rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.45rem .7rem;font-size:.79rem;color:#334155;margin-bottom:.7rem;}
+      .bpw-price{font-size:1.5rem;font-weight:700;color:#142B47;letter-spacing:-.02em;white-space:nowrap;}
+      .bpw-term{font-size:0.8125rem;color:#64748B;font-weight:500;}
+      .bpw-target{display:flex;align-items:center;gap:.45rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:.45rem .7rem;font-size:0.8125rem;color:#334155;margin-bottom:.7rem;}
       .bpw-target strong{color:#0F172A;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
       .bpw-list{list-style:none;margin:0 0 .85rem;padding:0;display:flex;flex-direction:column;gap:.42rem;}
-      .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;line-height:1.38;color:#1E293B;}
+      .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:0.8125rem;line-height:1.38;color:#1E293B;}
       .bpw-list li svg{color:#0F766E;flex-shrink:0;margin-top:2px;}
-      .bpw-btn{width:100%;min-height:44px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
+      .bpw-btn{width:100%;min-height:44px;border-radius:12px;border:1px solid transparent;font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
       .bpw-btn-primary{background:#142B47;border-color:#142B47;color:#fff;}
       .bpw-btn-primary:hover{background:#0D1E33;border-color:#0D1E33;}
       .bpw-btn-primary:disabled{opacity:.6;cursor:wait;}
       .bpw-btn-ghost{background:#EEF3F8;color:#142B47;border-color:#D7E2EE;margin-top:.45rem;}
       .bpw-btn-ghost:hover{background:#E2EBF4;border-color:#B8C8DC;}
-      @media(max-width:680px){.bpw-btn{min-height:48px;border-radius:12px;font-size:.93rem;}}
-      .bpw-switch{margin-top:.55rem;text-align:center;font-size:.77rem;color:#475569;}
+      @media(max-width:680px){.bpw-btn{min-height:48px;border-radius:12px;font-size:0.9375rem;}}
+      .bpw-switch{margin-top:.55rem;text-align:center;font-size:0.8125rem;color:#475569;}
       .bpw-link{background:none;border:none;padding:0;color:#142B47;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
-      .bpw-trust{margin-top:.5rem;text-align:center;font-size:.72rem;color:#64748B;line-height:1.38;}
-      .bpw-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.8rem;margin-top:.65rem;}
+      .bpw-trust{margin-top:.5rem;text-align:center;font-size:0.8125rem;color:#64748B;line-height:1.38;}
+      .bpw-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:.8rem;margin-top:.65rem;}
       .bpw-field{margin-bottom:.55rem;}
-      .bpw-field label{display:block;font-size:.75rem;font-weight:600;color:#334155;margin-bottom:.22rem;}
-      .bpw-field input{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #CBD5E1;border-radius:8px;padding:.45rem .7rem;font:inherit;font-size:16px;background:#fff;color:#0F172A;}
-      .bpw-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:.48rem .68rem;font-size:.78rem;margin-bottom:.65rem;}
+      .bpw-field label{display:block;font-size:0.8125rem;font-weight:600;color:#334155;margin-bottom:.22rem;}
+      .bpw-field input{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #CBD5E1;border-radius:12px;padding:.45rem .7rem;font:inherit;font-size:16px;background:#fff;color:#0F172A;}
+      .bpw-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:12px;padding:.48rem .68rem;font-size:0.8125rem;margin-bottom:.65rem;}
       .bpw-ok{text-align:center;padding:1.1rem .5rem;}
       .bpw-ok-ic{width:44px;height:44px;border-radius:999px;background:#ECFDF5;color:#0F766E;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.6rem;}
       @media(max-width:600px){
         .bpw-bg{padding:0;align-items:flex-end;}
-        .bpw-card{border-radius:18px 18px 0 0;max-width:100%;padding:1.15rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom,0px));}
+        .bpw-card{border-radius:16px 16px 0 0;max-width:100%;padding:1.15rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom,0px));}
       }
     `;
     document.head.appendChild(st);
@@ -944,7 +944,7 @@
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
           <h3 id="bpwTitle" class="bpw-h">${esc(pwT.actTitle)}</h3>
-          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">${esc(pwT.actDesc)}</p>
+          <p style="font-size:0.8125rem;color:#475569;margin:.3rem 0 0;">${esc(pwT.actDesc)}</p>
         </div>
       `;
       return;
@@ -956,7 +956,7 @@
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
           <h3 id="bpwTitle" class="bpw-h">${esc(pwT.okTitle)}</h3>
-          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 .85rem;">${esc(hasCb ? pwT.okDescAuto : pwT.okDescManual)}</p>
+          <p style="font-size:0.8125rem;color:#475569;margin:.3rem 0 .85rem;">${esc(hasCb ? pwT.okDescAuto : pwT.okDescManual)}</p>
           ${hasCb ? "" : `<button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close(true)">${esc(pwT.continueBtn)}</button>`}
         </div>
       `;
@@ -966,14 +966,14 @@
     if (_ctx.view === "request_sent") {
       const rq = REQ_X[getPwLang()];
       if (rq) {
-        card.innerHTML = `<div class="bpw-ok"><div class="bpw-ok-ic">${SVG_CHECK}</div><h3 id="bpwTitle" class="bpw-h">${esc(rq[0])}</h3><p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">${esc(rq[1])} <strong>${esc(_ctx.requestCode || "")}</strong>.<br>${esc(rq[2])} <strong>${esc(_ctx.reqEmail || "")}</strong>. ${esc(rq[3])}</p><a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("BIVEC · " + (_ctx.requestCode || ""))}">${esc(rq[4])}</a><button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button></div>`;
+        card.innerHTML = `<div class="bpw-ok"><div class="bpw-ok-ic">${SVG_CHECK}</div><h3 id="bpwTitle" class="bpw-h">${esc(rq[0])}</h3><p style="font-size:0.8125rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">${esc(rq[1])} <strong>${esc(_ctx.requestCode || "")}</strong>.<br>${esc(rq[2])} <strong>${esc(_ctx.reqEmail || "")}</strong>. ${esc(rq[3])}</p><a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("BIVEC · " + (_ctx.requestCode || ""))}">${esc(rq[4])}</a><button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button></div>`;
         return;
       }
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
           <h3 id="bpwTitle" class="bpw-h">Solicitud registrada</h3>
-          <p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">
+          <p style="font-size:0.8125rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">
             Código de seguimiento: <strong>${esc(_ctx.requestCode || "")}</strong>.<br>
             Recibimos tu solicitud para <strong>${esc(_ctx.reqEmail || "")}</strong>. Te responderemos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles con las instrucciones de pago y activación.
           </p>
@@ -997,7 +997,7 @@
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <h3 id="bpwTitle" class="bpw-h">${esc(pwT.profTitle)}</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
+        <p style="font-size:0.8125rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           ${esc(pwT.profDesc)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
@@ -1040,7 +1040,7 @@
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <h3 id="bpwTitle" class="bpw-h">${esc(pwT.reqTitle)} ${esc(targetTxt)}</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
+        <p style="font-size:0.8125rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           ${pwT.reqDesc}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
@@ -1080,14 +1080,14 @@
         <h3 id="bpwTitle" class="bpw-h">${esc(_ctx.activePlan === "report_pass" ? (mode === "register" ? av().reg : av().log) : mode === "register"
           ? (isPassAuth ? pwT.authRegPass : pwT.authRegPro)
           : (isPassAuth ? pwT.authLogPass : pwT.authLogPro))}</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .75rem;line-height:1.45;">
+        <p style="font-size:0.8125rem;color:#475569;margin:0 0 .75rem;line-height:1.45;">
           ${esc(_ctx.activePlan === "report_pass" ? av().desc(PRECIOS.informe) : isPassAuth ? pwT.authDescPass : pwT.authDescPro)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <div id="bpwGoogleWrap" style="margin:0 0 .65rem;">
           <div id="bpwGoogleSlot" style="min-height:44px;display:flex;justify-content:center;align-items:center;"></div>
-          <div id="bpwGoogleStatus" style="min-height:16px;font-size:.76rem;color:#475569;text-align:center;margin-top:3px;" aria-live="polite"></div>
-          <div style="display:flex;align-items:center;gap:10px;margin:.55rem 0 .2rem;color:#64748B;font-size:.76rem;">
+          <div id="bpwGoogleStatus" style="min-height:16px;font-size:0.8125rem;color:#475569;text-align:center;margin-top:3px;" aria-live="polite"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin:.55rem 0 .2rem;color:#64748B;font-size:0.8125rem;">
             <span style="flex:1;height:1px;background:#E2E8F0;"></span>
             <span>${esc(_pwLang === "en" ? "or with email" : _pwLang === "pt" ? "ou com e-mail" : _pwLang === "fr" ? "ou par e-mail" : _pwLang === "de" ? "oder mit E-Mail" : "o con correo electrónico")}</span>
             <span style="flex:1;height:1px;background:#E2E8F0;"></span>

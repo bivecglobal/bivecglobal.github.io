@@ -38,7 +38,7 @@ body[data-serie]>main:not(.smr-main):not(.vol-main){box-sizing:border-box}
 @media(min-width:901px){
 body[data-serie]>main[data-medida]{max-width:1160px!important;padding-left:20px!important;padding-right:20px!important}
 body[data-serie] :is(.wrap,.vp-wrap,.smr-in):not(.vp-wrap .vp-wrap){max-width:1160px;padding-left:20px;padding-right:20px}
-body[data-serie] h1+div[style*="font-size:0.78rem"]{max-width:740px}
+body[data-serie] h1+div[style*="font-size:0.8125rem"]{max-width:740px}
 body[data-serie]>main[data-medida="lectura"]>:is(p,ul,ol){max-width:76ch}
 }
 /* Enlaces sin estilo propio */

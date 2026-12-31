@@ -838,11 +838,11 @@
     bar.innerHTML =
       '<div style="flex:1 1 240px;">✓ <strong>Word (.docx) téléchargé.</strong> Partagez-le avec votre directeur, directrice ou équipe, ou passez à l\'étape suivante :</div>' +
       '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
-        '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.3rem;background:#0F766E;color:#fff;font-weight:700;padding:0.36rem 0.68rem;border-radius:8px;text-decoration:none;white-space:nowrap;">WhatsApp</a>' +
-        '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copiar enlace</button>' +
+        '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.3rem;background:#0F766E;color:#fff;font-weight:700;padding:0.36rem 0.68rem;border-radius:12px;text-decoration:none;white-space:nowrap;">WhatsApp</a>' +
+        '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:12px;cursor:pointer;white-space:nowrap;">Copier le lien</button>' +
         '<a href="' + next.href + '" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">' + next.label + '</a>' +
         studioBridge +
-        '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="position:absolute;top:0;right:0;width:44px;height:44px;background:none;border:none;color:#CBD5E1;font-size:1.3rem;line-height:1;cursor:pointer;padding:0;">×</button>' +
+        '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="position:absolute;top:0;right:0;width:44px;height:44px;background:none;border:none;color:#CBD5E1;font-size:1.25rem;line-height:1;cursor:pointer;padding:0;">×</button>' +
       '</div>';
     var copyBtn = bar.querySelector('[data-bvc-share-copy="1"]');
     if (copyBtn) {
@@ -1103,23 +1103,23 @@
       var st = document.createElement("style");
       st.id = "bvcCiteDrawerStyle";
       st.textContent =
-        ".bvc-cite-d{margin:1.35rem 0 1.25rem;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;color:#334155;font-size:.84rem;line-height:1.55}" +
+        ".bvc-cite-d{margin:1.35rem 0 1.25rem;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;color:#334155;font-size:0.8125rem;line-height:1.55}" +
         ".bvc-cite-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.68rem .95rem;min-height:44px;font-weight:600;color:#1E293B;user-select:none}" +
         ".bvc-cite-d>summary::-webkit-details-marker{display:none}" +
         ".bvc-cite-s-l{display:inline-flex;align-items:center;gap:.45rem;min-width:0}" +
-        ".bvc-cite-s-r{display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:500;color:#64748B;white-space:nowrap}" +
+        ".bvc-cite-s-r{display:inline-flex;align-items:center;gap:.45rem;font-size:0.8125rem;font-weight:500;color:#64748B;white-space:nowrap}" +
         ".bvc-cite-chev{transition:transform .16s ease;display:inline-block}" +
         ".bvc-cite-d[open] .bvc-cite-chev{transform:rotate(180deg)}" +
         ".bvc-cite-bd{padding:0 .95rem .9rem;border-top:1px solid #E2E8F0}" +
         ".bvc-cite-tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.65rem 0 .5rem}" +
         ".bvc-cite-tab{flex:0 0 auto;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;border-radius:999px;padding:.24rem .68rem;font:600 .76rem/1.3 inherit;cursor:pointer;min-height:30px}" +
         ".bvc-cite-tab.on{background:#142B47;border-color:#142B47;color:#FFFFFF}" +
-        ".bvc-cite-pre{margin:0 0 .65rem;padding:.7rem .82rem;border:1px solid #E2E8F0;border-radius:9px;background:#FFFFFF;color:#0F172A;font-size:.8rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}" +
-        ".bvc-cite-pre.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem}" +
+        ".bvc-cite-pre{margin:0 0 .65rem;padding:.7rem .82rem;border:1px solid #E2E8F0;border-radius:12px;background:#FFFFFF;color:#0F172A;font-size:0.8125rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}" +
+        ".bvc-cite-pre.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8125rem}" +
         ".bvc-cite-act{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}" +
-        ".bvc-cite-act button{border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;border-radius:8px;padding:.38rem .78rem;font:600 .78rem/1.2 inherit;cursor:pointer;min-height:36px}" +
+        ".bvc-cite-act button{border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;border-radius:12px;padding:.38rem .78rem;font:600 .78rem/1.2 inherit;cursor:pointer;min-height:36px}" +
         ".bvc-cite-act button.pri{background:#0F766E;border-color:#0F766E;color:#FFFFFF}" +
-        ".bvc-cite-note{margin:.6rem 0 0;font-size:.76rem;color:#64748B;line-height:1.45}" +
+        ".bvc-cite-note{margin:.6rem 0 0;font-size:0.8125rem;color:#64748B;line-height:1.45}" +
         ".bvc-cite-note a{color:#0F766E;text-decoration:underline;text-underline-offset:2px}" +
         "html[data-theme='dark'] .bvc-cite-d{background:#111D30;border-color:#24354F;color:#CBD5E1}" +
         "html[data-theme='dark'] .bvc-cite-d>summary{color:#F1F5F9}" +

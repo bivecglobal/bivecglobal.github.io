@@ -167,10 +167,10 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v460" />
-  <script src="/shared/bivec-chrome.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-final.js?v=20261231v460" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v461" />
+  <script src="/shared/bivec-chrome.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-final.js?v=20261231v461" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261231v461" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -183,18 +183,18 @@
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
     a { color:inherit; text-decoration:none; }
     main { max-width:1020px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
-    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.8125rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
     h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
     .lead { font-size:1rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
     .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .card h2 { font-size:1rem; font-weight:600; margin:0 0 0.85rem; }
-    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.8125rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
     .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
     .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:12px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.875rem; color:var(--ink); }
     .one-liner strong { color:var(--ok); }
-    .mini-guide { font-size:0.76rem; color:var(--muted); background:#EEF3F9; border-radius:12px; padding:0.45rem 0.7rem; margin-bottom:0.5rem; }
-    .id-note { display:none; font-size:0.78rem; color:#0F766E; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:0.48rem 0.72rem; margin-bottom:0.75rem; }
+    .mini-guide { font-size:0.8125rem; color:var(--muted); background:#EEF3F9; border-radius:12px; padding:0.45rem 0.7rem; margin-bottom:0.5rem; }
+    .id-note { display:none; font-size:0.8125rem; color:#0F766E; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:0.48rem 0.72rem; margin-bottom:0.75rem; }
     .rel-verdict { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; border-radius:12px; padding:0.58rem 0.85rem; margin-bottom:0.85rem; font-size:0.8125rem; font-weight:600; border:1px solid var(--line); background:#F8FAFC; color:var(--ink); }
     .rel-verdict.ok { background:var(--ok-soft); border-color:#A7F3D0; color:var(--ok); }
     .rel-verdict.warn { background:var(--warn-soft); border-color:#FDE68A; color:var(--warn); }
@@ -202,22 +202,22 @@
     .adv-card { margin-top:1.35rem; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1rem 1.3rem; }
     .adv-card summary { font-size:0.9375rem; font-weight:600; color:var(--brand); cursor:pointer; }
     .adv-card[open] summary { margin-bottom:0.75rem; }
-    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
+    caption { caption-side:top; text-align:left; font-size:0.8125rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .field { margin-bottom:0.85rem; }
     .field label { display:block; font-size:0.8125rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
     .field textarea { width:100%; min-height:200px; padding:0.65rem 0.75rem; border:1px solid var(--line-strong); border-radius:12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8125rem; line-height:1.48; resize:vertical; }
     .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.6rem; margin-bottom:0.95rem; }
     .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.7rem 0.8rem; }
-    .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
+    .kpi span { display:block; font-size:0.8125rem; color:var(--muted-2); }
     .kpi strong { display:block; font-size:1.25rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
     .alert-inv { display:none; margin-bottom:0.9rem; background:var(--warn-soft); border:1px solid #FDE68A; border-left:4px solid #D97706; border-radius:12px; padding:0.8rem 0.95rem; font-size:0.8125rem; color:var(--warn); line-height:1.5; }
     .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-bottom:0.95rem; max-height:290px; overflow-y:auto; }
     table { width:100%; border-collapse:collapse; font-size:0.8125rem; font-variant-numeric:tabular-nums; }
     th, td { padding:0.5rem 0.6rem; border-bottom:1px solid var(--line); text-align:left; }
     th { background:var(--subtle); font-weight:600; position:sticky; top:0; }
-    .pill-ok { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:600; font-size:0.71rem; }
-    .pill-err { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--err-soft); color:var(--err); font-weight:600; font-size:0.71rem; }
-    .pill-warn { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:600; font-size:0.71rem; }
+    .pill-ok { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:600; font-size:0.8125rem; }
+    .pill-err { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--err-soft); color:var(--err); font-weight:600; font-size:0.8125rem; }
+    .pill-warn { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:600; font-size:0.8125rem; }
     .apa-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.9rem 1rem; font-size:0.8125rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
     .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:0.5rem 1rem; line-height:1.3; text-align:center; border-radius:12px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
@@ -226,7 +226,7 @@
     .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
     .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.8125rem; color:#134E4A; }
     .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
-    .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
+    .st-msg { font-size:0.8125rem; color:var(--ok); font-weight:600; }
     .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
     .info-sec h2 { font-size:1.25rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
     .info-sec h3 { font-size:1rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
@@ -249,7 +249,7 @@
     .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.875rem; color:var(--brand); margin-bottom:0.2rem; }
-    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .cross-card span { display:block; font-size:0.8125rem; color:var(--muted); line-height:1.45; }
     .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:16px; padding:1.8rem 1.35rem; text-align:center; }
     .empty-ready > strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
     .empty-ready p { margin:0 auto 1rem; font-size:0.875rem; color:var(--muted); max-width:42ch; line-height:1.54; }
@@ -264,7 +264,7 @@
     .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
     .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
     .bvc-br-card strong{display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.18rem;}
-    .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
+    .bvc-br-card span{display:block;font-size:0.8125rem;color:#475569;line-height:1.42;}
     .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.8125rem;color:#475569;}
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
@@ -281,13 +281,13 @@
   <meta name="twitter:image" content="https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v460" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v460" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261231v460" />
-  <script src="/shared/bivec-movil.js?v=20261231v460" defer></script>
-  <script src="/shared/bivec-imagen.js?v=20261231v460" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v460">
-  <script src="/shared/bivec-accion.js?v=20261231v460" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v461" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v461" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261231v461" />
+  <script src="/shared/bivec-movil.js?v=20261231v461" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261231v461" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v461">
+  <script src="/shared/bivec-accion.js?v=20261231v461" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/alfa-cronbach-omega/#webpage", "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-alfa-cronbach-omega.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Análisis de fiabilidad por ítem (α de Cronbach = 0,966; ω = 0,967; n = 12)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/alfa-cronbach-omega/#webpage", "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/", "citation": [{"@type": "ScholarlyArticle", "name": "Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297–334.", "sameAs": "https://doi.org/10.1007/BF02310555"}, {"@type": "ScholarlyArticle", "name": "Dunn, T. J., Baguley, T., & Brunsden, V. (2014). From alpha to omega: A practical solution to the pervasive problem of internal consistency estimation. British Journal of Psychology, 105(3), 399–412.", "sameAs": "https://doi.org/10.1111/bjop.12046"}, {"@type": "ScholarlyArticle", "name": "McNeish, D. (2018). Thanks coefficient alpha, we'll take it from here. Psychological Methods, 23(3), 412–433.", "sameAs": "https://doi.org/10.1037/met0000144"}]}</script>
 </head>
@@ -413,12 +413,12 @@
       <details style="margin-top:0.75rem;font-size:0.8125rem;color:var(--muted);">
         <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Más opciones: subir archivo CSV o probar otros ejemplos</summary>
         <div class="btn-row" style="margin-top:0.55rem;">
-          <label class="btn btn-soft" style="cursor:pointer;height:34px;font-size:0.78rem;">Subir archivo CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
-          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadReverseDemo()">Ejemplo con pregunta inversa</button>
-          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadKr20Sample()">Ejemplo Sí/No (0 y 1 · KR-20)</button>
+          <label class="btn btn-soft" style="cursor:pointer;height:34px;font-size:0.8125rem;">Subir archivo CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.8125rem;" onclick="loadReverseDemo()">Ejemplo con pregunta inversa</button>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.8125rem;" onclick="loadKr20Sample()">Ejemplo Sí/No (0 y 1 · KR-20)</button>
         </div>
       </details>
-      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Tus datos nunca salen de tu dispositivo. ¿Tienes un archivo completo de Excel? Usa el <a href="/colaborar/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor de Excel</a>.</p>
+      <p style="font-size:0.8125rem;color:var(--muted-2);margin:0.75rem 0 0;">Tus datos nunca salen de tu dispositivo. ¿Tienes un archivo completo de Excel? Usa el <a href="/colaborar/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor de Excel</a>.</p>
     </section>
 
     <section class="card" aria-label="Resultados de fiabilidad">
@@ -540,8 +540,8 @@
     <h2>¿Por qué sale un Alfa de Cronbach negativo y cómo solucionarlo en SPSS y Excel?</h2>
     <p>Un <strong>Alfa de Cronbach negativo</strong> ocurre cuando existen ítems redactados en sentido inverso que no fueron recodificados antes de calcular la fiabilidad (o al mezclar subescalas opuestas), provocando varianza total menor que la suma de las varianzas individuales. Para corregirlo, invierte los ítems negativos y verifica que toda correlación ítem-total sea positiva.</p>
     <ul>
-      <li><strong>Fórmula de inversión en Excel / Sheets:</strong> <code>=(Máximo + Mínimo) - B2</code> (en Likert 1–5 usa <code>=6-B2</code>; en 0–3 usa <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copiada')">Copiar =6-B2</button></li>
-      <li><strong>Fórmula de Alfa de Cronbach en Excel:</strong> calcula la varianza de cada columna con <code>=VAR.S(B2:B51)</code>, súmalas, calcula la varianza de la columna Total con <code>=VAR.S(G2:G51)</code> y aplica <code>=(k/(k-1))*(1-(SumaVarItems/VarTotal))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SUMA(B52:F52)/G52))', this, '✓ Copiada')">Copiar ejemplo 5 ítems</button></li>
+      <li><strong>Fórmula de inversión en Excel / Sheets:</strong> <code>=(Máximo + Mínimo) - B2</code> (en Likert 1–5 usa <code>=6-B2</code>; en 0–3 usa <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.8125rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copiada')">Copiar =6-B2</button></li>
+      <li><strong>Fórmula de Alfa de Cronbach en Excel:</strong> calcula la varianza de cada columna con <code>=VAR.S(B2:B51)</code>, súmalas, calcula la varianza de la columna Total con <code>=VAR.S(G2:G51)</code> y aplica <code>=(k/(k-1))*(1-(SumaVarItems/VarTotal))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.8125rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SUMA(B52:F52)/G52))', this, '✓ Copiada')">Copiar ejemplo 5 ítems</button></li>
       <li><strong>Regla de oro de la columna <em>r ítem-total</em>:</strong> si un ítem presenta <em>r &lt; 0,00</em>, casi seguro es un ítem inverso sin recodificar; si presenta <em>r</em> entre 0,00 y 0,20 y al eliminarlo α sube notoriamente, evalúa depurarlo o revisarlo en el piloto.</li>
     </ul>
 
@@ -586,14 +586,14 @@
   </div>
 </aside>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.8125rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 
   <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:16px;" aria-label="Siguientes pasos recomendados">
     <h2 style="margin:0 0 .65rem;font-size:1.0625rem;font-weight:700;color:#142B47;">Siguientes herramientas recomendadas en BIVEC</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
-      <a href="/herramientas/kmo-bartlett-online/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">KMO y Esfericidad de Bartlett</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Valida la adecuación muestral para AFE antes de tu fiabilidad</span></a>
-      <a href="/herramientas/calculadora-kr20/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Calculadora KR-20 (Sí/No · 0/1)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Fiabilidad exacta para pruebas dicotómicas con dificultad por ítem</span></a>
-      <a href="/herramientas/tabla-descriptivos-correlaciones-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Descriptivos + Matriz APA 7</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Exporta Tabla 1 y Tabla 2 de resultados en un solo Word</span></a>
+      <a href="/herramientas/kmo-bartlett-online/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">KMO y Esfericidad de Bartlett</strong><span style="display:block;font-size:0.8125rem;color:#475569;line-height:1.45;">Valida la adecuación muestral para AFE antes de tu fiabilidad</span></a>
+      <a href="/herramientas/calculadora-kr20/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Calculadora KR-20 (Sí/No · 0/1)</strong><span style="display:block;font-size:0.8125rem;color:#475569;line-height:1.45;">Fiabilidad exacta para pruebas dicotómicas con dificultad por ítem</span></a>
+      <a href="/herramientas/tabla-descriptivos-correlaciones-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Descriptivos + Matriz APA 7</strong><span style="display:block;font-size:0.8125rem;color:#475569;line-height:1.45;">Exporta Tabla 1 y Tabla 2 de resultados en un solo Word</span></a>
     </div>
   </section>
 </main>

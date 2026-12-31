@@ -261,17 +261,17 @@
     const shieldSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/></svg>';
     const colsHtml = scan.findings
       .slice(0, 6)
-      .map(f => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#FFF;border:1px solid #F59E0B;font-size:.76rem;font-weight:600;color:#78350F;">${escHtml(f.colName)} <small style="font-weight:500;color:#92400E;">(${escHtml(f.kindLabel)})</small></span>`)
+      .map(f => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#FFF;border:1px solid #F59E0B;font-size:0.8125rem;font-weight:600;color:#78350F;">${escHtml(f.colName)} <small style="font-weight:500;color:#92400E;">(${escHtml(f.kindLabel)})</small></span>`)
       .join(" ");
-    const extraCount = scan.findings.length > 6 ? ` <span style="font-size:.76rem;color:#92400E;">+${scan.findings.length - 6}</span>` : "";
+    const extraCount = scan.findings.length > 6 ? ` <span style="font-size:0.8125rem;color:#92400E;">+${scan.findings.length - 6}</span>` : "";
     const actionBtn = o.showDropBtn
-      ? `<button type="button" id="${escHtml(o.dropBtnId || "bvcPiiDropBtn")}" style="min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #B45309;background:#B45309;color:#FFF;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;">${escHtml(L.excludeBtn)}</button>`
+      ? `<button type="button" id="${escHtml(o.dropBtnId || "bvcPiiDropBtn")}" style="min-height:34px;padding:0 12px;border-radius:12px;border:1px solid #B45309;background:#B45309;color:#FFF;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;">${escHtml(L.excludeBtn)}</button>`
       : "";
     const dismissBtn = o.showDismissBtn
-      ? `<button type="button" id="${escHtml(o.dismissBtnId || "bvcPiiDismissBtn")}" style="min-height:34px;padding:0 10px;border-radius:8px;border:1px solid #F59E0B;background:#FFF;color:#78350F;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;">${escHtml(L.dismissBtn)}</button>`
+      ? `<button type="button" id="${escHtml(o.dismissBtnId || "bvcPiiDismissBtn")}" style="min-height:34px;padding:0 10px;border-radius:12px;border:1px solid #F59E0B;background:#FFF;color:#78350F;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;">${escHtml(L.dismissBtn)}</button>`
       : "";
-    const noteHtml = o.autoExcluded ? `<div style="margin-top:4px;font-size:.76rem;color:#92400E;">${escHtml(L.excludedNote)}</div>` : "";
-    return `<div class="bvc-pii-banner" role="alert" style="margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #F59E0B;background:#FFFBEB;color:#78350F;font-size:.82rem;line-height:1.48;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;">
+    const noteHtml = o.autoExcluded ? `<div style="margin-top:4px;font-size:0.8125rem;color:#92400E;">${escHtml(L.excludedNote)}</div>` : "";
+    return `<div class="bvc-pii-banner" role="alert" style="margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #F59E0B;background:#FFFBEB;color:#78350F;font-size:0.8125rem;line-height:1.48;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;">
       <div style="display:flex;align-items:flex-start;gap:9px;flex:1 1 280px;min-width:0;">
         ${shieldSvg}
         <div style="min-width:0;">

@@ -43,7 +43,7 @@ footer.bvc-ftr{margin-top:0}
 .vp-ya{display:inline-block;margin:0 0 .7rem!important;background:#d8efe9;color:#0b4f49;font-weight:700;border-radius:12px;padding:.15rem .7rem}[data-theme="dark"] .vp-ya{background:#134e4a;color:#ccfbf1}
 .vp-hero .vp-van{margin:1.1rem 0 0;font-size:1.0625rem;color:#fff}.vp-hero .vp-van a{color:#2DD4BF;font-weight:600}.vp-hero .vp-van strong{color:#2DD4BF}
 .vp-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem 2rem;margin:1.4rem 0 1.6rem}.vp-datos div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.vp-datos dd{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;font-weight:700;letter-spacing:-.02em;color:var(--navy)}.vp-datos dt{color:var(--mut);line-height:1.35;margin-top:.3rem}[data-theme="dark"] .vp-datos dd{color:#f1f5f9}[data-theme="dark"] .vp-datos dt{color:#c3cede}
-.vp-edif span{white-space:nowrap}@media(min-width:801px) and (max-width:1000px){.vp-edif{gap:22px 12px;padding:16px 14px 28px}.vp-edif span{font-size:.78rem;padding:.12rem .45rem}}@media(max-width:360px){.vp-edif span{font-size:.76rem}}
+.vp-edif span{white-space:nowrap}@media(min-width:801px) and (max-width:1000px){.vp-edif{gap:22px 12px;padding:16px 14px 28px}.vp-edif span{font-size:0.8125rem;padding:.12rem .45rem}}@media(max-width:360px){.vp-edif span{font-size:0.8125rem}}
 /* Las etiquetas traducidas son más largas: bajan de línea en vez de salirse de la pantalla. */
 .vp-edif span{white-space:normal;max-width:100%}
 /* sobre tarjeta blanca, el botón principal es azul como en todo el sitio */

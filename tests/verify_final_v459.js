@@ -14,3 +14,6 @@ let n = 0;
 assert(n >= 130, "páginas revisadas: " + n);
 ["shared/studio/bivec-studio-ui.js", "shared/studio/bivec-studio-net-ui.js", "shared/studio/bivec-studio-ml-ui.js", "shared/careless-audit/cleaner-ui.js"].forEach(f => assert(lee(f).includes("BivecFinal.html("), f));
 console.log("OK cierre común en", n, "herramientas");
+// Lectura en celular: la revisión de encuestas no pasa por el conversor de tablas y ninguna hoja usa letra menor a 13 px
+assert(lee("shared/bivec-movil.js").includes('contains("ca-inspector-tbl")'), "la revisión fila por fila tiene su propia ficha");
+["shared/careless-audit/cleaner-ui.css", "shared/careless-audit/cleaner-ui.js", "shared/studio/bivec-studio-ui.js", "shared/studio/bivec-studio-ml-ui.js", "shared/studio/bivec-studio-net-ui.js"].forEach(f => { const m = (lee(f).match(/font-size:\s*0?\.(\d+)rem/g) || []).filter(x => parseFloat(x.replace(/[^0-9.]/g, "")) < .8125 && parseFloat(x.replace(/[^0-9.]/g, "")) > .59); assert(!m.length, f + " letra chica: " + m.slice(0, 3)); });

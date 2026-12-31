@@ -7,16 +7,16 @@
   "use strict";
   var D = document, l = (D.documentElement.lang || "es").slice(0, 2);
   var T = {
-    es: { t: "Guarda tu resultado", mas: "Otras formas de guardarlo", ejT: "Esto es un ejemplo", ejP: "Sube tu archivo y verás este mismo resultado con tus datos. El archivo no sale de tu equipo.", ejB: "Subir mis datos", ejO: "o pégalos desde Excel", ejM: "Descargar este ejemplo", gratis: "Gratis.",
+    es: { ver: "Ver texto completo", menos: "Ver menos", t: "Guarda tu resultado", mas: "Otras formas de guardarlo", ejT: "Esto es un ejemplo", ejP: "Sube tu archivo y verás este mismo resultado con tus datos. El archivo no sale de tu equipo.", ejB: "Subir mis datos", ejO: "o pégalos desde Excel", ejM: "Descargar este ejemplo", gratis: "Gratis.",
       kT: "¿Lo vas a publicar en una revista?", kP: "Kit con la imagen a 600 DPI, la tabla en Word y el código en R y Python. $29, un solo pago.", kB: "Ver qué trae", kD: "Descargar mi kit", kF: "Kit para revista ($29)", kFd: "Imagen a 600 DPI, tabla en Word y código. Pago único.",
       limpio: "Tus respuestas en números, listas para Excel, SPSS o Jamovi.", csv: "Para abrirlo en SPSS, Jamovi o R.", studio: "Para hacer tablas y gráficos con esta base.", word: "Documento que puedes editar.", tabla: "Para pegarla en un Word o Google Docs que ya tienes.", texto: "El texto listo para pegarlo en tu documento.", cita: "Para poner esta herramienta en tu bibliografía.", hoja: "Para abrirlo en Excel.", pdf: "Para imprimir o enviar.", png: "Imagen para Word o PowerPoint.", svg: "Imagen que puedes editar en Illustrator o Inkscape.", sav: "Tus datos para abrirlos en SPSS.", proforma: "Cotización para que pague tu universidad o institución.", modelo: "El modelo entrenado, para guardarlo o compartirlo." },
-    en: { t: "Save your result", mas: "Other ways to save it", ejT: "This is an example", ejP: "Upload your file to see this same result with your data. The file never leaves your device.", ejB: "Upload my data", ejO: "or paste it from Excel", ejM: "Download this example", gratis: "Free.",
+    en: { ver: "Show full text", menos: "Show less", t: "Save your result", mas: "Other ways to save it", ejT: "This is an example", ejP: "Upload your file to see this same result with your data. The file never leaves your device.", ejB: "Upload my data", ejO: "or paste it from Excel", ejM: "Download this example", gratis: "Free.",
       kT: "Publishing it in a journal?", kP: "Kit with the 600 DPI image, the Word table and the R and Python code. $29, one payment.", kB: "See what is inside", kD: "Download my kit", kF: "Journal kit ($29)", kFd: "600 DPI image, Word table and code. One payment.",
       limpio: "Your answers as numbers, ready for Excel, SPSS or Jamovi.", csv: "To open it in SPSS, Jamovi or R.", studio: "To make tables and charts with this data.", word: "A document you can edit.", tabla: "To paste into a Word or Google Docs file you already have.", texto: "Text ready to paste into your document.", cita: "To list this tool in your references.", hoja: "To open it in Excel.", pdf: "To print or send.", png: "Image for Word or PowerPoint.", svg: "Image you can edit in Illustrator or Inkscape.", sav: "Your data, ready to open in SPSS.", proforma: "A quote so your university or institution can pay.", modelo: "The trained model, to keep or share." },
-    pt: { t: "Salve seu resultado", mas: "Outras formas de salvar", ejT: "Isto é um exemplo", ejP: "Envie seu arquivo e veja este mesmo resultado com seus dados. O arquivo não sai do seu dispositivo.", ejB: "Enviar meus dados", ejO: "ou cole do Excel", ejM: "Baixar este exemplo", gratis: "Grátis.",
+    pt: { ver: "Ver texto completo", menos: "Ver menos", t: "Salve seu resultado", mas: "Outras formas de salvar", ejT: "Isto é um exemplo", ejP: "Envie seu arquivo e veja este mesmo resultado com seus dados. O arquivo não sai do seu dispositivo.", ejB: "Enviar meus dados", ejO: "ou cole do Excel", ejM: "Baixar este exemplo", gratis: "Grátis.",
       kT: "Vai publicar em uma revista?", kP: "Kit com a imagem em 600 DPI, a tabela em Word e o código em R e Python. $29, pagamento único.", kB: "Ver o que vem", kD: "Baixar meu kit", kF: "Kit para revista ($29)", kFd: "Imagem em 600 DPI, tabela em Word e código. Pagamento único.",
       limpio: "Suas respostas em números, prontas para Excel, SPSS ou Jamovi.", csv: "Para abrir no SPSS, Jamovi ou R.", studio: "Para fazer tabelas e gráficos com esta base.", word: "Documento que você pode editar.", tabla: "Para colar em um Word ou Google Docs que você já tem.", texto: "O texto pronto para colar no seu documento.", cita: "Para incluir esta ferramenta nas suas referências.", hoja: "Para abrir no Excel.", pdf: "Para imprimir ou enviar.", png: "Imagem para Word ou PowerPoint.", svg: "Imagem que você pode editar no Illustrator ou Inkscape.", sav: "Seus dados para abrir no SPSS.", proforma: "Orçamento para sua universidade ou instituição pagar.", modelo: "O modelo treinado, para guardar ou compartilhar." },
-    fr: { t: "Enregistrez votre résultat", mas: "Autres façons de l'enregistrer", ejT: "Ceci est un exemple", ejP: "Importez votre fichier pour voir ce même résultat avec vos données. Le fichier ne quitte pas votre appareil.", ejB: "Importer mes données", ejO: "ou collez-les depuis Excel", ejM: "Télécharger cet exemple", gratis: "Gratuit.",
+    fr: { ver: "Voir tout le texte", menos: "Voir moins", t: "Enregistrez votre résultat", mas: "Autres façons de l'enregistrer", ejT: "Ceci est un exemple", ejP: "Importez votre fichier pour voir ce même résultat avec vos données. Le fichier ne quitte pas votre appareil.", ejB: "Importer mes données", ejO: "ou collez-les depuis Excel", ejM: "Télécharger cet exemple", gratis: "Gratuit.",
       kT: "Vous allez le publier dans une revue ?", kP: "Kit avec l'image en 600 DPI, le tableau Word et le code R et Python. 29\u00a0$, paiement unique.", kB: "Voir le contenu", kD: "Télécharger mon kit", kF: "Kit pour revue (29\u00a0$)", kFd: "Image en 600 DPI, tableau Word et code. Paiement unique.",
       limpio: "Vos réponses en nombres, prêtes pour Excel, SPSS ou Jamovi.", csv: "Pour l'ouvrir dans SPSS, Jamovi ou R.", studio: "Pour faire des tableaux et des graphiques avec cette base.", word: "Un document que vous pouvez modifier.", tabla: "Pour le coller dans un Word ou Google Docs existant.", texto: "Le texte prêt à coller dans votre document.", cita: "Pour citer cet outil dans vos références.", hoja: "Pour l'ouvrir dans Excel.", pdf: "Pour imprimer ou envoyer.", png: "Image pour Word ou PowerPoint.", svg: "Image modifiable dans Illustrator ou Inkscape.", sav: "Vos données, à ouvrir dans SPSS.", proforma: "Un devis pour que votre université ou institution paie.", modelo: "Le modèle entraîné, à conserver ou partager." }
   }, t = T[l] || T.en, abierto = false, n = 0;
@@ -52,6 +52,16 @@
     G.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass").then(function (a) { if (a === true || (a && a.unlocked)) { pago = true; var b = D.querySelector("[data-bvf-kit]"); if (b) b.textContent = t.kD; } }, function () {});
   }
 
+  /* En el celular el párrafo del resultado se ve en pocas líneas y se abre con un toque. Al copiar va completo. */
+  function pliega() {
+    if (!G.matchMedia || !matchMedia("(max-width:680px)").matches) return;
+    [].forEach.call(D.querySelectorAll("main .apa-box,main .ca-prose-box"), function (c) {
+      var b = c.__bvfB; if (!c.offsetWidth) return;
+      if (!b) { b = c.__bvfB = D.createElement("button"); b.type = "button"; b.className = "bvf-mast"; b.setAttribute("aria-expanded", "false"); b.textContent = t.ver; c.parentNode.insertBefore(b, c.nextSibling); c.classList.add("bvf-corto"); b.onclick = function () { var a = c.classList.toggle("bvf-corto"); b.textContent = a ? t.ver : t.menos; b.setAttribute("aria-expanded", String(!a)); }; }
+      if (c.classList.contains("bvf-corto")) { var x = c.scrollHeight > c.clientHeight + 24; b.hidden = !x; c.classList.toggle("bvf-vela", x); }
+    });
+  }
+
   /* Calculadoras: la misma fila de botones, ordenada. Los botones son los mismos, así que siguen haciendo lo mismo. */
   var F = null;
   function monta() {
@@ -81,7 +91,7 @@
     } };
     estado();
   }
-  function estado() { if (F) F.pinta(!!(G.BivecSubir && G.BivecSubir.ejemplo())); }
+  function estado() { pliega(); if (F) F.pinta(!!(G.BivecSubir && G.BivecSubir.ejemplo())); }
 
   D.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-bvf-sube],[data-bvf-pega]");
@@ -91,6 +101,6 @@
   D.addEventListener("input", function () { setTimeout(estado, 60); });
   D.addEventListener("toggle", function (e) { if (e.target.classList && e.target.classList.contains("bvf-mas")) abierto = e.target.open; }, true);
   G.BivecFinal = { html: html, estado: estado, t: t };
-  function ya() { setTimeout(function () { monta(); }, 0); setTimeout(mirapago, 2500); }
+  function ya() { setTimeout(function () { monta(); pliega(); }, 0); setTimeout(mirapago, 2500); }
   if (D.readyState === "complete") ya(); else D.addEventListener("DOMContentLoaded", ya);
 })(window);

@@ -30,7 +30,7 @@
 }
 .bvc-st-trust {
   display: inline-flex; align-items: center; gap: .34rem;
-  font-size: 0.76rem; font-weight: 500; color: var(--st-muted-2);
+  font-size: 0.8125rem; font-weight: 500; color: var(--st-muted-2);
   background: transparent; padding: 0; border-radius: 0;
   max-width: 100%; box-sizing: border-box;
 }
@@ -40,7 +40,7 @@
   background: var(--st-subtle); border: 1px solid var(--st-line); border-radius: 12px; padding: 2px;
 }
 .bvc-st-lang {
-  font-size: 0.78rem; font-weight: 600; padding: .18rem .46rem; border-radius: 6px;
+  font-size: 0.8125rem; font-weight: 600; padding: .18rem .46rem; border-radius: 6px;
   color: var(--st-muted); text-decoration: none; transition: all .13s;
 }
 .bvc-st-lang:hover { color: var(--st-brand); background: #fff; }
@@ -181,7 +181,7 @@
   margin-bottom: .28rem;
 }
 .st-col-head > label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--st-muted); margin: 0; }
-.st-col-count { font-size: .7rem; font-weight: 700; color: var(--st-brand); background: var(--st-soft); padding: .1rem .42rem; border-radius: 999px; white-space: nowrap; }
+.st-col-count { font-size: 0.8125rem; font-weight: 700; color: var(--st-brand); background: var(--st-soft); padding: .1rem .42rem; border-radius: 999px; white-space: nowrap; }
 .st-col-tools { display: flex; align-items: center; gap: .32rem; margin-bottom: .35rem; }
 .st-col-search {
   flex: 1 1 auto; min-width: 0; min-height: 31px !important; padding: .22rem .5rem !important;
@@ -264,7 +264,7 @@
   border-radius: 12px;
 }
 .st-takeaway-k {
-  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--st-ok);
+  font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--st-ok);
 }
 .st-takeaway-txt {
   margin: 0; font-size: 0.8125rem; font-weight: 500; line-height: 1.44; color: var(--st-ink);
@@ -361,7 +361,7 @@
 /* Collapsible Pre-Print Lab Drawer */
 .st-preprint-box {
   margin-top: .7rem; background: var(--st-subtle); border: 1px solid var(--st-line);
-  border-radius: 12px; padding: .48rem .75rem; font-size: 0.79rem;
+  border-radius: 12px; padding: .48rem .75rem; font-size: 0.8125rem;
 }
 .st-preprint-box > summary {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -376,7 +376,7 @@
 .st-preprint-grid label { display: flex; flex-direction: column; gap: .22rem; font-size: 0.8125rem; font-weight: 600; color: var(--st-muted); }
 .st-preflight {
   display: inline-flex; align-items: center; gap: .26rem; font-weight: 600; white-space: nowrap;
-  padding: .14rem .48rem; border-radius: 999px; font-size: 0.76rem;
+  padding: .14rem .48rem; border-radius: 999px; font-size: 0.8125rem;
 }
 .st-preflight.ok { background: var(--st-ok-bg); color: var(--st-ok); }
 .st-preflight.warn { background: var(--st-warn-bg); color: var(--st-warn); }
@@ -406,17 +406,17 @@
 
 .st-cite-mini {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
-  gap: .45rem .65rem; font-size: 0.78rem; color: var(--st-muted-2); line-height: 1.35;
+  gap: .45rem .65rem; font-size: 0.8125rem; color: var(--st-muted-2); line-height: 1.35;
 }
 .st-cite-mini > span { display: inline-flex; align-items: center; gap: .3rem; min-width: 0; }
 #stQuickCiteBtn {
   white-space: nowrap; flex-shrink: 0; min-height: 32px; padding: .28rem .68rem;
-  font-size: 0.78rem; margin-left: 0;
+  font-size: 0.8125rem; margin-left: 0;
 }
 
 /* Publication Clinical Table (NEJM / Booktabs / APA 7 — fits 1280px desktop without clipping!) */
 .st-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border: 1px solid var(--st-line); border-radius: 12px; }
-.st-pub-tbl { width: 100%; border-collapse: collapse; font-size: .79rem; font-variant-numeric: tabular-nums; }
+.st-pub-tbl { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .st-pub-tbl thead th {
   background: var(--st-subtle); border-top: 2px solid var(--st-ink); border-bottom: 1.5px solid var(--st-ink);
   padding: .46rem .5rem; text-align: left; font-weight: 700; color: var(--st-ink); white-space: nowrap;
@@ -431,7 +431,7 @@
 .st-ov-btn {
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0;
   min-height: 26px; border: 1px solid var(--st-line-2); background: #fff; border-radius: 6px;
-  font-size: 0.76rem; font-weight: 600; padding: .14rem .46rem; cursor: pointer; color: var(--st-brand); margin-left: .3rem; vertical-align: middle;
+  font-size: 0.8125rem; font-weight: 600; padding: .14rem .46rem; cursor: pointer; color: var(--st-brand); margin-left: .3rem; vertical-align: middle;
 }
 .st-ov-btn:hover { background: var(--st-soft); border-color: var(--st-brand); }
 
@@ -549,7 +549,7 @@
   body.bvc-studio-body main.bvc-st-main, .bvc-st-main { padding: .55rem .65rem 4.8rem !important; }
   .bvc-st-top { flex-wrap: nowrap; justify-content: flex-end; gap: .4rem; margin-bottom: .38rem; }
   .bvc-st-main:not(:has(.st-hub-start)) .bvc-st-trust { display: none; }
-  .bvc-st-trust { font-size: .74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+  .bvc-st-trust { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
   .bvc-st-langs { flex: 0 0 auto; gap: .12rem; padding: 2px; }
   .bvc-st-lang { min-height: 36px; min-width: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 .48rem; font-size: 0.8125rem; }
   .st-mod-nav { padding-bottom: .36rem; gap: .28rem; }
@@ -568,19 +568,19 @@
   .st-tab { padding: .36rem .58rem; min-height: 38px; font-size: 0.8125rem; flex: 0 0 auto; white-space: nowrap; }
   .st-takeaway { padding: .46rem .65rem; margin-bottom: .5rem; }
   .st-takeaway-txt { font-size: 0.8125rem; }
-  .st-pub-tbl { font-size: 0.78rem; }
+  .st-pub-tbl { font-size: 0.8125rem; }
   .st-pub-tbl thead th, .st-pub-tbl tbody td { padding: .38rem .44rem; }
   .st-pub-tbl tbody td:first-child { min-width: 118px; max-width: 175px; }
   .st-export-row { flex-direction: column; align-items: stretch; gap: .55rem; }
   .st-export-actions { width: 100%; flex-direction: column; align-items: stretch; }
   .st-export-actions .st-btn, .st-dl-dd, .st-dl-dd > summary { width: 100%; }
   .st-cite-mini { width: 100%; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .2rem; flex-wrap: nowrap; }
-  .st-cite-mini > span { font-size: .74rem; line-height: 1.3; }
-  #stQuickCiteBtn { font-size: .78rem; min-height: 38px; padding: .36rem .72rem; white-space: nowrap; flex-shrink: 0; }
+  .st-cite-mini > span { font-size: 0.8125rem; line-height: 1.3; }
+  #stQuickCiteBtn { font-size: 0.8125rem; min-height: 38px; padding: .36rem .72rem; white-space: nowrap; flex-shrink: 0; }
   .st-dl-menu { left: 0; right: 0; min-width: 0; }
   .st-hub-grid { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
   .bvc-st-panel { padding: .66rem .7rem; }
-  .st-zoom-btn { top: 4px; right: 4px; min-height: 34px; padding: .28rem .56rem; font-size: 0.78rem; }
+  .st-zoom-btn { top: 4px; right: 4px; min-height: 34px; padding: .28rem .56rem; font-size: 0.8125rem; }
 }
 
 /* BIVEC Studio v29.2 — Collapsible Tutorial Guide (Calm Workspace, 100% SEO-intact) */
@@ -680,7 +680,7 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
 @media (max-width: 680px) {
   .bvc-st-main:has(.st-hub-start) { padding-top: .85rem !important; }
   .bvc-st-main:has(.st-hub-start) .bvc-st-top { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem .6rem; margin-bottom: .85rem; }
-  .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; font-size: .78rem; line-height: 1.38; }
+  .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; font-size: 0.8125rem; line-height: 1.38; }
   .bvc-st-main:has(.st-hub-start) .bvc-st-langs { margin-left: auto; }
 }
 

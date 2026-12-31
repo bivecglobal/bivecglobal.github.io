@@ -13,7 +13,7 @@ def _r(m):
 PASOS = [13, 14, 15, 16, 17, 18, 20, 22, 24]
 def _f(m):
     v = float(m[2]); px = v * 16 if m[3] == 'rem' else v
-    if px < 12.7 or px > 24.5: return m[0]
+    if px > 24.5 or px < (9.5 if m[3] == 'rem' else 12.7): return m[0]  # nada por debajo de 13 px en pantalla; los px de los gráficos no se tocan
     c = min(PASOS, key=lambda p: abs(p - px)); return m[0] if abs(c - px) < .01 else m[1] + f'{c/16:.4f}'.rstrip('0').rstrip('.') + 'rem'
 def uno(s):
     s = re.sub(r'(border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:)([^;}"\']+)', _r, s)
@@ -21,7 +21,7 @@ def uno(s):
     return re.sub(r'(font-weight\s*:\s*)(650|750|800)\b', r'\g<1>700', s)
 if __name__ == '__main__':
     n = 0
-    for f in subprocess.check_output(['git', 'ls-files', '*.html', '*.css', 'tools/espejo/*.py', 'tools/*.py', 'tools/espejo/textos/*.json', 'tools/espejo/extra/*', 'tools/espejo/propias/*'], text=True).split('\n'):
+    for f in subprocess.check_output(['git', 'ls-files', '*.html', '*.css', 'tools/espejo/*.py', 'tools/*.py', 'tools/espejo/textos/*.json', 'tools/espejo/extra/*', 'tools/espejo/propias/*', 'shared/studio/*-ui.js', 'shared/careless-audit/cleaner-ui.js', 'shared/bivec-docx-apa7.js', 'shared/bivec-chrome.js', 'shared/bivec-accion.js', 'shared/bivec-smart-input.js', 'shared/bivec-paywall.js', 'shared/bivec-pii-guard.js', 'shared/bivec-testes.js'], text=True).split('\n'):
         if not f or FUERA.search(f): continue
         a = open(f, encoding='utf8').read(); b = uno(a)
         if a != b: n += 1; print(f); open(f, 'w', encoding='utf8').write(b)

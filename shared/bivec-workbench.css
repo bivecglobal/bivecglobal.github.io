@@ -485,7 +485,7 @@ body[data-bvc-workbench="1"] main .wb-seo-fold > summary {
   justify-content: space-between;
 }
 body[data-bvc-workbench="1"] main .wb-seo-fold > summary::-webkit-details-marker { display: none; }
-body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abrir guía ▾"; font-size: 0.78rem; color: var(--wb-subtle-ink); font-weight: 600; }
+body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Abrir guía ▾"; font-size: 0.8125rem; color: var(--wb-subtle-ink); font-weight: 600; }
 body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Ocultar ▴"; }
 html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold > summary::after { content: "Open guide ▾"; }
 html[lang^="en"] body[data-bvc-workbench="1"] main .wb-seo-fold[open] > summary::after { content: "Hide ▴"; }
@@ -546,7 +546,7 @@ body[data-bvc-workbench="1"] main .wb-next-link.is-studio {
   margin: 6px 0 10px;
 }
 .wb-si-presets-lbl {
-  font-size: 0.77rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--wb-muted);
   margin-right: 2px;
@@ -646,7 +646,7 @@ body[data-bvc-workbench="1"] main .wb-next-link.is-studio {
   border-radius: 6px;
   border: 1px solid var(--wb-line-strong);
   background: var(--wb-bg);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .wb-si-chip input { margin: 0; }
@@ -733,7 +733,7 @@ body[data-bvc-workbench="1"] main .wb-next-link.is-studio {
   grid-template-columns: 1fr 1fr 1fr;
   gap: 6px;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 .wb-chi-2x2 input {
   width: 100%;
@@ -794,7 +794,7 @@ body[data-bvc-workbench="1"] main .st-net-tbl-wrap {
     overflow: visible !important;
   }
   body[data-bvc-workbench="1"] main .ca-step {
-    font-size: 0.74rem !important;
+    font-size: 0.8125rem !important;
     padding: 5px 8px !important;
     white-space: normal !important;
     flex: 1 1 auto !important;

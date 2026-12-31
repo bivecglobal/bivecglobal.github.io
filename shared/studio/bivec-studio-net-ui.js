@@ -589,7 +589,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
     function ensurePiiGuard(cb) {
       if (global.BivecPiiGuard) { cb(global.BivecPiiGuard); return; }
       const s = document.createElement("script");
-      s.src = "/shared/bivec-pii-guard.js?v=20261227v294";
+      s.src = "/shared/bivec-pii-guard.js?v=20261231v461";
       s.onload = () => cb(global.BivecPiiGuard);
       s.onerror = () => cb(null);
       document.head.appendChild(s);
@@ -729,7 +729,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
               <span class="st-net-chip is-relief">${esc(T.simCross)}: −${sim.cross_community_relief_sd.toFixed(2)} SD</span>
               <span class="st-net-chip">${esc(T.simShare)}: ${(sim.direct_global_strength_share * 100).toFixed(1)} %</span>
             </div>
-            <p style="margin:.6rem 0 .25rem;font-size:.84rem;font-weight:600;color:#334155;">${esc(T.simAffected)}</p>
+            <p style="margin:.6rem 0 .25rem;font-size:0.8125rem;font-weight:600;color:#334155;">${esc(T.simAffected)}</p>
             <div class="st-net-sim-chips">${chips || '<span class="st-net-chip">—</span>'}</div>`;
           }
           tabBody = `
@@ -739,7 +739,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
                 <strong>${esc(T.simTitle)}</strong>
                 <select id="netSimSelect" class="st-net-sel" style="max-width:320px;" aria-label="${esc(T.simPick)}">${simOpts}</select>
               </div>
-              <p style="margin:0;font-size:.84rem;color:#475569;">${esc(T.simPick)}</p>
+              <p style="margin:0;font-size:0.8125rem;color:#475569;">${esc(T.simPick)}</p>
               ${simDetail}
             </div>`;
         } else if (state.activeTab === "cent") {
@@ -826,7 +826,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         de: ["Sie sehen ein Beispielnetzwerk.", "Laden Sie Ihre Excel- oder SPSS-Datei (.sav) für Ihr eigenes Netzwerk hoch.", "Meine Datei laden"]
       }[lang] || ["You are viewing a sample network.", "Upload your Excel or SPSS (.sav) file to estimate your own network.", "Upload my file"];
       const demoBannerHtml = state.isDemo
-        ? `<div class="wb-demo-pill" role="status"><div><strong>${esc(demoNetL[0])}</strong> ${esc(demoNetL[1])}</div><button type="button" id="netDemoUpBtn">${esc(demoNetL[2])}</button></div>`
+        ? `<div class="wb-demo-pill" role="status"><div><strong>${esc(demoNetL[0])}</strong></div><button type="button" id="netDemoUpBtn">${esc(demoNetL[2])}</button></div>`
         : "";
       let verdictNetHtml = "";
       if (res && (topBr || topHub)) {
@@ -914,7 +914,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
 
                 <div>
                   <h2 class="st-net-sec-h">${esc(T.secVars)}</h2>
-                  <p style="margin:0 0 .45rem;font-size:.82rem;color:#475569;">${esc(T.varsHint)}</p>
+                  <p style="margin:0 0 .45rem;font-size:0.8125rem;color:#475569;">${esc(T.varsHint)}</p>
                   <div class="st-net-vars-box">${varsHtml}</div>
                 </div>
 

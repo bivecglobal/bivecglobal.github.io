@@ -6,7 +6,7 @@ body.bpt-page{margin:0;background:var(--bpt-bg);color:var(--bpt-ink);font-family
 .bpt-crumb{font-size:0.875rem;color:var(--bpt-muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .bpt-crumb a{color:var(--bpt-teal);text-decoration:none;font-weight:500}.bpt-crumb a:hover{text-decoration:underline}
 .bpt-hero{background:var(--bpt-card);border:1px solid var(--bpt-line);border-radius:var(--bpt-rad);padding:24px 26px;margin:0 0 20px}
-.bpt-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--bpt-teal);background:rgba(15,118,110,.09);padding:4px 10px;border-radius:999px;margin:0 0 10px}
+.bpt-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:0.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--bpt-teal);background:rgba(15,118,110,.09);padding:4px 10px;border-radius:999px;margin:0 0 10px}
 .bpt-hero h1{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.2;color:var(--bpt-navy);letter-spacing:-.02em}
 .bpt-hero p.lead{margin:0 0 14px;color:var(--bpt-muted);font-size:1rem;max-width:74ch}
 .bpt-badges{display:flex;flex-wrap:wrap;gap:8px}
@@ -51,7 +51,7 @@ html[data-theme="dark"] .bpt-opt.sel{background:#0F766E;border-color:#0F766E}
 .bpt-kpi{background:var(--bpt-soft);border:1px solid var(--bpt-line);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:4px}
 .bpt-kpi span{font-size:0.8125rem;color:var(--bpt-muted);font-weight:600}
 .bpt-kpi strong{font-size:1.125rem;color:var(--bpt-navy)}
-.bpt-kpi small{font-size:.78rem;color:var(--bpt-muted)}
+.bpt-kpi small{font-size:0.8125rem;color:var(--bpt-muted)}
 .bpt-interp{background:var(--bpt-soft);border-radius:12px;padding:13px 15px;margin:0 0 14px;font-size:0.9375rem}
 .bpt-crisis{background:#FEF2F2;border:1px solid #FCA5A5;border-left:5px solid #DC2626;border-radius:12px;padding:14px 16px;margin:0 0 16px;color:#7F1D1D}
 .bpt-crisis > strong{display:block;margin:0 0 4px}.bpt-crisis p{margin:0;font-size:0.9375rem}.bpt-crisis a{color:#991B1B;font-weight:700}
