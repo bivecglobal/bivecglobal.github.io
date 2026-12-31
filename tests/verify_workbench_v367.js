@@ -51,7 +51,7 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n
   for (const rel of [...esTools, ...i18nTools]) {
     const h = read(rel);
     assert(h.includes('data-bvc-workbench="1"'), `${rel} missing data-bvc-workbench="1"`);
-    assert(h.includes('/shared/bivec-workbench.css?v=20261231v463'), `${rel} missing v367 bivec-workbench.css`);
+    assert(h.includes('/shared/bivec-workbench.css?v=20261231v466'), `${rel} missing v367 bivec-workbench.css`);
     assert(!/<details\b[^>]*\bopen\b(?![^>]*(?:st-ctrl|ca-opts|ca-more|bvc-st-idioma))/.test(h), `${rel} still has open FAQ <details open>`);
   }
 });
@@ -132,13 +132,13 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     assert(!m, `Forbidden raw emoji "${m && m[0]}" found in ${rel}`);
   }
   const assets = {
-    "bivec-chrome.js": { set: new Set(), want: "20261231v464" },
-    "bivec-movil.js": { set: new Set(), want: "20261231v463" },
-    "bivec-studio-ui.js": { set: new Set(), want: "20261231v463" },
-    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261231v463" },
-    "bivec-studio-net-ui.js": { set: new Set(), want: "20261231v463" },
-    "cleaner-ui.js": { set: new Set(), want: "20261231v463" },
-    "bivec-workbench.css": { set: new Set(), want: "20261231v463" },
+    "bivec-chrome.js": { set: new Set(), want: "20261231v466" },
+    "bivec-movil.js": { set: new Set(), want: "20261231v466" },
+    "bivec-studio-ui.js": { set: new Set(), want: "20261231v466" },
+    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261231v466" },
+    "bivec-studio-net-ui.js": { set: new Set(), want: "20261231v466" },
+    "cleaner-ui.js": { set: new Set(), want: "20261231v466" },
+    "bivec-workbench.css": { set: new Set(), want: "20261231v466" },
     "bivec-smart-input.js": { set: new Set(), want: "20261229v367" },
   };
   (function walk(dir) {

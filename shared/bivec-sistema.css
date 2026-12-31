@@ -490,3 +490,8 @@ html[data-theme="dark"]:not(#_) body:not(#_) main .start-meta .btn{color:#E6EEF7
 html:not(#_) body:not(#_) .h-suite-pill:not(.signed){background:transparent!important;color:#142B47!important;box-shadow:none!important;border:1px solid #CBD5E1!important}
 html[data-theme="dark"]:not(#_) body:not(#_) .h-suite-pill:not(.signed){color:#E6EEF7!important;border-color:rgba(255,255,255,.22)!important}
 }
+/* 22. Página corta en pantalla alta: el pie baja hasta el borde y no queda una franja blanca debajo. */
+@media screen{
+html:not(#_) body:not(#_):has(>footer){min-height:100vh!important;min-height:100dvh!important;box-sizing:border-box}
+html:not(#_) body:not(#_)>footer{position:sticky!important;top:100vh!important}
+}
