@@ -33,8 +33,8 @@ check("Mirada API enforces quality gate on /finish & /verify, MIN_N >= 15, Fleis
   assert(m && Number(m[1]) >= 15, "MIN_N must be >= 15");
   assert(api.includes("s.quality === 0"), "POST /finish must reject quality === 0 sessions");
   assert(api.includes("COALESCE(s.quality, 1) != 0"), "GET /verify must exclude quality === 0 sessions");
-  // Decisión del dueño (30 dic 2026): los nombres se publican solos, pero solo con sesión válida, nombre limpio y enlace correcto.
-  assert(/const autoApproved = \(pub && s\.quality === 1 && !s\.is_test && cleanPersonName\(rawName\) && \(!rawLink \|\| !!link\)\) \? 1 : 0;/.test(api), "Auto-approval must keep its strict filter");
+  // Seguridad (v451): nombres/ORCID/LinkedIn pasan por revisión 1-clic en /panel/ (sin auto-publicación anónima).
+  assert(/const autoApproved = 0;/.test(api) && api.includes("cleanPersonName(rawName)") && api.includes("normLink(rawLink)"), "Public names must enforce strict validation and manual moderation (autoApproved = 0)");
   assert(api.includes("function fleissKappa(") && api.includes("kappa_fleiss_revisores"), "Fleiss kappa must be computed in summary()");
   assert(api.includes("safeCasoTxt") && api.includes("safeAuditTxt"), "Public /resultados must redact explicit crisis prompts per WHO guidelines");
 });

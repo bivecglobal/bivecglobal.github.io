@@ -22,9 +22,11 @@ function getAdminEmails(env) {
   );
 }
 
-const ALLOWED_ORIGINS = new Set([
+const PROD_ORIGINS = new Set([
   "https://somosbivec.com",
   "https://www.somosbivec.com",
+]);
+const LOCAL_ORIGINS = new Set([
   "http://localhost:8788",
   "http://127.0.0.1:8788",
 ]);
@@ -60,8 +62,12 @@ function getClientIp(request) {
 function isAllowedOrigin(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true;
-  if (ALLOWED_ORIGINS.has(origin)) return true;
-  return /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(origin);
+  if (PROD_ORIGINS.has(origin) || /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(origin)) return true;
+  try {
+    const reqHost = new URL(request.url).hostname;
+    if ((reqHost === "localhost" || reqHost === "127.0.0.1") && LOCAL_ORIGINS.has(origin)) return true;
+  } catch {}
+  return false;
 }
 
 async function readJsonCapped(request) {
@@ -825,10 +831,12 @@ export async function onRequest(context) {
 
   // 4. ADMIN ONLY: Update feedback status
   if (route === "/admin/feedback" && method === "PATCH") {
+    if (!isAllowedOrigin(request)) return json({ ok: false, error: "Origin not allowed" }, 403);
     const admin = await verifyAdmin(request, env);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
     try {
-      const body = await request.json();
+      const body = await readJsonCapped(request);
+      if (!body || typeof body !== "object") return json({ ok: false, error: "Invalid payload" }, 400);
       const id = Number(body.id);
       const st = ["open", "resolved", "archived"].includes(body.status) ? body.status : "resolved";
       if (!Number.isInteger(id) || id <= 0) return json({ ok: false, error: "Invalid id" }, 400);
