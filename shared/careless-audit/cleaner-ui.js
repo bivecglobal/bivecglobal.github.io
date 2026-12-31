@@ -1390,7 +1390,7 @@ export function mountCarelessCleaner(rootEl) {
 
       <!-- Optional Academic Drawer: Before vs After + APA 7 Paragraph -->
       <details class="ca-details" id="caAcadDetails" ${state.acadOpen || state.bootDone ? 'open' : ''}>
-        <summary><span>${escHtml(ht.acadSummary)} <span class="ca-opt-pill">${escHtml(ht.acadPill)}</span></span> <span>▾</span></summary>
+        <summary><span>${escHtml(ht.acadSummary)} <span class="ca-opt-pill">${escHtml(ht.acadPill)}</span></span></summary>
         <div class="ca-details-body">
           <p class="ca-details-intro">${escHtml(ht.acadIntro)}</p>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
@@ -1435,7 +1435,7 @@ export function mountCarelessCleaner(rootEl) {
 
       <!-- Collapsed Technical / Reviewer Drawer -->
       <details class="ca-details">
-        <summary><span>${escHtml(ht.techSummary)} <span class="ca-opt-pill">${escHtml(ht.techPill)}</span></span> <span>▾</span></summary>
+        <summary><span>${escHtml(ht.techSummary)} <span class="ca-opt-pill">${escHtml(ht.techPill)}</span></span></summary>
         <div class="ca-details-body">
           <p class="ca-details-intro">${escHtml(ht.techIntro)}</p>
           <div style="display:flex;flex-direction:column;gap:0.45rem;margin:0.65rem 0;">

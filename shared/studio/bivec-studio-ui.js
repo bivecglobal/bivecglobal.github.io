@@ -1756,7 +1756,7 @@
               <span>${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
               <span style="display:inline-flex;align-items:center;gap:.5rem;">
                 <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-0.15em;\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>" : ""} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
-                <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")} ▾</span>
+                <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")}</span>
               </span>
             </summary>
             <div class="st-preprint-grid">

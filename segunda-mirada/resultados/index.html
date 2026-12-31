@@ -53,17 +53,17 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261230v448" />
+  <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261230v449" />
   <style>
-    .rv-volver{display:inline-block;margin-bottom:.9rem;color:#ffd08a;font-weight:600;text-decoration:none;font-size:1rem}
-    .rv-hero .vp-edif a{color:#1a1538}.rv-hero .vp-edif img{filter:brightness(.3) saturate(.5)}.rv-hero .vp-edif a.luz img{filter:none}.rv-hero .vp-edif:hover a:not(.luz) img{filter:brightness(.45) saturate(.6)}
-    .rv-hero .vp-edif span{background:#dcd9f3}.rv-hero .vp-edif .luz span{background:#ffd08a}
+    .rv-volver{display:inline-block;margin-bottom:.9rem;color:#2DD4BF;font-weight:600;text-decoration:none;font-size:1rem}
+    .rv-hero .vp-edif a{color:#0F172A}.rv-hero .vp-edif img{filter:brightness(.3) saturate(.5)}.rv-hero .vp-edif a.luz img{filter:none}.rv-hero .vp-edif:hover a:not(.luz) img{filter:brightness(.45) saturate(.6)}
+    .rv-hero .vp-edif span{background:#D3DEEB}.rv-hero .vp-edif .luz span{background:#2DD4BF}
     .rv-cuenta{font-size:1.25rem!important;font-weight:700;color:#fff!important;margin:0 0 1.4rem!important}
     .rv-q{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:.4rem 1.6rem;align-items:center;padding:1.7rem 0;border-top:1px solid var(--line);scroll-margin-top:80px}.rv-q:first-of-type{border-top:0}
-    .rv-q>img{width:132px;height:auto;aspect-ratio:9/9.4;object-fit:cover;object-position:50% 30%;border:6px solid #1b1547;border-radius:4px;display:block;filter:brightness(.5) saturate(.6)}.rv-q.luz>img{filter:none;border-color:#ffd08a}
+    .rv-q>img{width:132px;height:auto;aspect-ratio:9/9.4;object-fit:cover;object-position:50% 30%;border:6px solid #142B47;border-radius:4px;display:block;filter:brightness(.5) saturate(.6)}.rv-q.luz>img{filter:none;border-color:#2DD4BF}
     .rv-q h2{margin:0;font-size:clamp(1.35rem,2.4vw,1.65rem)}.rv-r{margin:.35rem 0 0;color:var(--mut);max-width:52ch}.rv-r strong{color:var(--ink)}
     .rv-gente{display:flex;flex-wrap:wrap;gap:5px;margin:.7rem 0 0}.rv-gente svg{width:22px;height:27px;fill:#dcd9ea}.rv-gente svg.si{fill:#0f766e}
-    .rv-q .vp-btn{min-width:210px;background:#1b1547;color:#fff}.rv-q .rv-mas{grid-column:1/-1;margin-top:1rem}
+    .rv-q .vp-btn{min-width:210px;background:#142B47;color:#fff}.rv-q .rv-mas{grid-column:1/-1;margin-top:1rem}
     .rv-i{border-top:1px solid var(--line);padding:.9rem 0}.rv-i p{margin:0 0 .5rem;max-width:68ch;font-weight:500}.rv-i small{display:block;margin-top:.4rem;color:var(--mut);font-size:.95rem}
     .rv-b{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--line);max-width:640px}.rv-b i{display:block;height:100%}
     .rv-k{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;color:var(--mut);font-size:1rem;margin-bottom:.6rem}.rv-k i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:.4rem;vertical-align:-2px}
@@ -72,19 +72,20 @@
     .rv-nombres{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem 2rem}.rv-nombres b{display:block;color:var(--navy)}.rv-nombres span{color:var(--mut);font-size:1rem}
     .rv-leer p{max-width:66ch;margin:0 0 .9rem}.rv-leer a,#prensa .rv-r a,.rv-q .rv-mas a,.rv-nombres a{color:var(--teal);font-weight:600}
     @media(max-width:800px){.rv-q{grid-template-columns:92px minmax(0,1fr);gap:.3rem 1rem;align-items:start;padding:1.4rem 0}.rv-q>img{width:92px;border-width:5px}.rv-q .vp-btn{grid-column:1/-1;margin-top:.8rem}.rv-pais{grid-template-columns:1fr;gap:1rem}}
-    [data-theme="dark"] .rv-q .vp-btn{background:#ffd08a!important;color:#1a1538!important}[data-theme="dark"] .rv-hero .vp-edif span{background:#dcd9f3!important}[data-theme="dark"] .rv-hero .vp-edif .luz span{background:#ffd08a!important}[data-theme="dark"] .rv-r strong,[data-theme="dark"] .rv-num b,[data-theme="dark"] .rv-nombres b{color:#f1f5f9}[data-theme="dark"] .rv-r,[data-theme="dark"] .rv-num p,[data-theme="dark"] .rv-nombres span,[data-theme="dark"] .rv-i small,[data-theme="dark"] .rv-k{color:#c3cede}[data-theme="dark"] .rv-gente svg{fill:#3b4a66}[data-theme="dark"] .rv-gente svg.si{fill:#5eead4}[data-theme="dark"] .rv-pais select{background:#1b263b;color:#f1f5f9}
+    [data-theme="dark"] .rv-q .vp-btn{background:#2DD4BF!important;color:#0F172A!important}[data-theme="dark"] .rv-hero .vp-edif span{background:#D3DEEB!important}[data-theme="dark"] .rv-hero .vp-edif .luz span{background:#2DD4BF!important}[data-theme="dark"] .rv-r strong,[data-theme="dark"] .rv-num b,[data-theme="dark"] .rv-nombres b{color:#f1f5f9}[data-theme="dark"] .rv-r,[data-theme="dark"] .rv-num p,[data-theme="dark"] .rv-nombres span,[data-theme="dark"] .rv-i small,[data-theme="dark"] .rv-k{color:#c3cede}[data-theme="dark"] .rv-gente svg{fill:#3b4a66}[data-theme="dark"] .rv-gente svg.si{fill:#5eead4}[data-theme="dark"] .rv-pais select{background:#1b263b;color:#f1f5f9}
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v448" />
-  <script src="/shared/bivec-chrome.js?v=20261230v448" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v449" />
+  <script src="/shared/bivec-chrome.js?v=20261230v449" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v448" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v448" />
-  <script src="/shared/bivec-movil.js?v=20261230v448" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v449" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v449" />
+  <script src="/shared/bivec-movil.js?v=20261230v449" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261230v449" defer></script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/segunda-mirada/resultados/#webpage", "url": "https://somosbivec.com/segunda-mirada/resultados/", "author": {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": "https://orcid.org/0009-0001-3526-946X"}, "dateModified": "2026-12-30"}</script>
 </head>
 <body data-serie="proyecto">
@@ -341,7 +342,7 @@
   const $ = id => document.getElementById(id), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
   const ROL = { psico_clinica: "Psicología clínica", psico_otra: "Otra área de psicología", psiquiatria: "Psiquiatría", trabajo_social: "Trabajo social", estudiante: "Estudiante", otra: "Otra profesión", sin_dato: "Colaborador" };
   const P = c => { try { return c === "XX" ? "Otro país" : new Intl.DisplayNames(["es"], { type: "region" }).of(c); } catch { return c; } };
-  const K = ["#8fc7ff", "#ffd08a", "#ff6f61"], pc = x => String(x).replace(".", ",") + "\u00a0%";
+  const K = ["#8fc7ff", "#2DD4BF", "#ff6f61"], pc = x => String(x).replace(".", ",") + "\u00a0%";
   const bar = (v, L) => { const n = v.reduce((a, b) => a + b, 0) || 1; return `<div class="rv-b" role="img" aria-label="${L.map((l, i) => l + ": " + v[i]).join(", ")}">${v.map((x, i) => `<i style="width:${x / n * 100}%;background:${K[i]}"></i>`).join("")}</div>`; };
   const key = L => `<div class="rv-k">${L.map((l, i) => `<span><i style="background:${K[i]}"></i>${l}</span>`).join("")}</div>`;
   const fila = (t, v, L, nota) => `<div class="rv-i"><p>${esc(t)}</p>${bar(v, L)}<small>${nota}</small></div>`;

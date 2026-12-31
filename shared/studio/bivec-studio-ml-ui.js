@@ -614,7 +614,7 @@
           <details id="mlCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
             <summary class="st-ctrl-sum">
               <span>${esc(cfgLbl)}</span>
-              <span class="st-ctrl-brief">${esc(cfgBrief)} ▾</span>
+              <span class="st-ctrl-brief">${esc(cfgBrief)}</span>
             </summary>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">

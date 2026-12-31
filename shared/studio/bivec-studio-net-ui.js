@@ -816,7 +816,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
 
       const isCompact = typeof window !== "undefined" && window.innerWidth <= 1080;
       const cfgNetTitle = ({ es: "Configurar red y nodos", en: "Configure network & nodes", pt: "Configurar rede e nós", fr: "Configurer réseau et nœuds", de: "Netzwerk & Knoten einstellen" })[lang] || "Configurar red y nodos";
-      const cfgNetBrief = res ? `${res.summary.n_nodes || state.selectedVars.length} · ${state.estimator === "ebic_glasso" ? "EBICglasso" : "Partial"} ▾` : "EBICglasso ▾";
+      const cfgNetBrief = res ? `${res.summary.n_nodes || state.selectedVars.length} · ${state.estimator === "ebic_glasso" ? "EBICglasso" : "Partial"}` : "EBICglasso";
       const advNetTitle = ({ es: "Ajustes avanzados (EBICglasso y γ)", en: "Advanced settings (EBICglasso & γ)", pt: "Configurações avançadas (EBICglasso e γ)", fr: "Paramètres avancés (EBICglasso et γ)", de: "Erweiterte Einstellungen (EBICglasso & γ)" })[lang] || "Advanced settings (EBICglasso & γ)";
       const demoNetL = {
         es: ["Estás viendo una red de ejemplo.", "Sube tu archivo Excel o SPSS (.sav) para estimar tu propia red.", "Subir mi archivo"],

@@ -295,20 +295,3 @@
   window.BivecMovil = { tablas: tablas };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", ya); else ya();
 })();
-;/* Ampliar la imagen de ejemplo en las páginas de test, que no cargan el visor de bivec-chrome.js */
-(function (w, d) {
-  function pon() {
-    if (w.__bivecChromeInit || !w.HTMLDialogElement) return;
-    d.querySelectorAll(".bvc-ejemplo img").forEach(function (i) {
-      if (i.__z) return; i.__z = 1; i.style.cursor = "zoom-in"; i.tabIndex = 0; i.setAttribute("role", "button"); i.setAttribute("aria-label", "Ampliar imagen: " + i.alt);
-      function abre() {
-        var D = d.createElement("dialog"); D.style.cssText = "border:0;padding:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0F172A;overflow:auto";
-        var g = new Image(); g.src = i.currentSrc || i.src; g.alt = i.alt; g.style.cssText = "display:block;margin:56px auto 24px;width:min(1200px,170vw);max-width:none;height:auto;background:#fff"; if (innerWidth > 900) g.style.width = "min(1200px,94vw)";
-        var b = d.createElement("button"); b.type = "button"; b.textContent = "Cerrar"; b.style.cssText = "position:fixed;top:8px;right:8px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#142B47;font:600 15px Inter,sans-serif;cursor:pointer";
-        function fin() { D.close(); D.remove(); i.focus({ preventScroll: true }); } b.onclick = fin; D.addEventListener("cancel", function (e) { e.preventDefault(); fin(); }); D.append(g, b); d.body.appendChild(D); D.showModal();
-      }
-      i.addEventListener("click", abre); i.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abre(); } });
-    });
-  }
-  if (d.readyState === "complete") pon(); else w.addEventListener("load", pon);
-})(window, document);
