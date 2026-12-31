@@ -50,7 +50,7 @@ check("3. Shared modals (Auth, Paywall, Informe) share 10px/12px action buttons 
 
 check("4. Un solo sistema visual: bivec-sistema.css en todas las páginas, los tests y /app/", () => {
   const c = read("shared/bivec-sistema.css");
-  for (const t of ["--bs-alto:44px", "--bs-alto:48px", "--bs-chico:36px", "--bs-azul:#142B47", "--bs-borde:#CBD5E1"]) assert(c.includes(t), "bivec-sistema.css debe definir " + t);
+  for (const t of ["--bs-alto:40px", "--bs-alto:44px", "--bs-chico:34px", "--bs-azul:#142B47", "--bs-borde:#CBD5E1"]) assert(c.includes(t), "bivec-sistema.css debe definir " + t);
   const cp = require("child_process").execSync("git ls-files '*.html'", { cwd: require("path").join(__dirname, ".."), encoding: "utf8", maxBuffer: 1e8 }).split("\n").filter(Boolean);
   const mal = cp.filter((f) => { if (/^(de|tools)\//.test(f)) return false; const h = read(f); return h.includes('href="/shared/bivec-movil.css') && !h.includes('href="/shared/bivec-sistema.css'); });
   assert(!mal.length, "Páginas sin bivec-sistema.css: " + mal.join(", "));
