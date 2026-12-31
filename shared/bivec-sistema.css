@@ -167,3 +167,22 @@ html:not(#_) body:not(#_) main .ev-fila .ev-txt{flex:1 1 60%}
 html:not(#_) body:not(#_) main .ev-fila .btn-row{flex:1 1 100%;display:flex!important;justify-content:flex-start;padding-left:calc(40px + 1rem)}
 }
 @media screen and (min-width:681px){html:not(#_) body:not(#_) main .dl-actions{grid-template-columns:auto minmax(258px,auto)!important}}
+/* 16 · pantalla de preguntas: la misma en todos los tests */
+@media screen{
+html:not(#_) body.quiz-mode:not(#_) main .q-text{font-size:1.375rem!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html:not(#_) body.quiz-mode:not(#_) main .q-wrap.active{display:flex;flex-direction:column}
+html:not(#_) body.quiz-mode:not(#_) main .q-wrap.active>.q-guide{order:-1}
+html:not(#_) body.quiz-mode:not(#_) main .q-guide{border:0!important;border-left:0!important;border-radius:12px!important;margin:0 0 1.1rem!important;padding:.75rem .9rem!important;font-size:.875rem!important;line-height:1.45!important}
+html:not(#_) body.quiz-mode:not(#_) main :is(.opt-btn,.scale-opt,.phq-opt){border-width:1px!important;border-radius:12px!important}
+}
+@media screen and (max-width:680px){
+/* el nombre se oculta para que el avance (1 / 58) nunca quede encima */
+html:not(#_) body.quiz-mode:not(#_) header .h-left :is(.b-sub,.b-name,.b-main),html:not(#_) body.quiz-mode:not(#_) header #headerBrandLink>span{display:none!important}
+html:not(#_) body.quiz-mode:not(#_) main .q-wrap{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
+}
+@media screen{
+html:not(#_) body.quiz-mode:not(#_) main .q-guide:not(.is-collapsed){max-height:260px!important}
+html:not(#_) body.quiz-mode:not(#_) main .q-guide.is-collapsed{max-height:0!important;margin:0!important;padding:0!important}
+html:not(#_) body.quiz-mode:not(#_) header.no-print{height:56px!important;min-height:0!important}
+}
+@media screen{html:not(#_) body.quiz-mode.quiz-night:not(#_) main .q-badge{color:#8FE0D3!important}}

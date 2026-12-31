@@ -391,7 +391,7 @@ function syncThemeColorMeta() {
   const m = document.getElementById("metaThemeColor");
   if (!m) return;
   if (!document.body.classList.contains("quiz-mode")) { m.content = "#142B47"; return; }
-  m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#F6F5F1";
+  m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#FFFFFF";
 }
 function applyQuizTheme(isNight) {
   document.body.classList.toggle("quiz-night", Boolean(isNight));

@@ -779,7 +779,7 @@
     try {
       await new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261231v452";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261231v453";
         s.onload = resolve;
         s.onerror = reject;
         document.head.appendChild(s);
@@ -1823,7 +1823,7 @@
     const ver = () => {
       const abre = () => global.BivecVisor.imagen(canvas, titulo);
       if (global.BivecVisor) return abre();
-      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v452"; s.onload = abre; document.head.appendChild(s);
+      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v453"; s.onload = abre; document.head.appendChild(s);
     };
     b.onclick = ver; canvas.style.cursor = "zoom-in"; canvas.onclick = ver; wrap.appendChild(b);
   }

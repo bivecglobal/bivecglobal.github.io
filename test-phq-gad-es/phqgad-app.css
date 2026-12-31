@@ -416,8 +416,8 @@
     .q-theme-btn {
       display: none; position: relative;
       width: 36px; height: 36px; border-radius: 999px;
-      border: 1px solid var(--q-border, #E5E1D8);
-      background: var(--q-surface, #FCFBF8); color: var(--q-muted, #526072);
+      border: 1px solid var(--q-border, #E2E8F0);
+      background: var(--q-surface, #FFFFFF); color: var(--q-muted, #526072);
       align-items: center; justify-content: center; cursor: pointer; padding: 0;
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
     }
@@ -429,21 +429,21 @@
     body.quiz-mode.quiz-night .q-theme-btn .ic-sun { display: block; }
 
     body.quiz-mode {
-      --q-bg: #F6F5F1;
-      --q-surface: #FCFBF8;
-      --q-border: #E5E1D8;
+      --q-bg: #FFFFFF;
+      --q-surface: #FFFFFF;
+      --q-border: #E2E8F0;
       --q-ink: #1E293B;
       --q-muted: #526072;
-      --q-subtle: #EFECE5;
+      --q-subtle: #F1F5F9;
       --q-key-bg: #FFFFFF;
-      --q-key-border: #D4CFC5;
-      --q-accent: #1E3A5F;
+      --q-key-border: #CBD5E1;
+      --q-accent: #142B47;
       --q-accent-ink: #FFFFFF;
       --q-accent-soft: #EBF1F8;
       --q-accent-ring: rgba(30, 58, 95, 0.22);
-      --q-progress-track: #E5E1D8;
-      --q-progress-fill: #1E3A5F;
-      --q-header-bg: rgba(246, 245, 241, 0.94);
+      --q-progress-track: #E2E8F0;
+      --q-progress-fill: #142B47;
+      --q-header-bg: rgba(255, 255, 255, 0.96);
       background: var(--q-bg);
       color: var(--q-ink);
       transition: background-color 0.22s ease, color 0.22s ease;

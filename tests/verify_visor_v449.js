@@ -12,4 +12,5 @@ assert(!viejas.length, "Páginas con el visor viejo: " + viejas.join(", "));
 assert(!/#1b1547|#ffd08a|#3a2f86/i.test(lee("voluntariado/voluntariado.css")), "El voluntariado usa los colores de la marca, no morado y amarillo");
 assert(/min-width:681px\)\{html:not\(#_\) body:not\(#_\) :is\(\.bvp-idx/.test(c), "El botón En esta página es solo del celular");
 assert(lee("shared/bivec-movil.js").includes("--bvc-dx"), "Los menús de la barra deben ajustarse al borde de la pantalla");
+assert(/body\.quiz-mode:not\(#_\) header #headerBrandLink>span\{display:none/.test(c), "En las preguntas, en celular, el nombre se oculta para que el avance no quede encima");
 console.log("PASS verify_visor_v449 (" + pags.length + " páginas)");

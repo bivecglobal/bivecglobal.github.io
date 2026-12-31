@@ -286,7 +286,7 @@
         };
         // Primero se ve qué trae el kit, con los datos de la persona; si la muestra no carga, se abre el pago directamente.
         try {
-          if (!global.BivecStudioKit) await new Promise((ok, mal) => { const s = document.createElement("script"); s.src = "/shared/studio/bivec-studio-kit.js?v=20261231v452"; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+          if (!global.BivecStudioKit) await new Promise((ok, mal) => { const s = document.createElement("script"); s.src = "/shared/studio/bivec-studio-kit.js?v=20261231v453"; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
           global.BivecStudioKit.abre(ctx, paga);
         } catch (e) { paga(); }
       }
