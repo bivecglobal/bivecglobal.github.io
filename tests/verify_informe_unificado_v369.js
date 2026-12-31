@@ -85,7 +85,7 @@ check("4. Uniform v20261229v394 cache-busters on all modified report files & zer
     }
   })(ROOT);
   assert.strictEqual(vers.size, 1, `Cache-buster drift on bivec-informe.js: ${Array.from(vers).join(", ")}`);
-  assert.strictEqual(Array.from(vers)[0], "20261231v453", `Expected 20261231v453 on bivec-informe.js, got ${Array.from(vers)[0]}`);
+  assert.strictEqual(Array.from(vers)[0], "20261231v454", `Expected 20261231v454 on bivec-informe.js, got ${Array.from(vers)[0]}`);
 });
 
 if (!process.exitCode) {

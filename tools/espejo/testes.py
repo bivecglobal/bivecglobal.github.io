@@ -65,7 +65,7 @@ def paginas(l):
   <p class="bpt-satepsi">{tx(nota)}</p>
 </main>
 {pie}
-  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261231v453" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261231v454" />
   <script src="/shared/bivec-paywall.js?v={V}" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
   <script src="/shared/bivec-informe.js?v={V}" defer></script>

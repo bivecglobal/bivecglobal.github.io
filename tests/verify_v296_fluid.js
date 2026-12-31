@@ -279,7 +279,7 @@ async function check(name, fn) {
   await check("9. v29.9 zero-overlap spacing across colaborar, burnout-laboral, developers, app, v, en, regema & APA 7 calculators", () => {
     const colab = read("colaborar/index.html");
     const colabCss = read("colaborar/colaborar-app.css");
-    assert(colab.includes("/colaborar/colaborar-app.css?v=20261231v453"), "colaborar/index.html must load v299 CSS");
+    assert(colab.includes("/colaborar/colaborar-app.css?v=20261231v454"), "colaborar/index.html must load v299 CSS");
     assert(!colab.includes("margin:-0.25rem") && !colab.includes("margin:-0.6rem"), "colaborar/index.html must have zero negative margins");
     assert(colabCss.includes("margin-bottom:0.95rem"), "colaborar .dropzone must have explicit positive margin-bottom");
 

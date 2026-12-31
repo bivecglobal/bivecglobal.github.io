@@ -186,3 +186,26 @@ html:not(#_) body.quiz-mode:not(#_) main .q-guide.is-collapsed{max-height:0!impo
 html:not(#_) body.quiz-mode:not(#_) header.no-print{height:56px!important;min-height:0!important}
 }
 @media screen{html:not(#_) body.quiz-mode.quiz-night:not(#_) main .q-badge{color:#8FE0D3!important}}
+/* 17 · aire: el texto nunca queda pegado al borde de su cajón ni al título */
+@media screen{
+html:not(#_) body:not(#_) main .hero-band{padding-bottom:max(2rem,24px)!important}
+html:not(#_) body:not(#_) .bvcc-card{padding:1.5rem 1.35rem!important;border-radius:16px!important}
+html:not(#_) body:not(#_) .bvcc-kicker{text-transform:none!important;letter-spacing:0!important;font-size:.8125rem!important;font-weight:600!important;margin:0 0 .5rem!important}
+html:not(#_) body:not(#_) .bvcc-h{font-size:1.1875rem!important;line-height:1.3!important;margin:0 0 .6rem!important}
+html:not(#_) body:not(#_) .bvcc-sub{font-size:.875rem!important}
+html:not(#_) body:not(#_) .bvcc-top{padding-bottom:1.1rem!important;margin-bottom:1.1rem!important}
+html:not(#_) body:not(#_) .bvcc-cl{padding:1rem 1.1rem!important;margin-bottom:.75rem!important;border-radius:12px!important}
+html:not(#_) body:not(#_) .bvcc-cl strong{font-size:.9375rem!important;line-height:1.35!important;margin-bottom:.5rem!important}
+html:not(#_) body:not(#_) .bvcc-cl p{font-size:.875rem!important;line-height:1.55!important}
+html:not(#_) body:not(#_) .bvcc-btn{min-height:var(--bs-alto)!important;border-radius:12px!important;font-size:.9375rem!important}
+html:not(#_) body:not(#_) .bvcc-btn:not(.soft){background:var(--bs-azul)!important;border-color:var(--bs-azul)!important}
+html:not(#_) body:not(#_) .bvcc-chk{border-radius:12px!important;padding:.9rem 1rem!important;font-size:.875rem!important}
+html:not(#_) body:not(#_) :is(.bvcc-x,.modal-x,.modal-close,.close-btn,.icon-sq-btn){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border-radius:10px!important;flex:none!important}
+html:not(#_) body:not(#_) main .law-chip{padding-block:.75rem!important}
+html:not(#_) body:not(#_) main .st-sanit-chip{padding-block:.7rem!important}
+html:not(#_) body:not(#_) main h2.bpt-sec-h+blockquote,html:not(#_) body:not(#_) main h2+.faq-list,html:not(#_) body:not(#_) main h3+:is(.gn-v,.st-pill){margin-top:.9rem!important}
+html:not(#_) body:not(#_) main h3+:is(p,.f-equiv){margin-top:.4rem!important}
+html:not(#_) body:not(#_) main h2+.card-sub{margin-top:.5rem!important}
+html:not(#_) body:not(#_) main .pq>h2{margin-bottom:.8rem!important}
+}
+@media screen{html:not(#_) body:not(#_) main h1:not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.vp-hero) h1)+p{margin-top:.8rem!important}}
