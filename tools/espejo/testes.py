@@ -57,7 +57,7 @@ def paginas(l):
         body = f'''<body class="bpt-page">
 <a class="bvc-skip-link" href="#main-content">{['Skip to main content', 'Aller au contenu principal'][i]}</a>
 {hdr}<main id="main-content" class="bpt-wrap">
-  <nav class="bpt-crumb" aria-label="{['Breadcrumb', "Fil d'Ariane"][i]}"><a href="/{l}/">BIVEC Open Lab</a><span>›</span><a href="/{l}/tests/">Tests</a></nav>
+  <nav class="bpt-crumb" aria-label="{['Breadcrumb', "Fil d'Ariane"][i]}"><a href="/{l}/">BIVEC Open Lab</a><span>/</span><a href="/{l}/tests/">Tests</a></nav>
   <section class="bpt-hero"><span class="bpt-eyebrow">{d['k']}</span><h1>{d['h']}</h1><p class="lead">{d['p']}</p></section>
   <div id="bptTestRoot"></div>
   <section class="bpt-guia bpt-seo-extra">{d['g']}</section>
@@ -65,7 +65,7 @@ def paginas(l):
   <p class="bpt-satepsi">{tx(nota)}</p>
 </main>
 {pie}
-  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261230v445" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261230v447" />
   <script src="/shared/bivec-paywall.js?v={V}" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
   <script src="/shared/bivec-informe.js?v={V}" defer></script>

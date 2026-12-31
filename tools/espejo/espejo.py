@@ -227,7 +227,7 @@ def con_imagen(s, url, l):
     s0 = s; s = re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="img">[\s\S]*?</script>\n?', '', s); d = IMG.get(url)
     if not d: return mete(s, 'BIVEC:EJEMPLO', '')
     U = 'https://somosbivec.com'; H = 'pt-BR' if l == 'pt' else l
-    blo = f'<section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">{d.get("tit") or TIT[l]}</h2><figure style="margin:0;"><img src="{d["src"]}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" alt="{E(d["alt"])}" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">{E(d["cap"])}</figcaption></figure></section>'
+    blo = f'<section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">{d.get("tit") or TIT[l]}</h2><figure style="margin:0;"><img src="{d["src"]}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" alt="{E(d["alt"])}" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">{E(d["cap"])}</figcaption></figure></section>'
     if f'<!-- BIVEC:EJEMPLO:INI -->{blo}<!-- BIVEC:EJEMPLO:FIN -->' not in s: s = mete(s, 'BIVEC:EJEMPLO', blo)
     im = {'@type': 'ImageObject', 'contentUrl': U + d['src'], 'url': U + d['src'], 'width': d['w'], 'height': d['h'], 'encodingFormat': 'image/webp', 'caption': d['alt'], 'inLanguage': H, 'creditText': 'BIVEC Open Lab', 'creator': {'@type': 'Organization', 'name': 'BIVEC Open Lab', 'url': U + '/'}}
     x = '<script type="application/ld+json" data-bvc="img">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': U + url + '#webpage', 'url': U + url, 'inLanguage': H, 'primaryImageOfPage': im}, ensure_ascii=False) + '</script>'
@@ -246,7 +246,7 @@ def con_fuentes(s, es, l, extra=None):
     s = mete(re.sub(r'[ \t]*<script type="application/ld\+json" data-bvc="ref">[\s\S]*?</script>\n?', '', s), 'BIVEC:FUENTES', ''); R = [SEO['refs'][k] for k in SEO['fuentes'].get(es, [])]; O = SEO['oficial'].get(es, []) if l == 'es' else []
     if R or O:
         li = ''.join(f'<li style="margin:.35rem 0;">{E(t)}' + (f' <a href="https://doi.org/{E(d)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/{E(d)}</a>' if d else '') + '</li>' for t, d in R) + ''.join(f'<li style="margin:.35rem 0;"><a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a></li>' for t, u in O)
-        s = mete(s, 'BIVEC:FUENTES', f'<section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">{FUE[l]}</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;">{li}</ul></section>')
+        s = mete(s, 'BIVEC:FUENTES', f'<section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">{FUE[l]}</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;">{li}</ul></section>')
     can = re.search(r'rel="canonical" href="([^"]*)', s); o = dict(extra or {})
     if R: o['citation'] = [dict({'@type': 'ScholarlyArticle', 'name': t}, **({'sameAs': 'https://doi.org/' + d} if d else {})) for t, d in R]
     if o and can and es != '/nosotros/': s = s.replace('</head>', '<script type="application/ld+json" data-bvc="ref">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': can.group(1) + '#webpage', 'url': can.group(1), **o}, ensure_ascii=False) + '</script>\n</head>', 1)
@@ -265,9 +265,9 @@ def con_local(s, es, l):
     if not q: return s
     q = [[fija_fr(p), fija_fr(r), f] for p, r, f in q] if l == 'fr' else q
     v, F = [], []
-    for p, r, f in q: v.append(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">{E(r)}</p>'); F += [x for x in f if x not in F]
-    if F: v.append(f'<p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">{LOCAL["fuentes"][l]}' + '; '.join(f'<a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a>' for t, u in F) + '.</p>')
-    s = mete(s, 'BIVEC:LOCAL', f'<section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">{LOCAL["titulo"][l]}</h2>' + ''.join(v) + '</section>')
+    for p, r, f in q: v.append(f'<h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">{E(p)}</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">{E(r)}</p>'); F += [x for x in f if x not in F]
+    if F: v.append(f'<p style="margin:1.1rem 0 0;font-size:0.8125rem;line-height:1.6;color:#475569;">{LOCAL["fuentes"][l]}' + '; '.join(f'<a href="{E(u)}" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">{E(t)}</a>' for t, u in F) + '.</p>')
+    s = mete(s, 'BIVEC:LOCAL', f'<section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">{LOCAL["titulo"][l]}</h2>' + ''.join(v) + '</section>')
     def faq(m):
         o = json.loads(m.group(1))
         for g in (o.get('@graph') or [o]):

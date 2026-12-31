@@ -1,0 +1,95 @@
+/* BIVEC · sistema visual único. Manda sobre los estilos propios de cada página, en los cuatro idiomas, los tests, Studio y la app.
+   Botón: 48 px en celular y 44 en PC, esquina 12. Pequeño: 40 y 36, esquina 10. Filtro: píldora de 40. Campo: igual que el botón.
+   Cajón: esquina 16; caja interior: 12. Principal azul lleno; secundario blanco con borde fino; en fondo azul no cambia el color. */
+:root{--bs-alto:44px;--bs-chico:36px;--bs-azul:#142B47;--bs-borde:#CBD5E1}
+@media(max-width:680px){:root{--bs-alto:48px;--bs-chico:40px}}
+@media screen{
+/* 1 · forma de todos los botones */
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog],.app-shell,.shell,.start-wrap) :is(.btn,.btn-primary,.btn-secondary,.btn-mini,.bpt-btn,.st-btn,.st-net-run,.ml-train-cta,.ca-btn,.ca-drop-cta,.ini-b,.bvc-g-btn,.w-cta,.bvc-app-bridge-cta,.csel-btn,.vp-btn,.bva-fijo,.bvp-idx,.bvp-cta>a,.bvp-cta>button,.bvp-prueba>a,.bvt-mas):not(.btn-sm,.btn-xs,.chico,.ca-btn-sm,.inst-card .btn-secondary){display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:auto!important;min-height:var(--bs-alto)!important;padding:.5rem 1.15rem!important;border-radius:12px!important;font-family:inherit;font-size:.9375rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important}
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn-sm,.btn-xs,.ca-btn-sm,.ini-b.chico,.wb-next-link,.st-ov-btn,.st-mini-btn,.st-zoom-btn,.st-net-btn-sm,.tbl-a,.copy-btn,.wb-si-preset-btn,.demo-sim-btn,#stDemoUploadBtn,#netDemoUpBtn,#mlDemoUpBtn){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:auto!important;min-height:var(--bs-chico)!important;padding:.35rem .85rem!important;border-radius:10px!important;font-family:inherit;font-size:.875rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important}
+/* 2 · color: principal y secundario (sobre fondo azul o con color propio de aviso no se tocan) */
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn,.btn-primary,.bpt-btn.pri,.st-btn-primary,.st-net-run,.ml-train-cta,.ca-btn,.ca-drop-cta,.ini-b,.bvc-g-btn,.w-cta,.bvc-app-bridge-cta,.tbl-a.main,#stDemoUploadBtn,#netDemoUpBtn,#mlDemoUpBtn,.bvp-prueba>a):not(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary,.ca-btn-soft,.w-cta-alt,.alt,.claro,.sec,[class*=danger],[class*=-red],[style*=background],:disabled):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell,.oscuro) *){background:var(--bs-azul)!important;border:1px solid var(--bs-azul)!important;color:#FFFFFF!important}
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary:not(.inst-card *),.btn-mini,.bpt-btn.sec,.st-btn:not(.st-btn-primary),.ca-btn-soft,.w-cta-alt,.ini-b.alt,.tbl-a:not(.main),.wb-next-link,.st-ov-btn,.st-mini-btn,.st-zoom-btn,.st-net-btn-sm:not(.active,.on,.is-on,[aria-pressed=true]),.wb-si-preset-btn,.demo-sim-btn,.csel-btn,.bvt-mas):not([class*=danger],[class*=-red],[style*=background],[aria-pressed=true],.active):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell,.oscuro) *){background:#FFFFFF!important;border:1px solid var(--bs-borde)!important;color:var(--bs-azul)!important}
+@media(hover:hover){
+html:not(#_) body:not(#_) :is(main,.modal-box) :is(.btn,.btn-primary,.bpt-btn.pri,.st-btn-primary,.ini-b,.bvc-g-btn,.ca-drop-cta):not(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary,.ca-btn-soft,.alt,.claro,.sec,[class*=danger],[class*=-red],[style*=background],:disabled):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell,.oscuro) *):hover{background:#1E3F66!important;border-color:#1E3F66!important;transform:none!important}
+html:not(#_) body:not(#_) :is(main,.modal-box) :is(.btn-soft,.btn-ghost,.btn-outline,.btn-secondary:not(.inst-card *),.btn-mini,.bpt-btn.sec,.st-btn:not(.st-btn-primary),.ca-btn-soft,.ini-b.alt,.tbl-a:not(.main),.wb-next-link,.st-ov-btn):not([style*=background]):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.ini-vol,.code-shell) *):hover{background:#F1F5F9!important;border-color:#94A3B8!important;transform:none!important}
+}
+/* 3 · filtros y opciones: píldoras */
+html:not(#_) body:not(#_) main :is(.f-btn,.f-chip,.f-pill,.tool-tab,.mpill,.tpill,.pill,.gen-tab,.tab-btn,.tab,.cite-tab,.preset-pill,.st-class-pill,.pr-pill,.pill-link,.toc-chip,.voc-aula-chip,.bvc-ctx-pill,.bvt-elige button,.bvp-chips>a,.ini-spec-tab){min-height:40px!important;height:auto!important;padding:.35rem 1rem!important;border-radius:999px!important;font-size:.875rem!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
+html:not(#_) body:not(#_) main :is(.f-btn,.f-chip,.f-pill,.tool-tab,.mpill,.tpill,.pill,.gen-tab,.tab-btn,.tab,.cite-tab,.preset-pill,.st-class-pill,.pr-pill,.pill-link,.toc-chip,.voc-aula-chip,.bvc-ctx-pill,.bvt-elige button,.bvp-chips>a):not(.active,.on,.is-on,.is-active,.sel,.selected,.act,.current,[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[style*=background]):not(:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.code-shell) *){background:#FFFFFF!important;border:1px solid var(--bs-borde)!important;color:#334155!important}
+html:not(#_) body:not(#_) main :is(.f-btn,.f-chip,.f-pill,.tool-tab,.mpill,.tpill,.pill,.gen-tab,.tab-btn,.tab,.cite-tab,.preset-pill,.st-class-pill,.bvt-elige button):is(.active,.on,.is-on,.is-active,.sel,.selected,.act,.current,[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current]){background:var(--bs-azul)!important;border:1px solid var(--bs-azul)!important;color:#FFFFFF!important}
+/* 4 · selector de dos o tres modos: una caja con fichas */
+html:not(#_) body:not(#_) :is(main,.auth-card) :is(.wb-si-tabs,.wb-si-tablist,.auth-tabs,.seg-bar,.mode-pills:not(:has(.mpill))){border:0!important;border-radius:12px!important;background:#E9EFF6!important;padding:4px!important;gap:4px!important;box-shadow:none!important}
+html:not(#_) body:not(#_) :is(main,.auth-card) :is(.wb-si-tab,.auth-tab,.seg-tab,.mode-pills .mp-btn){min-height:40px!important;border-radius:9px!important;font-size:.875rem!important;font-weight:600!important;line-height:1.25!important}
+/* 5 · respuestas numeradas y de opción */
+html:not(#_) body:not(#_) main :is(.q-btn,.rses-opt){min-height:44px!important;border-radius:12px!important;font-size:.9375rem!important;font-weight:600!important}
+/* 6 · campos */
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden]),select):not(td *,.st-net-comm-inp,.bvi *){min-height:var(--bs-alto)!important}
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden]),select,textarea):not(td *,.st-net-comm-inp,.bvi *){border-radius:12px!important;font-size:1rem!important}
+html:not(#_) body:not(#_) :is(main,.modal-box,[role=dialog]) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden]),select):not(td *,.st-net-comm-inp,.bvi *){padding-block:.4rem!important}
+html:not(#_) body:not(#_) main :is(input,select,textarea):not([type=checkbox],[type=radio],[type=range]):focus-visible{outline:3px solid rgba(20,184,166,.45)!important;outline-offset:1px;border-color:var(--bs-azul)!important}
+/* 7 · cajones: sin sombras y con la misma esquina */
+html:not(#_) body:not(#_) main :is(.card,.live-card,.f-card,.dl-card,.kit-card,.dec-card,.comp-card,.step-c,.sub-card,.tool-card,.tier-card,.api-plan,.track,.pillar,.silo-card,.sub-link-card,.cluster-card,.bvc-br-card,.use-card,.cfg-card,.fact-card,.adv-card,.ca-card,.ca-drop,.bpt-card,.bpt-hero,.acc-box,.pq,.cta-strip,.wb-next-strip,.bvc-st-panel,.st-net-side,.st-net-card,.info-sec,.empty-ready,.start-wrap){box-shadow:none!important}
+html:not(#_) body:not(#_) main :is(.card,.f-card,.dl-card,.kit-card,.dec-card,.comp-card,.step-c,.sub-card,.tier-card,.api-plan,.track,.pillar,.silo-card,.sub-link-card,.cluster-card,.bvc-br-card,.use-card,.cfg-card,.fact-card,.adv-card,.ca-card,.ca-drop,.bpt-card,.bpt-hero,.acc-box,.pq,.cta-strip,.wb-next-strip,.info-sec,.st-net-side,.st-net-card,.bvc-st-panel,.bvc-cite-d,.wb-seo-fold,.tbl-wrap):not(.bvp-in,.bvp-plana,.bvp-fila,.bvp-riel *,.bvt-w){border-radius:16px!important}
+/* 8 · barra de módulos de Studio, pasos y ruta de navegación */
+html:not(#_) body:not(#_) main .st-mod-link{display:inline-flex!important;align-items:center;min-height:40px!important;padding:.35rem .9rem!important;border-radius:9px!important;font-size:.875rem!important;font-weight:600!important}
+html:not(#_) body:not(#_) main .st-mod-nav{border:0!important;background:#E9EFF6!important}
+html:not(#_) body:not(#_) main .filter-bar{border:0!important;background:none!important;padding-inline:0;box-shadow:none!important}
+html:not(#_) body:not(#_) main .ca-step{min-height:36px!important;border-radius:999px!important;padding:.3rem .85rem!important}
+html:not(#_) body:not(#_) main :is(.crumb,.bvc-crumb,.bpt-crumb,.bvc-g-crumb,.ca-crumb),html:not(#_) body:not(#_) main :is(.crumb,.bvc-crumb,.bpt-crumb,.bvc-g-crumb,.ca-crumb) :is(a,span){font-size:.8125rem!important;font-weight:400!important;color:#475569!important;text-decoration:none!important}
+html:not(#_) body:not(#_) main :is(.crumb,.bvc-crumb,.bpt-crumb,.bvc-g-crumb,.ca-crumb) a:hover{color:#142B47!important;text-decoration:underline!important}
+html:not(#_) body:not(#_) .h-suite-pill{min-height:36px!important;height:auto!important;border-radius:10px!important;font-size:.875rem!important;font-weight:600!important}
+html:not(#_) body:not(#_) .bpt-hero h1{color:#0F172A!important}
+/* 9 · títulos */
+html:not(#_) body:not(#_) main h1:not(.auth-brand,.ini-hero h1,:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.vp-hero) h1){font-size:2.25rem!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.025em!important}
+html:not(#_) body:not(#_) main :is(h2,h3,h4){font-weight:700;letter-spacing:-.018em}
+}
+@media screen and (max-width:680px){
+html:not(#_) body:not(#_) main h1:not(.auth-brand,.ini-hero h1,:is(.hero-band,.dev-hero-band,.std-hero-band,.pr-hero-band,.em-hero,.vp-hero) h1){font-size:1.75rem!important;line-height:1.18!important}
+}
+@media screen and (min-width:681px){
+html:not(#_) body:not(#_) main .inst-card .btn-secondary{min-height:44px!important;height:auto!important;border-radius:12px!important;padding:.5rem 1rem!important;font-size:.875rem!important;font-weight:600!important;background:#FFFFFF!important;border:1px solid var(--bs-borde)!important;color:var(--bs-azul)!important}
+}
+@media screen and (max-width:680px){
+html:not(#_) body:not(#_) main .ca-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html:not(#_) body:not(#_) main .ca-step{white-space:normal!important;justify-content:center;text-align:center;line-height:1.2;border-radius:12px!important;padding:.35rem .4rem!important}
+}
+@media screen{
+html:not(#_) body:not(#_) main .mode-pills:has(.mpill){border:0!important;background:none!important;padding:0!important;gap:.45rem!important}
+html:not(#_) body:not(#_) main .bvc-simple{font-size:1.0625rem!important;line-height:1.5!important;font-weight:400!important;color:#475569!important}
+html:not(#_) body:not(#_) main .card>:is(h2,h3):first-child{margin-top:0!important}
+html:not(#_) body:not(#_) main .tool-search{background:#FFFFFF!important;border:1px solid var(--bs-borde)!important}
+html:not(#_) body:not(#_) .bva-fijo{border-radius:12px!important;min-height:48px!important;font-size:.9375rem!important}
+}
+@media screen and (max-width:680px){
+html:not(#_) body:not(#_) main .st-panel-ctrl>.st-ctrl-wrap{border:0!important;background:none!important;padding:0 14px!important}
+}
+/* 10 · ventanas: entrar, pagar e informe */
+@media screen{
+html:not(#_) body:not(#_) :is(.bva-btn,.bpw-btn){min-height:var(--bs-alto)!important;border-radius:12px!important;font-size:.9375rem!important;font-weight:600!important;box-shadow:none!important}
+html:not(#_) body:not(#_) .bva-inp{min-height:var(--bs-alto)!important;border-radius:12px!important}
+html:not(#_) body:not(#_) :is(.bva-tabs,.bpw-tabs){border-radius:12px!important;background:#E9EFF6!important;padding:4px!important}
+html:not(#_) body:not(#_) :is(.bva-tabs button,.bpw-tab){min-height:40px;border-radius:9px!important}
+html:not(#_) body:not(#_) .bpw-btn-ghost,html:not(#_) body:not(#_) .bvi-b:not(.pri,.bvi-pri,.main,.on,[aria-pressed=true],[aria-selected=true],[class*=pdf],[class*=pri]){background:#FFFFFF!important;border-color:var(--bs-borde)!important}
+html:not(#_) body:not(#_) .bvi-b{border-radius:12px!important}
+}
+/* 11 · la aplicación usa la misma barra y las mismas pestañas que la web */
+@media screen{
+html:not(#_) body:not(#_) .mob-top{background:#142B47!important;border-bottom:3px solid #14B8A6!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(#_) body:not(#_) .mob-top :is(.mob-ws-pill,.pro-nav-pill){min-height:40px!important;height:40px!important;border-radius:10px!important;font-size:.875rem!important;font-weight:600!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.24)!important;color:#FFFFFF!important}
+html:not(#_) body:not(#_) .mob-top .mob-ws-pill :is(span,svg){color:#FFFFFF!important}
+html:not(#_) body:not(#_) .mob-top .user-ava{background:rgba(255,255,255,.12)!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.24)!important}
+html:not(#_) body:not(#_) .mob-nav{background:#FFFFFF!important;border-top:1px solid #E2E8F0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(#_) body:not(#_) .mob-nav-btn{position:relative;font-size:.72rem!important;font-weight:500!important;color:#5C6878!important;border-radius:0!important}
+html:not(#_) body:not(#_) .mob-nav-btn.active{background:none!important;color:#142B47!important;font-weight:600!important}
+html:not(#_) body:not(#_) .mob-nav-btn.active::before{content:"";position:absolute;top:-.35rem;left:50%;width:34px;height:3px;margin-left:-17px;border-radius:0 0 3px 3px;background:#14B8A6}
+html:not(#_) body:not(#_) .mob-fab{border-radius:12px!important;min-height:48px!important;font-size:.9375rem!important;font-weight:600!important}
+html:not(#_) body:not(#_) .auth-tab{border:0!important;box-shadow:none!important}
+html:not(#_) body:not(#_) .auth-tabs{background:#E9EFF6!important;border-radius:12px!important;padding:4px!important}
+html:not(#_) body:not(#_) .auth-tab{border-radius:9px!important;font-size:.875rem!important;font-weight:600!important}
+html[data-theme="dark"]:not(#_) body:not(#_) .mob-top{background:#0B1829!important}
+}
+@media screen{
+html:not(#_) body:not(#_) main .mode-pills .mp-btn{padding-inline:.3rem!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html:not(#_) body:not(#_) :is(.f-chip,.pill-sm){min-height:40px!important;border-radius:999px!important;font-size:.875rem!important;font-weight:600!important}
+}

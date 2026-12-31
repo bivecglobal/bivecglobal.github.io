@@ -27,65 +27,65 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
-<script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
+<script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     *,*::before,*::after{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58}
     main{max-width:1020px;margin:0 auto;padding:2.3rem 1.25rem 4.2rem}
-    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap}
+    .crumb{font-size:0.8125rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap}
     .crumb a{color:var(--muted);text-decoration:none}
     .eyebrow{display:inline-flex;align-items:center;font-size:.76rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.26rem .72rem;border-radius:999px;margin-bottom:.7rem}
     h1{font-size:clamp(1.62rem,3.3vw,2.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 .65rem}
-    .lead{font-size:.96rem;color:var(--muted);max-width:76ch;margin:0 0 1.25rem}
+    .lead{font-size:0.9375rem;color:var(--muted);max-width:76ch;margin:0 0 1.25rem}
     .tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.15rem}
-    .tab{padding:.52rem .9rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+    .tab{padding:.52rem .9rem;border-radius:12px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer}
     .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
     .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:1.25rem;align-items:start}
     .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem}
-    .card h2{font-size:1.04rem;font-weight:700;margin:0 0 .75rem;color:var(--ink)}
-    textarea{width:100%;min-height:240px;padding:.72rem .85rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
-    .mini-guide{font-size:.79rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;margin-bottom:.7rem}
+    .card h2{font-size:1.0625rem;font-weight:700;margin:0 0 .75rem;color:var(--ink)}
+    textarea{width:100%;min-height:240px;padding:.72rem .85rem;border:1px solid var(--line-strong);border-radius:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.8125rem;line-height:1.45;resize:vertical}
+    .mini-guide{font-size:.79rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.6rem .75rem;margin-bottom:.7rem}
     .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.95rem}
-    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .8rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
     .kpi span{display:block;font-size:.73rem;color:var(--muted-2);font-weight:600}
-    .kpi strong{font-size:1.15rem;color:var(--brand)}
-    .verdict{border-radius:12px;padding:.82rem .95rem;font-size:.86rem;margin-bottom:.95rem;border:1px solid var(--line)}
+    .kpi strong{font-size:1.125rem;color:var(--brand)}
+    .verdict{border-radius:12px;padding:.82rem .95rem;font-size:0.875rem;margin-bottom:.95rem;border:1px solid var(--line)}
     .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
     .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:1rem}
-    table{width:100%;border-collapse:collapse;font-size:.83rem}
+    table{width:100%;border-collapse:collapse;font-size:0.8125rem}
     th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
     th:first-child,td:first-child{text-align:left}
     th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
-    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem .95rem;font-size:0.8125rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
     .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;align-items:center}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.56rem .95rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.83rem;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.56rem .95rem;border-radius:12px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;text-decoration:none}
     .btn:hover{background:var(--brand-hover)}
     .btn-ok{background:var(--ok)}
     .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
-    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
-    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B}
+    .st-msg{font-size:0.8125rem;color:var(--ok);font-weight:600}
+    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:0.8125rem;color:#1E293B}
     .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
-    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.8rem 1.35rem;text-align:center}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:16px;padding:1.8rem 1.35rem;text-align:center}
     .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
-    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:42ch;line-height:1.54}
+    .empty-ready p{margin:0 auto 1rem;font-size:0.875rem;color:var(--muted);max-width:42ch;line-height:1.54}
     @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}.kpi-grid{grid-template-columns:1fr}}
   
-    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:12px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.875rem;color:#334155;line-height:1.52;}
     .bvc-when-box strong{color:#142B47;}
-    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
-    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
-    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:16px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.0625rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.875rem;color:#475569;line-height:1.5;}
     .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
-    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
     .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
-    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card strong{display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.18rem;}
     .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
-    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.8125rem;color:#475569;}
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
@@ -94,11 +94,12 @@
   <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-which-statistical-test-selector.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
-  <script src="/shared/i18n/en/bivec-accion.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261230v447">
+  <script src="/shared/i18n/en/bivec-accion.js?v=20261230v447" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/which-statistical-test-selector/#webpage", "url": "https://somosbivec.com/en/tools/which-statistical-test-selector/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-which-statistical-test-selector.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-which-statistical-test-selector.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Correlation between Academic_Stress and Performance (n = 15)", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/which-statistical-test-selector/#webpage", "url": "https://somosbivec.com/en/tools/which-statistical-test-selector/", "citation": [{"@type": "ScholarlyArticle", "name": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133.", "sameAs": "https://doi.org/10.1080/00031305.2016.1154108"}, {"@type": "ScholarlyArticle", "name": "Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863.", "sameAs": "https://doi.org/10.3389/fpsyg.2013.00863"}]}</script>
 </head>
@@ -206,7 +207,7 @@
   <h1>Which Statistical Test Should You Use? APA 7 Selector</h1>
   <p class="bvc-simple">Not sure which statistical test to use? Tell us what you want to compare and we'll point you to it.</p>
   <p class="lead" style="margin:0 0 0.75rem;">Choose your goal below (relate 2 variables, cross categories, compare 2 groups, before vs. after, or 3+ groups), paste your Excel columns and download the table ready in APA 7 Word.</p>
-  <p style="margin:0 0 1.1rem;font-size:0.83rem;color:var(--muted);">Prefer a step-by-step calculator for a single test? Go straight to <a href="/en/tools/spearman-pearson-correlation-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman/Pearson</a>, <a href="/en/tools/chi-square-apa7-calculator/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi²/Fisher</a>, <a href="/en/tools/student-t-test-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Student's t</a>, <a href="/en/tools/mann-whitney-u-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-Whitney</a>, <a href="/en/tools/wilcoxon-signed-rank-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon</a>, <a href="/en/tools/one-way-anova-tukey-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA</a> or <a href="/en/tools/kruskal-wallis-dunn-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a>.</p>
+  <p style="margin:0 0 1.1rem;font-size:0.8125rem;color:var(--muted);">Prefer a step-by-step calculator for a single test? Go straight to <a href="/en/tools/spearman-pearson-correlation-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman/Pearson</a>, <a href="/en/tools/chi-square-apa7-calculator/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi²/Fisher</a>, <a href="/en/tools/student-t-test-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Student's t</a>, <a href="/en/tools/mann-whitney-u-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-Whitney</a>, <a href="/en/tools/wilcoxon-signed-rank-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon</a>, <a href="/en/tools/one-way-anova-tukey-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA</a> or <a href="/en/tools/kruskal-wallis-dunn-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a>.</p>
 
   <div class="tabs" role="tablist" aria-label="Statistical test selector">
     <button type="button" class="tab active" data-m="corr" onclick="setHypMode('corr',this)" role="tab" aria-selected="true">1. Relate 2 variables (Spearman / Pearson)</button>
@@ -271,15 +272,15 @@
       </div>
     </section>
   </div>
-  <p style="margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Method by <a href="/en/about/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
+  <p style="margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--muted);">Method by <a href="/en/about/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
 
   <section style="margin:1.75rem 0 0;" aria-label="Frequently asked questions about choosing a statistical test">
-    <h2 style="font-size:1.12rem;margin:0 0 .75rem;color:var(--brand);">Frequently asked questions: how to choose your statistical test</h2>
+    <h2 style="font-size:1.125rem;margin:0 0 .75rem;color:var(--brand);">Frequently asked questions: how to choose your statistical test</h2>
     <div style="display:grid;gap:.55rem;">
-      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">How do I know whether to use a parametric or a non-parametric test in my thesis?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">First check whether your scores are normal with our <a href="/en/tools/shapiro-wilk-normality-test/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Normality Test (Shapiro-Wilk / K-S)</a>. If your data are normal and continuous, use Pearson, Student's t or ANOVA; if you use ordinal Likert scales or the data are not normal (p &lt; .05), use Spearman, Mann-Whitney, Wilcoxon or Kruskal-Wallis.</p></details>
-      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">Which statistical test compares Before and After in the same people?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">For repeated measures (Pre-Post in the same group), use the <a href="/en/tools/student-t-test-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">paired Student's t</a> if the differences are normal, or the <a href="/en/tools/wilcoxon-signed-rank-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon test</a> if they are not or the sample is small.</p></details>
-      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">Which test do I use to compare 3 or more independent groups?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">If the groups are normal with similar variances, use <a href="/en/tools/one-way-anova-tukey-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">one-way ANOVA</a> (with Tukey post hoc). If they are not normal or you work with ordinal scales, use <a href="/en/tools/kruskal-wallis-dunn-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a> (with Dunn-Bonferroni post hoc).</p></details>
-      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">What does APA 7 ask for when you report a hypothesis test?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">APA 7 asks for the descriptives (mean and SD, or median and IQR), the test statistic (t, U, W, H, r or χ²), the exact p value (or p &lt; .001) and always an effect size (Cohen's d, biserial r, Cramér's V or epsilon squared ε²).</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:0.875rem;color:var(--ink);">How do I know whether to use a parametric or a non-parametric test in my thesis?</summary><p style="margin:.45rem 0 0;font-size:0.8125rem;color:var(--muted);line-height:1.58;">First check whether your scores are normal with our <a href="/en/tools/shapiro-wilk-normality-test/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Normality Test (Shapiro-Wilk / K-S)</a>. If your data are normal and continuous, use Pearson, Student's t or ANOVA; if you use ordinal Likert scales or the data are not normal (p &lt; .05), use Spearman, Mann-Whitney, Wilcoxon or Kruskal-Wallis.</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:0.875rem;color:var(--ink);">Which statistical test compares Before and After in the same people?</summary><p style="margin:.45rem 0 0;font-size:0.8125rem;color:var(--muted);line-height:1.58;">For repeated measures (Pre-Post in the same group), use the <a href="/en/tools/student-t-test-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">paired Student's t</a> if the differences are normal, or the <a href="/en/tools/wilcoxon-signed-rank-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon test</a> if they are not or the sample is small.</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:0.875rem;color:var(--ink);">Which test do I use to compare 3 or more independent groups?</summary><p style="margin:.45rem 0 0;font-size:0.8125rem;color:var(--muted);line-height:1.58;">If the groups are normal with similar variances, use <a href="/en/tools/one-way-anova-tukey-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">one-way ANOVA</a> (with Tukey post hoc). If they are not normal or you work with ordinal scales, use <a href="/en/tools/kruskal-wallis-dunn-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a> (with Dunn-Bonferroni post hoc).</p></details>
+      <details style="border:1px solid var(--line);border-radius:12px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:0.875rem;color:var(--ink);">What does APA 7 ask for when you report a hypothesis test?</summary><p style="margin:.45rem 0 0;font-size:0.8125rem;color:var(--muted);line-height:1.58;">APA 7 asks for the descriptives (mean and SD, or median and IQR), the test statistic (t, U, W, H, r or χ²), the exact p value (or p &lt; .001) and always an effect size (Cohen's d, biserial r, Cramér's V or epsilon squared ε²).</p></details>
     </div>
   </section>
 
@@ -292,11 +293,11 @@
       <a class="bvc-br-card" href="/en/tools/chi-square-apa7-calculator/"><strong>Chi-square (χ²) and Cramér's V</strong><span>Contingency tables with Yates' correction and Fisher.</span></a>
       <a class="bvc-br-card" href="/en/tools/effect-size-cohens-d-hedges-g/"><strong>Cohen's d and Hedges' g</strong><span>Standardized effect size with 95% CI and APA 7 reading.</span></a>
     </div>
-      <p class="bvc-studio-bridge" style="margin:.85rem 0 0;padding-top:.75rem;border-top:1px solid #E2E8F0;font-size:.84rem;color:#475569;line-height:1.5;">Want to take your Excel or SPSS file (<code>.sav</code>) to a <strong>clinical Table 1</strong>, <strong>BioPlot 600 DPI</strong> graphs, <strong>ROC / Kaplan-Meier</strong> curves, <strong>IRaMuTeQ</strong> or <strong>Network Psychometrics</strong>? <a href="/en/studio/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Open BIVEC Studio free</a></p>
+      <p class="bvc-studio-bridge" style="margin:.85rem 0 0;padding-top:.75rem;border-top:1px solid #E2E8F0;font-size:0.8125rem;color:#475569;line-height:1.5;">Want to take your Excel or SPSS file (<code>.sav</code>) to a <strong>clinical Table 1</strong>, <strong>BioPlot 600 DPI</strong> graphs, <strong>ROC / Kaplan-Meier</strong> curves, <strong>IRaMuTeQ</strong> or <strong>Network Psychometrics</strong>? <a href="/en/studio/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Open BIVEC Studio free</a></p>
 </section>
-<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Can I run a t test on Likert data?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">For a single item, use Mann-Whitney or Wilcoxon. For a total or average of several items, many researchers accept a t test if the groups are large enough and the distribution is reasonable. When in doubt, run both and see if the conclusion changes.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Do I choose the test before or after seeing the data?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Before. Your question and your design decide it: how many groups, whether they are the same people, and what kind of variable you measured. Checking normality only helps you pick between the parametric and the non-parametric version.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Sources: <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Purdue OWL: Numbers and Statistics, APA 7</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-which-statistical-test-selector.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Example APA 7 table: Correlation between Academic_Stress and Performance (n = 15)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Correlation between Academic_Stress and Performance (n = 15). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
-<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Sources</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1080/00031305.2016.1154108</a></li><li style="margin:.35rem 0;">Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.3389/fpsyg.2013.00863</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">Questions students ask in English-speaking programs</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Can I run a t test on Likert data?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">For a single item, use Mann-Whitney or Wilcoxon. For a total or average of several items, many researchers accept a t test if the groups are large enough and the distribution is reasonable. When in doubt, run both and see if the conclusion changes.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Do I choose the test before or after seeing the data?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Before. Your question and your design decide it: how many groups, whether they are the same people, and what kind of variable you measured. Checking normality only helps you pick between the parametric and the non-parametric version.</p><p style="margin:1.1rem 0 0;font-size:0.8125rem;line-height:1.6;color:#475569;">Sources: <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_numbers_statistics.html" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Purdue OWL: Numbers and Statistics, APA 7</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">What the result looks like</h2><figure style="margin:0;"><img src="/en/tools/img/apa7-table-example-which-statistical-test-selector.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Example APA 7 table: Correlation between Academic_Stress and Performance (n = 15)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Correlation between Academic_Stress and Performance (n = 15). Actual output from this tool with its sample data. Yours downloads in this same format.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Sources</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1080/00031305.2016.1154108</a></li><li style="margin:.35rem 0;">Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.3389/fpsyg.2013.00863</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
 <div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Technical author: <a href="/en/about/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Last reviewed: <time datetime="2026-12-25">Dec 25, 2026</time></span><span>Runs locally in your browser (no data uploaded) · Checked against R and SciPy</span></div>
 </main>
@@ -359,7 +360,7 @@
 </footer>
 
 
-<script src="/shared/i18n/en/bivec-stats-core.js?v=20261230v445"></script>
+<script src="/shared/i18n/en/bivec-stats-core.js?v=20261230v447"></script>
 <script src="/shared/bivec-test-advisor.js?v=20261230v420"></script>
 <script>
 /* Exact Statistical Distribution Primitives (Gamma, Beta, Normal, Student-t, Chi-Square) in Pure Browser JS */
@@ -1041,6 +1042,6 @@
   setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "contraste-hipotesis-apa7"); }, 1200);
 })();
 </script>
-<script src="/shared/i18n/en/bivec-smart-input.js?v=20261230v445" defer></script>
+<script src="/shared/i18n/en/bivec-smart-input.js?v=20261230v447" defer></script>
 </body>
 </html>

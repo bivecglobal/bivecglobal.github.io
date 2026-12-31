@@ -81,12 +81,12 @@ def pon(s, es, l, mete):
     if q:
         x = junta(s, q)
         if x: s = x
-    P = '<p style="margin:.35rem 0;font-size:.95rem;line-height:1.65;max-width:72ch;">'; b = ''
+    P = '<p style="margin:.35rem 0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">'; b = ''
     for t, ps in d.get('sec', []):
-        b += f'<h3 style="font-size:1.02rem;margin:1.15rem 0 .35rem;">{E(fr(t, l))}</h3>' + ''.join('<ul style="margin:.3rem 0;padding-left:1.15rem;font-size:.95rem;line-height:1.65;max-width:72ch;">' + ''.join(f'<li style="margin:.3rem 0;">{fr(i, l) if "<a " in i else E(fr(i, l))}</li>' for i in p) + '</ul>' if isinstance(p, list) else P + E(fr(p, l)) + '</p>' for p in ps)
-    if q and not (x if q else 1): b += f'<h3 style="font-size:1.02rem;margin:1.5rem 0 .2rem;">{TF[l]}</h3>' + ''.join(f'<h4 style="font-size:.98rem;margin:1rem 0 .25rem;">{E(a)}</h4>{P}{E(r)}</p>' for a, r in q)
-    if b: s = mete(s, 'BIVEC:NIVEL', f'<section class="bvc-dudas" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">{TS[l]}</h2>{b}</section>')
-    if g: s = mete(s, 'BIVEC:LAMINA', f'<section class="bvc-lamina" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">{g["tit"]}</h2><figure style="margin:0;"><img src="{g["src"]}" width="{g["w"]}" height="{g["h"]}" loading="lazy" decoding="async" alt="{html.escape(g["alt"], quote=True)}" style="width:100%;max-width:620px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.88rem;line-height:1.55;color:#475569;max-width:72ch;">{E(fr(g["cap"], l))}</figcaption></figure></section>')
+        b += f'<h3 style="font-size:1rem;margin:1.15rem 0 .35rem;">{E(fr(t, l))}</h3>' + ''.join('<ul style="margin:.3rem 0;padding-left:1.15rem;font-size:0.9375rem;line-height:1.65;max-width:72ch;">' + ''.join(f'<li style="margin:.3rem 0;">{fr(i, l) if "<a " in i else E(fr(i, l))}</li>' for i in p) + '</ul>' if isinstance(p, list) else P + E(fr(p, l)) + '</p>' for p in ps)
+    if q and not (x if q else 1): b += f'<h3 style="font-size:1rem;margin:1.5rem 0 .2rem;">{TF[l]}</h3>' + ''.join(f'<h4 style="font-size:1rem;margin:1rem 0 .25rem;">{E(a)}</h4>{P}{E(r)}</p>' for a, r in q)
+    if b: s = mete(s, 'BIVEC:NIVEL', f'<section class="bvc-dudas" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">{TS[l]}</h2>{b}</section>')
+    if g: s = mete(s, 'BIVEC:LAMINA', f'<section class="bvc-lamina" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">{g["tit"]}</h2><figure style="margin:0;"><img src="{g["src"]}" width="{g["w"]}" height="{g["h"]}" loading="lazy" decoding="async" alt="{html.escape(g["alt"], quote=True)}" style="width:100%;max-width:620px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;line-height:1.55;color:#475569;max-width:72ch;">{E(fr(g["cap"], l))}</figcaption></figure></section>')
     if q: # datos estructurados: solo si la página aún no tiene los suyos
         J = [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for a, r in q]
         if 'FAQPage' not in s: s = s.replace('</head>', '<script type="application/ld+json" data-bvc="nivel">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': J}, ensure_ascii=False) + '</script>\n</head>', 1)

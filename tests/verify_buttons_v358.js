@@ -48,25 +48,15 @@ check("3. Shared modals (Auth, Paywall, Informe) share 10px/12px action buttons 
   assert(infCss.includes("background:#EEF3F8;padding:3px;border-radius:12px"), "Informe tabs must use #EEF3F8 12px track");
 });
 
-check("4. Home, Evaluacion, Studio, /app/ and all 5 test CSS suites share 10px radius and font-weight: 600", () => {
-  const hm = read("index.html");
-  const ev = read("evaluacion/index.html");
-  const st = read("shared/studio/bivec-studio.css");
-  const ap = read("app/index.html");
-  assert(hm.includes("border-radius: 10px;") && hm.includes("background: #EEF3F8; color: var(--brand);"), "Home .ini-b must match 10px & #EEF3F8 secondary");
-  assert(ev.includes("background: var(--brand); color: #fff; border: 1px solid var(--brand); font-size: 0.86rem; font-weight: 600;"), "Evaluacion desktop .btn-primary must be solid brand navy");
-  assert(st.includes("border-radius: 10px;") && st.includes("border-radius: 12px;"), "Studio .st-btn must use 10px PC / 12px mobile");
-  assert(ap.includes("border-radius:10px; font-size:0.86rem; font-weight:600") && ap.includes("background:#EEF3F8; color:var(--accent);"), "/app/ .btn must use 10px, 600 weight and #EEF3F8 soft");
-  for (const rel of [
-    "test-big-five-es/bfes-app.css",
-    "test-phq-gad-es/phqgad-app.css",
-    "test-orientacion-vocacional/voc-app.css",
-    "test-burnout-cbi/cbi-app.css",
-    "shared/psicosocial-runner.css"
-  ]) {
-    const c = read(rel);
-    assert(c.includes("border-radius: 10px;") && c.includes("font-weight: 600;") && c.includes("background: #EEF3F8;"), rel + " buttons must match 10px / 600 / #EEF3F8");
-  }
+check("4. Un solo sistema visual: bivec-sistema.css en todas las páginas, los tests y /app/", () => {
+  const c = read("shared/bivec-sistema.css");
+  for (const t of ["--bs-alto:44px", "--bs-alto:48px", "--bs-chico:36px", "--bs-azul:#142B47", "--bs-borde:#CBD5E1"]) assert(c.includes(t), "bivec-sistema.css debe definir " + t);
+  const cp = require("child_process").execSync("git ls-files '*.html'", { cwd: require("path").join(__dirname, ".."), encoding: "utf8", maxBuffer: 1e8 }).split("\n").filter(Boolean);
+  const mal = cp.filter((f) => { if (/^(de|tools)\//.test(f)) return false; const h = read(f); return h.includes('href="/shared/bivec-movil.css') && !h.includes('href="/shared/bivec-sistema.css'); });
+  assert(!mal.length, "Páginas sin bivec-sistema.css: " + mal.join(", "));
+  assert(read("app/index.html").includes("/shared/bivec-sistema.css"), "/app/ sin bivec-sistema.css");
+  assert(!cp.some((f) => read(f).includes('class="ca-langs"')), "El selector ES/EN/PT dentro de la página ya no va: el idioma se cambia en el menú");
+  assert(!/#mobMenuBtn\s*\{\s*display:\s*none/.test(read("shared/bivec-workbench.css")), "Las calculadoras deben mostrar el menú de arriba como el resto");
 });
 
 console.log(`\nPASS: verify_buttons_v358 (${passed} checks)`);

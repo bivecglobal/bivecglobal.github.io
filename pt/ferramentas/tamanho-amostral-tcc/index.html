@@ -27,8 +27,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -43,89 +43,90 @@
     main { max-width:920px; margin:0 auto; padding:2.8rem 1.25rem 4.5rem; }
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
     h1 { font-size:clamp(1.75rem, 3.6vw, 2.35rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
-    .lead { font-size:0.98rem; color:var(--muted); max-width:64ch; margin:0 0 1.75rem; }
+    .lead { font-size:1rem; color:var(--muted); max-width:64ch; margin:0 0 1.75rem; }
     .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.25rem; align-items:start; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
     .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
     .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:12px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.875rem; color:var(--ink); }
     .one-liner strong { color:var(--ok); }
-    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
-    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt { border:1px solid var(--line); border-radius:12px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.8125rem; font-weight:600; color:var(--brand); cursor:pointer; }
     .adv-opt[open] summary { margin-bottom:0.75rem; }
     caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .field { margin-bottom:0.95rem; }
-    .field label { display:block; font-size:0.82rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
+    .field label { display:block; font-size:0.8125rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
     .field small { display:block; font-size:0.75rem; color:var(--muted-2); margin-top:0.24rem; }
-    .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
+    .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid var(--line-strong); border-radius:12px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
     .pill-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
-    .pill { height:36px; padding:0 0.8rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .pill { height:36px; padding:0 0.8rem; border-radius:12px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
     .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
     .res-hero { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; text-align:center; margin-bottom:1rem; }
     .res-lbl { font-size:0.76rem; font-weight:600;   color:var(--muted-2); }
     .res-num { font-size:2.6rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
-    .res-sub { font-size:0.82rem; color:var(--muted); }
-    .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.95rem 1rem; font-size:0.84rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .res-sub { font-size:0.8125rem; color:var(--muted); }
+    .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.95rem 1rem; font-size:0.8125rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
     .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; min-height:42px; padding:0.52rem 1.05rem; line-height:1.3; text-align:center; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; min-height:42px; padding:0.52rem 1.05rem; line-height:1.3; text-align:center; border-radius:12px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
     .btn:hover { background:var(--brand-hover); }
     .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
     .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
-    .bridge { margin-top:1.1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; line-height:1.52; }
+    .bridge { margin-top:1.1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.8125rem; color:#134E4A; line-height:1.52; }
     .bridge strong { display:block; margin-bottom:0.25rem; color:#0F766E; }
     .bridge a { display:inline-block; margin-top:0.55rem; font-weight:700; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
     .info-sec { margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line); }
-    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
-    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
-    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:74ch; line-height:1.65; }
+    .info-sec h2 { font-size:1.25rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
+    .info-sec h3 { font-size:1rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.875rem; color:var(--muted); max-width:74ch; line-height:1.65; }
     .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
-    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
-    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
-    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8125rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.8125rem; min-width:480px; }
     .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-variant-numeric:tabular-nums; }
     .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
     .guide-tbl tr:last-child td { border-bottom:none; }
     .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
     .faq-list details { border-bottom:1px solid var(--line); }
-    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.9375rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
     .faq-list summary::-webkit-details-marker { display:none; }
-    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.125rem; }
     .faq-list details[open] summary::after { content:"−"; }
-    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.875rem; color:var(--muted); line-height:1.64; max-width:74ch; }
     .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
-    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
     .cross-card:hover { border-color:var(--brand); background:#fff; }
-    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card strong { display:block; font-size:0.875rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
-    .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
+    .status-msg { font-size:0.8125rem; color:var(--ok); font-weight:600; }
     @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   
-    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:12px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.875rem;color:#334155;line-height:1.52;}
     .bvc-when-box strong{color:#142B47;}
-    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
-    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
-    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:16px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.0625rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.875rem;color:#475569;line-height:1.5;}
     .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
-    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
     .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
-    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card strong{display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.18rem;}
     .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
-    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.8125rem;color:#475569;}
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
-  <script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261230v445" defer></script>
+  <script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261230v447" defer></script>
   <meta property="og:locale" content="pt_BR" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
-  <script src="/shared/i18n/pt/bivec-accion.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261230v447">
+  <script src="/shared/i18n/pt/bivec-accion.js?v=20261230v447" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/#webpage", "url": "https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp", "width": 1200, "height": 758, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran)", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/#webpage", "url": "https://somosbivec.com/pt/ferramentas/tamanho-amostral-tcc/", "citation": [{"@type": "ScholarlyArticle", "name": "Cochran, W. G. (1977). Sampling techniques (3rd ed.). Wiley."}, {"@type": "ScholarlyArticle", "name": "Bonett, D. G., & Wright, T. A. (2000). Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65(1), 23–28.", "sameAs": "https://doi.org/10.1007/BF02294183"}]}</script>
 </head>
@@ -383,10 +384,10 @@
     </div>
     </div>
   </details>
-<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Preciso de cálculo amostral no TCC?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Se você quer generalizar o resultado para uma população, sim: a banca vai perguntar de onde saiu o número. Se a pesquisa é qualitativa ou exploratória, explique o critério de escolha dos participantes em vez de usar a fórmula.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">E se eu não alcançar o número calculado?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Não invente respostas. Informe quantas pessoas responderam, calcule a margem de erro que realmente obteve e escreva isso nas limitações. Uma amostra menor e bem explicada vale mais que um número que ninguém entende.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Miot (2011), Tamanho da amostra em estudos clínicos e experimentais</a>; <a href="https://www.est.ufmg.br/lst/Manual-EasySampleSizeApp.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">UFMG: manual Easy Sample Size</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp" width="1200" height="758" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
-<!-- BIVEC:LAMINA:INI --><section class="bvc-lamina" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Fórmula e pontos de corte em uma página</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/tamanho-amostral-tcc-formula-tabela-interpretacao.webp" width="1200" height="1332" loading="lazy" decoding="async" alt="Fórmula do tamanho da amostra (Cochran). População: 100 = 80; 250 = 152; 500 = 218; 1 000 = 278; 5 000 = 357; Mais de 100 000 = 385" style="width:100%;max-width:620px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.88rem;line-height:1.55;color:#475569;max-width:72ch;">Confiança de 95% (Z = 1,96) e p = 0,50. Use à vontade em aulas, slides ou no seu trabalho. Cite BIVEC Open Lab.</figcaption></figure></section><!-- BIVEC:LAMINA:FIN -->
-<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Fontes</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Cochran, W. G. (1977). Sampling techniques (3rd ed.). Wiley.</li><li style="margin:.35rem 0;">Bonett, D. G., &amp; Wright, T. A. (2000). Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65(1), 23–28. <a href="https://doi.org/10.1007/BF02294183" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1007/BF02294183</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Preciso de cálculo amostral no TCC?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Se você quer generalizar o resultado para uma população, sim: a banca vai perguntar de onde saiu o número. Se a pesquisa é qualitativa ou exploratória, explique o critério de escolha dos participantes em vez de usar a fórmula.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">E se eu não alcançar o número calculado?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Não invente respostas. Informe quantas pessoas responderam, calcule a margem de erro que realmente obteve e escreva isso nas limitações. Uma amostra menor e bem explicada vale mais que um número que ninguém entende.</p><p style="margin:1.1rem 0 0;font-size:0.8125rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Miot (2011), Tamanho da amostra em estudos clínicos e experimentais</a>; <a href="https://www.est.ufmg.br/lst/Manual-EasySampleSizeApp.pdf" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">UFMG: manual Easy Sample Size</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-tamanho-amostral-tcc.webp" width="1200" height="758" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Parâmetros e cálculo do tamanho da amostra (fórmula de Cochran). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:LAMINA:INI --><section class="bvc-lamina" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Fórmula e pontos de corte em uma página</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/tamanho-amostral-tcc-formula-tabela-interpretacao.webp" width="1200" height="1332" loading="lazy" decoding="async" alt="Fórmula do tamanho da amostra (Cochran). População: 100 = 80; 250 = 152; 500 = 218; 1 000 = 278; 5 000 = 357; Mais de 100 000 = 385" style="width:100%;max-width:620px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;line-height:1.55;color:#475569;max-width:72ch;">Confiança de 95% (Z = 1,96) e p = 0,50. Use à vontade em aulas, slides ou no seu trabalho. Cite BIVEC Open Lab.</figcaption></figure></section><!-- BIVEC:LAMINA:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fontes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Cochran, W. G. (1977). Sampling techniques (3rd ed.). Wiley.</li><li style="margin:.35rem 0;">Bonett, D. G., &amp; Wright, T. A. (2000). Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65(1), 23–28. <a href="https://doi.org/10.1007/BF02294183" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1007/BF02294183</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
   <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
@@ -598,6 +599,6 @@ function exportSampleDocx() {
 })();
 </script>
 
-<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261230v445" defer></script>
+<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261230v447" defer></script>
 </body>
 </html>

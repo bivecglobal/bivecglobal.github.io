@@ -44,7 +44,7 @@ body[data-serie]>main[data-medida="lectura"]>:is(p,ul,ol){max-width:76ch}
 /* Enlaces sin estilo propio */
 :where(body[data-serie] main a:not([class])){color:#0B5C8A}
 /* Títulos: dos tamaños en todo el sitio */
-body[data-serie] main h1{font-weight:750!important;letter-spacing:-.028em!important;line-height:1.12!important;font-size:clamp(1.75rem,1.2rem + 2vw,2.7rem)!important;text-wrap:balance}
+body[data-serie] main h1{font-weight:700!important;letter-spacing:-.028em!important;line-height:1.12!important;font-size:clamp(1.75rem,1.2rem + 2vw,2.7rem)!important;text-wrap:balance}
 @media(min-width:901px){body[data-serie] main h1{max-width:740px}}
 body[data-serie][data-bvc-tool] main h1{font-size:clamp(1.55rem,1.2rem + 1.3vw,2.15rem)!important}
 .tool-card .tool-top{min-height:30px}

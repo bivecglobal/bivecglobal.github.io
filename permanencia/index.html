@@ -61,8 +61,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--brand:#142B47;--ok:#0F766E;--line:#E2E8F0;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -72,24 +72,24 @@
     .hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.8rem;margin-bottom:1.25rem}
     .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand);background:#EEF3F9;padding:.28rem .68rem;border-radius:999px;margin-bottom:.75rem}
     h1{font-size:clamp(1.65rem,3.2vw,2.2rem);letter-spacing:-0.025em;line-height:1.18;margin:0 0 .55rem}
-    h2{font-size:1.15rem;margin:0 0 .55rem;color:var(--brand)}
-    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
+    h2{font-size:1.125rem;margin:0 0 .55rem;color:var(--brand)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin-bottom:1rem}
     .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
-    pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.81rem;background:#F1F5F9;border-radius:8px}
+    pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.8125rem;background:#F1F5F9;border-radius:12px}
     pre{padding:.9rem;overflow-x:auto;border:1px solid var(--line);margin:.5rem 0 0;max-width:100%}
-    pre.wrap-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;font-family:var(--font);font-size:.87rem;background:#F8FAFC;color:var(--ink)}
+    pre.wrap-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;font-family:var(--font);font-size:0.875rem;background:#F8FAFC;color:var(--ink)}
     pre.bib-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.48;font-size:.78rem;background:#0F172A;color:#E2E8F0;border-color:#1E293B}
     code{padding:.12rem .35rem;overflow-wrap:anywhere}
-    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:.6rem 0 0}
-    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:.6rem 0 0}
+    table{width:100%;border-collapse:collapse;font-size:0.875rem}
     th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
     tr:last-child td{border-bottom:none}
     th{background:#F8FAFC;color:var(--muted);font-size:.74rem;}
     .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .75rem}
-    .tab{appearance:none;border:1px solid #CBD5E1;background:#FFFFFF;color:var(--muted);padding:.44rem .78rem;border-radius:9px;font:inherit;font-size:.81rem;font-weight:600;cursor:pointer;transition:all .14s}
+    .tab{appearance:none;border:1px solid #CBD5E1;background:#FFFFFF;color:var(--muted);padding:.44rem .78rem;border-radius:12px;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:all .14s}
     .tab:hover{border-color:var(--brand);color:var(--brand)}
     .tab.active{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.45rem .88rem;border-radius:9px;background:var(--brand);color:#fff;font-size:.83rem;font-weight:600;text-decoration:none;border:1px solid var(--brand);cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.45rem .88rem;border-radius:12px;background:var(--brand);color:#fff;font-size:0.8125rem;font-weight:600;text-decoration:none;border:1px solid var(--brand);cursor:pointer}
     .btn:hover{background:#0D1E33}
     .btn-soft{background:#FFFFFF;color:var(--brand);border:1px solid #CBD5E1}
     .btn-soft:hover{background:#F8FAFC;border-color:var(--brand)}
@@ -109,8 +109,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
 </head>
 <body data-serie="proyecto">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -236,8 +237,8 @@
   <div class="grid-2">
     <article class="card">
       <h2>1. Licencias Irrevocables</h2>
-      <p style="font-size:.89rem;color:var(--muted);margin:0;">Ninguna persona (ni siquiera el fundador) puede cerrar el acceso a una versión ya publicada:</p>
-      <ul style="font-size:.87rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
+      <p style="font-size:0.875rem;color:var(--muted);margin:0;">Ninguna persona (ni siquiera el fundador) puede cerrar el acceso a una versión ya publicada:</p>
+      <ul style="font-size:0.875rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
         <li><strong>Ítems y escalas:</strong> Dominio público / CC0 1.0 (IPIP-NEO-120; Pfizer 2010 sin regalías).</li>
         <li><strong>Código y calculadoras:</strong> Licencia abierta MIT (100 % ejecutable offline en navegador, Python y R).</li>
         <li><strong>Manuales y baremos:</strong> CC BY 4.0 / CC BY-SA 4.0 (aptos para anexos en repositorios universitarios DSpace).</li>
@@ -246,8 +247,8 @@
 
     <article class="card">
       <h2>2. Registro Multi-DOI y Repositorios Públicos</h2>
-      <p style="font-size:.89rem;color:var(--muted);margin:0;">Según estándares <strong>DataCite 4.5</strong> y <strong>FORCE11</strong>, cada obra intelectual distinta lleva su propio identificador persistente (nunca se reutiliza el DOI de un manual sobre otro instrumento o software):</p>
-      <ul style="font-size:.85rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
+      <p style="font-size:0.875rem;color:var(--muted);margin:0;">Según estándares <strong>DataCite 4.5</strong> y <strong>FORCE11</strong>, cada obra intelectual distinta lleva su propio identificador persistente (nunca se reutiliza el DOI de un manual sobre otro instrumento o software):</p>
+      <ul style="font-size:0.875rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
         <li><strong>Manual Big Five (BF-ES v1.3.0):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a> <span style="color:var(--muted);">(Zenodo · Concept DOI: 25072171)</span></li>
         <li><strong>Manual PHQ-9 / PHQ-8 / GAD-7 (BIVEC-MT-02 v1.0):</strong> <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a> <span style="color:var(--muted);">(Figshare / DataCite)</span></li>
         <li><strong>Manual Orientación Vocacional Holland (BIVEC-MT-03 v1.0):</strong> <a href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35481298</a> <span style="color:var(--muted);">(Figshare / DataCite)</span></li>
@@ -261,7 +262,7 @@
 
   <section class="card">
     <h2>3. Citas Oficiales por Artefacto (APA 7, BibTeX, .bib y .ris)</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .45rem;">Selecciona exactamente el recurso de BIVEC que utilizaste en tu tesis, artículo o informe para copiar su referencia verificada sin mezclar DOIs:</p>
+    <p style="font-size:0.875rem;color:var(--muted);margin:0 0 .45rem;">Selecciona exactamente el recurso de BIVEC que utilizaste en tu tesis, artículo o informe para copiar su referencia verificada sin mezclar DOIs:</p>
 
     <div class="tabs" role="tablist" aria-label="Selector de artefacto a citar">
       <button type="button" class="tab active" data-art="platform" onclick="selectCiteArt('platform', this)" role="tab" aria-selected="true">Plataforma y Calculadoras (v1.7)</button>
@@ -272,7 +273,7 @@
       <button type="button" class="tab" data-art="datasets" onclick="selectCiteArt('datasets', this)" role="tab" aria-selected="false">Datasets Open Norms (v1.1)</button>
     </div>
 
-    <div id="artScopeNote" style="font-size:.8rem;color:var(--muted);margin-bottom:.35rem;"></div>
+    <div id="artScopeNote" style="font-size:0.8125rem;color:var(--muted);margin-bottom:.35rem;"></div>
     <div class="cite-lbl">Referencia APA 7</div>
     <pre id="masterCite" class="wrap-pre" tabindex="0"></pre>
     <div class="cite-lbl">BibTeX (LaTeX / Overleaf / Zotero)</div>
@@ -305,7 +306,7 @@
 
   <section class="card">
 <h2>4. Llave Pública Oficial (ECDSA P-256 · JWKS) y Anclajes Merkle Diarios</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Cualquier auditor externo puede verificar las constancias QR de BIVEC de forma completamente offline utilizando esta llave pública estándar <strong>RFC 7517 JWKS</strong> (publicada en <a href="/.well-known/jwks.json" style="text-decoration:underline;">/.well-known/jwks.json</a>, <a href="/.well-known/bivec-pubkey.json" style="text-decoration:underline;">/.well-known/bivec-pubkey.json</a> y <a href="https://api.somosbivec.com/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">api.somosbivec.com/.well-known/bivec-pubkey.json</a>):</p>
+    <p style="font-size:0.875rem;color:var(--muted);margin:0 0 .5rem;">Cualquier auditor externo puede verificar las constancias QR de BIVEC de forma completamente offline utilizando esta llave pública estándar <strong>RFC 7517 JWKS</strong> (publicada en <a href="/.well-known/jwks.json" style="text-decoration:underline;">/.well-known/jwks.json</a>, <a href="/.well-known/bivec-pubkey.json" style="text-decoration:underline;">/.well-known/bivec-pubkey.json</a> y <a href="https://api.somosbivec.com/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">api.somosbivec.com/.well-known/bivec-pubkey.json</a>):</p>
     <pre id="pubkeyPre" style="white-space:pre-wrap;overflow-wrap:anywhere;" tabindex="0">{
   "kid": "bivec-es256-2026-v1",
   "alg": "ES256",
@@ -323,8 +324,8 @@
       <a class="btn btn-soft" href="/.well-known/jwks.json" target="_blank" rel="noopener noreferrer">Abrir JWKS estándar ↗</a>
       <a class="btn btn-soft" href="/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer">Abrir JSON oficial ↗</a>
     </div>
-    <h3 style="font-size:.96rem;margin:1.15rem 0 .45rem;">Últimos anclajes criptográficos diarios (Árbol Merkle · sin datos personales)</h3>
-    <div id="anchorsBox" style="font-size:.85rem;color:var(--muted);">Cargando registro público de anclajes diarios...</div>
+    <h3 style="font-size:0.9375rem;margin:1.15rem 0 .45rem;">Últimos anclajes criptográficos diarios (Árbol Merkle · sin datos personales)</h3>
+    <div id="anchorsBox" style="font-size:0.875rem;color:var(--muted);">Cargando registro público de anclajes diarios...</div>
   
 </section>
 </main>

@@ -30,8 +30,8 @@
     #toolsGrid .tool-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     #toolsGrid .tool-tag,#toolsGrid .tool-cta{display:none}
   </style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -48,19 +48,19 @@
     .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
     h1 { font-size:clamp(1.9rem, 3.6vw, 2.5rem); font-weight:700; letter-spacing:-0.03em; line-height:1.1; margin:0 0 0.65rem; }
     .lead { font-size:1rem; color:var(--muted); max-width:64ch; margin:0 0 1.25rem; line-height:1.62; }
-    .proof-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem 1rem; padding:0.72rem 1rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; font-size:0.83rem; color:var(--muted); margin:0 0 1.65rem; }
+    .proof-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem 1rem; padding:0.72rem 1rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:0.8125rem; color:var(--muted); margin:0 0 1.65rem; }
     .proof-strip strong { color:var(--ink); }
     .proof-strip a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }
     .tool-filter-bar { display:flex; flex-wrap:wrap; gap:0.7rem; align-items:center; justify-content:space-between; margin:0 0 1.85rem; }
-    .tool-search { flex:1 1 300px; min-width:290px; min-height:44px; padding:0.55rem 0.9rem; border:1px solid var(--line-strong); border-radius:10px; font:inherit; font-size:0.9rem; background:#fff; color:var(--ink); }
+    .tool-search { flex:1 1 300px; min-width:290px; min-height:44px; padding:0.55rem 0.9rem; border:1px solid var(--line-strong); border-radius:12px; font:inherit; font-size:0.875rem; background:#fff; color:var(--ink); }
     .tool-tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:0.45rem; padding-bottom:2px; -webkit-overflow-scrolling:touch; scrollbar-width:none; max-width:100%; }
     .tool-tabs::-webkit-scrollbar { display:none; }
-    .tool-tab { flex:0 0 auto; min-height:38px; padding:0 0.88rem; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.14s; }
+    .tool-tab { flex:0 0 auto; min-height:38px; padding:0 0.88rem; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.14s; }
     .tool-tab:hover { border-color:var(--line-strong); color:var(--ink); }
     .tool-tab.active { background:var(--brand); color:#fff; border-color:var(--brand); }
     .tool-group { margin:0 0 2.25rem; }
     .tool-group-hd { display:flex; align-items:baseline; justify-content:space-between; gap:0.75rem; padding-bottom:0.65rem; border-bottom:1.5px solid var(--ink); margin-bottom:0; }
-    .tool-group-hd h2 { font-size:0.95rem; font-weight:700; letter-spacing:-0.01em; margin:0; color:var(--ink); }
+    .tool-group-hd h2 { font-size:0.9375rem; font-weight:700; letter-spacing:-0.01em; margin:0; color:var(--ink); }
     .tool-group-hd span { font-size:0.78rem; color:var(--muted); }
     .tools-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:2.2rem; row-gap:0; }
     .tool-card { display:flex; flex-direction:column; justify-content:space-between; padding:1.15rem 0.35rem; border-bottom:1px solid var(--line); transition:background 0.14s; }
@@ -69,20 +69,20 @@
     .tool-tag { font-size:0.73rem; font-weight:600; color:var(--ok); }
     .tool-stage { display:none; }
     .tool-card h3 { font-size:1rem; font-weight:600; margin:0 0 0.3rem; letter-spacing:-0.015em; color:var(--ink); line-height:1.32; }
-    .tool-card p { font-size:0.86rem; color:var(--muted); margin:0 0 0.55rem; line-height:1.52; }
-    .tool-cta { font-size:0.83rem; font-weight:600; color:var(--brand); display:inline-flex; align-items:center; gap:0.25rem; }
+    .tool-card p { font-size:0.875rem; color:var(--muted); margin:0 0 0.55rem; line-height:1.52; }
+    .tool-cta { font-size:0.8125rem; font-weight:600; color:var(--brand); display:inline-flex; align-items:center; gap:0.25rem; }
     .tool-card:hover .tool-cta { text-decoration:underline; text-underline-offset:2px; }
-    .mirror-card { margin:2.4rem 0 0; border:1px solid var(--line); border-radius:14px; background:var(--subtle); padding:1.5rem 1.6rem; }
-    .mirror-card h2 { font-size:1.18rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.4rem; color:var(--ink); }
-    .mirror-card table { width:100%; border-collapse:collapse; font-size:0.84rem; margin-top:0.85rem; background:#fff; border-radius:10px; overflow:hidden; font-variant-numeric:tabular-nums; }
+    .mirror-card { margin:2.4rem 0 0; border:1px solid var(--line); border-radius:16px; background:var(--subtle); padding:1.5rem 1.6rem; }
+    .mirror-card h2 { font-size:1.125rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.4rem; color:var(--ink); }
+    .mirror-card table { width:100%; border-collapse:collapse; font-size:0.8125rem; margin-top:0.85rem; background:#fff; border-radius:12px; overflow:hidden; font-variant-numeric:tabular-nums; }
     .mirror-card th, .mirror-card td { border:1px solid #E2E8F0; padding:0.55rem 0.75rem; text-align:left; }
     .mirror-card th { background:#F1F5F9; color:#142B47; font-weight:700; }
-    .cta-strip { margin-top:2rem; background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.45rem 1.55rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-    .cta-strip h3 { margin:0 0 0.25rem; font-size:1.02rem; color:var(--ink); }
-    .cta-strip p { margin:0; font-size:0.88rem; color:var(--muted); max-width:58ch; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 1.1rem; border-radius:9px; background:var(--brand); color:#fff; font-size:0.85rem; font-weight:600; white-space:nowrap; }
+    .cta-strip { margin-top:2rem; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.45rem 1.55rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .cta-strip h3 { margin:0 0 0.25rem; font-size:1rem; color:var(--ink); }
+    .cta-strip p { margin:0; font-size:0.875rem; color:var(--muted); max-width:58ch; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 1.1rem; border-radius:12px; background:var(--brand); color:#fff; font-size:0.875rem; font-weight:600; white-space:nowrap; }
     .btn-outline { background:#fff; color:var(--brand); border:1px solid #CBD5E1; }
-    .sub-foot { margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.6rem 1.2rem; font-size:0.81rem; color:var(--muted-2); }
+    .sub-foot { margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.6rem 1.2rem; font-size:0.8125rem; color:var(--muted-2); }
     .sub-foot a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
     @media (max-width:760px) {
       main { padding:1.35rem 0.95rem 3.2rem; }
@@ -97,8 +97,9 @@
   <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-quieto");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/#webpage", "url": "https://somosbivec.com/pt/ferramentas/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-serie="datos">
@@ -353,18 +354,18 @@
     </section>
   </div>
 
-  <div id="studioSearchHits" style="display:none;background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:1.5rem;" role="region" aria-label="Módulos correspondentes no BIVEC Studio"></div>
+  <div id="studioSearchHits" style="display:none;background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:1.5rem;" role="region" aria-label="Módulos correspondentes no BIVEC Studio"></div>
 
-  <div id="toolsEmpty" style="display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.25rem;text-align:center;margin-bottom:2rem;" role="status">
-    <strong style="display:block;font-size:0.96rem;color:var(--ink);margin-bottom:0.35rem;">Não encontramos uma calculadora com esse termo</strong>
-    <p style="margin:0 0 0.9rem;font-size:0.85rem;color:var(--muted);">Tente palavras como <em>alfa</em>, <em>Aiken</em>, <em>Tabela 1</em>, <em>BioPlot</em>, <em>IRaMuTeQ</em>, <em>RCI</em> ou mostre todas as ferramentas.</p>
-    <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.84rem;cursor:pointer;" onclick="resetToolsFilter()">Ver todas as ferramentas</button>
+  <div id="toolsEmpty" style="display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem 1.25rem;text-align:center;margin-bottom:2rem;" role="status">
+    <strong style="display:block;font-size:0.9375rem;color:var(--ink);margin-bottom:0.35rem;">Não encontramos uma calculadora com esse termo</strong>
+    <p style="margin:0 0 0.9rem;font-size:0.875rem;color:var(--muted);">Tente palavras como <em>alfa</em>, <em>Aiken</em>, <em>Tabela 1</em>, <em>BioPlot</em>, <em>IRaMuTeQ</em>, <em>RCI</em> ou mostre todas as ferramentas.</p>
+    <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.8125rem;cursor:pointer;" onclick="resetToolsFilter()">Ver todas as ferramentas</button>
   </div>
 
   <details id="secMirror" class="mirror-card bvc-fold-sec">
     <summary><h2>Verificação com SPSS e Jamovi (0,000) + base para aulas (CSV)</h2></summary>
-    <p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.75rem;">Copie esta minimatriz Likert (5 casos × 4 itens) e cole no <a href="/pt/ferramentas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Alfa de Cronbach</a>, no SPSS (<code>RELIABILITY</code>) ou no Jamovi para conferir que coincidem até a 3ª casa decimal:</p>
-    <pre style="background:#0F172A;color:#E2E8F0;padding:0.75rem 0.95rem;border-radius:10px;font-size:0.82rem;overflow-x:auto;margin:0 0 0.85rem;" tabindex="0">1	2	1	2
+    <p style="font-size:0.875rem;color:var(--muted);margin:0 0 0.75rem;">Copie esta minimatriz Likert (5 casos × 4 itens) e cole no <a href="/pt/ferramentas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Alfa de Cronbach</a>, no SPSS (<code>RELIABILITY</code>) ou no Jamovi para conferir que coincidem até a 3ª casa decimal:</p>
+    <pre style="background:#0F172A;color:#E2E8F0;padding:0.75rem 0.95rem;border-radius:12px;font-size:0.8125rem;overflow-x:auto;margin:0 0 0.85rem;" tabindex="0">1	2	1	2
 2	2	2	3
 3	4	3	4
 4	4	4	5
@@ -377,8 +378,8 @@
       </tbody>
     </table></div>
     <div style="margin-top:0.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;">
-      <span style="font-size:0.85rem;color:var(--muted);"><strong>Base para aulas:</strong> 50 casos × 6 itens Likert + 2 grupos prontos para praticar.</span>
-      <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.83rem;cursor:pointer;" onclick="downloadTeachingPracticeCsv()">Baixar base de prática (50 casos, .csv)</button>
+      <span style="font-size:0.875rem;color:var(--muted);"><strong>Base para aulas:</strong> 50 casos × 6 itens Likert + 2 grupos prontos para praticar.</span>
+      <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.8125rem;cursor:pointer;" onclick="downloadTeachingPracticeCsv()">Baixar base de prática (50 casos, .csv)</button>
     </div>
   </details>
 
@@ -433,7 +434,7 @@
           if (stCount > 0) {
             stBox.innerHTML = '<div style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#0F766E;margin-bottom:0.55rem;">Disponível no BIVEC Studio (análise local a partir do Excel / SPSS .sav)</div>'
               + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0.65rem;">'
-              + hits.map(function(m){ return '<a href="' + m.u + '" style="display:block;padding:0.75rem 0.9rem;background:#FFFFFF;border:1px solid #CCFBF1;border-radius:10px;text-decoration:none;"><strong style="display:block;font-size:0.88rem;color:#142B47;margin-bottom:0.2rem;">' + m.t + '</strong><span style="display:block;font-size:0.78rem;color:#475569;line-height:1.4;">' + m.d + '</span></a>'; }).join("")
+              + hits.map(function(m){ return '<a href="' + m.u + '" style="display:block;padding:0.75rem 0.9rem;background:#FFFFFF;border:1px solid #CCFBF1;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.2rem;">' + m.t + '</strong><span style="display:block;font-size:0.78rem;color:#475569;line-height:1.4;">' + m.d + '</span></a>'; }).join("")
               + '</div>';
             stBox.style.display = "block";
           } else { stBox.style.display = "none"; stBox.innerHTML = ""; }
@@ -474,23 +475,23 @@
       <p style="margin:0;">Análise para publicação direto de <code>.sav</code> / Excel / CSV: tabelas Word APA 7, gráficos TIFF 600 DPI, texto Reinert e redes.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
-      <a class="btn" style="min-height:36px;padding:0.3rem 0.75rem;font-size:0.8rem;" href="/pt/studio/">Abrir o BIVEC Studio</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1 clínica</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/curva-roc-delong/">Curva ROC (DeLong)</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ / Reinert</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/psicometria-redes/">Psicometria de redes</a>
-      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem;" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a>
+      <a class="btn" style="min-height:36px;padding:0.3rem 0.75rem;font-size:0.8125rem;" href="/pt/studio/">Abrir o BIVEC Studio</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1 clínica</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/curva-roc-delong/">Curva ROC (DeLong)</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/curva-kaplan-meier/">Kaplan-Meier</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/grafico-bland-altman/">Bland-Altman</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ / Reinert</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/psicometria-redes/">Psicometria de redes</a>
+      <a class="btn btn-outline" style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8125rem;" href="/pt/ferramentas/machine-learning-redes-neurais/">Machine learning</a>
     </div>
   </section>
 
   <div class="sub-foot">
     <span>Autoria metodológica: <a href="/pt/sobre/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a>) · Cálculos locais no seu navegador.</span>
   </div>
-<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Por qual calculadora eu começo?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Comece pela sua pergunta. Para comparar dois grupos, abra o seletor de testes e responda três perguntas. Para revisar um questionário, comece pelo alfa de Cronbach e ômega. Para planejar o estudo, use tamanho da amostra ou poder estatístico.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Minha faculdade pede ABNT. Posso usar a tabela APA?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Pergunte ao orientador. Muitos cursos de Psicologia e Saúde aceitam APA. Se o seu pede ABNT, a tabela baixada em Word é editável: mude o título, a fonte e a nota conforme o manual da sua instituição. Os números não mudam.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">O orientador vai aceitar um cálculo feito no navegador?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Informe no método qual ferramenta usou, a data e o teste aplicado, como faria com SPSS, Jamovi ou R. Cada arquivo Word termina com a referência pronta. Você também pode colar a matriz de exemplo desta página no Jamovi e comparar os números.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Preciso instalar algum programa?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">Não. As calculadoras abrem no navegador do computador ou do celular. Copie as colunas do Excel ou do Google Planilhas, cole na página e baixe o resultado em Word. Seus dados não saem do aparelho.</p></section><!-- BIVEC:LOCAL:FIN -->
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">A tabela que você baixa</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Por qual calculadora eu começo?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Comece pela sua pergunta. Para comparar dois grupos, abra o seletor de testes e responda três perguntas. Para revisar um questionário, comece pelo alfa de Cronbach e ômega. Para planejar o estudo, use tamanho da amostra ou poder estatístico.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Minha faculdade pede ABNT. Posso usar a tabela APA?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Pergunte ao orientador. Muitos cursos de Psicologia e Saúde aceitam APA. Se o seu pede ABNT, a tabela baixada em Word é editável: mude o título, a fonte e a nota conforme o manual da sua instituição. Os números não mudam.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">O orientador vai aceitar um cálculo feito no navegador?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Informe no método qual ferramenta usou, a data e o teste aplicado, como faria com SPSS, Jamovi ou R. Cada arquivo Word termina com a referência pronta. Você também pode colar a matriz de exemplo desta página no Jamovi e comparar os números.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">Preciso instalar algum programa?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">Não. As calculadoras abrem no navegador do computador ou do celular. Copie as colunas do Excel ou do Google Planilhas, cole na página e baixe o resultado em Word. Seus dados não saem do aparelho.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">A tabela que você baixa</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-alfa-cronbach-omega.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Análise de confiabilidade por item (α de Cronbach = 0,966; ω = 0,967; n = 12). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
 </main>
 
 <footer class="bvc-ftr">

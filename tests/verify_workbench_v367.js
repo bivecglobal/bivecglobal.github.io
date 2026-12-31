@@ -47,11 +47,11 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 35 ES + 59 i18n
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");
   assert(wbCss.includes("order: -10 !important"), "bivec-workbench.css missing Verdict-First flexbox ordering");
-  assert(wbCss.includes("html.bvm-con body[data-bvc-workbench=\"1\"] #mobMenuBtn"), "bivec-workbench.css must hide duplicate #mobMenuBtn on mobile dock");
+  assert(!wbCss.includes("#mobMenuBtn"), "v447: las calculadoras muestran el menú de arriba como el resto del sitio");
   for (const rel of [...esTools, ...i18nTools]) {
     const h = read(rel);
     assert(h.includes('data-bvc-workbench="1"'), `${rel} missing data-bvc-workbench="1"`);
-    assert(h.includes('/shared/bivec-workbench.css?v=20261229v395'), `${rel} missing v367 bivec-workbench.css`);
+    assert(h.includes('/shared/bivec-workbench.css?v=20261230v447'), `${rel} missing v367 bivec-workbench.css`);
     assert(!/<details\b[^>]*\bopen\b(?![^>]*(?:st-ctrl|ca-opts|ca-more|bvc-st-idioma))/.test(h), `${rel} still has open FAQ <details open>`);
   }
 });
@@ -132,13 +132,13 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     assert(!m, `Forbidden raw emoji "${m && m[0]}" found in ${rel}`);
   }
   const assets = {
-    "bivec-chrome.js": { set: new Set(), want: "20261230v445" },
-    "bivec-movil.js": { set: new Set(), want: "20261230v445" },
-    "bivec-studio-ui.js": { set: new Set(), want: "20261230v445" },
-    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261230v445" },
+    "bivec-chrome.js": { set: new Set(), want: "20261230v447" },
+    "bivec-movil.js": { set: new Set(), want: "20261230v447" },
+    "bivec-studio-ui.js": { set: new Set(), want: "20261230v447" },
+    "bivec-studio-ml-ui.js": { set: new Set(), want: "20261230v447" },
     "bivec-studio-net-ui.js": { set: new Set(), want: "20261230v437" },
     "cleaner-ui.js": { set: new Set(), want: "20261229v394" },
-    "bivec-workbench.css": { set: new Set(), want: "20261229v395" },
+    "bivec-workbench.css": { set: new Set(), want: "20261230v447" },
     "bivec-smart-input.js": { set: new Set(), want: "20261229v367" },
   };
   (function walk(dir) {

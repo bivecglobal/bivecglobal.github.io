@@ -30,76 +30,76 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
-  <script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
+  <script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     *,*::before,*::after{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
     main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
-    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb{font-size:0.8125rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
     .crumb a{color:var(--muted);text-decoration:none}
     .crumb a:hover{color:var(--brand);text-decoration:underline}
     .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
-    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
-    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
-    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:1rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:0.875rem;color:#1E293B}
     .when-box strong{color:var(--brand)}
     .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
     .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
-    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
-    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
-    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
-    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .card h2{font-size:1.0625rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:0.8125rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:12px;font-family:inherit;font-size:0.875rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.8125rem;line-height:1.45;resize:vertical}
     .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
     .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
     .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
     .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
-    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+    .mpill{padding:.48rem .88rem;border-radius:12px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;min-height:40px}
     .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
     .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
     .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
-    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.7rem .78rem}
     .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
-    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
-    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .kpi strong{font-size:1.125rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:0.875rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
     .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
     .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
     .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
-    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    table{width:100%;border-collapse:collapse;font-size:0.8125rem;font-variant-numeric:tabular-nums}
     th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
     th:first-child,td:first-child{text-align:left}
     th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
     .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
     .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
     .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
-    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem .95rem;font-size:0.8125rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
     .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:12px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
     .btn:hover{background:var(--brand-hover)}
     .btn-ok{background:var(--ok)}
     .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
     .btn-soft:hover{background:#E2E8F0}
-    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
-    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .st-msg{font-size:0.8125rem;color:var(--ok);font-weight:600}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:16px;padding:1.85rem 1.35rem;text-align:center}
     .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
-    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .empty-ready p{margin:0 auto 1rem;font-size:0.875rem;color:var(--muted);max-width:44ch;line-height:1.55}
     .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-    .info-sec h2{font-size:1.3rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
-    .info-sec h3{font-size:1.02rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
-    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
-    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .info-sec h2{font-size:1.25rem;font-weight:700;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
+    .info-sec p{font-size:0.9375rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.8125rem;color:var(--ink);overflow-x:auto}
     .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
-    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
-    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:0.875rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:0.875rem;color:#334155;line-height:1.6}
     .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
-    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .15s}
     .cross-card:hover{border-color:var(--brand)}
-    .cross-card strong{font-size:.88rem;color:var(--brand)}
-    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .cross-card strong{font-size:0.875rem;color:var(--brand)}
+    .cross-card span{font-size:0.8125rem;color:var(--muted)}
     .svg-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.95rem;text-align:center}
     .svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
     @media(max-width:1024px){.kpi-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.kpi-grid-4{grid-template-columns:minmax(0,1fr)}}
@@ -108,11 +108,12 @@
   <meta name="twitter:image" content="https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
-  <script src="/shared/i18n/pt/bivec-accion.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261230v447">
+  <script src="/shared/i18n/pt/bivec-accion.js?v=20261230v447" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/poder-estatistico-gpower/#webpage", "url": "https://somosbivec.com/pt/ferramentas/poder-estatistico-gpower/", "inLanguage": "pt-BR", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp", "url": "https://somosbivec.com/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp", "width": 1200, "height": 676, "encodingFormat": "image/webp", "caption": "Exemplo de tabela APA 7: Análise de poder estatístico (t de Student para amostras independentes)", "inLanguage": "pt-BR", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/pt/ferramentas/poder-estatistico-gpower/#webpage", "url": "https://somosbivec.com/pt/ferramentas/poder-estatistico-gpower/", "citation": [{"@type": "ScholarlyArticle", "name": "Faul, F., Erdfelder, E., Lang, A.-G., & Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191.", "sameAs": "https://doi.org/10.3758/BF03193146"}, {"@type": "ScholarlyArticle", "name": "Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159.", "sameAs": "https://doi.org/10.1037/0033-2909.112.1.155"}]}</script>
 </head>
@@ -286,7 +287,7 @@
     <div class="formula-box">t ind.: λ = d · √(n₁n₂/(n₁+n₂))  ·  t par.: λ = d_z · √n  ·  ANOVA: λ = N · f²  ·  χ²: λ = N · w²</div>
     <h3>Exemplo real de saída no formato APA 7</h3>
     <div class="tbl-wrap" style="margin-bottom:.55rem;" tabindex="0" role="group" aria-label="Tabela de dados rolável"><table><thead><tr><th>Teste (α = 0,05, 1 - β = 0,80, bilateral)</th><th>Efeito médio (Cohen)</th><th>N total exato (G*Power 3.1 / BIVEC)</th><th>Distribuição por grupo</th></tr></thead><tbody><tr><td><strong>t de Student independente</strong></td><td>d = 0,50</td><td>128</td><td>64 + 64</td></tr><tr><td><strong>t de Student pareado (Pré-Pós)</strong></td><td>d_z = 0,50</td><td>34</td><td>34 pares</td></tr><tr><td><strong>ANOVA de um fator (3 grupos)</strong></td><td>f = 0,25</td><td>159</td><td>53 por grupo</td></tr><tr><td><strong>Correlação bivariada (r)</strong></td><td>r = 0,30</td><td>84</td><td>84 casos</td></tr><tr><td><strong>Qui-quadrado (gl = 2)</strong></td><td>w = 0,30</td><td>108</td><td>108 casos</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Todos os valores da tabela de referência coincidem no número inteiro exato com o G*Power 3.1.9.7.</p>
+    <p style="font-size:0.8125rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Todos os valores da tabela de referência coincidem no número inteiro exato com o G*Power 3.1.9.7.</p>
 
     <h3>Perguntas frequentes</h3>
     <div class="faq-list">
@@ -303,9 +304,9 @@
     </div>
   </div>
   </details>
-<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">O CEP exige cálculo de poder?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">O comitê quer saber de onde saiu o número de participantes. Em estudos que comparam grupos, o cálculo de poder responde a isso. Em pesquisas qualitativas ou pilotos, explique o critério usado no lugar do cálculo.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">É poder estatístico, poder do teste ou potência?</h3><p style="margin:0;font-size:.93rem;line-height:1.65;max-width:72ch;">No Brasil o mais comum é “poder estatístico” ou “poder do teste”; em Portugal também se lê “potência do teste”. Os três falam da mesma coisa: a chance de detectar um efeito que existe de verdade.</p><p style="margin:1.1rem 0 0;font-size:.82rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Miot (2011), Tamanho da amostra em estudos clínicos e experimentais</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Análise de poder estatístico (t de Student para amostras independentes)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Análise de poder estatístico (t de Student para amostras independentes). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
-<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Fontes</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Faul, F., Erdfelder, E., Lang, A.-G., &amp; Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191. <a href="https://doi.org/10.3758/BF03193146" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.3758/BF03193146</a></li><li style="margin:.35rem 0;">Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1037/0033-2909.112.1.155</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+<!-- BIVEC:LOCAL:INI --><section class="bvc-local" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .4rem;">Dúvidas comuns em TCC, dissertação e tese no Brasil</h2><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">O CEP exige cálculo de poder?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">O comitê quer saber de onde saiu o número de participantes. Em estudos que comparam grupos, o cálculo de poder responde a isso. Em pesquisas qualitativas ou pilotos, explique o critério usado no lugar do cálculo.</p><h3 style="font-size:1rem;margin:1.1rem 0 .3rem;">É poder estatístico, poder do teste ou potência?</h3><p style="margin:0;font-size:0.9375rem;line-height:1.65;max-width:72ch;">No Brasil o mais comum é “poder estatístico” ou “poder do teste”; em Portugal também se lê “potência do teste”. Os três falam da mesma coisa: a chance de detectar um efeito que existe de verdade.</p><p style="margin:1.1rem 0 0;font-size:0.8125rem;line-height:1.6;color:#475569;">Fontes: <a href="https://www.scielo.br/j/jvb/a/Dxg84WBMPnNrVcpKMXyVfHd/" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;">Miot (2011), Tamanho da amostra em estudos clínicos e experimentais</a>.</p></section><!-- BIVEC:LOCAL:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Como fica o resultado</h2><figure style="margin:0;"><img src="/pt/ferramentas/img/exemplo-tabela-apa7-poder-estatistico-gpower.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Exemplo de tabela APA 7: Análise de poder estatístico (t de Student para amostras independentes)" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Análise de poder estatístico (t de Student para amostras independentes). Resultado real desta ferramenta com os dados de exemplo. O seu é baixado neste mesmo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fontes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Faul, F., Erdfelder, E., Lang, A.-G., &amp; Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191. <a href="https://doi.org/10.3758/BF03193146" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.3758/BF03193146</a></li><li style="margin:.35rem 0;">Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159. <a href="https://doi.org/10.1037/0033-2909.112.1.155" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1037/0033-2909.112.1.155</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
     <aside class="wb-next-strip bvc-studio-bridge" aria-label="Próximo passo no BIVEC">
   <div><strong>Trabalha com Excel ou SPSS (.sav)?</strong> Limpe sua base ou continue no BIVEC Studio (100% local).</div>
@@ -376,7 +377,7 @@
   </div>
 </footer>
 
-<script src="/shared/i18n/pt/bivec-stats-core.js?v=20261230v445"></script>
+<script src="/shared/i18n/pt/bivec-stats-core.js?v=20261230v447"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, MODE = "apriori", LAST = null;
@@ -523,6 +524,6 @@
   setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","potencia-estadistica-gpower"); }, 1200);
 })();
 </script>
-<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261230v445" defer></script>
+<script src="/shared/i18n/pt/bivec-smart-input.js?v=20261230v447" defer></script>
 </body>
 </html>

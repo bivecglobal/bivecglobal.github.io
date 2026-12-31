@@ -165,8 +165,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -181,82 +181,82 @@
     main { max-width:980px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
     h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
-    .lead { font-size:0.98rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
+    .lead { font-size:1rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
     .grid-2 { display:grid; grid-template-columns:1fr 1.05fr; gap:1.25rem; align-items:start; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.85rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1rem; font-weight:600; margin:0 0 0.85rem; }
     .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
     .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:12px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.875rem; color:var(--ink); }
     .one-liner strong { color:var(--ok); }
-    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
-    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt { border:1px solid var(--line); border-radius:12px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.8125rem; font-weight:600; color:var(--brand); cursor:pointer; }
     .adv-opt[open] summary { margin-bottom:0.75rem; }
     caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .preset-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem; }
-    .pill { height:35px; padding:0 0.78rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; }
+    .pill { height:35px; padding:0 0.78rem; border-radius:12px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
     .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
     .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
     .field { margin-bottom:0.85rem; }
-    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.28rem; }
-    .field input, .field select { width:100%; height:41px; padding:0 0.75rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:15px; color:var(--ink); background:#fff; }
+    .field label { display:block; font-size:0.8125rem; font-weight:600; color:var(--ink); margin-bottom:0.28rem; }
+    .field input, .field select { width:100%; height:41px; padding:0 0.75rem; border:1px solid var(--line-strong); border-radius:12px; font:inherit; font-size:15px; color:var(--ink); background:#fff; }
     .verdict { border-radius:12px; padding:1rem 1.1rem; margin-bottom:1rem; border:1px solid var(--line); background:var(--subtle); }
     .verdict.ok { background:var(--ok-soft); border-color:rgba(15,118,110,0.28); color:#065F46; }
     .verdict.warn { background:var(--warn-soft); border-color:#FDE68A; color:#92400E; }
     .verdict.err { background:var(--err-soft); border-color:#FECACA; color:#991B1B; }
-    .verdict-title { font-size:1.15rem; font-weight:700; margin:0 0 0.2rem; }
+    .verdict-title { font-size:1.125rem; font-weight:700; margin:0 0 0.2rem; }
     .kpi-row { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.6rem; margin-bottom:1rem; }
-    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:0.7rem 0.8rem; }
+    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.7rem 0.8rem; }
     .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
-    .kpi strong { display:block; font-size:1.22rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
-    .chart-box { background:#fff; border:1px solid var(--line); border-radius:11px; padding:0.75rem; margin-bottom:0.95rem; text-align:center; }
-    .note-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1rem; font-size:0.83rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .kpi strong { display:block; font-size:1.25rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .chart-box { background:#fff; border:1px solid var(--line); border-radius:12px; padding:0.75rem; margin-bottom:0.95rem; text-align:center; }
+    .note-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.9rem 1rem; font-size:0.8125rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
     .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:0.5rem 1rem; line-height:1.3; text-align:center; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:41px; padding:0.5rem 1rem; line-height:1.3; text-align:center; border-radius:12px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.8125rem; font-weight:600; cursor:pointer; }
     .btn:hover { background:var(--brand-hover); }
     .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
-    .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--brand-soft); border:1px solid #D6E2F0; font-size:0.84rem; color:#1E293B; }
+    .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--brand-soft); border:1px solid #D6E2F0; font-size:0.8125rem; color:#1E293B; }
     .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
     .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
-    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
-    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
-    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
+    .info-sec h2 { font-size:1.25rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
+    .info-sec h3 { font-size:1rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.875rem; color:var(--muted); max-width:76ch; line-height:1.65; }
     .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
-    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
-    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
-    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:500px; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:12px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8125rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.8125rem; min-width:500px; }
     .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
     .guide-tbl tr:last-child td { border-bottom:none; }
     .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
     .faq-list details { border-bottom:1px solid var(--line); }
-    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.9375rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
     .faq-list summary::-webkit-details-marker { display:none; }
-    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.125rem; }
     .faq-list details[open] summary::after { content:"−"; }
-    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.875rem; color:var(--muted); line-height:1.64; max-width:74ch; }
     .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
-    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
     .cross-card:hover { border-color:var(--brand); background:#fff; }
-    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card strong { display:block; font-size:0.875rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   
-    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:10px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.86rem;color:#334155;line-height:1.52;}
+    .bvc-when-box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:12px;padding:0.78rem 1rem;margin:0 0 1.2rem;font-size:0.875rem;color:#334155;line-height:1.52;}
     .bvc-when-box strong{color:#142B47;}
-    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:14px;}
-    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.08rem;font-weight:700;color:#142B47;}
-    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.85rem;color:#475569;line-height:1.5;}
+    .bvc-calc-bridge{margin:2.2rem 0 0.5rem;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #142B47;border-radius:16px;}
+    .bvc-calc-bridge h2{margin:0 0 0.35rem;font-size:1.0625rem;font-weight:700;color:#142B47;}
+    .bvc-calc-bridge .bvc-br-sub{margin:0 0 0.9rem;font-size:0.875rem;color:#475569;line-height:1.5;}
     .bvc-br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0.65rem;}
-    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
+    .bvc-br-card{display:block;padding:0.78rem 0.9rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none !important;color:#0F172A;transition:border-color 0.14s,box-shadow 0.14s;}
     .bvc-br-card:hover{border-color:#142B47;box-shadow:0 4px 12px rgba(20,43,71,0.08);}
-    .bvc-br-card strong{display:block;font-size:0.86rem;color:#142B47;margin-bottom:0.18rem;}
+    .bvc-br-card strong{display:block;font-size:0.875rem;color:#142B47;margin-bottom:0.18rem;}
     .bvc-br-card span{display:block;font-size:0.77rem;color:#475569;line-height:1.42;}
-    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.81rem;color:#475569;}
+    .bvc-br-foot{margin-top:0.85rem;padding-top:0.7rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;justify-content:space-between;font-size:0.8125rem;color:#475569;}
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
-  <script src="/shared/bivec-docx-apa7.js?v=20261230v445" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261230v447" defer></script>
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="es_US" />
   <meta property="og:locale:alternate" content="es_MX" />
@@ -269,10 +269,11 @@
   <meta name="twitter:image" content="https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261229v395" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261230v447">
   <script src="/shared/bivec-accion.js?v=20261230v418" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/#webpage", "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp", "width": 1200, "height": 834, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión))", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/#webpage", "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/", "citation": [{"@type": "ScholarlyArticle", "name": "Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12–19.", "sameAs": "https://doi.org/10.1037/0022-006X.59.1.12"}]}</script>
@@ -453,7 +454,7 @@
       <h2>2. Resultado y nota lista para copiar o Word</h2>
       <div id="verdictBox" class="verdict ok">
         <div id="verdictTitle" class="verdict-title">Recuperación clínica (ejemplo precargado PHQ-9)</div>
-        <div id="verdictDesc" style="font-size:0.84rem;">El puntaje bajó 8,0 puntos (de 16 a 8), superando el cambio mínimo fiable (± 5,60 pts) y cruzando bajo el corte clínico (&lt; 10).</div>
+        <div id="verdictDesc" style="font-size:0.8125rem;">El puntaje bajó 8,0 puntos (de 16 a 8), superando el cambio mínimo fiable (± 5,60 pts) y cruzando bajo el corte clínico (&lt; 10).</div>
       </div>
 
       <div class="kpi-row">
@@ -468,7 +469,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="exportRciDocx()">Descargar en Word (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="copyRciNote(this)">Copiar nota clínica</button>
-        <span id="rciMsg" style="font-size:0.8rem;color:var(--ok);font-weight:600;" role="status"></span>
+        <span id="rciMsg" style="font-size:0.8125rem;color:var(--ok);font-weight:600;" role="status"></span>
       </div>
 
       <div class="bridge">
@@ -481,8 +482,8 @@
     <summary><h2>Guía clínica: cómo calcular el Índice de Cambio Fiable (RCI / ICF) y el cambio clínico significativo</h2></summary>
     <div class="bvc-info-body">
   <figure style="margin:1.35rem 0 1.75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
-    <img src="/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Infografía con fórmulas del Índice de Cambio Fiable RCI / ICF de Jacobson y Truax y umbrales clínicos para PHQ-9, GAD-7 y PHQ-ADS" style="width:100%;max-width:540px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
-    <figcaption style="margin-top:0.7rem;font-size:0.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: <strong>fórmulas RCI / ICF (Jacobson &amp; Truax, 1991)</strong>, 4 categorías de evolución clínica y umbrales de referencia para PHQ-9 y GAD-7.</figcaption>
+    <img src="/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Infografía con fórmulas del Índice de Cambio Fiable RCI / ICF de Jacobson y Truax y umbrales clínicos para PHQ-9, GAD-7 y PHQ-ADS" style="width:100%;max-width:540px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
+    <figcaption style="margin-top:0.7rem;font-size:0.8125rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: <strong>fórmulas RCI / ICF (Jacobson &amp; Truax, 1991)</strong>, 4 categorías de evolución clínica y umbrales de referencia para PHQ-9 y GAD-7.</figcaption>
   </figure>
 
     
@@ -552,8 +553,8 @@
     </div>
     </div>
   </details>
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Así se ve el resultado</h2><figure style="margin:0;"><img src="/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp" width="1200" height="834" loading="lazy" decoding="async" alt="Tabla APA 7 de ejemplo: Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión))" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión)). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
-<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Jacobson, N. S., &amp; Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12–19. <a href="https://doi.org/10.1037/0022-006X.59.1.12" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1037/0022-006X.59.1.12</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Así se ve el resultado</h2><figure style="margin:0;"><img src="/herramientas/img/ejemplo-tabla-apa7-calculadora-rci-cambio-clinico.webp" width="1200" height="834" loading="lazy" decoding="async" alt="Tabla APA 7 de ejemplo: Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión))" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (PHQ-9 (Depresión)). Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Jacobson, N. S., &amp; Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12–19. <a href="https://doi.org/10.1037/0022-006X.59.1.12" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1037/0022-006X.59.1.12</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 
   <aside class="wb-next-strip bvc-studio-bridge" aria-label="Siguiente paso en BIVEC">
   <div><strong>¿Trabajas con Excel o SPSS (.sav)?</strong> Limpia tu base o continúa en BIVEC Studio (100 % local).</div>
@@ -566,12 +567,12 @@
 
 <div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 
-  <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:14px;" aria-label="Siguientes pasos recomendados">
-    <h2 style="margin:0 0 .65rem;font-size:1.05rem;font-weight:700;color:#142B47;">Siguientes herramientas recomendadas en BIVEC</h2>
+  <section data-bvc-v19-cross="1" style="margin:2rem 0 1rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:16px;" aria-label="Siguientes pasos recomendados">
+    <h2 style="margin:0 0 .65rem;font-size:1.0625rem;font-weight:700;color:#142B47;">Siguientes herramientas recomendadas en BIVEC</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;">
-      <a href="/herramientas/prueba-wilcoxon-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">Prueba de Wilcoxon (Pre-Post)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Evalúa cambio grupal Pre-Post sin normalidad con r biserial</span></a>
-      <a href="/herramientas/t-de-student-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">t de Student Relacionada</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Contraste paramétrico Pre-Post con d_z de Cohen e IC 95 %</span></a>
-      <a href="/phq-gad/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:11px;text-decoration:none;"><strong style="display:block;font-size:.87rem;color:#142B47;margin-bottom:.2rem;">PHQ-9 y GAD-7 (+ Modelo Clínico Word)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Baremos clínicos hispanos y modelo de informe clínico adultos</span></a>
+      <a href="/herramientas/prueba-wilcoxon-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Prueba de Wilcoxon (Pre-Post)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Evalúa cambio grupal Pre-Post sin normalidad con r biserial</span></a>
+      <a href="/herramientas/t-de-student-apa7/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">t de Student Relacionada</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Contraste paramétrico Pre-Post con d_z de Cohen e IC 95 %</span></a>
+      <a href="/phq-gad/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">PHQ-9 y GAD-7 (+ Modelo Clínico Word)</strong><span style="display:block;font-size:.79rem;color:#475569;line-height:1.45;">Baremos clínicos hispanos y modelo de informe clínico adultos</span></a>
     </div>
   </section>
 </main>

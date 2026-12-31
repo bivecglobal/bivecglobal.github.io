@@ -839,7 +839,7 @@
       '<div style="flex:1 1 240px;">✓ <strong>Word file (.docx) downloaded.</strong> Share it with your advisor or team, or go on to the next step:</div>' +
       '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
         '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.3rem;background:#0F766E;color:#fff;font-weight:700;padding:0.36rem 0.68rem;border-radius:8px;text-decoration:none;white-space:nowrap;">WhatsApp</a>' +
-        '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copy link</button>' +
+        '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copiar enlace</button>' +
         '<a href="' + next.href + '" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">' + next.label + '</a>' +
         studioBridge +
         '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="position:absolute;top:0;right:0;width:44px;height:44px;background:none;border:none;color:#CBD5E1;font-size:1.3rem;line-height:1;cursor:pointer;padding:0;">×</button>' +

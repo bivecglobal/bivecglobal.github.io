@@ -115,7 +115,7 @@
 </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -123,39 +123,39 @@
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.64;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
     main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
-    .crumb{font-size:.81rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb{font-size:0.8125rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
     .crumb a{color:var(--muted)} .crumb a:hover{color:var(--brand);text-decoration:underline}
     .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.77rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.26rem .75rem;border-radius:999px;margin-bottom:.75rem}
     .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
-    h1{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:800;letter-spacing:-.028em;line-height:1.14;margin:0 0 .65rem;color:var(--ink)}
-    h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin:2.1rem 0 .7rem;color:var(--ink)}
-    p.prose{font-size:.95rem;color:var(--muted);max-width:76ch;margin:0 0 1rem}
+    h1{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:700;letter-spacing:-.028em;line-height:1.14;margin:0 0 .65rem;color:var(--ink)}
+    h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:2.1rem 0 .7rem;color:var(--ink)}
+    p.prose{font-size:0.9375rem;color:var(--muted);max-width:76ch;margin:0 0 1rem}
     p.prose strong{color:var(--ink)}
     .lead{font-size:1rem;color:var(--muted);max-width:74ch;margin:0 0 1.25rem}
-    .callout{background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:1rem 1.15rem;margin:1rem 0 1.35rem;font-size:.9rem;color:#1E293B}
+    .callout{background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:1rem 1.15rem;margin:1rem 0 1.35rem;font-size:0.875rem;color:#1E293B}
     .callout-err{background:var(--err-soft);border-color:#FCA5A5;border-left-color:#DC2626;color:#991B1B}
     .callout-ok{background:var(--ok-soft);border-color:#A7F3D0;border-left-color:var(--ok);color:#064E3B}
     .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.4rem}
-    .sub-card{background:var(--subtle);border:1px solid var(--line);border-radius:13px;padding:1.15rem 1.25rem}
-    .sub-card h3{margin:0 0 .38rem;font-size:.98rem;color:var(--brand)}
-    .sub-card p{margin:0;font-size:.87rem;color:#334155}
+    .sub-card{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:1.15rem 1.25rem}
+    .sub-card h3{margin:0 0 .38rem;font-size:1rem;color:var(--brand)}
+    .sub-card p{margin:0;font-size:0.875rem;color:#334155}
     .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:.85rem 0 1.35rem}
-    table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:540px}
+    table{width:100%;border-collapse:collapse;font-size:0.875rem;min-width:540px}
     th,td{padding:.68rem .85rem;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:top}
     th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:.78rem}
     .cta-row{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.15rem 0}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.15rem;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:.87rem;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.15rem;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;text-decoration:none}
     .btn:hover{background:var(--brand-hover)}
     .btn-soft{background:#F1F5F9;color:var(--brand) !important;border-color:var(--line-strong)}
     .faq details{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.65rem;background:#fff}
-    .faq summary{cursor:pointer;font-weight:700;font-size:.93rem;color:var(--ink)}
-    .faq p{margin:.55rem 0 0;font-size:.89rem;color:#334155}
+    .faq summary{cursor:pointer;font-weight:700;font-size:0.9375rem;color:var(--ink)}
+    .faq p{margin:.55rem 0 0;font-size:0.875rem;color:#334155}
     .cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1rem}
-    .cluster-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.1rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px}
+    .cluster-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.1rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px}
     .cluster-card:hover{border-color:var(--brand)}
-    .cluster-card strong{font-size:.9rem;color:var(--brand)}
-    .cluster-card span{font-size:.81rem;color:var(--muted)}
-    .byline{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+    .cluster-card strong{font-size:0.875rem;color:var(--brand)}
+    .cluster-card span{font-size:0.8125rem;color:var(--muted)}
+    .byline{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--muted)}
     .byline a{color:var(--brand);font-weight:600;text-decoration:underline}
     @media(max-width:820px){.grid-2,.cluster-grid{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:600px){.cta-row .btn{width:100%}}
@@ -163,8 +163,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/#webpage", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp", "width": 1200, "height": 909, "encodingFormat": "image/webp", "caption": "Reglamento SISAT de Ecuador: equipo de salud según número de trabajadores y nivel de riesgo", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 </head>
 <body data-bivec-section="tests" data-serie="riesgo">
@@ -282,7 +283,7 @@
 <nav class="bvm-tabs no-print" aria-label="Navegación principal del celular"><a href="/evaluacion/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Tests</span></a><a href="/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/herramientas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menú</span></button></span></nav>
 
   <main id="main-content" data-medida="amplia">
-    <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador</a> › <span>Reglamento SISAT (MSP 00004-2026)</span></nav>
+    <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador</a> / <span>Reglamento SISAT (MSP 00004-2026)</span></nav>
     <h1>Reglamento SISAT (AM MSP 00004-2026): Salud Mental Ocupacional, MDT-58 y Blindaje LOPDP</h1>
   <p class="bvc-simple">Qué cambia para tu empresa con la nueva norma de salud en el trabajo.</p>
     <p class="lead">El <strong>Acuerdo Ministerial MSP 00004-2026</strong> reestructuró los <strong>Servicios Integrales de Salud en el Trabajo (SISAT)</strong> en Ecuador en cinco categorías según nómina y riesgo de actividad, e incorporó la salud mental ocupacional como componente obligatorio del Plan Anual de Salud. Esta guía explica cómo articular el diagnóstico colectivo <strong>MDT-58</strong>, la vigilancia médica ocupacional y la Ley Orgánica de Protección de Datos Personales (LOPDP) sin exponer a la empresa a sanciones de la SPDP ni observaciones del Ministerio del Trabajo.</p>
@@ -301,24 +302,24 @@
       <strong>Referencia oficial exacta (Registro Oficial):</strong> El <strong>Acuerdo Ministerial MSP 00004-2026</strong> fue publicado en el <strong>Registro Oficial Suplemento N.° 304 del 12 de junio de 2026</strong> y <strong>derogó expresamente el histórico Acuerdo Ministerial 1404 (1978)</strong> de Reglamento de Servicios Médicos de Empresas, armonizando la salud ocupacional con el D.E. 255 y el AM MDT-2024-196.
     </div>
 
-    <section id="sisatCalcBox" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:15px;padding:1.25rem 1.35rem;margin:1.25rem 0 1.65rem;" aria-label="Calculadora de Categoría SISAT Ecuador 2026">
-      <h2 style="margin:0 0 .45rem;font-size:1.12rem;color:#142B47;">Calculadora rápida de Categoría SISAT (AM MSP 00004-2026) y Obligaciones SUT</h2>
-      <p style="margin:0 0 .9rem;font-size:.86rem;color:#475569;">Ingresa el número de trabajadores y el nivel de riesgo de actividad económica de tu establecimiento en Ecuador para verificar tu categoría SISAT, exigencia de médico/psicólogo, Delegado vs. Comité Paritario SST y registro SUT:</p>
+    <section id="sisatCalcBox" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:16px;padding:1.25rem 1.35rem;margin:1.25rem 0 1.65rem;" aria-label="Calculadora de Categoría SISAT Ecuador 2026">
+      <h2 style="margin:0 0 .45rem;font-size:1.125rem;color:#142B47;">Calculadora rápida de Categoría SISAT (AM MSP 00004-2026) y Obligaciones SUT</h2>
+      <p style="margin:0 0 .9rem;font-size:0.875rem;color:#475569;">Ingresa el número de trabajadores y el nivel de riesgo de actividad económica de tu establecimiento en Ecuador para verificar tu categoría SISAT, exigencia de médico/psicólogo, Delegado vs. Comité Paritario SST y registro SUT:</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-bottom:.9rem;">
         <div>
           <label for="sisatN" style="display:block;font-size:.78rem;font-weight:700;color:#475569;margin-bottom:.3rem;">Número de trabajadores del centro</label>
-          <input id="sisatN" type="number" min="1" max="50000" value="65" oninput="calcSisat()" style="width:100%;padding:.6rem .75rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;font-size:.92rem;" />
+          <input id="sisatN" type="number" min="1" max="50000" value="65" oninput="calcSisat()" style="width:100%;padding:.6rem .75rem;border:1px solid #CBD5E1;border-radius:12px;font:inherit;font-size:0.9375rem;" />
         </div>
         <div>
           <label for="sisatRisk" style="display:block;font-size:.78rem;font-weight:700;color:#475569;margin-bottom:.3rem;">Nivel de riesgo de la actividad (CIIU / D.E. 255)</label>
-          <select id="sisatRisk" onchange="calcSisat()" style="width:100%;padding:.6rem .75rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;font-size:.92rem;background:#fff;">
+          <select id="sisatRisk" onchange="calcSisat()" style="width:100%;padding:.6rem .75rem;border:1px solid #CBD5E1;border-radius:12px;font:inherit;font-size:0.9375rem;background:#fff;">
             <option value="bajo">Riesgo Bajo (oficinas, servicios administrativos, comercio menor)</option>
             <option value="medio" selected>Riesgo Medio (logística, alimentos, salud ambulatoria, agro)</option>
             <option value="alto">Riesgo Alto (construcción, minería, industria pesada, químicos)</option>
           </select>
         </div>
       </div>
-      <div id="sisatOut" style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:11px;padding:.95rem 1.05rem;font-size:.87rem;color:#1E293B;line-height:1.58;"></div>
+      <div id="sisatOut" style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0F766E;border-radius:12px;padding:.95rem 1.05rem;font-size:0.875rem;color:#1E293B;line-height:1.58;"></div>
     </section>
     <h2>1. Las 5 Categorías del Reglamento SISAT (AM MSP 00004-2026) según nómina y riesgo</h2>
 <p class="prose">Históricamente, las empresas ecuatorianas trataban el cuestionario de riesgo psicosocial como un requisito aislado de Talento Humano para cumplir en el <a href="https://sut.trabajo.gob.ec/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Sistema Único de Trabajo (SUT) ↗</a>. Con el <strong>Decreto Ejecutivo 255 (2024)</strong> y el <strong>Reglamento SISAT del Ministerio de Salud Pública (<a href="https://www.salud.gob.ec/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">salud.gob.ec ↗</a>)</strong>, el diagnóstico psicosocial y la salud mental quedan articulados por categoría de establecimiento:</p>
@@ -399,8 +400,8 @@
     </div>
 
     <p class="byline">Autoría técnica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (ORCID <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">0009-0001-3526-946X</a>) · Fuentes oficiales: <a href="https://www.salud.gob.ec/" target="_blank" rel="noopener noreferrer">MSP Ecuador (AM 00004-2026 SISAT) ↗</a>, <a href="https://sut.trabajo.gob.ec/" target="_blank" rel="noopener noreferrer">SUT MDT ↗</a>, D.E. 255 y LOPDP (Res. SPDP 2025–2026) · Revisado el 24 dic 2026.</p>
-    <p style="font-size:0.84rem;color:#475569;margin:0.85rem 0 0;">¿Buscas el cuadernillo PDF A4 del MDT-58, el Excel con fórmulas SUT o los acuerdos ministeriales? <a href="/riesgo-psicosocial-ecuador/recursos/" style="color:#142B47;font-weight:700;text-decoration:underline;">Abrir Biblioteca de Recursos MDT-58 Ecuador</a></p>
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Resumen en una imagen</h2><figure style="margin:0;"><img src="/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp" width="1200" height="909" loading="lazy" decoding="async" alt="Reglamento SISAT de Ecuador: equipo de salud según número de trabajadores y nivel de riesgo" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Resumen por categoría.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+    <p style="font-size:0.8125rem;color:#475569;margin:0.85rem 0 0;">¿Buscas el cuadernillo PDF A4 del MDT-58, el Excel con fórmulas SUT o los acuerdos ministeriales? <a href="/riesgo-psicosocial-ecuador/recursos/" style="color:#142B47;font-weight:700;text-decoration:underline;">Abrir Biblioteca de Recursos MDT-58 Ecuador</a></p>
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Resumen en una imagen</h2><figure style="margin:0;"><img src="/riesgo-psicosocial-ecuador/img/tabla-reglamento-sisat-00004-2026.webp" width="1200" height="909" loading="lazy" decoding="async" alt="Reglamento SISAT de Ecuador: equipo de salud según número de trabajadores y nivel de riesgo" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Resumen por categoría.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
   </main>
 
 <!-- BIVEC:FOOTER:START -->
@@ -466,7 +467,7 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
 <script>
 (function(){
   window.calcSisat = function(){

@@ -142,11 +142,11 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v445" />
-  <script src="/shared/bivec-chrome.js?v=20261230v445" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261230v445" defer></script>
-  <script src="/shared/bivec-informe.js?v=20261230v445" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261230v445" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261230v447" />
+  <script src="/shared/bivec-chrome.js?v=20261230v447" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261230v447" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261230v447" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261230v447" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -154,62 +154,63 @@
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.62;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
     main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
-    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb{font-size:0.8125rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
     .crumb a{color:var(--muted)} .crumb a:hover{color:var(--brand);text-decoration:underline}
     .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.25rem .74rem;border-radius:999px;margin-bottom:.7rem}
-    h1{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:800;letter-spacing:-.028em;line-height:1.14;margin:0 0 .6rem;color:var(--ink)}
-    h2{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;margin:2rem 0 .65rem;color:var(--ink)}
-    h3{font-size:1.02rem;font-weight:700;margin:1.25rem 0 .45rem;color:var(--brand)}
-    .lead{font-size:.99rem;color:var(--muted);max-width:74ch;margin:0 0 1.2rem}
-    p.prose{font-size:.94rem;color:#334155;max-width:76ch;margin:0 0 .9rem}
-    .callout{background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.95rem 1.1rem;margin:1rem 0 1.35rem;font-size:.89rem;color:#1E293B}
+    h1{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:700;letter-spacing:-.028em;line-height:1.14;margin:0 0 .6rem;color:var(--ink)}
+    h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:2rem 0 .65rem;color:var(--ink)}
+    h3{font-size:1rem;font-weight:700;margin:1.25rem 0 .45rem;color:var(--brand)}
+    .lead{font-size:1rem;color:var(--muted);max-width:74ch;margin:0 0 1.2rem}
+    p.prose{font-size:0.9375rem;color:#334155;max-width:76ch;margin:0 0 .9rem}
+    .callout{background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.95rem 1.1rem;margin:1rem 0 1.35rem;font-size:0.875rem;color:#1E293B}
     .callout-ok{background:var(--ok-soft);border-color:#A7F3D0;border-left-color:var(--ok);color:#064E3B}
     .callout-warn{background:var(--warn-soft);border-color:#FDE68A;border-left-color:#D97706;color:#78350F}
     .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.25rem}
-    .card h2{margin-top:0;font-size:1.12rem}
+    .card h2{margin-top:0;font-size:1.125rem}
     .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start}
     .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
     .field{margin-bottom:.8rem}
-    .field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
-    .field input,.field select,.field textarea{width:100%;padding:.62rem .78rem;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:.9rem;color:var(--ink);background:#fff}
+    .field label{display:block;font-size:0.8125rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .field input,.field select,.field textarea{width:100%;padding:.62rem .78rem;border:1px solid var(--line-strong);border-radius:12px;font:inherit;font-size:0.875rem;color:var(--ink);background:#fff}
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:.85rem 0 1.25rem}
-    table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:500px}
+    table{width:100%;border-collapse:collapse;font-size:0.875rem;min-width:500px}
     th,td{padding:.62rem .8rem;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:top}
     th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:.78rem}
     .btn-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.55rem 1.1rem;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;text-decoration:none}
     .btn:hover{background:var(--brand-hover)}
     .btn-ok{background:var(--ok);border-color:var(--ok)}
     .btn-soft{background:#F1F5F9;color:var(--brand) !important;border-color:var(--line-strong)}
     .btn-soft:hover{background:#E2E8F0}
     .rses-item{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.65rem;background:var(--subtle)}
-    .rses-q{font-weight:600;font-size:.92rem;color:var(--ink);margin:0 0 .55rem}
+    .rses-q{font-weight:600;font-size:0.9375rem;color:var(--ink);margin:0 0 .55rem}
     .rses-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
-    .rses-opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.45rem .5rem;border:1px solid var(--line-strong);border-radius:9px;background:#fff;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .14s}
+    .rses-opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.45rem .5rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font-size:0.8125rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .14s}
     .rses-opt:hover{border-color:var(--brand);color:var(--brand)}
     .rses-opt.sel{background:var(--brand);border-color:var(--brand);color:#fff}
     .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.9rem}
-    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.75rem .85rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem}
     .kpi span{display:block;font-size:.73rem;color:var(--muted);font-weight:600}
     .kpi strong{font-size:1.25rem;color:var(--brand);font-variant-numeric:tabular-nums}
     .bar-bg{height:12px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin:.6rem 0 .85rem}
     .bar-fill{height:100%;border-radius:999px;background:var(--ok);transition:width .25s}
     .faq details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1.05rem;margin-bottom:.6rem;background:#fff}
-    .faq summary{cursor:pointer;font-weight:700;font-size:.91rem;color:var(--ink)}
-    .faq p{margin:.5rem 0 0;font-size:.88rem;color:#334155}
-    .cluster-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px}
+    .faq summary{cursor:pointer;font-weight:700;font-size:0.9375rem;color:var(--ink)}
+    .faq p{margin:.5rem 0 0;font-size:0.875rem;color:#334155}
+    .cluster-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px}
     .cluster-card:hover{border-color:var(--brand)}
-    .cluster-card strong{font-size:.89rem;color:var(--brand)}
-    .cluster-card span{font-size:.81rem;color:var(--muted)}
+    .cluster-card strong{font-size:0.875rem;color:var(--brand)}
+    .cluster-card span{font-size:0.8125rem;color:var(--muted)}
     @media(max-width:820px){.grid-2,.grid-3,.kpi-grid{grid-template-columns:minmax(0,1fr)} .rses-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v445" />
-  <script src="/shared/bivec-movil.js?v=20261230v445" defer></script>
-  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261229v369">
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261230v447" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261230v447" />
+  <script src="/shared/bivec-movil.js?v=20261230v447" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261230v447">
   <script src="/shared/bivec-accion.js?v=20261230v418" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/escala-rosenberg/#webpage", "url": "https://somosbivec.com/escala-rosenberg/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/escala-rosenberg/img/hoja-escala-rosenberg.webp", "url": "https://somosbivec.com/escala-rosenberg/img/hoja-escala-rosenberg.webp", "width": 1200, "height": 1697, "encodingFormat": "image/webp", "caption": "Escala de Autoestima de Rosenberg en español en PDF: las 10 preguntas para imprimir", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/escala-rosenberg/#webpage", "url": "https://somosbivec.com/escala-rosenberg/", "citation": [{"@type": "ScholarlyArticle", "name": "Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.", "sameAs": "https://doi.org/10.1515/9781400876136"}]}</script>
@@ -328,7 +329,7 @@
 <!-- BIVEC:HEADER:END -->
 <nav class="bvm-tabs no-print" aria-label="Navegación principal del celular"><a href="/evaluacion/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Tests</span></a><a href="/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/herramientas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menú</span></button></span></nav>
 <main id="main-content" data-medida="amplia">
-  <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <a href="/evaluacion/">Tests gratis</a> › <span>Escala de Rosenberg (RSES-10)</span></nav>
+  <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/evaluacion/">Tests gratis</a> / <span>Escala de Rosenberg (RSES-10)</span></nav>
   <h1>Escala de Autoestima de Rosenberg (RSES-10)</h1>
   <p class="bvc-simple">Diez frases sobre cómo te ves a ti mismo. Respóndelas y mira tu autoestima.</p>
   <p class="lead" style="margin-bottom:0.85rem;">Responde los 10 ítems en español (<a href="https://doi.org/10.1017/S1138741600006727" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Martín-Albo et al., 2007</a>). Cálculo local en tu navegador, inversión automática de ítems negativos, Word APA 7 y sintaxis SPSS gratis.</p>
@@ -337,13 +338,13 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;">
       <h2 style="margin:0;">Cuestionario RSES-10 (2 minutos)</h2>
       <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">
-        <span id="rsesProg" style="font-size:.82rem;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:.28rem .7rem;border-radius:999px;">0 / 10 respondidas</span>
-        <button type="button" class="btn btn-soft" style="padding:.35rem .7rem;font-size:.82rem;min-height:36px;" onclick="loadRsesDemo()">Ver ejemplo</button>
-        <a class="btn btn-soft" style="padding:.35rem .7rem;font-size:.82rem;min-height:36px;" href="/escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf" download>Descargar PDF</a>
+        <span id="rsesProg" style="font-size:0.8125rem;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:.28rem .7rem;border-radius:999px;">0 / 10 respondidas</span>
+        <button type="button" class="btn btn-soft" style="padding:.35rem .7rem;font-size:0.8125rem;min-height:36px;" onclick="loadRsesDemo()">Ver ejemplo</button>
+        <a class="btn btn-soft" style="padding:.35rem .7rem;font-size:0.8125rem;min-height:36px;" href="/escala-rosenberg/archivos/Escala_de_Rosenberg_Autoestima_PDF_BIVEC.pdf" download>Descargar PDF</a>
       </div>
     </div>
     <div id="rsesList"></div>
-    <div id="rsesWarn" style="display:none;margin:.6rem 0;padding:.6rem .85rem;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.83rem;font-weight:600;" role="alert"></div>
+    <div id="rsesWarn" style="display:none;margin:.6rem 0;padding:.6rem .85rem;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:0.8125rem;font-weight:600;" role="alert"></div>
     <div id="bivecLatamContextMount" data-quick-demo="1" style="margin-top:0.9rem;"></div>
     <div class="btn-row">
       <button type="button" class="btn" onclick="checkRsesResult()">Ver mi resultado</button>
@@ -356,23 +357,23 @@
       <h3 style="margin-top:0;">Resultado inmediato RSES-10</h3>
       <div class="kpi-grid">
         <div class="kpi"><span>Puntaje total (10–40)</span><strong id="kTotal">--</strong></div>
-        <div class="kpi"><span>Clasificación normativa</span><strong id="kNivel" style="font-size:1.02rem;">--</strong></div>
-        <div class="kpi"><span>Positivos / Invertidos</span><strong id="kSub" style="font-size:1.02rem;">--</strong></div>
+        <div class="kpi"><span>Clasificación normativa</span><strong id="kNivel" style="font-size:1rem;">--</strong></div>
+        <div class="kpi"><span>Positivos / Invertidos</span><strong id="kSub" style="font-size:1rem;">--</strong></div>
       </div>
       <div class="bar-bg"><div id="rsesBar" class="bar-fill" style="width:0%;"></div></div>
       <div id="rsesInterp" class="callout" style="margin:.7rem 0;"></div>
       <div id="bivecLatamPersonalNote"></div>
-      <pre id="rsesApa" style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.85rem;white-space:pre-wrap;font-family:inherit;font-size:.84rem;color:#1E293B;" tabindex="0"></pre>
+      <pre id="rsesApa" style="background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem;white-space:pre-wrap;font-family:inherit;font-size:0.8125rem;color:#1E293B;" tabindex="0"></pre>
       <div class="btn-row">
         <button type="button" class="btn" onclick="verRses()">Ver informe</button>
         <button type="button" class="btn" id="rsesEnvia" style="display:none;" onclick="enviaRses(this)">Enviar mi resultado</button>
         <button type="button" class="btn btn-soft" onclick="xlsRses(this)">Excel (.xlsx)</button>
         <button type="button" class="btn btn-soft" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('rsesApa').textContent,this,'✓ Copiado');">Copiar párrafo APA 7</button>
       </div>
-      <p id="rsesPista" style="display:none;font-size:.86rem;color:var(--muted);margin:.6rem 0 0;">Quien abra el enlace verá todas tus respuestas. Envíalo solo a quien te lo pidió.</p>
+      <p id="rsesPista" style="display:none;font-size:0.875rem;color:var(--muted);margin:.6rem 0 0;">Quien abra el enlace verá todas tus respuestas. Envíalo solo a quien te lo pidió.</p>
       <section id="rsesOtros" style="border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;margin:1rem 0 0;">
         <h3 style="margin:0 0 .3rem;font-size:1rem;">¿Quieres aplicarla a alguien más?</h3>
-        <p style="margin:0 0 .75rem;font-size:.88rem;line-height:1.5;color:var(--muted);">Le envías el enlace, responde en su celular y te devuelve el resultado con un botón. Lo abres y ves el informe completo. Sin cuenta. Para un grupo, envía el mismo enlace a todos y cada persona te devuelve el suyo.</p>
+        <p style="margin:0 0 .75rem;font-size:0.875rem;line-height:1.5;color:var(--muted);">Le envías el enlace, responde en su celular y te devuelve el resultado con un botón. Lo abres y ves el informe completo. Sin cuenta. Para un grupo, envía el mismo enlace a todos y cada persona te devuelve el suyo.</p>
         <button type="button" class="btn" onclick="copiaRses(this)">Copiar enlace para enviar</button>
       </section>
     </div>
@@ -393,7 +394,7 @@
       </tbody>
     </table>
   </div>
-  <p class="prose" style="font-size:.86rem;color:var(--muted);"><strong>Uso en España y EE. UU. (sin datos personales):</strong> Apta para prácticas de Grado/Máster, TFG/TFM y evaluación orientativa (procesamiento local en el navegador sin enviar datos personales a servidores).</p>
+  <p class="prose" style="font-size:0.875rem;color:var(--muted);"><strong>Uso en España y EE. UU. (sin datos personales):</strong> Apta para prácticas de Grado/Máster, TFG/TFM y evaluación orientativa (procesamiento local en el navegador sin enviar datos personales a servidores).</p>
 
   <h2>Cómo citar en formato APA 7 (tesis y artículos)</h2>
 <div class="callout">
@@ -428,8 +429,8 @@
       <a class="bvc-br-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega APA 7</strong><span>Calcula la fiabilidad de tu muestra Rosenberg en Word listo para tesis.</span></a>
     </div>
   </section>
-<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .75rem;">Descarga la Escala de Rosenberg en PDF</h2><figure style="margin:0;"><img src="/escala-rosenberg/img/hoja-escala-rosenberg.webp" width="1200" height="1697" loading="lazy" decoding="async" alt="Escala de Autoestima de Rosenberg en español en PDF: las 10 preguntas para imprimir" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:.85rem;color:#475569;max-width:70ch;">Primera hoja del PDF. La segunda trae la forma de calificar.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
-<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.15rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press. <a href="https://doi.org/10.1515/9781400876136" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1515/9781400876136</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+<!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Descarga la Escala de Rosenberg en PDF</h2><figure style="margin:0;"><img src="/escala-rosenberg/img/hoja-escala-rosenberg.webp" width="1200" height="1697" loading="lazy" decoding="async" alt="Escala de Autoestima de Rosenberg en español en PDF: las 10 preguntas para imprimir" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Primera hoja del PDF. La segunda trae la forma de calificar.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press. <a href="https://doi.org/10.1515/9781400876136" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1515/9781400876136</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
   <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos)</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
