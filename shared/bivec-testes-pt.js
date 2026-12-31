@@ -48,7 +48,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v449";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v450";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -120,30 +120,41 @@
       };
     }
 
-    if (testId === "phq_gad") {
-      var alto = res.phq9 >= 10 || res.gad7 >= 10, item9 = res.item9;
+    if (testId === "phq_gad" || testId === "phq9" || testId === "gad7") {
+      var isP = testId === "phq9", isG = testId === "gad7";
+      var alto = isP ? (res.phq9 >= 10) : isG ? (res.gad7 >= 10) : (res.phq9 >= 10 || res.gad7 >= 10), item9 = isG ? 0 : res.item9;
       var rec = (item9 > 0 ? ["Avaliar diretamente o risco de autolesão/suicídio nesta consulta e pactuar plano de segurança e rede de apoio (Brasil: CVV Ligue 188, 24h gratuito)."] : []).concat(alto || item9 > 0 ? ["Realizar entrevista clínica estruturada (critérios CID-11 / DSM-5-TR).", "Investigar duração dos sintomas, prejuízo funcional, histórico de hipomania/mania e causas médicas.", "Reaplicar PHQ-9 e GAD-7 em 2 a 4 semanas para acompanhar resposta."] : ["Manter acompanhamento preventivo habitual e reaplicar se surgirem novos sintomas."]);
       var sug = {
         motivo: ["Rastreio emocional inicial para verificar frequência de sintomas depressivos e ansiosos nas últimas duas semanas.", "Acompanhamento clínico periódico de evolução sintomática."],
         conclu: (item9 > 0 ? ["A resposta positiva no item 9 requer avaliação direta imediata de segurança e acolhimento clínico."] : []).concat(alto ? ["A pontuação atinge ou supera o ponto de corte orientativo (>= 10), justificando entrevista clínica aprofundada sem constituir diagnóstico isolado."] : ["As pontuações situam-se abaixo do ponto de corte orientativo (10), indicando baixa frequência de sintomas nas últimas duas semanas."]),
         rec: rec
       };
-      return {
-        lang: "pt", test: "phq", corto: "Relatório PHQ-9 e GAD-7",
-        titulo: "Relatório de Rastreio — Depressão e Ansiedade",
-        sub: "PHQ-9 (Santos et al., 2013) e GAD-7 (Moreno et al., 2016) · Últimas 2 semanas",
-        cabeza: "BIVEC Open Lab · PHQ-9 e GAD-7 (PT-BR)",
-        pie: "BIVEC Open Lab · somosbivec.com/pt/phq-gad/ · Rastreio não diagnóstico",
-        archivo: "Relatorio_PHQ9_GAD7_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
-        pais: "BR", sug: sug, ficha: fichaBase,
-        secciones: [
-          { h: "Motivo da avaliação", b: [{ t: "texto", pide: "motivo da consulta e quem solicita o rastreio" }] },
-          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de uso livre gratuito (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
-          { h: "Resultados", junto: 75, b: [{ t: "niveles", alt: "Pontuações PHQ-9, GAD-7 e PHQ-ADS", filas: [
+      var filasNiv = isP
+        ? [{ n: "PHQ-9 · Sintomas depressivos", v: res.phq9, max: 27, txt: res.phq9 + " de 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Ponto de corte orientativo: 10" }]
+        : isG
+        ? [{ n: "GAD-7 · Sintomas de ansiedade", v: res.gad7, max: 21, txt: res.gad7 + " de 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Ponto de corte orientativo: 10" }]
+        : [
             { n: "PHQ-9 · Sintomas depressivos", v: res.phq9, max: 27, txt: res.phq9 + " de 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Ponto de corte orientativo: 10" },
             { n: "GAD-7 · Sintomas de ansiedade", v: res.gad7, max: 21, txt: res.gad7 + " de 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Ponto de corte orientativo: 10" },
             { n: "PHQ-ADS · Sofrimento combinado", v: res.ads, max: 48, txt: res.ads + " de 48 · " + res.adsBand, corte: 20, tramos: [[10, V], [20, A], [30, N], [48, R]], sub: "Ponto de corte orientativo: 20" }
-          ] }, { t: "nota", x: "Verde: mínimo. Amarelo: leve. Laranja: moderado. Vermelho: moderadamente grave ou grave." }, { t: "fijo", n: "Item 9 (ideias de morte ou autolesão):", x: spec.options[item9].l + " (" + item9 + " de 3)." + (item9 > 0 ? " Requer avaliação clínica direta." : "") }] },
+          ];
+      var resBlocks = [
+        { t: "niveles", alt: isP ? "Pontuação PHQ-9" : isG ? "Pontuação GAD-7" : "Pontuações PHQ-9, GAD-7 e PHQ-ADS", filas: filasNiv },
+        { t: "nota", x: "Verde: mínimo. Amarelo: leve. Laranja: moderado. Vermelho: moderadamente grave ou grave." }
+      ];
+      if (!isG) resBlocks.push({ t: "fijo", n: "Item 9 (ideias de morte ou autolesão):", x: spec.options[item9].l + " (" + item9 + " de 3)." + (item9 > 0 ? " Requer avaliação clínica direta." : "") });
+      return {
+        lang: "pt", test: "phq", corto: isP ? "Relatório PHQ-9" : isG ? "Relatório GAD-7" : "Relatório PHQ-9 e GAD-7",
+        titulo: isP ? "Relatório de Rastreio — Depressão (PHQ-9)" : isG ? "Relatório de Rastreio — Ansiedade (GAD-7)" : "Relatório de Rastreio — Depressão e Ansiedade",
+        sub: isP ? "PHQ-9 (Santos et al., 2013) · Últimas 2 semanas" : isG ? "GAD-7 (Moreno et al., 2016) · Últimas 2 semanas" : "PHQ-9 (Santos et al., 2013) e GAD-7 (Moreno et al., 2016) · Últimas 2 semanas",
+        cabeza: isP ? "BIVEC Open Lab · PHQ-9 (PT-BR)" : isG ? "BIVEC Open Lab · GAD-7 (PT-BR)" : "BIVEC Open Lab · PHQ-9 e GAD-7 (PT-BR)",
+        pie: isP ? "BIVEC Open Lab · somosbivec.com/pt/phq-9/ · Rastreio não diagnóstico" : isG ? "BIVEC Open Lab · somosbivec.com/pt/gad-7/ · Rastreio não diagnóstico" : "BIVEC Open Lab · somosbivec.com/pt/phq-gad/ · Rastreio não diagnóstico",
+        archivo: (isP ? "Relatorio_PHQ9_" : isG ? "Relatorio_GAD7_" : "Relatorio_PHQ9_GAD7_") + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "BR", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Motivo da avaliação", b: [{ t: "texto", pide: "motivo da consulta e quem solicita o rastreio" }] },
+          { h: "Instrumento e procedimento", b: [{ t: "fijo", x: isP ? "Aplicou-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel), versão brasileira de uso livre gratuito (Pfizer). Avalia a frequência de sintomas depressivos nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." : isG ? "Aplicou-se o GAD-7 (7 itens; Moreno et al., 2016), versão brasileira de uso livre gratuito (Pfizer). Avalia a frequência de sintomas de ansiedade nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." : "Aplicaram-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel) e o GAD-7 (7 itens; Moreno et al., 2016), versões brasileiras de uso livre gratuito (Pfizer). Avaliam a frequência de sintomas nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias)." }, { t: "texto", pide: "outras técnicas usadas: entrevista clínica, observação, outras escalas" }] },
+          { h: "Resultados", junto: 75, b: resBlocks },
           { h: "Análise e integração clínica", b: [{ t: "texto", pide: "integração das pontuações com a entrevista e história clínica", x: sug.conclu[0] }] },
           { h: "Recomendações e encaminhamento", b: [{ t: "texto", pide: "plano, encaminhamento e data de retorno", x: rec.join("\n"), lista: 1 }].concat(item9 > 0 ? [{ t: "fijo", n: "Apoio imediato no Brasil:", x: "CVV — Centro de Valorização da Vida: Ligue 188 (24 horas, gratuito e sigiloso) ou acesse cvv.org.br. Emergência médica: SAMU 192." }] : []) },
           { h: "Alcance ético e confidencialidade", b: [{ t: "fijo", x: "PHQ-9 e GAD-7 são escalas de rastreio de uso livre gratuito (Pfizer) e não substituem diagnóstico médico ou psicológico. " + LIM }, { t: "fijo", x: CONF }] },
@@ -251,14 +262,14 @@
       var interp = total <= CT[0] ? "Pontuação na faixa baixa (10–25): sugere presença de autocrítica elevada ou fragilidade na autovalorização atual. Recomenda-se acolhimento e investigação em contexto clínico." : total <= CT[1] ? "Pontuação na faixa média (26–29): indica autoestima funcional e estável, com espaço para fortalecer confiança em áreas específicas." : "Pontuação na faixa elevada (30–40): indica autovalorização positiva, respeito próprio e percepção consistente de competência pessoal.";
       return { total: total, posSum: posSum, negSum: negSum, band: band, color: color, interp: interp, rows: rows };
     }
-    if (testId === "phq_gad") {
+    if (testId === "phq_gad" || testId === "phq9" || testId === "gad7") {
       var phq9 = 0, gad7 = 0, rows = [];
       spec.items.forEach(function (it) {
         var v = Number(ans[it.id]);
         if (it.g === "PHQ") phq9 += v; else gad7 += v;
         rows.push([it.id, it.t, spec.options[v].l, String(v)]);
       });
-      var ads = phq9 + gad7, item9 = Number(ans.PHQ9 || 0);
+      var ads = phq9 + gad7, item9 = testId === "gad7" ? 0 : Number(ans.PHQ9 || 0);
       var phqBand = phq9 <= 4 ? "Mínimo" : phq9 <= 9 ? "Leve" : phq9 <= 14 ? "Moderado" : phq9 <= 19 ? "Moderadamente grave" : "Grave";
       var gadBand = gad7 <= 4 ? "Mínimo" : gad7 <= 9 ? "Leve" : gad7 <= 14 ? "Moderado" : "Grave";
       var adsBand = ads <= 9 ? "Mínimo" : ads <= 19 ? "Leve" : ads <= 29 ? "Moderado" : "Grave";
@@ -319,8 +330,11 @@
   function mount(rootId, testId) {
     var root = document.getElementById(rootId);
     var DATA = global.BIVEC_TESTES_PT_DATA;
-    if (!root || !DATA || !DATA[testId]) return;
-    var spec = DATA[testId];
+    var baseSpec = DATA && (DATA[testId] || ((testId === "phq9" || testId === "gad7") ? DATA.phq_gad : null));
+    if (!root || !baseSpec) return;
+    var spec = (testId === "phq9" || testId === "gad7")
+      ? Object.assign({}, baseSpec, { shortTitle: testId === "phq9" ? "PHQ-9" : "GAD-7", items: baseSpec.items.filter(function (it) { return it.g === (testId === "phq9" ? "PHQ" : "GAD"); }) })
+      : baseSpec;
     var STORE = "bivec:pt_test_v1:" + testId;
     var state = { ans: {}, meta: { name: "", age: "", ambito: "Autoconhecimento / Rastreio" }, page: 0, rts: {}, vista: "inicio", ok: false, dona: false, pais: "", edad: "", done: false };
     try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && !(Date.now() - saved.t < 864e5)) { localStorage.removeItem(STORE); saved = null; } if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
@@ -509,6 +523,13 @@
         if (res.item9 > 0) {
           extra = '<div class="bpt-crisis"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>';
         }
+      } else if (testId === "phq9") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depressão)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div></div>';
+        if (res.item9 > 0) {
+          extra = '<div class="bpt-crisis"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>';
+        }
+      } else if (testId === "gad7") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>GAD-7 (Ansiedade)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div></div>';
       } else if (testId === "cbi") {
         cards = '<div class="bpt-kpis">' + res.dims.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + '</span><strong style="color:' + d.color + '">' + num(d.score, 1) + ' / 100 · ' + d.band + '</strong></div>'; }).join("") + '</div>';
         if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis"><strong>Atenção ao esgotamento elevado</strong><p>Se sentir sobrecarga emocional intensa, considere conversar com um profissional de saúde mental. Apoio emocional gratuito 24h no Brasil: <strong>CVV — Ligue 188</strong>.</p></div>';
@@ -520,7 +541,7 @@
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Fator</th><th>T</th><th>Faixa</th><th>Síntese interpretativa</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
       }
 
-      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + (testId === "phq_gad" ? "Converse com esta pessoa hoje" : "Resultado alto de esgotamento") + '</strong><p>' + (testId === "phq_gad" ? "Ela marcou pensamentos de se ferir ou de morte na pergunta 9. No Brasil, o CVV atende de graça pelo 188, 24 horas." : "Vale a pena conversar com esta pessoa em breve.") + '</p></div>';
+      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Converse com esta pessoa hoje" : "Resultado alto de esgotamento") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "Ela marcou pensamentos de se ferir ou de morte na pergunta 9. No Brasil, o CVV atende de graça pelo 188, 24 horas." : "Vale a pena conversar com esta pessoa em breve.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Resultado — ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Resultado que enviaram para você. Respondido em " + esc(state.meta.fecha) + "." : "Processado 100 % localmente no seu navegador (0 bytes enviados).") + '</p></div>'
         + (cal.hay ? '' : '<p class="bpt-cal">Exemplo com respostas inventadas.</p>')

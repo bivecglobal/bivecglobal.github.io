@@ -106,13 +106,13 @@ def previo(es, s):
         s = s.replace('"../', '"/').replace("'../", "'/")
         s = re.sub(r'\s*<!-- SUITE (?:MEXICO|ECUADOR)[^>]*-->\s*<article[\s\S]*?</article>', '', s); s = re.sub(r'\s*<div class="collab-bar"[\s\S]*?</div>\s*</div>', '', s, count=1); s = re.sub(r'\s*<div class="collab-bar">[\s\S]*?</div>', '', s)
         s = re.sub(r'fetch\("https://api\.somosbivec\.com/api/stats/public"\)[\s\S]*?catch\(function\(\)\{\}\);', '', s)
-        s = re.sub(r'\s*<button type="button" class="btn-secondary" onclick="openRepPreview[^>]*>[^<]*</button>', '', s); s = re.sub(r'\s*<a class="btn-secondary" href="/[^"]*">[^<]*</a>', '', s); s = re.sub(r'\s*<section class="road-wrap"[\s\S]*?</section>', '', s)
+        s = re.sub(r'\s*<button type="button" class="btn-secondary" onclick="openRepPreview[^>]*>[^<]*</button>', '', s); s = re.sub(r'\s*<a class="btn-secondary" href="/(?!phq-9/|gad-7/)[^"]*">[^<]*</a>', '', s); s = s.replace('>Guía PHQ-9</a>', '>PHQ-9</a>').replace('>Guía GAD-7</a>', '>GAD-7</a>'); s = re.sub(r'\s*<section class="road-wrap"[\s\S]*?</section>', '', s)
     if es == '/herramientas/':  # sin riesgo laboral por país ni guías que solo existen en español
         s = re.sub(r'\s*<section id="sst"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<button[^>]*>Normativa SST \(6\)</button>', '', s)
         s = re.sub(r'\s*<section class="bvc-calc-bridge"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<div style="border-top:1px solid var\(--line\);padding-top:0.8rem[\s\S]*?</div>', '', s); s = re.sub(r'\s*<span>¿Eres jurado[\s\S]*?</span>', '', s)
     return s
 RUT0 = json.load(open(os.path.join(AQUI, 'rutas.json'), encoding='utf8'))
-ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/phq-9/': '/phq-gad/', '/gad-7/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/', '/planes/': '/instituciones/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
+ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/', '/planes/': '/instituciones/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
 for _l, _u in (('en', '/en/account/'), ('pt', '/pt/conta/'), ('fr', '/fr/compte/')): ALIAS[_l]['/app/'] = _u
 for _l, _u in (('en', '/en/datasets/'), ('pt', '/pt/dados-abertos/'), ('fr', '/fr/donnees-ouvertes/')): ALIAS[_l]['/en/datasets/'] = _u
 def textos(ruta):
@@ -373,6 +373,10 @@ def mapa():
         for h, p in vs:
             if p in vistos: continue
             vistos.add(p)
+            fp = 'index.html' if p == '/' else p.lstrip('/') + 'index.html'
+            if os.path.exists(os.path.join(RAIZ, fp)) and re.search(r'name=["\']robots["\'][^>]*noindex', lee(fp), re.I):
+                s = re.sub(r'\s*<url>\s*<loc>' + re.escape(U + p) + r'</loc>[\s\S]*?</url>\n?', '\n', s)
+                continue
             m = re.search(r'  <url>\s*<loc>' + re.escape(U + p) + r'</loc>[\s\S]*?</url>\n', s); d = IMG.get(p)
             b = m.group(0) if m else f'  <url>\n    <loc>{U}{p}</loc>\n    <lastmod>{hoy}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n'
             c = re.sub(r'\s*<xhtml:link[^>]*/>', '', b)

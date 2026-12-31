@@ -1082,5 +1082,73 @@
  "Pergunta": [
   "Question",
   "Question"
+ ],
+ "Pontuação PHQ-9": [
+  "PHQ-9 score",
+  "Score PHQ-9"
+ ],
+ "Pontuação GAD-7": [
+  "GAD-7 score",
+  "Score GAD-7"
+ ],
+ "Relatório PHQ-9": [
+  "PHQ-9 Report",
+  "Rapport PHQ-9"
+ ],
+ "Relatório GAD-7": [
+  "GAD-7 Report",
+  "Rapport GAD-7"
+ ],
+ "Relatório de Rastreio — Depressão (PHQ-9)": [
+  "Depression Screening Report (PHQ-9)",
+  "Rapport de dépistage — Dépression (PHQ-9)"
+ ],
+ "Relatório de Rastreio — Ansiedade (GAD-7)": [
+  "Anxiety Screening Report (GAD-7)",
+  "Rapport de dépistage — Anxiété (GAD-7)"
+ ],
+ "PHQ-9 (Santos et al., 2013) · Últimas 2 semanas": [
+  "PHQ-9 (Kroenke et al., 2001) · Last 2 weeks",
+  "PHQ-9 (Kroenke et al., 2001) · 2 dernières semaines"
+ ],
+ "GAD-7 (Moreno et al., 2016) · Últimas 2 semanas": [
+  "GAD-7 (Spitzer et al., 2006) · Last 2 weeks",
+  "GAD-7 (Spitzer et al., 2006) · 2 dernières semaines"
+ ],
+ "BIVEC Open Lab · PHQ-9 (PT-BR)": [
+  "BIVEC Open Lab · PHQ-9",
+  "BIVEC Open Lab · PHQ-9"
+ ],
+ "BIVEC Open Lab · GAD-7 (PT-BR)": [
+  "BIVEC Open Lab · GAD-7",
+  "BIVEC Open Lab · GAD-7"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/phq-9/ · Rastreio não diagnóstico": [
+  "BIVEC Open Lab · somosbivec.com/en/phq-9-depression-test/ · Screening, not a diagnosis",
+  "BIVEC Open Lab · somosbivec.com/fr/test-depression-phq-9/ · Dépistage, pas un diagnostic"
+ ],
+ "BIVEC Open Lab · somosbivec.com/pt/gad-7/ · Rastreio não diagnóstico": [
+  "BIVEC Open Lab · somosbivec.com/en/gad-7-anxiety-test/ · Screening, not a diagnosis",
+  "BIVEC Open Lab · somosbivec.com/fr/test-anxiete-gad-7/ · Dépistage, pas un diagnostic"
+ ],
+ "Relatorio_PHQ9_": [
+  "PHQ9_Report_",
+  "Rapport_PHQ9_"
+ ],
+ "Relatorio_GAD7_": [
+  "GAD7_Report_",
+  "Rapport_GAD7_"
+ ],
+ "<div class=\"bpt-kpis\"><div class=\"bpt-kpi\"><span>GAD-7 (Ansiedade)</span><strong>": [
+  "~GAD-7 (Ansiedade)~GAD-7 (Anxiety)",
+  "~GAD-7 (Ansiedade)~GAD-7 (Anxiété)"
+ ],
+ "Aplicou-se o PHQ-9 (9 itens; Santos et al., 2013, UFPel), versão brasileira de uso livre gratuito (Pfizer). Avalia a frequência de sintomas depressivos nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias).": [
+  "The PHQ-9 (9 items; Kroenke et al., 2001) was given in English. It is free to use and asks how often depressive symptoms were present in the last two weeks, from 0 (not at all) to 3 (nearly every day).",
+  "Le PHQ-9 (9 items ; Kroenke et al., 2001) a été proposé en français. Son usage est libre. Il demande la fréquence des symptômes dépressifs au cours des deux dernières semaines, de 0 (jamais) à 3 (presque tous les jours)."
+ ],
+ "Aplicou-se o GAD-7 (7 itens; Moreno et al., 2016), versão brasileira de uso livre gratuito (Pfizer). Avalia a frequência de sintomas de ansiedade nas últimas duas semanas, de 0 (nenhuma vez) a 3 (quase todos os dias).": [
+  "The GAD-7 (7 items; Spitzer et al., 2006) was given in English. It is free to use and asks how often anxiety symptoms were present in the last two weeks, from 0 (not at all) to 3 (nearly every day).",
+  "Le GAD-7 (7 items ; Spitzer et al., 2006) a été proposé en français. Son usage est libre. Il demande la fréquence des symptômes anxieux au cours des deux dernières semaines, de 0 (jamais) à 3 (presque tous les jours)."
  ]
 }

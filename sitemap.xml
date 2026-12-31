@@ -82,6 +82,12 @@
     <image:image>
       <image:loc>https://somosbivec.com/phq-9/img/criterios-cortes-phq9.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-depression-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-depression-phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-9/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/gad-7/</loc>
@@ -91,6 +97,12 @@
     <image:image>
       <image:loc>https://somosbivec.com/gad-7/img/sintomas-cortes-gad7.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/gad-7-anxiety-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-anxiete-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/tesis/</loc>
@@ -1612,60 +1624,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/voluntariado/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/claridad/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://somosbivec.com/claridad/og.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://somosbivec.com/voluntariado/img/elvira.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/auditoria-ia/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://somosbivec.com/auditoria-ia/og.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://somosbivec.com/voluntariado/img/mascaras.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/lineas-ayuda/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://somosbivec.com/lineas-ayuda/og.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://somosbivec.com/voluntariado/img/faro.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/segunda-mirada/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://somosbivec.com/segunda-mirada/og.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://somosbivec.com/voluntariado/img/noche.svg</image:loc>
-    </image:image>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/crisis-chat/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/soutien-en-crise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/segunda-mirada/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/segunda-mirada/resultados/</loc>
@@ -3736,42 +3694,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://somosbivec.com/pt/voluntariado/apoio-em-crise/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/crisis-chat/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/soutien-en-crise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/segunda-mirada/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/en/volunteering/crisis-chat/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/crisis-chat/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/soutien-en-crise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/segunda-mirada/"/>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/fr/benevolat/soutien-en-crise/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/voluntariado/apoio-em-crise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/volunteering/crisis-chat/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/benevolat/soutien-en-crise/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/segunda-mirada/"/>
-  </url>
-  <url>
     <loc>https://somosbivec.com/pt/verificar/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -3839,5 +3761,95 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/donnees-ouvertes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/phq-9/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/img/exemplo-relatorio-phq-9-gad-7.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-depression-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-depression-phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-9/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/phq-9-depression-test/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/img/phq-9-gad-7-report-example.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-depression-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-depression-phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-9/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-depression-phq-9/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/img/exemple-rapport-phq-9-gad-7.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/phq-9-depression-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-depression-phq-9/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/phq-9/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/gad-7/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/pt/img/exemplo-relatorio-phq-9-gad-7.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/gad-7-anxiety-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-anxiete-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/gad-7-anxiety-test/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/en/img/phq-9-gad-7-report-example.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/gad-7-anxiety-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-anxiete-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/test-anxiete-gad-7/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/fr/img/exemple-rapport-phq-9-gad-7.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/gad-7-anxiety-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/test-anxiete-gad-7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/"/>
   </url>
 </urlset>

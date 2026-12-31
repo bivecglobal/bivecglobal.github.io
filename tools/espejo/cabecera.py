@@ -23,6 +23,7 @@ def menu(l):
             if isinstance(y, str):
                 if n and isinstance(n[-1], str): n.pop()
                 n.append(t(y, l))
+            elif y[0] == '/instituciones/#sst': continue
             elif va(y[0], l): n.append((va(y[0], l), t(y[1], l), t(y[2], l) if y[2] else ''))
         if k == 'comunidad': n.append((e.ALIAS[l]['/en/datasets/'],) + {'en': ('Open datasets', 'Free data to practise and replicate'), 'pt': ('Dados abertos', 'Dados grátis para praticar e replicar'), 'fr': ('Données ouvertes', 'Données gratuites pour s’exercer')}[l])
         if n and isinstance(n[-1], str): n.pop()
@@ -40,17 +41,21 @@ def piezas(l):
     a, links, sl, ml = m._DOCK_CFG[l]
     dock = f'<nav class="bvm-tabs no-print" aria-label="{a}">' + ''.join(f'<a href="{h}">{m._DOCK_ICO[i]}<span>{n}</span></a>' for h, n, i in links) + f'<button type="button" data-busca>{m._DOCK_ICO["search"]}<span>{sl}</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="{ml}">{m._DOCK_ICO["menu"]}<span>{ml}</span></button></span></nav>'
     H = H.replace('href="/app/"', f'href="{e.ALIAS[l]["/app/"]}"')
-    H += f'\n<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>\n  <nav class="bvc-mob-list" aria-label="{t("Navegación móvil", l)}">{m.mob(menu(l))}</nav>\n</div>\n<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>\n{dock}'
+    H += f'\n<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>\n  <nav class="bvc-mob-list" aria-label="{t("Navegación móvil", l)}"></nav>\n</div>\n<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>\n{dock}'
     F = F.replace('href="/" aria-label="BIVEC Open Lab, inicio"', f'href="/{l}/" aria-label="{t("BIVEC Open Lab, inicio", l)}"')
     def col(c):
         L = re.findall(r'<a href="([^"]*)"([^>]*)>([^<]*)</a>', c.group(0)); h = re.search(r'bvc-ftr-h">([^<]*)', c.group(0)).group(1)
+        if h == 'Idiomas':
+            return f'<div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t("Idiomas", l)}</p>\n        <a href="/en/">English</a>\n        <a href="/pt/">Português</a>\n        <a href="/fr/">Français</a>\n        <a href="/">Español</a>\n      </div>'
+        if h == 'Psicosocial LATAM': return ''
         k = ''.join(f'\n        <a href="{va(u, l)}"{x}>{t(n, l)}</a>' for u, x, n in L if va(u, l) and va(u.split('#')[0], l))
-        if h == 'Psicosocial LATAM' or not k: return ''
+        if not k: return ''
         return f'<div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t(h, l)}</p>{k}\n      </div>'
     F = re.sub(r'<div class="bvc-ftr-col">[\s\S]*?</div>', col, F)
     F = re.sub(r'(<p>|<span>)([^<]{20,})(</p>|</span>)', lambda x: x.group(1) + t(x.group(2), l) + x.group(3), F)
-    i = F.index('</div>\n    <div class="bvc-ftr-bot">')
-    F = F[:i] + f'  <div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t("Idiomas", l)}</p>\n        <a href="/en/">English</a>\n        <a href="/pt/">Português</a>\n        <a href="/fr/">Français</a>\n        <a href="/">Español</a>\n      </div>\n    ' + F[i:]
+    if 'href="/en/">English</a>' not in F:
+        i = F.index('</div>\n    <div class="bvc-ftr-bot">')
+        F = F[:i] + f'  <div class="bvc-ftr-col">\n        <p class="bvc-ftr-h">{t("Idiomas", l)}</p>\n        <a href="/en/">English</a>\n        <a href="/pt/">Português</a>\n        <a href="/fr/">Français</a>\n        <a href="/">Español</a>\n      </div>\n    ' + F[i:]
     return H, F
 def buscador():
     """Buscador: en cada idioma, solo páginas de ese idioma. Los datos van dentro de bivec-cmdk.js, entre /*BUSCA*/ y /*FIN*/."""

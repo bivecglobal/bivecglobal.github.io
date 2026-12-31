@@ -65,7 +65,7 @@ def paginas(l):
   <p class="bpt-satepsi">{tx(nota)}</p>
 </main>
 {pie}
-  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261230v449" />
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261230v450" />
   <script src="/shared/bivec-paywall.js?v={V}" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
   <script src="/shared/bivec-informe.js?v={V}" defer></script>
@@ -81,7 +81,7 @@ def paginas(l):
 def imagenes():
     """Tests en portugués: su imagen de ejemplo. Páginas índice: al compartirlas sale una imagen real en su idioma."""
     n = 0
-    for u in ('/pt/big-five/', '/pt/phq-gad/', '/pt/burnout-laboral/', '/pt/escala-rosenberg/', '/pt/orientacao-vocacional/'): n += e.escribe(u[1:] + 'index.html', e.con_imagen(e.lee(u[1:] + 'index.html'), u, 'pt'))
+    for u in ('/pt/big-five/', '/pt/phq-gad/', '/pt/phq-9/', '/pt/gad-7/', '/pt/burnout-laboral/', '/pt/escala-rosenberg/', '/pt/orientacao-vocacional/'): n += e.escribe(u[1:] + 'index.html', e.con_imagen(e.lee(u[1:] + 'index.html'), u, 'pt'))
     for l in e.LANGS: f = e.RUTAS['/studio/'][l][1:] + 'index.html'; n += e.escribe(f, e.portada_social(e.lee(f), '/studio/', l))
     return n
 if __name__ == '__main__':

@@ -1440,5 +1440,47 @@
   "src": "/test-riesgo-psicosocial-ecuador/img/hoja-test-riesgo-psicosocial-ecuador.webp",
   "tit": "El cuestionario en papel",
   "w": 1200
+ },
+ "/pt/phq-9/": {
+  "alt": "Exemplo de relatório PHQ-9 com a pontuação de sintomas depressivos",
+  "cap": "Exemplo do relatório em PDF que você recebe ao finalizar o PHQ-9.",
+  "h": 777,
+  "src": "/pt/img/exemplo-relatorio-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/pt/gad-7/": {
+  "alt": "Exemplo de relatório GAD-7 com a pontuação de sintomas de ansiedade",
+  "cap": "Exemplo do relatório em PDF que você recebe ao finalizar o GAD-7.",
+  "h": 777,
+  "src": "/pt/img/exemplo-relatorio-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/en/phq-9-depression-test/": {
+  "alt": "Example PHQ-9 depression screening report with severity score",
+  "cap": "Results section of the free PDF report generated at the end of the PHQ-9.",
+  "h": 777,
+  "src": "/en/img/phq-9-gad-7-report-example.webp",
+  "w": 1200
+ },
+ "/en/gad-7-anxiety-test/": {
+  "alt": "Example GAD-7 anxiety screening report with severity score",
+  "cap": "Results section of the free PDF report generated at the end of the GAD-7.",
+  "h": 777,
+  "src": "/en/img/phq-9-gad-7-report-example.webp",
+  "w": 1200
+ },
+ "/fr/test-depression-phq-9/": {
+  "alt": "Exemple de rapport PHQ-9 avec le score de symptômes dépressifs",
+  "cap": "Extrait du rapport PDF gratuit généré à la fin du test PHQ-9.",
+  "h": 777,
+  "src": "/fr/img/exemple-rapport-phq-9-gad-7.webp",
+  "w": 1200
+ },
+ "/fr/test-anxiete-gad-7/": {
+  "alt": "Exemple de rapport GAD-7 avec le score de symptômes d'anxiété",
+  "cap": "Extrait du rapport PDF gratuit généré à la fin du test GAD-7.",
+  "h": 777,
+  "src": "/fr/img/exemple-rapport-phq-9-gad-7.webp",
+  "w": 1200
  }
 }

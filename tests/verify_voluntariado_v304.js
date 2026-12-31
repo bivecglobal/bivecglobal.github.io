@@ -82,8 +82,12 @@ assert(vHtml.includes("BVC-(SM|CL|AI|LN)-"), "Missing /v/ live verification rege
 assert(read("colaborar/index.html").includes('href="/voluntariado/"'), "Missing /colaborar/ tab link");
 assert(read("estandar/index.html").includes("/api/ops/mirada/resultados"), "Missing /estandar/ live mirada results hook");
 const sm = read("sitemap.xml");
-for (const u of ["/voluntariado/", "/segunda-mirada/", "/claridad/", "/auditoria-ia/", "/lineas-ayuda/", "/segunda-mirada/resultados/"]) {
+for (const u of ["/voluntariado/", "/segunda-mirada/resultados/"]) {
   assert(sm.includes(`https://somosbivec.com${u}`), `Missing ${u} in sitemap.xml`);
+}
+for (const [f, u] of [["segunda-mirada/index.html", "/segunda-mirada/"], ["claridad/index.html", "/claridad/"], ["auditoria-ia/index.html", "/auditoria-ia/"], ["lineas-ayuda/index.html", "/lineas-ayuda/"]]) {
+  assert(/name="robots"\s+content="noindex,\s*follow"/i.test(read(f)), `${f} must be noindex, follow`);
+  assert(!sm.includes(`<loc>https://somosbivec.com${u}</loc>`), `Thin interactive game ${u} must not be in sitemap.xml`);
 }
 
 console.log("PASS: verify_voluntariado_v304.js (all 4 volunteer tracks passed)");

@@ -302,5 +302,15 @@
   "en": "/en/verify/",
   "pt": "/pt/verificar/",
   "fr": "/fr/verifier/"
+ },
+ "/phq-9/": {
+  "en": "/en/phq-9-depression-test/",
+  "pt": "/pt/phq-9/",
+  "fr": "/fr/test-depression-phq-9/"
+ },
+ "/gad-7/": {
+  "en": "/en/gad-7-anxiety-test/",
+  "pt": "/pt/gad-7/",
+  "fr": "/fr/test-anxiete-gad-7/"
  }
 }

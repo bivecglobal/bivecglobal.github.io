@@ -45,7 +45,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20261230v449";
+    sc.src = "/shared/bivec-paywall.js?v=20261230v450";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);
@@ -117,30 +117,41 @@
       };
     }
 
-    if (testId === "phq_gad") {
-      var alto = res.phq9 >= 10 || res.gad7 >= 10, item9 = res.item9;
+    if (testId === "phq_gad" || testId === "phq9" || testId === "gad7") {
+      var isP = testId === "phq9", isG = testId === "gad7";
+      var alto = isP ? (res.phq9 >= 10) : isG ? (res.gad7 >= 10) : (res.phq9 >= 10 || res.gad7 >= 10), item9 = isG ? 0 : res.item9;
       var rec = (item9 > 0 ? ["Assess the risk of self-harm or suicide directly in this session and agree on a safety plan and support network (US and Canada: 988, call or text)."] : []).concat(alto || item9 > 0 ? ["Carry out a structured clinical interview (ICD-11 / DSM-5-TR criteria).", "Check how long symptoms have lasted, how they affect daily life, any history of mania or hypomania, and medical causes.", "Repeat the PHQ-9 and GAD-7 in 2 to 4 weeks to follow the response."] : ["Continue usual preventive care and repeat if new symptoms appear."]);
       var sug = {
         motivo: ["Initial screening of how often depressive and anxiety symptoms were present in the last two weeks.", "Regular clinical follow-up of symptoms."],
         conclu: (item9 > 0 ? ["The positive answer to item 9 calls for an immediate, direct safety assessment."] : []).concat(alto ? ["The score reaches the usual cut-off (10 or more), which justifies a fuller clinical interview. It is not a diagnosis on its own."] : ["The scores are below the usual cut-off (10), which points to a low frequency of symptoms in the last two weeks."]),
         rec: rec
       };
-      return {
-        lang: "en", test: "phq", corto: "PHQ-9 and GAD-7 Report",
-        titulo: "Depression and Anxiety Screening Report",
-        sub: "PHQ-9 (Kroenke et al., 2001) and GAD-7 (Spitzer et al., 2006) · Last 2 weeks",
-        cabeza: "BIVEC Open Lab · PHQ-9 and GAD-7",
-        pie: "BIVEC Open Lab · somosbivec.com/en/phq-9-gad-7-test/ · Screening, not a diagnosis",
-        archivo: "PHQ9_GAD7_Report_" + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
-        pais: "US", sug: sug, ficha: fichaBase,
-        secciones: [
-          { h: "Reason for assessment", b: [{ t: "texto", pide: "reason for the visit and who asked for the screening" }] },
-          { h: "Instrument and procedure", b: [{ t: "fijo", x: "The PHQ-9 (9 items; Kroenke et al., 2001) and the GAD-7 (7 items; Spitzer et al., 2006) were given in English. Both are free to use. They ask how often each symptom was present in the last two weeks, from 0 (not at all) to 3 (nearly every day)." }, { t: "texto", pide: "other techniques used: clinical interview, observation, other scales" }] },
-          { h: "Results", junto: 75, b: [{ t: "niveles", alt: "PHQ-9, GAD-7 and PHQ-ADS scores", filas: [
+      var filasNiv = isP
+        ? [{ n: "PHQ-9 · Depressive symptoms", v: res.phq9, max: 27, txt: res.phq9 + " of 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Usual cut-off: 10" }]
+        : isG
+        ? [{ n: "GAD-7 · Anxiety symptoms", v: res.gad7, max: 21, txt: res.gad7 + " of 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Usual cut-off: 10" }]
+        : [
             { n: "PHQ-9 · Depressive symptoms", v: res.phq9, max: 27, txt: res.phq9 + " of 27 · " + res.phqBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [27, R]], sub: "Usual cut-off: 10" },
             { n: "GAD-7 · Anxiety symptoms", v: res.gad7, max: 21, txt: res.gad7 + " of 21 · " + res.gadBand, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Usual cut-off: 10" },
             { n: "PHQ-ADS · Combined distress", v: res.ads, max: 48, txt: res.ads + " of 48 · " + res.adsBand, corte: 20, tramos: [[10, V], [20, A], [30, N], [48, R]], sub: "Usual cut-off: 20" }
-          ] }, { t: "nota", x: "Green: minimal. Yellow: mild. Orange: moderate. Red: moderately severe or severe." }, { t: "fijo", n: "Item 9 (thoughts of death or self-harm):", x: spec.options[item9].l + " (" + item9 + " of 3)." + (item9 > 0 ? " Needs direct clinical assessment." : "") }] },
+          ];
+      var resBlocks = [
+        { t: "niveles", alt: isP ? "PHQ-9 score" : isG ? "GAD-7 score" : "PHQ-9, GAD-7 and PHQ-ADS scores", filas: filasNiv },
+        { t: "nota", x: "Green: minimal. Yellow: mild. Orange: moderate. Red: moderately severe or severe." }
+      ];
+      if (!isG) resBlocks.push({ t: "fijo", n: "Item 9 (thoughts of death or self-harm):", x: spec.options[item9].l + " (" + item9 + " of 3)." + (item9 > 0 ? " Needs direct clinical assessment." : "") });
+      return {
+        lang: "en", test: "phq", corto: isP ? "PHQ-9 Report" : isG ? "GAD-7 Report" : "PHQ-9 and GAD-7 Report",
+        titulo: isP ? "Depression Screening Report (PHQ-9)" : isG ? "Anxiety Screening Report (GAD-7)" : "Depression and Anxiety Screening Report",
+        sub: isP ? "PHQ-9 (Kroenke et al., 2001) · Last 2 weeks" : isG ? "GAD-7 (Spitzer et al., 2006) · Last 2 weeks" : "PHQ-9 (Kroenke et al., 2001) and GAD-7 (Spitzer et al., 2006) · Last 2 weeks",
+        cabeza: isP ? "BIVEC Open Lab · PHQ-9" : isG ? "BIVEC Open Lab · GAD-7" : "BIVEC Open Lab · PHQ-9 and GAD-7",
+        pie: isP ? "BIVEC Open Lab · somosbivec.com/en/phq-9-depression-test/ · Screening, not a diagnosis" : isG ? "BIVEC Open Lab · somosbivec.com/en/gad-7-anxiety-test/ · Screening, not a diagnosis" : "BIVEC Open Lab · somosbivec.com/en/phq-9-gad-7-test/ · Screening, not a diagnosis",
+        archivo: (isP ? "PHQ9_Report_" : isG ? "GAD7_Report_" : "PHQ9_GAD7_Report_") + nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_"),
+        pais: "US", sug: sug, ficha: fichaBase,
+        secciones: [
+          { h: "Reason for assessment", b: [{ t: "texto", pide: "reason for the visit and who asked for the screening" }] },
+          { h: "Instrument and procedure", b: [{ t: "fijo", x: isP ? "The PHQ-9 (9 items; Kroenke et al., 2001) was given in English. It is free to use and asks how often depressive symptoms were present in the last two weeks, from 0 (not at all) to 3 (nearly every day)." : isG ? "The GAD-7 (7 items; Spitzer et al., 2006) was given in English. It is free to use and asks how often anxiety symptoms were present in the last two weeks, from 0 (not at all) to 3 (nearly every day)." : "The PHQ-9 (9 items; Kroenke et al., 2001) and the GAD-7 (7 items; Spitzer et al., 2006) were given in English. Both are free to use. They ask how often each symptom was present in the last two weeks, from 0 (not at all) to 3 (nearly every day)." }, { t: "texto", pide: "other techniques used: clinical interview, observation, other scales" }] },
+          { h: "Results", junto: 75, b: resBlocks },
           { h: "Clinical analysis", b: [{ t: "texto", pide: "how the scores fit with the interview and clinical history", x: sug.conclu[0] }] },
           { h: "Recommendations and referral", b: [{ t: "texto", pide: "plan, referral and return date", x: rec.join("\n"), lista: 1 }].concat(item9 > 0 ? [{ t: "fijo", n: "Immediate support:", x: "US and Canada: call or text 988. UK and Ireland: Samaritans, 116 123. Elsewhere: findahelpline.com. In an emergency, call your local emergency number." }] : []) },
           { h: "Ethical scope and confidentiality", b: [{ t: "fijo", x: "The PHQ-9 and GAD-7 are free screening tools and do not replace a medical or psychological diagnosis. " + LIM }, { t: "fijo", x: CONF }] },
@@ -248,14 +259,14 @@
       var interp = total <= CT[0] ? "Low range (10–24): suggests strong self-criticism at the moment. It is worth talking about it with someone you trust or a professional." : total <= CT[1] ? "Middle range (25–35): most adults score here. You see your strengths and also your limits." : "High range (36–40): suggests steady, positive self-regard and trust in your abilities.";
       return { total: total, posSum: posSum, negSum: negSum, band: band, color: color, interp: interp, rows: rows };
     }
-    if (testId === "phq_gad") {
+    if (testId === "phq_gad" || testId === "phq9" || testId === "gad7") {
       var phq9 = 0, gad7 = 0, rows = [];
       spec.items.forEach(function (it) {
         var v = Number(ans[it.id]);
         if (it.g === "PHQ") phq9 += v; else gad7 += v;
         rows.push([it.id, it.t, spec.options[v].l, String(v)]);
       });
-      var ads = phq9 + gad7, item9 = Number(ans.PHQ9 || 0);
+      var ads = phq9 + gad7, item9 = testId === "gad7" ? 0 : Number(ans.PHQ9 || 0);
       var phqBand = phq9 <= 4 ? "Minimal" : phq9 <= 9 ? "Mild" : phq9 <= 14 ? "Moderate" : phq9 <= 19 ? "Moderately severe" : "Severe";
       var gadBand = gad7 <= 4 ? "Minimal" : gad7 <= 9 ? "Mild" : gad7 <= 14 ? "Moderate" : "Severe";
       var adsBand = ads <= 9 ? "Minimal" : ads <= 19 ? "Mild" : ads <= 29 ? "Moderate" : "Severe";
@@ -316,8 +327,11 @@
   function mount(rootId, testId) {
     var root = document.getElementById(rootId);
     var DATA = global.BIVEC_TESTES_DATA;
-    if (!root || !DATA || !DATA[testId]) return;
-    var spec = DATA[testId];
+    var baseSpec = DATA && (DATA[testId] || ((testId === "phq9" || testId === "gad7") ? DATA.phq_gad : null));
+    if (!root || !baseSpec) return;
+    var spec = (testId === "phq9" || testId === "gad7")
+      ? Object.assign({}, baseSpec, { shortTitle: testId === "phq9" ? "PHQ-9" : "GAD-7", items: baseSpec.items.filter(function (it) { return it.g === (testId === "phq9" ? "PHQ" : "GAD"); }) })
+      : baseSpec;
     var STORE = "bivec:en_test_v1:" + testId;
     var state = { ans: {}, meta: { name: "", age: "", ambito: "Self-knowledge / Screening" }, page: 0, rts: {}, vista: "inicio", ok: false, dona: false, pais: "", edad: "", done: false };
     try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && !(Date.now() - saved.t < 864e5)) { localStorage.removeItem(STORE); saved = null; } if (saved && saved.ans) { state.ans = saved.ans; if (saved.meta) state.meta = saved.meta; if (saved.rts) state.rts = saved.rts; } } catch (e) {}
@@ -506,6 +520,13 @@
         if (res.item9 > 0) {
           extra = '<div class="bpt-crisis"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <strong>call or text 988</strong>. In the UK and Ireland, call the Samaritans on <strong>116 123</strong>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
         }
+      } else if (testId === "phq9") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depression)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div></div>';
+        if (res.item9 > 0) {
+          extra = '<div class="bpt-crisis"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <strong>call or text 988</strong>. In the UK and Ireland, call the Samaritans on <strong>116 123</strong>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
+        }
+      } else if (testId === "gad7") {
+        cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>GAD-7 (Anxiety)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div></div>';
       } else if (testId === "cbi") {
         cards = '<div class="bpt-kpis">' + res.dims.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + '</span><strong style="color:' + d.color + '">' + num(d.score, 1) + ' / 100 · ' + d.band + '</strong></div>'; }).join("") + '</div>';
         if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis"><strong>Your exhaustion score is high</strong><p>If you feel overwhelmed, consider talking to a health professional. Free emotional support: 988 in the US and Canada, 116 123 in the UK and Ireland.</p></div>';
@@ -517,7 +538,7 @@
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Factor</th><th>T</th><th>Range</th><th>What it means</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
       }
 
-      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + (testId === "phq_gad" ? "Talk to this person today" : "High burnout result") + '</strong><p>' + (testId === "phq_gad" ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
+      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Talk to this person today" : "High burnout result") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Result: ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Result sent to you. Answered on " + esc(state.meta.fecha) + "." : "Scored in your browser.") + '</p></div>'
         + (cal.hay ? '' : '<p class="bpt-cal">Sample with made-up answers.</p>')

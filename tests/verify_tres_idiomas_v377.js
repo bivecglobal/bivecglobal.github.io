@@ -9,8 +9,9 @@ for(const [es,v] of Object.entries(rutas)){
   const orig=r(es.slice(1)+"index.html").replace(/<!-- BIVEC:SOLOES:INI -->[\s\S]*?<!-- BIVEC:SOLOES:FIN -->/g,""); // dudas que solo existen en español
   for(const [l,u] of Object.entries(todas)){
     const s=r(u.slice(1)+"index.html");
+    const ni=/name="robots"\s+content="[^"]*noindex/i.test(s);
     for(const [k,w] of Object.entries(todas))assert(s.includes(`hreflang="${k==="pt"?"pt-BR":k}" href="${U}${w}"`),`${u}: falta su version ${k}`);
-    assert(mapa.includes(`<loc>${U}${u}</loc>`),u+" no esta en sitemap.xml");
+    if(!ni)assert(mapa.includes(`<loc>${U}${u}</loc>`),u+" no esta en sitemap.xml");
     if(!(Array.isArray(v.espejo)?v.espejo.includes(l):v.espejo)||l==="es")continue;
     n++;
     assert(pal(s)>=pal(orig)*(/^\/(en|pt|fr)\/$/.test(u)?0.75:0.93),`${u}: pagina recortada (${pal(s)} palabras contra ${pal(orig)} en español)`);

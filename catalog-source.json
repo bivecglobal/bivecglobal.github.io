@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "release": "30.6",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "brand": "BIVEC Open Lab",
   "site_url": "https://somosbivec.com",
   "api_url": "https://api.somosbivec.com",
   "inventory": {
-    "sitemap_html_urls": 279,
+    "sitemap_html_urls": 278,
     "sitemap_pdf_urls": 33,
-    "total_public_urls": 312,
+    "total_public_urls": 311,
     "languages": [
       "es",
       "en",

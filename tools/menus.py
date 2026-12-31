@@ -17,10 +17,7 @@ MENU = [
   "Riesgo laboral por país",
   ("/riesgo-psicosocial-ecuador/", "Ecuador", "MDT-58"),
   ("/nom-035/", "México", "NOM-035"),
-  ("/riesgo-psicosocial-colombia/", "Colombia", "Resolución 2764"),
-  ("/riesgo-psicosocial-peru/", "Perú", "SUNAFIL"),
-  ("/riesgo-psicosocial-chile/", "Chile", "CEAL-SM"),
-  ("/riesgo-psicosocial-espana/", "España", "F-PSICO 4.1")]),
+  ("/instituciones/#sst", "Más países (CO · PE · CL · ES)", "Guías normativas por país")]),
  ("studio", "Studio", "bvcDdStudio", "Módulos de BIVEC Studio (Excel, SPSS y texto)", [
   "Tablas y gráficas 600 DPI",
   ("/herramientas/tabla-1-clinica/", "Tabla 1 Clínica", "Describe tu muestra en Word APA 7"),
@@ -38,27 +35,17 @@ MENU = [
   ("/herramientas/limpiar-encuestas-excel/", "Limpiar una encuesta", "Pasa Google Forms a números y detecta azar"),
   ("/herramientas/contraste-hipotesis-apa7/", "Saber qué prueba usar", "Te ayuda a elegir la prueba estadística"),
   ("/tesis/", "Guía para tesis", "Qué test usar, citas APA 7 y ficha para tu tutor"),
-  ("/herramientas/consentimiento-informado-tesis/", "Consentimiento informado", "Plantilla editable en Word (CEISH)"),
-  ("/herramientas/formato-juicio-expertos-word/", "Formato de juicio de expertos", "Plantilla en Word para validar ítems"),
   "Calculadoras APA 7",
   ("/herramientas/alfa-cronbach-omega/", "Alfa de Cronbach y Omega", "¿Mi cuestionario es confiable?"),
-  ("/herramientas/v-de-aiken/", "V de Aiken", "¿Los expertos están de acuerdo?"),
   ("/herramientas/tamano-muestral-tesis/", "Tamaño de muestra", "¿A cuántas personas necesito?"),
-  ("/herramientas/prueba-normalidad-shapiro-wilk/", "Shapiro-Wilk", "¿Mis datos son normales?"),
-  ("/herramientas/correlacion-spearman-apa7/", "Spearman y Pearson", "¿Dos variables se relacionan?"),
   ("/herramientas/", "Ver las 24 calculadoras →", "")]),
  ("/instituciones/#planes", "Planes"),
  ("comunidad", "Más", "bvcDdComm", "Proyecto y participación", [
   "Participa",
   ("/voluntariado/", "Voluntariado en línea", "4 a 8 minutos, con constancia"),
-  ("/segunda-mirada/resultados/", "Resultados del voluntariado", "Datos por país y colaboradores"),
-  ("/colaborar/", "Colaborar con tu tesis o base", "Valida tus datos en el navegador"),
   ("/v/", "Verificar una constancia", "Comprueba un código o QR"),
   "El proyecto",
-  ("/nosotros/", "Acerca de BIVEC", "Quién lo hace y con qué fuentes"),
-  ("/impacto/", "Impacto y transparencia", "Actividad real y correcciones"),
-  ("/estandar/", "Estándar de IA (BIVEC-PSY)", "Cómo evaluamos a las IA"),
-  ("/developers/", "Desarrolladores", "API y código abierto")]),
+  ("/nosotros/", "Acerca de BIVEC", "Quién lo hace y con qué fuentes")]),
 ]
 # Otros idiomas: barra limpia sin enlace duplicado a Studio junto al logo.
 def _t(b, n, r, hub):  # carpeta, títulos de columnas, módulos, enlace final al hub Studio
@@ -169,6 +156,7 @@ def dock_html(rel_parts, has_cmdk):
 
 if __name__ == "__main__":
     n = 0
+    _root_ftr = re.search(r'<footer class="bvc-ftr">[\s\S]*?</footer>', (ROOT / "index.html").read_text(encoding="utf-8")).group(0)
     for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
         rel = pathlib.Path(f).relative_to(ROOT).parts
         if rel[0] == "node_modules": continue
@@ -176,6 +164,8 @@ if __name__ == "__main__":
         nl = "\r\n" if "\r\n" in s else "\n"
         if rel[0] in ("en", "pt", "fr", "de"): continue  # los escribe tools/espejo/cabecera.py (de/ archivado)
         t = re.sub(r'<nav class="bvc-nav".*?</nav>', lambda _: nav().replace("\n", nl), s, count=1, flags=re.S)
+        if '<footer class="bvc-ftr">' in t:
+            t = re.sub(r'<footer class="bvc-ftr">[\s\S]*?</footer>', lambda _: _root_ftr.replace("\n", nl), t, count=1)
         if '<nav class="bvm-tabs' in t:
             t = re.sub(r'<nav class="bvm-tabs\b.*?</nav>', lambda _: dock_html(rel, 'id="bvcCmdkTrigger"' in t), t, count=1, flags=re.S)
         if t != s: open(f, "w", encoding="utf-8", newline="").write(t); n += 1

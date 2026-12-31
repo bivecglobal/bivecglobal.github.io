@@ -5,7 +5,7 @@
  */
 const BASE = { en: "DB_EN", pt: "DB_PT", fr: "DB_FR" };
 const rango = (a, b) => v => Number.isInteger(v) && v >= a && v <= b, cien = v => [0, 25, 50, 75, 100].includes(v);
-const TESTS = { big_five: [120, rango(1, 5)], phq_gad: [16, rango(0, 3)], rses: [10, rango(1, 4)], cbi: [19, cien], holland: [30, rango(0, 4)] };
+const TESTS = { big_five: [120, rango(1, 5)], phq_gad: [16, rango(0, 3)], phq9: [9, rango(0, 3)], gad7: [7, rango(0, 3)], rses: [10, rango(1, 4)], cbi: [19, cien], holland: [30, rango(0, 4)] };
 const ORIGENES = new Set(["https://somosbivec.com", "https://www.somosbivec.com", "http://localhost:8788"]);
 const CONSENT = "2026-12-29", golpes = new Map();
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
@@ -26,7 +26,7 @@ export async function onRequest({ request, env }) {
   let racha = 1, c = 1; for (let i = 1; i < b.r.length; i++) { c = b.r[i] === b.r[i - 1] ? c + 1 : 1; if (c > racha) racha = c; }
   // Todo igual es normal en el PHQ-9 y GAD-7 (todo cero), pero no en los tests con frases invertidas.
   // Los descuidados se guardan marcados (valida = 0) para poder estudiarlos, pero no cuentan para las normas.
-  const valida = b.ms.every(x => x > 0) && rap <= 40 && (b.test === "phq_gad" || racha < Math.min(14, T[0])) ? 1 : 0;
+  const valida = b.ms.every(x => x > 0) && rap <= 40 && (b.test === "phq_gad" || b.test === "phq9" || b.test === "gad7" || racha < Math.min(14, T[0])) ? 1 : 0;
   const pais = String(request.headers.get("CF-IPCountry") || "").replace(/[^A-Z]/g, "").slice(0, 2);
   await db.prepare("INSERT OR IGNORE INTO respuestas (id, test, r, ms, segundos, mediana_ms, pct_rapidas, racha, avisos, valida, pais, consent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
     .bind(b.id, b.test, JSON.stringify(b.r), JSON.stringify(b.ms), seg, med, rap, racha, Math.min(9, Number(b.avisos) || 0), valida, pais, CONSENT).run();
