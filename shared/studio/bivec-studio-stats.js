@@ -1376,7 +1376,7 @@
     const biasCI = [bias - tCrit * seBias, bias + tCrit * seBias];
     const loaLoCI = [loaLo - tCrit * seLoa, loaLo + tCrit * seLoa];
     const loaHiCI = [loaHi - tCrit * seLoa, loaHi + tCrit * seLoa];
-    const pBias = tTwoSidedP(seBias > 0 ? bias / seBias : 0, n - 1);
+    const pBias = seBias > 0 ? tTwoSidedP(bias / seBias, n - 1) : (Math.abs(bias) > 1e-12 ? 0 : 1);
 
     // Proportional bias regression: diff ~ avg
     const mAvg = mean(avgs);
@@ -1402,14 +1402,19 @@
     const popVarA = vA * (n - 1) / n, popVarB = vB * (n - 1) / n, popCov = covAB * (n - 1) / n;
     const cccDen = popVarA + popVarB + (mA - mB) * (mA - mB);
     const ccc = cccDen > 1e-15 ? (2 * popCov) / cccDen : (Math.abs(mA - mB) < 1e-12 ? 1 : 0);
-    const cb = (Number.isFinite(pearsonR) && Math.abs(pearsonR) > 1e-12) ? Math.min(1, Math.max(0, ccc / pearsonR)) : NaN;
+    const sdA = Math.sqrt(Math.max(0, popVarA)), sdB = Math.sqrt(Math.max(0, popVarB));
+    const u = (sdA > 0 && sdB > 0) ? (mA - mB) / Math.sqrt(sdA * sdB) : 0;
+    // Exact Lin (1989) bias correction factor Cb = 2 / (v + 1/v + u^2), smooth even at pearsonR == 0
+    const cb = (sdA > 0 && sdB > 0)
+      ? Math.min(1, Math.max(0, 2 / (sdA / sdB + sdB / sdA + u * u)))
+      : (Number.isFinite(pearsonR) && Math.abs(pearsonR) > 1e-12 ? Math.min(1, Math.max(0, ccc / pearsonR)) : NaN);
     let cccCI = [NaN, NaN];
-    if (Number.isFinite(ccc) && Math.abs(ccc) < 1 - 1e-9 && Number.isFinite(pearsonR) && Math.abs(pearsonR) < 1 - 1e-9 && n > 3) {
-      const sdA = Math.sqrt(popVarA), sdB = Math.sqrt(popVarB);
-      const u = (sdA > 0 && sdB > 0) ? (mA - mB) / Math.sqrt(sdA * sdB) : 0;
+    if (Number.isFinite(ccc) && Math.abs(ccc) < 1 - 1e-9 && Number.isFinite(pearsonR) && Math.abs(pearsonR) < 1 - 1e-9 && Number.isFinite(cb) && n > 3) {
       const r2 = pearsonR * pearsonR;
       const c2 = ccc * ccc;
-      const seCCC2 = ((1 - r2) * c2 * (1 - c2) / r2 + (2 * c2 * ccc * (1 - ccc) * u * u) / pearsonR - (c2 * c2 * u * u * u * u) / (2 * r2)) / (n - 2);
+      const cb2 = cb * cb;
+      // Algebraically factored Lin (2000) variance (ccc = r * Cb) — zero division by r, exact for all r including r == 0
+      const seCCC2 = ((1 - r2) * cb2 * (1 - c2) + 2 * c2 * cb * (1 - ccc) * u * u - 0.5 * c2 * cb2 * u * u * u * u) / (n - 2);
       const seZ = Math.sqrt(Math.max(1e-12, seCCC2)) / (1 - c2);
       const zCCC = 0.5 * Math.log((1 + ccc) / (1 - ccc));
       const zCrit = 1.959963984540054;

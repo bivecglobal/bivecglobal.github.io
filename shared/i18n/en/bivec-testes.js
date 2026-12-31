@@ -428,10 +428,15 @@
       var q = document.getElementById("bptQ"); if (!q) return; var c = q.cloneNode(false), m = 0; c.removeAttribute("id"); c.style.cssText = "position:absolute;visibility:hidden;min-height:0;margin:0;left:0;right:0;width:" + q.clientWidth + "px"; q.parentNode.appendChild(c);
       var tope = parseFloat(getComputedStyle(q).lineHeight) * 5 + 2; spec.items.forEach(function (x) { c.textContent = x.t; c.classList.toggle("larga", x.t.length > 110); m = Math.max(m, Math.min(tope, c.offsetHeight)); }); c.remove(); q.style.minHeight = Math.ceil(m) + "px";
     }
+    var item9CrisisHtml = '<div class="bpt-crisis" role="alert"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <a href="tel:988">call or text 988</a>. In the UK and Ireland, call the Samaritans on <a href="tel:116123">116 123</a>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
+    function liveCrisisMarkup() {
+      return ((testId === "phq_gad" || testId === "phq9") && Number(state.ans.PHQ9 || 0) > 0) ? item9CrisisHtml : "";
+    }
     /** Pasar de pregunta cambia solo el texto, la barra y la marca. No se vuelve a dibujar la pantalla, para que nada salte. */
     function cambiaPregunta(uno, it, cur, pct) {
       uno.querySelector(".bpt-prog-top strong").textContent = state.page + 1; uno.querySelector(".bpt-prog-top>span:last-child").textContent = pct + "%";
       var b = uno.querySelector(".bpt-bar"); b.setAttribute("aria-valuenow", state.page); b.firstElementChild.style.width = pct + "%";
+      var lc = document.getElementById("bptLiveCrisis"); if (lc) lc.innerHTML = liveCrisisMarkup();
       var h = document.getElementById("bptQ"); h.textContent = it.t; h.classList.toggle("larga", it.t.length > 110);
       var c = uno.querySelector(".bpt-opts"), o = optsFor(it);
       if (o !== ops) { c.innerHTML = htmlOpciones(it, cur); ops = o; }
@@ -447,7 +452,7 @@
         return;
       }
       ops = optsFor(it);
-      root.innerHTML = '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Question <strong>' + (state.page + 1) + '</strong> of ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
+      root.innerHTML = '<div id="bptLiveCrisis">' + liveCrisisMarkup() + '</div>' + '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Question <strong>' + (state.page + 1) + '</strong> of ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
         + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
         + '<h2 class="bpt-qt" id="bptQ" tabindex="-1">' + esc(it.t) + '</h2><div class="bpt-opts" role="radiogroup" aria-labelledby="bptQ">'
         + htmlOpciones(it, cur)
@@ -518,18 +523,18 @@
       } else if (testId === "phq_gad") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depression)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div><div class="bpt-kpi"><span>GAD-7 (Anxiety)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div><div class="bpt-kpi"><span>PHQ-ADS (Combined)</span><strong>' + res.ads + ' / 48 · ' + res.adsBand + '</strong></div></div>';
         if (res.item9 > 0) {
-          extra = '<div class="bpt-crisis"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <strong>call or text 988</strong>. In the UK and Ireland, call the Samaritans on <strong>116 123</strong>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
+          extra = item9CrisisHtml;
         }
       } else if (testId === "phq9") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depression)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div></div>';
         if (res.item9 > 0) {
-          extra = '<div class="bpt-crisis"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <strong>call or text 988</strong>. In the UK and Ireland, call the Samaritans on <strong>116 123</strong>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
+          extra = item9CrisisHtml;
         }
       } else if (testId === "gad7") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>GAD-7 (Anxiety)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div></div>';
       } else if (testId === "cbi") {
         cards = '<div class="bpt-kpis">' + res.dims.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + '</span><strong style="color:' + d.color + '">' + num(d.score, 1) + ' / 100 · ' + d.band + '</strong></div>'; }).join("") + '</div>';
-        if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis"><strong>Your exhaustion score is high</strong><p>If you feel overwhelmed, consider talking to a health professional. Free emotional support: 988 in the US and Canada, 116 123 in the UK and Ireland.</p></div>';
+        if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis" role="alert"><strong>Your exhaustion score is high</strong><p>If you feel overwhelmed, consider talking to a health professional. Free emotional support: <a href="tel:988">988</a> in the US and Canada, <a href="tel:116123">116 123</a> in the UK and Ireland.</p></div>';
       } else if (testId === "holland") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Your Holland code</span><strong style="color:#0F766E;font-size:1.55rem">' + res.code + '</strong></div>' + res.ranked.slice(0, 3).map(function (a, i) { return '<div class="bpt-kpi"><span>' + (i + 1) + ' · ' + esc(a.name) + ' (' + a.code + ')</span><strong>' + a.score + ' / 20 · ' + a.band + '</strong></div>'; }).join("") + '</div>'
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Area</th><th>Points</th><th>University degrees</th><th>Shorter training and trades</th></tr></thead><tbody>' + res.ranked.slice(0, 3).map(function (a) { return '<tr><td><strong>' + esc(a.name) + ' (' + a.code + ')</strong></td><td>' + a.score + '/20</td><td>' + esc(a.uni) + '</td><td>' + esc(a.tec) + '</td></tr>'; }).join("") + '</tbody></table></div>';
@@ -538,7 +543,7 @@
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Factor</th><th>T</th><th>Range</th><th>What it means</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
       }
 
-      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Talk to this person today" : "High burnout result") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
+      if (recebido && extra) extra = '<div class="bpt-crisis" role="alert"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Talk to this person today" : "High burnout result") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "They reported thoughts of death or of hurting themselves in question 9. In the US and Canada, call or text 988, free, 24 hours. In other countries: findahelpline.com." : "It is worth talking to this person soon.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Result: ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Result sent to you. Answered on " + esc(state.meta.fecha) + "." : "Scored in your browser.") + '</p></div>'
         + (cal.hay ? '' : '<p class="bpt-cal">Sample with made-up answers.</p>')

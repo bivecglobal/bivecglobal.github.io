@@ -431,10 +431,15 @@
       var q = document.getElementById("bptQ"); if (!q) return; var c = q.cloneNode(false), m = 0; c.removeAttribute("id"); c.style.cssText = "position:absolute;visibility:hidden;min-height:0;margin:0;left:0;right:0;width:" + q.clientWidth + "px"; q.parentNode.appendChild(c);
       var tope = parseFloat(getComputedStyle(q).lineHeight) * 5 + 2; spec.items.forEach(function (x) { c.textContent = x.t; c.classList.toggle("larga", x.t.length > 110); m = Math.max(m, Math.min(tope, c.offsetHeight)); }); c.remove(); q.style.minHeight = Math.ceil(m) + "px";
     }
+    var item9CrisisHtml = '<div class="bpt-crisis" role="alert"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <a href="tel:188">188 (CVV — 24h gratuito e sigiloso)</a>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <a href="tel:192">192</a> / CAPS).</p></div>';
+    function liveCrisisMarkup() {
+      return ((testId === "phq_gad" || testId === "phq9") && Number(state.ans.PHQ9 || 0) > 0) ? item9CrisisHtml : "";
+    }
     /** Pasar de pregunta cambia solo el texto, la barra y la marca. No se vuelve a dibujar la pantalla, para que nada salte. */
     function cambiaPregunta(uno, it, cur, pct) {
       uno.querySelector(".bpt-prog-top strong").textContent = state.page + 1; uno.querySelector(".bpt-prog-top>span:last-child").textContent = pct + "%";
       var b = uno.querySelector(".bpt-bar"); b.setAttribute("aria-valuenow", state.page); b.firstElementChild.style.width = pct + "%";
+      var lc = document.getElementById("bptLiveCrisis"); if (lc) lc.innerHTML = liveCrisisMarkup();
       var h = document.getElementById("bptQ"); h.textContent = it.t; h.classList.toggle("larga", it.t.length > 110);
       var c = uno.querySelector(".bpt-opts"), o = optsFor(it);
       if (o !== ops) { c.innerHTML = htmlOpciones(it, cur); ops = o; }
@@ -450,7 +455,7 @@
         return;
       }
       ops = optsFor(it);
-      root.innerHTML = '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Pergunta <strong>' + (state.page + 1) + '</strong> de ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
+      root.innerHTML = '<div id="bptLiveCrisis">' + liveCrisisMarkup() + '</div>' + '<div class="bpt-card bpt-uno"><div class="bpt-prog"><div class="bpt-prog-top"><span>Pergunta <strong>' + (state.page + 1) + '</strong> de ' + N + '</span><span>' + pct + '%</span></div><div class="bpt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + state.page + '"><i style="width:' + pct + '%"></i></div></div>'
         + (spec.prompt ? '<p class="bpt-prompt">' + esc(spec.prompt) + '</p>' : '')
         + '<h2 class="bpt-qt" id="bptQ" tabindex="-1">' + esc(it.t) + '</h2><div class="bpt-opts" role="radiogroup" aria-labelledby="bptQ">'
         + htmlOpciones(it, cur)
@@ -521,18 +526,18 @@
       } else if (testId === "phq_gad") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depressão)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div><div class="bpt-kpi"><span>GAD-7 (Ansiedade)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div><div class="bpt-kpi"><span>PHQ-ADS (Combinado)</span><strong>' + res.ads + ' / 48 · ' + res.adsBand + '</strong></div></div>';
         if (res.item9 > 0) {
-          extra = '<div class="bpt-crisis"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>';
+          extra = item9CrisisHtml;
         }
       } else if (testId === "phq9") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>PHQ-9 (Depressão)</span><strong>' + res.phq9 + ' / 27 · ' + res.phqBand + '</strong></div></div>';
         if (res.item9 > 0) {
-          extra = '<div class="bpt-crisis"><strong>Apoio imediato e gratuito no Brasil (Item 9 positivo)</strong><p>Você marcou pensamentos de se ferir ou de que seria melhor estar morto(a). Você não precisa passar por isso sozinho(a): ligue <strong>188 (CVV — 24h gratuito e sigiloso)</strong>, acesse <a href="https://cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a> ou procure atendimento de urgência (SAMU <strong>192</strong> / CAPS).</p></div>';
+          extra = item9CrisisHtml;
         }
       } else if (testId === "gad7") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>GAD-7 (Ansiedade)</span><strong>' + res.gad7 + ' / 21 · ' + res.gadBand + '</strong></div></div>';
       } else if (testId === "cbi") {
         cards = '<div class="bpt-kpis">' + res.dims.map(function (d) { return '<div class="bpt-kpi"><span>' + esc(d.name) + '</span><strong style="color:' + d.color + '">' + num(d.score, 1) + ' / 100 · ' + d.band + '</strong></div>'; }).join("") + '</div>';
-        if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis"><strong>Atenção ao esgotamento elevado</strong><p>Se sentir sobrecarga emocional intensa, considere conversar com um profissional de saúde mental. Apoio emocional gratuito 24h no Brasil: <strong>CVV — Ligue 188</strong>.</p></div>';
+        if (res.dims[0].score >= 75) extra = '<div class="bpt-crisis" role="alert"><strong>Atenção ao esgotamento elevado</strong><p>Se sentir sobrecarga emocional intensa, considere conversar com um profissional de saúde mental. Apoio emocional gratuito 24h no Brasil: <a href="tel:188">CVV — Ligue 188</a>.</p></div>';
       } else if (testId === "holland") {
         cards = '<div class="bpt-kpis"><div class="bpt-kpi"><span>Seu Código de Holland</span><strong style="color:#0F766E;font-size:1.55rem">' + res.code + '</strong></div>' + res.ranked.slice(0, 3).map(function (a, i) { return '<div class="bpt-kpi"><span>' + (i + 1) + 'º · ' + esc(a.name) + ' (' + a.code + ')</span><strong>' + a.score + ' / 20 · ' + a.band + '</strong></div>'; }).join("") + '</div>'
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Área</th><th>Pontos</th><th>Graduação (Brasil)</th><th>Técnico / Tecnólogo</th></tr></thead><tbody>' + res.ranked.slice(0, 3).map(function (a) { return '<tr><td><strong>' + esc(a.name) + ' (' + a.code + ')</strong></td><td>' + a.score + '/20</td><td>' + esc(a.uni) + '</td><td>' + esc(a.tec) + '</td></tr>'; }).join("") + '</tbody></table></div>';
@@ -541,7 +546,7 @@
           + '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><thead><tr><th>Fator</th><th>T</th><th>Faixa</th><th>Síntese interpretativa</th></tr></thead><tbody>' + res.domains.map(function (d) { return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + num(d.t, 1) + '</td><td>' + d.band + '</td><td>' + esc(d.desc) + '</td></tr>'; }).join("") + '</tbody></table></div>';
       }
 
-      if (recebido && extra) extra = '<div class="bpt-crisis"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Converse com esta pessoa hoje" : "Resultado alto de esgotamento") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "Ela marcou pensamentos de se ferir ou de morte na pergunta 9. No Brasil, o CVV atende de graça pelo 188, 24 horas." : "Vale a pena conversar com esta pessoa em breve.") + '</p></div>';
+      if (recebido && extra) extra = '<div class="bpt-crisis" role="alert"><strong>' + ((testId === "phq_gad" || testId === "phq9") ? "Converse com esta pessoa hoje" : "Resultado alto de esgotamento") + '</strong><p>' + ((testId === "phq_gad" || testId === "phq9") ? "Ela marcou pensamentos de se ferir ou de morte na pergunta 9. No Brasil, o CVV atende de graça pelo 188, 24 horas." : "Vale a pena conversar com esta pessoa em breve.") + '</p></div>';
       root.innerHTML = '<div class="bpt-card bpt-res">'
         + '<div class="bpt-res-head"><h2>Resultado — ' + esc(spec.shortTitle) + '</h2><p>' + (recebido ? "Resultado que enviaram para você. Respondido em " + esc(state.meta.fecha) + "." : "Processado 100 % localmente no seu navegador (0 bytes enviados).") + '</p></div>'
         + (cal.hay ? '' : '<p class="bpt-cal">Exemplo com respostas inventadas.</p>')

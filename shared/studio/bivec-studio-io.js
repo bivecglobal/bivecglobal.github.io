@@ -532,6 +532,9 @@
   // ---------- Pure-JS Binary SPSS .sav / .zsav Reader ($FL2 / $FL3) ----------
   async function parseSpssSavBuffer(arrayBuffer) {
     const u8 = new Uint8Array(arrayBuffer);
+    if (u8.length < 176) {
+      throw new Error("Truncated or invalid SPSS .sav/.zsav file (header shorter than 176 bytes).");
+    }
     const dv = new DataView(arrayBuffer);
     const magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
     if (magic !== "$FL2" && magic !== "$FL3") {
@@ -540,8 +543,18 @@
     // Endianness check via layout_code at offset 64 (expected 2 or 3)
     const leLayout = dv.getInt32(64, true);
     const littleEndian = (leLayout === 2 || leLayout === 3);
-    const rI32 = (off) => dv.getInt32(off, littleEndian);
-    const rF64 = (off) => dv.getFloat64(off, littleEndian);
+    const rI32 = (off) => {
+      if (off < 0 || off + 4 > u8.length) throw new Error("Truncated or corrupt SPSS .sav/.zsav binary record.");
+      return dv.getInt32(off, littleEndian);
+    };
+    const rF64 = (off) => {
+      if (off < 0 || off + 8 > u8.length) throw new Error("Truncated or corrupt SPSS .sav/.zsav binary record.");
+      return dv.getFloat64(off, littleEndian);
+    };
+    const rI64 = (off) => {
+      if (off < 0 || off + 8 > u8.length) throw new Error("Truncated or corrupt SPSS .sav/.zsav binary record.");
+      return Number(dv.getBigInt64(off, littleEndian));
+    };
 
     const nominalCaseSize = rI32(68);
     const compression = rI32(72); // 0=none, 1=bytecode RLE, 2=zlib ($FL3)
@@ -558,6 +571,7 @@
     const displayParams = [];
 
     const readAscii = (start, len) => {
+      if (start < 0 || len < 0 || start + len > u8.length) throw new Error("Truncated or corrupt SPSS .sav/.zsav string.");
       let s = "";
       for (let i = 0; i < len; i++) {
         const b = u8[start + i];
@@ -584,6 +598,7 @@
         let label = "";
         if (hasVarLabel === 1) {
           const lLen = rI32(pos); pos += 4;
+          if (lLen < 0 || pos + lLen > u8.length) throw new Error("Corrupt SPSS variable label length.");
           const pad = (4 - (lLen % 4)) % 4;
           label = decodeBytes(u8.subarray(pos, pos + lLen));
           pos += lLen + pad;
@@ -592,6 +607,7 @@
         let missingRange = null;
         if (nMissing !== 0) {
           const cnt = Math.abs(nMissing);
+          if (cnt > 3) throw new Error("Corrupt SPSS missing value count.");
           const rawM = [];
           for (let k = 0; k < cnt; k++) { rawM.push(rF64(pos)); pos += 8; }
           if (nMissing > 0) {
@@ -621,12 +637,15 @@
         }
       } else if (recType === 3) {
         const count = rI32(pos); pos += 4;
+        if (count < 0 || count > 100000) throw new Error("Corrupt SPSS value-label count.");
         const map = new Map();
         for (let k = 0; k < count; k++) {
+          if (pos + 9 > u8.length) throw new Error("Truncated SPSS value-label entry.");
           const valBytes = u8.subarray(pos, pos + 8);
           const numVal = rF64(pos);
           pos += 8;
           const lblLen = u8[pos]; pos += 1;
+          if (pos + lblLen > u8.length) throw new Error("Truncated SPSS value-label text.");
           const lblTxt = decodeBytes(u8.subarray(pos, pos + lblLen));
           pos += lblLen;
           const rem = (1 + lblLen) % 8;
@@ -639,18 +658,23 @@
         if (pos + 8 <= u8.length && rI32(pos) === 4) {
           pos += 4;
           const vCount = rI32(pos); pos += 4;
+          if (vCount < 0 || pos + vCount * 4 > u8.length) throw new Error("Corrupt SPSS value-label index count.");
           const targetSlots = [];
           for (let k = 0; k < vCount; k++) { targetSlots.push(rI32(pos)); pos += 4; }
           valueLabelsList.push({ map, targetSlots });
         }
       } else if (recType === 6) {
         const nLines = rI32(pos); pos += 4;
+        if (nLines < 0 || pos + nLines * 80 > u8.length) throw new Error("Corrupt SPSS document record.");
         pos += nLines * 80;
       } else if (recType === 7) {
         const subtype = rI32(pos); pos += 4;
         const elemSize = rI32(pos); pos += 4;
         const elemCount = rI32(pos); pos += 4;
         const byteLen = elemSize * elemCount;
+        if (elemSize < 0 || elemCount < 0 || byteLen < 0 || pos + byteLen > u8.length) {
+          throw new Error("Corrupt SPSS extension record.");
+        }
         const subStart = pos;
         if (subtype === 3 && elemCount >= 8) {
           const cp = rI32(subStart + 7 * 4);
@@ -699,20 +723,22 @@
     }
 
     // Decode data payload
-    let dataBytes = u8.subarray(pos);
+    let dataBytes = u8.subarray(Math.min(pos, u8.length));
     let dataOffset = 0;
     if (compression === 2) {
       // $FL3 zlib compressed blocks: ZHeader (24 bytes) + trailer at end
       // ZHeader: zheader_ofs(8), ztrailer_ofs(8), ztrailer_len(8)
-      const zTrailerOfs = Number(dv.getBigInt64(pos + 8, littleEndian));
-      const zBlockCount = Number(dv.getBigInt64(zTrailerOfs + 16, littleEndian));
+      const zTrailerOfs = rI64(pos + 8);
+      const zBlockCount = rI64(zTrailerOfs + 16);
+      if (zBlockCount < 0 || zBlockCount > 100000) throw new Error("Corrupt SPSS .zsav block count.");
       const blockParts = [];
       let totalB = 0;
       let trPos = zTrailerOfs + 24;
       for (let b = 0; b < zBlockCount; b++) {
-        const compOfs = Number(dv.getBigInt64(trPos + 8, littleEndian));
+        const compOfs = rI64(trPos + 8);
         const compLen = rI32(trPos + 16);
         trPos += 24;
+        if (compOfs < 0 || compLen < 0 || compOfs + compLen > u8.length) throw new Error("Corrupt SPSS .zsav compressed block.");
         const inflated = await inflateBytes(u8.subarray(compOfs, compOfs + compLen), "deflate");
         blockParts.push(inflated);
         totalB += inflated.byteLength;
@@ -724,7 +750,10 @@
     }
 
     const dView = new DataView(dataBytes.buffer, dataBytes.byteOffset, dataBytes.byteLength);
-    const rDF64 = (off) => dView.getFloat64(off, littleEndian);
+    const rDF64 = (off) => {
+      if (off < 0 || off + 8 > dataBytes.byteLength) return sysmisVal;
+      return dView.getFloat64(off, littleEndian);
+    };
     const totalSlots = slots.length || nominalCaseSize;
     const isMissingNum = (v, val) => {
       if (!Number.isFinite(val) || Math.abs(val) > 1e300 || val === sysmisVal) return "sysmis";

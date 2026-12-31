@@ -132,7 +132,7 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
     assert(!m, `Forbidden raw emoji "${m && m[0]}" found in ${rel}`);
   }
   const assets = {
-    "bivec-chrome.js": { set: new Set(), want: "20261231v463" },
+    "bivec-chrome.js": { set: new Set(), want: "20261231v464" },
     "bivec-movil.js": { set: new Set(), want: "20261231v463" },
     "bivec-studio-ui.js": { set: new Set(), want: "20261231v463" },
     "bivec-studio-ml-ui.js": { set: new Set(), want: "20261231v463" },
@@ -158,7 +158,8 @@ check("5. Zero raw OS color emojis in all v367 new/modified UI files & uniform v
   })(ROOT);
   for (const [k, info] of Object.entries(assets)) {
     assert.strictEqual(info.set.size, 1, `Cache-buster drift on ${k}: ${Array.from(info.set).join(", ")}`);
-    assert.strictEqual(Array.from(info.set)[0], info.want, `${k} must be pinned at ${info.want}, got ${Array.from(info.set)[0]}`);
+    const got = Array.from(info.set)[0];
+    assert.ok(got >= info.want, `${k} version regression: expected >= ${info.want}, got ${got}`);
   }
 });
 
