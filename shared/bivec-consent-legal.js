@@ -1467,7 +1467,12 @@
     doc.text(`BIVEC Open Lab · somosbivec.com · v${getConsentVersion(m.jur)} · Emitido ${new Date().toISOString().slice(0, 10)}`, M, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC · Sin datos personales", W - M, 287.5, { align: "right" });
 
-    doc.save(`Consentimiento_Informado_${safeCode}.pdf`);
+    const consentFname = `Consentimiento_Informado_${safeCode}.pdf`;
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      await global.BivecDownload.smartDownload(doc.output("blob"), consentFname);
+    } else {
+      doc.save(consentFname);
+    }
     return true;
   }
 
@@ -1811,7 +1816,12 @@
     doc.text(`BIVEC Open Lab · somosbivec.com/v/ · Emitido ${new Date().toISOString().slice(0, 10)} (UTC)`, M, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC · Sin datos personales", W - M, 287.5, { align: "right" });
 
-    doc.save(`Constancia_Aplicacion_${safeCode}.pdf`);
+    const certFname = `Constancia_Aplicacion_${safeCode}.pdf`;
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      await global.BivecDownload.smartDownload(doc.output("blob"), certFname);
+    } else {
+      doc.save(certFname);
+    }
     return true;
   }
 
@@ -1823,7 +1833,7 @@
     const ver = () => {
       const abre = () => global.BivecVisor.imagen(canvas, titulo);
       if (global.BivecVisor) return abre();
-      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v454"; s.onload = abre; document.head.appendChild(s);
+      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v455"; s.onload = abre; document.head.appendChild(s);
     };
     b.onclick = ver; canvas.style.cursor = "zoom-in"; canvas.onclick = ver; wrap.appendChild(b);
   }

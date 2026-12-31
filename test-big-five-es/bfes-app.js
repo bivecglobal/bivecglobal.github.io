@@ -231,7 +231,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261229v366");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261231v455");
   }
 }
 async function ensureExcelLib() {
@@ -1673,7 +1673,7 @@ function renderReport(useStd, opts = {}) {
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
         <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. ${pTitleLbl}</span>${hasAlert ? `<span class="bat-alert-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
-        ${(bat.partner_protocol_id && isPartnerClinical) ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
+        ${bat.partner_protocol_id ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
         ${/^IND-/i.test(PANEL_CODE || "") ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : ""}
       </div>`;
     })() : ""}
@@ -3173,9 +3173,11 @@ function openPdfDocInModal(doc, fname, titleTxt) {
     }).catch(() => {
       wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Pulsa <strong>Descargar PDF</strong> para abrir el informe en tu dispositivo.</div>';
     });
+  } else if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+    closePdfModal();
+    window.BivecDownload.smartDownload(doc.output("blob"), fileName || "Informe_BigFive.pdf");
   } else {
-    const url = doc.output("bloburl");
-    wrap.innerHTML = `<iframe src="${url}" style="width:100%;height:100%;border:0;min-height:70vh;"></iframe>`;
+    wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Pulsa <strong>Descargar PDF</strong> para abrir el informe en tu dispositivo.</div>';
   }
 }
 
@@ -4543,6 +4545,7 @@ async function attachPhqToIndividualBf(btn) {
 async function downloadCombinedSinglePdfBf(btn) {
   const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Uniendo PDF..."; }
+  const restore = () => { if (btn) { btn.disabled = false; btn.innerHTML = orig; } };
   try {
     await ensureBatteryZipLib();
     await window.BivecBatteryZip.downloadSingleCombinedPdf({
@@ -4550,12 +4553,13 @@ async function downloadCombinedSinglePdfBf(btn) {
       studyCode: PANEL_CODE,
       authToken: PANEL_KEY,
       participantCode: lastReportData?.label || "",
+      onReady: restore,
       onToast: (m, isErr) => showToast(m, isErr)
     });
   } catch (e) {
     showToast(e.message || "No se pudo generar el PDF unido.", true);
   } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+    restore();
   }
 }
 
@@ -4568,6 +4572,8 @@ async function downloadGroupIndividualZip(btn) {
         apiBase: API_BASE,
         studyCode: PANEL_CODE,
         authToken: PANEL_KEY,
+        inst1Id: _panelLastData?.study?.instrument_id || "bf-es-1.3",
+        inst2Id: _panelLastData?.battery?.partner_instrument_id || "phq-gad-es-1.0",
         isPro: isPanelPro(_panelLastData),
         totalN: Number(_panelLastData?.kpi?.total_n || 0),
         onUpgrade: () => openStudyPaywall("study_zip"),
@@ -5036,6 +5042,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     await ensureExcelLib();
     if (typeof ExcelJS === "undefined") throw new Error("No se pudo cargar el módulo de Excel.");
     const hasBatExp = Boolean(_panelLastData?.battery?.partner_code || _panelLastData?.battery?.partner_study_code);
+    if (hasBatExp) { try { await ensureBatteryZipLib(); } catch (e) {} }
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export${hasBatExp ? "?include_partner=1" : ""}`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
     });
@@ -5053,7 +5060,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     const thinBorder = { top:{style:"thin",color:{argb:"FFD5DCE6"}}, left:{style:"thin",color:{argb:"FFD5DCE6"}}, bottom:{style:"thin",color:{argb:"FFD5DCE6"}}, right:{style:"thin",color:{argb:"FFD5DCE6"}} };
 
     // HOJA 1: RESUMEN DEL GRUPO (CON LÍNEA BLANCA DE LA INSTITUCIÓN DEL EVALUADOR)
-    const ws1 = wb.addWorksheet("Resumen_Grupo");
+    const ws1 = wb.addWorksheet("Resumen_Grupo", { views: [{ state: "frozen", ySplit: 2 }] });
     ws1.columns = [{width:26},{width:18},{width:14},{width:14},{width:14},{width:14},{width:14},{width:14},{width:36}];
     ws1.mergeCells("A1:I1");
     const headerOrg = (data.study.institution || "").trim() || "BIVEC Open Lab";
@@ -5088,8 +5095,8 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
       });
     });
 
-    // HOJA 2: BASE SPSS / JAMOVI / R (1 FILA = 1 PARTICIPANTE, 5 DOMINIOS + 30 FACETAS + 120 ÍTEMS)
-    const ws2 = wb.addWorksheet("Base_SPSS_Jamovi");
+    // HOJA 2: BASE SPSS / JAMOVI / R (FILA 1 = ENCABEZADOS PUROS, 5 DOMINIOS + 30 FACETAS + 120 ÍTEMS)
+    const ws2 = wb.addWorksheet("Base_SPSS_Jamovi", { views: [{ state: "frozen", ySplit: 1 }] });
     const spssHeader = [
       "ID_Registro","Pseudonimo","Estudio","Pais","Edad","Sexo","Duracion_Seg","RT_Mediana_ms","RT_Rapidas_Pct","LongString","IRV","r_pers","Incluir_Analisis","Estado_Validez","Motivo_Revision",
       ...DOMAINS.flatMap(d => [`PD_${d.code}`,`T_${d.code}`]),
@@ -5097,11 +5104,20 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
       ...Array.from({length:120}, (_,i) => `i${i+1}`)
     ];
     const h2 = ws2.addRow(spssHeader);
-    h2.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
+    h2.height = 22;
+    h2.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; c.alignment = { vertical:"middle", horizontal:"center" }; });
+    ws2.columns = [
+      {width:11},{width:22},{width:14},{width:7},{width:7},{width:7},{width:13},{width:14},{width:14},{width:11},{width:8},{width:8},{width:15},{width:14},{width:28},
+      ...Array(10).fill({width:8}),
+      ...Array(30).fill({width:7}),
+      ...Array(120).fill({width:5.5})
+    ];
+    ws2.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: spssHeader.length } };
 
     exportRows.forEach(r => {
-      const nums = r.responses_120.split("").map(Number);
-      const proc = nums.map((v, i) => NEG_ITEMS.has(i + 1) ? 6 - v : v);
+      const raw120 = String(r.responses_120 || "");
+      const nums = raw120.length === 120 ? raw120.split("").map(Number) : Array(120).fill(0);
+      const proc = nums.map((v, i) => v ? (NEG_ITEMS.has(i + 1) ? 6 - v : v) : 0);
       const domVals = [], facVals = [];
       DOMAINS.forEach(d => {
         let dpd = 0;
@@ -5122,38 +5138,43 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
       ]);
     });
 
-    // HOJA 2B (SI BATERÍA 2 TESTS): BASE COMBINADA EMPAREJADA PARA SPSS / JAMOVI / R
-    if (data.partner_export && Array.isArray(data.partner_export.rows) && data.partner_export.rows.length) {
-      const wsComb = wb.addWorksheet("Base_Combinada_SPSS");
-      const combHdr = [
-        "Codigo_Participante", ...(hasRosterX ? ["Nombre_Local"] : []),
-        "BF_T_N","BF_T_E","BF_T_O","BF_T_A","BF_T_C","Validez_BigFive",
-        "Emparejado_PHQ_GAD","PHQ_Total","GAD7_Total","PHQ_ADS","Alerta_Item9","Validez_PHQ_GAD"
-      ];
-      const hc = wsComb.addRow(combHdr);
-      hc.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
-      const pMap = new Map();
-      data.partner_export.rows.forEach(pr => {
-        const kp = String(pr.participant_code || "").trim().toLowerCase();
-        if (kp && !pMap.has(kp)) pMap.set(kp, pr);
-      });
-      exportRows.forEach(r => {
-        const pidX = r.participant_code || `P-${r.id}`;
-        const kp = String(r.participant_code || "").trim().toLowerCase();
-        const pr = kp ? pMap.get(kp) : null;
-        wsComb.addRow([
-          safeExcelCell(pidX),
-          ...(hasRosterX ? [safeExcelCell(window.BivecLocalRoster.getName(pidX) || "")] : []),
-          Number((r.t_n / 10).toFixed(1)), Number((r.t_e / 10).toFixed(1)), Number((r.t_o / 10).toFixed(1)), Number((r.t_a / 10).toFixed(1)), Number((r.t_c / 10).toFixed(1)),
-          r.normative_tier === "quarantine" ? "REVISAR" : "VALIDO",
-          pr ? "SI" : "PENDIENTE",
-          pr && pr.t_n >= 0 ? pr.t_n / 10 : "",
-          pr && pr.t_e >= 0 ? pr.t_e / 10 : "",
-          pr && pr.t_o >= 0 ? pr.t_o / 10 : "",
-          pr ? ((pr.validity_flags & 16) ? 1 : 0) : "",
-          pr ? (pr.normative_tier === "quarantine" ? "REVISAR" : "VALIDO") : ""
-        ]);
-      });
+    // HOJA 2B (SI BATERÍA 2 TESTS): BASE COMBINADA EMPAREJADA PARA SPSS / JAMOVI / R (TODOS LOS INSTRUMENTOS)
+    const partnerData = data.partner || data.partner_export;
+    if (partnerData && Array.isArray(partnerData.rows) && partnerData.rows.length) {
+      if (window.BivecBatteryZip && typeof window.BivecBatteryZip.appendCombinedSpssSheet === "function") {
+        window.BivecBatteryZip.appendCombinedSpssSheet(wb, data, { onlyValid, hasRoster: hasRosterX });
+      } else {
+        const wsComb = wb.addWorksheet("Base_Combinada_SPSS", { views: [{ state: "frozen", ySplit: 1 }] });
+        const combHdr = [
+          "Codigo_Participante", ...(hasRosterX ? ["Nombre_Local"] : []),
+          "BF_T_N","BF_T_E","BF_T_O","BF_T_A","BF_T_C","Validez_BigFive",
+          "Emparejado_Test2","Test2_T1","Test2_T2","Test2_T3","Validez_Test2"
+        ];
+        const hc = wsComb.addRow(combHdr);
+        hc.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
+        const pMap = new Map();
+        partnerData.rows.forEach(pr => {
+          const kp = String(pr.participant_code || "").trim().toLowerCase();
+          if (kp && !pMap.has(kp)) pMap.set(kp, pr);
+        });
+        exportRows.forEach(r => {
+          const pidX = r.participant_code || `P-${r.id}`;
+          const kp = String(r.participant_code || "").trim().toLowerCase();
+          const pr = kp ? pMap.get(kp) : null;
+          wsComb.addRow([
+            safeExcelCell(pidX),
+            ...(hasRosterX ? [safeExcelCell(window.BivecLocalRoster.getName(pidX) || "")] : []),
+            Number((r.t_n / 10).toFixed(1)), Number((r.t_e / 10).toFixed(1)), Number((r.t_o / 10).toFixed(1)), Number((r.t_a / 10).toFixed(1)), Number((r.t_c / 10).toFixed(1)),
+            r.normative_tier === "quarantine" ? "REVISAR" : "VALIDO",
+            pr ? "SI" : "PENDIENTE",
+            pr && pr.t_n >= 0 ? pr.t_n / 10 : "",
+            pr && pr.t_e >= 0 ? pr.t_e / 10 : "",
+            pr && pr.t_o >= 0 ? pr.t_o / 10 : "",
+            pr ? (pr.normative_tier === "quarantine" ? "REVISAR" : "VALIDO") : ""
+          ]);
+        });
+        wsComb.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: combHdr.length } };
+      }
     }
 
     // HOJA 3: ANEXO DE TRAZABILIDAD ÉTICA (CEISH / IRB / CONSORT)

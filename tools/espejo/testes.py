@@ -20,6 +20,7 @@ def motor(l):
     falta = [t for t in D if t not in usados]; assert not falta, falta[:3]
     s = s.replace('lang: "pt"', f'lang: "{l}"').replace('BIVEC_TESTES_PT_DATA', 'BIVEC_TESTES_DATA').replace('BivecTestesPT', 'BivecTestes').replace('bivec:pt_test_v1:', f'bivec:{l}_test_v1:').replace('"pt-BR"', '"en-US"' if l == 'en' else '"fr-FR"')
     s = s.replace('+ " anos"', '' if l == 'en' else '+ " ans"').replace('pais: "BR"', 'pais: "US"' if l == 'en' else 'pais: "FR"').replace('_ptbr.csv', f'_{l}.csv').replace('informe_pt', f'informe_{l}').replace('"autoconhecimento"', '""')
+    s = s.replace('["instrumento", "data", "ambito", "segundos", "mediana_ms", "pct_menos_1200ms", "sequencia_igual"]', '["instrument", "date", "setting", "seconds", "median_ms", "pct_under_1200ms", "max_identical_run"]' if l == 'en' else '["instrument", "date", "contexte", "secondes", "mediane_ms", "pct_moins_1200ms", "suite_identique"]')
     if l == 'en': s = s.replace('.replace(".", ",")', '').replace('15 a 20', '15 to 20')
     else: s = s.replace('15 a 20', '15 à 20')
     s = s.replace('" de " + N + ")"', '" of " + N + ")"' if l == 'en' else '" sur " + N + ")"').replace("</strong> de '", "</strong> of '" if l == 'en' else "</strong> sur '").replace('" de 40 · "', '" of 40 · "' if l == 'en' else '" sur 40 · "')
@@ -68,9 +69,9 @@ def paginas(l):
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261231v454" />
   <script src="/shared/bivec-paywall.js?v={V}" defer></script>
   <script src="/shared/bivec-informe-i18n.js?v={V}" defer></script>
-  <script src="/shared/bivec-informe.js?v={V}" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261231v455" defer></script>
   <script src="/shared/i18n/{l}/bivec-testes-data.js?v={V}" defer></script>
-  <script src="/shared/i18n/{l}/bivec-testes.js?v={V}" defer></script>
+  <script src="/shared/i18n/{l}/bivec-testes.js?v=20261231v455" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){{if(window.BivecTestes)BivecTestes.mount("bptTestRoot","{k}");}});</script>
 </body>
 </html>

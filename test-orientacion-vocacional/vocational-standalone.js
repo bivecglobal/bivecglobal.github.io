@@ -2215,22 +2215,22 @@
       + '</div></div>'
       + '<div class="panel-actions ' + (totalN > 0 ? 'grp-bar' : 'pair-equal') + '">'
       + (totalN > 0
-          ? '<button type="button" class="btn btn-primary-act" id="vocDlExecBtn">' + iDocSvg + '<span>Resumen del grupo (Word)</span></button>'
+          ? '<button type="button" class="btn btn-primary-act" id="vocDlExecBtn">' + iDocSvg + '<span>Ver informe del grupo (PDF)</span></button>'
             + '<button type="button" class="btn btn-soft btn-sec-act" id="vocDlExcelBtn">' + iXlsSvg + '<span>Excel del grupo</span></button>'
           : '<a class="btn btn-primary-act" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + iSendSvg + '<span>WhatsApp</span></a>'
             + '<button type="button" class="btn btn-soft btn-sec-act" id="vocPanelCopyBtn">' + iCopySvg + '<span>Copiar enlace</span></button>'
             + '<div class="locked-acts-row">'
-            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + iLockSvg + '<span>Resumen del grupo (Word)</span></button>'
+            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + iLockSvg + '<span>Ver informe del grupo (PDF)</span></button>'
             + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + iLockSvg + '<span>Excel del grupo</span></button>'
             + '</div>'
-            + '<p class="locked-hint">El resumen Word y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>')
+            + '<p class="locked-hint">El informe del grupo (PDF / Word) y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>')
       + '</div>'
       + (totalN >= 2
-          ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" id="vocDlZipBtn">'
-            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 ? iDocSvg : iLockSvg) + '<span style="white-space:normal">Todos los informes en Word (' + totalN + ')</span></span>'
-            + (!isPro && totalN > 5 ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
+          ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 || (bat && bat.partner_code) ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" id="vocDlZipBtn">'
+            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 || (bat && bat.partner_code) ? iDocSvg : iLockSvg) + '<span style="white-space:normal">' + (bat && bat.partner_code ? ('Descargar todos los informes de ambos tests (' + totalN + ' · .zip)') : ('Todos los informes en Word (' + totalN + ')')) + '</span></span>'
+            + (!isPro && totalN > 5 && !(bat && bat.partner_code) ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
             + '</button>'
-            + (!isPro && totalN > 5 ? '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.4rem;" id="vocDlZipSampleBtn">Probar muestra gratis (5 informes Word .zip)</button>' : '')
+            + (!isPro && totalN > 5 && !(bat && bat.partner_code) ? '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.4rem;" id="vocDlZipSampleBtn">Probar muestra gratis (5 informes Word .zip)</button>' : '')
             + '</div>'
           : '')
       + '</div>'
@@ -2260,7 +2260,7 @@
       + '<details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;"><summary>Texto para tesis y descargas extra</summary>'
       + '<div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">'
       + (totalN > 0 ? '<div id="vocConsortTxt" style="margin-bottom:0.6rem;">' + esc(consortTxt) + '</div><button type="button" class="btn btn-ghost btn-sm" id="vocCopyConsortBtn" style="margin-bottom:0.6rem;">Copiar resumen</button>' : '')
-      + '<div style="color:var(--muted);font-size:0.77rem;">Los informes Word, el certificado verificable con QR y el Excel incluyen constancia de consentimiento informado (' + esc(d.consent_audit?.legal_framework || "Marco ético internacional") + ') y cero nombres ni documentos de identidad en servidor.</div>'
+      + '<div style="color:var(--muted);font-size:0.77rem;">Los informes PDF/Word, el certificado verificable con QR y el Excel incluyen constancia de consentimiento informado (' + esc(d.consent_audit?.legal_framework || "Marco ético internacional") + ') y cero nombres ni documentos de identidad en servidor.</div>'
       + '</div></details>'
       + '</div>'
       + '<div id="vocPanelTabResponses" style="display:' + (state.panelMainTab === "responses" ? "block" : "none") + ';">'
@@ -2310,6 +2310,24 @@
       b.addEventListener("click", function () { openPanelProtocol(Number(b.getAttribute("data-proto"))); });
     });
     el("vocDlZipBtn")?.addEventListener("click", function () {
+      if (bat && bat.partner_code) {
+        ensureVocBatteryZipLib().then(function () {
+          var hdr = resolveAdminHeaders(PANEL_CODE);
+          var tok = String(hdr.Authorization || "").replace(/^Bearer\s+/i, "");
+          window.BivecBatteryZip.openBatteryZipModal({
+            apiBase: API_BASE,
+            studyCode: PANEL_CODE,
+            authToken: tok,
+            inst1Id: st.instrument_id || "onet-mini-ip-es-1.0",
+            inst2Id: bat.partner_instrument_id || "bf-es-1.3",
+            isPro: isPro,
+            totalN: totalN,
+            onUpgrade: function () { openVocPaywall("study_zip"); },
+            onToast: function (m, isErr) { showToast(m, isErr); }
+          });
+        }).catch(function () { showToast("No se pudo abrir el generador ZIP.", true); });
+        return;
+      }
       if (!isPro && totalN > 5) { openVocPaywall("study_zip"); return; }
       exportGroupFromServer(el("vocDlZipBtn"), true, 0);
     });
@@ -2462,26 +2480,22 @@
         document.head.appendChild(s);
       });
     };
+    var hasBatExp = Boolean(state.panelData && state.panelData.battery && state.panelData.battery.partner_code);
     Promise.all([
       loadExcelJs(),
-      fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export", { headers: resolveAdminHeaders(PANEL_CODE) }).then(function (r) { return r.json(); })
+      hasBatExp ? ensureVocBatteryZipLib().catch(function () {}) : Promise.resolve(),
+      fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export" + (hasBatExp ? "?include_partner=1" : ""), { headers: resolveAdminHeaders(PANEL_CODE) }).then(function (r) { return r.json(); })
     ]).then(function (arr) {
-      var d = arr[1];
+      var d = arr[2];
       if (!d || !d.ok || !Array.isArray(d.rows) || !d.rows.length) { showToast("No hay filas para exportar.", true); return; }
       var wb = new window.ExcelJS.Workbook();
       wb.creator = "BIVEC Open Lab";
-      var ws = wb.addWorksheet("Base_Vocacional_RIASEC");
-      ws.views = [{ state: "frozen", ySplit: 2 }];
+      var ws = wb.addWorksheet("Base_Vocacional_RIASEC", { views: [{ state: "frozen", ySplit: 1 }] });
       var hdrs = ["ID", "Codigo", "Nombre_Local", "Pais", "Edad", "Sexo", "Escolaridad", "Holland_3", "R", "I", "A", "S", "E", "C", "Calidad", "Duracion_s"];
       for (var q = 1; q <= 30; q++) hdrs.push("ip" + q);
-      var tR = ws.addRow(["BIVEC Open Lab · Exportación grupal Orientación Vocacional O*NET Mini-IP · Estudio " + PANEL_CODE + " (0 PII)"]);
-      ws.mergeCells(1, 1, 1, hdrs.length);
-      tR.height = 25;
-      tR.getCell(1).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FFFFFFFF" } };
-      tR.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } };
       var hR = ws.addRow(hdrs);
-      hR.height = 21;
-      hR.eachCell(function (c) { c.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F766E" } }; });
+      hR.height = 22;
+      hR.eachCell(function (c) { c.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } }; c.alignment = { vertical: "middle", horizontal: "center", wrapText: true }; });
       d.rows.forEach(function (row, idx) {
         var sj = {};
         if (row.scores_json) { try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch (e) {} }
@@ -2497,6 +2511,12 @@
         ].concat(itVals));
         if (idx % 2 === 1) dr.eachCell(function (c) { c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7FA" } }; });
       });
+      var vocWidths = [9, 18, 26, 8, 8, 8, 14, 16, 7, 7, 7, 7, 7, 7, 14, 12];
+      ws.columns.forEach(function (c, i) { c.width = i < vocWidths.length ? vocWidths[i] : 6; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: hdrs.length } };
+      if ((d.partner || d.partner_export) && window.BivecBatteryZip && typeof window.BivecBatteryZip.appendCombinedSpssSheet === "function") {
+        window.BivecBatteryZip.appendCombinedSpssSheet(wb, d, { hasRoster: Boolean(window.BivecLocalRoster && window.BivecLocalRoster.count() > 0) });
+      }
       var wsNota = wb.addWorksheet("Nota_APA7");
       wsNota.addRow(["Referencia metodológica y cita APA 7 (BIVEC Open Lab)"]).getCell(1).font = { bold: true, size: 12 };
       wsNota.addRow(["Estudio", safeExcelCell(PANEL_CODE)]);
@@ -2505,7 +2525,6 @@
       wsNota.addRow(["Privacidad", "Arquitectura 0 PII (sin nombres ni correos en servidor). Nombres locales añadidos únicamente en el navegador del evaluador."]);
       wsNota.addRow(["Cita APA 7", "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems) y Pasarela Laboral en 22 Países (Manual Técnico BIVEC-MT-03, v2.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos"]);
       wsNota.getColumn(1).width = 24; wsNota.getColumn(2).width = 88;
-      ws.columns.forEach(function (c, i) { c.width = i < 16 ? 14 : 6; });
       return wb.xlsx.writeBuffer().then(function (buf) {
         var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
         var fname = "BIVEC_Vocacional_RIASEC_" + PANEL_CODE + ".xlsx";
@@ -2518,6 +2537,36 @@
       });
     }).catch(function () { showToast("No se pudo generar el Excel.", true); })
       .finally(function () { btn.disabled = false; btn.innerHTML = orig; });
+  }
+
+  function ensureVocBatteryZipLib() {
+    if (window.BivecBatteryZip) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "../shared/bivec-battery-zip.js?v=20261231v455";
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function downloadCombinedSinglePdfVoc(btn, pidTxt) {
+    var orig = btn ? btn.innerHTML : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Uniendo PDF..."; }
+    var restore = function () { if (btn) { btn.disabled = false; btn.innerHTML = orig; } };
+    ensureVocBatteryZipLib().then(function () {
+      var hdr = resolveAdminHeaders(PANEL_CODE);
+      var tok = String(hdr.Authorization || "").replace(/^Bearer\s+/i, "");
+      return window.BivecBatteryZip.downloadSingleCombinedPdf({
+        apiBase: API_BASE,
+        studyCode: PANEL_CODE,
+        authToken: tok,
+        participantCode: pidTxt || "",
+        onReady: restore,
+        onToast: function (m, isErr) { showToast(m, isErr); }
+      });
+    }).catch(function (e) {
+      showToast((e && e.message) || "No se pudo generar el PDF unido.", true);
+    }).finally(restore);
   }
 
   function openPanelProtocol(protoId) {
@@ -2559,7 +2608,10 @@
             batSlot.innerHTML = '<div class="bat-stage-bar no-print">'
               + '<span class="bat-stage-btn active">' + (bat.role === "stage2" ? "2" : "1") + '. Orientación Vocacional · ' + esc(pidTxt) + '</span>'
               + '<a class="bat-stage-btn" href="' + esc(pHref) + '">' + (bat.role === "stage2" ? "1" : "2") + '. ' + esc(partnerLabelFor(bat.partner_instrument_id)) + (bat.partner_protocol_id ? ' · Ver informe →' : ' · Pendiente ›') + '</a>'
+              + (bat.partner_protocol_id ? '<button type="button" class="btn btn-soft btn-sm" id="vocCombPdfBtn" style="margin-left:auto;min-height:34px;font-size:0.76rem;">Descargar ambos en 1 PDF</button>' : '')
               + '</div>';
+            var cBtn = el("vocCombPdfBtn");
+            if (cBtn) cBtn.addEventListener("click", function () { downloadCombinedSinglePdfVoc(cBtn, pidTxt); });
           } else {
             batSlot.innerHTML = "";
           }

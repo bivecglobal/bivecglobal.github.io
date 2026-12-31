@@ -580,8 +580,8 @@
         global.BivecInforme.excel(mod).then(function () { t.textContent = "Excel téléchargé."; }, function () { t.textContent = "Le fichier Excel n’a pas pu être créé. Vérifiez votre connexion."; }).then(function () { b.disabled = false; });
       });
       document.getElementById("bptCsv").addEventListener("click", function () {
-        var hdr = ["instrumento", "data", "ambito", "segundos", "mediana_ms", "pct_menos_1200ms", "sequencia_igual"].concat(spec.items.map(function (it) { return it.id; }));
-        var vals = [testId, state.meta.fecha || todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
+        var hdr = ["instrument", "date", "contexte", "secondes", "mediane_ms", "pct_moins_1200ms", "suite_identique"].concat(spec.items.map(function (it) { return it.id; }));
+        var vals = [testId, state.meta.fecha || todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return respostas[it.id]; }));
         dlCsv("bivec_" + testId + "_fr.csv", [hdr, vals]);
         trackOps("export_download", { test: testId, format: "csv" });
         document.getElementById("bptToast").textContent = "CSV téléchargé, prêt pour Excel, SPSS et Jamovi.";

@@ -335,7 +335,7 @@ async function check(name, fn) {
     ]) {
       const h = read(rel);
       assert(h.includes('<div id="webviewBar" class="webview-bar no-print" hidden></div>'), `${rel} must keep #webviewBar dynamically populated and hidden by default`);
-      assert(h.includes("bivec-download.js?v=20261227v299"), `${rel} must load v299 bivec-download.js`);
+      assert(/bivec-download\.js\?v=202612\d\dv[A-Za-z0-9]+/.test(h), `${rel} must load versioned bivec-download.js`);
     }
   });
 

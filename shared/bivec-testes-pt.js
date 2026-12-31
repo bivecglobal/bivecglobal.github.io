@@ -584,7 +584,7 @@
       });
       document.getElementById("bptCsv").addEventListener("click", function () {
         var hdr = ["instrumento", "data", "ambito", "segundos", "mediana_ms", "pct_menos_1200ms", "sequencia_igual"].concat(spec.items.map(function (it) { return it.id; }));
-        var vals = [testId, state.meta.fecha || todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return state.ans[it.id]; }));
+        var vals = [testId, state.meta.fecha || todayBR(), state.meta.ambito, cal.seg, cal.med, cal.rap, cal.run].concat(spec.items.map(function (it) { return respostas[it.id]; }));
         dlCsv("bivec_" + testId + "_ptbr.csv", [hdr, vals]);
         trackOps("export_download", { test: testId, format: "csv" });
         document.getElementById("bptToast").textContent = "CSV baixado pronto para Excel, SPSS e Jamovi.";

@@ -139,6 +139,16 @@
     return isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
   }
 
+  function pdfClean(s) {
+    return String(s == null ? "" : s)
+      .replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/≠/g, "!=").replace(/≈/g, "~")
+      .replace(/Δ/g, "Delta").replace(/[→›]/g, "->").replace(/←/g, "<-").replace(/−/g, "-")
+      .replace(/α/g, "alfa").replace(/×/g, "x")
+      .replace(/[\u25CF\u25CB\u25D0\u25A0\u25AA]/g, "")
+      .replace(/✓/g, "OK").replace(/\u26A0\uFE0F?/g, "!")
+      .replace(/[\u00A0\u202F]/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  }
+
   function fmtDur(sec) {
     const s = Math.max(0, Math.round(Number(sec) || 0));
     if (!s) return "No registrada";
@@ -387,7 +397,7 @@
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.2); doc.setTextColor(...NAVY);
     doc.text("II. PERFIL GRÁFICO DE LOS CINCO FACTORES (PUNTUACIÓN T)", 14, y);
     y += 5;
-    const gx = 58, gw = 104, gh = 7.5;
+    const gx = 58, gw = 98, gh = 7.5;
     doc.setFontSize(7.2); doc.setTextColor(...MUTED);
     [20, 35, 45, 50, 55, 65, 80].forEach(tv => {
       const tx = gx + ((tv - 20) / 60) * gw;
@@ -406,8 +416,8 @@
       doc.setFillColor(...NAVY); doc.circle(dotX, y + gh / 2, 2.2, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(...INK);
       doc.text(`${d.name} (${d.code})`, 14, y + 5.1);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(...NAVY);
-      doc.text(`T ${fmtEs(d.t, 0)} · P${d.pct} · ${d.level}`, 165, y + 5.1);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...NAVY);
+      doc.text(pdfClean(`T ${fmtEs(d.t, 0)} · P${d.pct} · ${d.level}`), 196, y + 5.1, { align: "right" });
       y += gh + 3.2;
     });
     y += 4;
@@ -526,23 +536,28 @@
     }
 
     if (phq.item9Alert) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.8);
+      const alertTxt = "Se requiere valoración directa de seguridad y acompañamiento. Si hay peligro inmediato, llama a emergencias. Líneas 24 horas: ES 024, MX 800 911 2000, PE 113 opc. 5, CO 106, CL *4141, US 988. EC 171 opc. 6 (07:00-20:00 según MSP; fuera de horario, 911).";
+      const alertLines = doc.splitTextToSize(alertTxt, 174);
+      const boxH = Math.max(18, 9.5 + alertLines.length * 3.6 + 3.2);
+      if (y + boxH > 274) { doc.addPage(); y = 19; }
       doc.setFillColor(255, 247, 237); doc.setDrawColor(194, 65, 12); doc.setLineWidth(0.4);
-      doc.roundedRect(14, y, 182, 17, 2, 2, "FD");
+      doc.roundedRect(14, y, 182, boxH, 2, 2, "FD");
       doc.setFont("helvetica", "bold"); doc.setFontSize(8.4); doc.setTextColor(124, 45, 18);
       doc.text(`PRIORIDAD CLÍNICA — Ítem 9 marcado (${phq.item9} / 3)`, 18, y + 5.8);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.8);
-      doc.text("Se requiere valoración directa de seguridad y acompañamiento. Si hay peligro inmediato, llama a emergencias. Líneas 24 horas: ES 024, MX 800 911 2000, PE 113 opc. 5, CO 106, CL *4141, US 988. EC 171 opc. 6 (07:00-20:00 según MSP; fuera de horario, 911).", 18, y + 10.8, { maxWidth: 174 });
-      y += 20.5;
+      doc.text(alertLines, 18, y + 10.6);
+      y += boxH + 4.5;
     }
 
-    // Page 2: Item breakdown + signature
-    doc.addPage();
-    let y2 = 19;
+    // Section II: Item breakdown + signature (flows smoothly right below without forced empty page)
+    let y2 = y + 3;
+    if (y2 > 235) { doc.addPage(); y2 = 19; }
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.2); doc.setTextColor(...NAVY);
     doc.text("II. DESGLOSE DE RESPUESTAS POR REACTIVO", 14, y2);
     y2 += 3;
     doc.autoTable({
-      startY: y2, margin: { left: 14, right: 14 }, theme: "grid",
+      startY: y2, margin: { left: 14, right: 14, top: 20, bottom: 20 }, theme: "grid", rowPageBreak: "avoid",
       styles: { font: "helvetica", fontSize: 7.7, cellPadding: 1.9, textColor: INK, lineColor: LINE, lineWidth: 0.22 },
       headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontStyle: "bold" },
       alternateRowStyles: { fillColor: SOFT },
@@ -551,7 +566,8 @@
       body: phq.questions.map(q => [q.code, q.text, phq.answers[q.code] !== undefined ? OPT_LABELS[phq.answers[q.code]] : "—", phq.answers[q.code] !== undefined ? String(phq.answers[q.code]) : "—"])
     });
     y2 = doc.lastAutoTable.finalY + 9;
-    if (opts.drawSignature && meta.includeSig && y2 < 245) {
+    if (opts.drawSignature && meta.includeSig) {
+      if (y2 > 248) { doc.addPage(); y2 = 22; }
       doc.setDrawColor(...LINE); doc.setLineWidth(0.35);
       doc.line(22, y2 + 14, 88, y2 + 14);
       doc.line(120, y2 + 14, 186, y2 + 14);
@@ -645,7 +661,7 @@
     const pb = sj && sj.PB != null ? Number(sj.PB) : (row.t_n != null && Number(row.t_n) >= 0 ? Number(row.t_n) : null);
     const wb = sj && sj.WB != null ? Number(sj.WB) : (row.t_e != null && Number(row.t_e) >= 0 ? Number(row.t_e) : null);
     const cb = sj && sj.CB != null ? Number(sj.CB) : (row.t_o != null && Number(row.t_o) >= 0 ? Number(row.t_o) : null);
-    const band = (v) => v == null ? "No aplica" : (v >= 75 ? "Alto (≥ 75)" : (v >= 50 ? "Moderado (50–74)" : "Bajo (< 50)"));
+    const band = (v) => v == null ? "No aplica" : (v >= 75 ? "Alto (>= 75)" : (v >= 50 ? "Moderado (50–74)" : "Bajo (< 50)"));
     return {
       pb, wb, cb, pbBand: band(pb), wbBand: band(wb), cbBand: band(cb),
       alertPb75: pb != null && pb >= 75,
@@ -655,7 +671,7 @@
 
   // Vocacional y Burnout: el informe común de BIVEC, dibujado dentro del PDF que une los dos tests.
   async function informeListo() {
-    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261231v454");
+    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261231v455");
     return global.BivecInforme;
   }
   const metaInforme = (meta, fecha) => ({ nombre: meta.label, evaluador: meta.evaluator === "Evaluador/a" ? "" : meta.evaluator, centro: meta.clinic, fecha: String(fecha || "").replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3/$2/$1"), ambito: meta.scope });
@@ -814,7 +830,7 @@
         } else if (sc1) {
           await renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
           stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl1.hdr, footerDefault: `Informe ${lbl1.title} · Uso profesional` });
-          const fn = uniqueName(`${safeId}_Solo_${lbl1.slug}.pdf`);
+          const fn = uniqueName(lbl2 ? `${safeId}_Solo_${lbl1.slug}.pdf` : `${safeId}_${lbl1.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         } else if (sc2 && lbl2) {
@@ -853,7 +869,7 @@
     const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `BIVEC_${safeFileCode(studyCode, "Grupo")}_${layout === "folders" ? "2Carpetas" : "Informes_Unidos"}.zip`;
+    a.download = `BIVEC_${safeFileCode(studyCode, "Grupo")}_${lbl2 ? (layout === "folders" ? "2Carpetas" : "Informes_Unidos") : "Informes_PDF"}.zip`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 450);
@@ -868,7 +884,7 @@
     return { count: subset.length, totalPeople: paired.length, isSample: !isPro && paired.length > 5, alertCount };
   }
 
-  async function downloadSingleCombinedPdf({ apiBase, studyCode, authToken, participantCode, onToast }) {
+  async function downloadSingleCombinedPdf({ apiBase, studyCode, authToken, participantCode, onToast, onReady }) {
     await ensureLibs(false);
     const r = await fetch(`${apiBase}/api/studies/${encodeURIComponent(studyCode)}/export?include_partner=1`, {
       headers: { "Authorization": `Bearer ${authToken}` },
@@ -912,6 +928,7 @@
     await renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
     stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
     const nPdf = `${safeFileCode(meta.label, "Persona")}_Informe_Completo.pdf`;
+    if (typeof onReady === "function") { try { onReady(); } catch (e) {} }
     const bajado = (global.BivecDownload && global.BivecDownload.smartDownload ? await global.BivecDownload.smartDownload(doc.output("blob"), nPdf) : (doc.save(nPdf), true));
     if (onToast && bajado) onToast(`PDF integrado (${lbl1.title} + ${lbl2.title}) descargado`);
   }
@@ -1006,49 +1023,62 @@
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.9); doc.setTextColor(...MUTED);
       doc.text(`T${p.t_index} (${fmtDate(p.created_at).slice(0, 5)})`, xFor(i), cy + ch + 5.5, { align: "center" });
     });
-    // Legend
+    // Legend (vector circles + dashed threshold line, WinAnsi-safe)
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.1);
-    let lx = 20;
-    if (hasPhq) { doc.setTextColor(...NAVY); doc.text(`● ${isPhq8 ? "PHQ-8" : "PHQ-9"} (Depresión)`, lx, cy + ch + 10.2); lx += 40; }
-    if (hasGad) { doc.setTextColor(...TEAL); doc.text("● GAD-7 (Ansiedad)", lx, cy + ch + 10.2); lx += 36; }
-    doc.setTextColor(180, 83, 9); doc.text("--- Umbral clínico (10)", lx, cy + ch + 10.2);
+    let lx = 18;
+    const ly = cy + ch + 10.2;
+    if (hasPhq) {
+      doc.setFillColor(...NAVY); doc.circle(lx + 1.5, ly - 1.1, 1.4, "F");
+      doc.setTextColor(...NAVY); doc.text(`${isPhq8 ? "PHQ-8" : "PHQ-9"} (Depresión)`, lx + 4.4, ly);
+      lx += 48;
+    }
+    if (hasGad) {
+      doc.setFillColor(...TEAL); doc.circle(lx + 1.5, ly - 1.1, 1.4, "F");
+      doc.setTextColor(...TEAL); doc.text("GAD-7 (Ansiedad)", lx + 4.4, ly);
+      lx += 42;
+    }
+    doc.setDrawColor(180, 83, 9); doc.setLineWidth(0.45);
+    doc.setLineDashPattern([1.2, 1.0], 0);
+    doc.line(lx, ly - 1.1, lx + 7, ly - 1.1);
+    doc.setLineDashPattern([], 0);
+    doc.setTextColor(180, 83, 9); doc.text("Umbral clínico (10)", lx + 9, ly);
     y += ch + 20;
 
     // Psychometric Change Table (Baseline T1 -> Tn)
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.2); doc.setTextColor(...NAVY);
-    doc.text(`II. ANÁLISIS PSICOMÉTRICO DE CAMBIO (T1 → T${pts.length})`, 14, y);
+    doc.text(pdfClean(`II. ANÁLISIS PSICOMÉTRICO DE CAMBIO (T1 a T${pts.length})`), 14, y);
     y += 2.5;
     const chgRows = [];
     if (chg.phq) {
       const c = chg.phq;
       chgRows.push([
         isPhq8 ? "Depresión (PHQ-8)" : "Depresión (PHQ-9)",
-        `${c.t1} → ${c.t2}`,
+        `${c.t1} -> ${c.t2}`,
         `${c.delta_raw > 0 ? "+" : ""}${c.delta_raw} pts`,
-        c.pct_reduction !== null ? `${fmtEs(c.pct_reduction, 1)} %` : "—",
-        c.z_rci_irt !== null ? fmtEs(c.z_rci_irt, 2) : "—",
-        c.verdict_es
+        c.pct_reduction !== null ? `${fmtEs(c.pct_reduction, 1)} %` : "-",
+        c.z_rci_irt !== null ? fmtEs(c.z_rci_irt, 2) : "-",
+        pdfClean(c.verdict_es)
       ]);
     }
     if (chg.gad) {
       const c = chg.gad;
       chgRows.push([
         "Ansiedad (GAD-7)",
-        `${c.t1} → ${c.t2}`,
+        `${c.t1} -> ${c.t2}`,
         `${c.delta_raw > 0 ? "+" : ""}${c.delta_raw} pts`,
-        c.pct_reduction !== null ? `${fmtEs(c.pct_reduction, 1)} %` : "—",
-        c.z_rci_irt !== null ? fmtEs(c.z_rci_irt, 2) : "—",
-        c.verdict_es
+        c.pct_reduction !== null ? `${fmtEs(c.pct_reduction, 1)} %` : "-",
+        c.z_rci_irt !== null ? fmtEs(c.z_rci_irt, 2) : "-",
+        pdfClean(c.verdict_es)
       ]);
     }
     doc.autoTable({
-      startY: y, margin: { left: 14, right: 14 }, theme: "grid",
-      styles: { font: "helvetica", fontSize: 7.7, cellPadding: 2.1, textColor: INK, lineColor: LINE, lineWidth: 0.25 },
+      startY: y, margin: { left: 14, right: 14 }, theme: "grid", tableWidth: 182,
+      styles: { font: "helvetica", fontSize: 7.6, cellPadding: 2.0, textColor: INK, lineColor: LINE, lineWidth: 0.25, overflow: "linebreak" },
       headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontStyle: "bold" },
       alternateRowStyles: { fillColor: SOFT },
       columnStyles: { 0: { cellWidth: 32, fontStyle: "bold" }, 1: { cellWidth: 18, halign: "center" }, 2: { cellWidth: 18, halign: "center" }, 3: { cellWidth: 18, halign: "center" }, 4: { cellWidth: 16, halign: "center" }, 5: { cellWidth: 80 } },
-      head: [["Escala", "T1 → Tn", "Cambio", "Reducc. %", "RCI (z)", "Interpretación psicométrica"]],
-      body: chgRows.length ? chgRows : [["—", "—", "—", "—", "—", "Sin escalas comparables"]]
+      head: [["Escala", "T1 -> Tn", "Cambio", "Reducc. %", "RCI (z)", "Interpretación psicométrica"]],
+      body: chgRows.length ? chgRows : [["-", "-", "-", "-", "-", "Sin escalas comparables"]]
     });
     y = doc.lastAutoTable.finalY + 6;
 
@@ -1058,7 +1088,7 @@
     y += 2.5;
     const shownPts = pts.slice(-8);
     doc.autoTable({
-      startY: y, margin: { left: 14, right: 14 }, theme: "grid",
+      startY: y, margin: { left: 14, right: 14 }, theme: "grid", tableWidth: 182,
       styles: { font: "helvetica", fontSize: 7.5, cellPadding: 1.8, textColor: INK, lineColor: LINE, lineWidth: 0.22 },
       headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontStyle: "bold" },
       alternateRowStyles: { fillColor: SOFT },
@@ -1066,29 +1096,35 @@
       body: shownPts.map(p => [
         `T${p.t_index}`,
         fmtDate(p.created_at),
-        p.phq !== null ? `${fmtEs(p.phq, p.phq % 1 ? 1 : 0)} (${phqBand(p.phq, isPhq8)})` : "—",
-        p.gad !== null ? `${fmtEs(p.gad, p.gad % 1 ? 1 : 0)} (${gadBand(p.gad)})` : "—",
-        p.ads !== null ? fmtEs(p.ads, p.ads % 1 ? 1 : 0) : "—",
-        isPhq8 ? "N/A" : (p.item9 !== null ? (p.item9_alert ? `Alerta (${p.item9}/3)` : "0") : "—"),
+        p.phq !== null ? pdfClean(`${fmtEs(p.phq, p.phq % 1 ? 1 : 0)} (${phqBand(p.phq, isPhq8)})`) : "-",
+        p.gad !== null ? pdfClean(`${fmtEs(p.gad, p.gad % 1 ? 1 : 0)} (${gadBand(p.gad)})`) : "-",
+        p.ads !== null ? fmtEs(p.ads, p.ads % 1 ? 1 : 0) : "-",
+        isPhq8 ? "N/A" : (p.item9 !== null ? (p.item9_alert ? `Alerta (${p.item9}/3)` : "0") : "-"),
         p.valid ? "Conforme" : "Revisar"
       ])
     });
     y = doc.lastAutoTable.finalY + 5;
 
     if (chg.shrout_warning) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
+      const sLines = doc.splitTextToSize("Nota metodológica (efecto de elevación inicial): pasaron <= 7 días entre tomas; pequeños descensos tempranos pueden reflejar habituación al cuestionario. Interpretar junto a la entrevista clínica.", 176);
+      const shH = Math.max(11, sLines.length * 3.5 + 4.2);
       doc.setFillColor(255, 251, 235); doc.setDrawColor(217, 119, 6); doc.setLineWidth(0.3);
-      doc.roundedRect(14, y, 182, 11, 1.5, 1.5, "FD");
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(146, 64, 14);
-      doc.text("Nota metodológica (efecto de elevación inicial): pasaron <= 7 días entre tomas; pequeños descensos tempranos pueden reflejar habituación al cuestionario. Interpretar junto a la entrevista clínica.", 17, y + 4.8, { maxWidth: 176 });
-      y += 14;
+      doc.roundedRect(14, y, 182, shH, 1.5, 1.5, "FD");
+      doc.setTextColor(146, 64, 14);
+      doc.text(sLines, 17, y + 4.6);
+      y += shH + 3;
     }
 
     if (last.item9_alert) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.6);
+      const aLines = doc.splitTextToSize(`PRIORIDAD CLÍNICA EN T${last.t_index}: Ítem 9 positivo (${last.item9}/3). Confirmar valoración directa de seguridad y plan de apoyo.`, 176);
+      const alH = Math.max(11, aLines.length * 3.7 + 4.4);
       doc.setFillColor(255, 247, 237); doc.setDrawColor(194, 65, 12); doc.setLineWidth(0.35);
-      doc.roundedRect(14, y, 182, 11, 1.5, 1.5, "FD");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(124, 45, 18);
-      doc.text(`PRIORIDAD CLÍNICA EN T${last.t_index}: Ítem 9 positivo (${last.item9}/3). Confirmar valoración directa de seguridad y plan de apoyo.`, 17, y + 6.5, { maxWidth: 176 });
-      y += 14;
+      doc.roundedRect(14, y, 182, alH, 1.5, 1.5, "FD");
+      doc.setTextColor(124, 45, 18);
+      doc.text(aLines, 17, y + 5.2);
+      y += alH + 3;
     }
 
     if (includeSig && y < 252) {
@@ -1118,6 +1154,140 @@
     return { doc, fileName: fname };
   }
 
+  /** Hoja universal Base_Combinada_SPSS (Fila 1 = encabezados limpios para SPSS/Jamovi/JASP/R) para cualquiera de los 4 instrumentos. */
+  function appendCombinedSpssSheet(wb, primaryData, opts = {}) {
+    if (!wb || !primaryData) return null;
+    const partner = primaryData.partner || primaryData.partner_export;
+    if (!partner || !Array.isArray(partner.rows) || !partner.rows.length) return null;
+    const inst1Id = primaryData.study?.instrument_id || "bf-es-1.3";
+    const inst2Id = partner.study?.instrument_id || "";
+    if (!inst2Id) return null;
+    const kind1 = classifyInst(inst1Id);
+    const kind2 = classifyInst(inst2Id);
+    const sameKind = kind1 === kind2;
+    const p1 = sameKind ? "T1_" : "";
+    const p2 = sameKind ? "T2_" : "";
+
+    const safeCell = (v) => {
+      if (v === null || v === undefined || v === "") return "";
+      if (typeof v === "number") return Number.isFinite(v) ? v : "";
+      const s = String(v);
+      return /^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s.trim()) ? "'" + s : s;
+    };
+
+    function specFor(kind, pref) {
+      if (kind === "bf") {
+        return {
+          headers: ["BF_Fecha", "BF_Valido", "BF_N_T", "BF_E_T", "BF_O_T", "BF_A_T", "BF_C_T", "BF_N_PD", "BF_E_PD", "BF_O_PD", "BF_A_PD", "BF_C_PD"].map(h => pref + h),
+          widths: [13, 11, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+          extract(sc, row) {
+            if (!sc || !sc.data) return ["", "", "", "", "", "", "", "", "", "", "", ""];
+            const dMap = {};
+            sc.data.domains.forEach(x => { dMap[x.code] = x; });
+            return [
+              fmtIsoDate(row?.created_at), sc.data.valid ? 1 : 0,
+              Math.round(dMap.N?.t ?? 0), Math.round(dMap.E?.t ?? 0), Math.round(dMap.O?.t ?? 0), Math.round(dMap.A?.t ?? 0), Math.round(dMap.C?.t ?? 0),
+              dMap.N?.pd ?? "", dMap.E?.pd ?? "", dMap.O?.pd ?? "", dMap.A?.pd ?? "", dMap.C?.pd ?? ""
+            ];
+          }
+        };
+      }
+      if (kind === "phq") {
+        return {
+          headers: ["PHQ_Fecha", "PHQ_Valido", "PHQ_Total", "PHQ_Nivel", "GAD_Total", "GAD_Nivel", "PHQ_ADS", "PHQ_Item9", "PHQ_Alerta_I9"].map(h => pref + h),
+          widths: [13, 11, 11, 15, 11, 15, 10, 11, 14],
+          extract(sc, row) {
+            if (!sc || !sc.data) return ["", "", "", "", "", "", "", "", ""];
+            const p = sc.data;
+            return [
+              fmtIsoDate(row?.created_at), p.valid ? 1 : 0,
+              p.phq ?? "", p.phqBand || "", p.gad ?? "", p.gadBand || "", p.ads ?? "",
+              p.item9 ?? "", p.item9Alert ? 1 : 0
+            ];
+          }
+        };
+      }
+      if (kind === "voc") {
+        return {
+          headers: ["VOC_Fecha", "VOC_Valido", "VOC_Holland3", "VOC_R", "VOC_I", "VOC_A", "VOC_S", "VOC_E", "VOC_C", "VOC_Diferenciacion"].map(h => pref + h),
+          widths: [13, 11, 16, 8, 8, 8, 8, 8, 8, 17],
+          extract(sc, row) {
+            if (!sc || !sc.data) return ["", "", "", "", "", "", "", "", "", ""];
+            const v = sc.data;
+            return [
+              fmtIsoDate(row?.created_at), v.valid ? 1 : 0, v.code3 || "",
+              v.scores.R, v.scores.I, v.scores.A, v.scores.S, v.scores.E, v.scores.C, v.spread
+            ];
+          }
+        };
+      }
+      return {
+        headers: ["CBI_Fecha", "CBI_Valido", "CBI_PB", "CBI_PB_Nivel", "CBI_WB", "CBI_WB_Nivel", "CBI_CB", "CBI_CB_Nivel", "CBI_Alerta_PB75"].map(h => pref + h),
+        widths: [13, 11, 9, 16, 9, 16, 9, 16, 15],
+        extract(sc, row) {
+          if (!sc || !sc.data) return ["", "", "", "", "", "", "", "", ""];
+          const c = sc.data;
+          return [
+            fmtIsoDate(row?.created_at), c.valid ? 1 : 0,
+            c.pb ?? "", pdfClean(c.pbBand), c.wb ?? "", pdfClean(c.wbBand), c.cb ?? "", pdfClean(c.cbBand),
+            c.alertPb75 ? 1 : 0
+          ];
+        }
+      };
+    }
+
+    const s1 = specFor(kind1, p1);
+    const s2 = specFor(kind2, p2);
+    const roster = opts.roster || global.BivecLocalRoster || null;
+    const hasRoster = Boolean(opts.hasRoster && roster && typeof roster.getName === "function");
+    const rows1 = opts.onlyValid ? (primaryData.rows || []).filter(r => r.normative_tier !== "quarantine") : (primaryData.rows || []);
+    const rows2 = opts.onlyValid ? (partner.rows || []).filter(r => r.normative_tier !== "quarantine") : (partner.rows || []);
+    const paired = pairBatteryRows(rows1, rows2);
+    if (!paired.length) return null;
+
+    const headers = [
+      ...(hasRoster ? ["Nombre_Local"] : []),
+      "Codigo_Participante", "Estado_Bateria",
+      ...s1.headers, ...s2.headers
+    ];
+    const widths = [
+      ...(hasRoster ? [26] : []),
+      22, 18,
+      ...s1.widths, ...s2.widths
+    ];
+
+    const ws = wb.addWorksheet("Base_Combinada_SPSS", { views: [{ state: "frozen", ySplit: 1 }] });
+    ws.addRow(headers);
+    const hr = ws.getRow(1);
+    hr.height = 22;
+    hr.eachCell(c => {
+      c.font = { bold: true, size: 10, color: { argb: "FFFFFFFF" }, name: "Calibri" };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } };
+      c.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+    });
+
+    const lbl1 = labelForKind(kind1);
+    const lbl2 = labelForKind(kind2);
+    paired.forEach(item => {
+      const sc1 = item.bf ? scoreAnyRow(item.bf, inst1Id) : null;
+      const sc2 = item.phq ? scoreAnyRow(item.phq, inst2Id) : null;
+      const estado = (sc1 && sc2) ? "Completa" : (sc1 ? `Solo_${lbl1.slug}` : `Solo_${lbl2.slug}`);
+      const nameVal = hasRoster ? (roster.getName(item.displayCode) || "") : null;
+      const rowVals = [
+        ...(hasRoster ? [safeCell(nameVal)] : []),
+        safeCell(item.displayCode),
+        estado,
+        ...s1.extract(sc1, item.bf).map(safeCell),
+        ...s2.extract(sc2, item.phq).map(safeCell)
+      ];
+      ws.addRow(rowVals);
+    });
+
+    ws.columns = widths.map(w => ({ width: w }));
+    ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: headers.length } };
+    return ws;
+  }
+
   function injectZipModalStyles() {
     if (document.getElementById("bbz-styles")) return;
     const s = document.createElement("style");
@@ -1129,13 +1299,13 @@
       .bbz-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem;}
       .bbz-top h3{margin:0;font-size:1.03rem;font-weight:700;color:#0F172A;}
       .bbz-x{background:none;border:none;color:#64748B;cursor:pointer;width:32px;height:32px;border-radius:8px;font-size:1.25rem;display:inline-flex;align-items:center;justify-content:center;}
-      .bbz-x:hover{background:#F1F5F9;color:#0F172A;}
+      .bbz-x:hover{background:#F1F5F9;color:#0F0F2A;}
       .bbz-opt{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .8rem;border:1.5px solid #E2E8F0;border-radius:11px;background:#fff;cursor:pointer;margin-bottom:.55rem;transition:border-color .14s,background .14s;}
       .bbz-opt.sel{border-color:#142B47;background:#F8FAFC;}
       .bbz-opt input{margin:.18rem 0 0;accent-color:#142B47;flex-shrink:0;}
-      .bbz-opt strong{display:block;font-size:.85rem;color:#0F172A;margin-bottom:.15rem;}
-      .bbz-opt span{display:block;font-size:.76rem;color:#64748B;line-height:1.42;}
-      .bbz-tag{display:inline-block;font-size:.67rem;font-weight:700;padding:.08rem .42rem;border-radius:999px;background:#ECFDF5;color:#0F766E;margin-left:.35rem;vertical-align:middle;}
+      .bbz-opt strong{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.85rem;color:#0F172A;margin-bottom:.18rem;}
+      .bbz-opt .bbz-desc{display:block;font-size:.76rem;color:#64748B;line-height:1.42;}
+      .bbz-opt .bbz-tag{display:inline-block;width:auto;font-size:.67rem;font-weight:700;padding:.1rem .46rem;border-radius:999px;background:#ECFDF5;color:#0F766E;line-height:1.3;}
       .bbz-prog{font-size:.79rem;color:#142B47;font-weight:600;text-align:center;min-height:1.2rem;margin:.35rem 0 .65rem;}
       .bbz-btn{width:100%;min-height:44px;border-radius:10px;border:1px solid #142B47;background:#142B47;color:#fff;font:inherit;font-size:.87rem;font-weight:600;cursor:pointer;}
       .bbz-btn:hover{background:#0F2138;}
@@ -1194,6 +1364,8 @@
       }
     }
     const card = document.getElementById("bivecBatZipCard");
+    const lbl1 = labelForKind(classifyInst(cfg.inst1Id || "bf-es-1.3"));
+    const lbl2 = labelForKind(classifyInst(cfg.inst2Id || "phq-gad-es-1.0"));
     let chosenLayout = "merged";
     const render = () => {
       card.innerHTML = `
@@ -1208,14 +1380,14 @@
           <input type="radio" name="bbzLayout" value="merged" ${chosenLayout === "merged" ? "checked" : ""}>
           <div>
             <strong>1 PDF unido por persona <span class="bbz-tag">Recomendado</span></strong>
-            <span>Un solo archivo por evaluado con Big Five + Depresión/Ansiedad seguidos (<code>CODIGO_Informe_Completo.pdf</code>).</span>
+            <span class="bbz-desc">Un solo archivo por evaluado con ${escHtml(lbl1.title)} + ${escHtml(lbl2.title)} seguidos (<code>CODIGO_Informe_Completo.pdf</code>).</span>
           </div>
         </label>
         <label class="bbz-opt ${chosenLayout === "folders" ? "sel" : ""}" data-lay="folders">
           <input type="radio" name="bbzLayout" value="folders" ${chosenLayout === "folders" ? "checked" : ""}>
           <div>
             <strong>2 carpetas separadas por test</strong>
-            <span>Carpeta <code>01_Big_Five/</code> y carpeta <code>02_PHQ9_GAD7/</code> por separado (útil para colegios o RR.HH.).</span>
+            <span class="bbz-desc">Carpeta <code>01_${escHtml(lbl1.slug)}/</code> y carpeta <code>02_${escHtml(lbl2.slug)}/</code> por separado (útil para colegios o RR.HH.).</span>
           </div>
         </label>
         ${global.BivecLocalRoster ? (() => {
@@ -1287,6 +1459,8 @@
     openBatteryZipModal,
     generateBatteryZip,
     downloadSingleCombinedPdf,
-    generateEvolutionPdf
+    generateEvolutionPdf,
+    appendCombinedSpssSheet,
+    pdfClean
   };
 })(window);

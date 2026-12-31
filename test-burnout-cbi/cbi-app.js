@@ -2030,15 +2030,24 @@
       + '</div></div>'
       + '<div class="panel-actions ' + (totalN > 0 ? 'grp-bar' : 'pair-equal') + '">'
       + (totalN > 0
-          ? '<button type="button" class="btn btn-primary-act" onclick="openPanelInB2bSuite()">' + ic.doc + '<span>Suite Ejecutiva B2B (Mapa + Word)</span></button>'
-            + '<button type="button" class="btn btn-soft btn-sec-act" onclick="exportCbiPanelExcel()">' + ic.xls + '<span>Excel del grupo</span></button>'
+          ? '<button type="button" class="btn btn-primary-act" onclick="openPanelInB2bSuite()">' + ic.doc + '<span>Ver informe del grupo (PDF / B2B)</span></button>'
+            + '<button type="button" class="btn btn-soft btn-sec-act" onclick="exportCbiPanelExcel(this)">' + ic.xls + '<span>Excel del grupo</span></button>'
           : '<a class="btn btn-primary-act" href="' + _escH(waUrl) + '" target="_blank" rel="noopener noreferrer">' + ic.send + '<span>WhatsApp</span></a>'
             + '<button type="button" class="btn btn-soft btn-sec-act" data-copy-url="' + _escH(partUrl) + '" onclick="copyCbiText(this)">' + ic.copy + '<span>Copiar enlace</span></button>'
             + '<div class="locked-acts-row">'
-            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + ic.lock + '<span>Suite Ejecutiva B2B (Word)</span></button>'
+            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + ic.lock + '<span>Ver informe del grupo (PDF / B2B)</span></button>'
             + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + ic.lock + '<span>Excel del grupo</span></button>'
-            + '</div><p class="locked-hint">El informe ejecutivo B2B y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>')
-      + '</div></div>'
+            + '</div><p class="locked-hint">El informe del grupo (PDF / Word) y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>')
+      + '</div>'
+      + (totalN >= 2
+          ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 || (bat && bat.partner_code) ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" onclick="downloadCbiGroupZip(this)">'
+            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 || (bat && bat.partner_code) ? ic.doc : ic.lock) + '<span style="white-space:normal">' + (bat && bat.partner_code ? ('Descargar todos los informes de ambos tests (' + totalN + ' · .zip)') : ('Descargar todos los informes individuales (' + totalN + ' PDFs · .zip)')) + '</span></span>'
+            + (!isPro && totalN > 5 && !(bat && bat.partner_code) ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
+            + '</button>'
+            + (!isPro && totalN > 5 && !(bat && bat.partner_code) ? '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.4rem;" onclick="downloadCbiGroupZip(this, true)">Probar muestra gratis (5 informes PDF .zip)</button>' : '')
+            + '</div>'
+          : '')
+      + '</div>'
 
       + (totalN > 0 ? '<div class="link-strip" style="display:' + (st.is_open ? 'flex' : 'none') + ';"><div class="link-strip-txt">Enlace del test<span class="link-strip-sub">' + (hasSess ? 'Guardado en tu cuenta · 0 PII' : 'Sin cuenta · activo 12 meses') + '</span></div><div class="link-strip-acts"><button type="button" class="btn btn-ghost" data-copy-url="' + _escH(partUrl) + '" onclick="copyCbiText(this)">' + ic.copy + '<span>Copiar</span></button><a class="btn btn-soft" href="' + _escH(waUrl) + '" target="_blank" rel="noopener noreferrer">' + ic.send + '<span>WhatsApp</span></a></div></div>' : '')
 
@@ -2294,7 +2303,9 @@
         var bat = d.battery || (ST.panelData && ST.panelData.battery) || null;
         if(bat && bat.partner_code){
           var pHref = cbiPartnerBase(bat.partner_instrument_id) + "?panel=" + encodeURIComponent(bat.partner_code) + (bat.partner_protocol_id ? ("&proto=" + encodeURIComponent(bat.partner_protocol_id)) : "");
-          bSlot.innerHTML = '<div class="bat-stage-bar no-print"><span class="bat-stage-btn active">' + (bat.role === "stage2" ? "2" : "1") + '. Burnout CBI-19 · ' + _escH(dispPid) + '</span><a class="bat-stage-btn" href="' + _escH(pHref) + '">' + (bat.role === "stage2" ? "1" : "2") + '. ' + _escH(cbiPartnerLbl(bat.partner_instrument_id)) + (bat.partner_protocol_id ? ' · Ver informe →' : ' · Pendiente ›') + '</a></div>';
+          bSlot.innerHTML = '<div class="bat-stage-bar no-print"><span class="bat-stage-btn active">' + (bat.role === "stage2" ? "2" : "1") + '. Burnout CBI-19 · ' + _escH(dispPid) + '</span><a class="bat-stage-btn" href="' + _escH(pHref) + '">' + (bat.role === "stage2" ? "1" : "2") + '. ' + _escH(cbiPartnerLbl(bat.partner_instrument_id)) + (bat.partner_protocol_id ? ' · Ver informe →' : ' · Pendiente ›') + '</a>'
+            + (bat.partner_protocol_id ? '<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfCbi(this, \'' + _escH(String(p.participant_code || dispPid).replace(/'/g, "")) + '\')">Descargar ambos en 1 PDF</button>' : '')
+            + '</div>';
         } else if(isInd){
           bSlot.innerHTML = '<div class="no-print" style="margin-bottom:0.85rem;padding:0.65rem 0.9rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;">'
             + '<span style="font-size:0.78rem;color:var(--muted);">¿Quieres complementar esta ficha con <strong>otro test</strong> (Big Five, PHQ/GAD o Vocacional)?</span>'
@@ -2311,6 +2322,77 @@
       showScreen("scrResult");
       drawChart(ST.lastRes);
     } catch(e){ showToast("No se pudo abrir el protocolo.", true); }
+  };
+
+  function ensureCbiBatteryZipLib(){
+    if(window.BivecBatteryZip) return Promise.resolve();
+    return new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = "../shared/bivec-battery-zip.js?v=20261231v455";
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  window.downloadCombinedSinglePdfCbi = async function(btn, pidTxt){
+    var orig = btn ? btn.innerHTML : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Uniendo PDF..."; }
+    var restore = function(){ if(btn){ btn.disabled = false; btn.innerHTML = orig; } };
+    try {
+      await ensureCbiBatteryZipLib();
+      await window.BivecBatteryZip.downloadSingleCombinedPdf({
+        apiBase: API_BASE,
+        studyCode: ST.panelCode,
+        authToken: getCbiAuthTok(),
+        participantCode: pidTxt || "",
+        onReady: restore,
+        onToast: function(m, isErr){ showToast(m, isErr); }
+      });
+    } catch(e){
+      showToast((e && e.message) || "No se pudo generar el PDF unido.", true);
+    } finally { restore(); }
+  };
+
+  window.downloadCbiGroupZip = async function(btn, forceSample){
+    if(!ST.panelCode) return;
+    var bat = ST.panelData && ST.panelData.battery;
+    var st = (ST.panelData && ST.panelData.study) || {};
+    var kpi = (ST.panelData && ST.panelData.kpi) || {};
+    var totalN = Number(kpi.total_n || 0);
+    var ent = (ST.panelData && ST.panelData.entitlements) || {};
+    var isPro = Boolean(ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || (ST.panelData && ST.panelData.workspace_defaults && ST.panelData.workspace_defaults.plan === "pro"));
+    if(bat && bat.partner_code){
+      try {
+        await ensureCbiBatteryZipLib();
+        window.BivecBatteryZip.openBatteryZipModal({
+          apiBase: API_BASE,
+          studyCode: ST.panelCode,
+          authToken: getCbiAuthTok(),
+          inst1Id: st.instrument_id || "cbi-19-es-1.0",
+          inst2Id: bat.partner_instrument_id || "bf-es-1.3",
+          isPro: isPro,
+          totalN: totalN,
+          onUpgrade: function(){ openCbiPaywall("study_zip"); },
+          onToast: function(m, isErr){ showToast(m, isErr); }
+        });
+      } catch(e){ showToast("No se pudo abrir el generador ZIP.", true); }
+      return;
+    }
+    if(!isPro && totalN > 5 && !forceSample){ openCbiPaywall("study_zip"); return; }
+    var orig = btn ? btn.innerHTML : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Preparando informes PDF (.zip)..."; }
+    try {
+      await ensureCbiBatteryZipLib();
+      await window.BivecBatteryZip.generateBatteryZip({
+        apiBase: API_BASE,
+        studyCode: ST.panelCode,
+        authToken: getCbiAuthTok(),
+        layout: "merged",
+        onProgress: function(txt){ if(btn) btn.textContent = txt; },
+        onToast: function(m, isErr){ showToast(m, isErr); }
+      });
+    } catch(e){ showToast((e && e.message) || "No se pudo generar el ZIP de informes.", true); }
+    finally { if(btn){ btn.disabled = false; btn.innerHTML = orig; } }
   };
 
   window.openPanelInB2bSuite = async function(){
@@ -2350,26 +2432,24 @@
     } catch(e){}
   };
 
-  window.exportCbiPanelExcel = async function(){
+  window.exportCbiPanelExcel = async function(btn){
     if(!ST.panelCode) return;
+    var orig = btn ? btn.innerHTML : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Generando Excel..."; }
     try {
-      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/export", { headers: getCbiAuthHeaders(), cache: "no-store" });
+      var hasBatExp = Boolean(ST.panelData && ST.panelData.battery && ST.panelData.battery.partner_code);
+      if(hasBatExp){ try { await ensureCbiBatteryZipLib(); } catch(e){} }
+      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/export" + (hasBatExp ? "?include_partner=1" : ""), { headers: getCbiAuthHeaders(), cache: "no-store" });
       var d = await r.json().catch(function(){ return {}; });
       if(!r.ok || !d.ok || !Array.isArray(d.rows)){ showToast(d.error || "No se pudo exportar la base del estudio.", true); return; }
       if(typeof window.ExcelJS === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
       var wb = new window.ExcelJS.Workbook();
       wb.creator = "BIVEC Open Lab";
-      var ws = wb.addWorksheet("Base_CBI19");
-      ws.views = [{ state: "frozen", ySplit: 2 }];
+      var ws = wb.addWorksheet("Base_CBI19", { views: [{ state: "frozen", ySplit: 1 }] });
       var hdrs = ["ID","Codigo","Nombre_Local","Area","Modalidad","Oleada","Pais","Edad","Sexo","Escolaridad","PB","WB","CB","Alerta_PB75","Calidad","Duracion_s","SGIC_Hash"].concat(ITEMS_BASE.map(function(it){ return it.id; }));
-      var tR = ws.addRow(["BIVEC Open Lab · Exportación grupal Burnout CBI-19 · Estudio " + ST.panelCode + " (0 PII)"]);
-      ws.mergeCells(1, 1, 1, hdrs.length);
-      tR.height = 25;
-      tR.getCell(1).font = { name:"Calibri", size:12, bold:true, color:{argb:"FFFFFFFF"} };
-      tR.getCell(1).fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FF142B47"} };
       var hR = ws.addRow(hdrs);
-      hR.height = 21;
-      hR.eachCell(function(c){ c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FF0F766E"} }; });
+      hR.height = 22;
+      hR.eachCell(function(c){ c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FF142B47"} }; c.alignment = { vertical:"middle", horizontal:"center", wrapText:true }; });
       d.rows.forEach(function(row, idx){
         var sj = {};
         if(row.scores_json){ try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch(e){} }
@@ -2385,6 +2465,12 @@
         var dr = ws.addRow(vals);
         if(idx % 2 === 1) dr.eachCell(function(c){ c.fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FFF4F7FA"} }; });
       });
+      var cbiWidths = [9, 18, 26, 22, 18, 10, 8, 8, 8, 14, 8, 8, 8, 13, 14, 12, 20];
+      ws.columns.forEach(function(col, ci){ col.width = ci < cbiWidths.length ? cbiWidths[ci] : 7; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: hdrs.length } };
+      if((d.partner || d.partner_export) && window.BivecBatteryZip && typeof window.BivecBatteryZip.appendCombinedSpssSheet === "function"){
+        window.BivecBatteryZip.appendCombinedSpssSheet(wb, d, { hasRoster: Boolean(window.BivecLocalRoster && window.BivecLocalRoster.count() > 0) });
+      }
       var wsNota = wb.addWorksheet("Nota_APA7");
       wsNota.addRow(["Referencia metodológica y cita APA 7 (BIVEC Open Lab)"]).getCell(1).font = { bold: true, size: 12 };
       wsNota.addRow(["Estudio", safeExcelCell(ST.panelCode)]);
@@ -2393,7 +2479,6 @@
       wsNota.addRow(["Privacidad", "Arquitectura 0 PII. Los nombres locales (si los cargaste) se combinan únicamente en tu navegador."]);
       wsNota.addRow(["Cita APA 7", "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Baremos Referenciales y Suite Ejecutiva B2B (Manual Técnico BIVEC-MT-04, v2.0). BIVEC Open Lab. https://somosbivec.com/test-burnout-cbi/recursos"]);
       wsNota.getColumn(1).width = 24; wsNota.getColumn(2).width = 88;
-      ws.columns.forEach(function(col, ci){ col.width = ci < 17 ? 14 : 7; });
       var buf = await wb.xlsx.writeBuffer();
       var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       var fname = "BIVEC_Burnout_CBI19_" + ST.panelCode + ".xlsx";
@@ -2404,5 +2489,6 @@
       }
       showToast("Excel (.xlsx) descargado");
     } catch(e){ showToast("No se pudo generar el Excel.", true); }
+    finally { if(btn){ btn.disabled = false; btn.innerHTML = orig; } }
   };
 })();
