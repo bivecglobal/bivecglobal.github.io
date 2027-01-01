@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/" />
   <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/diagramme-consort-2025/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/consort-2025-flow-diagram/" />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -44,7 +44,7 @@
   <script src="/shared/i18n/en/bivec-accion.js?v=20261231v467" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CONSORT 2025 Flow Diagram Generator", "description": "Build publication-ready CONSORT 2025 participant flow diagrams (2- or 3-arm RCTs) with live arithmetic checks, vector SVG, 600 DPI PNG, and Word export.", "url": "https://somosbivec.com/en/tools/consort-2025-flow-diagram/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (Web Browser)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "CONSORT 2025 Flow Diagram Generator", "description": "Build publication-ready CONSORT 2025 participant flow diagrams (2- or 3-arm RCTs) with live arithmetic checks, vector SVG, 600 DPI PNG, and Word export.", "url": "https://somosbivec.com/en/tools/consort-2025-flow-diagram/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (Web Browser)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com"}}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "jobTitle": "Psychologist & Open Psychometrics Researcher", "affiliation": {"@id": "https://somosbivec.com/#organization"}, "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"]}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "CONSORT 2025 Flow Diagram Generator", "item": "https://somosbivec.com/en/tools/consort-2025-flow-diagram/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use CONSORT 2025 instead of PRISMA 2020?", "acceptedAnswer": {"@type": "Answer", "text": "Use CONSORT 2025 for primary randomised controlled trials (RCTs) tracking human participants across treatment arms; use PRISMA 2020 for systematic reviews and meta-analyses screening literature records."}}, {"@type": "Question", "name": "Does this tool support 3-arm clinical trials?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Switch between 2-arm and 3-arm layouts in one click with automatic arrow routing and arithmetic consistency checks."}}, {"@type": "Question", "name": "Is patient or trial count data uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "Never. All rendering and Word/PNG/SVG file creation runs 100% locally in your browser (0-PII)."}}]}</script>
 </head>
@@ -120,7 +120,7 @@
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">The project</div>
           <a class="bvc-dd-a" href="/en/about/"><strong>About BIVEC</strong><span>Who makes it and with which sources</span></a>
-          <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practise and replicate</span></a>
+          <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practice and replicate</span></a>
           </div>
         </div>
       </div>
@@ -144,16 +144,34 @@
 <main id="main-content" class="bpt-wrap">
   <nav class="bpt-crumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/tools/">Calculators</a><span>/</span><span>CONSORT 2025 Flow Diagram Generator</span></nav>
   <section class="bpt-hero">
-    <span class="bpt-eyebrow">Randomised Controlled Trials (RCT) · 2-Arm &amp; 3-Arm · 0-PII</span>
+    <span class="bpt-eyebrow">Randomized Controlled Trials (RCT) · 2-Arm &amp; 3-Arm · 0-PII</span>
     <h1>CONSORT 2025 Flow Diagram Generator</h1>
-    <p class="lead">Create journal-ready CONSORT 2025 participant flow diagrams (Enrolment, Allocation, Follow-Up, Analysis) with automatic arithmetic checks and 1-click export to 600 DPI PNG, vector SVG, and editable Word (.docx).</p>
+    <p class="lead">Create journal-ready CONSORT 2025 participant flow diagrams (Enrollment, Allocation, Follow-Up, Analysis) with automatic arithmetic checks and 1-click export to 600 DPI PNG, vector SVG, and editable Word (.docx).</p>
   </section>
   <div id="bevRoot" data-evergreen-tool="consort2025" data-evergreen-lang="en"></div>
   <section class="bpt-guia bpt-seo-extra">
     <h2 class="bpt-sec-h">About the CONSORT 2025 participant flow standard</h2>
-    <p>The updated <strong>CONSORT 2025 statement</strong> (Hopewell et al., 2025, <em>BMJ</em>, <em>The Lancet</em>, <em>JAMA</em>) requires transparent reporting of participant numbers through all four stages of a randomised controlled trial: <strong>Enrolment</strong>, <strong>Allocation</strong>, <strong>Follow-Up</strong>, and <strong>Analysis</strong> (including intention-to-treat and per-protocol counts).</p>
+    <p>The updated <strong>CONSORT 2025 statement</strong> (Hopewell et al., 2025, <em>BMJ</em>, <em>The Lancet</em>, <em>JAMA</em>) requires transparent reporting of participant numbers through all four stages of a randomized controlled trial: <strong>Enrollment</strong>, <strong>Allocation</strong>, <strong>Follow-Up</strong>, and <strong>Analysis</strong> (including intention-to-treat and per-protocol counts).</p>
     <p>Instead of wrestling with broken boxes in Microsoft Word or PowerPoint, this local tool validates your participant math live, saves drafts privately in your browser, and exports crisp 600 DPI PNG, SVG, and ISO 29500 Word (.docx) figures with zero cloud uploads.</p>
-    <div class="bev-faq-wrap"><details class="bev-faq"><summary>When should I use CONSORT 2025 instead of PRISMA 2020?</summary><p>Use CONSORT 2025 for primary randomised controlled trials (RCTs) tracking human participants across treatment arms; use PRISMA 2020 for systematic reviews and meta-analyses screening literature records.</p></details><details class="bev-faq"><summary>Does this tool support 3-arm clinical trials?</summary><p>Yes. Switch between 2-arm and 3-arm layouts in one click with automatic arrow routing and arithmetic consistency checks.</p></details><details class="bev-faq"><summary>Is patient or trial count data uploaded to a server?</summary><p>Never. All rendering and Word/PNG/SVG file creation runs 100% locally in your browser (0-PII).</p></details></div>
+    <!-- BIVEC:GEO-TBL:INI -->
+<div class="bvc-geo-ref" style="margin:1.25rem 0;">
+  <h3 style="font-size:1.05rem;margin:0 0 .4rem;">What Changed in CONSORT 2025 and the 4-Stage RCT Flow Structure</h3>
+  <p style="margin:0 0 .6rem;font-size:.92rem;line-height:1.55;">The <strong>CONSORT 2025</strong> statement (published simultaneously in <em>BMJ</em>, <em>JAMA</em>, <em>The Lancet</em>, <em>Nature Medicine</em>, and <em>PLOS Medicine</em> by Hopewell et al., 2025) replaces the 2010 guideline after 15 years. Major updates include a dedicated open-science section (trial registration, protocol, statistical analysis plan, and data/code sharing), reporting of patient and public involvement, clearer assessment of harms and adverse events, and transparent accounting of participants from eligibility screening through intention-to-treat analysis. BIVEC runs live arithmetic conservation checks across every stage (Assessed − Excluded = Randomized; Allocated = Received + Did not receive; Analyzed + Excluded from analysis = Allocated) and exports clean vector SVG and 300/600 DPI PNG diagrams with zero server upload.</p>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;box-sizing:border-box;">
+    <table class="bvc-ref-tbl" style="width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.5;margin:.4rem 0;">
+      <thead><tr><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">CONSORT 2025 Stage</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">Required Diagram Boxes</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">Arithmetic Conservation Check</th></tr></thead>
+      <tbody>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">1. Enrollment</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Assessed for eligibility, excluded (not meeting criteria, declined, other), randomized</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Randomized = Assessed − Excluded</td></tr>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">2. Allocation</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Allocated per arm (2 or 3 arms), received allocated intervention, did not receive</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Allocated = Received + Did not receive</td></tr>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">3. Follow-Up</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Lost to follow-up and discontinued intervention with itemized reasons</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Full per-arm attrition accounting</td></tr>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">4. Analysis</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Analyzed (intention-to-treat / per-protocol) and excluded from analysis</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Analyzed + Excluded from analysis = Allocated</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:.55rem 0 0;font-size:.84rem;opacity:.88;line-height:1.5;">Official primary reference: Hopewell, S., Chan, A.-W., Collins, G. S., Hróbjartsson, A., Moher, D., Schulz, K. F., et al. (2025). CONSORT 2025 statement: updated guideline for reporting randomized trials. <em>BMJ</em>, 389, e081123. <a href="https://doi.org/10.1136/bmj-2024-081123" rel="noopener" target="_blank">doi.org/10.1136/bmj-2024-081123</a>.</p>
+</div>
+<!-- BIVEC:GEO-TBL:FIN -->
+<div class="bev-faq-wrap"><details class="bev-faq"><summary>When should I use CONSORT 2025 instead of PRISMA 2020?</summary><p>Use CONSORT 2025 for primary randomized controlled trials (RCTs) tracking human participants across treatment arms; use PRISMA 2020 for systematic reviews and meta-analyses screening literature records.</p></details><details class="bev-faq"><summary>Does this tool support 3-arm clinical trials?</summary><p>Yes. Switch between 2-arm and 3-arm layouts in one click with automatic arrow routing and arithmetic consistency checks.</p></details><details class="bev-faq"><summary>Is patient or trial count data uploaded to a server?</summary><p>Never. All rendering and Word/PNG/SVG file creation runs 100% locally in your browser (0-PII).</p></details></div>
   </section>
 
   <div class="bvc-rel-strip"><p class="bvc-rel-strip-h">BIVEC Studio (8 browser-local modules)</p><div class="bvc-rel-links"><a href="/en/studio/"><strong>BIVEC Studio (8 browser-local modules)</strong> — Clinical Table 1, 600 DPI BioPlot, DeLong ROC, Kaplan-Meier survival, networks & ML. →</a></div></div>
@@ -164,13 +182,13 @@
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original licence).</p>
+        <p>Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original license).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Theses, Studio and calculators</p>
-        <a href="/en/tests/">Free test catalogue</a>
+        <a href="/en/tests/">Free test catalog</a>
         <a href="/en/studio/">BIVEC Studio (600 DPI · Graphs · Table 1)</a>
         <a href="/en/tools/">Free APA 7 calculators</a>
         <a href="/en/plans/#planes">Plans and features</a>
@@ -201,12 +219,12 @@
     </div>
     <div class="bvc-ftr-bot">
       <span>© 2026 BIVEC Open Lab · Independent open science project</span>
-      <span>Anonymous by design · Primary sources cited · Open licences CC BY / MIT</span>
+      <span>Anonymous by design · Primary sources cited · Open licenses CC BY / MIT</span>
     </div>
   </div>
 </footer>
 <script src="/shared/evergreen/bivec-ooxml-kit.js?v=20261231v475" defer></script>
-<script src="/shared/evergreen/bivec-consort-2025.js?v=20261231v475" defer></script>
+<script src="/shared/evergreen/bivec-consort-2025.js?v=20261231v476" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var r=document.getElementById("bevRoot");if(r&&window.BivecConsort2025)window.BivecConsort2025.mount(r,"en");});</script>
 </body>
 </html>

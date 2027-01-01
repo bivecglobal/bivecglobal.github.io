@@ -15,7 +15,7 @@
     {
       "guid": "bivec-open-lab",
       "name": "BIVEC Open Lab (somosbivec.com & bivec-psychometrics)",
-      "description": "Zero-PII open-science psychometric and statistical infrastructure in Spanish, English, Portuguese, and French: deterministic PyPI library (bivec-psychometrics), official MCP server, 27 APA 7 statistical calculators, BIVEC Studio, Croissant 1.0 Hispanic norms (N = 275,908), and the BIVEC-PSY AI crisis safety benchmark across 22 Spanish-speaking jurisdictions.",
+      "description": "Zero-PII open-science psychometric and statistical infrastructure in Spanish, English, Portuguese, and French: deterministic PyPI library (bivec-psychometrics), official MCP server, 42 browser-local APA 7 statistical, diagram and BIVEC Studio tools, BIVEC Studio, Croissant 1.0 Hispanic norms (N = 275,908), and the BIVEC-PSY AI crisis safety benchmark across 22 Spanish-speaking jurisdictions.",
       "webpageUrl": {
         "url": "https://somosbivec.com/",
         "wellKnown": "https://somosbivec.com/.well-known/funding-manifest-urls"

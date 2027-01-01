@@ -223,7 +223,7 @@
           <a class="bvc-dd-a" href="/pt/ferramentas/tabela-1-clinica/"><strong>Tabela 1 clínica</strong><span>Descreva sua amostra em Word APA 7</span></a>
           <a class="bvc-dd-a" href="/pt/ferramentas/bioplot-graficos-cientificos/"><strong>BioPlot 600 DPI</strong><span>Compare grupos em um gráfico de revista</span></a>
           <a class="bvc-dd-a" href="/pt/ferramentas/curva-roc-delong/"><strong>Curva ROC + DeLong</strong><span>Quão preciso é um teste ou escore?</span></a>
-          <a class="bvc-dd-a" href="/pt/ferramentas/curva-kaplan-meier/"><strong>Kaplan-Meier</strong><span>Sobrevivência e tempo até um evento</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/curva-kaplan-meier/"><strong>Kaplan-Meier</strong><span>Análise de sobrevida e tempo até um evento</span></a>
           <a class="bvc-dd-a" href="/pt/ferramentas/grafico-bland-altman/"><strong>Bland-Altman</strong><span>Dois instrumentos ou avaliadores concordam?</span></a>
           </div>
           <div class="bvc-dd-col">
@@ -291,7 +291,27 @@
 .vf-c{margin-top:1.2rem;border:1px solid #d9dfe8;border-radius:22px;overflow:hidden;background:#fff}.vf-c figure{margin:0;background:#142b47}.vf-c img{display:block;width:100%;height:clamp(230px,40vw,360px);object-fit:cover;object-position:50% 24%}.vf-c .vf-fin{margin:0;padding:.75rem 1.2rem!important;color:#fff;font-weight:600}.vf-in{padding:1.3rem 1.2rem 1.4rem}.vf-ok{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .7rem!important;padding:.3rem .85rem .3rem .6rem;border-radius:99px;background:#dff3ea;color:#0b5a40;font-weight:700}.pr .vf-in h2{margin:0 0 .5rem;font-size:clamp(1.6rem,5.4vw,2.1rem);line-height:1.12}
 .vf-in dl{margin:1.1rem 0}.vf-in dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.8rem;padding:.65rem 0;border-top:1px solid #e5e9ef}.vf-in dt{color:#4a5a70}.vf-in dd{margin:0;font-weight:600;overflow-wrap:anywhere}.pr .vf-n{font-size:.95rem;color:#4a5a70}.vf-b{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.vf-inv{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin:1.2rem 0 0;padding:1.1rem 1.2rem;border-radius:18px;background:#fff1d6;color:#3a2c08}.pr .vf-inv p{margin:0;flex:1 1 260px}@media print{.no-print{display:none!important}}</style><div class="pr"><div class="hero-head"><h1>Verificar uma declaração</h1><p class="lead">Digite o código para conferir se ela foi emitida pelo BIVEC Open Lab.</p></div>
 <form id="vfForma" class="vf-f no-print"><label for="vfCodigo">Código da declaração<input id="vfCodigo" name="c" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BVC-SM-0A1B2C3D4E"></label><button class="btn" type="submit">Verificar</button></form>
-<div id="vfSale" aria-live="polite"></div></div>
+<div id="vfSale" aria-live="polite"></div><!-- BIVEC:VERIFY-INFO:INI -->
+<section class="vf-info" style="margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid rgba(100,116,139,.25);">
+  <h2>Como funciona a verificação criptográfica do BIVEC</h2>
+  <p>Todo relatório oficial, pasta institucional e certificado de voluntariado científico emitido pelo BIVEC Open Lab traz um selo digital verificável contra adulteração. Em vez de armazenar respostas individuais ou prontuários em um banco central, o BIVEC gera uma impressão digital SHA-256 do resumo do documento e assina o registro com criptografia de curva elíptica (ECDSA P-256 / ES256).</p>
+  <p>Ao digitar o código acima (por exemplo, <code>BVC-SM-0A1B2C3D4E</code>) ou ler o QR Code impresso no PDF ou Word APA 7, esta página confirma se o documento foi emitido pelo BIVEC Open Lab e se seu conteúdo permanece íntegro. Qualquer alteração posterior em uma nota, data ou código invalida imediatamente a assinatura.</p>
+  <div style="overflow-x:auto;margin:1rem 0;">
+    <table class="bvc-ref-tbl" style="width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.5;">
+      <thead><tr><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);">Camada de verificação</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);">Especificação</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Algoritmo de assinatura</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">ECDSA P-256 (ES256) + resumo SHA-256</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Carimbo temporal</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Prova Merkle OpenTimestamps em blockchain para preservação de longo prazo</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Arquitetura de privacidade</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">0-PII (LGPD) — nenhuma resposta bruta de questionário é gravada no servidor</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Chave pública JWK</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);"><code>/.well-known/bivec-public-key.jwk</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>O que este validador confirma (e seus limites)</h3>
+  <p>Um selo válido comprova a autenticidade da emissão pelo BIVEC Open Lab e a integridade criptográfica do documento. A consulta nunca expõe respostas individuais e um relatório de rastreio não substitui avaliação psicológica ou médica conduzida por profissional registrado no CFP/CRM. Consulte a página <a href="/pt/sobre/">Sobre o BIVEC</a>, nossa <a href="/pt/privacidade/">política de privacidade 0-PII</a> e a <a href="/pt/api/">documentação aberta de API e MCP</a>.</p>
+</section>
+<!-- BIVEC:VERIFY-INFO:FIN -->
+</div>
 </main>
 
 <footer class="bvc-ftr">
@@ -316,7 +336,7 @@
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Projeto e API</p>
         <a href="/pt/sobre/">Sobre o projeto</a>
-        <a href="/pt/api/">Para programadores (API e código)</a>
+        <a href="/pt/api/">Para desenvolvedores (API e código)</a>
       </div>
 
       <div class="bvc-ftr-col">

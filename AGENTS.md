@@ -5,7 +5,7 @@ Static, 100% browser-local (**0-PII**), zero-server-cost open-science platform f
 ## 1. Non-Negotiable Guardrails
 - **0-PII Local-First:** All scoring, `.sav`/`.xlsx`/`.csv` parsing, Word/PDF/TIFF generation, ML, and networks MUST run strictly in the browser. Never upload user responses or PII to external servers.
 - **Clinical Sharing Firewall:** `BivecProfileCompare` (`#cmp=` & 9:16 Story PNG) allowlists **only** non-clinical instruments (`bf120`, `ipip50`, `riasec`, `swls`, `who5`). Never enable profile sharing on PHQ-9, GAD-7, DASS-21, PCL-5, GDS-15, CBI-19, NOM-035, or MDT-58.
-- **Copyright & Scientific Integrity:** Only public-domain or open-license instruments (never copyrighted scales like ISI, PSS-10, ASRS, BDI-II, BAI, MMSE, MoCA, MBI). Never claim FLACSO endorsement or mention FLACSO/Discord on `nosotros/`, `about/`, `sobre/`, or `a-propos/`. Preserve `"BIVEC Open Lab"` as Schema root name.
+- **Copyright & Scientific Integrity:** Only public-domain or open-license instruments (never copyrighted scales like ISI, PSS-10, ASRS, BDI-II, BAI, MMSE, MoCA, MBI). Never claim FLACSO endorsement, calibration, or link the Discord study (`verify_i18n_guardrail.js` requires FLACSO strictly as the author's ongoing specialization bio on `nosotros/`, `about/`, `sobre/`, `a-propos/`). Preserve `"BIVEC Open Lab"` as Schema root name.
 - **No Public Pages Under `/tests/`:** `_headers` marks `/tests/*` as `noindex, nofollow`. Never add `/fr/*` rules to `_redirects` (guarded by `verify_tres_idiomas_v377.js`).
 - **Cloudflare Limits:** Pages max file = `25 MiB`; `_headers` max = `100` rules (keep `'wasm-unsafe-eval'` in `script-src` and `huggingface.co`/`*.hf.co` in `connect-src`); Workers Free = `100k req/day`, `10 ms CPU`. Keep heavy math client-side.
 

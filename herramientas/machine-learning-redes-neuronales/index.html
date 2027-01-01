@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/machine-learning-redes-neuronales/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -26,124 +26,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://somosbivec.com/#organization",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "sameAs": [
-        "https://github.com/bivecglobal",
-        "https://pypi.org/project/bivec-psychometrics/",
-        "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://somosbivec.com/nosotros/#person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://somosbivec.com/nosotros/",
-      "sameAs": [
-        "https://orcid.org/0009-0001-3526-946X",
-        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-        "https://alexandericastro.github.io/"
-      ],
-      "affiliation": {
-        "@id": "https://somosbivec.com/#organization"
-      }
-    },
-    {
-      "@type": [
-        "SoftwareApplication",
-        "WebApplication"
-      ],
-      "@id": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/#software",
-      "name": "Machine Learning y Creador de Redes Neuronales Profundas (100 % Local)",
-      "description": "Creador visual de modelos de IA y Redes Neuronales Profundas 100 % local en tu navegador (licencia MIT, 0 bytes subidos): AutoML k-Fold (Random Forest, Gradient Boosting, CART), MLP + Autoencoder, simulador XAI, Transformers.js ONNX y código PyTorch/R.",
-      "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/",
-      "applicationCategory": "EducationalApplication",
-      "applicationSubCategory": "Biostatistics & Scientific Publication Software",
-      "operatingSystem": "Any (Web Browser, Client-Side)",
-      "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
-      "softwareVersion": "25.0",
-      "inLanguage": "es",
-      "availableLanguage": [
-        "es",
-        "pt",
-        "en",
-        "fr",
-        "de"
-      ],
-      "isAccessibleForFree": true,
-      "license": "https://opensource.org/licenses/MIT",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
-      "author": {
-        "@id": "https://somosbivec.com/nosotros/#person"
-      },
-      "publisher": {
-        "@id": "https://somosbivec.com/#organization"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "BIVEC Studio",
-          "item": "https://somosbivec.com/studio/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "ML y Redes Neuronales",
-          "item": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿De verdad se entrenan redes neuronales reales en mi navegador sin servidores ni GPU de pago?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. El motor MIT de BIVEC Studio ejecuta propagación hacia adelante, retropropagación exacta (Backpropagation), inicialización He/Xavier, optimizador Adam, Dropout, Early Stopping y validación cruzada k-Fold directamente en tu CPU/navegador con 0 bytes subidos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué diferencia hay entre los 4 niveles de modelos?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nivel 1 usa una red clínica simple [8] de alta interpretabilidad junto a Regresión/Árboles; Nivel 2 y 3 escalan a redes profundas [32→16] y [64→32→16] con ReLU/GELU y Dropout; Nivel 4 activa modo no supervisado con K-Means++ y Autoencoder Profundo para detectar anomalías; y la pestaña Nivel 3 permite activar Transformers abiertos (Apache-2.0) vía ONNX/WebGPU."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo exportar el modelo entrenado a Python PyTorch, R o usar el código en OpenCode?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Cada entrenamiento genera automáticamente el código Python reproducible (scikit-learn + PyTorch nn.Module), código R (tidymodels), párrafo TRIPOD-AI/APA 7 y el archivo de pesos portables .bivec-model.json bajo licencia MIT."
-          }
-        }
-      ]
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://huggingface.co/bivec-open-lab", "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety", "https://orcid.org/0009-0001-3526-946X", "https://zenodo.org/communities/psicometria-abierta"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": ["SoftwareApplication", "WebApplication"], "@id": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/#software", "name": "Machine Learning y Creador de Redes Neuronales Profundas (100 % Local)", "description": "Creador visual de modelos de IA y Redes Neuronales Profundas 100 % local en tu navegador (licencia MIT, 0 bytes subidos): AutoML k-Fold (Random Forest, Gradient Boosting, CART), MLP + Autoencoder, simulador XAI, Transformers.js ONNX y código PyTorch/R.", "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Biostatistics & Scientific Publication Software", "operatingSystem": "Any (Web Browser, Client-Side)", "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.", "softwareVersion": "25.0", "inLanguage": "es", "availableLanguage": ["es", "pt", "en", "fr", "de"], "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BIVEC Studio", "item": "https://somosbivec.com/studio/"}, {"@type": "ListItem", "position": 2, "name": "ML y Redes Neuronales", "item": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De verdad se entrenan redes neuronales reales en mi navegador sin servidores ni GPU de pago?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El motor MIT de BIVEC Studio ejecuta propagación hacia adelante, retropropagación exacta (Backpropagation), inicialización He/Xavier, optimizador Adam, Dropout, Early Stopping y validación cruzada k-Fold directamente en tu CPU/navegador con 0 bytes subidos."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre los 4 niveles de modelos?", "acceptedAnswer": {"@type": "Answer", "text": "Nivel 1 usa una red clínica simple [8] de alta interpretabilidad junto a Regresión/Árboles; Nivel 2 y 3 escalan a redes profundas [32→16] y [64→32→16] con ReLU/GELU y Dropout; Nivel 4 activa modo no supervisado con K-Means++ y Autoencoder Profundo para detectar anomalías; y la pestaña Nivel 3 permite activar Transformers abiertos (Apache-2.0) vía ONNX/WebGPU."}}, {"@type": "Question", "name": "¿Puedo exportar el modelo entrenado a Python PyTorch, R o usar el código en OpenCode?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada entrenamiento genera automáticamente el código Python reproducible (scikit-learn + PyTorch nn.Module), código R (tidymodels), párrafo TRIPOD-AI/APA 7 y el archivo de pesos portables .bivec-model.json bajo licencia MIT."}}]}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
@@ -153,7 +36,7 @@
   <script src="/shared/bivec-chrome.js?v=20261231v475" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261231v467" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261231v467" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261231v476" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261231v475" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261231v467" defer></script>
   <script src="/shared/studio/bivec-studio-export.js?v=20261231v467" defer></script>
@@ -172,8 +55,8 @@
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/bivec-accion.js?v=20261231v467" defer></script>
-<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/#webpage", "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Ejemplo: Resultado de un modelo de machine learning entrenado en el navegador", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
-<script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/#webpage", "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/", "citation": [{"@type": "ScholarlyArticle", "name": "Collins, G. S., Moons, K. G. M., Dhiman, P., et al. (2024). TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ, 385, e078378.", "sameAs": "https://doi.org/10.1136/bmj-2023-078378"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/#webpage", "url": "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Ejemplo: Resultado de un modelo de machine learning entrenado en el navegador", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}, "citation": [{"@type": "ScholarlyArticle", "name": "Collins, G. S., Moons, K. G. M., Dhiman, P., et al. (2024). TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ, 385, e078378.", "sameAs": "https://doi.org/10.1136/bmj-2023-078378"}]}</script>
+
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" class="bvc-studio-body" data-serie="datos" data-bvc-workbench="1">
@@ -331,6 +214,23 @@
     </details>
   </section>
 <!-- BIVEC:EJEMPLO:INI --><section class="bvc-ejemplo" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .75rem;">Así se ve el resultado</h2><figure style="margin:0;"><img src="/herramientas/img/ejemplo-machine-learning-redes-neuronales.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Ejemplo: Resultado de un modelo de machine learning entrenado en el navegador" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid #E2E8F0;display:block;" /><figcaption style="margin-top:.6rem;font-size:0.875rem;color:#475569;max-width:70ch;">Resultado de un modelo de machine learning entrenado en el navegador. Resultado real de esta herramienta con sus datos de ejemplo. El tuyo se descarga con este mismo formato.</figcaption></figure></section><!-- BIVEC:EJEMPLO:FIN -->
+<!-- BIVEC:GEO-TBL:INI -->
+<section class="bvc-studio-ref" style="margin:1.75rem 0;"><div class="bvc-geo-ref" style="margin:1.25rem 0;">
+  <h3 style="font-size:1.05rem;margin:0 0 .4rem;">Modelos predictivos, validación cruzada y métricas locales</h3>
+  <p style="margin:0 0 .6rem;font-size:.92rem;line-height:1.55;">Entrenamiento 100 % en el navegador con validación cruzada estratificada k-fold para evitar sobreajuste.</p>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;box-sizing:border-box;">
+    <table class="bvc-ref-tbl" style="width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.5;margin:.4rem 0;">
+      <thead><tr><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">Algoritmo / Módulo</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">Tarea soportada</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);font-weight:700;white-space:normal;">Métricas diagnósticas</th></tr></thead>
+      <tbody>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">Regresión Logística / Lineal</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Clasificación binaria y regresión continua</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">AUC-ROC, F1, exactitud, R², RMSE, MAE</td></tr>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">Bosque Aleatorio (Random Forest)</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Relaciones no lineales e interacciones</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Importancia por permutación + OOB / k-fold</td></tr>
+      <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;font-weight:600;">Red Neuronal (MLP)</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Patrones tabulares complejos</td><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);vertical-align:top;white-space:normal;overflow-wrap:break-word;">Curva de pérdida, matriz de confusión y ROC</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:.55rem 0 0;font-size:.84rem;opacity:.88;line-height:1.5;">Referencia metodológica: Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning</em> (2nd ed.). <a href="https://doi.org/10.1007/978-0-387-84858-7" rel="noopener" target="_blank">doi.org/10.1007/978-0-387-84858-7</a>.</p>
+</div></section>
+<!-- BIVEC:GEO-TBL:FIN -->
 <!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fuentes</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">Collins, G. S., Moons, K. G. M., Dhiman, P., et al. (2024). TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ, 385, e078378. <a href="https://doi.org/10.1136/bmj-2023-078378" rel="noopener" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1136/bmj-2023-078378</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
 </main>
 
@@ -349,7 +249,7 @@
         <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
         <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/studio/">BIVEC Studio (600 DPI · Gráficas · Tabla 1)</a>
-        <a href="/herramientas/">24 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/">Calculadoras APA 7 gratis</a>
         <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>

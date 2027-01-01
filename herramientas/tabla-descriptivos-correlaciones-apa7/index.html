@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tabela-descritivas-correlacoes-apa7/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/descriptive-statistics-correlation-table-apa7/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/tableau-descriptif-correlations-apa7/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/descriptive-statistics-correlation-table-apa7/" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -35,119 +35,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Generador de Tabla Descriptivos y Matriz de Correlaciones APA 7 (Word) | BIVEC" />
   <meta name="twitter:description" content="Pega de 2 a 15 variables desde Excel o SPSS y genera en un clic la Tabla 1 de Descriptivos (M, DE, Me, RIC, asimetría g₁, curtosis g₂) y la Tabla 2 de Matriz de Correlaciones triangular inferior en Word APA 7." />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://somosbivec.com/#organization",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/"
-    },
-    {
-      "@type": "Person",
-      "@id": "https://somosbivec.com/nosotros/#person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://somosbivec.com/nosotros/",
-      "sameAs": [
-        "https://orcid.org/0009-0001-3526-946X",
-        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-        "https://alexandericastro.github.io/"
-      ],
-      "affiliation": {
-        "@id": "https://somosbivec.com/#organization"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "Generador de Tabla de Descriptivos y Matriz de Correlaciones APA 7: BIVEC Open Lab",
-      "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "isAccessibleForFree": true,
-      "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25",
-      "author": {
-        "@id": "https://somosbivec.com/nosotros/#person"
-      },
-      "publisher": {
-        "@id": "https://somosbivec.com/#organization"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "citation": [
-        "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed., Table 7.10).",
-        "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183-189."
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://somosbivec.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Herramientas",
-          "item": "https://somosbivec.com/herramientas/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Descriptivos y Matriz APA 7",
-          "item": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Los cálculos de asimetría y curtosis coinciden con IBM SPSS?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Implementamos la fórmula exacta Tipo 2 de Joanes y Gill (1998), idéntica a la salida de Descriptivos en IBM SPSS y a scipy.stats.skew/kurtosis con bias=False."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo elegir Spearman en lugar de Pearson si mis variables no son normales?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Cambia el botón superior a Spearman (ρ) para recalcular toda la matriz por rangos y actualizar automáticamente los encabezados y la nota de la Tabla 2 en Word."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué pasa si algunas filas tienen datos faltantes en una variable?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La matriz emplea eliminación por pares (pairwise deletion), aprovechando todos los casos completos disponibles para cada cruce, tal como hace SPSS por defecto."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿El Word descargado incluye la Tabla 1 y la Tabla 2 en el mismo documento?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. El archivo .docx contiene ambas tablas maquetadas sin bordes verticales (norma APA 7), notas explicativas y párrafo introductorio listo para editar."
-          }
-        }
-      ]
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://huggingface.co/bivec-open-lab", "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety", "https://orcid.org/0009-0001-3526-946X"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Generador de Tabla de Descriptivos y Matriz de Correlaciones APA 7: BIVEC Open Lab", "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "citation": ["American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed., Table 7.10).", "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183-189."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "Descriptivos y Matriz APA 7", "item": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Los cálculos de asimetría y curtosis coinciden con IBM SPSS?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Implementamos la fórmula exacta Tipo 2 de Joanes y Gill (1998), idéntica a la salida de Descriptivos en IBM SPSS y a scipy.stats.skew/kurtosis con bias=False."}}, {"@type": "Question", "name": "¿Puedo elegir Spearman en lugar de Pearson si mis variables no son normales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cambia el botón superior a Spearman (ρ) para recalcular toda la matriz por rangos y actualizar automáticamente los encabezados y la nota de la Tabla 2 en Word."}}, {"@type": "Question", "name": "¿Qué pasa si algunas filas tienen datos faltantes en una variable?", "acceptedAnswer": {"@type": "Answer", "text": "La matriz emplea eliminación por pares (pairwise deletion), aprovechando todos los casos completos disponibles para cada cruce, tal como hace SPSS por defecto."}}, {"@type": "Question", "name": "¿El Word descargado incluye la Tabla 1 y la Tabla 2 en el mismo documento?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El archivo .docx contiene ambas tablas maquetadas sin bordes verticales (norma APA 7), notas explicativas y párrafo introductorio listo para editar."}}]}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
@@ -155,7 +43,7 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v475" />
   <script src="/shared/bivec-chrome.js?v=20261231v475" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261231v467" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261231v476" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -238,8 +126,8 @@
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/bivec-accion.js?v=20261231v467" defer></script>
-<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/#webpage", "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tabla-descriptivos-correlaciones.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tabla-descriptivos-correlaciones.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Estadísticos descriptivos, asimetría y curtosis de las variables del estudio", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
-<script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/#webpage", "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/", "citation": [{"@type": "ScholarlyArticle", "name": "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183–189.", "sameAs": "https://doi.org/10.1111/1467-9884.00122"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/#webpage", "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tabla-descriptivos-correlaciones.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-tabla-descriptivos-correlaciones.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Estadísticos descriptivos, asimetría y curtosis de las variables del estudio", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}, "citation": [{"@type": "ScholarlyArticle", "name": "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183–189.", "sameAs": "https://doi.org/10.1111/1467-9884.00122"}]}</script>
+
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
@@ -450,7 +338,7 @@
         <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
         <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/studio/">BIVEC Studio (600 DPI · Gráficas · Tabla 1)</a>
-        <a href="/herramientas/">24 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/">Calculadoras APA 7 gratis</a>
         <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>

@@ -3,8 +3,8 @@
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/ · Acerca del proyecto: https://somosbivec.com/nosotros/ · EN: https://somosbivec.com/en/about/ · PT: https://somosbivec.com/pt/sobre/ · FR: https://somosbivec.com/fr/a-propos/)
 - Desambiguación de entidad: BIVEC Open Lab es un proyecto independiente de software abierto de psicometría, bioestadística en el navegador y seguridad de IA en salud mental; sin relación con la asociación europea de investigación en transporte BIVEC-GIBET ni con los bivectores del álgebra geométrica.
-- Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/ (5 escalas universales de uso libre —4 de ellas con manual técnico citable con DOI en Zenodo/Figshare— + 6 suites laborales en español)
-- Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador de Metodología APA 7 y citas .ris/.bib en 60 s, repositorios universitarios y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · metadatos CodeMeta: https://somosbivec.com/codemeta.json · índice de los 33 documentos científicos y plantillas: https://somosbivec.com/sitemap-docs.xml)
+- Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/ (11 escalas universales de uso libre —4 de ellas con manual técnico citable con DOI en Zenodo/Figshare— + 6 suites laborales en español)
+- Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador de Metodología APA 7 y citas .ris/.bib en 60 s, repositorios universitarios y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · metadatos CodeMeta: https://somosbivec.com/codemeta.json · índice de los 56 PDFs imprimibles y manuales científicos: https://somosbivec.com/sitemap-docs.xml)
 - Planes institucionales, descarga masiva ZIP de informes y batería multi-test (colegios, universidades, clínicas, RR. HH. 0 PII): https://somosbivec.com/instituciones/
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
@@ -208,7 +208,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
   - Manual Técnico BIVEC-MT-04 PDF: https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf
   - API & MCP: `POST https://api.somosbivec.com/v1/score` (`instrument: "cbi19"`) y herramienta MCP `score_cbi_19` + blueprints `n8n` y `Make.com`.
 
-## 10. Suite Ampliada de 27 Herramientas + 6 Suites SST LATAM y España y Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
+## 10. Suite Ampliada de 42 Herramientas (Calculadoras APA 7, Evergreen y BIVEC Studio) + 6 Suites SST LATAM y España y Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
 - Motor verificado `shared/bivec-stats-core.js` (24/24 pruebas SciPy + soporte coma decimal hispana y guardia `pe = 1` en Kappa):
   - `/herramientas/correlacion-spearman-apa7/` · `/herramientas/chi-cuadrado-apa7/` · `/herramientas/u-de-mann-whitney-apa7/`
   - `/herramientas/calculadora-kr20/` · `/herramientas/ave-fiabilidad-compuesta/` · `/herramientas/indice-de-lawshe-cvr/`
@@ -283,4 +283,22 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - CONSORT 2025 Flow Diagram (2-arm & 3-arm RCT, SVG / 600 DPI PNG / Word .docx): https://somosbivec.com/herramientas/diagrama-consort-2025/ | https://somosbivec.com/en/tools/consort-2025-flow-diagram/ | https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/ | https://somosbivec.com/fr/outils/diagramme-consort-2025/
 - Table 1 Clinical Guides (4 languages): https://somosbivec.com/en/guides/how-to-make-table-1-clinical-paper-word/ | https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/
 - 56 Direct Printable A4 Tagged Vector PDFs (12 scales x 4 languages + manuals) indexed in https://somosbivec.com/sitemap-docs.xml
-- 333 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
+- 334 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
+
+### Hugging Face Open Data & Interactive Spaces (`bivec-open-lab`)
+- **Official Collection (6 Datasets + 2 Static Spaces):** https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety
+- **Interactive 4-Language Hub Space:** https://huggingface.co/spaces/bivec-open-lab/open-psychometrics-hub
+- **Spanish PHQ-9/GAD-7 Live Demo Space:** https://huggingface.co/spaces/bivec-open-lab/psychometrics-es
+- **Open Hispanic Psychometric Norms (N=275,908 + REGEMA):** https://huggingface.co/datasets/bivec-open-lab/open-norms-es
+- **22-Country Mental Health Crisis Helplines (CSV + JSON):** https://huggingface.co/datasets/bivec-open-lab/crisis-helplines-22-countries
+- **504-Row Hispanic Career Crosswalk (RIASEC × O*NET × ISCO-08 × CINE-F):** https://huggingface.co/datasets/bivec-open-lab/hispanic-career-crosswalk-riasec
+- **4-Language Open Psychometric Scales & LOINC/FHIR Catalog:** https://huggingface.co/datasets/bivec-open-lab/open-psychometric-scales-4lang
+- **Spanish Clinical Safety & Crisis Routing Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es
+- **BIVEC-PSY LATAM Psychometric & Regulatory Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es
+### Additional Open Clinical & Well-Being Scales (4 Languages: ES, EN, PT-BR, FR)
+- **DASS-21:** https://somosbivec.com/test-dass-21/ (EN: /en/dass-21-test/, PT: /pt/teste-dass-21/, FR: /fr/test-dass-21/)
+- **PCL-5 (DSM-5 PTSD):** https://somosbivec.com/test-pcl-5/ (EN: /en/pcl-5-ptsd-test/, PT: /pt/teste-pcl-5/, FR: /fr/test-pcl-5/)
+- **GDS-15 (Yesavage Geriatric Depression):** https://somosbivec.com/test-gds-15/ (EN: /en/gds-15-geriatric-depression-scale/, PT: /pt/teste-gds-15/, FR: /fr/test-gds-15/)
+- **IPIP-50 Short Big Five:** https://somosbivec.com/test-big-five-rapido/
+- **SWLS (Diener Satisfaction with Life):** https://somosbivec.com/escala-satisfaccion-vida/
+- **WHO-5 Well-Being Index:** https://somosbivec.com/indice-bienestar-who-5/

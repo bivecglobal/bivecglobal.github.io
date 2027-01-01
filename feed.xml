@@ -19,7 +19,7 @@
     <link href="https://somosbivec.com/developers/" rel="alternate" type="text/html" />
     <updated>2026-12-31T14:55:00Z</updated>
     <published>2026-12-31T14:55:00Z</published>
-    <summary>Full 4-language (ES, PT-BR, EN, FR) open psychometric platform with 5 universal tests, 6 LATAM/Spain SST suites, 24 APA 7 thesis calculators, 8 BIVEC Studio browser-local modules, bivec-psychometrics v1.2.1 on PyPI, and 15-tool Remote MCP server (SEP-2127, HL7 FHIR R4 / LOINC).</summary>
+    <summary>Full 4-language (ES, PT-BR, EN, FR) open psychometric platform with 5 universal tests, 6 LATAM/Spain SST suites, 42 browser-local APA 7, diagram & Studio tools, 8 BIVEC Studio browser-local modules, bivec-psychometrics v1.2.1 on PyPI, and 15-tool Remote MCP server (SEP-2127, HL7 FHIR R4 / LOINC).</summary>
   </entry>
 
   <entry>
@@ -67,5 +67,12 @@
     <updated>2026-12-18T12:00:00Z</updated>
     <published>2026-12-12T12:00:00Z</published>
     <summary>39-page technical manual, 15-country Spanish-speaking empirical norms CSV (N=2,518), 30-facet IPIP-NEO-120 scoring key, macro-free Excel, and SPSS/R/Python scripts.</summary>
+  </entry>
+  <entry>
+    <title>BIVEC Open Lab v474: 48 Printable A4 PDFs, CONSORT 2025 (4 Languages), Hugging Face Open Collection &amp; Ecuador 2027</title>
+    <link href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
+    <id>https://somosbivec.com/feed/v474-2027-01-01</id>
+    <updated>2027-01-01T06:00:00Z</updated>
+    <summary>334 canonical pages across ES, EN, PT-BR and FR, 56 direct tagged A4 PDFs, CONSORT 2025 2/3-arm flowcharts, IPIP-50/SWLS/WHO-5, Ecuador careers guide, and 6 open datasets on Hugging Face (bivec-open-lab).</summary>
   </entry>
 </feed>

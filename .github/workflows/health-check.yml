@@ -46,16 +46,19 @@ jobs:
             node "$t"
           done
 
-      - name: Validate sitemap.xml XML & URL count
+      - name: Validate all 6 XML sitemaps & URL counts
         run: |
           python3 -c '
           import xml.etree.ElementTree as ET
-          root = ET.parse("sitemap.xml").getroot()
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-          urls = [e.text for e in root.findall("s:url/s:loc", ns)]
-          assert len(urls) >= 135, f"Expected >= 135 URLs, got {len(urls)}"
-          assert len(urls) == len(set(urls)), "Duplicate URLs found in sitemap.xml"
-          print(f"sitemap.xml valid: {len(urls)} unique URLs")
+          for sm in ["sitemap.xml", "sitemap-docs.xml", "sitemap-es.xml", "sitemap-en.xml", "sitemap-pt.xml", "sitemap-fr.xml"]:
+            root = ET.parse(sm).getroot()
+            urls = [e.text for e in root.findall("s:url/s:loc", ns)]
+            assert len(urls) == len(set(urls)), f"Duplicate URLs found in {sm}"
+            print(f"{sm} valid XML: {len(urls)} unique URLs")
+          root_main = ET.parse("sitemap.xml").getroot()
+          main_urls = [e.text for e in root_main.findall("s:url/s:loc", ns)]
+          assert len(main_urls) >= 330, f"Expected >= 330 URLs in sitemap.xml, got {len(main_urls)}"
           '
 
       - name: Check live HTTP 200 on core production endpoints

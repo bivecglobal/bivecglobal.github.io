@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/normas-percentis-estaninos/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/" />
   <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -25,147 +25,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://somosbivec.com/#organization",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "sameAs": [
-        "https://github.com/bivecglobal",
-        "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta",
-        "https://api.somosbivec.com/"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://somosbivec.com/nosotros/#person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://somosbivec.com/nosotros/",
-      "sameAs": [
-        "https://orcid.org/0009-0001-3526-946X",
-        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-        "https://alexandericastro.github.io/"
-      ],
-      "affiliation": {
-        "@id": "https://somosbivec.com/#organization"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "Generador Online de Baremos, Percentiles, Z, T y Stanones: BIVEC Open Lab",
-      "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "isAccessibleForFree": true,
-      "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
-      "author": {
-        "@id": "https://somosbivec.com/nosotros/#person"
-      },
-      "publisher": {
-        "@id": "https://somosbivec.com/#organization"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "image": {
-        "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://somosbivec.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Herramientas",
-          "item": "https://somosbivec.com/herramientas/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Generador de Baremos y Percentiles",
-          "item": "https://somosbivec.com/herramientas/generador-baremos-percentiles/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (M ± 0,75 DE)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Usa Stanones solo cuando tus puntajes sean aproximadamente simétricos (asimetría entre −1 y +1). Si los datos están muy sesgados (por ejemplo, muchos puntajes cercanos a cero en escalas clínicas), usa Percentiles porque no dependen de la normalidad."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo se calcula el percentil empírico de cada puntaje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Esta calculadora aplica el rango percentil clásico en psicometría ( mid-rank ): Pc = ((F_inferior + 0,5 × f_exacta) / n) × 100 , que evita sesgar hacia arriba o hacia abajo cuando muchos participantes obtienen exactamente el mismo puntaje."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo paso estos niveles a SPSS o Jamovi para hacer tablas cruzadas o Chi-cuadrado?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Haz clic en Descargar casos clasificados (.csv) : obtendrás el archivo en el mismo orden exacto en que pegaste tus puntajes, con columnas listas ( Percentil , Z , T , Estanino y Nivel ) para importar directo a SPSS, Jamovi, R o Excel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Los datos de mi muestra se envían a internet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Todo el cálculo estadístico y la generación de archivos CSV ocurren 100 % en la memoria local de tu navegador (arquitectura 0 PII)."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "ImageObject",
-      "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos",
-      "name": "Guía visual de Baremos: Percentiles, Puntuaciones Z, T, Estaninos y Stanones",
-      "contentUrl": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp",
-      "url": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp",
-      "encodingFormat": "image/webp",
-      "width": 1200,
-      "height": 1500,
-      "inLanguage": "es",
-      "representativeOfPage": true,
-      "caption": "Equivalencia visual entre percentiles, puntuaciones Z, puntuaciones T (M = 50, DE = 10), estaninos (1–9) y puntos de corte Stanones para baremar encuestas y tesis.",
-      "creator": {
-        "@type": "Organization",
-        "name": "BIVEC Open Lab",
-        "@id": "https://somosbivec.com/#organization",
-        "url": "https://somosbivec.com/"
-      },
-      "creditText": "BIVEC Open Lab",
-      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "acquireLicensePage": "https://somosbivec.com/herramientas/generador-baremos-percentiles/"
-    }
-  ]
-}
-</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://huggingface.co/bivec-open-lab", "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety", "https://orcid.org/0009-0001-3526-946X", "https://zenodo.org/communities/psicometria-abierta", "https://api.somosbivec.com/"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Generador Online de Baremos, Percentiles, Z, T y Stanones: BIVEC Open Lab", "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": {"@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "Generador de Baremos y Percentiles", "item": "https://somosbivec.com/herramientas/generador-baremos-percentiles/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (M ± 0,75 DE)?", "acceptedAnswer": {"@type": "Answer", "text": "Usa Stanones solo cuando tus puntajes sean aproximadamente simétricos (asimetría entre −1 y +1). Si los datos están muy sesgados (por ejemplo, muchos puntajes cercanos a cero en escalas clínicas), usa Percentiles porque no dependen de la normalidad."}}, {"@type": "Question", "name": "¿Cómo se calcula el percentil empírico de cada puntaje?", "acceptedAnswer": {"@type": "Answer", "text": "Esta calculadora aplica el rango percentil clásico en psicometría ( mid-rank ): Pc = ((F_inferior + 0,5 × f_exacta) / n) × 100 , que evita sesgar hacia arriba o hacia abajo cuando muchos participantes obtienen exactamente el mismo puntaje."}}, {"@type": "Question", "name": "¿Cómo paso estos niveles a SPSS o Jamovi para hacer tablas cruzadas o Chi-cuadrado?", "acceptedAnswer": {"@type": "Answer", "text": "Haz clic en Descargar casos clasificados (.csv) : obtendrás el archivo en el mismo orden exacto en que pegaste tus puntajes, con columnas listas ( Percentil , Z , T , Estanino y Nivel ) para importar directo a SPSS, Jamovi, R o Excel."}}, {"@type": "Question", "name": "¿Los datos de mi muestra se envían a internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el cálculo estadístico y la generación de archivos CSV ocurren 100 % en la memoria local de tu navegador (arquitectura 0 PII)."}}]}, {"@type": "ImageObject", "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos", "name": "Guía visual de Baremos: Percentiles, Puntuaciones Z, T, Estaninos y Stanones", "contentUrl": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp", "url": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp", "encodingFormat": "image/webp", "width": 1200, "height": 1500, "inLanguage": "es", "representativeOfPage": true, "caption": "Equivalencia visual entre percentiles, puntuaciones Z, puntuaciones T (M = 50, DE = 10), estaninos (1–9) y puntos de corte Stanones para baremar encuestas y tesis.", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "@id": "https://somosbivec.com/#organization", "url": "https://somosbivec.com/"}, "creditText": "BIVEC Open Lab", "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0", "license": "https://creativecommons.org/licenses/by/4.0/", "acquireLicensePage": "https://somosbivec.com/herramientas/generador-baremos-percentiles/"}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
@@ -173,7 +33,7 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v475" />
   <script src="/shared/bivec-chrome.js?v=20261231v475" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261231v467" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261231v476" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -287,7 +147,7 @@
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/bivec-accion.js?v=20261231v467" defer></script>
-<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#webpage", "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-generador-baremos-percentiles.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-generador-baremos-percentiles.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#webpage", "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-generador-baremos-percentiles.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-tabla-apa7-generador-baremos-percentiles.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Tabla APA 7 de ejemplo: Baremos y distribución de niveles para Clima Organizacional (Puntaje total) (n = 30)", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
@@ -572,7 +432,7 @@
         <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
         <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/studio/">BIVEC Studio (600 DPI · Gráficas · Tabla 1)</a>
-        <a href="/herramientas/">24 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/">Calculadoras APA 7 gratis</a>
         <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>

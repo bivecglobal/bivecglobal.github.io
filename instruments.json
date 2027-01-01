@@ -8,19 +8,26 @@
     "United States"
   ],
   "counts_summary": {
-    "universal_instruments": 5,
+    "universal_instruments": 11,
     "occupational_sst_suites": 6,
     "primary_instruments_total": 11,
-    "scoring_configurations_in_catalog": 16,
+    "scoring_configurations_in_catalog": 19,
     "apa7_calculators": 27,
     "studio_modules": 8,
-    "mcp_tools": 15
+    "mcp_tools": 15,
+    "tools_total_es": 42,
+    "sitemap_html_urls": 334,
+    "sitemap_pdf_urls": 56,
+    "evergreen_research_tools": 7,
+    "total_calculators_and_tools": 42
   },
   "pricing_usd": {
-    "free_tier": 0,
-    "free_group_limit": 200,
-    "study_pass_once": 29,
-    "pro_annual": 149
+    "free_individual_and_groups_up_to": 200,
+    "single_report_es_pt": 3,
+    "single_report_en_fr": 5,
+    "single_study_pass": 29,
+    "api_pro_monthly": 39,
+    "annual_pro": 149
   },
   "updated": "2027-01-01",
   "instruments": [
@@ -329,11 +336,57 @@
         "fr": "https://somosbivec.com/fr/indice-bien-etre-who-5/"
       },
       "citation": "Topp, C. W., Østergaard, S. D., Søndergaard, S., & Bech, P. (2015). The WHO-5 Well-Being Index: A systematic review of the literature. Psychotherapy and Psychosomatics, 84(3), 167–176. https://doi.org/10.1159/000376585"
+    },
+    {
+      "id": "dass-21",
+      "name": "DASS-21 — Depression, Anxiety and Stress Scales (21 items)",
+      "domain": "clinical_screening",
+      "items": 21,
+      "license": "Public domain (Lovibond & Lovibond, 1995, UNSW)",
+      "loinc": "89204-2",
+      "citation": "Lovibond, P. F., & Lovibond, S. H. (1995). Behaviour Research and Therapy, 33(3), 335-343.",
+      "urls": {
+        "es": "https://somosbivec.com/test-dass-21/",
+        "en": "https://somosbivec.com/en/dass-21-test/",
+        "pt": "https://somosbivec.com/pt/teste-dass-21/",
+        "fr": "https://somosbivec.com/fr/test-dass-21/"
+      }
+    },
+    {
+      "id": "pcl-5",
+      "name": "PCL-5 — PTSD Checklist for DSM-5 (20 items)",
+      "domain": "clinical_screening",
+      "items": 20,
+      "license": "Public domain (U.S. VA National Center for PTSD; Weathers et al., 2013)",
+      "loinc": "89208-3",
+      "citation": "Weathers, F. W., et al. (2013). The PTSD Checklist for DSM-5 (PCL-5). National Center for PTSD.",
+      "urls": {
+        "es": "https://somosbivec.com/test-pcl-5/",
+        "en": "https://somosbivec.com/en/pcl-5-ptsd-test/",
+        "pt": "https://somosbivec.com/pt/teste-pcl-5/",
+        "fr": "https://somosbivec.com/fr/test-pcl-5/"
+      }
+    },
+    {
+      "id": "gds-15",
+      "name": "GDS-15 — Geriatric Depression Scale Short Form (Yesavage, 15 items)",
+      "domain": "clinical_screening",
+      "items": 15,
+      "license": "Public domain (Sheikh & Yesavage, 1986)",
+      "loinc": "48545-8",
+      "citation": "Sheikh, J. I., & Yesavage, J. A. (1986). Clinical Gerontologist, 5(1-2), 165-173.",
+      "urls": {
+        "es": "https://somosbivec.com/test-gds-15/",
+        "en": "https://somosbivec.com/en/gds-15-geriatric-depression-scale/",
+        "pt": "https://somosbivec.com/pt/teste-gds-15/",
+        "fr": "https://somosbivec.com/fr/test-gds-15/"
+      }
     }
   ],
   "organization_id": "https://somosbivec.com/#organization",
   "author_orcid": "https://orcid.org/0009-0001-3526-946X",
   "sitemap_docs": "https://somosbivec.com/sitemap-docs.xml",
   "mcp_server_card": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
-  "jwks_url": "https://somosbivec.com/.well-known/jwks.json"
+  "jwks_url": "https://somosbivec.com/.well-known/jwks.json",
+  "huggingface_collection": "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety"
 }

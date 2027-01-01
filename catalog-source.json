@@ -21,26 +21,51 @@
       "pt": 69,
       "fr": 69
     },
-    "psychometric_instruments_total": 13,
+    "psychometric_instruments_total": 17,
     "universal_scales": 11,
     "online_sst_suites": 2,
     "local_sst_suites": 4,
     "sst_countries_total": 6,
-    "apa7_calculators": 31,
+    "apa7_calculators": 34,
     "studio_modules": 8,
-    "curated_datasets": 14
+    "curated_datasets": 14,
+    "occupational_sst_suites": 6,
+    "evergreen_utilities": 7,
+    "tools_total_es": 42,
+    "tools_total_i18n": 41,
+    "remote_mcp_tools": 15,
+    "local_mcp_tools": 14
   },
   "pricing_usd": {
-    "currency": "USD",
+    "free_individual": 0,
     "free_group_cap": 200,
+    "single_report_min": 3,
+    "single_report_max": 5,
     "study_pass_one_time": 29,
-    "study_pass_group_cap": 500,
+    "api_pro_monthly": 39,
     "pro_annual": 149,
-    "pro_group_cap": 2000
+    "notes": "Free individual tests & 42 local tools ($0), optional single report ($3-$5), Study Pass ($29 one-time), API Pro ($39/month), Pro Institutional ($149/year)."
   },
   "local_guards_v294": {
     "pii_guard": "/shared/bivec-pii-guard.js",
     "test_advisor": "/shared/bivec-test-advisor.js",
     "sst_renewal_days": 330
+  },
+  "updated": "2027-01-01",
+  "huggingface_open_assets": {
+    "organization": "https://huggingface.co/bivec-open-lab",
+    "collection": "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety",
+    "datasets": [
+      "https://huggingface.co/datasets/bivec-open-lab/open-norms-es",
+      "https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es",
+      "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+      "https://huggingface.co/datasets/bivec-open-lab/crisis-helplines-22-countries",
+      "https://huggingface.co/datasets/bivec-open-lab/hispanic-career-crosswalk-riasec",
+      "https://huggingface.co/datasets/bivec-open-lab/open-psychometric-scales-4lang"
+    ],
+    "spaces": [
+      "https://huggingface.co/spaces/bivec-open-lab/open-psychometrics-hub",
+      "https://huggingface.co/spaces/bivec-open-lab/psychometrics-es"
+    ]
   }
 }

@@ -54,7 +54,7 @@
         notRecv: "• No recibieron intervención (n = {n})",
         lost: "Perdidos en seguimiento (n = {n})",
         disc: "Interrumpieron intervención (n = {n})",
-        analysed: "Analizados (n = {n})",
+        analyzed: "Analizados (n = {n})",
         exclAnal: "• Excluidos del análisis (n = {n})"
       },
       docTitle: "Figura 1. Diagrama de flujo CONSORT 2025",
@@ -70,7 +70,7 @@
       badges: ["CONSORT 2025 Standard (Hopewell et al., BMJ)", "Export 600 DPI PNG · SVG · Word (.docx)", "100% local · 0-PII"],
       mode2: "2-Arm Trial (Standard RCT)",
       mode3: "3-Arm Trial",
-      secEnr: "1. Enrolment",
+      secEnr: "1. Enrollment",
       secArm1: "2. Arm A (Intervention)",
       secArm2: "3. Arm B (Control)",
       secArm3: "4. Arm C (Third Arm)",
@@ -86,7 +86,7 @@
       fLostReason: "Reason lost to follow-up",
       fDisc: "Discontinued intervention (n)",
       fDiscReason: "Reason discontinued",
-      fAnal: "Analysed for primary outcome (n)",
+      fAnal: "Analyzed for primary outcome (n)",
       fExclAnal: "Excluded from analysis (n)",
       fExclAnalReason: "Reason excluded from analysis",
       dlPng: "Download PNG 600 DPI",
@@ -97,7 +97,7 @@
       copied: "Copied!",
       citeText: "Hopewell, S., Chan, A.-W., Collins, G. S., Hróbjartsson, A., Moher, D., Schulz, K. F., Tunn, R., ... Boutron, I. (2025). CONSORT 2025 statement: Updated guideline for reporting randomised trials. BMJ, 389, e081123. https://doi.org/10.1136/bmj-2024-081123",
       okMath: "CONSORT 2025 arithmetic verified (enrolment, randomisation, and arms match).",
-      warnSum: "Check arithmetic: randomised ({rand}) does not equal sum of arms ({sum}).",
+      warnSum: "Check arithmetic: randomized ({rand}) does not equal sum of arms ({sum}).",
       warnAss: "Assessed ({ass}) is smaller than excluded ({exc}).",
       warnArm: "In \"{name}\": received ({r}) exceeds allocated ({a}).",
       svg: {
@@ -111,13 +111,13 @@
         exCrit: "• Not meeting inclusion criteria (n = {n})",
         exDec: "• Declined to participate (n = {n})",
         exOth: "• Other reasons (n = {n})",
-        randomized: "Randomised (n = {n})",
+        randomized: "Randomized (n = {n})",
         alloc: "Allocated to {name} (n = {n})",
         recv: "• Received allocated intervention (n = {n})",
         notRecv: "• Did not receive intervention (n = {n})",
         lost: "Lost to follow-up (n = {n})",
         disc: "Discontinued intervention (n = {n})",
-        analysed: "Analysed (n = {n})",
+        analyzed: "Analyzed (n = {n})",
         exclAnal: "• Excluded from analysis (n = {n})"
       },
       docTitle: "Figure 1. CONSORT 2025 Participant Flow Diagram",
@@ -133,7 +133,7 @@
       badges: ["Padrão CONSORT 2025 (Hopewell et al., BMJ)", "Exporta PNG 600 DPI · SVG · Word (.docx)", "100% local · 0-PII"],
       mode2: "Ensaio de 2 braços (ECR padrão)",
       mode3: "Ensaio de 3 braços",
-      secEnr: "1. Recrutamento (Enrolment)",
+      secEnr: "1. Recrutamento (Enrollment)",
       secArm1: "2. Braço A (Intervenção)",
       secArm2: "3. Braço B (Controle)",
       secArm3: "4. Braço C (Terceiro braço)",
@@ -180,7 +180,7 @@
         notRecv: "• Não receberam intervenção (n = {n})",
         lost: "Perdas de seguimento (n = {n})",
         disc: "Descontinuaram intervenção (n = {n})",
-        analysed: "Analisados (n = {n})",
+        analyzed: "Analisados (n = {n})",
         exclAnal: "• Excluídos da análise (n = {n})"
       },
       docTitle: "Figura 1. Fluxograma CONSORT 2025",
@@ -196,7 +196,7 @@
       badges: ["Norme CONSORT 2025 (Hopewell et al., BMJ)", "Export PNG 600 DPI · SVG · Word (.docx)", "100 % local · 0-PII"],
       mode2: "Essai à 2 bras (ECR standard)",
       mode3: "Essai à 3 bras",
-      secEnr: "1. Inclusion (Enrolment)",
+      secEnr: "1. Inclusion (Enrollment)",
       secArm1: "2. Bras A (Intervention)",
       secArm2: "3. Bras B (Contrôle)",
       secArm3: "4. Bras C (Troisième bras)",
@@ -243,7 +243,7 @@
         notRecv: "• N'ont pas reçu l'intervention (n = {n})",
         lost: "Perdus de vue (n = {n})",
         disc: "Intervention interrompue (n = {n})",
-        analysed: "Analysés (n = {n})",
+        analyzed: "Analysés (n = {n})",
         exclAnal: "• Exclus de l'analyse (n = {n})"
       },
       docTitle: "Figure 1. Diagramme de flux CONSORT 2025",
@@ -421,7 +421,7 @@
       parts.push(arrow(cx, 574, cx, 600));
 
       // Analysis box (y: 600..714)
-      var aLines = [S.analysed.replace("{n}", arm.anal)];
+      var aLines = [S.analyzed.replace("{n}", arm.anal)];
       var eaLine = S.exclAnal.replace("{n}", arm.exclAnal) + (arm.exclAnal > 0 && arm.exclAnalReason ? " — " + arm.exclAnalReason : "");
       aLines = aLines.concat(wrapLines(eaLine, maxChars));
       parts.push(svgBox(ax, 600, armW, 114, aLines.slice(0, 6), { boldFirst: true, valign: "top", fontSize: 10.8, lineHeight: 15.5, fill: "#f0fdf4", stroke: "#15803d" }));

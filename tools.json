@@ -1,6 +1,6 @@
 {
-  "version": "22.0.0",
-  "updated": "2026-12-29",
+  "version": "23.0.0",
+  "updated": "2027-01-01",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
   "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
@@ -15,12 +15,12 @@
   "mcp_endpoint": "https://api.somosbivec.com/mcp",
   "mcp_server_card": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
   "pricing_usd": {
-    "calculators": 0,
-    "individual_tests": 0,
-    "group_studies_up_to_200": 0,
-    "study_pass_one_time_up_to_500_zip_logo": 29,
-    "pro_annual_unlimited_up_to_2000": 149,
-    "studio_manuscript_pass_zip_600dpi": 29
+    "free_individual_and_groups_up_to": 200,
+    "single_report_es_pt": 3,
+    "single_report_en_fr": 5,
+    "single_study_pass": 29,
+    "api_pro_monthly": 39,
+    "annual_pro": 149
   },
   "tools": [
     {
@@ -613,7 +613,7 @@
     },
     {
       "slug": "bivec-studio-hub",
-      "name": "BIVEC Studio v21: Clinical Biostatistics, 600 DPI BioPlot & IRaMuTeQ Web (5 Languages)",
+      "name": "BIVEC Studio v21: Clinical Biostatistics, 600 DPI BioPlot & IRaMuTeQ Web (4 Languages: ES, EN, PT-BR, FR)",
       "url": "https://somosbivec.com/studio/",
       "alternates": {
         "pt": "https://somosbivec.com/pt/studio/",
@@ -791,6 +791,55 @@
         "600 DPI Publication Network SVG/PNG/TIFF + centrality table (.docx)",
         "Reproducible R (qgraph/bootnet) & Python (bivec-psychometrics) scripts"
       ]
+    },
+    {
+      "id": "spss-sav-to-excel",
+      "name": "SPSS .sav / .zsav Viewer & Excel/CSV Converter (0-Upload)",
+      "category": "data_prep",
+      "url": "https://somosbivec.com/herramientas/convertir-sav-spss-a-excel/",
+      "url_en": "https://somosbivec.com/en/tools/spss-sav-to-excel-viewer/"
+    },
+    {
+      "id": "prisma-2020",
+      "name": "PRISMA 2020 Flow Diagram Generator (SVG, 600 DPI PNG, Word)",
+      "category": "reporting",
+      "url": "https://somosbivec.com/herramientas/diagrama-prisma-2020/",
+      "url_en": "https://somosbivec.com/en/tools/prisma-2020-flow-diagram-generator/"
+    },
+    {
+      "id": "consort-2025",
+      "name": "CONSORT 2025 RCT Flow Diagram Generator (2/3 Arms, SVG, 600 DPI, Word)",
+      "category": "reporting",
+      "url": "https://somosbivec.com/herramientas/diagrama-consort-2025/",
+      "url_en": "https://somosbivec.com/en/tools/consort-2025-flow-diagram/"
+    },
+    {
+      "id": "stat-tables-z-t-chi-f",
+      "name": "Statistical Critical Value Tables (Z, t, Chi-Square, F — R-Parity)",
+      "category": "reference",
+      "url": "https://somosbivec.com/herramientas/tablas-estadisticas-z-t-chi-f/",
+      "url_en": "https://somosbivec.com/en/tools/statistical-tables-z-t-chi-f/"
+    },
+    {
+      "id": "psychometric-bell-curve",
+      "name": "Psychometric Bell Curve & 7-Scale Score Converter (Z, T, IQ, Percentile, Stanine)",
+      "category": "psychometrics",
+      "url": "https://somosbivec.com/herramientas/campana-psicometrica-percentiles-ci/",
+      "url_en": "https://somosbivec.com/en/tools/psychometric-bell-curve-converter/"
+    },
+    {
+      "id": "family-genogram-maker",
+      "name": "Clinical Family Genogram Maker (McGoldrick Symbols, SVG/PNG/Word)",
+      "category": "clinical",
+      "url": "https://somosbivec.com/herramientas/generador-genograma-familiar/",
+      "url_en": "https://somosbivec.com/en/tools/family-genogram-maker/"
+    },
+    {
+      "id": "word-templates-apa7-clinical",
+      "name": "Free APA 7 / ABNT / ISO 690 & Clinical Word (.docx) Templates",
+      "category": "templates",
+      "url": "https://somosbivec.com/herramientas/plantillas-word-tesis-clinica/",
+      "url_en": "https://somosbivec.com/en/tools/free-apa7-word-clinical-templates/"
     }
   ]
 }

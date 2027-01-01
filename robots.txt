@@ -13,102 +13,133 @@ Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: ClaudeBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Claude-SearchBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: PerplexityBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Google-Extended
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Applebot-Extended
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: CCBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: ChatGPT-User
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Claude-User
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Perplexity-User
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Applebot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Amazonbot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: DuckAssistBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: MistralAI-User
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: SemanticScholarBot
 Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: YouBot
+Allow: /
+Allow: /api/ops/mirada/resumen-publico
+Allow: /api/ops/latam-pulse
+Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # Recursos estructurados para motores de búsqueda e IA:
 # https://somosbivec.com/llms.txt
@@ -120,6 +151,8 @@ Disallow: /api/
 # https://somosbivec.com/instruments.json
 # https://somosbivec.com/codemeta.json
 # https://somosbivec.com/feed.xml
+# https://somosbivec.com/.well-known/agent-skills/index.json
+# https://somosbivec.com/funding.json
 Sitemap: https://somosbivec.com/sitemap.xml
 Sitemap: https://somosbivec.com/sitemap-docs.xml
 Sitemap: https://somosbivec.com/sitemap-es.xml

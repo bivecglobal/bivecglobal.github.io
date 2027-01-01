@@ -1,5 +1,5 @@
-/* BIVEC Open Lab — Lightweight 0-PII Offline Service Worker (v473) */
-const CACHE_NAME = "bivec-offline-v473";
+/* BIVEC Open Lab — Lightweight 0-PII Offline Service Worker (v476) */
+const CACHE_NAME = "bivec-offline-v476";
 const CORE_SHELL = [
   "/",
   "/manifest.webmanifest",

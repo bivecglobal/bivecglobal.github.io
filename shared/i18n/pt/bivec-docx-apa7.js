@@ -630,7 +630,7 @@
     opts = opts || {};
     var filename = opts.filename || "BIVEC_Tabla_APA7.docx";
     var tableNumber = opts.tableNumber || "Tabela 1";
-    var tableTitle = opts.tableTitle || "Resultados estadísticos generados en BIVEC Open Lab";
+    var tableTitle = opts.tableTitle || "Resultados estatísticos gerados localmente no BIVEC Open Lab";
     var headers = opts.headers || [];
     var rows = opts.rows || [];
     var alignments = opts.alignments || null;
@@ -892,13 +892,13 @@
     }
     bodyParts.push(buildInlineImageParagraphXml(imgRelId, cxEmu, cyEmu, opts.annexHeading || "Anexo Oficial BIVEC Open Lab"));
 
-    var verifyUrl = String(opts.verifyUrl || "https://somosbivec.com/v/").trim();
+    var verifyUrl = String(opts.verifyUrl || "https://somosbivec.com/pt/verificar/").trim();
     var linkLabelFor = {};
     if (verifyUrl && verifyUrl.length > 72 && verifyUrl.indexOf("somosbivec.com/v/#") !== -1) {
-      linkLabelFor[verifyUrl] = "https://somosbivec.com/v/ (abrir verificación criptográfica directa)";
+      linkLabelFor[verifyUrl] = "https://somosbivec.com/pt/verificar/ (abrir verificação criptográfica)";
     }
     var captionTxt = opts.captionText ||
-      ("Constancia emitida automáticamente por BIVEC Open Lab (0 datos personales). Verificación pública y criptográfica: " + verifyUrl + ".");
+      ("Declaração emitida automaticamente pelo BIVEC Open Lab (0 dados pessoais). Verificação pública e criptográfica: " + verifyUrl + ".");
     bodyParts.push(buildParagraphXml(captionTxt, {
       prefixItalic: "Nota. ",
       size: 18,
@@ -929,34 +929,35 @@
    */
   function downloadStudyAnnexDocx(info) {
     info = info || {};
-    var verifyHref = info.offlineVerifyUrl || info.verifyUrl || "https://somosbivec.com/v/";
+    var verifyHref = info.offlineVerifyUrl || info.verifyUrl || "https://somosbivec.com/pt/verificar/";
     var rows = [
-      ["Código de estudio", info.studyCode || "—"],
-      ["Instrumento validado", info.instrumentName || "Instrumento abierto BIVEC"],
-      ["Institución / contexto", info.institution || "No especificada"],
-      ["Marco ético y legal", info.legalFramework || "Helsinki / CIOMS · Anónimo (sin datos personales)"],
-      ["Referencia comité de ética", info.ceishRef || "No declarada"],
-      ["Protocolos recibidos (N)", String(info.totalN || 0)],
+      ["Código do estudo", info.studyCode || "—"],
+      ["Instrumento validado", info.instrumentName || "Instrumento aberto BIVEC"],
+      ["Instituição / contexto", info.institution || "Não especificada"],
+      ["Marco ético e legal", info.legalFramework || "Helsinque / CIOMS / LGPD · Anônimo (sem dados pessoais)"],
+      ["Referência CEP / comitê de ética", info.ceishRef || "Não declarada"],
+      ["Protocolos recebidos (N)", String(info.totalN || 0)],
       ["Protocolos válidos (n)", String(info.validN || 0)],
-      ["Cobertura de consentimiento", (info.consentedN || 0) + " / " + (info.totalN || 0) + " (previo al Ítem 1)"],
-      ["Fecha del primer registro (UTC)", info.firstRecordUtc || "—"],
-      ["Fecha del último registro (UTC)", info.lastRecordUtc || "—"],
-      ["Sello criptográfico", info.verifySeal || "—"],
-      ["Verificación criptográfica", verifyHref]
+      ["Cobertura de TCLE / consentimento", (info.consentedN || 0) + " / " + (info.totalN || 0) + " (antes do Item 1)"],
+      ["Data do primeiro registro (UTC)", info.firstRecordUtc || "—"],
+      ["Data do último registro (UTC)", info.lastRecordUtc || "—"],
+      ["Selo criptográfico", info.verifySeal || "—"],
+      ["Verificação criptográfica", verifyHref]
     ];
     return downloadTableDocx({
-      filename: "BIVEC_Constancia_Aplicacion_" + String(info.studyCode || "Estudio").replace(/[^A-Za-z0-9_-]/g, "") + ".docx",
+      filename: "BIVEC_Declaracao_Aplicacao_" + String(info.studyCode || "Study").replace(/[^A-Za-z0-9_-]/g, "") + ".docx",
       tableNumber: "Anexo Metodológico",
-      tableTitle: "Constancia técnica de aplicación digital y verificación de datos (anónimo)",
-      headers: ["Parámetro auditable", "Registro verificado"],
+      tableTitle: "Declaração técnica de aplicação digital e verificação de dados (anônimo)",
+      headers: ["Parâmetro auditável", "Registro verificado"],
       rows: rows,
       alignments: ["left", "left"],
       instrumentId: info.instrumentId || "",
-      toolUrl: "https://somosbivec.com/v/",
-      note: "Esta constancia certifica únicamente métricas agregadas de recolección sin almacenar nombres, correos ni identificadores personales. Cualquier miembro del tribunal o comité de ética puede comprobar su autenticidad en " + verifyHref + ".",
+      toolUrl: "https://somosbivec.com/pt/verificar/",
+      lang: "pt",
+      note: "Esta declaração certifica exclusivamente métricas agregadas de coleta sem armazenar nomes, e-mails ou identificadores pessoais. Qualquer membro da banca ou Comitê de Ética (CEP) pode comprovar a autenticidade em " + verifyHref + ".",
       paragraphs: [
-        "La recolección de datos se realizó mediante la plataforma abierta BIVEC Open Lab (https://somosbivec.com/) de forma anónima (sin nombres completos, documentos de identidad ni correos de los participantes), con aceptación electrónica obligatoria del consentimiento informado previa al primer ítem y control automático de calidad psicométrica.",
-        "De los " + (info.totalN || 0) + " protocolos recibidos en el estudio " + (info.studyCode || "") + ", " + (info.validN || 0) + " superaron los criterios psicométricos de validez temporal y consistencia interna (" + Math.max(0, (info.totalN || 0) - (info.validN || 0)) + " marcados para revisión). Ventana registrada: primer registro " + (info.firstRecordUtc || "—") + ", último registro " + (info.lastRecordUtc || "—") + ". Verificación permanente: " + verifyHref + "."
+        "A coleta de dados foi realizada pela plataforma aberta BIVEC Open Lab (https://somosbivec.com/pt/) de forma anônima (sem nomes completos, CPF ou e-mails dos participantes), com aceite eletrônico obrigatório do TCLE antes do primeiro item e controle automático de qualidade psicométrica.",
+        "Dos " + (info.totalN || 0) + " protocolos recebidos no estudo " + (info.studyCode || "") + ", " + (info.validN || 0) + " atenderam aos critérios psicométricos de validade temporal e consistência interna (" + Math.max(0, (info.totalN || 0) - (info.validN || 0)) + " sinalizados para revisão). Janela registrada: primeiro registro " + (info.firstRecordUtc || "—") + ", último registro " + (info.lastRecordUtc || "—") + ". Verificação permanente: " + verifyHref + "."
       ],
       toolSlug: "anexo-metodologico",
       returnBlob: Boolean(info.returnBlob)

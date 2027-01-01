@@ -126,7 +126,15 @@ export async function onRequest(context) {
   const route = "/" + parts.join("/");
 
   if (method === "OPTIONS") {
-    return new Response(null, { status: 204 });
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Admin-Key",
+        "Access-Control-Max-Age": "86400",
+      },
+    });
   }
 
   if (route === "/admin/check" && method === "GET") {
@@ -323,6 +331,8 @@ export async function onRequest(context) {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Access-Control-Allow-Origin": "*",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "X-Robots-Tag": "index, follow",
           "Cache-Control": "public, max-age=600",
         },
       });

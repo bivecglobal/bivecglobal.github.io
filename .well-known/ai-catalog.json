@@ -50,7 +50,7 @@
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
-      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical, survey-cleaning & consent tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 42 browser-only APA 7 statistical, PRISMA/CONSORT diagram & Studio tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://somosbivec.com/llms.txt",
       "representativeQueries": [
@@ -103,7 +103,7 @@
       "id": "bivec-psychometrics-pypi",
       "displayName": "bivec-psychometrics Python SDK & Local Stdio MCP Server (PyPI, MIT, 0 Deps)",
       "title": "bivec-psychometrics Python SDK & Local Stdio MCP Server (PyPI, MIT, 0 Deps)",
-      "description": "Zero-dependency Python library and local stdio MCP server (`bivec-mcp`, 14 local tools) for deterministic Spanish psychometrics, 22-country crisis geo-routing, HL7 FHIR R4 / LOINC, and EBICglasso network psychometrics.",
+      "description": "Zero-dependency Python library and local stdio MCP server (`bivec-mcp`, 15 remote / 14 local tools) for deterministic Spanish psychometrics, 22-country crisis geo-routing, HL7 FHIR R4 / LOINC, and EBICglasso network psychometrics.",
       "type": "application/vnd.pypi.simple.v1+json",
       "url": "https://pypi.org/project/bivec-psychometrics/",
       "representativeQueries": [
@@ -111,5 +111,22 @@
         "Python deterministic PHQ-9 GAD-7 Big Five EBICglasso MIT zero dependencies"
       ]
     }
-  ]
+  ],
+  "updated": "2027-01-01",
+  "huggingface": {
+    "organization": "https://huggingface.co/bivec-open-lab",
+    "collection": "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety",
+    "datasets": [
+      "https://huggingface.co/datasets/bivec-open-lab/open-norms-es",
+      "https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es",
+      "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+      "https://huggingface.co/datasets/bivec-open-lab/crisis-helplines-22-countries",
+      "https://huggingface.co/datasets/bivec-open-lab/hispanic-career-crosswalk-riasec",
+      "https://huggingface.co/datasets/bivec-open-lab/open-psychometric-scales-4lang"
+    ],
+    "spaces": [
+      "https://huggingface.co/spaces/bivec-open-lab/open-psychometrics-hub",
+      "https://huggingface.co/spaces/bivec-open-lab/psychometrics-es"
+    ]
+  }
 }

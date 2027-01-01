@@ -265,7 +265,7 @@
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">The project</div>
           <a class="bvc-dd-a" href="/en/about/"><strong>About BIVEC</strong><span>Who makes it and with which sources</span></a>
-          <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practise and replicate</span></a>
+          <a class="bvc-dd-a" href="/en/datasets/"><strong>Open datasets</strong><span>Free data to practice and replicate</span></a>
           </div>
         </div>
       </div>
@@ -291,7 +291,27 @@
 .vf-c{margin-top:1.2rem;border:1px solid #d9dfe8;border-radius:22px;overflow:hidden;background:#fff}.vf-c figure{margin:0;background:#142b47}.vf-c img{display:block;width:100%;height:clamp(230px,40vw,360px);object-fit:cover;object-position:50% 24%}.vf-c .vf-fin{margin:0;padding:.75rem 1.2rem!important;color:#fff;font-weight:600}.vf-in{padding:1.3rem 1.2rem 1.4rem}.vf-ok{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .7rem!important;padding:.3rem .85rem .3rem .6rem;border-radius:99px;background:#dff3ea;color:#0b5a40;font-weight:700}.pr .vf-in h2{margin:0 0 .5rem;font-size:clamp(1.6rem,5.4vw,2.1rem);line-height:1.12}
 .vf-in dl{margin:1.1rem 0}.vf-in dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.8rem;padding:.65rem 0;border-top:1px solid #e5e9ef}.vf-in dt{color:#4a5a70}.vf-in dd{margin:0;font-weight:600;overflow-wrap:anywhere}.pr .vf-n{font-size:.95rem;color:#4a5a70}.vf-b{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.vf-inv{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin:1.2rem 0 0;padding:1.1rem 1.2rem;border-radius:18px;background:#fff1d6;color:#3a2c08}.pr .vf-inv p{margin:0;flex:1 1 260px}@media print{.no-print{display:none!important}}</style><div class="pr"><div class="hero-head"><h1>Verify a certificate</h1><p class="lead">Type the code to check that BIVEC Open Lab issued it.</p></div>
 <form id="vfForma" class="vf-f no-print"><label for="vfCodigo">Certificate code<input id="vfCodigo" name="c" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BVC-SM-0A1B2C3D4E"></label><button class="btn" type="submit">Verify</button></form>
-<div id="vfSale" aria-live="polite"></div></div>
+<div id="vfSale" aria-live="polite"></div><!-- BIVEC:VERIFY-INFO:INI -->
+<section class="vf-info" style="margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid rgba(100,116,139,.25);">
+  <h2>How BIVEC cryptographic verification works</h2>
+  <p>Every official report, institutional folder, and scientific volunteering certificate issued by BIVEC Open Lab carries a tamper-evident digital seal. Instead of storing your test responses or clinical files in a central database, BIVEC computes a deterministic SHA-256 fingerprint of the document summary and signs it with an Elliptic Curve Digital Signature Algorithm (ECDSA P-256 / ES256) key pair.</p>
+  <p>When you enter a code above (for example, <code>BVC-SM-0A1B2C3D4E</code>) or scan the QR code printed on a PDF or Word APA 7 report, this page validates the signature directly against BIVEC's public verification registry and JWK public key. If a single digit, score, or date has been altered after issuance, the cryptographic check fails immediately.</p>
+  <div style="overflow-x:auto;margin:1rem 0;">
+    <table class="bvc-ref-tbl" style="width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.5;">
+      <thead><tr><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);">Verification layer</th><th scope="col" style="text-align:left;padding:.5rem .65rem;border-bottom:2px solid rgba(100,116,139,.35);">Specification</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Signature algorithm</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">ECDSA P-256 (ES256) + SHA-256 digest</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Timestamp anchoring</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">OpenTimestamps Bitcoin Merkle proof for long-term archival auditability</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Privacy architecture</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">0-PII — zero raw questionnaire answers or clinical names stored on servers</td></tr>
+        <tr><th scope="row" style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);">Public key endpoint</th><td style="padding:.45rem .65rem;border-bottom:1px solid rgba(100,116,139,.2);"><code>/.well-known/bivec-public-key.jwk</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What this verifier confirms (and what it does not)</h3>
+  <p>A valid seal confirms that the certificate or report code was genuinely issued by BIVEC Open Lab on the stated date and that its integrity hash matches. Verification does not disclose personal test answers, nor does an individual screening report replace a clinical diagnosis by a licensed psychologist or physician. Learn more in our <a href="/en/about/">methodology &amp; authorship page</a>, review our <a href="/en/privacy/">0-PII privacy policy</a>, or inspect the <a href="/en/api/">open API &amp; BIVEC-PSY standard</a>.</p>
+</section>
+<!-- BIVEC:VERIFY-INFO:FIN -->
+</div>
 </main>
 
 <footer class="bvc-ftr">
@@ -300,13 +320,13 @@
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, home"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original licence).</p>
+        <p>Independent project for open, free psychometrics and statistics, built on freely usable instruments (under the terms of each original license).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Theses, Studio and calculators</p>
-        <a href="/en/tests/">Free test catalogue</a>
+        <a href="/en/tests/">Free test catalog</a>
         <a href="/en/studio/">BIVEC Studio (600 DPI · Graphs · Table 1)</a>
         <a href="/en/tools/">Free APA 7 calculators</a>
         <a href="/en/plans/#planes">Plans and features</a>
@@ -337,7 +357,7 @@
     </div>
     <div class="bvc-ftr-bot">
       <span>© 2026 BIVEC Open Lab · Independent open science project</span>
-      <span>Anonymous by design · Primary sources cited · Open licences CC BY / MIT</span>
+      <span>Anonymous by design · Primary sources cited · Open licenses CC BY / MIT</span>
     </div>
   </div>
 </footer>

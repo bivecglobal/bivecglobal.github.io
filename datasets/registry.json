@@ -604,7 +604,7 @@
           "k": 4
         }
       },
-      "citation": "BIVEC Open Lab (2026). Mixed Quantitative-Qualitative Workplace Burnout CBI-19 & Open Comments Dataset (N=150, 5 languages). CC0 1.0.",
+      "citation": "BIVEC Open Lab (2026). Mixed Quantitative-Qualitative Workplace Burnout CBI-19 & Open Comments Dataset (N=150, 4 languages (ES, EN, PT-BR, FR)). CC0 1.0.",
       "parityNote": "Demonstrates Mixed Methods on ONE file: quantitative Table 1/BioPlot/ROC + qualitative Reinert CHD on open_comment.",
       "i18n": {
         "es": {
@@ -830,7 +830,7 @@
           "k": 3
         }
       },
-      "citation": "BIVEC Open Lab (2026). UX A/B Test, Customer Churn Survival & NPS Voice-of-Customer Dataset (N=180, 5 languages). CC0 1.0.",
+      "citation": "BIVEC Open Lab (2026). UX A/B Test, Customer Churn Survival & NPS Voice-of-Customer Dataset (N=180, 4 languages (ES, EN, PT-BR, FR)). CC0 1.0.",
       "parityNote": "Shows Kaplan-Meier applied to customer retention/churn + UX A/B testing + Voice of Customer Reinert clustering.",
       "i18n": {
         "es": {

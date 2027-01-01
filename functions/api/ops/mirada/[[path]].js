@@ -341,7 +341,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const route = [].concat(params.path || []).join("/"), m = request.method, url = new URL(request.url);
   const lg = Object.hasOwn(IDIOMAS, url.searchParams.get("lang") || "") ? url.searchParams.get("lang") : "es", I = IDIOMAS[lg], db = I ? env[I.db] : env.DB;
   const er = (k, es) => I ? I.errores[k] : es;
-  if (m === "OPTIONS") return new Response(null, { status: 204 });
+  if (m === "OPTIONS") return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Max-Age": "86400" } });
   if (!db) return json({ ok: false, error: "Base de datos no disponible" }, 503);
   // En los otros idiomas solo existe el Voluntariado 1. Lo demás sigue únicamente en español.
   if (I && !/^(deck|espejo|save|finish|aviso|verify|invitados|panel(\/.+)?)$/.test(route)) return json({ ok: false, error: "Not available in this language" }, 404);
@@ -710,7 +710,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     if (m === "GET" && route === "resumen-publico") {
       // Resumen agregado legible por IA, Hugging Face y buscadores: 0 respuestas individuales, 0 PII, cifras activas solo desde los umbrales mínimos.
-      const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "index, follow" };
+      const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cross-Origin-Resource-Policy": "cross-origin", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "index, follow" };
       if (memCache.pubSum && now - memCache.pubSumAt <= CACHE_TTL) return json(memCache.pubSum, 200, hdrs);
       const s = await summary(db);
       const [pr, names, proTot] = await Promise.all([

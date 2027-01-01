@@ -33,151 +33,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://somosbivec.com/#organization",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "sameAs": [
-        "https://github.com/bivecglobal",
-        "https://pypi.org/project/bivec-psychometrics/",
-        "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://somosbivec.com/nosotros/#person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://somosbivec.com/nosotros/",
-      "sameAs": [
-        "https://orcid.org/0009-0001-3526-946X",
-        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-        "https://alexandericastro.github.io/"
-      ],
-      "affiliation": { "@id": "https://somosbivec.com/#organization" }
-    },
-    {
-      "@type": ["SoftwareApplication", "WebApplication"],
-      "@id": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/#software",
-      "name": "Conversor de Google Forms y Escala Likert a Números en Excel/SPSS (CarelessAudit): BIVEC Open Lab",
-      "alternateName": ["CarelessAudit", "Conversor Google Forms Likert a Números", "Limpiador de Encuestas Excel", "Detector de Respuestas al Azar en Encuestas"],
-      "description": "Herramienta gratuita de código abierto (MIT) que se ejecuta 100 % en el navegador sin subir archivos (0-PII). Convierte respuestas de texto de Google Forms y Excel en escala Likert a números 1–5 o 1–7, recupera erratas menores, invierte ítems negativos, detecta respuestas al azar, todo igual o duplicadas (LongString, IRV, Laz.R, RPR, Mahalanobis D² robusto y tiempos de respuesta) sin saber R, y exporta Excel numérico listo para SPSS/Jamovi con Libro de códigos y párrafo APA 7.",
-      "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/",
-      "applicationCategory": "EducationalApplication",
-      "applicationSubCategory": "Psychometric & Survey Data Cleaning Software",
-      "operatingSystem": "Any (Web Browser, Client-Side)",
-      "browserRequirements": "Navegador moderno con JavaScript; funciona 100 % local sin subir archivos.",
-      "softwareVersion": "1.0.0",
-      "inLanguage": "es",
-      "availableLanguage": ["es", "en", "pt"],
-      "isAccessibleForFree": true,
-      "license": "https://opensource.org/licenses/MIT",
-      "codeRepository": "https://github.com/bivecglobal/careless-audit",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-      "featureList": [
-        "Ejecución 100 % local en el navegador sin subir datos (Zero-PII, apto CEISH/IRB/LOPDP/GDPR)",
-        "Conversión automática de texto Likert de Google Forms y Excel a números reales (4, 5, 6 y 7 puntos + escalas propias + corrección segura de erratas)",
-        "Inversión automática de ítems negativos y detección de posibles ítems sin invertir",
-        "Detección multi-indicador de respuestas al azar, línea recta, patrones mecánicos, respuestas rápidas y envíos duplicados sin programar en R",
-        "Protección unipolar para escalas clínicas y laborales (conserva respuestas válidas todo 'Nunca' o '0')",
-        "Exportación a Excel numérico de 5 hojas con Libro de códigos, CSV SPSS/Jamovi, tabla Word APA 7, script R y manifiesto SHA-256"
-      ],
-      "datePublished": "2026-12-26",
-      "dateModified": "2026-12-26",
-      "author": { "@id": "https://somosbivec.com/nosotros/#person" },
-      "publisher": { "@id": "https://somosbivec.com/#organization" },
-      "citation": [
-        "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437-455.",
-        "Curran, P. G. (2016). Methods for the detection of carelessly invalid responses in survey data. Journal of Experimental Social Psychology, 66, 4-19.",
-        "Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N. (2018). Intra-individual response variability as an indicator of insufficient effort responding. Journal of Business and Psychology, 33(1), 105-121.",
-        "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577-596."
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Herramientas gratuitas", "item": "https://somosbivec.com/herramientas/" },
-        { "@type": "ListItem", "position": 3, "name": "Convertir Google Forms y Likert a números", "item": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cómo pasar las respuestas de Google Forms de texto a números sin usar Buscar y Reemplazar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Arrastra el archivo .xlsx o .csv descargado de Google Forms en esta herramienta. Detecta automáticamente escalas Likert de 4, 5, 6 y 7 puntos en español, inglés o portugués (incluso si hubo una errata como 'Totalmente de acurdo'), evita el fallo clásico de Buscar y Reemplazar y el orden alfabético incorrecto de SPSS, y exporta un Excel numérico real listo para SPSS, Jamovi o JASP."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo sé si alguien respondió mi encuesta al azar o marcó todo igual sin leer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "El motor evalúa varias señales independientes: si alguien repitió la misma opción toda la fila (variabilidad cero), si siguió un patrón mecánico (1-2-3-4-5 o zig-zag), si se contradijo entre preguntas similares o inversas, si contestó demasiado rápido o si copió comentarios repetidos. Solo marca un caso en el nivel Recomendado cuando convergen varias señales o existe repetición total."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Por qué me sale un Alfa de Cronbach negativo o muy bajo en SPSS o Excel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Casi siempre ocurre por dos causas: preguntas redactadas en sentido negativo que olvidaste invertir antes de calcular la fiabilidad, o participantes que respondieron al azar. Esta herramienta te avisa automáticamente qué ítems se comportan al revés para invertirlos en un clic y te muestra el Alfa de Cronbach y Omega de McDonald antes y después de limpiar."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo invertir ítems negativos en una escala Likert del 1 al 5 o del 1 al 7 automáticamente?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Haz clic en 'Ajustar columnas e ítems inversos' (o acepta la alerta automática si el sistema detecta ítems al revés). La herramienta aplica la fórmula exacta (Mínimo + Máximo - Valor) y exporta tanto las columnas originales como las invertidas (_rev) junto con los puntajes promedio por escala."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo eliminar respuestas repetidas, pruebas piloto o filas de Total/Promedio antes de tabular mi tesis?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "El analizador omite automáticamente filas de título arriba del encabezado, filas de prueba de Qualtrics/SoSci/Unipark, filas de Total o Promedio al final del Excel y códigos faltantes como -99 o NA. Además detecta envíos duplicados exactos por doble clic para excluirlos en un clic si lo deseas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo preparar mi archivo de Google Forms para importarlo limpio a SPSS o Jamovi sin errores?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Activa la casilla 'Acortar encabezados largos (P1, P2...)' antes de descargar tu Excel (.xlsx) o CSV numérico. Todas las respuestas Likert se guardan como números reales (nunca como texto) y el Libro de códigos incluido conserva la redacción completa de cada pregunta para pegarla en Vista de Variables de SPSS."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo justifico en la metodología de mi tesis las encuestas que eliminé?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Al terminar, copia el párrafo listo en formato APA 7 o descarga la tabla editable en Word (.docx). Incluye el N inicial, cuántos casos se excluyeron y bajo qué criterio, y la comparativa de fiabilidad antes y después de la depuración, siguiendo las recomendaciones de Ward y Meade (2023)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Es seguro usar esta herramienta con datos de mi tesis o empresa? ¿Se suben a algún servidor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Todo el procesamiento corre localmente en tu navegador (cero bytes enviados a servidores externos). Cumple con arquitectura Zero-PII apta para comités de ética (CEISH/IRB), LOPDP, LFPDPPP y GDPR."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://huggingface.co/bivec-open-lab", "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety", "https://orcid.org/0009-0001-3526-946X", "https://zenodo.org/communities/psicometria-abierta"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": ["SoftwareApplication", "WebApplication"], "@id": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/#software", "name": "Conversor de Google Forms y Escala Likert a Números en Excel/SPSS (CarelessAudit): BIVEC Open Lab", "alternateName": ["CarelessAudit", "Conversor Google Forms Likert a Números", "Limpiador de Encuestas Excel", "Detector de Respuestas al Azar en Encuestas"], "description": "Herramienta gratuita de código abierto (MIT) que se ejecuta 100 % en el navegador sin subir archivos (0-PII). Convierte respuestas de texto de Google Forms y Excel en escala Likert a números 1–5 o 1–7, recupera erratas menores, invierte ítems negativos, detecta respuestas al azar, todo igual o duplicadas (LongString, IRV, Laz.R, RPR, Mahalanobis D² robusto y tiempos de respuesta) sin saber R, y exporta Excel numérico listo para SPSS/Jamovi con Libro de códigos y párrafo APA 7.", "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Psychometric & Survey Data Cleaning Software", "operatingSystem": "Any (Web Browser, Client-Side)", "browserRequirements": "Navegador moderno con JavaScript; funciona 100 % local sin subir archivos.", "softwareVersion": "1.0.0", "inLanguage": "es", "availableLanguage": ["es", "en", "pt"], "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/bivecglobal/careless-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "featureList": ["Ejecución 100 % local en el navegador sin subir datos (Zero-PII, apto CEISH/IRB/LOPDP/GDPR)", "Conversión automática de texto Likert de Google Forms y Excel a números reales (4, 5, 6 y 7 puntos + escalas propias + corrección segura de erratas)", "Inversión automática de ítems negativos y detección de posibles ítems sin invertir", "Detección multi-indicador de respuestas al azar, línea recta, patrones mecánicos, respuestas rápidas y envíos duplicados sin programar en R", "Protección unipolar para escalas clínicas y laborales (conserva respuestas válidas todo 'Nunca' o '0')", "Exportación a Excel numérico de 5 hojas con Libro de códigos, CSV SPSS/Jamovi, tabla Word APA 7, script R y manifiesto SHA-256"], "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "citation": ["Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437-455.", "Curran, P. G. (2016). Methods for the detection of carelessly invalid responses in survey data. Journal of Experimental Social Psychology, 66, 4-19.", "Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N. (2018). Intra-individual response variability as an indicator of insufficient effort responding. Journal of Business and Psychology, 33(1), 105-121.", "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577-596."]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas gratuitas", "item": "https://somosbivec.com/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "Convertir Google Forms y Likert a números", "item": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo pasar las respuestas de Google Forms de texto a números sin usar Buscar y Reemplazar?", "acceptedAnswer": {"@type": "Answer", "text": "Arrastra el archivo .xlsx o .csv descargado de Google Forms en esta herramienta. Detecta automáticamente escalas Likert de 4, 5, 6 y 7 puntos en español, inglés o portugués (incluso si hubo una errata como 'Totalmente de acurdo'), evita el fallo clásico de Buscar y Reemplazar y el orden alfabético incorrecto de SPSS, y exporta un Excel numérico real listo para SPSS, Jamovi o JASP."}}, {"@type": "Question", "name": "¿Cómo sé si alguien respondió mi encuesta al azar o marcó todo igual sin leer?", "acceptedAnswer": {"@type": "Answer", "text": "El motor evalúa varias señales independientes: si alguien repitió la misma opción toda la fila (variabilidad cero), si siguió un patrón mecánico (1-2-3-4-5 o zig-zag), si se contradijo entre preguntas similares o inversas, si contestó demasiado rápido o si copió comentarios repetidos. Solo marca un caso en el nivel Recomendado cuando convergen varias señales o existe repetición total."}}, {"@type": "Question", "name": "¿Por qué me sale un Alfa de Cronbach negativo o muy bajo en SPSS o Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre ocurre por dos causas: preguntas redactadas en sentido negativo que olvidaste invertir antes de calcular la fiabilidad, o participantes que respondieron al azar. Esta herramienta te avisa automáticamente qué ítems se comportan al revés para invertirlos en un clic y te muestra el Alfa de Cronbach y Omega de McDonald antes y después de limpiar."}}, {"@type": "Question", "name": "¿Cómo invertir ítems negativos en una escala Likert del 1 al 5 o del 1 al 7 automáticamente?", "acceptedAnswer": {"@type": "Answer", "text": "Haz clic en 'Ajustar columnas e ítems inversos' (o acepta la alerta automática si el sistema detecta ítems al revés). La herramienta aplica la fórmula exacta (Mínimo + Máximo - Valor) y exporta tanto las columnas originales como las invertidas (_rev) junto con los puntajes promedio por escala."}}, {"@type": "Question", "name": "¿Cómo eliminar respuestas repetidas, pruebas piloto o filas de Total/Promedio antes de tabular mi tesis?", "acceptedAnswer": {"@type": "Answer", "text": "El analizador omite automáticamente filas de título arriba del encabezado, filas de prueba de Qualtrics/SoSci/Unipark, filas de Total o Promedio al final del Excel y códigos faltantes como -99 o NA. Además detecta envíos duplicados exactos por doble clic para excluirlos en un clic si lo deseas."}}, {"@type": "Question", "name": "¿Cómo preparar mi archivo de Google Forms para importarlo limpio a SPSS o Jamovi sin errores?", "acceptedAnswer": {"@type": "Answer", "text": "Activa la casilla 'Acortar encabezados largos (P1, P2...)' antes de descargar tu Excel (.xlsx) o CSV numérico. Todas las respuestas Likert se guardan como números reales (nunca como texto) y el Libro de códigos incluido conserva la redacción completa de cada pregunta para pegarla en Vista de Variables de SPSS."}}, {"@type": "Question", "name": "¿Cómo justifico en la metodología de mi tesis las encuestas que eliminé?", "acceptedAnswer": {"@type": "Answer", "text": "Al terminar, copia el párrafo listo en formato APA 7 o descarga la tabla editable en Word (.docx). Incluye el N inicial, cuántos casos se excluyeron y bajo qué criterio, y la comparativa de fiabilidad antes y después de la depuración, siguiendo las recomendaciones de Ward y Meade (2023)."}}, {"@type": "Question", "name": "¿Es seguro usar esta herramienta con datos de mi tesis o empresa? ¿Se suben a algún servidor?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo el procesamiento corre localmente en tu navegador (cero bytes enviados a servidores externos). Cumple con arquitectura Zero-PII apta para comités de ética (CEISH/IRB), LOPDP, LFPDPPP y GDPR."}}]}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
@@ -199,8 +55,8 @@
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/bivec-accion.js?v=20261231v467" defer></script>
-<script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/#webpage", "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp", "width": 1200, "height": 662, "encodingFormat": "image/webp", "caption": "Ejemplo de encuesta limpia: 300 respuestas, 257 válidas y 43 por revisar, con la fiabilidad antes y después", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
-<script type="application/ld+json" data-bvc="ref">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/#webpage", "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/", "citation": [{"@type": "ScholarlyArticle", "name": "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577–596.", "sameAs": "https://doi.org/10.1146/annurev-psych-040422-045007"}, {"@type": "ScholarlyArticle", "name": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.", "sameAs": "https://doi.org/10.1037/a0028085"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/#webpage", "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp", "url": "https://somosbivec.com/herramientas/img/ejemplo-limpiar-encuesta-likert.webp", "width": 1200, "height": 662, "encodingFormat": "image/webp", "caption": "Ejemplo de encuesta limpia: 300 respuestas, 257 válidas y 43 por revisar, con la fiabilidad antes y después", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}, "citation": [{"@type": "ScholarlyArticle", "name": "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577–596.", "sameAs": "https://doi.org/10.1146/annurev-psych-040422-045007"}, {"@type": "ScholarlyArticle", "name": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.", "sameAs": "https://doi.org/10.1037/a0028085"}]}</script>
+
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
@@ -455,7 +311,7 @@
         <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
         <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/studio/">BIVEC Studio (600 DPI · Gráficas · Tabla 1)</a>
-        <a href="/herramientas/">24 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/">Calculadoras APA 7 gratis</a>
         <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>

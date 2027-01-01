@@ -277,14 +277,14 @@
         ],
         pt: [
           "Sou a alma da festa.", "Sinto pouca preocupação pelos outros.", "Estou sempre preparado(a).", "Fico estressado(a) com facilidade.", "Tenho um vocabulário rico.",
-          "Não falo muito.", "Interesso-me pelas pessoas.", "Deixo minhas coisas espalhadas por aí.", "Fico relaxado(a) na maior parte do tempo.", "Tenho dificuldade para entender ideias abstratas.",
-          "Sinto-me à vontade perto das pessoas.", "Insulto as pessoas.", "Presto atenção aos detalhes.", "Preocupo-me com as coisas.", "Tenho uma imaginação muito fértil.",
-          "Prefiro ficar em segundo plano.", "Solidarizo-me com os sentimentos dos outros.", "Faço bagunça nas coisas.", "Raramente me sinto triste.", "Não me interesso por ideias abstratas.",
-          "Inicio conversas facilmente.", "Não me interesso pelos problemas dos outros.", "Faço minhas tarefas imediatamente.", "Perturbo-me com facilidade.", "Tenho excelentes ideias.",
+          "Não falo muito.", "Me interesso pelas pessoas.", "Deixo minhas coisas espalhadas por aí.", "Fico relaxado(a) na maior parte do tempo.", "Tenho dificuldade para entender ideias abstratas.",
+          "Me sinto à vontade perto das pessoas.", "Insulto as pessoas.", "Presto atenção aos detalhes.", "Me preocupo com as coisas.", "Tenho uma imaginação muito fértil.",
+          "Prefiro ficar em segundo plano.", "Me solidarizo com os sentimentos dos outros.", "Faço bagunça nas coisas.", "Raramente me sinto triste.", "Não me interesso por ideias abstratas.",
+          "Inicio conversas facilmente.", "Não me interesso pelos problemas dos outros.", "Faço minhas tarefas imediatamente.", "Fico perturbado(a) com facilidade.", "Tenho excelentes ideias.",
           "Tenho pouco a dizer.", "Tenho um coração sensível.", "Muitas vezes esqueço de devolver as coisas ao lugar certo.", "Fico chateado(a) facilmente.", "Não tenho boa imaginação.",
           "Converso com muitas pessoas diferentes em festas.", "Na verdade não me interesso pelos outros.", "Gosto de organização e ordem.", "Mudo muito de humor.", "Entendo as coisas rapidamente.",
           "Não gosto de chamar atenção para mim.", "Reservo tempo para ajudar os outros.", "Fujo das minhas obrigações.", "Tenho mudanças frequentes de humor.", "Uso palavras difíceis ou elaboradas.",
-          "Não me importo em ser o centro das atenções.", "Sinto as emoções das outras pessoas.", "Sigo uma rotina ou cronograma.", "Irrito-me facilmente.", "Dedico tempo para refletir sobre as coisas.",
+          "Não me importo em ser o centro das atenções.", "Sinto as emoções das outras pessoas.", "Sigo uma rotina ou cronograma.", "Me irrito facilmente.", "Dedico tempo para refletir sobre as coisas.",
           "Fico quieto(a) perto de desconhecidos.", "Faço as pessoas se sentirem à vontade.", "Sou exigente e cuidadoso(a) no meu trabalho.", "Muitas vezes me sinto desanimado(a).", "Sou cheio(a) de ideias."
         ],
         fr: [
