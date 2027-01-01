@@ -1338,16 +1338,24 @@
     out.push('<rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/>');
     // Title + subtitle
     out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">' + escXml(L.title) + '</text>');
-    var subText = "Model: " + res.main.method + (res.main.test === "knha" ? " (HKSJ)" : " (Wald)")
+    var modWord = lang === "es" ? "Modelo" : (lang === "pt" ? "Modelo" : (lang === "fr" ? "Modèle" : "Model"));
+    var subText = modWord + ": " + res.main.method + (res.main.test === "knha" ? " (HKSJ)" : " (Wald)")
       + " · k = " + k + " · I² = " + fmtNum(res.main.I2, 1, lang) + "% · τ² = " + fmtNum(res.main.tau2, 4, lang)
       + " · Q(" + res.main.df + ") = " + fmtNum(res.main.Q, 2, lang) + ", p " + (res.main.pQ < 0.001 ? fmtPval(res.main.pQ, lang) : "= " + fmtPval(res.main.pQ, lang));
     out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">' + escXml(subText) + '</text>');
 
     // Column headers
     var hdrY = 66;
+    var axisHdr = useBack
+      ? (res.isRatio
+          ? (res.measure === "OR"
+              ? ({ es: "Odds Ratio (escala log)", pt: "Odds Ratio (escala log)", fr: "Odds Ratio (échelle log)", en: "Odds Ratio (log scale)" }[lang] || "Odds Ratio (log scale)")
+              : ({ es: "Razón de Riesgos (escala log)", pt: "Razão de Riscos (escala log)", fr: "Risque Relatif (échelle log)", en: "Risk Ratio (log scale)" }[lang] || "Risk Ratio (log scale)"))
+          : ({ es: "Correlación r", pt: "Correlação r", fr: "Corrélation r", en: "Correlation r" }[lang] || "Correlation r"))
+      : ({ es: "Tamaño del efecto (IC 95 %)", pt: "Tamanho do efeito (IC 95%)", fr: "Taille d'effet (IC 95 %)", en: "Effect Size (95% CI)" }[lang] || "Effect Size (95% CI)");
     out.push('<line x1="16" y1="' + (hdrY + 6) + '" x2="' + (W - 16) + '" y2="' + (hdrY + 6) + '" stroke="#0F172A" stroke-width="1.4"/>');
     out.push('<text x="20" y="' + hdrY + '" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">' + escXml(L.study) + '</text>');
-    out.push('<text x="' + ((plotL + plotR) / 2) + '" y="' + hdrY + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">' + escXml(useBack ? (res.isRatio ? (res.measure === "OR" ? "Odds Ratio (log scale)" : "Risk Ratio (log scale)") : "Correlation r") : "Effect Size (95% CI)") + '</text>');
+    out.push('<text x="' + ((plotL + plotR) / 2) + '" y="' + hdrY + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">' + escXml(axisHdr) + '</text>');
     out.push('<text x="' + colEst + '" y="' + hdrY + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">' + escXml(L.effect) + '</text>');
     out.push('<text x="' + colWt + '" y="' + hdrY + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">' + escXml(L.weight) + '</text>');
 

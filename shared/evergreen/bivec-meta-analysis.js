@@ -412,7 +412,7 @@
       '      <option value="IV_RATIO">Pre-computed Ratio (OR/RR/HR, 95% CI)</option>',
       '    </select></div>',
       '    <div class="bm-field"><label for="bmModel">' + esc(T.modelLbl) + '</label><select id="bmModel">',
-      '      <option value="REML" selected>Random-Effects (REML · default)</option>',
+      '      <option value="REML" selected>Random-Effects (REML)</option>',
       '      <option value="DL">Random-Effects (DerSimonian-Laird)</option>',
       '      <option value="PM">Random-Effects (Paule-Mandel)</option>',
       '      <option value="FE">Fixed-Effect (Inverse-Variance)</option>',

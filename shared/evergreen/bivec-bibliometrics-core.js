@@ -1094,55 +1094,88 @@
     out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">' + escXml(title) + '</text>');
     out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">Nodes: ' + net.nodes.length + ' · Links: ' + net.edges.length + ' · Louvain Clusters: ' + net.numClusters + ' · Modularity Q = ' + net.modularity.toFixed(3) + ' · Association Strength</text>');
 
+    // Pairwise screen-space node separation so dense clusters stay airy and readable
+    var pts = net.nodes.map(function (nd) {
+      var rad = 6 + 14 * Math.sqrt(nd.weight / maxW);
+      return { nd: nd, x: cx0 + nd.x * rx, y: cy0 + nd.y * ry, rad: rad };
+    });
+    for (var sepIt = 0; sepIt < 35; sepIt++) {
+      for (var sa = 0; sa < pts.length; sa++) {
+        for (var sb = sa + 1; sb < pts.length; sb++) {
+          var sdx = pts[sa].x - pts[sb].x, sdy = pts[sa].y - pts[sb].y;
+          var sdist = Math.sqrt(sdx * sdx + sdy * sdy) + 0.01;
+          var minD = pts[sa].rad + pts[sb].rad + 14;
+          if (sdist < minD) {
+            var push = (minD - sdist) * 0.45;
+            var ux = sdx / sdist, uy = sdy / sdist;
+            pts[sa].x = Math.max(pL + 20, Math.min(pR - 20, pts[sa].x + ux * push));
+            pts[sa].y = Math.max(pT + 20, Math.min(pB - 20, pts[sa].y + uy * push));
+            pts[sb].x = Math.max(pL + 20, Math.min(pR - 20, pts[sb].x - ux * push));
+            pts[sb].y = Math.max(pT + 20, Math.min(pB - 20, pts[sb].y - uy * push));
+          }
+        }
+      }
+    }
+
     // Edges (curved quadratic Bezier, top 240 strongest to stay razor-sharp)
     var sortedEdges = net.edges.slice().sort(function (a, b) { return b.weight - a.weight; }).slice(0, 240);
     var maxEW = sortedEdges.length ? sortedEdges[0].weight : 1;
     for (var ei = 0; ei < sortedEdges.length; ei++) {
       var e = sortedEdges[ei];
-      var u = net.nodes[e.source], v = net.nodes[e.target];
-      var x1 = cx0 + u.x * rx, y1 = cy0 + u.y * ry;
-      var x2 = cx0 + v.x * rx, y2 = cy0 + v.y * ry;
+      var pu = pts[e.source], pv = pts[e.target];
+      var x1 = pu.x, y1 = pu.y, x2 = pv.x, y2 = pv.y;
       var mx = (x1 + x2) / 2 + (y2 - y1) * 0.08;
       var my = (y1 + y2) / 2 - (x2 - x1) * 0.08;
       var col = (viewMode === "overlay")
         ? "#94A3B8"
-        : (u.cluster === v.cluster ? CLUSTER_PALETTE[u.cluster % CLUSTER_PALETTE.length] : "#CBD5E1");
+        : (pu.nd.cluster === pv.nd.cluster ? CLUSTER_PALETTE[pu.nd.cluster % CLUSTER_PALETTE.length] : "#CBD5E1");
       var sw = Math.max(0.7, Math.min(3.5, 0.7 + 2.6 * (e.weight / maxEW)));
       out.push('<path d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-opacity="0.34" stroke-width="' + sw.toFixed(2) + '"/>');
     }
 
     // Nodes (interactive data-node-id for browser drill-down!)
-    var byWeight = net.nodes.slice().sort(function (a, b) { return a.weight - b.weight; });
+    var byWeight = pts.slice().sort(function (a, b) { return a.nd.weight - b.nd.weight; });
     for (var ni = 0; ni < byWeight.length; ni++) {
-      var nd = byWeight[ni];
-      var nx = cx0 + nd.x * rx, ny = cy0 + nd.y * ry;
-      var rad = 6 + 15 * Math.sqrt(nd.weight / maxW);
+      var pnd = byWeight[ni], nd = pnd.nd;
       var fill = viewMode === "overlay"
         ? yearToViridis(nd.avgYear, yMin, yMax)
         : CLUSTER_PALETTE[nd.cluster % CLUSTER_PALETTE.length];
-      out.push('<circle data-node-id="' + nd.id + '" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + fill + '" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.6" style="cursor:pointer"><title>' + escXml(nd.label + " (occ=" + nd.weight + ", avg yr=" + nd.avgYear.toFixed(1) + ")") + '</title></circle>');
+      out.push('<circle data-node-id="' + nd.id + '" cx="' + pnd.x.toFixed(1) + '" cy="' + pnd.y.toFixed(1) + '" r="' + pnd.rad.toFixed(1) + '" fill="' + fill + '" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.6" style="cursor:pointer"><title>' + escXml(nd.label + " (occ=" + nd.weight + ", avg yr=" + nd.avgYear.toFixed(1) + ")") + '</title></circle>');
     }
 
-    // Greedy AABB collision-free labels sorted by descending weight
+    // 4-slot strict zero-overlap AABB label placement sorted by descending weight
     var placed = [];
-    var descNodes = net.nodes.slice().sort(function (a, b) { return b.weight - a.weight; });
-    for (var li = 0; li < descNodes.length; li++) {
-      var ln = descNodes[li];
-      var lx = cx0 + ln.x * rx, ly = cy0 + ln.y * ry;
-      var rad2 = 6 + 15 * Math.sqrt(ln.weight / maxW);
-      var fSize = Math.max(9.5, Math.min(13.5, 9.5 + 3.8 * (ln.weight / maxW)));
-      var txt = ln.label.length > 26 ? ln.label.slice(0, 25) + "…" : ln.label;
-      var bw = txt.length * fSize * 0.56 + 6;
-      var bh = fSize + 4;
-      var box = { x1: lx - bw / 2, x2: lx + bw / 2, y1: ly - rad2 - bh - 1, y2: ly - rad2 - 1 };
-      var collides = false;
-      for (var pi = 0; pi < placed.length; pi++) {
-        var pb = placed[pi];
-        if (!(box.x2 < pb.x1 || box.x1 > pb.x2 || box.y2 < pb.y1 || box.y1 > pb.y2)) { collides = true; break; }
+    var descPts = pts.slice().sort(function (a, b) { return b.nd.weight - a.nd.weight; });
+    for (var li = 0; li < descPts.length; li++) {
+      var pl = descPts[li], ln = pl.nd;
+      var fSize = Math.max(9.5, Math.min(13, 9.5 + 3.2 * (ln.weight / maxW)));
+      var txt = ln.label;
+      if (txt.length > 26) {
+        var cut = txt.lastIndexOf(" ", 24);
+        txt = (cut > 10 ? txt.slice(0, cut) : txt.slice(0, 23)) + "…";
       }
-      if (!collides || li < 8) {
-        placed.push(box);
-        out.push('<text x="' + lx.toFixed(1) + '" y="' + (ly - rad2 - 4).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="' + fSize.toFixed(1) + '" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" style="pointer-events:none">' + escXml(txt) + '</text>');
+      var bw = txt.length * fSize * 0.58 + 10;
+      var bh = fSize + 6;
+      var candidates = [
+        { tx: pl.x, ty: pl.y - pl.rad - 5, anc: "middle", box: { x1: pl.x - bw / 2, x2: pl.x + bw / 2, y1: pl.y - pl.rad - bh - 3, y2: pl.y - pl.rad - 1 } },
+        { tx: pl.x, ty: pl.y + pl.rad + fSize + 3, anc: "middle", box: { x1: pl.x - bw / 2, x2: pl.x + bw / 2, y1: pl.y + pl.rad + 1, y2: pl.y + pl.rad + bh + 3 } },
+        { tx: pl.x + pl.rad + 5, ty: pl.y + fSize * 0.35, anc: "start", box: { x1: pl.x + pl.rad + 3, x2: pl.x + pl.rad + bw + 3, y1: pl.y - bh / 2, y2: pl.y + bh / 2 } },
+        { tx: pl.x - pl.rad - 5, ty: pl.y + fSize * 0.35, anc: "end", box: { x1: pl.x - pl.rad - bw - 3, x2: pl.x - pl.rad - 3, y1: pl.y - bh / 2, y2: pl.y + bh / 2 } }
+      ];
+      for (var ci0 = 0; ci0 < candidates.length; ci0++) {
+        var cand = candidates[ci0];
+        var b0 = cand.box;
+        if (b0.x1 < 12 || b0.x2 > W - 12 || b0.y1 < pT - 12 || b0.y2 > pB + 16) continue;
+        var hit = false;
+        for (var pi = 0; pi < placed.length; pi++) {
+          var pb = placed[pi];
+          if (!(b0.x2 < pb.x1 || b0.x1 > pb.x2 || b0.y2 < pb.y1 || b0.y1 > pb.y2)) { hit = true; break; }
+        }
+        if (!hit) {
+          placed.push(b0);
+          out.push('<text x="' + cand.tx.toFixed(1) + '" y="' + cand.ty.toFixed(1) + '" text-anchor="' + cand.anc + '" font-family="Inter,Arial,sans-serif" font-size="' + fSize.toFixed(1) + '" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke" style="pointer-events:none">' + escXml(txt) + '</text>');
+          break;
+        }
       }
     }
 
@@ -1191,23 +1224,43 @@
     out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">' + escXml(title) + '</text>');
     out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">Callon et al. (1991) · Bubble area proportional to cluster occurrences · Origin at median</text>');
     out.push('<rect x="' + pL + '" y="' + pT + '" width="' + pW + '" height="' + pH + '" fill="#F8FAFC" stroke="#CBD5E1"/>');
-    // Quadrant crosshairs
     out.push('<line x1="' + xMid.toFixed(1) + '" y1="' + pT + '" x2="' + xMid.toFixed(1) + '" y2="' + pB + '" stroke="#64748B" stroke-dasharray="5 4"/>');
     out.push('<line x1="' + pL + '" y1="' + yMid.toFixed(1) + '" x2="' + pR + '" y2="' + yMid.toFixed(1) + '" stroke="#64748B" stroke-dasharray="5 4"/>');
-    // Quadrant corner labels
     out.push('<text x="' + (pL + 10) + '" y="' + (pT + 18) + '" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#64748B">NICHE THEMES</text>');
     out.push('<text x="' + (pR - 10) + '" y="' + (pT + 18) + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">MOTOR THEMES</text>');
     out.push('<text x="' + (pL + 10) + '" y="' + (pB - 10) + '" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#B45309">EMERGING / DECLINING</text>');
     out.push('<text x="' + (pR - 10) + '" y="' + (pB - 10) + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">BASIC / TRANSVERSAL</text>');
 
     var maxOcc = Math.max.apply(null, net.themes.map(function (t) { return t.totalOcc; }).concat([1]));
-    net.themes.forEach(function (t) {
-      var tx = xOf(t.centrality), ty = yOf(t.density);
-      var rad = 14 + 26 * Math.sqrt(t.totalOcc / maxOcc);
+    var bubs = net.themes.map(function (t) {
+      var rad = 18 + 20 * Math.sqrt(t.totalOcc / maxOcc);
+      return { t: t, x: xOf(t.centrality), y: yOf(t.density), rad: rad };
+    });
+    // Relax bubble screen positions so labels never collide
+    for (var it = 0; it < 50; it++) {
+      for (var ba = 0; ba < bubs.length; ba++) {
+        for (var bb = ba + 1; bb < bubs.length; bb++) {
+          var dx = bubs[ba].x - bubs[bb].x, dy = bubs[ba].y - bubs[bb].y;
+          var dist = Math.sqrt(dx * dx + dy * dy) + 0.01;
+          var need = bubs[ba].rad + bubs[bb].rad + 28;
+          if (dist < need) {
+            var mv = (need - dist) * 0.45;
+            var ux = dx / dist, uy = dy / dist;
+            bubs[ba].x = Math.max(pL + 74, Math.min(pR - 74, bubs[ba].x + ux * mv));
+            bubs[ba].y = Math.max(pT + 46, Math.min(pB - 46, bubs[ba].y + uy * mv));
+            bubs[bb].x = Math.max(pL + 74, Math.min(pR - 74, bubs[bb].x - ux * mv));
+            bubs[bb].y = Math.max(pT + 46, Math.min(pB - 46, bubs[bb].y - uy * mv));
+          }
+        }
+      }
+    }
+    bubs.forEach(function (b) {
+      var t = b.t;
       var col = CLUSTER_PALETTE[t.cluster % CLUSTER_PALETTE.length];
-      out.push('<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + col + '" fill-opacity="0.22" stroke="' + col + '" stroke-width="2"/>');
-      out.push('<text x="' + tx.toFixed(1) + '" y="' + (ty - 2).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">' + escXml(t.label.slice(0, 26)) + '</text>');
-      out.push('<text x="' + tx.toFixed(1) + '" y="' + (ty + 11).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#475569">occ=' + t.totalOcc + ' · yr ' + t.avgYear.toFixed(1) + '</text>');
+      var mainTerm = (t.topTerms && t.topTerms[0]) ? t.topTerms[0] : t.label;
+      out.push('<circle cx="' + b.x.toFixed(1) + '" cy="' + b.y.toFixed(1) + '" r="' + b.rad.toFixed(1) + '" fill="' + col + '" fill-opacity="0.22" stroke="' + col + '" stroke-width="2"/>');
+      out.push('<text x="' + b.x.toFixed(1) + '" y="' + (b.y - 2).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.6" paint-order="stroke">' + escXml(mainTerm) + '</text>');
+      out.push('<text x="' + b.x.toFixed(1) + '" y="' + (b.y + 11).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.3" fill="#334155">C' + (t.cluster + 1) + ' · occ=' + t.totalOcc + ' · ' + t.avgYear.toFixed(0) + '</text>');
     });
 
     out.push('<text x="' + ((pL + pR) / 2) + '" y="' + (pB + 32) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Relevance Degree (Callon Centrality) →</text>');
