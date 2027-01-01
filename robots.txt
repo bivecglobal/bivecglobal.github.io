@@ -153,9 +153,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 # https://somosbivec.com/feed.xml
 # https://somosbivec.com/.well-known/agent-skills/index.json
 # https://somosbivec.com/funding.json
-Sitemap: https://somosbivec.com/sitemap.xml
-Sitemap: https://somosbivec.com/sitemap-docs.xml
+# Sitemap maestro heredado (mantenido en disco por compatibilidad): https://somosbivec.com/sitemap.xml
 Sitemap: https://somosbivec.com/sitemap-es.xml
 Sitemap: https://somosbivec.com/sitemap-en.xml
 Sitemap: https://somosbivec.com/sitemap-pt.xml
 Sitemap: https://somosbivec.com/sitemap-fr.xml
+Sitemap: https://somosbivec.com/sitemap-docs.xml
