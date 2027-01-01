@@ -335,7 +335,7 @@ def build_pdf_html(spec):
     <h2>{esc(u['cite_h'])}</h2>
     <p class="sub">{esc(spec['ref'])}<br/>BIVEC Open Lab. (2026). <em>{nb(esc(spec['title']))}</em> [{IMPR[lang]}]. https://somosbivec.com{esc(spec['page_url'])}</p>
 
-    <div class="cta">{u['cta_p'].format(url=esc(spec['page_url']))}</div>
+    <div class="cta">{spec.get('cta') or u['cta_p'].format(url=esc(spec['page_url']))}</div>
   </div>
 </body>
 </html>"""
@@ -469,6 +469,8 @@ def make_specs():
             "out": out, "lang": lang, "code": "DASS-21", "title": title, "pdf_title": pt, "pdf_desc": pd,
             "page_url": url, "prompt": dass["prompt"][lang], "items": dass["items"][lang],
             "options": dass["opts"][lang], "values": [0, 1, 2, 3],
+            # Sin invitar a hacerlo en línea: el DASS-21 solo se ofrece en PDF.
+            "cta": {"es": "Cómo se puntúa y quién puede aplicarlo:", "en": "How to score it and who can administer it:", "pt": "Como pontuar e quem pode aplicar:", "fr": "Cotation et conditions de passation :"}[lang] + f" <strong>https://somosbivec.com{url}</strong>",
             "scoring_html": dass_rule[lang], "bands": dass_bands[lang],
             "worksheet": [("D (×2)", "3, 5, 10, 13, 16, 17, 21"), ("A (×2)", "2, 4, 7, 9, 15, 19, 20"), ("S (×2)", "1, 6, 8, 11, 12, 14, 18")],
             "clinical": True,

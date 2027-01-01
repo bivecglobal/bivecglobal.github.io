@@ -295,7 +295,9 @@ const EVERGREEN_PATHS = [
         assert(html.includes(`hreflang="pt" href="${SITE}${cluster[2]}"`), `${rel}: missing hreflang pt`);
         assert(html.includes(`hreflang="x-default" href="${SITE}${cluster[0]}"`), `${rel}: missing x-default`);
         assert(!emojiRe.test(html), `${rel}: raw OS color emoji detected`);
-        assert(html.includes('id="bevRoot"'), `${rel}: missing #bevRoot mount`);
+        // El DASS-21 solo se ofrece en PDF: sus autores no permiten el test abierto al público.
+        if (/dass-21/.test(rel)) assert(!/bevRoot|bivec-clinical-scales/.test(html) && /DASS-21[^"]*\.pdf/.test(html), `${rel}: DASS-21 must stay PDF-only`);
+        else assert(html.includes('id="bevRoot"'), `${rel}: missing #bevRoot mount`);
         assert(sm.includes(`<loc>${SITE}${u}</loc>`), `${u} missing from sitemap.xml`);
         const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
         assert(ldBlocks.length >= 3, `${rel}: expected 3 JSON-LD blocks`);

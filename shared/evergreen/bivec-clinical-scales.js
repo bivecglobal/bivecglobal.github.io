@@ -485,7 +485,8 @@
 
   function mount(rootId, scaleId, lang) {
     var root = document.getElementById(rootId);
-    if (!root || !SCALES[scaleId]) return;
+    // DASS-21: solo PDF. Sus autores piden no ofrecerlo en webs abiertas ni mostrar el puntaje a quien responde.
+    if (!root || !SCALES[scaleId] || scaleId === "dass21") return;
     var T = UI[lang] || UI.es;
     var S = SCALES[scaleId];
     var items = S.items[lang] || S.items.es;
