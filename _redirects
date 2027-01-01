@@ -96,3 +96,10 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /inicio/ / 301
 /en/favicon.svg /favicon.svg 301
 /pt/favicon.svg /favicon.svg 301
+/terms /en/terms/ 301
+/terms/ /en/terms/ 301
+/privacy /en/privacy/ 301
+/privacy/ /en/privacy/ 301
+/contact /nosotros/ 301
+/contact/ /nosotros/ 301
+

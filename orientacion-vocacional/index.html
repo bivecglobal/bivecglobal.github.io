@@ -163,6 +163,7 @@
     .t-out-v { font-size:1.125rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; margin-top:2px; }
     .t-out-v.ok { color:var(--ok); }
     .apa-out { background:#fff; border:1px solid var(--line); border-radius:12px; padding:0.85rem 0.95rem; font-size:0.8125rem; color:var(--ink); line-height:1.58; }
+    #expOut { min-height:7.5rem; }
     @media (max-width: 860px) { .tools-grid { grid-template-columns:minmax(0,1fr); } }
     @media (max-width: 480px) { .t-in-row { grid-template-columns:minmax(0,1fr); } }
 
@@ -570,11 +571,11 @@
         <div class="t-in-row">
           <div class="t-field">
             <label for="expCountry">País (22 jurisdicciones)</label>
-            <select id="expCountry" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font:inherit;font-size:0.8125rem;text-overflow:ellipsis;"></select>
+            <select id="expCountry" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font:inherit;font-size:0.8125rem;text-overflow:ellipsis;"><option value="MX">México (MX)</option></select>
           </div>
           <div class="t-field">
             <label for="expCluster">Familia profesional (CINE-F)</label>
-            <select id="expCluster" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font:inherit;font-size:0.8125rem;text-overflow:ellipsis;"></select>
+            <select id="expCluster" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font:inherit;font-size:0.8125rem;text-overflow:ellipsis;"><option value="0">Ingeniería de Software, Sistemas y Ciberseguridad (I-C-R)</option></select>
           </div>
         </div>
         <div id="expOut" class="apa-out"><strong>México · Ingeniería de Software, Sistemas y Ciberseguridad (RIASEC I-C-R · CINE-F 0613):</strong> $21.600 – $25.000 MXN/mes · Fuente: INEGI ENOE / STPS-OLA. Selecciona cualquier país y carrera arriba para actualizar.</div>

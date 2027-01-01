@@ -659,7 +659,6 @@
     var val0to4 = Math.max(0, Math.min(4, Number(btnVal1to5) - 1));
     var elapsed = recordTiming(state.curIdx, val0to4);
     state.answers[state.curIdx] = val0to4;
-    saveOpenProgress();
 
     document.querySelectorAll("#scaleRow .scale-opt").forEach(function (btn) {
       var v = Number(btn.getAttribute("data-v"));
@@ -669,6 +668,7 @@
     if (elapsed < 900) {
       state.fastStreak++;
       if (state.fastStreak >= 4 && state.speedNudgeCount < 2 && (state.curIdx - state.speedLastNudgeIdx) >= 10 && state.curIdx < 28) {
+        setTimeout(saveOpenProgress, 0);
         openSpeedModal();
         return;
       }
@@ -682,6 +682,7 @@
     if (row) row.classList.add("cooling");
     if (qt) qt.classList.add("fading");
 
+    setTimeout(saveOpenProgress, 0);
     setTimeout(function () {
       advanceAfterAnswer();
       if (qt) qt.classList.remove("fading");
