@@ -403,7 +403,8 @@
     let tieSum = 0;
     for (const t of tieGroups) tieSum += t * t * t - t;
     const denom = 1 - tieSum / (N * N * N - N);
-    if (denom > 0) H /= denom;
+    if (denom <= 1e-12) return { H: 0, df: k - 1, p: 1, meanRanks, N, tieSum };
+    H /= denom;
     return { H: Math.max(0, H), df: k - 1, p: chi2Sf(Math.max(0, H), k - 1), meanRanks, N, tieSum };
   }
 
@@ -845,22 +846,34 @@
     const anyNonNormal = groups.some(g => g.values.length >= 3 && Number.isFinite(g.shapiro.p) && g.shapiro.p < 0.05);
     const nonParam = testMode === "nonparam" ? true : (testMode === "param" ? false : anyNonNormal);
 
-    let omnibus = { test: "None", stat: NaN, df: "", p: NaN };
+    let omnibus = { test: "None", stat: null, df: "", p: null };
     if (groups.length === 2) {
-      if (nonParam) {
+      const needRank = nonParam || groups.some(g => g.values.length < 2);
+      if (needRank) {
         const mw = mannWhitneyU(groups[0].values, groups[1].values, false);
-        omnibus = { test: "Mann-Whitney U", stat: mw.U, df: "", p: mw.p };
+        omnibus = { test: "Mann-Whitney U", stat: Number.isFinite(mw.U) ? mw.U : 0, df: "", p: Number.isFinite(mw.p) ? mw.p : 1 };
       } else {
         const wt = welchTTest(groups[0].values, groups[1].values, false);
-        omnibus = { test: "Welch t-test", stat: wt.stat, df: wt.df.toFixed(1), p: wt.p };
+        if (Number.isFinite(wt.stat) && Number.isFinite(wt.df)) {
+          omnibus = { test: "Welch t-test", stat: wt.stat, df: wt.df.toFixed(1), p: wt.p };
+        } else {
+          const mw = mannWhitneyU(groups[0].values, groups[1].values, false);
+          omnibus = { test: "Mann-Whitney U", stat: Number.isFinite(mw.U) ? mw.U : 0, df: "", p: Number.isFinite(mw.p) ? mw.p : 1 };
+        }
       }
     } else if (groups.length >= 3) {
-      if (nonParam) {
+      const needRank = nonParam || groups.filter(g => g.values.length >= 2).length < 2;
+      if (needRank) {
         const kw = kruskalWallis(groups.map(g => g.values));
-        omnibus = { test: "Kruskal-Wallis", stat: kw.H, df: String(kw.df), p: kw.p };
+        omnibus = { test: "Kruskal-Wallis", stat: Number.isFinite(kw.H) ? kw.H : 0, df: String(kw.df), p: Number.isFinite(kw.p) ? kw.p : 1 };
       } else {
         const an = oneWayAnova(groups.map(g => g.values));
-        omnibus = { test: "One-way ANOVA", stat: an.F, df: an.df1 + ", " + an.df2, p: an.p };
+        if (Number.isFinite(an.F) && Number.isFinite(an.p)) {
+          omnibus = { test: "One-way ANOVA", stat: an.F, df: an.df1 + ", " + an.df2, p: an.p };
+        } else {
+          const kw = kruskalWallis(groups.map(g => g.values));
+          omnibus = { test: "Kruskal-Wallis", stat: Number.isFinite(kw.H) ? kw.H : 0, df: String(kw.df), p: Number.isFinite(kw.p) ? kw.p : 1 };
+        }
       }
     }
 
@@ -1181,7 +1194,7 @@
           }
           if (val < 0.5) return steps[i].t;
         }
-        return NaN; // Not reached (NR)
+        return null; // Not reached (NR)
       };
       // Binary search for atRiskAt(tMark) -> O(log N)
       const atRiskAt = (tMark) => {
@@ -1207,7 +1220,7 @@
     // Single-pass O(N log N) K-group Log-Rank, Breslow & Tarone-Ware computed simultaneously
     function computeAllWeightedLogRanks() {
       const K = groupNames.length;
-      const empty = { chi2: NaN, df: 0, p: NaN, hr: NaN, hrLo: NaN, hrHi: NaN, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
+      const empty = { chi2: null, df: 0, p: null, hr: null, hrLo: null, hrHi: null, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
       if (K < 2) return { logRank: empty, breslow: empty, taroneWare: empty };
       const gIdxMap = new Map();
       groupNames.forEach((gn, idx) => gIdxMap.set(gn, idx));
@@ -1269,18 +1282,21 @@
         const vec = st.OminusE.slice(0, d);
         const Vsub = st.V.slice(0, d).map(row => row.slice(0, d));
         const Vinv = invertMatrix(Vsub);
-        if (!Vinv) return { chi2: 0, df: d, p: 1, hr: NaN, hrLo: NaN, hrHi: NaN, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
+        if (!Vinv) return { chi2: 0, df: d, p: 1, hr: null, hrLo: null, hrHi: null, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
         let chi2 = 0;
         for (let i = 0; i < d; i++) for (let j = 0; j < d; j++) chi2 += vec[i] * Vinv[i][j] * vec[j];
-        chi2 = Math.max(0, chi2);
+        chi2 = Number.isFinite(chi2) ? Math.max(0, chi2) : 0;
         // 2-group Mantel-Haenszel / Peto Hazard Ratio approximation (explicitly labeled non-Cox)
-        let hr = NaN, hrLo = NaN, hrHi = NaN;
+        let hr = null, hrLo = null, hrHi = null;
         if (K === 2 && m === "logrank" && st.E_tot[0] > 0 && st.E_tot[1] > 0 && st.V[0][0] > 0) {
           const logHr = (st.O_tot[1] - st.E_tot[1]) / st.V[0][0];
           const seLogHr = 1 / Math.sqrt(st.V[0][0]);
-          hr = Math.exp(logHr);
-          hrLo = Math.exp(logHr - 1.959963984540054 * seLogHr);
-          hrHi = Math.exp(logHr + 1.959963984540054 * seLogHr);
+          const candHr = Math.exp(logHr);
+          const candLo = Math.exp(logHr - 1.959963984540054 * seLogHr);
+          const candHi = Math.exp(logHr + 1.959963984540054 * seLogHr);
+          if (Number.isFinite(candHr) && Number.isFinite(candLo) && Number.isFinite(candHi)) {
+            hr = candHr; hrLo = candLo; hrHi = candHi;
+          }
         }
         return { chi2, df: d, p: chi2Sf(chi2, d), hr, hrLo, hrHi, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
       };

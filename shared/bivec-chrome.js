@@ -255,3 +255,6 @@ if(A&&!A.querySelector(".bvc-lang")){var d=document.createElement("details");d.c
 var M=document.querySelector("#bvcMobDrawer .bvc-mob-list");
 if(M&&!M.querySelector(".bvc-mob-lang")){var m=document.createElement("div");m.className="bvc-mob-lang";m.setAttribute("role","group");m.setAttribute("aria-label",T);m.innerHTML=lista("");M.appendChild(m)}
 })();
+/* Protege campos numéricos contra cambios accidentales al deslizar la rueda del ratón en todo el sitio */
+;(function(){document.addEventListener("wheel",function(){var a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.type==="number")a.blur();},{passive:true});})();
+

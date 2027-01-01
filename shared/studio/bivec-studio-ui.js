@@ -1608,7 +1608,14 @@
 
     async copyTableForWord(btn) {
       const mat = this.buildTableMatrix();
-      const tsv = [mat.headers.join("\t")].concat(mat.rows.map(r => r.cells.join("\t"))).join("\n");
+      const safeTsvCell = (v) => {
+        const s = String(v == null ? "" : v).replace(/[\r\n\t]+/g, " ");
+        const trimmed = s.trimStart();
+        if (/^[=+@]/.test(trimmed)) return "'" + s;
+        if (trimmed.startsWith("-") && !/^(?:-+|-\d+(?:[.,]\d+)?(?:\s*%|\s*\([^)=+@]*\))?)$/.test(trimmed)) return "'" + s;
+        return s;
+      };
+      const tsv = [mat.headers.map(safeTsvCell).join("\t")].concat(mat.rows.map(r => r.cells.map(safeTsvCell).join("\t"))).join("\n");
       const htmlTbl = `<table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:10pt;">
         <thead><tr>${mat.headers.map(h => `<th style="border-top:1.5pt solid #0F172A;border-bottom:1pt solid #0F172A;padding:4px 8px;text-align:left;font-weight:700;">${esc(h)}</th>`).join("")}</tr></thead>
         <tbody>${mat.rows.map((r, ri) => `<tr>${r.cells.map((c, ci) => `<td style="padding:3px 8px;${ri === mat.rows.length - 1 ? "border-bottom:1.5pt solid #0F172A;" : ""}${r.isSub && ci === 0 ? "padding-left:18px;" : ""}${r.isHead ? "font-weight:600;" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -1935,8 +1942,9 @@
       }));
       el.querySelectorAll("[data-dl-extra]").forEach(b => b.addEventListener("click", () => {
         const act = b.getAttribute("data-dl-extra");
-        if (act === "sim-png" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastSimSvgInfo, "bivec_iramuteq_similitud_150dpi.png");
-        if (act === "sim-svg" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastSimSvgInfo, "bivec_iramuteq_similitud.svg");
+        const simStem = ({ es: "similitud", en: "similarity", pt: "similaridade", fr: "similitude", de: "aehnlichkeit" })[this.state.outLang || this.lang] || "similarity";
+        if (act === "sim-png" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastSimSvgInfo, `bivec_iramuteq_${simStem}_150dpi.png`);
+        if (act === "sim-svg" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastSimSvgInfo, `bivec_iramuteq_${simStem}.svg`);
         if (act === "afc-png" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d_150dpi.png");
         if (act === "afc-svg" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d.svg");
       }));

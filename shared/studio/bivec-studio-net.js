@@ -358,6 +358,26 @@
     if (p > 60) throw new Error("Maximum supported variables per network is 60.");
     if (communities && communities.length !== p) throw new Error("communities length must match labels length.");
 
+    function parseNetNumber(raw) {
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : NaN;
+      if (typeof globalThis !== "undefined" && globalThis.BivecStudioIO && typeof globalThis.BivecStudioIO.parseLocaleNumber === "function") {
+        return globalThis.BivecStudioIO.parseLocaleNumber(raw);
+      }
+      let s = String(raw == null ? "" : raw)
+        .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/\uFF0E/g, ".").replace(/\uFF0C/g, ",").replace(/\uFF0B/g, "+")
+        .replace(/[\uFF0D\u2212\u2013\u2014]/g, "-")
+        .replace(/[\u00A0\u202F\s]+/g, "").trim();
+      if (!s) return NaN;
+      if (/^[+-]?,\d+$/.test(s)) s = s.replace(",", "0.");
+      else if (/^[+-]?\.\d+$/.test(s)) s = s.replace(".", "0.");
+      else if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+      else if (/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+      else if (/^[+-]?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+      const n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
     const cleanRows = [];
     for (let r = 0; r < rows.length; r++) {
       const row = rows[r];
@@ -367,7 +387,7 @@
       for (let j = 0; j < p; j++) {
         const v = row[j];
         if (v === null || v === undefined || v === "") { ok = false; break; }
-        const fv = Number(v);
+        const fv = parseNetNumber(v);
         if (!Number.isFinite(fv)) { ok = false; break; }
         vals[j] = fv;
       }

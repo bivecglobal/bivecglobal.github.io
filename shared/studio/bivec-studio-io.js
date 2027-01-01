@@ -86,8 +86,18 @@
   const TRAILING_UNIT_RE = /^([+-]?\s*(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)?\s*\d[\d.,\s]*(?:[eE][+-]?\d+)?)\s*(%|años?|anos?|yrs?|years?|mes(?:es)?|months?|d[ií]as?|days?|kg|mg\/dl|mmol\/l|mmhg|g\/dl|g|cm|mm|m|l\/min|ml|hrs?|h|min|seg|s|pts?|puntos?|bpm|lpm|°c|°f)?$/i;
   const SUMMARY_ROW_RE = /^(total|totales|subtotal|sub-total|promedio|promedios|media|mean|average|sum|suma|resumen|general|global|grand\s+total|n\s*=\s*\d*)$/i;
 
+  function normalizeUnicodeNumChars(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/\uFF0E/g, ".")
+      .replace(/\uFF0C/g, ",")
+      .replace(/\uFF0B/g, "+")
+      .replace(/[\uFF0D\u2212\u2013\u2014]/g, "-")
+      .replace(/[\u00A0\u202F]/g, " ");
+  }
+
   function cleanNumericToken(v) {
-    let s = String(v).replace(/\u00A0/g, " ").trim();
+    let s = normalizeUnicodeNumChars(v).trim();
     if (!s || MISSING_STR_RE.test(s)) return "";
     if (/^\d{1,4}[-\/\.]\d{1,2}[-\/\.]\d{2,4}/.test(s) || /^\+\d{8,}/.test(s.replace(/[\s\-()]/g, ""))) return "";
     const um = TRAILING_UNIT_RE.exec(s);
@@ -108,8 +118,8 @@
       if (/^[+-]?\d+\.\d+[eE][+-]?\d+$/.test(s) || /^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s)) { dotDec += 3; continue; }
       if (/^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) { commaDec += 2; continue; } // e.g. 1.000.000
       if (/^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) { dotDec += 2; continue; }   // e.g. 1,000,000
-      if (/^[+-]?0,\d+$/.test(s)) { commaDec += 2; continue; }               // 0,234 is ALWAYS decimal
-      if (/^[+-]?0\.\d+$/.test(s)) { dotDec += 2; continue; }                // 0.234 is ALWAYS decimal
+      if (/^[+-]?0?,\d+$/.test(s)) { commaDec += 2; continue; }               // 0,234 or ,234 is ALWAYS decimal
+      if (/^[+-]?0?\.\d+$/.test(s)) { dotDec += 2; continue; }                // 0.234 or .234 is ALWAYS decimal
       if (/^[+-]?\d+,\d{1,2}$/.test(s) || /^[+-]?\d+,\d{4,}$/.test(s)) { commaDec++; continue; }
       if (/^[+-]?\d+\.\d{1,2}$/.test(s) || /^[+-]?\d+\.\d{4,}$/.test(s)) { dotDec++; continue; }
       if (/^[+-]?\d{1,3},\d{3}$/.test(s)) {
@@ -140,8 +150,13 @@
     let s = cleanNumericToken(v);
     if (!s) return NaN;
     const mode = decimalMode || "auto";
-    // Unambiguous scientific notation with European decimal comma: e.g. "1,2e-4"
-    if (/^[+-]?\d+,\d+[eE][+-]?\d+$/.test(s)) {
+    // Leading decimal comma/dot (",78" -> "0.78", "-,78" -> "-0.78") from SPSS/AMOS/APA tables
+    if (/^[+-]?,\d+$/.test(s)) {
+      s = s.replace(",", "0.");
+    } else if (/^[+-]?\.\d+$/.test(s)) {
+      s = s.replace(".", "0.");
+    } else if (/^[+-]?\d+,\d+[eE][+-]?\d+$/.test(s)) {
+      // Unambiguous scientific notation with European decimal comma: e.g. "1,2e-4"
       s = s.replace(",", ".");
     } else if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) {
       // European thousands + decimal comma: 1.234,56
@@ -172,7 +187,7 @@
   }
 
   function extractUnitToken(v) {
-    const s = String(v == null ? "" : v).replace(/\u00A0/g, " ").trim();
+    const s = normalizeUnicodeNumChars(v).trim();
     const m = TRAILING_UNIT_RE.exec(s);
     return (m && m[2]) ? m[2].trim() : "";
   }

@@ -249,7 +249,12 @@
   }
 
   function parseLocalizedNum(raw) {
-    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+    var s = String(raw == null ? "" : raw)
+      .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/\uFF0E/g, ".").replace(/\uFF0C/g, ",").replace(/\uFF0B/g, "+")
+      .replace(/[\uFF0D\u2212\u2013\u2014]/g, "-")
+      .trim().replace(/^"|"$/g, "").replace(/[\u00A0\u202F]/g, "").replace(/\s+/g, "");
+    if (s.charAt(0) === "+") s = s.slice(1);
     if (!s) return NaN;
     // Handle leading decimal comma/dot (",78" -> "0.78", "-,78" -> "-0.78") common in SPSS/AMOS/Jamovi
     if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
@@ -599,7 +604,7 @@
     var Z = sdU > 1e-12 ? (diffU >= 0 ? 1 : -1) * Math.max(0, Math.abs(diffU) - 0.5) / sdU : 0;
     var Zraw = sdU > 1e-12 ? diffU / sdU : 0;
     var pAsym = normSf2(Z);
-    var pExact = (N <= 40 && rm.tieSum === 0) ? exactMannWhitneyP(n1, n2, U) : NaN;
+    var pExact = (N <= 40 && rm.tieSum === 0) ? exactMannWhitneyP(n1, n2, U) : null;
     var exactUsed = Number.isFinite(pExact);
     var pU = exactUsed ? pExact : pAsym;
     var rRbSigned = (2 * U1) / (n1 * n2) - 1; // positive when Group 1 > Group 2
@@ -610,11 +615,11 @@
     var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
     var se = Math.sqrt(v1 / n1 + v2 / n2);
     var zeroVariance = se <= 1e-12;
-    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? Infinity : -Infinity) : 0);
+    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? null : 0);
     var dfW = !zeroVariance ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
     var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
     var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
-    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? Infinity : -Infinity) : 0);
+    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? null : 0);
     var gHedges = Number.isFinite(dCohen) ? dCohen * hedgesJ(N - 2) : dCohen;
     return {
       n1: n1, n2: n2, N: N,
@@ -1009,11 +1014,12 @@
     var pj = colSum.map(function (c) { return c / (N * n); });
     var pe = pj.reduce(function (s, p) { return s + p * p; }, 0);
     var denom = 1 - pe;
-    var kappa = denom > 1e-12 ? (pBar - pe) / denom : NaN;
+    var unanimousConstant = denom <= 1e-12;
+    var kappa = !unanimousConstant ? (pBar - pe) / denom : null;
 
     // Exact Fleiss, Nee & Landis (1979) null variance
     var sumPj3 = pj.reduce(function (s, p) { return s + p * p * p; }, 0);
-    var se0 = NaN, z = NaN, pVal = NaN, ci95 = [NaN, NaN];
+    var se0 = null, z = null, pVal = null, ci95 = [null, null];
     if (Number.isFinite(kappa)) {
       var varK0 = (2 / (N * n * (n - 1))) * ((pe - (2 * n - 3) * pe * pe + 2 * (n - 2) * sumPj3) / (denom * denom));
       se0 = Math.sqrt(Math.max(0, varK0));
@@ -1028,7 +1034,7 @@
       var numJ = 0;
       for (var r = 0; r < N; r++) numJ += countMat[r][jIdx] * (n - countMat[r][jIdx]);
       var denJ = N * n * (n - 1) * p * (1 - p);
-      var kj = denJ > 1e-12 ? 1 - numJ / denJ : NaN;
+      var kj = denJ > 1e-12 ? 1 - numJ / denJ : null;
       return {
         label: (catLabels && catLabels[jIdx]) || ("Categoria " + (jIdx + 1)),
         prop: p,
@@ -1038,7 +1044,7 @@
 
     return {
       N: N, nRaters: n, K: K,
-      pBar: pBar, pe: pe, kappa: kappa,
+      pBar: pBar, pe: pe, kappa: kappa, unanimousConstant: unanimousConstant,
       se: se0, z: z, p: pVal, ci95: ci95,
       perCategory: perCat,
       interpretation: landisKoch(kappa)
@@ -1255,14 +1261,14 @@
       var se = sdd / Math.sqrt(n);
       var df = n - 1;
       var zeroVarP = se <= 1e-12;
-      var t = !zeroVarP ? md / se : (Math.abs(md) > 1e-12 ? (md > 0 ? Infinity : -Infinity) : 0);
+      var t = !zeroVarP ? md / se : (Math.abs(md) > 1e-12 ? null : 0);
       var p = !zeroVarP ? tPval2(t, df) : (Math.abs(md) > 1e-12 ? 0 : 1);
       var tCrit = invT(0.05, df);
       var ciDiff = [md - tCrit * se, md + tCrit * se];
-      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? (md > 0 ? Infinity : -Infinity) : 0);
-      var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : dz;
+      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? null : 0);
+      var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : null;
       var sdAv = Math.sqrt((sd1 * sd1 + sd2 * sd2) / 2);
-      var dav = sdAv > 1e-12 ? md / sdAv : NaN;
+      var dav = sdAv > 1e-12 ? md / sdAv : null;
       var rPair = pearsonCore(g1, g2);
       return {
         mode: "paired", n: n, df: df, zeroVariance: zeroVarP,
@@ -1284,14 +1290,14 @@
     var sp = Math.sqrt(sp2);
     var sePool = sp * Math.sqrt(1 / n1 + 1 / n2);
     var zeroVarI = sePool <= 1e-12;
-    var tPool = !zeroVarI ? diff / sePool : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
+    var tPool = !zeroVarI ? diff / sePool : (Math.abs(diff) > 1e-12 ? null : 0);
     var pPool = !zeroVarI ? tPval2(tPool, dfPool) : (Math.abs(diff) > 1e-12 ? 0 : 1);
     var tCritPool = invT(0.05, dfPool);
     var ciPool = [diff - tCritPool * sePool, diff + tCritPool * sePool];
 
     var seWelch = Math.sqrt(v1 / n1 + v2 / n2);
     var zeroVarW = seWelch <= 1e-12;
-    var tWelch = !zeroVarW ? diff / seWelch : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
+    var tWelch = !zeroVarW ? diff / seWelch : (Math.abs(diff) > 1e-12 ? null : 0);
     var dfWelch = !zeroVarW ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : dfPool;
     var pWelch = !zeroVarW ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > 1e-12 ? 0 : 1);
     var tCritWelch = invT(0.05, dfWelch);
@@ -1306,10 +1312,10 @@
     var leveneF = ssWL > 1e-12 ? (ssBL / 1) / (ssWL / (N - 2)) : 0;
     var leveneP = ssWL > 1e-12 ? fPval(leveneF, 1, N - 2) : 1;
 
-    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
-    var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : d;
-    var seD = Number.isFinite(d) ? Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2))) : NaN;
-    var ciD = Number.isFinite(d) ? [d - 1.95996398454 * seD, d + 1.95996398454 * seD] : [NaN, NaN];
+    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? null : 0);
+    var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : null;
+    var seD = Number.isFinite(d) ? Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2))) : null;
+    var ciD = Number.isFinite(d) ? [d - 1.95996398454 * seD, d + 1.95996398454 * seD] : [null, null];
 
     return {
       mode: "independent", n1: n1, n2: n2, N: N, zeroVariance: zeroVarI,
@@ -1627,13 +1633,13 @@
     var ssT = ssB + ssW;
     var dfB = k - 1, dfW = N - k, dfT = N - 1;
     var msB = ssB / dfB, msW = ssW / dfW;
-    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? Infinity : 0);
+    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? null : 0);
     var p = msW > 1e-12 ? fPval(F, dfB, dfW) : (ssB > 1e-12 ? 0 : 1);
     var eta2 = ssT > 1e-12 ? ssB / ssT : 0;
     var omega2 = (ssT + msW) > 1e-12 ? Math.max(0, (ssB - dfB * msW) / (ssT + msW)) : 0;
-    var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : Infinity;
+    var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : null;
 
-    var welchF = NaN, welchDf2 = NaN, welchP = NaN;
+    var welchF = null, welchDf2 = null, welchP = null;
     var welchUnavailable = !gStats.every(function (gs) { return gs.var > 1e-12; });
     var welchNote = welchUnavailable ? "ANOVA de Welch não disponível: pelo menos um grupo tem variância zero (valores constantes)." : null;
     if (!welchUnavailable) {
@@ -1718,16 +1724,16 @@
     }
     var mse = sse / dfRes;
     var see = Math.sqrt(mse);
-    var F = mse > 1e-12 ? (ssr / dfReg) / mse : Infinity;
+    var F = mse > 1e-12 ? (ssr / dfReg) / mse : null;
     var pF = mse > 1e-12 ? fPval(F, dfReg, dfRes) : 0;
     var seB1 = Math.sqrt(mse / sxx);
     var seB0 = Math.sqrt(mse * (1 / n + (mx * mx) / sxx));
-    var tB1 = seB1 > 1e-12 ? b1 / seB1 : (b1 > 0 ? Infinity : -Infinity);
-    var pB1 = seB1 > 1e-12 ? tPval2(tB1, dfRes) : 0;
-    var tB0 = seB0 > 1e-12 ? b0 / seB0 : (b0 > 0 ? Infinity : -Infinity);
-    var pB0 = seB0 > 1e-12 ? tPval2(tB0, dfRes) : 0;
+    var tB1 = seB1 > 1e-12 ? b1 / seB1 : (Math.abs(b1) > 1e-12 ? null : 0);
+    var pB1 = seB1 > 1e-12 ? tPval2(tB1, dfRes) : (Math.abs(b1) > 1e-12 ? 0 : 1);
+    var tB0 = seB0 > 1e-12 ? b0 / seB0 : (Math.abs(b0) > 1e-12 ? null : 0);
+    var pB0 = seB0 > 1e-12 ? tPval2(tB0, dfRes) : (Math.abs(b0) > 1e-12 ? 0 : 1);
     var tCrit = invT(0.05, dfRes);
-    var dw = sse > 1e-12 ? dwNum / sse : NaN;
+    var dw = sse > 1e-12 ? dwNum / sse : null;
     return {
       n: n, dfReg: dfReg, dfRes: dfRes, dfTot: dfTot,
       r: r, R: Math.abs(r), r2: r2, r2Adj: r2Adj, see: see,

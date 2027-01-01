@@ -64,11 +64,31 @@
       .replace(/"/g, "&quot;");
   }
 
+  function normalizeUnicodeNumStr(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/\uFF0E/g, ".").replace(/\uFF0C/g, ",").replace(/\uFF0B/g, "+")
+      .replace(/[\uFF0D\u2212\u2013\u2014]/g, "-")
+      .replace(/[\u00A0\u202F]/g, " ");
+  }
+
+  function normalizeSmartNumeric(raw) {
+    var s = normalizeUnicodeNumStr(raw).trim().replace(/\s+/g, "");
+    if (s.charAt(0) === "+") s = s.slice(1);
+    if (!s) return "";
+    if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+    else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+    else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+    else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+    return s;
+  }
+
   function isNumVal(v) {
     if (v === null || v === undefined) return false;
-    var s = String(v).trim();
+    var s = normalizeSmartNumeric(v);
     if (!s) return false;
-    return Number.isFinite(Number(s.replace(",", ".")));
+    return Number.isFinite(Number(s));
   }
 
   function triggerTextareaUpdate(ta) {
@@ -169,7 +189,7 @@
       return;
     }
     var s = document.createElement("script");
-    s.src = "/shared/studio/bivec-studio-io.js?v=20261227v293";
+    s.src = "/shared/studio/bivec-studio-io.js?v=20261231v467";
     s.setAttribute("data-bvc-si-io", "1");
     s.onload = function () { cb(global.BivecStudioIO); };
     s.onerror = function () { cb(null); };
@@ -214,7 +234,7 @@
           var v = rows[r][valCol];
           if (!g || !isNumVal(v)) continue;
           if (!buckets[g]) { buckets[g] = []; order.push(g); }
-          buckets[g].push(String(v).trim().replace(",", "."));
+          buckets[g].push(normalizeSmartNumeric(v));
         }
         if (order.length >= 2 && order.length <= 12) {
           var maxLen = 0;
@@ -236,7 +256,7 @@
         if (raw === null || raw === undefined) return "";
         var m = matchLikertValue(raw);
         if (m) return String(m.val);
-        return String(raw).trim();
+        return isNumVal(raw) ? normalizeSmartNumeric(raw) : String(raw).trim();
       });
       if (line.some(function (x) { return x !== ""; })) out.push(line.join("\t"));
     }
@@ -317,7 +337,7 @@
       var lines = [gridState.headers.join("\t")];
       gridState.rows.forEach(function (r) {
         if (r.some(function (c) { return String(c).trim() !== ""; })) {
-          lines.push(r.map(function (c) { return String(c).trim(); }).join("\t"));
+          lines.push(r.map(function (c) { return isNumVal(c) ? normalizeSmartNumeric(c) : String(c).trim(); }).join("\t"));
         }
       });
       if (lines.length > 1) {

@@ -35,7 +35,7 @@
       epLbl: "Épocas máx.",
       foldsLbl: "Validación (k-Fold)",
       trainBtn: "Entrenar AutoML + Red Neuronal (100 % local)",
-      training: "⏳ Entrenando 6 modelos + Red Neuronal Profunda...",
+      training: "Entrenando 6 modelos + Red Neuronal Profunda...",
       tabAuto: "AutoML y XAI",
       tabNN: "Red Neuronal",
       tabDiag: "Diagnóstico y Simulador",
@@ -101,7 +101,7 @@
       epLbl: "Épocas máx.",
       foldsLbl: "Validação (k-Fold)",
       trainBtn: "Treinar AutoML + Rede Neural (100% local)",
-      training: "⏳ Treinando 6 modelos + Rede Neural Profunda...",
+      training: "Treinando 6 modelos + Rede Neural Profunda...",
       tabAuto: "AutoML e XAI",
       tabNN: "Rede Neural",
       tabDiag: "Diagnóstico e Simulador",
@@ -167,7 +167,7 @@
       epLbl: "Max Epochs",
       foldsLbl: "CV Folds",
       trainBtn: "Train AutoML + Neural Net (100% local)",
-      training: "⏳ Training 6 models + Deep Neural Network...",
+      training: "Training 6 models + Deep Neural Network...",
       tabAuto: "AutoML & XAI",
       tabNN: "Neural Network",
       tabDiag: "Diagnostics & What-If",
@@ -233,7 +233,7 @@
       epLbl: "Époques max.",
       foldsLbl: "Validation (k-Fold)",
       trainBtn: "Entraîner AutoML + Réseau Neuronal (100 % local)",
-      training: "⏳ Entraînement de 6 modèles + Réseau profond...",
+      training: "Entraînement de 6 modèles + Réseau profond...",
       tabAuto: "AutoML & XAI",
       tabNN: "Réseau Neuronal",
       tabDiag: "Diagnostic & Simulateur",
@@ -299,7 +299,7 @@
       epLbl: "Max. Epochen",
       foldsLbl: "k-Fold CV",
       trainBtn: "AutoML + Neuronales Netz lokal trainieren",
-      training: "⏳ Trainiere 6 Modelle + Tiefes Neuronales Netz...",
+      training: "Trainiere 6 Modelle + Tiefes Neuronales Netz...",
       tabAuto: "AutoML & XAI",
       tabNN: "Neuronales Netz",
       tabDiag: "Diagnose & Simulator",
@@ -1467,11 +1467,11 @@
       progBox.style.display = "block";
       progBar.style.width = "10%";
       status.textContent = tr(
-        "⏳ Cargando runtime abierto @huggingface/transformers desde cdn.jsdelivr.net...",
-        "⏳ Loading open runtime @huggingface/transformers from cdn.jsdelivr.net...",
-        "⏳ Carregando runtime aberto @huggingface/transformers de cdn.jsdelivr.net...",
-        "⏳ Chargement du moteur ouvert @huggingface/transformers depuis cdn.jsdelivr.net...",
-        "⏳ Lade offene Runtime @huggingface/transformers von cdn.jsdelivr.net..."
+        "Cargando runtime abierto @huggingface/transformers desde cdn.jsdelivr.net...",
+        "Loading open runtime @huggingface/transformers from cdn.jsdelivr.net...",
+        "Carregando runtime aberto @huggingface/transformers de cdn.jsdelivr.net...",
+        "Chargement du moteur ouvert @huggingface/transformers depuis cdn.jsdelivr.net...",
+        "Lade offene Runtime @huggingface/transformers von cdn.jsdelivr.net..."
       );
 
       try {

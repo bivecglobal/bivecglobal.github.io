@@ -150,7 +150,10 @@ check("Zero-PII funnel telemetry (test_start/complete/result_viewed/export_downl
 
 check("ML Studio a11y (contrast + 24px touch target) and zero Carpeta Oficial overclaims", () => {
   const mlCss = read("shared/studio/bivec-studio-ml.css");
-  assert(mlCss.includes("min-width: 24px") && mlCss.includes("min-height: 24px"), "ML layer remove button must be >= 24x24px");
+  const rmBlock = (mlCss.match(/\.ml-layer-rm\s*\{[^}]+\}/) || [""])[0];
+  const rmW = Number((rmBlock.match(/min-width:\s*(\d+)px/) || [])[1] || 0);
+  const rmH = Number((rmBlock.match(/min-height:\s*(\d+)px/) || [])[1] || 0);
+  assert(rmW >= 24 && rmH >= 24, `ML layer remove button must be >= 24x24px (got ${rmW}x${rmH})`);
   assert(!mlCss.includes("color: #64748B;"), "ML Studio CSS must not use low-contrast #64748B text");
   for (const f of walkFiles(ROOT, [".html"])) {
     const body = fs.readFileSync(f, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
