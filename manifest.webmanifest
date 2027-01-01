@@ -1,0 +1,37 @@
+{
+  "name": "BIVEC Open Lab — Psychometrics & Biostatistics",
+  "short_name": "BIVEC Lab",
+  "description": "Free 0-PII psychometric scales, APA 7 calculators, SPSS .sav converter, PRISMA 2020, CONSORT 2025, and BIVEC Studio running 100% locally in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#142B47",
+  "categories": ["education", "medical", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    { "name": "BIVEC Studio", "url": "/studio/", "description": "8 scientific modules (600 DPI)" },
+    { "name": "Tests (ES)", "url": "/evaluacion/", "description": "12 psychometric scales" },
+    { "name": "Calculators (EN)", "url": "/en/tools/", "description": "30+ APA 7 calculators" },
+    { "name": "PRISMA 2020", "url": "/herramientas/diagrama-prisma-2020/", "description": "Flow diagram generator" }
+  ]
+}

@@ -50,7 +50,7 @@ check("2. PC header promotes Studio (8/8 modules), renames Calculadoras, compact
   assert(home.includes('data-dd="studio"') && home.includes("bvcDdStudio") && home.includes("Psicometría de Redes"), "ES header missing promoted Studio dropdown with Psicometría de Redes");
   assert(home.includes('Calculadoras <svg class="bvc-chev"'), "ES header must label calculator dropdown Calculadoras");
   assert(!home.includes('<a class="bvc-dd-a" href="/privacidad/">'), "ES header Más dropdown should be pruned of footer-only Privacidad link");
-  for (const rel of ["en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html", "de/studio/index.html"]) {
+  for (const rel of ["en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html"]) {
     const h = read(rel);
     const nav = (h.match(/<nav class="bvc-nav"[\s\S]*?<\/nav>/) || [""])[0];
     assert(nav.includes('data-dd="studio"'), `${rel} missing Studio dropdown`);
@@ -97,8 +97,7 @@ check("4. B2B SST funnels route cleanly across Home, all 6 country hubs, planes 
   }
   const nom = read("nom-035/index.html");
   assert(/<div class="cta-row">\s*<a href="\/app\/\?view=grupos&amp;inst=nom035&amp;mode=register" class="btn"/.test(nom), "nom-035 primary CTA must be Evaluar mi empresa matching H1");
-  const pl = read("planes/index.html");
-  assert(pl.includes('rel="canonical" href="https://somosbivec.com/instituciones/"'), "planes/index.html canonical must not contain #planes fragment");
+  assert(!exists("planes/index.html") && read("_redirects").includes("/planes/ /instituciones/#planes 301"), "planes/ must redirect via _redirects without shadowing HTML stub");
   const redir = read("_redirects");
   assert(exists("en/tools/index.html") && (redir.match(/^\/de\/\* \/en\/studio\/ 301$/gm) || []).length === 1, "_redirects missing /de/tools/ rule or /en/tools/ hub missing");
 });
@@ -108,7 +107,6 @@ check("5. All 4 international Psychometric Network Analysis footers point to Net
     "en/tools/psychometric-network-analysis/index.html",
     "pt/ferramentas/psicometria-redes/index.html",
     "fr/outils/psychometrie-reseaux/index.html",
-    "de/tools/psychometrische-netzwerkanalyse/index.html",
   ];
   for (const rel of files) {
     const ftr = (read(rel).match(/<footer\b[\s\S]*?<\/footer>/) || [""])[0];

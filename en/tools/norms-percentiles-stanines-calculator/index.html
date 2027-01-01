@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Norm Table Calculator: Percentiles, Z, T and Stanines | BIVEC</title>
+  <title>Norm Table Calculator: Percentiles, Z, T &amp; Stanines</title>
   <meta name="description" content="Build norms from your own scores: Low/Medium/High levels, percentiles, Z scores, T scores and stanines, pasted from Excel. Free APA 7 Word table and CSV." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/" />
@@ -17,18 +17,21 @@
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
-  <meta property="og:title" content="Online Norm and Percentile Generator (Z, T, Stanines and APA 7)" />
+  <meta property="og:title" content="Norm Table Calculator: Percentiles, Z, T &amp; Stanines" />
   <meta property="og:description" content="Paste your scores from Excel or SPSS and build norms at once: Low/Medium/High ranges (percentiles or M ± 0.75 SD), Z scores, T scores, stanines and an SPSS export, without uploading data." />
   <meta property="og:url" content="https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/" />
-  <meta property="og:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp" />
+  <meta property="og:image" content="https://somosbivec.com/img/og/og-tools-en.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://huggingface.co/bivec-open-lab", "https://zenodo.org/communities/psicometria-abierta", "https://api.somosbivec.com/"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/en/about/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Online Norms, Percentiles, Z, T and Stanine Generator: BIVEC Open Lab", "url": "https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://somosbivec.com/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Norms and percentiles generator", "item": "https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use percentiles and when the M ± 0.75 SD rule?", "acceptedAnswer": {"@type": "Answer", "text": "Use M ± 0.75 SD only when your scores are roughly symmetric (skewness between −1 and +1). If the data are very skewed (for example, many scores near zero on clinical scales), use percentiles, because they do not depend on normality."}}, {"@type": "Question", "name": "How is the empirical percentile of each score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator uses the percentile rank that is classic in psychometrics ( mid-rank ): PR = ((F_below + 0.5 × f_exact) / n) × 100 , which avoids pushing results up or down when many participants get exactly the same score."}}, {"@type": "Question", "name": "How do I move these levels to SPSS or Jamovi for crosstabs or chi-square?", "acceptedAnswer": {"@type": "Answer", "text": "Click Download classified cases (.csv) : you get the file in exactly the order you pasted your scores, with columns ready ( Percentile , Z , T , Stanine and Level ) to import straight into SPSS, Jamovi, R or Excel."}}, {"@type": "Question", "name": "Is my sample's data sent over the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. All the statistics and the CSV files are produced in your browser's local memory (0 PII architecture)."}}, {"@type": "Question", "name": "Percentile or percentage: what is the difference?", "acceptedAnswer": {"@type": "Answer", "text": "A percentage says how many questions someone got right. A percentile says how many people scored below them. A score of 60% correct can be the 90th percentile if the test was hard."}}, {"@type": "Question", "name": "How many people do I need to build norms?", "acceptedAnswer": {"@type": "Answer", "text": "With 30 people you can describe your group, but not set norms for a population. For norms that others will use, you need a large sample that represents that population. Call yours “local norms” and give the n."}}]}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v467" />
-  <script src="/shared/bivec-chrome.js?v=20261231v467" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v473" />
+  <script src="/shared/bivec-chrome.js?v=20261231v473" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
 <script src="/shared/i18n/en/bivec-docx-apa7.js?v=20261231v467" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -127,7 +130,7 @@
   </style>
   <meta property="og:locale" content="en_US" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="twitter:image" content="https://somosbivec.com/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp" />
+  <meta name="twitter:image" content="https://somosbivec.com/img/og/og-tools-en.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
@@ -138,6 +141,7 @@
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/i18n/en/bivec-accion.js?v=20261231v467" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/#webpage", "url": "https://somosbivec.com/en/tools/norms-percentiles-stanines-calculator/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp", "url": "https://somosbivec.com/en/tools/img/apa7-table-example-norms-percentiles-stanines-calculator.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Example APA 7 table: Norms and distribution of levels for Work Climate (total score) (n = 30)", "inLanguage": "en", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <header id="siteHeader" class="bvc-hdr">
@@ -192,6 +196,8 @@
           <div class="bvc-dd-label">APA 7 calculators</div>
           <a class="bvc-dd-a" href="/en/tools/cronbach-alpha-mcdonald-omega/"><strong>Cronbach's alpha and omega</strong><span>Is my questionnaire reliable?</span></a>
           <a class="bvc-dd-a" href="/en/tools/sample-size-calculator/"><strong>Sample size</strong><span>How many people do I need?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/spss-sav-to-excel-viewer/"><strong>SPSS .sav to Excel</strong><span>Zero-upload local converter</span></a>
+          <a class="bvc-dd-a" href="/en/tools/prisma-2020-flow-diagram-generator/"><strong>PRISMA 2020 &amp; CONSORT 2025</strong><span>600 DPI SVG &amp; Word diagrams</span></a>
           <a class="bvc-dd-a bvc-dd-todo" href="/en/tools/"><strong>See all calculators →</strong></a>
           </div>
         </div>
@@ -386,6 +392,8 @@
       <a href="/en/rosenberg-self-esteem-scale/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Rosenberg Self-Esteem Scale</strong><span style="display:block;font-size:0.8125rem;color:#475569;line-height:1.45;">A worked example with norms and SPSS syntax</span></a>
     </div>
   </section>
+
+  <nav class="bvc-rel-strip" aria-label="Related clinical scales & guides"><p class="bvc-rel-strip-h">Related clinical scales & guides</p><div class="bvc-rel-links"><a href="/en/tools/psychometric-bell-curve-converter/">Psychometric Bell Curve &amp; IQ Converter</a><a href="/en/tools/statistical-tables-z-t-chi-f/">Z, t, Chi-Square &amp; F Tables</a></div></nav><!-- /bvc-rel -->
 </main>
 
 <footer class="bvc-ftr">

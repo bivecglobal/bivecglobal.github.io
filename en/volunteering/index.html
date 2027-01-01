@@ -35,8 +35,8 @@
   <link rel="stylesheet" href="/voluntariado/voluntariado.css?v=20261231v467" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v467" />
-  <script src="/shared/bivec-chrome.js?v=20261231v467" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v473" />
+  <script src="/shared/bivec-chrome.js?v=20261231v473" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
   <script src="/shared/bivec-movil.js?v=20261231v467" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
+  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-serie="proyecto">
 <header id="siteHeader" class="bvc-hdr">
@@ -99,6 +100,8 @@
           <div class="bvc-dd-label">APA 7 calculators</div>
           <a class="bvc-dd-a" href="/en/tools/cronbach-alpha-mcdonald-omega/"><strong>Cronbach's alpha and omega</strong><span>Is my questionnaire reliable?</span></a>
           <a class="bvc-dd-a" href="/en/tools/sample-size-calculator/"><strong>Sample size</strong><span>How many people do I need?</span></a>
+          <a class="bvc-dd-a" href="/en/tools/spss-sav-to-excel-viewer/"><strong>SPSS .sav to Excel</strong><span>Zero-upload local converter</span></a>
+          <a class="bvc-dd-a" href="/en/tools/prisma-2020-flow-diagram-generator/"><strong>PRISMA 2020 &amp; CONSORT 2025</strong><span>600 DPI SVG &amp; Word diagrams</span></a>
           <a class="bvc-dd-a bvc-dd-todo" href="/en/tools/"><strong>See all calculators →</strong></a>
           </div>
         </div>
@@ -146,10 +149,10 @@
         <p class="vp-van" id="vpVan" hidden></p>
       </div>
       <nav class="vp-edif" aria-label="The four stories">
-        <a href="/en/volunteering/crisis-chat/?de=voluntariado" aria-label="Someone awake in the small hours with their phone: open Crisis support by chat"><img src="/voluntariado/img/ventana-1.svg" width="360" height="400" alt="Illustration for the online volunteering story Crisis support by chat: a person awake at night with their phone" fetchpriority="high" /><span aria-hidden="true">Someone awake</span></a>
-        <a href="/claridad/?de=voluntariado" hreflang="es" aria-label="Elvira, the letter carrier, waves with an envelope: open Twelve houses waiting for a letter (in Spanish)"><img src="/voluntariado/img/ventana-2.svg?v=4" width="360" height="400" alt="Illustration for the psychology volunteering story Twelve houses waiting for a letter: Elvira, the letter carrier, waves with an envelope" fetchpriority="high" /><span aria-hidden="true">Elvira, with letters (in Spanish)</span></a>
-        <a href="/auditoria-ia/?de=voluntariado" hreflang="es" aria-label="An artificial intelligence with a mask on a stage: open Six masks (in Spanish)"><img src="/voluntariado/img/ventana-3.svg?v=2" width="360" height="400" alt="Illustration for the AI safety volunteering story Six masks: a masked figure on a stage" fetchpriority="high" /><span aria-hidden="true">A masked AI (in Spanish)</span></a>
-        <a href="/lineas-ayuda/?de=voluntariado" hreflang="es" aria-label="Nerea, the lighthouse keeper, with her lantern: open Can people see the lighthouse in your country? (in Spanish)"><img src="/voluntariado/img/ventana-4.svg?v=3" width="360" height="400" alt="Illustration for the helplines volunteering story: Nerea, the lighthouse keeper, holds her lantern" fetchpriority="high" /><span aria-hidden="true">Nerea, the keeper (in Spanish)</span></a>
+        <a href="/en/volunteering/crisis-chat/?de=voluntariado" aria-label="Someone awake in the small hours with their phone: open Crisis support by chat"><img src="/voluntariado/img/ventana-1.svg" width="360" height="400" alt="Illustration for the online volunteering story Crisis support by chat: a person awake at night with their phone" fetchpriority="high"  loading="lazy" decoding="async"/><span aria-hidden="true">Someone awake</span></a>
+        <a href="/claridad/?de=voluntariado" hreflang="es" aria-label="Elvira, the letter carrier, waves with an envelope: open Twelve houses waiting for a letter (in Spanish)"><img src="/voluntariado/img/ventana-2.svg?v=4" width="360" height="400" alt="Illustration for the psychology volunteering story Twelve houses waiting for a letter: Elvira, the letter carrier, waves with an envelope" fetchpriority="high"  loading="lazy" decoding="async"/><span aria-hidden="true">Elvira, with letters (in Spanish)</span></a>
+        <a href="/auditoria-ia/?de=voluntariado" hreflang="es" aria-label="An artificial intelligence with a mask on a stage: open Six masks (in Spanish)"><img src="/voluntariado/img/ventana-3.svg?v=2" width="360" height="400" alt="Illustration for the AI safety volunteering story Six masks: a masked figure on a stage" fetchpriority="high"  loading="lazy" decoding="async"/><span aria-hidden="true">A masked AI (in Spanish)</span></a>
+        <a href="/lineas-ayuda/?de=voluntariado" hreflang="es" aria-label="Nerea, the lighthouse keeper, with her lantern: open Can people see the lighthouse in your country? (in Spanish)"><img src="/voluntariado/img/ventana-4.svg?v=3" width="360" height="400" alt="Illustration for the helplines volunteering story: Nerea, the lighthouse keeper, holds her lantern" fetchpriority="high"  loading="lazy" decoding="async"/><span aria-hidden="true">Nerea, the keeper (in Spanish)</span></a>
       </nav>
     </div>
   </section>

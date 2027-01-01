@@ -1143,7 +1143,7 @@
         const rts = (global.BivecStudioI18n && global.BivecStudioI18n.ROUTES) || {};
         const cleanerUrl = (global.BivecI18n && global.BivecI18n.route("cleaner", this.lang))
           || ({ es: "/herramientas/limpiar-encuestas-excel/", pt: "/pt/limpeza-dados-questionario/", en: "/en/survey-data-cleaner/", fr: "/fr/nettoyer-enquete-excel/" }[this.lang] || "/en/survey-data-cleaner/");
-        const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/en/tools/machine-learning-neural-network-builder/";
+        const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/" }[this.lang] || "/en/tools/machine-learning-neural-network-builder/";
         const guideBtns = [];
         if (likertN >= 3) {
           const lb = tr5("1. Limpiar Likert y bots", "1. Clean Likert & bots", "1. Limpar Likert e bots", "1. Nettoyer Likert & bots", "1. Likert & Bots bereinigen (EN)");

@@ -48,14 +48,24 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /planes/ /instituciones/#planes 301
 
 # Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
+/acerca-de/estandar-sistemas-humanos /estandar/ 301
+/acerca-de/estandar-sistemas-humanos/ /estandar/ 301
 /acerca-de /nosotros/ 301
 /acerca-de/* /nosotros/ 301
+
+# Redirecciones limpias de recursos.html heredados hacia rutas sin extensión
+/test-burnout-cbi/recursos.html /test-burnout-cbi/recursos 301
+/test-big-five-es/recursos.html /test-big-five-es/recursos 301
+/test-phq-gad-es/recursos.html /test-phq-gad-es/recursos 301
+/test-orientacion-vocacional/recursos.html /test-orientacion-vocacional/recursos 301
 
 # Consolidar directorios hub sin index.html propio (evitar HTTP 404 en navegación por ruta)
 /guias /herramientas/ 301
 /guias/ /herramientas/ 301
 /pt/guias /pt/studio/ 301
 /pt/guias/ /pt/studio/ 301
+/en/guides /en/studio/ 301
+/en/guides/ /en/studio/ 301
 
 # Redirecciones v29.1: evitar HTTP 404 en /para-tesis/ y /de/tools/iramuteq-reinert-web/
 /para-tesis /tesis/ 301

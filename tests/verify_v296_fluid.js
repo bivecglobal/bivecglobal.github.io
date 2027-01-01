@@ -64,7 +64,7 @@ async function check(name, fn) {
     }
 
     // Verify 0 dead URLs across all 5 languages!
-    for (const lang of ["es", "en", "pt", "fr", "de"]) {
+    for (const lang of ["es", "en", "pt", "fr"]) {
       const cat = cmdk.buildCatalog(lang);
       for (const it of cat) {
         const cleanPath = it.url.split("#")[0].replace(/^\/+/, "");
@@ -94,7 +94,7 @@ async function check(name, fn) {
     assert(!cmdkJs.includes('class="bvc-cmdk-tr-txt"'), "bivec-cmdk.js trigger must stay compact icon+kbd");
     assert(cmdkJs.includes("bvcCmdkSuggestBtn") && cmdkJs.includes("editDist"), "bivec-cmdk.js must include fuzzy editDist and 1-click Suggest fallback");
     assert(!home.includes('media="print" onload="this.media=\'all\'"'), "index.html must not load bivec-chrome.css asynchronously (causes reload jump)");
-    for (const rel of ["index.html", "studio/index.html", "herramientas/index.html", "en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html", "de/studio/index.html"]) {
+    for (const rel of ["index.html", "studio/index.html", "herramientas/index.html", "en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html"]) {
       assert(read(rel).includes('id="bvcCmdkTrigger"'), `${rel} missing 0ms static #bvcCmdkTrigger button`);
     }
 

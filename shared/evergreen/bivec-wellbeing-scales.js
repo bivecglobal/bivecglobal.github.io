@@ -532,7 +532,7 @@
       var pctDone = Math.round((aCnt / N) * 100);
 
       var badgesHtml = '<div class="bev-badges">' + tx.badges.map(function (b) { return '<span class="bev-badge">' + esc(b) + '</span>'; }).join("") + '</div>';
-      var progHtml = '<div class="bev-row" style="justify-content:space-between;margin-bottom:.45rem;font-size:.86rem;font-weight:600;color:#334155;" aria-live="polite"><span id="bevProgLbl">' + esc(tx.progress.replace("{a}", aCnt).replace("{n}", N)) + '</span><span id="bevProgPct">' + (totalPages > 1 ? esc(tx.pageOf.replace("{p}", state.page + 1).replace("{t}", totalPages)) + ' · ' : '') + pctDone + '%</span></div><div class="bev-prog-bar"><div class="bev-prog-fill" id="bevProgFill" style="width:' + pctDone + '%"></div></div>';
+      var progHtml = '<div class="bev-row" style="justify-content:space-between;margin-bottom:.45rem;font-size:.86rem;font-weight:600;color:var(--bev-muted,#334155);" aria-live="polite"><span id="bevProgLbl">' + esc(tx.progress.replace("{a}", aCnt).replace("{n}", N)) + '</span><span id="bevProgPct">' + (totalPages > 1 ? esc(tx.pageOf.replace("{p}", state.page + 1).replace("{t}", totalPages)) + ' · ' : '') + pctDone + '%</span></div><div class="bev-prog-bar"><div class="bev-prog-fill" id="bevProgFill" style="width:' + pctDone + '%"></div></div>';
 
       var qHtml = '<div class="bev-q-list">';
       for (var i = start; i < end; i++) {
@@ -556,7 +556,7 @@
       if (aCnt > 0) navHtml += '<button type="button" class="bev-btn" id="bevReset">' + esc(tx.resetBtn) + '</button>';
       navHtml += '</div><div id="bevErr" role="alert" style="margin-top:.65rem;"></div>';
 
-      root.innerHTML = '<div class="bev-app">' + badgesHtml + '<div class="bev-panel">' + progHtml + '<p style="font-weight:600;color:#142b47;margin:0 0 1rem;">' + esc(sc.prompt[lang]) + '</p>' + qHtml + navHtml + '</div></div>';
+      root.innerHTML = '<div class="bev-app">' + badgesHtml + '<div class="bev-panel">' + progHtml + '<p style="font-weight:600;color:var(--bev-ink,#142b47);margin:0 0 1rem;">' + esc(sc.prompt[lang]) + '</p>' + qHtml + navHtml + '</div></div>';
 
       if (global.BivecProfileCompare) {
         global.BivecProfileCompare.mountIncomingBanner(root, scaleId, lang);
@@ -663,9 +663,9 @@
           return '<div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(d.name) + '</span><strong class="bev-kpi-val">' + d.pct + '% · ' + esc(d.band) + '</strong><small>' + d.sum + ' / 50 (' + d.mean.toFixed(2) + ' / 5)</small></div>';
         }).join("") + '</div>'
         + '<div style="display:grid;gap:.85rem;margin:1rem 0;">' + res.dims.map(function (d) {
-          return '<div><div style="display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:.25rem;"><strong>' + esc(d.name) + '</strong><span style="color:#0f766e;font-weight:700;">' + d.pct + '% · ' + esc(d.band) + '</span></div>'
+          return '<div><div style="display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:.25rem;"><strong>' + esc(d.name) + '</strong><span style="color:var(--bev-teal,#0f766e);font-weight:700;">' + d.pct + '% · ' + esc(d.band) + '</span></div>'
             + '<div class="bev-bar-track"><div class="bev-bar-fill" style="width:' + Math.max(4, d.pct) + '%"></div></div>'
-            + '<p style="margin:.28rem 0 0;font-size:.84rem;color:#475569;">' + esc(d.desc) + '</p></div>';
+            + '<p style="margin:.28rem 0 0;font-size:.84rem;color:var(--bev-muted,#475569);">' + esc(d.desc) + '</p></div>';
         }).join("") + '</div>'
         + '<div class="bev-notice bev-notice--ok" style="margin:1rem 0;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;"><span><strong>' + esc(tx.fullBfCta) + '</strong></span><a class="bev-btn bev-btn--primary" href="' + tx.fullBfLink + '">' + esc(tx.fullBfBtn) + '</a></div>';
 
@@ -679,9 +679,9 @@
       } else if (scaleId === "swls") {
         summaryLines.push(res.total + " / 35 (" + res.band + ")");
         docRows.push([sc.title[lang], res.total + " / 35", res.band + " — " + res.desc]);
-        bodyHtml = '<div class="bev-kpis"><div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(sc.title[lang]) + '</span><strong class="bev-kpi-val" style="color:#0f766e;">' + res.total + ' / 35</strong><small>' + esc(res.band) + '</small></div></div>'
+        bodyHtml = '<div class="bev-kpis"><div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(sc.title[lang]) + '</span><strong class="bev-kpi-val" style="color:var(--bev-teal,#0f766e);">' + res.total + ' / 35</strong><small>' + esc(res.band) + '</small></div></div>'
           + '<div class="bev-bar-track" style="margin:.85rem 0;"><div class="bev-bar-fill" style="width:' + Math.max(4, res.pct) + '%"></div></div>'
-          + '<p style="margin:.5rem 0 1rem;color:#334155;line-height:1.55;">' + esc(res.desc) + '</p>';
+          + '<p style="margin:.5rem 0 1rem;color:var(--bev-muted,#334155);line-height:1.55;">' + esc(res.desc) + '</p>';
 
         cmpCfg = {
           testKey: "swls", lang: lang, title: sc.title[lang],
@@ -695,9 +695,9 @@
         var alertHtml = res.lowAlert
           ? '<div class="bev-notice bev-notice--warn" role="alert" style="margin:1rem 0;"><strong>' + esc(tx.who5LowTitle) + '</strong><p style="margin:.35rem 0 .7rem;">' + esc(tx.who5LowBody) + '</p><div class="bev-row" style="gap:.5rem;"><a class="bev-btn bev-btn--primary" href="' + tx.who5PhqLink + '">' + esc(tx.who5PhqBtn) + '</a><a class="bev-btn" href="' + tx.who5HelpLink + '">' + esc(tx.who5HelpBtn) + '</a></div></div>'
           : "";
-        bodyHtml = '<div class="bev-kpis"><div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(sc.title[lang]) + '</span><strong class="bev-kpi-val" style="color:#0f766e;">' + res.pct + ' / 100</strong><small>' + res.raw + ' / 25 × 4 · ' + esc(res.band) + '</small></div></div>'
+        bodyHtml = '<div class="bev-kpis"><div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(sc.title[lang]) + '</span><strong class="bev-kpi-val" style="color:var(--bev-teal,#0f766e);">' + res.pct + ' / 100</strong><small>' + res.raw + ' / 25 × 4 · ' + esc(res.band) + '</small></div></div>'
           + '<div class="bev-bar-track" style="margin:.85rem 0;"><div class="bev-bar-fill' + (res.lowAlert ? ' bev-bar-fill--warn' : '') + '" style="width:' + Math.max(4, res.pct) + '%"></div></div>'
-          + '<p style="margin:.5rem 0 1rem;color:#334155;line-height:1.55;">' + esc(res.desc) + '</p>' + alertHtml;
+          + '<p style="margin:.5rem 0 1rem;color:var(--bev-muted,#334155);line-height:1.55;">' + esc(res.desc) + '</p>' + alertHtml;
 
         cmpCfg = {
           testKey: "who5", lang: lang, title: sc.title[lang],
@@ -706,6 +706,32 @@
           scores: res.scoresVec, labels: [sc.title[lang]]
         };
       }
+
+      var nextMap = {
+        es: [
+          ["Test Big Five Completo (120 ítems)", "/test-big-five-es/"],
+          ["Orientación Vocacional Holland", "/test-orientacion-vocacional/"],
+          ["¿Necesitas informes con tu logo o BIVEC Studio?", "/instituciones/#planes"]
+        ],
+        en: [
+          ["Full Big Five Test (120 items)", "/en/big-five-personality-test/"],
+          ["Holland Code Career Test", "/en/holland-code-career-test/"],
+          ["Need branded Word reports or BIVEC Studio?", "/en/plans/#planes"]
+        ],
+        pt: [
+          ["Teste Big Five Completo (120 itens)", "/pt/big-five/"],
+          ["Teste Vocacional Holland (RIASEC)", "/pt/orientacao-vocacional/"],
+          ["Precisa de relatórios Word com seu logo ou Studio?", "/pt/planos/#planes"]
+        ],
+        fr: [
+          ["Test Big Five Complet (120 items)", "/fr/test-big-five/"],
+          ["Test d'Orientation Holland (RIASEC)", "/fr/test-holland-riasec/"],
+          ["Besoin de rapports Word avec votre logo ou Studio ?", "/fr/tarifs/#planes"]
+        ]
+      };
+      var nextLinksHtml = '<div class="bev-next-box" style="margin-top:1.1rem;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--bev-line,#cbd5e1);background:var(--bev-subtle,#f8fafc);display:flex;flex-wrap:wrap;gap:.5rem;">'
+        + (nextMap[lang] || nextMap.es).map(function (it) { return '<a class="bev-btn" style="font-size:.82rem;padding:.42rem .75rem;" href="' + it[1] + '">' + esc(it[0]) + ' →</a>'; }).join("")
+        + '</div>';
 
       root.innerHTML = '<div class="bev-app"><div class="bev-panel">'
         + '<h2 style="margin:0 0 .85rem;font-size:1.3rem;">' + esc(sc.title[lang]) + '</h2>'
@@ -718,7 +744,8 @@
         + '<button type="button" class="bev-btn" id="bevCopy">' + esc(tx.copySummary) + '</button>'
         + '<button type="button" class="bev-btn" id="bevRedo">' + esc(tx.resetBtn) + '</button>'
         + '</div>'
-        + '<p style="margin-top:1rem;font-size:.82rem;color:#475569;">' + esc(tx.disclaimer) + '</p>'
+        + nextLinksHtml
+        + '<p style="margin-top:1rem;font-size:.82rem;color:var(--bev-muted,#475569);">' + esc(tx.disclaimer) + '</p>'
         + '</div></div>';
 
       if (global.BivecProfileCompare && cmpCfg) {

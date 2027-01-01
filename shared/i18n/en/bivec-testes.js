@@ -567,6 +567,7 @@
         + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Want to give it to someone else?</h3><p>You send the link, they answer on their phone and send the result back with one button. You open it and see the full report. No account needed. For a group, send everyone the same link and each person sends back their own.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copy link to send</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
         + '<p id="bptToast" class="bpt-toast flota" role="status" aria-live="polite"></p>'
+        + '<section class="bpt-otros" style="margin-top:1rem;"><h3>Continue your exploration</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:.55rem;"><a class="bpt-btn sec" style="text-decoration:none" href="/en/who-5-well-being-index/">WHO-5 Well-Being (1 min) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/en/big-five-50-short-test/">Big Five Short (IPIP-50) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/en/plans/#planes">Branded Word reports &amp; Studio ($29 / $149) →</a></div></section>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Reference:</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';

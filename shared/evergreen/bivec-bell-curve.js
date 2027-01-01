@@ -269,7 +269,7 @@
         '<div class="bev-kpi"><span class="bev-kpi-lbl">P(X ≤ x)</span><span class="bev-kpi-val">' + v.p.toFixed(1) + '%</span></div>';
 
       lastSvg = buildBellSvg(v, T);
-      stage.innerHTML = lastSvg.svg + '<p style="margin:0.55rem 0 0;font-size:0.8125rem;color:#475569;">' + esc(T.areaBelow.replace("{p}", v.p.toFixed(1)).replace("{q}", (100 - v.p).toFixed(1))) + '</p>';
+      stage.innerHTML = lastSvg.svg + '<p style="margin:0.55rem 0 0;font-size:0.8125rem;color:var(--bev-muted,#475569);">' + esc(T.areaBelow.replace("{p}", v.p.toFixed(1)).replace("{q}", (100 - v.p).toFixed(1))) + '</p>';
     }
 
     inputs.slider.addEventListener("input", function () { var n = parseDec(inputs.slider.value); if (!isFinite(n)) return; curZ = n; updateAll("slider"); });

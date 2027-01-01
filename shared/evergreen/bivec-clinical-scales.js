@@ -647,6 +647,33 @@
 
       var scaleLabel = scaleId === "dass21" ? "DASS-21" : scaleId === "pcl5" ? "PCL-5" : "GDS-15";
       var summaryText = scaleLabel + " — BIVEC Open Lab\n" + docRows.map(function (rw) { return rw.join(": "); }).join("\n") + "\n" + T.disclaimer;
+      var cNextMap = {
+        es: [
+          ["Índice de Bienestar OMS (WHO-5)", "/indice-bienestar-who-5/"],
+          ["Test PHQ-9 y GAD-7", "/test-phq-gad-es/"],
+          ["Informes clínicos con tu logo ($29 / $149)", "/instituciones/#planes"]
+        ],
+        en: [
+          ["WHO-5 Well-Being Index", "/en/who-5-well-being-index/"],
+          ["PHQ-9 & GAD-7 Screening", "/en/phq-9-gad-7-test/"],
+          ["Branded Word clinical reports ($29 / $149)", "/en/plans/#planes"]
+        ],
+        pt: [
+          ["Índice de Bem-Estar OMS (WHO-5)", "/pt/indice-bem-estar-who-5/"],
+          ["Teste PHQ-9 e GAD-7", "/pt/phq-gad/"],
+          ["Relatórios clínicos com seu logo ($29 / $149)", "/pt/planos/#planes"]
+        ],
+        fr: [
+          ["Indice de Bien-Être OMS (WHO-5)", "/fr/indice-bien-etre-who-5/"],
+          ["Test PHQ-9 & GAD-7", "/fr/test-phq-9-gad-7/"],
+          ["Rapports cliniques avec votre logo (29 $ / 149 $)", "/fr/tarifs/#planes"]
+        ]
+      };
+      var cNextHtml = '<div class="bev-next-box" style="margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--bev-border,#cbd5e1);background:var(--bev-bg-soft,#f8fafc);display:flex;flex-wrap:wrap;gap:.5rem;">'
+        + (cNextMap[lang] || cNextMap.es).map(function (it) { return '<a class="bev-btn" style="font-size:.82rem;padding:.42rem .75rem;" href="' + it[1] + '">' + esc(it[0]) + ' →</a>'; }).join("")
+        + '</div>';
+
+      resEl.innerHTML += cNextHtml;
       resEl.hidden = false;
       resEl.innerHTML =
         '<div class="bev-panel">' +

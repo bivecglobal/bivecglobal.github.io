@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Générateur de génogramme familial gratuit (Normes McGoldrick, SVG et Word) — BIVEC</title>
-  <meta name="description" content="Tracez des génogrammes familiaux cliniques sur 4 générations avec symboles McGoldrick (patient index, décès, liens proches ou conflictuels) et exportez en SVG, PNG 600 DPI et Word sans cloud." />
+  <title>Générateur de Génogramme Familial Gratuit (SVG/Word)</title>
+  <meta name="description" content="Tracez des génogrammes familiaux sur 4 générations selon McGoldrick et exportez en SVG, PNG 600 DPI et Word sans envoyer de données au cloud." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/fr/outils/generateur-genogramme-familial/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-genograma-familiar/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/family-genogram-maker/" />
@@ -18,23 +19,24 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="Générateur de génogramme familial gratuit (Normes McGoldrick, SVG et Word) — BIVEC" />
-  <meta property="og:description" content="Tracez des génogrammes familiaux cliniques sur 4 générations avec symboles McGoldrick (patient index, décès, liens proches ou conflictuels) et exportez en SVG, PNG 600 DPI et Word sans cloud." />
+  <meta property="og:title" content="Générateur de Génogramme Familial Gratuit (SVG/Word)" />
+  <meta property="og:description" content="Tracez des génogrammes familiaux sur 4 générations selon McGoldrick et exportez en SVG, PNG 600 DPI et Word sans envoyer de données au cloud." />
   <meta property="og:url" content="https://somosbivec.com/fr/outils/generateur-genogramme-familial/" />
-  <meta property="og:image" content="https://somosbivec.com/og-bivec-fr.png" />
+  <meta property="og:image" content="https://somosbivec.com/img/og/og-genogram-fr.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Générateur de génogramme familial gratuit (Normes McGoldrick, SVG et Word) — BIVEC" />
-  <meta name="twitter:description" content="Tracez des génogrammes familiaux cliniques sur 4 générations avec symboles McGoldrick (patient index, décès, liens proches ou conflictuels) et exportez en SVG, PNG 600 DPI et Word sans cloud." />
-  <meta name="twitter:image" content="https://somosbivec.com/og-bivec-fr.png" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v467" />
+  <meta name="twitter:title" content="Générateur de Génogramme Familial Gratuit (SVG/Word)" />
+  <meta name="twitter:description" content="Tracez des génogrammes familiaux sur 4 générations selon McGoldrick et exportez en SVG, PNG 600 DPI et Word sans envoyer de données au cloud." />
+  <meta name="twitter:image" content="https://somosbivec.com/img/og/og-genogram-fr.png" />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v473" />
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-workbench.css?v=20261231v467" />
-  <link rel="stylesheet" href="/shared/evergreen/bivec-evergreen.css?v=20261231v470" />
-  <script src="/shared/bivec-chrome.js?v=20261231v467" defer></script>
+  <link rel="stylesheet" href="/shared/evergreen/bivec-evergreen.css?v=20261231v473" />
+  <script src="/shared/bivec-chrome.js?v=20261231v473" defer></script>
   <script src="/shared/bivec-movil.js?v=20261231v467" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
@@ -43,6 +45,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Générateur de génogramme familial clinique (0-PII, SVG et Word)","description":"Tracez des génogrammes familiaux cliniques sur 4 générations avec symboles McGoldrick (patient index, décès, liens proches ou conflictuels) et exportez en SVG, PNG 600 DPI et Word sans cloud.","url":"https://somosbivec.com/fr/outils/generateur-genogramme-familial/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser)","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"BIVEC Open Lab","url":"https://somosbivec.com"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://somosbivec.com/fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://somosbivec.com/fr/outils/"},{"@type":"ListItem","position":3,"name":"Générateur de génogramme familial clinique (0-PII, SVG et Word)","item":"https://somosbivec.com/fr/outils/generateur-genogramme-familial/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les informations familiales sont-elles envoyées sur un serveur ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'outil fonctionne intégralement en local dans votre navigateur, sans compte ni stockage cloud."}},{"@type":"Question","name":"Combien de générations puis-je représenter ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu'à 4 générations simultanées (G1 à G4) avec liens structuraux et affectifs."}},{"@type":"Question","name":"Sous quels formats exporter mon génogramme ?","acceptedAnswer":{"@type":"Answer","text":"En SVG vectoriel, PNG haute définition (600 DPI) ou intégré dans un document Word (.docx)."}},{"@type":"Question","name":"Y a-t-il un modèle de départ pour prendre l'outil en main ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Un génogramme clinique sur 3 générations est chargé par défaut afin de tester immédiatement les ajouts et relations."}}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body class="bpt-page" data-bvc-workbench="1">
 <a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
@@ -98,6 +101,8 @@
           <div class="bvc-dd-label">Calculateurs APA 7</div>
           <a class="bvc-dd-a" href="/fr/outils/alpha-cronbach-omega-mcdonald/"><strong>Alpha de Cronbach et oméga</strong><span>Mon questionnaire est-il fidèle ?</span></a>
           <a class="bvc-dd-a" href="/fr/outils/calculateur-taille-echantillon/"><strong>Taille d'échantillon</strong><span>De combien de personnes ai-je besoin ?</span></a>
+          <a class="bvc-dd-a" href="/fr/outils/convertir-sav-spss-en-excel/"><strong>Convertir .sav SPSS en Excel</strong><span>Ouvrir .sav en local</span></a>
+          <a class="bvc-dd-a" href="/fr/outils/diagramme-flux-prisma-2020/"><strong>PRISMA 2020 &amp; CONSORT 2025</strong><span>Diagrammes 600 DPI et Word</span></a>
           <a class="bvc-dd-a bvc-dd-todo" href="/fr/outils/"><strong>Voir tous les calculateurs →</strong></a>
           </div>
         </div>
@@ -231,7 +236,7 @@
     </div>
   </div>
 </footer>
-  <script src="/shared/evergreen/bivec-ooxml-kit.js?v=20261231v470" defer></script>
+  <script src="/shared/evergreen/bivec-ooxml-kit.js?v=20261231v473" defer></script>
   <script src="/shared/evergreen/bivec-genogram.js?v=20261231v470" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){if(window.BivecGenogram)window.BivecGenogram.mount("bevRoot","fr");});</script>
 </body>

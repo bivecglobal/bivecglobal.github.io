@@ -859,3 +859,26 @@ html body main .hero-band .ini-proof>div{border-color:rgba(255,255,255,.18)!impo
 html body main .hero-band .ini-proof strong{color:#FFFFFF!important}html body main .hero-band .ini-proof span{color:#C9D6E6!important}
 @media print{html header.bvc-hdr,html footer.bvc-ftr{display:none!important}}
 /* MARCA:FIN */
+
+
+/* BIVEC v473: Direct Printable PDF Strip & Related Internal Links */
+.bvc-pdf-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:14px 0 18px;padding:12px 16px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a}
+.bvc-pdf-strip-meta{display:flex;flex-direction:column;gap:2px;min-width:200px;flex:1}
+.bvc-pdf-strip-meta strong{font-size:.94rem;color:#142b47;line-height:1.3}
+.bvc-pdf-strip-meta span{font-size:.82rem;color:#475569;line-height:1.35}
+.bvc-pdf-strip-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;background:#142b47;color:#ffffff !important;font-weight:600;font-size:.86rem;text-decoration:none !important;white-space:nowrap;transition:background .15s ease,transform .15s ease}
+.bvc-pdf-strip-btn:hover{background:#0f766e;transform:translateY(-1px)}
+.bvc-rel-strip{margin:22px 0 10px;padding:14px 16px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc}
+.bvc-rel-strip-h{margin:0 0 8px;font-size:.84rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#475569}
+.bvc-rel-links{display:flex;flex-wrap:wrap;gap:8px}
+.bvc-rel-links a{display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;color:#142b47;font-size:.84rem;font-weight:500;text-decoration:none;transition:border-color .15s ease,color .15s ease}
+.bvc-rel-links a:hover{border-color:#0f766e;color:#0f766e}
+html[data-theme="dark"] .bvc-pdf-strip,html[data-theme="dark"] .bvc-rel-strip{background:#111c2d;border-color:#26374f;color:#e2e8f0}
+html[data-theme="dark"] .bvc-pdf-strip-meta strong{color:#f1f5f9}
+html[data-theme="dark"] .bvc-pdf-strip-meta span,html[data-theme="dark"] .bvc-rel-strip-h{color:#94a3b8}
+html[data-theme="dark"] .bvc-pdf-strip-btn{background:#14b8a6;color:#06201e !important}
+html[data-theme="dark"] .bvc-pdf-strip-btn:hover{background:#2dd4bf}
+html[data-theme="dark"] .bvc-rel-links a{background:#0b1320;border-color:#2a3c55;color:#e2e8f0}
+html[data-theme="dark"] .bvc-rel-links a:hover{border-color:#2dd4bf;color:#2dd4bf}
+
+.bvc-mob-langs{display:flex;gap:6px;padding:10px 12px 4px;margin-top:6px;border-top:1px solid rgba(148,163,184,.25)}.bvc-mob-lang{flex:1;text-align:center;padding:7px 4px;border-radius:8px;border:1px solid #cbd5e1;font-size:.82rem;font-weight:700;color:#142b47;text-decoration:none}.bvc-mob-lang.is-cur{background:#142b47;color:#fff;border-color:#142b47}html[data-theme="dark"] .bvc-mob-lang{color:#e2e8f0;border-color:#334155}html[data-theme="dark"] .bvc-mob-lang.is-cur{background:#14b8a6;color:#06201e;border-color:#14b8a6}

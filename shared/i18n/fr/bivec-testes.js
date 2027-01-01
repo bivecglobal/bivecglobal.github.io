@@ -567,6 +567,7 @@
         + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Vous voulez le faire passer à quelqu’un ?</h3><p>Vous envoyez le lien, la personne répond sur son téléphone et vous renvoie le résultat avec un bouton. Vous l’ouvrez et voyez le rapport complet. Sans compte. Pour un groupe, envoyez le même lien à tous et chacun renvoie le sien.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copier le lien à envoyer</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
         + '<p id="bptToast" class="bpt-toast flota" role="status" aria-live="polite"></p>'
+        + '<section class="bpt-otros" style="margin-top:1rem;"><h3>Poursuivre votre exploration</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:.55rem;"><a class="bpt-btn sec" style="text-decoration:none" href="/fr/indice-bien-etre-who-5/">Indice WHO-5 (1 min) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/fr/test-big-five-rapide/">Big Five Rapide (IPIP-50) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/fr/tarifs/#planes">Rapports Word avec logo &amp; Studio (29 $ / 149 $) →</a></div></section>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Référence :</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';

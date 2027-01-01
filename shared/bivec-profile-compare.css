@@ -434,3 +434,5 @@
     display: none !important;
   }
 }
+
+.bpc-leg-dot--you{background:#142b47}.bpc-leg-dot--peer{background:#0f766e}[data-theme="dark"] .bpc-leg-dot--you{background:#60a5fa}[data-theme="dark"] .bpc-leg-dot--peer{background:#2dd4bf}

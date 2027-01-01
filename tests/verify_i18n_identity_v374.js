@@ -25,7 +25,7 @@ function walkHtml(dir, acc = []) {
   return acc;
 }
 
-const i18nFiles = ["pt", "en", "fr", "de"].flatMap((l) => walkHtml(path.join(ROOT, l))).sort();
+const i18nFiles = ["pt", "en", "fr"].flatMap((l) => walkHtml(path.join(ROOT, l))).sort();
 const allHtmlFiles = walkHtml(ROOT).sort();
 
 console.log(`=== verify_i18n_identity_v374 (${i18nFiles.length} i18n / ${allHtmlFiles.length} total HTML) ===`);
@@ -88,7 +88,7 @@ check("3. Runtime scripts guard against Spanish /app/ injection and localize ari
 
 check("4. Ctrl+K default top-8 results are 100% native-language across PT/EN/FR/DE & route queries natively", () => {
   const cmdk = require(path.join(ROOT, "shared/bivec-cmdk.js"));
-  for (const lang of ["pt", "en", "fr", "de"]) {
+  for (const lang of ["pt", "en", "fr"]) {
     const cat = cmdk.buildCatalog(lang);
     const top8 = cat.slice(0, 8);
     for (const it of top8) {

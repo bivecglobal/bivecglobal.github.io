@@ -35,14 +35,13 @@ const i18nTools = [
   ...listHtml("en/tools"),
   ...listHtml("pt/ferramentas"),
   ...listHtml("fr/outils"),
-  ...listHtml("de/tools"),
   "en/survey-data-cleaner/index.html",
   "pt/limpeza-dados-questionario/index.html",
 ].filter(exists);
 
-check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 41 ES + 126 i18n tools", () => {
-  assert.strictEqual(esTools.length, 41, `Expected 41 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 126, `Expected 126 i18n tools, got ${i18nTools.length}`);
+check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 42 ES + 122 i18n tools", () => {
+  assert.strictEqual(esTools.length, 42, `Expected 42 ES tools, got ${esTools.length}`);
+  assert.strictEqual(i18nTools.length, 122, `Expected 122 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");
@@ -56,7 +55,7 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 41 ES + 126 i18
   }
 });
 
-check("2. All 32 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
+check("2. All 33 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
   assert(exists("shared/bivec-smart-input.js"), "Missing shared/bivec-smart-input.js");
   const siJs = read("shared/bivec-smart-input.js");
   assert(siJs.includes("detectLikertText") && siJs.includes("convertLikertText") && siJs.includes("GROUP_SLUGS"), "bivec-smart-input.js missing Likert rescue or Long->Wide pivot");
@@ -73,7 +72,7 @@ check("2. All 32 standalone ES calculators load bivec-smart-input.js, have clean
       assert(!(h.includes("bvc-fresh-meta") && h.includes('<div class="bvc-autoria">')), `${rel} still has duplicate author byline`);
     }
   }
-  assert.strictEqual(calcCount, 32, `Expected 32 standalone ES calculators, got ${calcCount}`);
+  assert.strictEqual(calcCount, 33, `Expected 33 standalone ES calculators, got ${calcCount}`);
 });
 
 check("3. Mobile WhatsApp nags removed from bivec-chrome.js & cleaner-ui.js; Cleaner SEO folded in ES/EN/PT", () => {
@@ -105,7 +104,6 @@ check("4. Studio Core, ML & Psychometric Networks: honest demo banner, free prim
     "en/tools/psychometric-network-analysis/index.html",
     "pt/ferramentas/psicometria-redes/index.html",
     "fr/outils/psychometrie-reseaux/index.html",
-    "de/tools/psychometrische-netzwerkanalyse/index.html",
   ]) {
     assert(!read(rel).includes("BivecStudioMLBoot"), `${rel} still contains dead BivecStudioMLBoot call`);
     assert(read(rel).includes("bivec-studio-net.js?v=20261228v302"), `${rel} must preserve bivec-studio-net.js?v=20261228v302`);

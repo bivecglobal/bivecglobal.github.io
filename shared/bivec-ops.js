@@ -14,12 +14,11 @@
 
   function detectLang() {
     const htmlLang = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
-    if (["es", "pt", "en", "fr", "de"].includes(htmlLang)) return htmlLang;
+    if (["es", "pt", "en", "fr"].includes(htmlLang)) return htmlLang;
     const p = location.pathname || "/";
     if (p.startsWith("/pt/")) return "pt";
     if (p.startsWith("/en/")) return "en";
     if (p.startsWith("/fr/")) return "fr";
-    if (p.startsWith("/de/")) return "de";
     return "es";
   }
 
@@ -98,23 +97,6 @@
       ok: "Merci, cela nous aide.",
       more: "Merci, c'est noté. Dites-nous en plus si vous voulez :",
       close: "Fermer"
-    },
-    de: {
-      fab: "Feedback",
-      fabAria: "Feedback: Fehler melden oder Verbesserung vorschlagen",
-      send: "Absenden",
-      sending: "Senden...",
-      err: "Senden derzeit nicht möglich.",
-      minErr: "Bitte mindestens 4 Zeichen eingeben.",
-      title: "War diese Seite hilfreich?",
-      sub: "Ein Klick genügt. BIVEC erhält ihn mit der aktuellen Seite.",
-      opts: ["Ja, hilfreich", "Etwas funktioniert nicht", "Nicht gefunden, was ich suchte", "Ich habe eine Frage"],
-      ph: ["Was wollten Sie tun und was ist passiert?", "Was haben Sie gesucht?", "Ihre Frage"],
-      emailPh: "Ihre E-Mail für eine Antwort (optional)",
-      priv: "Bitte keine persönlichen oder Gesundheitsdaten.",
-      ok: "Danke, das hilft uns.",
-      more: "Danke, notiert. Erzählen Sie gern mehr:",
-      close: "Schließen"
     }
   };
 
@@ -223,7 +205,7 @@
 
   function mountFunnelObserver() {
     const slug = cleanSlug();
-    const isTestPage = /^test-|^escala-rosenberg$/.test(slug);
+    const isTestPage = /^(?:(?:en|pt|fr)\/)?(?:test-|teste-|escala-|echelle-|indice-|phq-|gad-|big-five|burnout-|orientac|holland-|rosenberg-|dass-|pcl-|gds-|who-|satisfaction-)/.test(slug);
     const isVisible = (el) => {
       if (!el) return false;
       const st = getComputedStyle(el);
@@ -240,13 +222,13 @@
       const scanStages = () => {
         const b = document.body;
         if (b && b.classList.contains("quiz-mode")) trackOnce("test_start", slug);
-        if (isVisible(document.getElementById("view-quiz")) || isVisible(document.getElementById("scrRun"))) {
+        if (isVisible(document.getElementById("view-quiz")) || isVisible(document.getElementById("scrRun")) || !!document.querySelector("#bptTestRoot .bpt-opt.sel, #bevRoot .bev-opt-btn[aria-pressed=\"true\"]")) {
           trackOnce("test_start", slug);
         }
         if (isVisible(document.getElementById("view-finish")) || isVisible(document.getElementById("scrFinish")) || isVisible(document.getElementById("scrReceipt"))) {
           if (empezo()) { trackOnce("test_complete", slug); markSelfDone(); }
         }
-        if (isVisible(document.getElementById("view-report")) || isVisible(document.getElementById("scrResult")) || isVisible(document.getElementById("rsesRes"))) {
+        if (isVisible(document.getElementById("view-report")) || isVisible(document.getElementById("scrResult")) || isVisible(document.getElementById("rsesRes")) || isVisible(document.getElementById("bptOpenReport")) || isVisible(document.querySelector("#bevRoot .bev-kpis, #bevRes .bev-kpis"))) {
           termina();
         }
       };
@@ -302,7 +284,7 @@
       .bvc-ops-btn{width:100%;min-height:46px;padding:10px 14px;border-radius:9px;border:none;background:#142B47;color:#FFF;font:700 15px/1 Inter,system-ui,sans-serif;cursor:pointer;}
       .bvc-ops-btn:disabled{opacity:.6;cursor:wait;}
       .bvc-ops-msg{margin-top:9px;font-size:13px;font-weight:600;min-height:18px;}
-      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:13px;box-shadow:none;}}
+      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 5rem;display:flex;width:fit-content;padding:8px 14px;font-size:13px;box-shadow:none;}}
       /* Entre 721 y 1399 px flotaría encima del texto: va sobre el pie de página. */
       @media (min-width:721px) and (max-width:1399px){.bvc-ops-fab{position:static;margin:1rem auto 1.25rem;display:flex;width:fit-content;box-shadow:none;}}
       @media (max-width:360px){.bvc-ops-kinds{grid-template-columns:1fr;}}

@@ -570,6 +570,7 @@
         + (isApplyMode || (cal.hay && !recebido && res.item9 > 0) ? '' : '<section class="bpt-otros"><h3>Quer aplicar a outra pessoa?</h3><p>Você envia o link, ela responde no celular e devolve o resultado com um botão. Você abre e vê o relatório completo. Sem conta. Para um grupo, envie o mesmo link a todos e cada pessoa devolve o seu.</p><button type="button" class="bpt-btn sec" id="bptShareRes">Copiar link para enviar</button></section>')
         + (state.dona && cal.hay ? '<p id="bptDonado" class="bpt-toast" aria-live="polite">' + esc(donado) + '</p>' : '')
         + '<p id="bptToast" class="bpt-toast flota" role="status" aria-live="polite"></p>'
+        + '<section class="bpt-otros" style="margin-top:1rem;"><h3>Continue sua avaliação</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:.55rem;"><a class="bpt-btn sec" style="text-decoration:none" href="/pt/indice-bem-estar-who-5/">Índice WHO-5 (1 min) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/pt/teste-big-five-rapido/">Big Five Rápido (IPIP-50) →</a><a class="bpt-btn sec" style="text-decoration:none" href="/pt/planos/#planes">Relatórios Word com logo e Studio ($29 / $149) →</a></div></section>'
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Referência científica:</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';

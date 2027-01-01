@@ -537,21 +537,33 @@
     }
   }
 
-  // Strictly ephemeral tab-only draft memory (sessionStorage, 0-PII, cleared on Reset/Clear)
+  // Persistent localStorage for non-clinical diagrams (PRISMA/CONSORT/Genogram); strictly ephemeral sessionStorage for clinical tools (0-PII)
+  function _draftStore(key) {
+    try {
+      if (/^(prisma|consort|genogram)/i.test(String(key || "")) && typeof localStorage !== "undefined") return localStorage;
+    } catch (e) {}
+    try {
+      if (typeof sessionStorage !== "undefined") return sessionStorage;
+    } catch (e) {}
+    return null;
+  }
   function saveDraft(key, data) {
     try {
-      if (typeof sessionStorage !== "undefined") sessionStorage.setItem("bivec:ev:" + key, JSON.stringify(data));
+      var st = _draftStore(key);
+      if (st) st.setItem("bivec:ev:" + key, JSON.stringify(data));
     } catch (e) {}
   }
   function loadDraft(key) {
     try {
-      if (typeof sessionStorage === "undefined") return null;
-      var raw = sessionStorage.getItem("bivec:ev:" + key);
+      var st = _draftStore(key);
+      var raw = st ? st.getItem("bivec:ev:" + key) : null;
+      if (!raw && typeof sessionStorage !== "undefined") raw = sessionStorage.getItem("bivec:ev:" + key);
       return raw ? JSON.parse(raw) : null;
     } catch (e) { return null; }
   }
   function clearDraft(key) {
     try {
+      if (typeof localStorage !== "undefined") localStorage.removeItem("bivec:ev:" + key);
       if (typeof sessionStorage !== "undefined") sessionStorage.removeItem("bivec:ev:" + key);
     } catch (e) {}
   }

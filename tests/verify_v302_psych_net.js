@@ -111,8 +111,7 @@ check("All 5 localized HTML pages exist, link properly, and contain zero OS emoj
     "herramientas/psicometria-redes/index.html",
     "en/tools/psychometric-network-analysis/index.html",
     "pt/ferramentas/psicometria-redes/index.html",
-    "fr/outils/psychometrie-reseaux/index.html",
-    "de/tools/psychometrische-netzwerkanalyse/index.html"
+    "fr/outils/psychometrie-reseaux/index.html"
   ];
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(ROOT, rel), "utf8");

@@ -277,3 +277,9 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **SWLS (Satisfacción con la Vida, Diener et al. 1985):** https://somosbivec.com/escala-satisfaccion-vida/ | EN: https://somosbivec.com/en/satisfaction-with-life-scale-swls/ | PT-BR: https://somosbivec.com/pt/escala-satisfacao-vida-swls/ | FR: https://somosbivec.com/fr/echelle-satisfaction-vie-swls/
 - **WHO-5 (Índice de Bienestar OMS, 1998):** https://somosbivec.com/indice-bienestar-who-5/ | EN: https://somosbivec.com/en/who-5-well-being-index/ | PT-BR: https://somosbivec.com/pt/indice-bem-estar-who-5/ | FR: https://somosbivec.com/fr/indice-bien-etre-who-5/
 - **Comparador privado 0-PII (#hash) y Tarjetas PNG:** disponible en Big Five (IPIP-NEO-120 e IPIP-50), Vocacional Holland RIASEC, SWLS y WHO-5 en los 4 idiomas (estrictamente bloqueado en escalas clínicas). Los puntajes viajan exclusivamente en el fragmento #cmp= sin almacenamiento en servidor.
+
+## CONSORT 2025 Flow Diagram Generator & Printable 4-Language PDF Library (2027)
+- CONSORT 2025 Flow Diagram (2-arm & 3-arm RCT, SVG / 600 DPI PNG / Word .docx): https://somosbivec.com/herramientas/diagrama-consort-2025/ | https://somosbivec.com/en/tools/consort-2025-flow-diagram/ | https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/ | https://somosbivec.com/fr/outils/diagramme-consort-2025/
+- Table 1 Clinical Guides (4 languages): https://somosbivec.com/en/guides/how-to-make-table-1-clinical-paper-word/ | https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/
+- 56 Direct Printable A4 Tagged Vector PDFs (12 scales x 4 languages + manuals) indexed in https://somosbivec.com/sitemap-docs.xml
+- 333 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml

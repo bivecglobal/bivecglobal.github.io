@@ -87,32 +87,45 @@ jobs:
             fi
           done
 
-      - name: Ping IndexNow with modified HTML URLs on main push
+      - name: Ping IndexNow with strictly changed canonical URLs on main push
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           python3 -c '
-          import json, subprocess, urllib.request
-          changed = subprocess.check_output(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"], text=True).splitlines()
+          import json, os, re, subprocess, urllib.request
+          changed = subprocess.check_output(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "--diff-filter=AM", "HEAD"], text=True).splitlines()
+          sm_allowed = set(re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf8").read()))
+          if os.path.exists("sitemap-docs.xml"):
+            sm_allowed |= set(re.findall(r"<loc>([^<]+)</loc>", open("sitemap-docs.xml", encoding="utf8").read()))
+          blocked_prefixes = (
+            "app/", "de/", "tools/", "tests/", "planes/", "portada/",
+            "claridad/", "segunda-mirada/", "auditoria-ia/", "lineas-ayuda/",
+            "en/account/", "pt/conta/", "fr/compte/",
+            "orientacion-vocacional/archivos/", "embed/linea-ayuda/"
+          )
           urls = []
           for f in changed:
-            if f.endswith("index.html") and not f.startswith(("app/", "planes/", "portada/", "segunda-mirada/panel/", "orientacion-vocacional/archivos/", "embed/linea-ayuda/")):
-              rel = f[:-len("index.html")]
-              urls.append("https://somosbivec.com/" + rel)
-          if "sitemap.xml" in changed:
-            import re, datetime
-            corte = (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
-            urls += [u for u, d in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([0-9-]+)", open("sitemap.xml", encoding="utf8").read()) if d >= corte]
+            if f.startswith(blocked_prefixes) or "/condiciones/" in ("/" + f):
+              continue
+            if f.endswith("index.html"):
+              u = "https://somosbivec.com/" + f[:-len("index.html")]
+            elif f.endswith(".html") or f.endswith(".pdf"):
+              u = "https://somosbivec.com/" + (f[:-5] if f.endswith(".html") else f)
+            else:
+              continue
+            if u in sm_allowed:
+              urls.append(u)
+          urls = sorted(set(urls))
           if not urls:
-            print("IndexNow: no public HTML URLs modified")
+            print("IndexNow: no canonical sitemap URLs modified")
             raise SystemExit(0)
           payload = json.dumps({
             "host": "somosbivec.com",
             "key": "7b72fed4dd2642beb8f8f5f8cfc640f1",
             "keyLocation": "https://somosbivec.com/7b72fed4dd2642beb8f8f5f8cfc640f1.txt",
-            "urlList": sorted(set(urls))[:10000]
+            "urlList": urls[:500]
           }).encode("utf-8")
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
           with urllib.request.urlopen(req, timeout=15) as r:
-            print(f"IndexNow HTTP {r.status} for {len(urls)} URL(s)")
+            print(f"IndexNow HTTP {r.status} for {len(urls)} canonical URL(s)")
           '

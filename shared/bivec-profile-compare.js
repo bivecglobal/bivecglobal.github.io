@@ -21,6 +21,7 @@
       shareTitle: "Comparte o compara tu resultado",
       shareSub: "Descarga una tarjeta visual PNG lista para redes o genera un enlace privado para compararte con un amigo o pareja sin guardar datos.",
       btnPng: "Descargar tarjeta PNG",
+      btnStoryPng: "Story 9:16 PNG",
       btnCompare: "Comparar con un amigo o pareja",
       btnComparePng: "Descargar imagen comparativa (PNG)",
       nickLabel: "Tu nombre o apodo corto (opcional, máximo 18 caracteres):",
@@ -54,6 +55,7 @@
       shareTitle: "Share or compare your profile",
       shareSub: "Download a clean PNG profile card or create a private link to compare scores with a friend or partner with zero server storage.",
       btnPng: "Download PNG card",
+      btnStoryPng: "9:16 Story PNG",
       btnCompare: "Compare with a friend or partner",
       btnComparePng: "Download comparison card (PNG)",
       nickLabel: "Your first name or nickname (optional, max 18 chars):",
@@ -87,6 +89,7 @@
       shareTitle: "Compartilhe ou compare seu perfil",
       shareSub: "Baixe um cartão visual em PNG pronto para redes ou gere um link privado para comparar resultados com um amigo ou parceiro sem salvar dados.",
       btnPng: "Baixar cartão PNG",
+      btnStoryPng: "Story 9:16 PNG",
       btnCompare: "Comparar com um amigo ou parceiro",
       btnComparePng: "Baixar imagem comparativa (PNG)",
       nickLabel: "Seu primeiro nome ou apelido (opcional, até 18 caracteres):",
@@ -120,6 +123,7 @@
       shareTitle: "Partager ou comparer votre profil",
       shareSub: "Téléchargez une carte visuelle PNG ou créez un lien privé pour comparer vos résultats avec un proche sans aucune donnée enregistrée sur serveur.",
       btnPng: "Télécharger la carte PNG",
+      btnStoryPng: "Story 9:16 PNG",
       btnCompare: "Comparer avec un ami ou proche",
       btnComparePng: "Télécharger l'image comparative (PNG)",
       nickLabel: "Votre prénom ou pseudo (facultatif, 18 car. max.) :",
@@ -526,6 +530,40 @@
     return cv;
   }
 
+
+  function renderStoryPngCanvas(cfg) {
+    var base = renderSinglePngCanvas(cfg);
+    var W = 1080, H = 1920;
+    var cv = global.document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var g = cv.getContext("2d");
+    var grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#0F2238");
+    grad.addColorStop(1, "#0D4A4B");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+    var pad = 42, cw = W - pad * 2, ch = Math.round(cw * (base.height / base.width));
+    var cy = Math.round((H - ch) / 2);
+    g.save();
+    rrect(g, pad, cy, cw, ch, 34);
+    g.clip();
+    g.drawImage(base, pad, cy, cw, ch);
+    g.restore();
+    g.strokeStyle = "rgba(94,234,212,0.55)";
+    g.lineWidth = 3;
+    rrect(g, pad, cy, cw, ch, 34);
+    g.stroke();
+    g.fillStyle = "#E2E8F0";
+    g.font = "700 28px Inter, -apple-system, sans-serif";
+    var topTxt = "BIVEC Open Lab · 0-PII";
+    g.fillText(topTxt, Math.round((W - g.measureText(topTxt).width) / 2), cy - 48);
+    g.fillStyle = "#5EEAD4";
+    g.font = "700 30px Inter, -apple-system, sans-serif";
+    var botTxt = "somosbivec.com";
+    g.fillText(botTxt, Math.round((W - g.measureText(botTxt).width) / 2), cy + ch + 74);
+    return cv;
+  }
+
   function renderComparePngCanvas(cfg, peer, cmp) {
     var lang = getLang(cfg.lang);
     var spec = ALLOWED[cfg.testKey];
@@ -816,8 +854,8 @@
         + '<span class="bpc-pill">' + SVG_LOCK + esc(tr(l, "badge")) + '</span></div>'
         + '<div class="bpc-cmp-grid' + (spec.mode === "single" ? " bpc-cmp-grid--single" : "") + '">'
         + (spec.mode === "radar"
-            ? '<div class="bpc-radar-box"><div class="bpc-legend"><span class="bpc-leg-item"><i class="bpc-leg-dot" style="background:#142B47"></i>' + esc(youLbl) + '</span><span class="bpc-leg-item"><i class="bpc-leg-dot" style="background:#0F766E"></i>' + esc(peerLbl) + '</span></div>' + buildRadarSvg(cfg.labels, cfg.scores, peer.s, youLbl, peerLbl) + '</div>'
-            : '<div class="bpc-legend" style="justify-content:flex-start"><span class="bpc-leg-item"><i class="bpc-leg-dot" style="background:#142B47"></i>' + esc(youLbl) + '</span><span class="bpc-leg-item"><i class="bpc-leg-dot" style="background:#0F766E"></i>' + esc(peerLbl) + '</span></div>')
+            ? '<div class="bpc-radar-box"><div class="bpc-legend"><span class="bpc-leg-item"><i class="bpc-leg-dot bpc-leg-dot--you"></i>' + esc(youLbl) + '</span><span class="bpc-leg-item"><i class="bpc-leg-dot bpc-leg-dot--peer"></i>' + esc(peerLbl) + '</span></div>' + buildRadarSvg(cfg.labels, cfg.scores, peer.s, youLbl, peerLbl) + '</div>'
+            : '<div class="bpc-legend" style="justify-content:flex-start"><span class="bpc-leg-item"><i class="bpc-leg-dot bpc-leg-dot--you"></i>' + esc(youLbl) + '</span><span class="bpc-leg-item"><i class="bpc-leg-dot bpc-leg-dot--peer"></i>' + esc(peerLbl) + '</span></div>')
         + '<div class="bpc-affinity-box"><div class="bpc-affinity-top"><strong>' + esc(tr(l, "affinityLbl")) + '</strong><span class="bpc-affinity-num">' + cmp.affinity + '%</span></div>' + insightHtml + barsHtml + '</div>'
         + '</div>'
         + '<div class="bpc-actions"><button type="button" class="bpc-btn bpc-btn--pri" data-bpc="cmp-png">' + SVG_DL + '<span>' + esc(tr(l, "btnComparePng")) + '</span></button></div>'
@@ -831,9 +869,10 @@
       + '<span class="bpc-pill">' + SVG_LOCK + esc(tr(l, "badge")) + '</span></div>'
       + '<div class="bpc-actions">'
       + '<button type="button" class="bpc-btn bpc-btn--pri" data-bpc="png">' + SVG_DL + '<span>' + esc(tr(l, "btnPng")) + '</span></button>'
-      + '<button type="button" class="bpc-btn bpc-btn--sec" data-bpc="toggle" aria-expanded="false">' + SVG_CMP + '<span>' + esc(tr(l, "btnCompare")) + '</span></button>'
+      + '<button type="button" class="bpc-btn bpc-btn--sec" data-bpc="story-png">' + SVG_DL + '<span>' + esc(tr(l, "btnStoryPng")) + '</span></button>'
+      + '<button type="button" class="bpc-btn bpc-btn--sec" data-bpc="toggle" aria-expanded="true">' + SVG_CMP + '<span>' + esc(tr(l, "btnCompare")) + '</span></button>'
       + '</div>'
-      + '<div class="bpc-panel" data-bpc-panel hidden>'
+      + '<div class="bpc-panel" data-bpc-panel>'
       + '<label class="bpc-label" for="bpcNickInput_' + esc(cfg.testKey) + '">' + esc(tr(l, "nickLabel")) + '</label>'
       + '<div class="bpc-field-row">'
       + '<input type="text" maxlength="18" autocomplete="off" class="bpc-input" id="bpcNickInput_' + esc(cfg.testKey) + '" placeholder="' + esc(tr(l, "nickPh")) + '" />'
@@ -872,6 +911,13 @@
       btnPng.addEventListener("click", function () {
         var cv = renderSinglePngCanvas(cfg);
         exportCanvasPng(cv, "bivec-" + cfg.testKey + "-perfil.png", cfg.title, mainStatus, l);
+      });
+    }
+    var btnStory = wrap.querySelector('[data-bpc="story-png"]');
+    if (btnStory) {
+      btnStory.addEventListener("click", function () {
+        var cv = renderStoryPngCanvas(cfg);
+        exportCanvasPng(cv, "bivec-" + cfg.testKey + "-story-9x16.png", cfg.title, mainStatus, l);
       });
     }
 

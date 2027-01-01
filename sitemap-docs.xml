@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Cuadernillos, manuales y plantillas (PDF, Excel y Word) que la gente busca por su nombre -->
+  <!-- 56 instrumentos y manuales PDF vectoriales indexables directamente (ES, EN, PT-BR, FR) -->
   <url>
     <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
     <lastmod>2026-12-26</lastmod>
@@ -50,87 +50,179 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/descargas/PHQ-9_Cuestionario_Depresion_Espanol_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/PHQ-9_Depression_Scale_Printable_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_V_de_Aiken_Juicio_Expertos.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/pt/arquivos/PHQ-9_Questionario_Depressao_PDF_Imprimivel_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/fr/fichiers/PHQ-9_Questionnaire_Depression_PDF_Imprimable_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia2_SinMacros_BIVEC.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/descargas/GAD-7_Cuestionario_Ansiedad_Espanol_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia3_SinMacros_BIVEC.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/GAD-7_Anxiety_Scale_Printable_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/nom-035/archivos/Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/pt/arquivos/GAD-7_Questionario_Ansiedade_PDF_Imprimivel_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Anexo_Seguimiento_Trimestral_SUT_2026_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/fr/fichiers/GAD-7_Questionnaire_Anxiete_PDF_Imprimable_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/PHQ-9_GAD-7_Combined_1Page_Printable_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/archivos/Plantilla_Autocalificable_MDT58_Ecuador_SinMacros_BIVEC.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/pt/arquivos/PHQ-9_GAD-7_Escalas_Depressao_Ansiedade_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/fr/fichiers/PHQ-9_GAD-7_Depression_Anxiete_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/descargas/DASS-21_Escala_Depresion_Ansiedad_Estres_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/Modelo_Informe_Seleccion_Personal_BigFive_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/DASS-21_Questionnaire_Scoring_Key_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/pt/arquivos/DASS-21_Escala_Depressao_Ansiedade_Estresse_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-burnout-cbi/archivos/Consentimiento_Informado_Burnout_CBI19_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/fr/fichiers/DASS-21_Echelle_Depression_Anxiete_Stress_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/descargas/PCL-5_Escala_TEPT_DSM5_Espanol_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/PCL-5_PTSD_Checklist_DSM5_Printable_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_Auto_Calificable_BIVEC.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/pt/arquivos/PCL-5_Escala_TEPT_DSM5_Portugues_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/fr/fichiers/PCL-5_Echelle_TSPT_DSM5_Francais_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/descargas/GDS-15_Escala_Yesavage_Depresion_Geriatrica_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Modelo_Informe_Psicologico_Clinico_Adultos_PHQ9_GAD7_BIVEC.docx</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/en/downloads/GDS-15_Geriatric_Depression_Scale_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/GDS-15_Escala_Depressao_Geriatrica_Yesavage_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/GDS-15_Echelle_Depression_Geriatrique_Yesavage_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/descargas/WHO-5_Indice_Bienestar_OMS_Espanol_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/WHO-5_Well_Being_Index_Printable_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/WHO-5_Indice_Bem_Estar_OMS_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/WHO-5_Indice_Bien_Etre_OMS_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/descargas/SWLS_Escala_Satisfaccion_Vida_Diener_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/SWLS_Satisfaction_With_Life_Scale_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/SWLS_Escala_Satisfacao_Vida_Diener_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/SWLS_Echelle_Satisfaction_Vie_Diener_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/Rosenberg_Self_Esteem_Scale_RSES10_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/Escala_Autoestima_Rosenberg_RSES10_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/Echelle_Estime_de_Soi_Rosenberg_RSES10_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/CBI-19_Copenhagen_Burnout_Inventory_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/CBI-19_Inventario_Burnout_Copenhague_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/CBI-19_Inventaire_Burnout_Copenhague_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/Holland_RIASEC_30_Career_Test_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/Teste_Vocacional_Holland_RIASEC_30_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/Test_Orientation_Holland_RIASEC_30_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/descargas/IPIP-50_Test_Big_Five_Corto_Espanol_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/downloads/IPIP-50_Big_Five_Short_Test_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/arquivos/IPIP-50_Teste_Big_Five_Rapido_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/fichiers/IPIP-50_Test_Big_Five_Rapide_PDF_BIVEC.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

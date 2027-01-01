@@ -20,15 +20,18 @@
   <meta property="og:title" content="Générateur d'étalonnage et de percentiles en ligne (Z, T, stanines et APA 7)" />
   <meta property="og:description" content="Collez vos scores depuis Excel ou SPSS et construisez aussitôt un étalonnage : plages Faible/Moyen/Élevé (percentiles ou M ± 0,75 ET), scores Z, T, stanines et export SPSS, sans envoyer de données." />
   <meta property="og:url" content="https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/" />
-  <meta property="og:image" content="https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp" />
+  <meta property="og:image" content="https://somosbivec.com/img/og/og-tools-fr.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://huggingface.co/bivec-open-lab", "https://zenodo.org/communities/psicometria-abierta", "https://api.somosbivec.com/"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/fr/a-propos/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://alexandericastro.github.io/"], "affiliation": {"@id": "https://somosbivec.com/#organization"}}, {"@type": "WebApplication", "name": "Générateur d'étalonnage, percentiles, Z, T et stanines : BIVEC Open Lab", "url": "https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "fr", "isAccessibleForFree": true, "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculateurs", "item": "https://somosbivec.com/fr/outils/"}, {"@type": "ListItem", "position": 3, "name": "Générateur de normes et percentiles", "item": "https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quand utiliser les percentiles et quand la règle M ± 0,75 ET ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez M ± 0,75 ET seulement si vos scores sont à peu près symétriques (asymétrie entre −1 et +1). Si les données sont très asymétriques (par exemple, beaucoup de scores proches de zéro sur des échelles cliniques), utilisez les percentiles, qui ne dépendent pas de la normalité."}}, {"@type": "Question", "name": "Comment calcule-t-on le percentile empirique de chaque score ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce calculateur applique le rang percentile classique en psychométrie ( mid-rank ) : Pc = ((F_inférieure + 0,5 × f_exacte) / n) × 100 , ce qui évite de biaiser vers le haut ou vers le bas quand beaucoup de participants ont exactement le même score."}}, {"@type": "Question", "name": "Comment transférer ces niveaux dans SPSS ou Jamovi pour des tableaux croisés ou un khi-deux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cliquez sur Télécharger les cas classés (.csv) : vous obtenez le fichier dans l'ordre exact où vous avez collé vos scores, avec des colonnes prêtes ( Percentile , Z , T , Stanine et Niveau ) à importer dans SPSS, Jamovi, R ou Excel."}}, {"@type": "Question", "name": "Les données de mon échantillon sont-elles envoyées sur Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tous les calculs statistiques et les fichiers CSV sont produits à 100 % dans la mémoire locale de votre navigateur (architecture 0 PII)."}}, {"@type": "Question", "name": "Étalonnage ou normes : quel terme employer ?", "acceptedAnswer": {"@type": "Answer", "text": "« Étalonnage » est le terme classique en psychométrie en français : il désigne le tableau qui situe un score brut dans un groupe de référence. « Normes » s'emploie aussi. Précisez toujours quel est ce groupe."}}, {"@type": "Question", "name": "Mon échantillon de 30 personnes suffit-il pour étalonner un test ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, pas pour une population. Il permet de situer chaque personne dans votre groupe. Parlez d'« étalonnage local » et indiquez l'effectif ; un étalonnage général demande un grand échantillon représentatif."}}]}]}</script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v467" />
-  <script src="/shared/bivec-chrome.js?v=20261231v467" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v473" />
+  <script src="/shared/bivec-chrome.js?v=20261231v473" defer></script>
   <script src="/shared/bivec-final.js?v=20261231v467" defer></script>
 <script src="/shared/i18n/fr/bivec-docx-apa7.js?v=20261231v467" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -127,7 +130,7 @@
   </style>
   <meta property="og:locale" content="fr_FR" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="twitter:image" content="https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp" />
+  <meta name="twitter:image" content="https://somosbivec.com/img/og/og-tools-fr.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
@@ -138,6 +141,7 @@
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
   <script src="/shared/i18n/fr/bivec-accion.js?v=20261231v467" defer></script>
 <script type="application/ld+json" data-bvc="img">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/#webpage", "url": "https://somosbivec.com/fr/outils/etalonnage-percentiles-stanines/", "inLanguage": "fr", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp", "url": "https://somosbivec.com/fr/outils/img/exemple-tableau-apa7-etalonnage-percentiles-stanines.webp", "width": 1200, "height": 675, "encodingFormat": "image/webp", "caption": "Exemple de tableau APA 7 : Étalonnage et répartition des niveaux pour Climat de travail (score total) (n = 30)", "inLanguage": "fr", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
+  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body data-bvc-tool="1" data-serie="datos" data-bvc-workbench="1">
 <header id="siteHeader" class="bvc-hdr">
@@ -192,6 +196,8 @@
           <div class="bvc-dd-label">Calculateurs APA 7</div>
           <a class="bvc-dd-a" href="/fr/outils/alpha-cronbach-omega-mcdonald/"><strong>Alpha de Cronbach et oméga</strong><span>Mon questionnaire est-il fidèle ?</span></a>
           <a class="bvc-dd-a" href="/fr/outils/calculateur-taille-echantillon/"><strong>Taille d'échantillon</strong><span>De combien de personnes ai-je besoin ?</span></a>
+          <a class="bvc-dd-a" href="/fr/outils/convertir-sav-spss-en-excel/"><strong>Convertir .sav SPSS en Excel</strong><span>Ouvrir .sav en local</span></a>
+          <a class="bvc-dd-a" href="/fr/outils/diagramme-flux-prisma-2020/"><strong>PRISMA 2020 &amp; CONSORT 2025</strong><span>Diagrammes 600 DPI et Word</span></a>
           <a class="bvc-dd-a bvc-dd-todo" href="/fr/outils/"><strong>Voir tous les calculateurs →</strong></a>
           </div>
         </div>
@@ -386,6 +392,8 @@
       <a href="/fr/echelle-estime-de-soi-rosenberg/" style="display:block;padding:.8rem .95rem;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;"><strong style="display:block;font-size:0.875rem;color:#142B47;margin-bottom:.2rem;">Échelle d'estime de soi de Rosenberg</strong><span style="display:block;font-size:0.8125rem;color:#475569;line-height:1.45;">Un exemple appliqué avec normes et syntaxe SPSS</span></a>
     </div>
   </section>
+
+  <nav class="bvc-rel-strip" aria-label="Guides et outils complémentaires"><p class="bvc-rel-strip-h">Guides et outils complémentaires</p><div class="bvc-rel-links"><a href="/fr/outils/courbe-normale-psychometrique-qi/">Courbe Normale Psychométrique (Z, T, Percentile, QI)</a><a href="/fr/outils/tables-statistiques-z-t-khi-f/">Tables Statistiques Z, t, Khi-deux et F</a></div></nav><!-- /bvc-rel -->
 </main>
 
 <footer class="bvc-ftr">

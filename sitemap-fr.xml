@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-    <url>
+  <url>
     <loc>https://somosbivec.com/fr/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -980,5 +979,25 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/indice-bem-estar-who-5/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/indice-bien-etre-who-5/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/indice-bienestar-who-5/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/diagramme-consort-2025/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/consort-2025-flow-diagram/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/diagramme-consort-2025/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/guides/how-to-make-table-1-clinical-paper-word/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/" />
   </url>
 </urlset>
