@@ -181,7 +181,7 @@
 
   function planSpec(planKey) {
     const X = PLAN_X[getPwLang()];
-    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt") return X[planKey](Boolean((_ctx || {}).esGrupo));
+    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt" && (_ctx || {}).trigger !== "brasil_nr1_b2b") return X[planKey](Boolean((_ctx || {}).esGrupo));
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
       if (getPwLang() === "pt") {
@@ -383,6 +383,23 @@
             "Excel operativo (.xlsx) de medidas preventivas e indicadores · 100 % local en navegador (0 PII · RGPD / LOPDGDD)"
           ],
           switchLabel: "¿Llevas PRL en varias empresas o SPA en España? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "brasil_nr1_b2b") {
+        return {
+          badge: "NR-1 Brasil · Pacote Técnico",
+          title: "Dossiê GRO/PGR Psicossocial (.zip)",
+          price: "$29 USD",
+          term: "pagamento único · sem assinatura por funcionário · 100% local (LGPD)",
+          cta: "Desbloquear Pacote NR-1 ($29 USD)",
+          bullets: [
+            "3 documentos Word (.docx) editáveis exigidos pelo Manual GRO/PGR do MTE: Critérios de Avaliação (1.5.4.4.2.2), Inventário de Riscos com 9 alíneas a–i (1.5.7.3.2) e Plano de Ação 5W2H (1.5.5.2)",
+            "Planilha Excel (.xlsx) do Plano de Ação 5W2H com prazos, responsáveis, indicadores e controle por setor com k-anonimato (k >= 5)",
+            "2 gráficos técnicos em alta resolução (600 DPI PNG) — Perfil HSE-IT vs. Benchmark 136 organizações + Matriz PGR 5×5 + Sentinela Q21 (assédio)",
+            "Snapshot JSON com selo SHA-256 para guarda histórica de 20 anos (item 1.5.7.3.3.1) + scripts R e Python reprodutíveis · 0 bytes enviados"
+          ],
+          switchLabel: "Atende vários CNPJs ou consultoria SST? Ver BIVEC Pro ($149 USD/ano)",
           switchTo: "pro_annual"
         };
       }
@@ -1127,7 +1144,7 @@
       es: "BIVEC Studio · los 8 módulos"
     }[getPwLang()] || "BIVEC Studio · los 8 módulos";
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
+    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|brasil_nr1_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? pwT.lblGroup : (isLocalPrl ? pwT.lblKit : (_ctx.activePlan === "study_pass" ? pwT.lblApply : pwT.lblSpace));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
@@ -1820,7 +1837,7 @@
     const studyTriggers = new Set([
       "study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap",
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
-      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "studio_manuscript_pass"
+      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "brasil_nr1_b2b", "studio_manuscript_pass"
     ]);
     const validPref = (o.preferredPlan === "report_pass" || o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual") ? o.preferredPlan : "";
     const defaultPlan = (o.fromCheckoutReturn && validPref) ? validPref

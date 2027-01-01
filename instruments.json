@@ -9,14 +9,14 @@
   ],
   "counts_summary": {
     "universal_instruments": 11,
-    "occupational_sst_suites": 6,
+    "occupational_sst_suites": 7,
     "primary_instruments_total": 11,
-    "scoring_configurations_in_catalog": 19,
+    "scoring_configurations_in_catalog": 20,
     "apa7_calculators": 27,
     "studio_modules": 8,
     "mcp_tools": 15,
     "tools_total_es": 42,
-    "sitemap_html_urls": 334,
+    "sitemap_html_urls": 336,
     "sitemap_pdf_urls": 56,
     "evergreen_research_tools": 7,
     "total_calculators_and_tools": 42
@@ -381,6 +381,17 @@
         "en": "https://somosbivec.com/en/gds-15-geriatric-depression-scale/",
         "pt": "https://somosbivec.com/pt/teste-gds-15/",
         "fr": "https://somosbivec.com/fr/test-gds-15/"
+      }
+    },
+    {
+      "id": "br-nr1-hse-it",
+      "name": "NR-1 Riscos Psicossociais Brasil (HSE-IT 35 itens + GRO/PGR + AEP NR-17)",
+      "domain": "occupational_psychosocial_sst",
+      "items": 35,
+      "license": "UK Open Government Licence v3.0 (OGL v3.0 — own PT-BR translation from UK HSE Management Standards Indicator Tool)",
+      "citation": "Cousins et al. (2004), Work & Stress 18(2):113-136; Edwards et al. (2008), Work & Stress 22(2):96-107; Lucca & Sobral (2017), Rev. Bras. Med. Trab. 15(1):63-72.",
+      "urls": {
+        "pt": "https://somosbivec.com/pt/riscos-psicossociais-nr1/"
       }
     }
   ],

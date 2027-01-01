@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <title>Riscos Psicossociais NR-1 Brasil: HSE-IT e PGR | BIVEC</title>
+  <meta name="description" content="Ferramenta grátis e 100% local (LGPD) para NR-1 Brasil: HSE-IT (35 itens, OGL v3.0), k-anonimato, matriz PGR 5x5, AEP NR-17, 13 fatores MTE e plano 5W2H." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Riscos Psicossociais NR-1 Brasil: HSE-IT, Matriz PGR 5x5 e AEP | BIVEC" />
+  <meta property="og:description" content="Diagnóstico 100% local no navegador (LGPD) para NR-1 Brasil: HSE-IT (35 itens), k-anonimato k>=5, sentinela Q21, 13 fatores MTE, matriz PGR 5x5 e dossiê Word/Excel." />
+  <meta property="og:url" content="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec-pt.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Riscos Psicossociais NR-1 Brasil: HSE-IT e PGR | BIVEC" />
+  <meta name="twitter:description" content="HSE-IT 35 itens + 13 fatores MTE + matriz PGR 5x5 + k-anonimato LGPD, 100% local no navegador sem assinatura por funcionário." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec-pt.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://somosbivec.com/#organization","name":"BIVEC Open Lab","url":"https://somosbivec.com/","logo":"https://somosbivec.com/assets/logo-bivec.png","sameAs":["https://github.com/bivecglobal","https://pypi.org/project/bivec-psychometrics/","https://doi.org/10.5281/zenodo.25072172","https://doi.org/10.6084/m9.figshare.35444722","https://huggingface.co/bivec-open-lab","https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety","https://orcid.org/0009-0001-3526-946X"]},{"@type":"Person","@id":"https://somosbivec.com/nosotros/#person","name":"Jaime Alexander Imbaquingo Castro","url":"https://somosbivec.com/pt/sobre/","jobTitle":"Psychologist & Open Psychometrics Researcher","affiliation":{"@id":"https://somosbivec.com/#organization"},"sameAs":["https://orcid.org/0009-0001-3526-946X","https://scholar.google.com/citations?user=mNEt-mgAAAAJ","https://github.com/bivecglobal","https://doi.org/10.5281/zenodo.25072172","https://doi.org/10.6084/m9.figshare.35444722","https://alexandericastro.github.io/"]},{"@type":"TechArticle","@id":"https://somosbivec.com/pt/riscos-psicossociais-nr1/#article","headline":"Riscos Psicossociais NR-1 Brasil: HSE-IT (35 itens), Matriz PGR 5x5, AEP NR-17 e Plano 5W2H","description":"Ferramenta aberta e 100% local (LGPD) para gestão de riscos psicossociais na NR-1 (Portaria MTE nº 1.419/2024) com HSE-IT (UK OGL v3.0), k-anonimato e dossiê GRO/PGR.","url":"https://somosbivec.com/pt/riscos-psicossociais-nr1/","inLanguage":"pt-BR","datePublished":"2027-01-01","dateModified":"2027-01-01","image":"https://somosbivec.com/og-bivec-pt.png","author":{"@id":"https://somosbivec.com/nosotros/#person"},"publisher":{"@id":"https://somosbivec.com/#organization"},"about":{"@type":"Legislation","name":"Norma Regulamentadora nº 1 (NR-1) — Portaria MTE nº 1.419/2024 e GRO/PGR (Brasil)","legislationIdentifier":"Portaria MTE nº 1.419/2024 / NR-1","legislationJurisdiction":"BR"}},{"@type":"SoftwareApplication","@id":"https://somosbivec.com/pt/riscos-psicossociais-nr1/#app","name":"Suite NR-1 Riscos Psicossociais Brasil (HSE-IT + PGR/GRO + AEP)","url":"https://somosbivec.com/pt/riscos-psicossociais-nr1/","inLanguage":"pt-BR","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser (100% Client-Side)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Diagnóstico HSE-IT, gráficos, planilha coleta, R/Python e snapshot SHA-256 grátis"},{"@type":"Offer","price":"29","priceCurrency":"USD","name":"Pacote Técnico Editável GRO/PGR (3 DOCX + XLSX + 600 DPI)"},{"@type":"Offer","price":"149","priceCurrency":"USD","name":"BIVEC Pro Anual (Empresas e Consultorias SST ilimitadas)"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BIVEC Open Lab","item":"https://somosbivec.com/pt/"},{"@type":"ListItem","position":2,"name":"Testes e Saúde Ocupacional","item":"https://somosbivec.com/pt/avaliacao/"},{"@type":"ListItem","position":3,"name":"Riscos Psicossociais NR-1 (Brasil)","item":"https://somosbivec.com/pt/riscos-psicossociais-nr1/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A NR-1 de riscos psicossociais está valendo ou foi suspensa pelo STF?","acceptedAnswer":{"@type":"Answer","text":"O Capítulo 1.5 da NR-1 (Portaria MTE nº 1.419/2024, adiado pela Portaria nº 765/2025) entrou em vigor em 26/05/2026 e continua vigente. Por decisão do STF nas ADPFs 1.316, 1.333 e 1.340 (prorrogação de 17/12/2026), apenas as autuações punitivas e multas baseadas nos 5 subitens psicossociais estão pausadas até março de 2027. As obrigações preventivas, a AEP (NR-17), a fiscalização orientativa, o passivo trabalhista e ações regressivas do INSS seguem em vigor."}},{"@type":"Question","name":"ME e EPP de Graus de Risco 1 e 2 estão dispensadas de avaliar riscos psicossociais?","acceptedAnswer":{"@type":"Answer","text":"Não. Mesmo quando dispensadas do PGR formal via DIR (NR-1 1.8.4) por não possuírem agentes físicos, químicos ou biológicos, o Guia do MTE (2025) e o FAQ oficial do MTE (30/04/2026, perguntas 1 e 2) confirmam que todas as ME e EPP de Graus de Risco 1 e 2 continuam obrigadas a realizar e documentar a Avaliação Ergonômica Preliminar (AEP — NR-17), incluindo fatores psicossociais."}},{"@type":"Question","name":"Os riscos psicossociais precisam ser enviados no evento S-2240 do eSocial?","acceptedAnswer":{"@type":"Answer","text":"Não. Não existe código de fatores psicossociais na Tabela 24 nem no evento S-2240 do eSocial, que se restringe a agentes nocivos ligados à aposentadoria especial. O registro obrigatório deve constar no Inventário de Riscos do PGR/GRO (NR-1 1.5.7.3.2), na AEP (NR-17) e no Plano de Ação (1.5.5.2), mantidos por 20 anos (1.5.7.3.3.1)."}},{"@type":"Question","name":"Como funciona a privacidade LGPD e o anonimato em setores pequenos?","acceptedAnswer":{"@type":"Answer","text":"No BIVEC Open Lab, 100% do cálculo ocorre localmente no seu navegador: nenhum dado de trabalhador é enviado para servidores externos. Além disso, o motor aplica k-anonimato (padrão k >= 5 respondentes por GHE/setor) com supressão complementar automática para impedir reidentificação por subtração, seguindo a LGPD (Lei nº 13.709/2018) e o FAQ MTE nº 11."}},{"@type":"Question","name":"O questionário HSE-IT tem licença livre para uso comercial em consultorias SST?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Management Standards Indicator Tool (35 itens) é publicado pelo Health and Safety Executive (Reino Unido) sob a Open Government Licence v3.0 (OGL v3.0), que autoriza livre adaptação, tradução e uso comercial ou não comercial mediante atribuição, sem uso do logotipo oficial do HSE nem indicação de endosso."}}]},{"@type":"MedicalWebPage","@id":"https://somosbivec.com/pt/riscos-psicossociais-nr1/#medicalwebpage","url":"https://somosbivec.com/pt/riscos-psicossociais-nr1/","name":"Riscos Psicossociais NR-1 Brasil: HSE-IT e PGR | BIVEC","headline":"Riscos Psicossociais NR-1 Brasil: HSE-IT e PGR | BIVEC","description":"Ferramenta grátis e 100% local (LGPD) para NR-1 Brasil: HSE-IT (35 itens, OGL v3.0), k-anonimato, matriz PGR 5x5, AEP NR-17, 13 fatores MTE e plano 5W2H.","inLanguage":"pt-BR","datePublished":"2027-01-01","dateModified":"2027-01-01","lastReviewed":"2027-01-01","image":"https://somosbivec.com/og-bivec-pt.png","author":{"@id":"https://somosbivec.com/nosotros/#person"},"publisher":{"@id":"https://somosbivec.com/#organization"},"medicalAudience":{"@type":"MedicalAudience","audienceType":["Clinician","Researcher"]}}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <style id="bvm-prepaint">/*bvm*/@media(max-width:768px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v477" />
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v485" />
+  <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=20261231v467" />
+  <script src="/shared/bivec-chrome.js?v=20261231v480" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
+  <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script>
+  <style>
+    .nr1-status-bar{display:flex;gap:.75rem;align-items:flex-start;padding:.95rem 1.1rem;border-radius:12px;background:#F0FDFA;border:1px solid #99F6E4;color:#115E59;margin:1rem 0 1.4rem;font-size:.9rem;line-height:1.5}
+    .nr1-status-bar strong{color:#0F172A}
+    .nr1-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;border-bottom:1px solid #E2E8F0;padding-bottom:.65rem}
+    .nr1-tab{padding:.55rem .95rem;border:1px solid #CBD5E1;border-radius:9px;background:#FFFFFF;color:#334155;font-weight:600;font-size:.875rem;cursor:pointer;transition:all .15s}
+    .nr1-tab:hover{border-color:#0F766E;color:#0F766E}
+    .nr1-tab[aria-selected="true"]{background:#142B47;border-color:#142B47;color:#FFFFFF}
+    .nr1-panel{display:none}
+    .nr1-panel.active{display:block}
+    .nr1-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:1.25rem;margin-bottom:1.15rem}
+    .nr1-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+    .nr1-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.75rem;margin:.9rem 0}
+    .nr1-kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.85rem .95rem}
+    .nr1-kpi-v{font-size:1.35rem;font-weight:800;color:#0F172A;line-height:1.2}
+    .nr1-kpi-l{font-size:.78rem;color:#475569;margin-top:.2rem}
+    .nr1-field{display:flex;flex-direction:column;gap:.3rem}
+    .nr1-field label{font-size:.82rem;font-weight:600;color:#334155}
+    .nr1-field input,.nr1-field select,.nr1-field textarea{padding:.55rem .7rem;border:1px solid #CBD5E1;border-radius:8px;font-family:inherit;font-size:.9rem;background:#FFFFFF;color:#0F172A}
+    .nr1-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem;align-items:center}
+    .nr1-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.05rem;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-weight:600;font-size:.875rem;cursor:pointer;text-decoration:none}
+    .nr1-btn:hover{border-color:#0F766E;color:#0F766E}
+    .nr1-btn-pri{background:#142B47;border-color:#142B47;color:#FFFFFF}
+    .nr1-btn-pri:hover{background:#0F2138;color:#FFFFFF}
+    .nr1-btn-teal{background:#0F766E;border-color:#0F766E;color:#FFFFFF}
+    .nr1-btn-teal:hover{background:#115E59;color:#FFFFFF}
+    .nr1-sentinel{background:#FEF2F2;border:1.5px solid #DC2626;color:#7F1D1D;border-radius:12px;padding:.95rem 1.1rem;margin:1rem 0;font-size:.9rem;line-height:1.5}
+    .nr1-pill{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .nr1-svg-box{overflow-x:auto;border:1px solid #E2E8F0;border-radius:12px;padding:.65rem;background:#FFFFFF;margin:.85rem 0}
+    .nr1-svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    .nr1-q-row{display:flex;flex-direction:column;gap:.45rem;padding:.8rem .9rem;border-bottom:1px solid #E2E8F0}
+    .nr1-q-row:last-child{border-bottom:0}
+    .nr1-q-opts{display:flex;flex-wrap:wrap;gap:.4rem}
+    .nr1-q-opt{padding:.38rem .68rem;border:1px solid #CBD5E1;border-radius:7px;background:#FFFFFF;color:#334155;font-size:.8rem;cursor:pointer}
+    .nr1-q-opt[aria-pressed="true"]{background:#142B47;border-color:#142B47;color:#FFFFFF;font-weight:600}
+    .nr1-pack-box{background:linear-gradient(135deg,#0F2138 0%,#142B47 65%,#0F766E 100%);color:#FFFFFF;border-radius:16px;padding:1.4rem 1.45rem;margin:1.35rem 0}
+    .nr1-pack-box h2,.nr1-pack-box h3{color:#FFFFFF;margin:0 0 .45rem}
+    .nr1-pack-box p{color:#E2E8F0;margin:0 0 .85rem;font-size:.93rem}
+    .nr1-pack-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem .9rem;margin:0 0 1.1rem;padding:0;list-style:none;font-size:.86rem;color:#F1F5F9}
+    .nr1-pack-list li::before{content:"✓ ";color:#5EEAD4;font-weight:700}
+    .nr1-code{background:#0F172A;color:#E2E8F0;border-radius:10px;padding:.9rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;overflow-x:auto;max-height:260px;white-space:pre}
+    html[data-theme="dark"] .nr1-card,html[data-theme="dark"] .nr1-tab,html[data-theme="dark"] .nr1-btn,html[data-theme="dark"] .nr1-q-opt,html[data-theme="dark"] .nr1-field input,html[data-theme="dark"] .nr1-field select,html[data-theme="dark"] .nr1-field textarea{background:#111827;border-color:#334155;color:#F1F5F9}
+    html[data-theme="dark"] .nr1-kpi{background:#0F172A;border-color:#334155}
+    html[data-theme="dark"] .nr1-kpi-v,html[data-theme="dark"] .nr1-field label{color:#F8FAFC}
+    html[data-theme="dark"] .nr1-kpi-l{color:#CBD5E1}
+    html[data-theme="dark"] .nr1-tab[aria-selected="true"],html[data-theme="dark"] .nr1-btn-pri,html[data-theme="dark"] .nr1-q-opt[aria-pressed="true"]{background:#0F766E;border-color:#0F766E;color:#FFFFFF}
+    html[data-theme="dark"] .nr1-status-bar{background:#0B2926;border-color:#115E59;color:#CCFBF1}
+    html[data-theme="dark"] .nr1-status-bar strong{color:#FFFFFF}
+    html[data-theme="dark"] .nr1-sentinel{background:#2A1215;border-color:#F87171;color:#FECACA}
+    html[data-theme="dark"] .nr1-q-row{border-color:#334155}
+    @media(max-width:640px){.nr1-card{padding:1rem}.nr1-pack-box{padding:1.15rem}}
+  </style>
+</head>
+<body class="bpt-page">
+<a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/pt/" aria-label="BIVEC Open Lab, início"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegação principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Testes <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Testes por tema">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Psicológicos e SST</div>
+          <a class="bvc-dd-a" href="/pt/riscos-psicossociais-nr1/"><strong>Riscos Psicossociais NR-1 (Brasil)</strong><span>HSE-IT 35 itens · PGR/GRO · LGPD</span></a>
+          <a class="bvc-dd-a" href="/pt/burnout-laboral/"><strong>Burnout (CBI-19)</strong><span>19 perguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/pt/big-five/"><strong>Personalidade (Big Five)</strong><span>120 perguntas · 15 a 20 min</span></a>
+          <a class="bvc-dd-a" href="/pt/phq-gad/"><strong>Depressão e ansiedade (PHQ-9 / GAD-7)</strong><span>16 perguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/pt/orientacao-vocacional/"><strong>Orientação vocacional (Holland)</strong><span>30 atividades · 4 min</span></a>
+          <a class="bvc-dd-a" href="/pt/escala-rosenberg/"><strong>Autoestima (Rosenberg)</strong><span>10 perguntas</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/pt/avaliacao/"><strong>Ver todos os testes →</strong></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="studio">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdStudio">Studio <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="Módulos do BIVEC Studio (Excel, SPSS e texto)">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Tabelas e gráficos 600 DPI</div>
+          <a class="bvc-dd-a" href="/pt/ferramentas/tabela-1-clinica/"><strong>Tabela 1 clínica</strong><span>Descreva sua amostra em Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/bioplot-graficos-cientificos/"><strong>BioPlot 600 DPI</strong><span>Compare grupos em um gráfico de revista</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/curva-roc-delong/"><strong>Curva ROC + DeLong</strong><span>Quão preciso é um teste ou escore?</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/curva-kaplan-meier/"><strong>Kaplan-Meier</strong><span>Análise de sobrevida e tempo até um evento</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/grafico-bland-altman/"><strong>Bland-Altman</strong><span>Dois instrumentos ou avaliadores concordam?</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Texto, redes e modelos</div>
+          <a class="bvc-dd-a" href="/pt/ferramentas/iramuteq-online-reinert/"><strong>IRaMuTeQ Web</strong><span>Entrevistas, texto livre e método Reinert</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/psicometria-redes/"><strong>Psicometria de redes</strong><span>Redes EBICglasso e sintomas-ponte</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/machine-learning-redes-neurais/"><strong>Machine learning</strong><span>Modelos preditivos no seu navegador</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/pt/studio/"><strong>Abrir o BIVEC Studio →</strong></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Calculadoras APA 7 e recursos para TCC e tese">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">TCC, teses e questionários</div>
+          <a class="bvc-dd-a" href="/pt/limpeza-dados-questionario/"><strong>Limpar um questionário</strong><span>Converte Google Forms em números e detecta respostas ao acaso</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/qual-teste-estatistico-usar/"><strong>Qual teste usar</strong><span>Ajuda a escolher o teste estatístico</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Calculadoras APA 7</div>
+          <a class="bvc-dd-a" href="/pt/ferramentas/alfa-cronbach-omega/"><strong>Alfa de Cronbach e ômega</strong><span>Meu questionário é confiável?</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/tamanho-amostral-tcc/"><strong>Tamanho da amostra</strong><span>De quantas pessoas preciso?</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/converter-sav-spss-para-excel/"><strong>Converter .sav SPSS para Excel</strong><span>Abre .sav sem nuvem</span></a>
+          <a class="bvc-dd-a" href="/pt/ferramentas/fluxograma-prisma-2020/"><strong>PRISMA 2020 e CONSORT 2025</strong><span>Fluxogramas 600 DPI e Word</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/pt/ferramentas/"><strong>Ver todas as calculadoras →</strong></a>
+          </div>
+        </div>
+      </div>
+      <a class="bvc-nav-link" href="/pt/planos/#planes">Planos</a>
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Mais <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Projeto e participação">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Participe</div>
+          <a class="bvc-dd-a" href="/pt/voluntariado/"><strong>Voluntariado online</strong><span>4 a 8 minutos, com declaração</span></a>
+          <a class="bvc-dd-a" href="/pt/verificar/"><strong>Verificar uma declaração</strong><span>Confira um código ou QR</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">O projeto</div>
+          <a class="bvc-dd-a" href="/pt/sobre/"><strong>Sobre o BIVEC</strong><span>Quem faz e com quais fontes</span></a>
+          <a class="bvc-dd-a" href="/pt/dados-abertos/"><strong>Dados abertos</strong><span>Dados grátis para praticar e replicar</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar ferramenta, teste ou pergunta — Ctrl K" title="Buscar ferramenta, teste ou pergunta — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" class="bvc-tema" data-bvc-tema aria-label="Alternar entre modo claro e escuro" title="Alternar entre modo claro e escuro"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/pt/conta/" rel="nofollow"><span class="bvc-acct-out">Entrar</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Minha conta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegação móvel"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<nav class="bvm-tabs no-print" aria-label="Navegação principal do celular"><a href="/pt/avaliacao/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Testes</span></a><a href="/pt/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/pt/ferramentas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button></span></nav>
+
+<main id="main-content" class="bpt-wrap" data-medida="amplia">
+  <nav class="bpt-crumb" aria-label="Navegação"><a href="/pt/">BIVEC Open Lab</a><span>/</span><a href="/pt/avaliacao/">Testes e Saúde Ocupacional</a><span>/</span><span>Riscos Psicossociais NR-1 (Brasil)</span></nav>
+
+  <section class="bpt-hero">
+    <span class="bpt-eyebrow">NR-1 Brasil · Portaria MTE nº 1.419/2024 · 100% Local (LGPD)</span>
+    <h1>Riscos Psicossociais NR-1: HSE-IT, Matriz PGR 5x5 e AEP</h1>
+    <p class="lead">Diagnostique fatores psicossociais no navegador sem enviar dados de trabalhadores para nuvem: HSE-IT oficial (35 itens, UK OGL v3.0), complemento dos 13 fatores do Guia MTE, k-anonimato (k>=5) com supressão complementar, sentinela de assédio Q21 e dossiê editável GRO/PGR.</p>
+    <div class="bpt-badges">
+      <span>Zero Nuvem · LGPD (Lei 13.709)</span>
+      <span>HSE-IT 35 itens (UK OGL v3.0)</span>
+      <span>13 Fatores MTE + ISO 45003</span>
+      <span>3 Docs PGR + Guarda 20 anos</span>
+    </div>
+  </section>
+
+  <aside class="nr1-status-bar" aria-label="Situação legal verificada NR-1 em 2027">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div><strong>Situação jurídica real (jan/2027):</strong> O novo Capítulo 1.5 da NR-1 está <strong>em vigor desde 26/05/2026</strong>. Por decisão do STF (ADPFs 1.316/1.333/1.340, prorrogação de 17/12/2026), apenas as autuações punitivas nos 5 subitens psicossociais seguem suspensas até <strong>março de 2027</strong>. As obrigações preventivas, a AEP (NR-17), a fiscalização orientativa, a Justiça do Trabalho, o NTEP/FAP e ações regressivas do INSS permanecem 100% ativos.</div>
+  </aside>
+
+  <!-- INTERACTIVE WORKBENCH -->
+  <section class="nr1-card" aria-label="Aplicativo NR-1 Riscos Psicossociais">
+    <div class="nr1-tabs" role="tablist" aria-label="Modos de trabalho NR-1">
+      <button type="button" class="nr1-tab" role="tab" id="tabLote" aria-selected="true" aria-controls="panelLote">1. Lote da Empresa / GHE (CSV · k>=5)</button>
+      <button type="button" class="nr1-tab" role="tab" id="tabInd" aria-selected="false" aria-controls="panelInd">2. Simulador HSE-IT (35 itens)</button>
+      <button type="button" class="nr1-tab" role="tab" id="tabAep" aria-selected="false" aria-controls="panelAep">3. AEP (5 Fatores MTE) e Obrigatoriedade</button>
+      <button type="button" class="nr1-tab" role="tab" id="tabCiclo" aria-selected="false" aria-controls="panelCiclo">4. Comparar Ciclos (20 anos)</button>
+    </div>
+
+    <!-- COMPANY METADATA BAR -->
+    <div class="nr1-grid-2" style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #E2E8F0">
+      <div class="nr1-field"><label for="nr1Org">Razão Social / Organização (fica só no seu navegador)</label><input id="nr1Org" type="text" value="Empresa Exemplo Ltda." placeholder="Ex.: Clínica Saúde Integrada Ltda." /></div>
+      <div class="nr1-field"><label for="nr1Cnpj">CNPJ (opcional, para PGR e Proforma)</label><input id="nr1Cnpj" type="text" placeholder="00.000.000/0001-00" /></div>
+      <div class="nr1-field"><label for="nr1Rt">Responsável Técnico SST / Registro</label><input id="nr1Rt" type="text" placeholder="Ex.: Eng. Seg. / Psicóloga CRP / TST" /></div>
+      <div class="nr1-field"><label for="nr1Kmin">Blindagem LGPD k-anonimato por GHE/Setor</label>
+        <select id="nr1Kmin">
+          <option value="5" selected>k >= 5 respondentes (recomendado MTE/LGPD)</option>
+          <option value="3">k >= 3 respondentes (microsetores)</option>
+          <option value="7">k >= 7 respondentes (alta rigidez)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TAB 1: BATCH / GHE -->
+    <div id="panelLote" class="nr1-panel active" role="tabpanel" aria-labelledby="tabLote">
+      <p style="margin:0 0 .7rem;font-size:.9rem;color:#475569">Importe um CSV/TSV exportado do <strong>Google Forms, Microsoft Forms ou Excel brasileiro (ponto e vírgula ou vírgula)</strong> com colunas <code>Setor_GHE</code> e <code>Q1</code> a <code>Q35</code> (números 1–5 ou texto <em>Nunca..Sempre / Discordo..Concordo</em>). Ou teste agora com a empresa de exemplo (<strong>N = 48 em 4 GHEs</strong>, incluindo setor &lt;5 para ver o k-anonimato e a sentinela Q21 em ação).</p>
+      <div class="nr1-actions" style="margin-top:0;margin-bottom:.85rem">
+        <button type="button" class="nr1-btn nr1-btn-pri" id="btnLoadDemo">Carregar empresa exemplo (N = 48 · 4 GHEs)</button>
+        <label class="nr1-btn" for="nr1CsvFile" style="cursor:pointer">Importar CSV / TSV local</label>
+        <input id="nr1CsvFile" type="file" accept=".csv,.tsv,.txt" style="display:none" />
+        <button type="button" class="nr1-btn" id="btnTemplateXlsx">Baixar planilha coleta (.xlsx grátis)</button>
+        <button type="button" class="nr1-btn" id="btnPrintSurvey">Questionário A4 imprimível (PDF grátis)</button>
+      </div>
+      <div class="nr1-field">
+        <label for="nr1CsvPaste">Ou cole os dados CSV/TSV diretamente aqui (0 bytes enviados ao servidor):</label>
+        <textarea id="nr1CsvPaste" rows="4" placeholder="Setor_GHE;Q1;Q2;...;Q35"></textarea>
+      </div>
+      <div class="nr1-actions">
+        <button type="button" class="nr1-btn nr1-btn-teal" id="btnParseCsv">Calcular Diagnóstico NR-1 / PGR</button>
+        <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.83rem;color:#334155;cursor:pointer"><input id="nr1CidF" type="checkbox" /> Histórico de afastamento CID-F / CAT nos últimos 12 meses (+1 Severidade)</label>
+      </div>
+      <div id="nr1ParseMsg" style="margin-top:.55rem;font-size:.84rem;color:#0F766E"></div>
+    </div>
+
+    <!-- TAB 2: INDIVIDUAL 35 ITEMS -->
+    <div id="panelInd" class="nr1-panel" role="tabpanel" aria-labelledby="tabInd">
+      <p style="margin:0 0 .7rem;font-size:.88rem;color:#475569"><strong>Instrução oficial (últimos 6 meses):</strong> Para que possamos comparar a situação atual com situações passadas ou futuras, é importante que suas respostas reflitam o seu trabalho nos últimos seis meses. <em>Itens 1–23: Frequência (1=Nunca a 5=Sempre). Itens 24–35: Concordância (1=Discordo totalmente a 5=Concordo totalmente).</em></p>
+      <div class="nr1-actions" style="margin-top:0;margin-bottom:.75rem">
+        <button type="button" class="nr1-btn" id="btnFillIndDemo">Preencher exemplo realista</button>
+        <button type="button" class="nr1-btn" id="btnClearInd">Limpar respostas</button>
+        <span id="nr1IndProg" style="font-size:.84rem;font-weight:600;color:#0F766E">0/35 respondidas</span>
+      </div>
+      <div id="nr1ItemsHost" style="max-height:420px;overflow-y:auto;border:1px solid #E2E8F0;border-radius:10px"></div>
+      <div class="nr1-actions">
+        <button type="button" class="nr1-btn nr1-btn-teal" id="btnScoreInd">Calcular meu resultado HSE-IT</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: AEP 5 EXTRA MTE FACTORS + ELIGIBILITY -->
+    <div id="panelAep" class="nr1-panel" role="tabpanel" aria-labelledby="tabAep">
+      <h2 style="font-size:1.05rem;margin:0 0 .5rem">A. Verificador de Obrigatoriedade NR-1 / AEP NR-17 / PCMSO / NR-28</h2>
+      <div class="nr1-grid-4">
+        <div class="nr1-field"><label for="elPorte">Porte da Empresa</label>
+          <select id="elPorte">
+            <option value="media_grande">Média / Grande Empresa</option>
+            <option value="me_epp">ME ou EPP (Micro / Pequena)</option>
+            <option value="mei">MEI</option>
+          </select>
+        </div>
+        <div class="nr1-field"><label for="elGr">Grau de Risco (NR-4)</label>
+          <select id="elGr"><option value="1">Grau 1</option><option value="2" selected>Grau 2</option><option value="3">Grau 3</option><option value="4">Grau 4</option></select>
+        </div>
+        <div class="nr1-field"><label for="elFunc">Nº de Trabalhadores</label><input id="elFunc" type="number" min="1" max="50000" value="35" /></div>
+        <div class="nr1-field"><label for="elFqb">Agentes Fís./Quím./Biol.?</label>
+          <select id="elFqb"><option value="0">Não identificados</option><option value="1">Sim, presentes</option></select>
+        </div>
+      </div>
+      <div id="nr1EligOut" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.95rem;font-size:.87rem;line-height:1.55;margin-bottom:1.1rem"></div>
+
+      <h2 style="font-size:1.05rem;margin:0 0 .45rem">B. Complemento Qualitativo AEP (5 Fatores do Guia MTE fora do HSE-IT)</h2>
+      <p style="margin:0 0 .7rem;font-size:.86rem;color:#475569">O HSE-IT cobre 8 dos 13 fatores exemplificativos do Guia MTE 2025 (p. 7). Registre abaixo os 5 fatores complementares observados na AEP/oficinas (NR-17) para incluir 100% dos 13 fatores no seu Inventário PGR e Plano 5W2H:</p>
+      <div id="nr1AepExtraHost" class="nr1-grid-2"></div>
+    </div>
+
+    <!-- TAB 4: LONGITUDINAL CYCLE DIFF -->
+    <div id="panelCiclo" class="nr1-panel" role="tabpanel" aria-labelledby="tabCiclo">
+      <p style="margin:0 0 .75rem;font-size:.9rem;color:#475569"><strong>Avaliação de Risco Residual (NR-1 1.5.4.4.6 a) e Guarda de 20 anos (1.5.7.3.3.1):</strong> Baixe o snapshot JSON selado com SHA-256 do ciclo atual (100% grátis) e carregue o arquivo JSON de um ciclo anterior para gerar a tabela comparativa automática de melhoria ou piora por dimensão — sem pagar mensalidade para manter seu histórico.</p>
+      <div class="nr1-actions" style="margin-top:0">
+        <button type="button" class="nr1-btn nr1-btn-pri" id="btnDownloadSnap">Baixar Snapshot 20 anos (JSON + SHA-256 grátis)</button>
+        <label class="nr1-btn" for="nr1PrevJson" style="cursor:pointer">Carregar Snapshot de Ciclo Anterior (.json)</label>
+        <input id="nr1PrevJson" type="file" accept=".json" style="display:none" />
+      </div>
+      <div id="nr1CycleOut" style="margin-top:.9rem"></div>
+    </div>
+  </section>
+
+  <!-- LIVE RESULTS DASHBOARD -->
+  <section id="nr1ResultsSection" class="nr1-card" aria-label="Resultados do Diagnóstico NR-1">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.75rem">
+      <h2 style="margin:0;font-size:1.2rem">Painel Técnico NR-1 / GRO / PGR</h2>
+      <span id="nr1HashBadge" style="font-size:.78rem;color:#475569;font-family:ui-monospace,monospace"></span>
+    </div>
+
+    <div id="nr1SentinelHost"></div>
+    <div id="nr1KpiHost" class="nr1-grid-4"></div>
+
+    <div class="nr1-svg-box" id="nr1DimChartHost"></div>
+    <div class="nr1-svg-box" id="nr1MatChartHost"></div>
+
+    <h3 style="font-size:1rem;margin:1.1rem 0 .5rem">Tabela 1 — Escores HSE-IT, Benchmark UK HSE (136 orgs) e Classificação PGR 5x5</h3>
+    <div class="bpt-tbl-wrap"><table class="bpt-tbl" id="nr1DimTable"><caption class="sr-only">Resultados das 7 dimensões HSE-IT e nível de risco PGR</caption><thead><tr><th scope="col">Dimensão</th><th scope="col">Média</th><th scope="col">Faixa UK HSE</th><th scope="col">% Desfav.</th><th scope="col">Meta Interm.</th><th scope="col">P x S = NR</th><th scope="col">Nível PGR</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 style="font-size:1rem;margin:1.1rem 0 .5rem">Tabela 2 — Estratificação por Setor / GHE (Blindagem LGPD k-anonimato)</h3>
+    <div id="nr1KanonNote" style="font-size:.84rem;color:#475569;margin-bottom:.5rem"></div>
+    <div class="bpt-tbl-wrap"><table class="bpt-tbl" id="nr1GheTable"><caption class="sr-only">Resultados por setor com proteção de k-anonimato</caption><thead><tr><th scope="col">Setor / GHE</th><th scope="col">N</th><th scope="col">Demandas</th><th scope="col">Controle</th><th scope="col">Chefia / Col.</th><th scope="col">Relacionam.</th><th scope="col">Cargo / Mud.</th><th scope="col">Status PGR</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 style="font-size:1rem;margin:1.1rem 0 .5rem">Tabela 3 — Plano de Ação 5W2H Priorizado (NR-1 1.5.5.2 · Hierarquia Organizacional)</h3>
+    <div class="bpt-tbl-wrap"><table class="bpt-tbl" id="nr1PlanTable"><caption class="sr-only">Plano de ação 5W2H priorizado por risco e número de expostos</caption><thead><tr><th scope="col">#</th><th scope="col">Fator / Dimensão</th><th scope="col">Prioridade</th><th scope="col">O quê / Medida Primária</th><th scope="col">Prazo</th><th scope="col">Aferição de Resultados</th></tr></thead><tbody></tbody></table></div>
+
+    <!-- FREE EXPORTS -->
+    <div class="nr1-actions" style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid #E2E8F0">
+      <button type="button" class="nr1-btn" id="btnShowR">Ver Script R grátis</button>
+      <button type="button" class="nr1-btn" id="btnShowPy">Ver Script Python grátis</button>
+      <button type="button" class="nr1-btn" id="btnSnapFree2">Baixar Snapshot SHA-256 (20 anos · grátis)</button>
+      <a class="nr1-btn" href="/pt/burnout-laboral/">Complementar com Burnout CBI-19 →</a>
+    </div>
+    <pre id="nr1CodeBox" class="nr1-code" hidden></pre>
+  </section>
+
+  <!-- PAID B2B / CONSULTANT PACK (CREEM $29 / $149 + PROFORMA CNPJ) -->
+  <section class="nr1-pack-box" aria-label="Pacote Técnico Editável GRO/PGR NR-1 Brasil">
+    <h2>Pacote Técnico Editável GRO/PGR NR-1 (.zip) — Todos os 3 Documentos MTE</h2>
+    <p>O diagnóstico HSE-IT, os gráficos, o questionário A4, a planilha de coleta, os scripts R/Python e o snapshot SHA-256 de 20 anos são <strong>100% gratuitos</strong>. Para consultorias SST, RH e empresas que precisam do dossiê completo pronto para revisão técnica, assinatura e fiscalização, gere em 1 clique no seu navegador:</p>
+    <ul class="nr1-pack-list">
+      <li>Doc 1 Word (.docx): Documento de Critérios GRO/PGR (NR-1 1.5.4.4.2.2)</li>
+      <li>Doc 2 Word (.docx): Inventário de Riscos Psicossociais com as 9 alíneas (1.5.7.3.2 a–i) + AEP NR-17 + 13 fatores MTE</li>
+      <li>Doc 3 Word (.docx): Plano de Ação 5W2H (1.5.5.2) + Ata CIPA+A (1.5.3.3 / Lei 14.457) + Encaminhamento PCMSO</li>
+      <li>Planilha Excel (.xlsx) com 4 abas (Resumo, Dimensões, GHE k>=5, Cronograma 12m)</li>
+      <li>Gráficos em 600 DPI (.png) do HSE-IT e da Matriz PGR 5x5 + Snapshot 20 anos SHA-256</li>
+      <li>Pagamento único (USD 29) ou BIVEC Pro Anual (USD 149/ano para CNPJs ilimitados) · Sem mensalidade por funcionário</li>
+    </ul>
+    <div class="nr1-actions" style="margin-top:0">
+      <button type="button" class="nr1-btn" id="btnDownloadPackZip" style="background:#14B8A6;border-color:#14B8A6;color:#0F172A;font-weight:700">Gerar Pacote Técnico GRO/PGR (.zip · USD 29 ou Pro)</button>
+      <button type="button" class="nr1-btn" id="btnProformaBr" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#FFFFFF">Baixar Proforma PDF com CNPJ (para RH / Compras)</button>
+    </div>
+    <div id="nr1PackStatus" style="margin-top:.6rem;font-size:.84rem;color:#99F6E4"></div>
+  </section>
+
+  <!-- STATIC SEO / GEO AUTHORITY REFERENCE GUIDE -->
+  <section class="bpt-guia">
+    <h2 class="bpt-sec-h">Cronologia regulatória verificada da NR-1 (2024–2027)</h2>
+    <p>Ao contrário de materiais alarmistas, reunimos abaixo os atos oficiais do MTE e do STF para que sua área de SST, RH ou consultoria tome decisões baseadas em normas primárias:</p>
+    <div class="bpt-tbl-wrap">
+      <table class="bpt-tbl">
+        <caption class="sr-only">Cronologia legal da NR-1 Riscos Psicossociais no Brasil</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col">Norma / Decisão</th><th scope="col">Efeito Prático para Empresas e SST</th></tr></thead>
+        <tbody>
+          <tr><td>27/08/2024</td><td>Portaria MTE nº 1.419/2024</td><td>Incluiu expressamente os fatores de risco psicossociais relacionados ao trabalho no Capítulo 1.5 (GRO/PGR) da NR-1.</td></tr>
+          <tr><td>24/04/2025</td><td>Guia MTE de Fatores Psicossociais</td><td>Publicou os 13 fatores exemplificativos, alinhamento à ISO 45003:2021 e integração obrigatória com a AEP (NR-17).</td></tr>
+          <tr><td>15/05/2025</td><td>Portaria MTE nº 765/2025</td><td>Estabeleceu período educativo de 1 ano e fixou a entrada em vigor do novo Capítulo 1.5 em 26/05/2026.</td></tr>
+          <tr><td>Mar–Abr/2026</td><td>Manual GRO/PGR 2026 + FAQ MTE</td><td>Definiu os 3 documentos mínimos do PGR (Critérios 1.5.4.4.2.2, Inventário 1.5.7.3.2 e Plano 5W2H), confirmou AEP obrigatória para ME/EPP GR 1–2 e esclareceu que questionário isolado não basta.</td></tr>
+          <tr><td>26/05/2026</td><td>Vigência da NR-1 Atualizada</td><td>Entrada em vigor efetiva do Capítulo 1.5 da NR-1 (mantida vigente).</td></tr>
+          <tr><td>29/09/2026</td><td>Portaria MTE nº 1.758/2026</td><td>Atualizou o Anexo II da NR-28 com 147 códigos de infração para a NR-1 (Graus 2 a 4, valores por infração conforme Portaria nº 1.131/2025).</td></tr>
+          <tr><td>17/12/2026</td><td>STF — ADPFs 1.316 / 1.333 / 1.340</td><td>Prorrogou por +90 dias (até ~22–23/03/2027) a suspensão exclusivamente de multas/sanções nos 5 subitens psicossociais, mantendo ativos o dever preventivo, a AEP NR-17, a Justiça do Trabalho, o NTEP/FAP e ações regressivas do INSS.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="bpt-sec-h">Benchmarks oficiais UK HSE (136 organizações) e Sentinela Q21</h2>
+    <p>Os escores do HSE-IT variam de <strong>1,00 a 5,00</strong> (quanto maior, melhores as condições organizacionais e menor o risco). Os 12 itens negativos (Q3, Q5, Q6, Q9, Q12, Q14, Q16, Q18, Q20, Q21, Q22 e Q34) são invertidos automaticamente (<code>6 - bruto</code>). Os cortes abaixo seguem o <em>Organisational Data Set</em> de 136 organizações do Manual Oficial do UK HSE:</p>
+    <div class="bpt-tbl-wrap">
+      <table class="bpt-tbl">
+        <caption class="sr-only">Pontos de corte oficiais do UK HSE Indicator Tool por dimensão</caption>
+        <thead><tr><th scope="col">Dimensão HSE-IT</th><th scope="col">Itens</th><th scope="col">Vermelho (&lt; P20)</th><th scope="col">Amarelo (P20–P50)</th><th scope="col">Azul (P50–P80)</th><th scope="col">Verde (&gt;= P80)</th></tr></thead>
+        <tbody>
+          <tr><td>Demandas</td><td>8 (inv.)</td><td>&lt; 2,93</td><td>2,93 a 3,09</td><td>3,10 a 3,28</td><td>&gt;= 3,29</td></tr>
+          <tr><td>Controle (Autonomia)</td><td>6</td><td>&lt; 3,22</td><td>3,22 a 3,46</td><td>3,47 a 3,71</td><td>&gt;= 3,72</td></tr>
+          <tr><td>Apoio da Chefia</td><td>5</td><td>&lt; 3,27</td><td>3,27 a 3,45</td><td>3,46 a 3,64</td><td>&gt;= 3,65</td></tr>
+          <tr><td>Apoio dos Colegas</td><td>4</td><td>&lt; 3,62</td><td>3,62 a 3,77</td><td>3,78 a 3,87</td><td>&gt;= 3,88</td></tr>
+          <tr><td>Relacionamentos (Sentinela Q21)</td><td>4 (inv.)</td><td>&lt; 3,61</td><td>3,61 a 3,83</td><td>3,84 a 4,02</td><td>&gt;= 4,03</td></tr>
+          <tr><td>Cargo (Clareza de Papel)</td><td>5</td><td>&lt; 4,03</td><td>4,03 a 4,17</td><td>4,18 a 4,30</td><td>&gt;= 4,31</td></tr>
+          <tr><td>Mudanças</td><td>3</td><td>&lt; 2,79</td><td>2,79 a 3,03</td><td>3,04 a 3,23</td><td>&gt;= 3,24</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Regra Sentinela de Assédio Moral (Q21):</strong> Seguindo o manual oficial do UK HSE, qualquer relato de intimidação ou assédio moral (<em>Às vezes</em>, <em>Frequentemente</em> ou <em>Sempre</em> no item Q21) dispara alerta vermelho prioritário e eleva Relacionamentos a Risco Crítico (<code>P &gt;= 4, S = 5</code>), impedindo que uma média setorial alta mascare casos de assédio (Lei nº 14.457/2022).</p>
+
+    <h2 class="bpt-sec-h">Cobertura completa dos 13 fatores do Guia MTE 2025 e ISO 45003:2021</h2>
+    <div class="bpt-tbl-wrap">
+      <table class="bpt-tbl">
+        <caption class="sr-only">Correspondência dos 13 fatores psicossociais do MTE com HSE-IT e ISO 45003</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Fator Psicossocial (Guia MTE 2025, p. 7)</th><th scope="col">Cobertura no BIVEC NR-1</th><th scope="col">ABNT NBR ISO 45003:2021</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Assédio de qualquer natureza no trabalho</td><td>HSE-IT (Relacionamentos Q5/Q21 Sentinela)</td><td>6.1.2.1 Tab. 2 · 5.1 · 10.2</td></tr>
+          <tr><td>2</td><td>Má gestão de mudanças organizacionais</td><td>HSE-IT (Mudanças Q26/Q28/Q32)</td><td>6.1.2.1 Tab. 1 · 8.1.3</td></tr>
+          <tr><td>3</td><td>Baixa clareza de papel/função</td><td>HSE-IT (Cargo Q1/Q4/Q11/Q13/Q17)</td><td>6.1.2.1 Tab. 1 · 5.3</td></tr>
+          <tr><td>4</td><td>Baixas recompensas e reconhecimento</td><td>Complemento Qualitativo AEP (Aba 3)</td><td>6.1.2.1 Tab. 2</td></tr>
+          <tr><td>5</td><td>Falta de suporte/apoio no trabalho</td><td>HSE-IT (Chefia + Colegas, 9 itens)</td><td>6.1.2.1 Tab. 2 · 8.1.2.3</td></tr>
+          <tr><td>6</td><td>Baixo controle / Falta de autonomia</td><td>HSE-IT (Controle, 6 itens)</td><td>6.1.2.1 Tab. 1 · 5.4</td></tr>
+          <tr><td>7</td><td>Baixa justiça organizacional</td><td>Complemento Qualitativo AEP (Aba 3)</td><td>6.1.2.1 Tab. 2</td></tr>
+          <tr><td>8</td><td>Eventos violentos ou traumáticos</td><td>Complemento Qualitativo AEP (Aba 3)</td><td>6.1.2.1 Tab. 3</td></tr>
+          <tr><td>9</td><td>Baixa demanda (subcarga / monotonia)</td><td>Complemento Qualitativo AEP (Aba 3)</td><td>6.1.2.1 Tab. 1</td></tr>
+          <tr><td>10</td><td>Excesso de demandas (sobrecarga)</td><td>HSE-IT (Demandas, 8 itens)</td><td>6.1.2.1 Tab. 1 · 8.1.2.2</td></tr>
+          <tr><td>11</td><td>Maus relacionamentos no trabalho</td><td>HSE-IT (Relacionamentos Q14/Q34)</td><td>6.1.2.1 Tab. 2 · 8.1.2.3</td></tr>
+          <tr><td>12</td><td>Trabalho em condições de difícil comunicação</td><td>HSE-IT (Colegas + Mudanças)</td><td>6.1.2.1 Tab. 2 · 7.4</td></tr>
+          <tr><td>13</td><td>Trabalho remoto e isolado</td><td>Complemento Qualitativo AEP (Aba 3)</td><td>6.1.2.1 Tab. 1 &amp; 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="bpt-sec-h">Licença aberta UK OGL v3.0, transparência SATEPSI/CFP e referências</h2>
+    <p><strong>Atribuição oficial UK OGL v3.0:</strong> Contém informações do setor público publicadas pelo Health and Safety Executive (HSE, Reino Unido) e licenciadas sob a <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0 (OGL v3.0)</a>. As afirmações em português do Brasil utilizadas no BIVEC Open Lab constituem tradução própria elaborada diretamente a partir do original em inglês (35 itens, escalas 1–5), não reproduzindo a redação de estudos acadêmicos de terceiros. O HSE e os autores citados não possuem vínculo com a BIVEC nem endossam esta ferramenta.</p>
+    <p class="bpt-satepsi"><strong>Transparência Técnica, LGPD, CFP/SATEPSI e MTE:</strong> Este instrumento destina-se à triagem coletiva de fatores organizacionais (GRO/PGR e AEP NR-17), pesquisa e ensino. Não é teste psicológico privativo do SATEPSI/CFP e não substitui a validação do Responsável Técnico SST (Orientação Técnica SIT nº 3/2023) nem o acompanhamento médico do PCMSO/NR-7 (Nota Técnica SEI nº 4655/2024/MTE). Em emergência emocional no Brasil, ligue grátis para o <a href="tel:188"><strong>CVV (188)</strong></a>.</p>
+    <ul>
+      <li>Brasil — Ministério do Trabalho e Emprego (2024). <em>Portaria MTE nº 1.419/2024</em> (NR-1 Capítulo 1.5 GRO/PGR); <em>Portaria MTE nº 765/2025</em>; <em>Guia de Informações sobre os Fatores de Riscos Psicossociais</em> (2025); <em>Manual GRO/PGR</em> (2026) e <em>FAQ NR-1</em> (30/04/2026).</li>
+      <li>Cousins, R., MacKay, C. J., Clarke, S. D., Kelly, C., Kelly, P. J., &amp; McCaig, R. H. (2004). Management Standards and work-related stress in the UK: Practical development. <em>Work &amp; Stress, 18</em>(2), 113–136.</li>
+      <li>Edwards, J. A., Webster, S., Van Laar, D., &amp; Easton, S. (2008). Psychometric analysis of the UK Health and Safety Executive's Management Standards work-related stress Indicator Tool. <em>Work &amp; Stress, 22</em>(2), 96–107.</li>
+      <li>Lucca, S. R., &amp; Sobral, R. C. (2017). Aplicação de instrumento para o diagnóstico dos fatores de risco psicossociais nas organizações. <em>Revista Brasileira de Medicina do Trabalho, 15</em>(1), 63–72. <a href="https://doi.org/10.5327/Z1679443520176045" target="_blank" rel="noopener noreferrer">doi.org/10.5327/Z1679443520176045</a></li>
+      <li>ISO / ABNT (2021). <em>ISO 45003:2021 — Occupational health and safety management — Psychological health and safety at work: Guidelines for managing psychosocial risks</em>.</li>
+    </ul>
+  </section>
+
+  <section class="bpt-faq" aria-label="Perguntas frequentes sobre NR-1 Brasil">
+    <h2 class="bpt-sec-h">Perguntas frequentes</h2>
+    <details><summary>A NR-1 de riscos psicossociais está valendo ou foi suspensa pelo STF?</summary><p>O Capítulo 1.5 da NR-1 (Portaria MTE nº 1.419/2024) entrou em vigor em 26/05/2026 e continua vigente. Por decisão do STF nas ADPFs 1.316, 1.333 e 1.340 (prorrogação de 17/12/2026), apenas as autuações punitivas e multas baseadas nos 5 subitens psicossociais estão pausadas até março de 2027. As obrigações preventivas, a AEP (NR-17), a fiscalização orientativa, a Justiça do Trabalho, o NTEP/FAP e ações regressivas do INSS seguem ativos.</p></details>
+    <details><summary>ME e EPP de Graus de Risco 1 e 2 estão dispensadas de avaliar riscos psicossociais?</summary><p>Não. Mesmo quando dispensadas do PGR formal via DIR (NR-1 1.8.4), o Guia do MTE (2025) e o FAQ oficial do MTE (30/04/2026, perguntas 1 e 2) confirmam que todas as ME e EPP de Graus de Risco 1 e 2 devem realizar e documentar a Avaliação Ergonômica Preliminar (AEP — NR-17), abrangendo fatores psicossociais.</p></details>
+    <details><summary>Os riscos psicossociais precisam ser enviados no evento S-2240 do eSocial?</summary><p>Não. Não existe código para fatores psicossociais na Tabela 24 nem no evento S-2240 do eSocial (restrito a agentes nocivos de aposentadoria especial). O registro oficial permanece no Inventário de Riscos do PGR/GRO (1.5.7.3.2), na AEP (NR-17) e no Plano de Ação (1.5.5.2), com guarda de 20 anos (1.5.7.3.3.1).</p></details>
+    <details><summary>Como funciona a privacidade LGPD e o anonimato em setores pequenos?</summary><p>Todo o processamento ocorre 100% no seu navegador: nenhum dado de colaborador sai do seu computador. Setores ou GHEs com menos de k respondentes (padrão k &gt;= 5) são automaticamente ocultados com supressão complementar anti-subtração, em conformidade com a LGPD (Lei nº 13.709/2018) e o FAQ MTE nº 11.</p></details>
+    <details><summary>O questionário HSE-IT tem licença livre para uso comercial em consultorias SST?</summary><p>Sim. O UK HSE Management Standards Indicator Tool (35 itens) é licenciado sob a Open Government Licence v3.0 (OGL v3.0), permitindo livre adaptação, tradução e uso comercial ou não comercial com atribuição de fonte, sem uso do logotipo oficial do HSE nem indicação de endosso.</p></details>
+  </section>
+
+  <p class="bvc-ymyl-byline" style="margin:1.25rem 0 .25rem;padding:.7rem .95rem;border-top:1px solid rgba(100,116,139,.25);font-size:.82rem;color:#475569;line-height:1.5;">Elaborado por <a href="/pt/sobre/" style="color:#0F766E;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#0F766E;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>) · Revisão técnica, normativa (NR-1/MTE) e psicométrica: <time datetime="2027-01-01">01/01/2027</time> · Insumo técnico organizacional (não substitui assinatura do Responsável Técnico SST nem avaliação clínica).</p>
+</main>
+
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/pt/" aria-label="BIVEC Open Lab, início"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Projeto independente de psicometria e estatística abertas e gratuitas, baseado em instrumentos de uso livre (nas condições de cada licença original).</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">TCC, Studio e calculadoras</p>
+        <a href="/pt/avaliacao/">Catálogo de testes grátis</a>
+        <a href="/pt/studio/">BIVEC Studio (600 DPI · Gráficos · Tabela 1)</a>
+        <a href="/pt/ferramentas/">Calculadoras APA 7 grátis</a>
+        <a href="/pt/planos/#planes">Planos e recursos</a>
+        <a href="/pt/conta/" rel="nofollow">Minha conta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Projeto e API</p>
+        <a href="/pt/sobre/">Sobre o projeto</a>
+        <a href="/pt/api/">Para desenvolvedores (API e código)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Legal e qualidade</p>
+        <a href="/pt/privacidade/">Privacidade e anonimato</a>
+        <a href="/pt/termos/">Termos e reembolsos</a>
+        <a href="/pt/acessibilidade/">Acessibilidade (WCAG 2.1 AA)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Idiomas</p>
+        <a href="/en/">English</a>
+        <a href="/pt/">Português</a>
+        <a href="/fr/">Français</a>
+        <a href="/">Español</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Projeto independente de ciência aberta</span>
+      <span>Anônimo por padrão · Fontes primárias citadas · Licenças abertas CC BY / MIT / OGL v3.0</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/shared/evergreen/bivec-ooxml-kit.js?v=20261231v477" defer></script>
+<script src="/shared/i18n/pt/bivec-docx-apa7.js?v=20261231v477" defer></script>
+<script src="/shared/bivec-paywall.js?v=20270101v482" defer></script>
+<script src="/shared/nr1-brasil-engine.js?v=20270101v485" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var E = window.BivecNr1Brasil;
+  if (!E) return;
+
+  var state = {
+    rows: E.generateDemoRows(),
+    indAnswers: {},
+    aepExtra: { mte_recompensas: 0, mte_justica: 0, mte_violencia: 0, mte_subcarga: 0, mte_remoto: 0 },
+    prevDiff: null,
+    analysis: null
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function getMeta() {
+    var grSel = el("elGr");
+    return {
+      org: (el("nr1Org").value || "").trim() || "Organização",
+      cnpj: (el("nr1Cnpj").value || "").trim(),
+      rt: (el("nr1Rt").value || "").trim() || "[Responsável Técnico SST]",
+      gr: "Grau de Risco " + (grSel ? grSel.value : "2"),
+      cycle: "Ciclo Atual (" + new Date().toISOString().slice(0, 10) + ")"
+    };
+  }
+
+  // Tabs
+  var tabBtns = document.querySelectorAll(".nr1-tab");
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabBtns.forEach(function (b) {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        var p = el(b.getAttribute("aria-controls"));
+        if (p) p.classList.toggle("active", b === btn);
+      });
+    });
+  });
+
+  // Render 35 individual items
+  function renderIndItems() {
+    var host = el("nr1ItemsHost");
+    var html = [];
+    E.ITEMS.forEach(function (it) {
+      var opts = it.scale === "freq" ? E.FREQ_LABELS : E.AGREE_LABELS;
+      if (it.n === 1) html.push('<div style="padding:.5rem .9rem;background:#EEF3F9;font-size:.8rem;font-weight:700;color:#142B47">Parte A — Frequência (Itens 1 a 23: Nunca a Sempre)</div>');
+      if (it.n === 24) html.push('<div style="padding:.5rem .9rem;background:#EEF3F9;font-size:.8rem;font-weight:700;color:#142B47">Parte B — Concordância (Itens 24 a 35: Discordo totalmente a Concordo totalmente)</div>');
+      var btns = opts.map(function (o) {
+        var sel = state.indAnswers[it.n] === o.v;
+        return '<button type="button" class="nr1-q-opt" data-q="' + it.n + '" data-v="' + o.v + '" aria-pressed="' + (sel ? "true" : "false") + '">' + o.v + ' · ' + esc(o.label) + '</button>';
+      }).join("");
+      html.push('<div class="nr1-q-row"><div style="font-size:.88rem;font-weight:600">' + it.n + '. ' + esc(it.text) + '</div><div class="nr1-q-opts">' + btns + '</div></div>');
+    });
+    host.innerHTML = html.join("");
+    updateIndProg();
+  }
+
+  function updateIndProg() {
+    var cnt = Object.keys(state.indAnswers).length;
+    el("nr1IndProg").textContent = cnt + "/35 respondidas";
+  }
+
+  el("nr1ItemsHost").addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".nr1-q-opt");
+    if (!b) return;
+    var q = Number(b.getAttribute("data-q"));
+    var v = Number(b.getAttribute("data-v"));
+    state.indAnswers[q] = v;
+    b.parentNode.querySelectorAll(".nr1-q-opt").forEach(function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    updateIndProg();
+  });
+
+  el("btnFillIndDemo").addEventListener("click", function () {
+    state.indAnswers = Object.assign({}, E.generateDemoRows()[20].answers);
+    renderIndItems();
+  });
+  el("btnClearInd").addEventListener("click", function () {
+    state.indAnswers = {};
+    renderIndItems();
+  });
+  el("btnScoreInd").addEventListener("click", function () {
+    var cnt = Object.keys(state.indAnswers).length;
+    if (cnt < 20) {
+      el("nr1IndProg").textContent = "Responda ao menos 20 itens (atual: " + cnt + "/35) para calcular.";
+      return;
+    }
+    state.rows = [{ sector: "Autoavaliação Individual", answers: Object.assign({}, state.indAnswers) }];
+    recompute();
+    el("nr1ResultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Render AEP 5 extra factors
+  function renderAepExtra() {
+    var host = el("nr1AepExtraHost");
+    host.innerHTML = E.MTE_EXTRA_FACTORS.map(function (f) {
+      var cur = state.aepExtra[f.id] || 0;
+      return '<div class="nr1-field" style="padding:.75rem;border:1px solid #E2E8F0;border-radius:10px">'
+        + '<label for="aep_' + f.id + '">' + esc(f.name) + ' <span style="font-weight:400;color:#64748B">(' + esc(f.mteRef) + ')</span></label>'
+        + '<select id="aep_' + f.id + '" data-aep="' + f.id + '">'
+        + '<option value="0"' + (cur === 0 ? " selected" : "") + '>0 · Não identificado / controlado na AEP</option>'
+        + '<option value="1"' + (cur === 1 ? " selected" : "") + '>1 · Sinal pontual (P=2)</option>'
+        + '<option value="2"' + (cur === 2 ? " selected" : "") + '>2 · Presente / moderado (P=3)</option>'
+        + '<option value="3"' + (cur === 3 ? " selected" : "") + '>3 · Frequente / alto impacto (P=4)</option>'
+        + '</select></div>';
+    }).join("");
+    host.querySelectorAll("select[data-aep]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        state.aepExtra[sel.getAttribute("data-aep")] = Number(sel.value);
+        recompute();
+      });
+    });
+  }
+
+  function renderEligibility() {
+    var r = E.evaluateEligibility({
+      porte: el("elPorte").value,
+      grauRisco: Number(el("elGr").value),
+      funcionarios: Number(el("elFunc").value),
+      agentesFQB: el("elFqb").value === "1"
+    });
+    el("nr1EligOut").innerHTML =
+      '<div><strong>PGR (NR-1):</strong> ' + esc(r.pgrNota) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>AEP (NR-17):</strong> ' + esc(r.aepNota) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>PCMSO (NR-7):</strong> ' + esc(r.pcmsoNota) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>CIPA+A / Escuta:</strong> ' + esc(r.cipaNota) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>Amostra e LGPD:</strong> ' + esc(r.smallGroupNote) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>Referência NR-28:</strong> ' + esc(r.nr28Ref) + '</div>'
+      + '<div style="margin-top:.4rem"><strong>eSocial S-2240:</strong> ' + esc(r.esocialNote) + '</div>';
+  }
+  ["elPorte", "elGr", "elFunc", "elFqb"].forEach(function (id) {
+    el(id).addEventListener("change", renderEligibility);
+    el(id).addEventListener("input", renderEligibility);
+  });
+
+  // Main recompute & render dashboard
+  function recompute() {
+    var meta = getMeta();
+    var kMin = Number(el("nr1Kmin").value) || 5;
+    var cidF = !!el("nr1CidF").checked;
+    var analysis = E.analyzeCohort(state.rows, { kMin: kMin, cidFHistory: cidF, aepExtraRatings: state.aepExtra });
+    state.analysis = analysis;
+
+    var ov = analysis.overall;
+    // Sentinel Banner
+    if (ov.sentinels.q21AnyAlert || ov.sentinels.q5Alert) {
+      el("nr1SentinelHost").innerHTML = '<div class="nr1-sentinel"><strong>ALERTA SENTINELA UK HSE / LEI 14.457/2022 (Assédio Moral Q21 / Pessoal Q5):</strong> '
+        + ov.sentinels.q21Le3Count + ' respondentes (' + E.fmtPt(ov.sentinels.q21Le3Pct, 1) + '%) relataram intimidação/assédio moral (Q21 &lt;= 3) e '
+        + ov.sentinels.q5UnfavCount + ' (' + E.fmtPt(ov.sentinels.q5UnfavPct, 1) + '%) relataram assédio pessoal (Q5 &lt;= 2). Mesmo que a média geral de Relacionamentos pareça alta, o risco foi automaticamente elevado para <strong>Crítico (P&gt;=4, S=5)</strong> com ação imediata junto à CIPA+A e canal confidencial.</div>';
+    } else {
+      el("nr1SentinelHost").innerHTML = "";
+    }
+
+    // KPIs
+    el("nr1KpiHost").innerHTML =
+      '<div class="nr1-kpi"><div class="nr1-kpi-v">' + ov.n + '</div><div class="nr1-kpi-l">Respondentes válidos ' + (ov.summary.hseBenchmarkEligible ? '(benchmark UK HSE apto)' : '(n&lt;10: complementar com AEP)') + '</div></div>'
+      + '<div class="nr1-kpi"><div class="nr1-kpi-v" style="color:' + (ov.summary.critCount ? '#DC2626' : '#15803D') + '">' + ov.summary.critCount + ' crít. / ' + ov.summary.highCount + ' altos</div><div class="nr1-kpi-l">Dimensões prioritárias na Matriz PGR 5x5</div></div>'
+      + '<div class="nr1-kpi"><div class="nr1-kpi-v">' + analysis.sectors.length + ' GHEs (' + analysis.suppressedCount + ' ocult.)</div><div class="nr1-kpi-l">Proteção LGPD k &gt;= ' + analysis.kMin + (analysis.complementaryApplied ? ' + supressão complementar' : '') + '</div></div>'
+      + '<div class="nr1-kpi"><div class="nr1-kpi-v">' + analysis.actionPlan.length + ' ações</div><div class="nr1-kpi-l">Plano 5W2H priorizado (NR-1 1.5.5.2.1.1)</div></div>';
+
+    // SVGs
+    el("nr1DimChartHost").innerHTML = E.renderDimensionSvg(analysis, meta.org);
+    el("nr1MatChartHost").innerHTML = E.renderMatrixSvg(analysis, meta.org);
+
+    // Table 1: Dimensions
+    el("nr1DimTable").querySelector("tbody").innerHTML = ov.orderedDimensions.map(function (d) {
+      return '<tr><td><strong>' + esc(d.name) + '</strong>' + (d.strainNote ? '<br><small style="color:#B45309">' + esc(d.strainNote) + '</small>' : '') + '</td>'
+        + '<td><strong>' + E.fmtPt(d.mean, 2) + '</strong></td>'
+        + '<td><span class="nr1-pill" style="background:' + d.band.bg + ';color:' + d.band.color + '">' + esc(d.band.short) + '</span></td>'
+        + '<td>' + E.fmtPt(d.unfavPct, 1) + '%' + (d.luccaAlert ? ' <small style="color:#DC2626">(&gt;=20%)</small>' : '') + '</td>'
+        + '<td>' + E.fmtPt(d.interimTarget, 2) + ' (P80: ' + E.fmtPt(d.p80, 2) + ')</td>'
+        + '<td>' + d.P + ' x ' + d.S + ' = <strong>' + d.risk.nr + '</strong></td>'
+        + '<td><span class="nr1-pill" style="background:' + d.risk.bg + ';color:' + d.risk.color + '">' + esc(d.risk.label) + '</span></td></tr>';
+    }).join("");
+
+    // Table 2: GHE / k-anonymity
+    el("nr1KanonNote").textContent = analysis.suppressedCount > 0
+      ? "Blindagem LGPD ativa: " + analysis.suppressedCount + " setor(es) foram ocultados do detalhamento isolado (k >= " + analysis.kMin + (analysis.complementaryApplied ? ", incluindo supressão complementar anti-subtração" : "") + "), mas permanecem contabilizados no agregado geral da empresa."
+      : "Todos os GHEs/setores atingiram o limite mínimo de privacidade k >= " + analysis.kMin + ".";
+
+    el("nr1GheTable").querySelector("tbody").innerHTML = analysis.sectors.map(function (s) {
+      if (s.suppressed) {
+        var why = s.reason === "complementary_suppression" ? "Supressão complementar (evita reidentificação por subtração)" : "Suprimido (N < " + analysis.kMin + " · LGPD Art. 12)";
+        return '<tr><td><strong>' + esc(s.name) + '</strong></td><td>' + s.n + '</td><td colspan="6" style="color:#64748B;font-style:italic">' + esc(why) + '</td></tr>';
+      }
+      var dm = s.stats.dimensions;
+      return '<tr><td><strong>' + esc(s.name) + '</strong></td><td>' + s.n + '</td>'
+        + '<td>' + E.fmtPt(dm.demandas.mean, 2) + '</td>'
+        + '<td>' + E.fmtPt(dm.controle.mean, 2) + '</td>'
+        + '<td>' + E.fmtPt(dm.apoio_chefia.mean, 2) + ' / ' + E.fmtPt(dm.apoio_colegas.mean, 2) + '</td>'
+        + '<td>' + E.fmtPt(dm.relacionamentos.mean, 2) + (s.stats.sentinels.q21AnyAlert ? ' <span class="nr1-pill" style="background:#FEF2F2;color:#DC2626">Q21</span>' : '') + '</td>'
+        + '<td>' + E.fmtPt(dm.cargo.mean, 2) + ' / ' + E.fmtPt(dm.mudancas.mean, 2) + '</td>'
+        + '<td>NR máx. <strong>' + s.stats.summary.maxNR + '</strong></td></tr>';
+    }).join("");
+
+    // Table 3: 5W2H Action Plan
+    el("nr1PlanTable").querySelector("tbody").innerHTML = analysis.actionPlan.length
+      ? analysis.actionPlan.map(function (a, i) {
+          var bg = a.riskCode === "critico" ? "#FEF2F2" : a.riskCode === "alto" ? "#FFF7ED" : "#FFFBEB";
+          var col = a.riskCode === "critico" ? "#DC2626" : a.riskCode === "alto" ? "#EA580C" : "#B45309";
+          return '<tr><td>' + (i + 1) + '</td><td><strong>' + esc(a.factor) + '</strong><br><small style="color:#64748B">' + esc(a.source) + ' · ' + esc(a.where) + '</small></td>'
+            + '<td><span class="nr1-pill" style="background:' + bg + ';color:' + col + '">NR ' + a.nr + ' · ' + esc(a.riskLabel) + '</span></td>'
+            + '<td>' + esc(a.what) + '</td><td>' + esc(a.when) + '</td><td>' + esc(a.kpi) + '</td></tr>';
+        }).join("")
+      : '<tr><td colspan="6">Nenhuma dimensão acima de Risco Baixo. Manter monitoramento periódico bienal (NR-1 1.5.4.4.6).</td></tr>';
+
+    // Update SHA-256 badge
+    var snap = E.buildSnapshotObject(analysis, meta, state.aepExtra);
+    E.sha256Hex(JSON.stringify(snap)).then(function (h) {
+      el("nr1HashBadge").textContent = "SHA-256 local: " + h.slice(0, 16) + "...";
+    });
+  }
+
+  // Batch CSV handlers
+  el("btnLoadDemo").addEventListener("click", function () {
+    state.rows = E.generateDemoRows();
+    el("nr1ParseMsg").textContent = "Empresa exemplo carregada: N = 48 em 4 GHEs (incluindo Diretoria n=3 para demonstrar k-anonimato + supressão complementar e Sentinela Q21).";
+    recompute();
+  });
+  el("nr1CsvFile").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      el("nr1CsvPaste").value = String(reader.result || "");
+      runCsvImport();
+    };
+    reader.readAsText(f, "utf-8");
+  });
+  function runCsvImport() {
+    var txt = el("nr1CsvPaste").value || "";
+    var parsed = E.parseCsvRows(txt);
+    if (!parsed.rows.length) {
+      el("nr1ParseMsg").style.color = "#DC2626";
+      el("nr1ParseMsg").textContent = parsed.warnings[0] || "Nenhuma linha válida encontrada.";
+      return;
+    }
+    state.rows = parsed.rows;
+    el("nr1ParseMsg").style.color = "#0F766E";
+    el("nr1ParseMsg").textContent = "Importado com sucesso: " + parsed.rows.length + " respondentes (" + parsed.mappedItems + "/35 itens mapeados; separador '" + (parsed.delimiter === "\t" ? "TAB" : parsed.delimiter) + "')." + (parsed.warnings.length ? " " + parsed.warnings.join(" ") : "");
+    recompute();
+  }
+  el("btnParseCsv").addEventListener("click", runCsvImport);
+  el("nr1Kmin").addEventListener("change", recompute);
+  el("nr1CidF").addEventListener("change", recompute);
+  el("nr1Org").addEventListener("change", recompute);
+
+  // Free utility exports
+  el("btnTemplateXlsx").addEventListener("click", function () { E.downloadCollectionTemplateXlsx(); });
+  el("btnPrintSurvey").addEventListener("click", function () {
+    var w = window.open("", "_blank");
+    if (!w) return;
+    w.document.open();
+    w.document.write(E.buildPrintableSurveyHtml(getMeta()));
+    w.document.close();
+  });
+  function downloadSnap() {
+    if (!state.analysis) return;
+    var snap = E.buildSnapshotObject(state.analysis, getMeta(), state.aepExtra);
+    E.sha256Hex(JSON.stringify(snap)).then(function (h) {
+      snap.sha256_integrity = h;
+      var bytes = new TextEncoder().encode(JSON.stringify(snap, null, 2));
+      window.BivecOoxmlKit.triggerDownload(bytes, "BIVEC_Snapshot_NR1_20anos_" + snap.generated_at + ".json", "application/json");
+    });
+  }
+  el("btnDownloadSnap").addEventListener("click", downloadSnap);
+  el("btnSnapFree2").addEventListener("click", downloadSnap);
+
+  el("nr1PrevJson").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f || !state.analysis) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var prev = JSON.parse(String(reader.result || "{}"));
+        var diff = E.compareCycles(prev, state.analysis);
+        state.prevDiff = diff;
+        if (!diff || !diff.rows.length) { el("nr1CycleOut").textContent = "Snapshot JSON inválido."; return; }
+        el("nr1CycleOut").innerHTML = '<div class="bpt-tbl-wrap"><table class="bpt-tbl"><caption class="sr-only">Comparação longitudinal de ciclos NR-1</caption><thead><tr><th scope="col">Dimensão</th><th scope="col">Ciclo Anterior (' + esc(diff.prevDate) + ')</th><th scope="col">Ciclo Atual</th><th scope="col">Delta</th><th scope="col">NR Ant. → Atual</th><th scope="col">Situação</th></tr></thead><tbody>'
+          + diff.rows.map(function (r) {
+              var col = r.deltaMean >= 0.15 ? "#15803D" : r.deltaMean <= -0.15 ? "#DC2626" : "#475569";
+              return '<tr><td><strong>' + esc(r.name) + '</strong></td><td>' + E.fmtPt(r.prevMean, 2) + '</td><td>' + E.fmtPt(r.currMean, 2) + '</td><td style="font-weight:700;color:' + col + '">' + (r.deltaMean >= 0 ? "+" : "") + E.fmtPt(r.deltaMean, 2) + '</td><td>' + r.prevNR + ' → ' + r.currNR + '</td><td>' + esc(r.status) + '</td></tr>';
+            }).join("") + '</tbody></table></div>';
+      } catch (err) {
+        el("nr1CycleOut").textContent = "Erro ao ler arquivo JSON: " + err.message;
+      }
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  el("btnShowR").addEventListener("click", function () {
+    var box = el("nr1CodeBox");
+    box.hidden = false;
+    box.textContent = E.buildRScript(getMeta());
+  });
+  el("btnShowPy").addEventListener("click", function () {
+    var box = el("nr1CodeBox");
+    box.hidden = false;
+    box.textContent = E.buildPythonScript(getMeta());
+  });
+
+  // Paid B2B / Consultant ZIP Bundle (Creem $29 / $149 + Proforma PDF)
+  function runPackZipDownload() {
+    el("nr1PackStatus").textContent = "Gerando os 3 documentos Word (.docx), Excel (.xlsx), gráficos 600 DPI e selo SHA-256 localmente...";
+    E.buildAuditBundleZip(state.analysis, getMeta(), state.aepExtra, state.prevDiff).then(function (r) {
+      el("nr1PackStatus").textContent = "Pacote Técnico GRO/PGR baixado (" + r.filesCount + " arquivos · SHA-256: " + r.hash.slice(0, 16) + "...). Guarde por 20 anos (NR-1 1.5.7.3.3.1).";
+    }).catch(function (err) {
+      el("nr1PackStatus").textContent = "Erro ao gerar pacote local: " + err.message;
+    });
+  }
+
+  el("btnDownloadPackZip").addEventListener("click", function () {
+    if (!state.analysis) return;
+    if (!window.BivecPaywall || typeof window.BivecPaywall.checkLocalSuiteAccess !== "function") {
+      runPackZipDownload();
+      return;
+    }
+    el("nr1PackStatus").textContent = "Verificando acesso da conta...";
+    window.BivecPaywall.checkLocalSuiteAccess("brasil_nr1_b2b").then(function (acc) {
+      if (acc && acc.unlocked) {
+        runPackZipDownload();
+      } else {
+        try { sessionStorage.setItem("bivec:pending_nr1_br_zip", "1"); } catch (e) {}
+        el("nr1PackStatus").textContent = "";
+        window.BivecPaywall.open({
+          trigger: "brasil_nr1_b2b",
+          preferredPlan: "study_pass",
+          studyTitle: "Pacote Técnico NR-1 Riscos Psicossociais — " + getMeta().org,
+          source: "nr1_brasil_pt",
+          onUnlocked: runPackZipDownload
+        });
+      }
+    }).catch(function () {
+      window.BivecPaywall.open({
+        trigger: "brasil_nr1_b2b",
+        preferredPlan: "study_pass",
+        studyTitle: "Pacote Técnico NR-1 Riscos Psicossociais — " + getMeta().org,
+        source: "nr1_brasil_pt",
+        onUnlocked: runPackZipDownload
+      });
+    });
+  });
+
+  window.addEventListener("bivec:entitlement-unlocked", function () {
+    try {
+      if (sessionStorage.getItem("bivec:pending_nr1_br_zip") === "1") {
+        sessionStorage.removeItem("bivec:pending_nr1_br_zip");
+        runPackZipDownload();
+      }
+    } catch (e) {}
+  });
+
+  el("btnProformaBr").addEventListener("click", function () {
+    if (window.BivecPaywall && typeof window.BivecPaywall.downloadProformaPdf === "function") {
+      var m = getMeta();
+      window.BivecPaywall.downloadProformaPdf({
+        plan: "study_pass",
+        orgName: m.org,
+        taxId: m.cnpj || "[CNPJ]",
+        country: "Brasil",
+        suiteName: "Pacote Técnico NR-1 Riscos Psicossociais (Critérios GRO/PGR + Inventário 9 alíneas + Plano 5W2H + Ata CIPA + Planilha Excel + 600 DPI)"
+      });
+    }
+  });
+
+  // Boot
+  renderIndItems();
+  renderAepExtra();
+  renderEligibility();
+  recompute();
+});
+</script>
+</body>
+</html>
