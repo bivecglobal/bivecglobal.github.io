@@ -44,21 +44,22 @@
   <style>
     .nr1-status-bar{display:flex;gap:.75rem;align-items:flex-start;padding:.95rem 1.1rem;border-radius:12px;background:#F0FDFA;border:1px solid #99F6E4;color:#115E59;margin:1rem 0 1.4rem;font-size:.9rem;line-height:1.5}
     .nr1-status-bar strong{color:#0F172A}
-    .nr1-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;border-bottom:1px solid #E2E8F0;padding-bottom:.65rem}
-    .nr1-tab{padding:.55rem .95rem;border:1px solid #CBD5E1;border-radius:9px;background:#FFFFFF;color:#334155;font-weight:600;font-size:.875rem;cursor:pointer;transition:all .15s}
+    .nr1-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.25rem;border-bottom:1px solid #E2E8F0;padding-bottom:.65rem}
+    .nr1-tab{padding:.48rem .78rem;border:1px solid #CBD5E1;border-radius:9px;background:#FFFFFF;color:#334155;font-weight:600;font-size:.83rem;cursor:pointer;transition:all .15s}
     .nr1-tab:hover{border-color:#0F766E;color:#0F766E}
     .nr1-tab[aria-selected="true"]{background:#142B47;border-color:#142B47;color:#FFFFFF}
     .nr1-panel{display:none}
     .nr1-panel.active{display:block}
     .nr1-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:1.25rem;margin-bottom:1.15rem}
-    .nr1-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+    .nr1-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;align-items:end}
     .nr1-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.75rem;margin:.9rem 0}
     .nr1-kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.85rem .95rem}
     .nr1-kpi-v{font-size:1.35rem;font-weight:800;color:#0F172A;line-height:1.2}
     .nr1-kpi-l{font-size:.78rem;color:#475569;margin-top:.2rem}
     .nr1-field{display:flex;flex-direction:column;gap:.3rem}
     .nr1-field label{font-size:.82rem;font-weight:600;color:#334155}
-    .nr1-field input,.nr1-field select,.nr1-field textarea{padding:.55rem .7rem;border:1px solid #CBD5E1;border-radius:8px;font-family:inherit;font-size:.9rem;background:#FFFFFF;color:#0F172A}
+    .nr1-field input,.nr1-field select,.nr1-field textarea{padding:.52rem .7rem;border:1px solid #CBD5E1;border-radius:8px;font-family:inherit;font-size:.89rem;background:#FFFFFF;color:#0F172A;box-sizing:border-box}
+    .nr1-field input,.nr1-field select{min-height:40px}
     .nr1-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem;align-items:center}
     .nr1-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.05rem;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-weight:600;font-size:.875rem;cursor:pointer;text-decoration:none}
     .nr1-btn:hover{border-color:#0F766E;color:#0F766E}
@@ -219,14 +220,14 @@
 
     <!-- COMPANY METADATA BAR -->
     <div class="nr1-grid-2" style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #E2E8F0">
-      <div class="nr1-field"><label for="nr1Org">Razão Social / Organização (fica só no seu navegador)</label><input id="nr1Org" type="text" value="Empresa Exemplo Ltda." placeholder="Ex.: Clínica Saúde Integrada Ltda." /></div>
-      <div class="nr1-field"><label for="nr1Cnpj">CNPJ (opcional, para PGR e Proforma)</label><input id="nr1Cnpj" type="text" placeholder="00.000.000/0001-00" /></div>
+      <div class="nr1-field"><label for="nr1Org">Razão Social / Organização (100% local)</label><input id="nr1Org" type="text" value="Empresa Exemplo Ltda." placeholder="Ex.: Clínica Saúde Integrada Ltda." /></div>
+      <div class="nr1-field"><label for="nr1Cnpj">CNPJ (opcional, PGR e Proforma)</label><input id="nr1Cnpj" type="text" placeholder="00.000.000/0001-00" /></div>
       <div class="nr1-field"><label for="nr1Rt">Responsável Técnico SST / Registro</label><input id="nr1Rt" type="text" placeholder="Ex.: Eng. Seg. / Psicóloga CRP / TST" /></div>
-      <div class="nr1-field"><label for="nr1Kmin">Blindagem LGPD k-anonimato por GHE/Setor</label>
+      <div class="nr1-field"><label for="nr1Kmin">Blindagem LGPD k-anonimato (GHE)</label>
         <select id="nr1Kmin">
-          <option value="5" selected>k >= 5 respondentes (recomendado MTE/LGPD)</option>
-          <option value="3">k >= 3 respondentes (microsetores)</option>
-          <option value="7">k >= 7 respondentes (alta rigidez)</option>
+          <option value="5" selected>k >= 5 (recomendado MTE/LGPD)</option>
+          <option value="3">k >= 3 (microsetores)</option>
+          <option value="7">k >= 7 (alta rigidez)</option>
         </select>
       </div>
     </div>
@@ -593,7 +594,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return '<div class="nr1-field" style="padding:.75rem;border:1px solid #E2E8F0;border-radius:10px">'
         + '<label for="aep_' + f.id + '">' + esc(f.name) + ' <span style="font-weight:400;color:#64748B">(' + esc(f.mteRef) + ')</span></label>'
         + '<select id="aep_' + f.id + '" data-aep="' + f.id + '">'
-        + '<option value="0"' + (cur === 0 ? " selected" : "") + '>0 · Não identificado / controlado na AEP</option>'
+        + '<option value="0"' + (cur === 0 ? " selected" : "") + '>0 · Controlado na AEP (sem perigo)</option>'
         + '<option value="1"' + (cur === 1 ? " selected" : "") + '>1 · Sinal pontual (P=2)</option>'
         + '<option value="2"' + (cur === 2 ? " selected" : "") + '>2 · Presente / moderado (P=3)</option>'
         + '<option value="3"' + (cur === 3 ? " selected" : "") + '>3 · Frequente / alto impacto (P=4)</option>'

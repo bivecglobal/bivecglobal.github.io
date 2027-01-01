@@ -1113,8 +1113,10 @@
         out.push('<text x="' + (x + 10) + '" y="' + (y + 18) + '" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="' + stroke + '">' + (p * s) + '</text>');
         var tags = cellTags[p + "_" + s];
         if (tags && tags.length) {
-          out.push('<rect x="' + (x + 8) + '" y="' + (y + 24) + '" width="' + (cw - 16) + '" height="22" rx="4" fill="#0F172A"/>');
-          out.push('<text x="' + (x + cw / 2) + '" y="' + (y + 39) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">' + escSvg(tags.join(" · ")) + '</text>');
+          var tagStr = tags.join(tags.length >= 3 ? "·" : " · ");
+          var pillFont = tags.length >= 4 ? 7.8 : (tags.length === 3 ? 9 : 10);
+          out.push('<rect x="' + (x + 5) + '" y="' + (y + 24) + '" width="' + (cw - 10) + '" height="22" rx="4" fill="#0F172A"/>');
+          out.push('<text x="' + (x + cw / 2) + '" y="' + (y + 38.5) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="' + pillFont + '" font-weight="700" fill="#FFFFFF">' + escSvg(tagStr) + '</text>');
         }
       }
     }
