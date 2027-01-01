@@ -55,7 +55,7 @@ def paginas(l):
         head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', lambda _: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', head)
         if 'max-image-preview' not in head: head = head.replace('  <link rel="canonical"', '  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />\n  <link rel="canonical"', 1)
         nota = {'en': '<strong>Please note:</strong> this questionnaire is for screening, research, teaching and self-knowledge. It does not replace a diagnosis or treatment.', 'fr': '<strong>À savoir :</strong> ce questionnaire sert au dépistage, à la recherche, à l’enseignement et à la connaissance de soi. Il ne remplace ni un diagnostic ni un traitement.'}[l]
-        body = f'''<body class="bpt-page">
+        body = f'''<body class="bpt-page" data-serie="tests">
 <a class="bvc-skip-link" href="#main-content">{['Skip to main content', 'Aller au contenu principal'][i]}</a>
 {hdr}<main id="main-content" class="bpt-wrap">
   <nav class="bpt-crumb" aria-label="{['Breadcrumb', "Fil d'Ariane"][i]}"><a href="/{l}/">BIVEC Open Lab</a><span>/</span><a href="/{l}/tests/">Tests</a></nav>

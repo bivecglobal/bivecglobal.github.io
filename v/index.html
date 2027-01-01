@@ -215,11 +215,21 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v485" />
   <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Verificador de Constancias", "item": "https://somosbivec.com/v/"}]}</script>
   <link rel="manifest" href="/manifest.webmanifest" />
+  <style>
+    /* Sin certificado cargado, la página empieza igual que el resto del sitio. El sello aparece solo con una constancia. */
+    .dossier,.tool-card,.juror-card{max-width:860px}
+    html:not(#_) body:not(#_) main :is(.tool-card,.juror-card){border-radius:16px!important}
+    .dossier:not(:has(.is-ok,.is-err)){border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+    .dossier:not(:has(.is-ok,.is-err)) :is(.dos-top-bar,.seal-kicker,#sealStampHost,#certLead){display:none!important}
+    .dossier:not(:has(.is-ok,.is-err)) .dos-body{padding:0!important}
+    .dossier:not(:has(.is-ok,.is-err)) .seal-hero{display:block;border:0;margin:0 0 1.25rem;padding:0}
+    html:not([data-theme="dark"]):not(#_):not(#_) body:not(#_) main h1.dos-title{color:#0F172A!important}
+  </style>
 </head>
 <body data-serie="proyecto">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -324,7 +334,7 @@
 <!-- BIVEC:HEADER:END -->
 <nav class="bvm-tabs no-print" aria-label="Navegación principal del celular"><a href="/evaluacion/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Tests</span></a><a href="/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>Studio</span></a><a href="/herramientas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calc.</span></a><button type="button" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button><span data-slot5 style="display:contents"><button type="button" data-menu aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menú</span></button></span></nav>
 
-<main id="main-content">
+<main id="main-content" data-medida="amplia">
   <!-- Top Return Bar (shown on demo or verified certificate; hidden on idle & print) -->
   <div id="verifierBackBar" class="dos-back-bar no-print" style="display:none;">
     <button type="button" id="verifierBackBtn" class="dos-back-btn" onclick="resetVerifier()">← Volver al verificador</button>
@@ -343,7 +353,7 @@
       <div class="seal-hero">
         <div class="seal-copy">
           <div id="certKicker" class="seal-kicker"><span class="seal-sq"></span> Registro Público de Verificación</div>
-          <h1 id="certHeadline" class="dos-title">Verificador Oficial de Constancias</h1>
+          <h1 id="certHeadline" class="dos-title">Verificar una constancia</h1>
   <p class="bvc-simple">¿Te dieron una constancia o un informe de BIVEC? Comprueba que sea auténtico.</p>
           <p id="certLead" class="dos-sub">Comprueba en segundos si un código de estudio o QR fue emitido por BIVEC Open Lab, sin crear cuenta y sin exponer datos personales.</p>
           <div id="sealCodes"></div>
@@ -353,7 +363,7 @@
 
       <!-- Direct lookup box shown prominently when arriving without QR/token -->
       <div id="directLookupWrap" class="no-print" style="margin-bottom:1.15rem;">
-        <label for="manualTokenInput" style="display:block;font-size:0.8125rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Pega el código de estudio (ej. EST-2026-01) o el enlace del código QR:</label>
+        <label for="manualTokenInput" style="display:block;font-size:0.8125rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Código de la constancia o del estudio, o enlace del QR</label>
         <div class="input-row">
           <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  o  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace QR" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyManualInput();}" />
           <button type="button" class="btn" onclick="verifyManualInput()">Verificar ahora</button>
@@ -621,7 +631,7 @@
     });
     document.getElementById("certKicker").className = "seal-kicker";
     document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> Registro Público de Verificación';
-    document.getElementById("certHeadline").textContent = "Verificador Oficial de Constancias";
+    document.getElementById("certHeadline").textContent = "Verificar una constancia";
     document.getElementById("certLead").textContent = "Confirma al instante si un informe, tabla o código de estudio fue emitido por BIVEC Open Lab y no fue alterado, sin crear cuenta y sin exponer datos personales.";
     document.getElementById("sealCodes").innerHTML = "";
     document.getElementById("kpiStripHost").innerHTML = "";

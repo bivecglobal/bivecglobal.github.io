@@ -14,7 +14,7 @@ const CORE_SHELL = [
   "/shared/bivec-chrome.js?v=20261231v480",
   "/shared/bivec-movil.css?v=20261231v467",
   "/shared/bivec-movil.js?v=20261231v477",
-  "/shared/bivec-sistema.css?v=20261231v467"
+  "/shared/bivec-sistema.css?v=20270101v485"
 ];
 
 function langFallback(pathname) {

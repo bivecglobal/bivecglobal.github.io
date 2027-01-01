@@ -24,6 +24,7 @@ def serie(r):
     if a in TESTS: return "tests"
     if a == "nom-035" or a.startswith("riesgo-"): return "riesgo"
     if a in ("herramientas", "studio", "tesis", "guias", "guides", "tools", "ferramentas", "outils", "survey-data-cleaner", "limpeza-dados-questionario"): return "datos"
+    if re.match(r"(test|teste|escala|echelle|indice|holland|rosenberg|satisfaction|who-5|pcl|gds|dass)-|.*-test$", a): return "tests"
     return "proyecto"
 if __name__ == "__main__":
     n = 0

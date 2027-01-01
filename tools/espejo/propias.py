@@ -24,7 +24,7 @@ def nb(x, l): return ''.join(p if p[:1] == '<' else re.sub(r'(?<=\S) (?=[;:!?»%
 def pagina(d, l, es, main, ld, js='', **k):
     H, F = e.plantilla(l); sal = {'en': 'Skip to main content', 'pt': 'Pular para o conteúdo principal', 'fr': 'Aller au contenu principal'}[l]
     H = H.replace(' aria-current="page"', '')
-    o = cabeza(d, l, es, ld, **k) + f'<body>\n<a class="bvc-skip-link" href="#main-content">{sal}</a>\n{H}<main id="main-content" data-medida="amplia">\n{nb(main, l)}\n</main>\n{F}\n<script src="/shared/{MOV}" defer></script>\n{js}\n</body>\n</html>\n'
+    o = cabeza(d, l, es, ld, **k) + f'<body data-serie="proyecto">\n<a class="bvc-skip-link" href="#main-content">{sal}</a>\n{H}<main id="main-content" data-medida="amplia">\n{nb(main, l)}\n</main>\n{F}\n<script src="/shared/{MOV}" defer></script>\n{js}\n</body>\n</html>\n'
     return e.escribe(d['u'][1:] + 'index.html', o)
 def planes(l):
     d = t.PLAN[l]; c = ''

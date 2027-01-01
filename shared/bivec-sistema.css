@@ -500,3 +500,21 @@ html:not(#_) body:not(#_)>footer{position:sticky!important;top:100vh!important}
 html:not(#_):not(#_) body:not(#_):not(#_) main tr:is(.st-row-head,.st-row-sub)>td:nth-child(n+2){white-space:nowrap!important}
 html:not(#_):not(#_) body:not(#_):not(#_) main tr.st-row-head>td:first-child .st-ov-btn{display:flex!important;width:max-content!important;margin:.3rem 0 0!important}
 }
+/* 30 · una sola entrada de página: el título empieza donde empieza el logo, sin caja, sin antetítulo y en la misma tinta */
+html:not(#_):not(#_) body:not(#_) main :is(.bpt-hero,.bev-hero,.hero-banner){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:.25rem 0 1.25rem!important;text-align:left!important}
+html:not(#_):not(#_) body:not(#_) main :is(.bpt-hero,.bev-hero) :is(.bpt-eyebrow,.bev-eyebrow){display:none!important}
+html:not([data-theme="dark"]):not(#_):not(#_) body:not(#_) main :is(.bpt-hero,.bev-hero,.hero-banner,.verify-head) h1{color:#0F172A!important}
+html:not(#_):not(#_) body:not(#_) main .hero-head{text-align:left!important;margin-left:0!important;max-width:none!important}
+html:not(#_):not(#_) body:not(#_) main .hero-head .lead{margin-left:0!important;max-width:64ch!important}
+html:not(#_):not(#_) body:not(#_)[data-serie]>main>.pr{max-width:none!important}
+html:not(#_):not(#_) body:not(#_)[data-serie]>main>.pr :is(p,ul,ol){max-width:76ch}
+html:not(#_):not(#_) body:not(#_) main .bvc-pdf-strip-btn{border-radius:12px!important}
+html:not(#_):not(#_) body:not(#_) main :is(.pr-mig,.pr-mig a){font-size:.8125rem!important;font-weight:400!important;color:#475569!important;text-decoration:none!important}
+html[data-theme="dark"]:not(#_):not(#_) body:not(#_) main :is(.pr-mig,.pr-mig a){color:#AAB8CA!important}
+html:not(#_):not(#_) body:not(#_) main .bvc-pdf-strip-meta{flex:1 1 320px}
+html:not(#_):not(#_) body:not(#_) main .vf-f{max-width:620px}
+html:not(#_):not(#_) body:not(#_) main .vf-f input{border:1px solid #CBD5E1!important}
+html:not(#_):not(#_) body:not(#_) main>.pq{max-width:none!important;margin-inline:0!important}
+html:not(#_):not(#_) body:not(#_) main #planes>.seg-bar{margin-inline:0!important}
+html[data-theme="dark"]:not(#_):not(#_) body:not(#_) main .bvc-pdf-strip-btn{background:#265E9A!important;color:#FFFFFF!important}
+html:not(#_) body:not(#_) main .bev-sec-h{font-weight:700!important}

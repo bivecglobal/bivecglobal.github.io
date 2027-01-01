@@ -57,7 +57,7 @@ paneles = (
   '<a class="btn" href="/herramientas/">Abrir las calculadoras</a>' + a("/studio/", "Abrir Studio"),
   "¿Vas a publicar en una revista? Las figuras a 600 DPI con Word, R y Python cuestan $29, una vez. Se compran dentro de Studio, cuando tu gráfico ya está listo."))
 si, no = "Sí", '<span class="pl-no">No</span>'
-filas = [("Tests, resultados e informe PDF", si, si, si), ("Personas por grupo", "200", "500, en un grupo", "2.000, en cada grupo"),
+filas = [("Tests, resultados e informe PDF", si, si, si), ("Personas por grupo", "200 (tesis) · 25 (comercial)", "500, en un grupo", "2.000, en cada grupo"),
  ("Informe en Word con tu logo", "$3 cada uno", "En un estudio", "Sin límite"), ("Todos los informes en un .zip", no, "En un estudio", "Sin límite"),
  ("Carpeta para la inspección", "Prueba", "Una empresa", "Sin límite"), ("Figuras de Studio a 600 DPI", no, "En un trabajo", "Sin límite"), ("Cuándo pagas", "Nunca", "Una vez", "Cada año")]
 tabla = "".join(f'<tr><th scope="row">{f[0]}</th><td>{f[1]}</td><td>{f[2]}</td><td>{f[3]}</td></tr>' for f in filas)
