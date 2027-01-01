@@ -520,13 +520,32 @@
     return Math.random().toString(36).slice(2, 10);
   }
 
+  function tienePaseInforme(kb) {
+    try {
+      var arr = JSON.parse(localStorage.getItem("bivec:report_pass_grants") || "[]");
+      if (!Array.isArray(arr) || !arr.length) return false;
+      var now = Date.now();
+      for (var i = 0; i < arr.length; i++) {
+        var g = arr[i];
+        if (!g || now - Number(g.ts || 0) > 30 * 86400000) continue;
+        if (g.kb === kb) return true;
+        if (g.kb === "*" && now - Number(g.ts || 0) < 1800000) {
+          g.kb = kb;
+          try { localStorage.setItem("bivec:report_pass_grants", JSON.stringify(arr)); } catch (e2) {}
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function abrir(m, o) {
     o = o || {}; if (act) cierra(false);
     var pt = isPt(m), ui = L(pt);
     var oldCss = document.getElementById("bviCss");
     if (oldCss) oldCss.textContent = CSS;
     else { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
-    var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
+    var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return tienePaseInforme(kb) || (typeof o.pro === "function" ? !!o.pro() : !!o.pro); };
     try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); if (g) E.sal = g.sal || ""; } catch (e) {}
     if (!E.sal) E.sal = cryptoSal();
     // Modo activo: "pro" si ya tiene plan o ya subió logo; "free" si inicia limpio sin plan.
@@ -756,7 +775,15 @@
     el.innerHTML = '<div class="bvi-top"></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><div class="bvi-dat"></div><div class="bvi-pdf"></div><div id="bviRibbons"></div><article class="bvi-hoja"></article></div></div><p class="bvi-avi" role="status" aria-live="polite"></p>';
     document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
     /** Abre el pago y, cuando el plan queda activo, actualiza el informe sin perder lo escrito. */
-    function paga() { mide("inf_pagar"); if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500); }
+    function paga() {
+      mide("inf_pagar");
+      guarda();
+      try {
+        sessionStorage.setItem("bivec:pending_report_pass", JSON.stringify({ m: m, kb: kb, directo: directo ? 1 : 0, ts: Date.now() }));
+      } catch (e) {}
+      if (o.alPagar) o.alPagar();
+      var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500);
+    }
     pintaTodo(); el.querySelector("[data-a=cerrar]").focus(); traeLogo();
     el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f != null) { e.preventDefault(); e.target.blur(); } });
@@ -1113,5 +1140,34 @@
       secciones: S.concat([{ h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Esta es una copia personal. " + nota }, { t: "fijo", x: "Los resultados individuales son confidenciales y no deben usarse para sancionar ni para decidir sobre un empleo." }] }]) };
   }
 
-  global.BivecInforme = { excel: excel, comprobar: comprobar, libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+  if (global.addEventListener) {
+    global.addEventListener("bivec:entitlement-unlocked", function (ev) {
+      try {
+        var raw = sessionStorage.getItem("bivec:pending_report_pass");
+        if (!raw) return;
+        var p = JSON.parse(raw);
+        sessionStorage.removeItem("bivec:pending_report_pass");
+        if (!p || !p.m || Date.now() - Number(p.ts || 0) > 3600000) return;
+        var det = (ev && ev.detail) || {};
+        if (det.activated && det.plan === "report_pass" && p.kb) {
+          var grants = JSON.parse(localStorage.getItem("bivec:report_pass_grants") || "[]");
+          var arr = Array.isArray(grants) ? grants : [];
+          if (!arr.some(function (g) { return g && g.kb === p.kb; })) {
+            arr.unshift({ kb: p.kb, checkout_id: String(det.checkout_id || ""), ts: Date.now() });
+            localStorage.setItem("bivec:report_pass_grants", JSON.stringify(arr.slice(0, 25)));
+          }
+        }
+        if (!act) {
+          setTimeout(function () {
+            if (global.BivecPaywall && typeof global.BivecPaywall.close === "function") {
+              try { global.BivecPaywall.close(true); } catch (e2) {}
+            }
+            abrir(p.m, { directo: p.directo, pro: true });
+          }, 900);
+        }
+      } catch (e) {}
+    });
+  }
+
+  global.BivecInforme = { excel: excel, comprobar: comprobar, libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado, tienePaseInforme: tienePaseInforme } };
 })(window);

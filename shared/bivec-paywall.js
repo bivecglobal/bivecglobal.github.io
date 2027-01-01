@@ -899,7 +899,7 @@
   function stripCheckoutParamsFromUrl() {
     try {
       const u = new URL(global.location.href);
-      ["paid", "status", "checkout_status", "tx_id", "payment_id", "checkout_id"].forEach(k => u.searchParams.delete(k));
+      ["paid", "status", "checkout_status", "tx_id", "payment_id", "checkout_id", "order_id", "customer_id", "subscription_id", "product_id", "request_id", "signature"].forEach(k => u.searchParams.delete(k));
       const cleanUrl = u.pathname + (u.search ? u.search : "") + (u.hash || "");
       history.replaceState(null, "", cleanUrl);
     } catch (e) {}
@@ -1268,6 +1268,7 @@
           sessionStorage.setItem("bivec:pending_checkout", JSON.stringify({
             plan: _ctx.activePlan,
             trigger: _ctx.trigger,
+            source: _ctx.source || "",
             studyCode: _ctx.studyCode || "",
             workspaceId: _ctx.workspaceId || "",
             isStudyCredit: Boolean(_ctx.isStudyCredit),
@@ -1395,8 +1396,25 @@
     try {
       sessionStorage.removeItem("bivec:me_cache_v1");
       sessionStorage.removeItem("bivec:pending_checkout");
+      if (res && res.activated && (res.plan === "report_pass" || _ctx.activePlan === "report_pass")) {
+        let pendingKb = "";
+        try {
+          const pr = JSON.parse(sessionStorage.getItem("bivec:pending_report_pass") || "null");
+          if (pr && pr.kb) pendingKb = String(pr.kb);
+        } catch (e2) {}
+        const grants = JSON.parse(localStorage.getItem("bivec:report_pass_grants") || "[]");
+        const arr = Array.isArray(grants) ? grants.filter(g => g && Date.now() - Number(g.ts || 0) < 30 * 86400000) : [];
+        arr.unshift({ kb: pendingKb || "*", checkout_id: String(res.checkout_id || ""), ts: Date.now() });
+        localStorage.setItem("bivec:report_pass_grants", JSON.stringify(arr.slice(0, 25)));
+      }
+      if (res && (res.workspace_plan === "pro" || res.entitlements?.workspace_pro)) {
+        const rd = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}");
+        rd.plan = "pro";
+        localStorage.setItem("bivec:report_defaults", JSON.stringify(rd));
+      }
       localStorage.setItem("bivec:billing_sync", JSON.stringify({
         ts: Date.now(),
+        plan: res?.plan || _ctx.activePlan || null,
         studyCode: _ctx.studyCode || null,
         workspaceId: _ctx.workspaceId || null,
         trigger: _ctx.trigger || null
@@ -1406,11 +1424,20 @@
       global.dispatchEvent(new CustomEvent("bivec:entitlement-unlocked", { detail: res }));
     } catch (e) {}
     const cb = _ctx.onUnlocked;
+    const retSrc = _ctx.fromCheckoutReturn ? (_ctx.source || "") : "";
+    const retCode = _ctx.studyCode || "";
+    const retPath = (global.location && global.location.pathname) || "";
     if (typeof cb === "function") {
       setTimeout(async () => {
         close(true);
         try { await cb(res); } catch (e) { console.warn("[BIVEC Paywall] onUnlocked callback error:", e); }
       }, 850);
+    } else if (_ctx.fromCheckoutReturn && (/^planes_/.test(retSrc) || /^\/(instituciones|en\/plans|pt\/planos|fr\/tarifs)\/?$/i.test(retPath))) {
+      const dest = retPath.startsWith("/en/") ? "/en/account/"
+        : retPath.startsWith("/pt/") ? "/pt/conta/"
+        : retPath.startsWith("/fr/") ? "/fr/compte/"
+        : (retCode ? `/app/?unlocked=1&estudio=${encodeURIComponent(retCode)}` : "/app/?nueva=group&unlocked=1");
+      setTimeout(() => { close(true); global.location.href = dest; }, 1050);
     }
   }
 
@@ -1795,7 +1822,9 @@
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
       "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "studio_manuscript_pass"
     ]);
-    const defaultPlan = trigger === "report_edit" ? "report_pass"
+    const validPref = (o.preferredPlan === "report_pass" || o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual") ? o.preferredPlan : "";
+    const defaultPlan = (o.fromCheckoutReturn && validPref) ? validPref
+      : trigger === "report_edit" ? "report_pass"
       : trigger === "studio_manuscript_pass" ? "study_pass"
       : (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
@@ -1803,6 +1832,7 @@
 
     _ctx = {
       trigger,
+      source: o.source || "",
       esGrupo: Boolean(o.esGrupo),
       defaultPlan,
       lockPlan: Boolean(o.lockPlan),
@@ -1853,6 +1883,7 @@
         stripCheckoutParamsFromUrl();
         open({
           trigger: (pendFail && pendFail.trigger) || "account_plan",
+          source: (pendFail && pendFail.source) || "",
           preferredPlan: (pendFail && pendFail.plan) || "study_pass",
           studyCode: (pendFail && pendFail.studyCode) || "",
           workspaceId: (pendFail && pendFail.workspaceId) || "",
@@ -1871,6 +1902,7 @@
       // Keep ?paid=1 in URL until handleUnlockSuccess confirms activation so manual reload truly retries verification
       open({
         trigger: pend.trigger || "account_plan",
+        source: pend.source || "",
         preferredPlan: pend.plan || "study_pass",
         studyCode: pend.studyCode || "",
         workspaceId: pend.workspaceId || "",
