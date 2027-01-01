@@ -132,7 +132,7 @@
   var visor;
   function traeVisor() {
     if (window.BivecVisor) return Promise.resolve(window.BivecVisor);
-    return visor = visor || new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v467"; s.onload = function () { ok(window.BivecVisor); }; s.onerror = function () { visor = null; mal(new Error("visor")); }; document.head.appendChild(s); });
+    return visor = visor || new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261231v472"; s.onload = function () { ok(window.BivecVisor); }; s.onerror = function () { visor = null; mal(new Error("visor")); }; document.head.appendChild(s); });
   }
   async function smartDownload(blob, filename, o) {
     if (/\.pdf$/i.test(filename) && !(o && o.directo)) {

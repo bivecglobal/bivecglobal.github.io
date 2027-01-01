@@ -1300,7 +1300,7 @@ async function downloadAuditWordAnnex(btn) {
     if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) {
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261231v467";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261231v472";
         s.onload = res;
         s.onerror = rej;
         document.head.appendChild(s);
@@ -2027,7 +2027,7 @@ async function openConstanciaPreview(rec, isSample) {
     card.querySelector("#bivecCertDlDocx").onclick = async () => {
       if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261231v467"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261231v472"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         } catch (e) {}
       }
       if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {

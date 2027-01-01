@@ -10,7 +10,7 @@
   var X = { es: ["Tests", "Studio", "Calc.", "Buscar", "Menú", "Comparar con", "Ver las {n} filas", "Ver menos", "Mi panel", "Navegación principal del celular"], en: ["Tests", "Studio", "Calc.", "Search", "Menu", "Compare with", "Show all {n} rows", "Show less", "Account", "Mobile main navigation"], pt: ["Testes", "Studio", "Calc.", "Buscar", "Menu", "Comparar com", "Ver as {n} linhas", "Ver menos", "Conta", "Navegação principal do celular"], fr: ["Tests", "Studio", "Calc.", "Chercher", "Menu", "Comparer avec", "Voir les {n} lignes", "Voir moins", "Compte", "Navigation principale mobile"], de: ["Studio", "", "", "Suche", "Menü", "Vergleichen mit", "Alle {n} Zeilen", "Weniger", "Konto", "Mobile Hauptnavigation"] }[L] || null;
   if (!X) { H.classList.remove("bvm-pre"); return; }
   H.classList.add("bvm-js");
-  var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-[^/]+\/(index\.html)?$/.test(P);
+  var tool = /^\/(herramientas|studio|(en|de)\/(tools|studio)|fr\/(outils|studio)|pt\/(ferramentas|studio))\//.test(P), test = /^\/test-(?!dass-21|gds-15|pcl-5)[^/]+\/(index\.html)?$/.test(P);
   var GUIA = ".guide-tbl,.ca-tbl,.cmp-tbl,.bf-cmp-tbl,.bvc-g-tbl";
   var txt = function (c) { return (c.innerText || c.textContent || "").replace(/\s+/g, " ").trim(); };
 

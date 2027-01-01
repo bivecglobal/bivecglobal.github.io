@@ -537,7 +537,7 @@
     }
   }
 
-  // Strictly ephemeral tab-only draft memory (sessionStorage, 0-PII, cleared on Reset/Clear)
+  // Strictly ephemeral tab-only draft memory (sessionStorage, cleared on Reset/Clear)
   function saveDraft(key, data) {
     try {
       if (typeof sessionStorage !== "undefined") sessionStorage.setItem("bivec:ev:" + key, JSON.stringify(data));

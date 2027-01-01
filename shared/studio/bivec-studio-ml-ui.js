@@ -529,7 +529,7 @@
       if (!global.BivecPiiGuard) {
         if (!document.querySelector('script[data-bvc-pii="1"]')) {
           const s = document.createElement("script");
-          s.src = "/shared/bivec-pii-guard.js?v=20261231v467";
+          s.src = "/shared/bivec-pii-guard.js?v=20261231v472";
           s.async = true;
           s.setAttribute("data-bvc-pii", "1");
           s.onload = () => this.renderPiiBanner();

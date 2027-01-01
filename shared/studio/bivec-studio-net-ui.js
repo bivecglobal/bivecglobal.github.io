@@ -589,7 +589,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
     function ensurePiiGuard(cb) {
       if (global.BivecPiiGuard) { cb(global.BivecPiiGuard); return; }
       const s = document.createElement("script");
-      s.src = "/shared/bivec-pii-guard.js?v=20261231v467";
+      s.src = "/shared/bivec-pii-guard.js?v=20261231v472";
       s.onload = () => cb(global.BivecPiiGuard);
       s.onerror = () => cb(null);
       document.head.appendChild(s);

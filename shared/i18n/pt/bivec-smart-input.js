@@ -189,7 +189,7 @@
       return;
     }
     var s = document.createElement("script");
-    s.src = "/shared/studio/bivec-studio-io.js?v=20261231v467";
+    s.src = "/shared/studio/bivec-studio-io.js?v=20261231v472";
     s.setAttribute("data-bvc-si-io", "1");
     s.onload = function () { cb(global.BivecStudioIO); };
     s.onerror = function () { cb(null); };

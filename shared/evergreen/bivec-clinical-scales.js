@@ -4,7 +4,7 @@
 
   var UI = {
     es: {
-      badges: ["Dominio público · Uso libre", "100 % privado en tu navegador (0 PII)", "Resultado inmediato + PDF / Word"],
+      badges: ["Dominio público · Uso libre", "100 % privado en tu navegador", "Resultado inmediato + PDF / Word"],
       progress: "Respondidas: {a} de {n}",
       scoreBtn: "Calcular resultados",
       resetBtn: "Reiniciar respuestas",
@@ -35,7 +35,7 @@
       copied: "¡Copiado!"
     },
     en: {
-      badges: ["Public Domain · Free clinical use", "100% private in browser (0-PII)", "Instant score + PDF / Word"],
+      badges: ["Public Domain · Free clinical use", "100% private in browser", "Instant score + PDF / Word"],
       progress: "Answered: {a} of {n}",
       scoreBtn: "Calculate scores",
       resetBtn: "Reset answers",
@@ -64,7 +64,7 @@
       copied: "Copied!"
     },
     pt: {
-      badges: ["Domínio público · Uso clínico livre", "100% privado no navegador (0 PII)", "Resultado imediato + PDF / Word"],
+      badges: ["Domínio público · Uso clínico livre", "100% privado no navegador", "Resultado imediato + PDF / Word"],
       progress: "Respondidas: {a} de {n}",
       scoreBtn: "Calcular resultados",
       resetBtn: "Limpar respostas",
@@ -93,7 +93,7 @@
       copied: "Copiado!"
     },
     fr: {
-      badges: ["Domaine public · Usage clinique libre", "100 % privé dans le navigateur (0 PII)", "Score immédiat + PDF / Word"],
+      badges: ["Domaine public · Usage clinique libre", "100 % privé dans le navigateur", "Score immédiat + PDF / Word"],
       progress: "Répondues : {a} sur {n}",
       scoreBtn: "Calculer les résultats",
       resetBtn: "Réinitialiser",
