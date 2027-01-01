@@ -1690,7 +1690,7 @@
       const py = global.BivecStudioML.generatePythonCode(r);
       const rCode = global.BivecStudioML.generateRCode(r);
       const body = document.createElement("div");
-      body.innerHTML = global.BivecFinal.html({ ej: this.isDemoDataset, pri: { a: 'id="mlDlDocx"', x: t.dlDocx, k: "word" }, ops: [{ a: 'id="mlDlJson"', x: t.dlModelJson, k: "modelo" }], kit: { a: 'id="mlDlZip"' } });
+      body.innerHTML = global.BivecFinal.html({ ej: this.isDemoDataset, pri: { a: 'id="mlDlJson"', x: t.dlModelJson, k: "modelo" }, ops: [{ a: 'id="mlDlDocx"', x: t.dlDocx, k: "wordPro" }], kit: { a: 'id="mlDlZip"' } });
       tab.appendChild(body);
       body.querySelector("#mlDlJson").addEventListener("click", () => {
         const jsonStr = global.BivecStudioML.serializeModelJson(r);
@@ -1698,8 +1698,15 @@
         global.BivecStudioExport.triggerDownload(blob, "bivec_modelo.bivec-model.json");
       });
 
-      body.querySelector("#mlDlDocx").addEventListener("click", () => {
+      body.querySelector("#mlDlDocx").addEventListener("click", async () => {
         if (!global.BivecStudioExport) return;
+        const ok = global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
+          ? await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass") : { unlocked: false };
+        if (!(ok === true || (ok && ok.unlocked))) {
+          const zBtn = body.querySelector("#mlDlZip");
+          if (zBtn) zBtn.click();
+          return;
+        }
         const tblHeaders = r.task === "unsupervised" ? [this.tr("Grupo", "Cluster", "Grupo", "Groupe", "Cluster"), "n"] : [this.tr("Modelo", "Model", "Modelo", "Modèle", "Modell"), this.tr("Métrica", "Metric", "Métrica", "Mesure", "Metrik"), this.tr("Puntaje (validación cruzada)", "Score (cross-validation)", "Pontuação (validação cruzada)", "Score (validation croisée)", "Score (CV)")];
         const tblRows = r.task === "unsupervised"
           ? r.kmeans.counts.map((c, i) => [`Cluster ${i + 1}`, String(c)])

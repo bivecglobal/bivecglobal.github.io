@@ -643,6 +643,9 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         return;
       }
       if (kind === "svg") {
+        const ok = global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
+          ? await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass") : { unlocked: false };
+        if (!(ok === true || (ok && ok.unlocked))) return doExport("zip");
         global.BivecStudioExport.downloadFreeSvg(svg, base + ".svg", { module: "psychometric_network", gamma: state.gamma, corr: state.corrMethod });
         return;
       }
@@ -652,6 +655,9 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       ]);
       const apa = buildApaParagraph(state.result, lang);
       if (kind === "docx") {
+        const ok = global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
+          ? await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass") : { unlocked: false };
+        if (!(ok === true || (ok && ok.unlocked))) return doExport("zip");
         const bytes = global.BivecStudioExport.buildManuscriptDocxBytes({
           title: { en: "Psychometric network analysis (EBICglasso)", pt: "Psicometria de redes (EBICglasso)", fr: "Psychométrie de réseaux (EBICglasso)" }[lang] || "Psicometría de redes (EBICglasso)",
           subtitle: `N = ${state.result.summary.n_complete} · ${state.result.summary.n_nodes} · ${state.result.summary.n_edges} ${T.edgesWord}`,
@@ -961,7 +967,7 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
               </div>
               ${tabBody}
               <div class="st-net-note">${esc(T.caveat)}</div>
-              ${res && window.BivecFinal ? window.BivecFinal.html({ ej: state.isDemo, pri: { a: 'data-exp="png"', x: { en: "Download image (PNG)", pt: "Baixar imagem (PNG)", fr: "Télécharger l'image (PNG)" }[lang] || "Descargar imagen (PNG)", k: "png" }, ops: [{ a: 'data-exp="docx"', x: T.dlDocx, k: "word" }, { a: 'data-exp="svg"', x: T.dlSvg, k: "svg" }], kit: { a: 'data-exp="zip"' } }) : ""}
+              ${res && window.BivecFinal ? window.BivecFinal.html({ ej: state.isDemo, pri: { a: 'data-exp="png"', x: { en: "Download preview (PNG 150 DPI)", pt: "Baixar prévia (PNG 150 DPI)", fr: "Télécharger l'aperçu (PNG 150 DPI)" }[lang] || "Descargar vista previa (PNG 150 DPI)", k: "png" }, ops: [{ a: 'data-exp="docx"', x: T.dlDocx, k: "wordPro" }, { a: 'data-exp="svg"', x: T.dlSvg, k: "svg" }], kit: { a: 'data-exp="zip"' } }) : ""}
             </div>
           </div>
         </div>`;

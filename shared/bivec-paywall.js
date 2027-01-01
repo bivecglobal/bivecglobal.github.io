@@ -239,12 +239,12 @@
       if (c.trigger === "pre_create_cap") {
         return {
           badge: "Pase de Estudio · Pago único",
-          title: "Evaluar más de 200 personas en 1 grupo",
+          title: "Ampliar tu grupo hasta 500 personas",
           price: "$29 USD",
           term: "pago único · sin suscripción · hasta 500",
           cta: "Activar cupo de 500 ($29 USD)",
           bullets: [
-            "1 grupo de hasta 500 personas (sin renovación automática)",
+            "1 grupo de hasta 500 personas (supera el piloto comercial de 25 o la beca académica de 200)",
             "Descarga todos los PDFs individuales de ese grupo en 1 solo .zip (1 clic)",
             "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)"
           ],
@@ -513,7 +513,7 @@
         term: "pago único · sin suscripción · conserva tus respuestas",
         cta: "Ampliar este grupo ($29 USD)",
         bullets: [
-          totalN > 0 ? `Conserva tus ${totalN} respuestas y amplía el cupo hasta 500 personas` : "Amplía el cupo de 200 a 500 personas en este grupo",
+          totalN > 0 ? `Conserva tus ${totalN} respuestas y amplía el cupo hasta 500 personas` : "Amplía el cupo hasta 500 personas en este grupo (piloto comercial 25 · beca académica 200)",
           "Descarga todos los PDFs individuales de este grupo en 1 solo .zip (1 clic)",
           "Tu propio logo en los PDFs de este grupo (sin marca BIVEC)"
         ],
@@ -684,7 +684,7 @@
       trustPass: "Pago único en USD · Sin suscripción · Recibo internacional (USD) y garantía de reembolso de 14 días",
       trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Recibo internacional (USD) y garantía de 14 días",
       reqBadge: "Activación directa", reqTitle: "Activar:",
-      reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
+      reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, Google Pay o Apple Pay) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
       reqEmailLbl: "Tu correo electrónico", reqEmailPh: "nombre@institucion.com",
       reqOrgLbl: "Nombre, universidad, clínica o empresa", reqOrgPh: "Ej. Universidad / Clínica Norte",
       reqBtn: "Solicitar enlace de pago y activación", reqProforma: "Descargar Proforma PDF institucional ↓",
@@ -716,7 +716,7 @@
       pdfDescSuffix: " - Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días.",
       pdfPriv: "Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú, Ley 19.628 Chile y RGPD España).",
       pdfPayPrefix: "Instrucciones de pago y activación: ",
-      pdfPayNote: "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/planes/ o activación asistida vía lab@somosbivec.com indicando el código {CODE}. Garantía de reembolso completo de 14 días calendario."
+      pdfPayNote: "Documento de referencia institucional. Pago en línea en USD vía Creem (tarjeta internacional, Google Pay, Apple Pay o Alipay) desde https://somosbivec.com/planes/ o activación asistida vía lab@somosbivec.com indicando el código {CODE}. Garantía de reembolso completo de 14 días calendario."
     },
     pt: {
       close: "Fechar", back: "← Voltar", continueBtn: "Continuar", backPlan: "← Voltar ao plano",
@@ -727,7 +727,7 @@
       trustPass: "Pagamento único em USD · Sem assinatura · Recibo internacional (USD) e garantia de reembolso de 14 dias",
       trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo internacional (USD) e garantia de 14 dias",
       reqBadge: "Ativação direta", reqTitle: "Ativar:",
-      reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão ou PayPal) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
+      reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão, Google Pay ou Apple Pay) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
       reqEmailLbl: "Seu e-mail", reqEmailPh: "nome@instituicao.edu.br",
       reqOrgLbl: "Nome, universidade ou instituição", reqOrgPh: "Ex. USP / Hospital Universitário",
       reqBtn: "Solicitar link de pagamento e ativação", reqProforma: "Baixar Proforma PDF institucional ↓",
@@ -759,7 +759,7 @@
       pdfDescSuffix: " - Acesso em somosbivec.com, relatórios editáveis Word (.docx), figuras 600 DPI / scripts R e garantia de 14 dias.",
       pdfPriv: "Privacidade 0-PII por design: o BIVEC Open Lab processa arquivos 100% localmente no navegador sem enviar dados identificáveis (compatível com LGPD, CEP/CONEP e RGPD).",
       pdfPayPrefix: "Instruções de pagamento e ativação: ",
-      pdfPayNote: "Documento de referência institucional. Pagamento on-line em USD (cartão, Apple/Google Pay ou PayPal) em https://somosbivec.com/pt/planos/ ou ativação assistida via lab@somosbivec.com citando o código {CODE}. Garantia de reembolso de 14 dias."
+      pdfPayNote: "Documento de referência institucional. Pagamento on-line em USD via Creem (cartão internacional, Google Pay, Apple Pay ou Alipay) em https://somosbivec.com/pt/planos/ ou ativação assistida via lab@somosbivec.com citando o código {CODE}. Garantia de reembolso de 14 dias."
     },
     en: {
       close: "Close", back: "← Back", continueBtn: "Continue", backPlan: "← Back to plan",
@@ -770,7 +770,7 @@
       trustPass: "One-time USD payment · No subscription · International receipt (USD) via checkout & 14-day refund guarantee",
       trustPro: "Annual USD plan · Cancel anytime · International receipt (USD) via checkout & 14-day refund guarantee",
       reqBadge: "Direct activation", reqTitle: "Activate:",
-      reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and activate your access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
+      reqDesc: "Enter your email to receive a direct payment link (card, Google Pay, or Apple Pay) and activate your access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
       reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
       reqOrgLbl: "Name, university, lab, or clinic", reqOrgPh: "e.g., State University Research Lab",
       reqBtn: "Request payment link & activation", reqProforma: "Download institutional Proforma PDF ↓",
@@ -802,7 +802,7 @@
       pdfDescSuffix: " - Access on somosbivec.com, editable Word (.docx) manuscripts, 600 DPI TIFF/PNG figures, reproducible R/Python scripts, and 14-day refund guarantee.",
       pdfPriv: "Zero-Upload Privacy by Design: BIVEC Open Lab runs 100% client-side in the browser and does not upload raw clinical files to external servers (100% browser-local architecture).",
       pdfPayPrefix: "Payment & activation instructions: ",
-      pdfPayNote: "Institutional reference quote. Pay online in USD (card, Apple/Google Pay, or PayPal) at https://somosbivec.com/en/plans/ or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
+      pdfPayNote: "Institutional reference quote. Pay online in USD via Creem (card, Google Pay, Apple Pay, or Alipay) at https://somosbivec.com/en/plans/ or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
     },
     fr: {
       close: "Fermer", back: "← Retour", continueBtn: "Continuer", backPlan: "← Retour à la formule",
@@ -813,7 +813,7 @@
       trustPass: "Paiement unique en USD · Sans abonnement · Reçu international (USD) et remboursement garanti 14 jours",
       trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Reçu international (USD) et garantie 14 jours",
       reqBadge: "Activation directe", reqTitle: "Activer :",
-      reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
+      reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte, Google Pay ou Apple Pay) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
       reqEmailLbl: "Votre adresse e-mail", reqEmailPh: "nom@universite.fr",
       reqOrgLbl: "Nom, université, hôpital ou laboratoire", reqOrgPh: "Ex. Université / CHU",
       reqBtn: "Demander le lien de paiement et l'activation", reqProforma: "Télécharger un devis Proforma PDF ↓",
@@ -845,7 +845,7 @@
       pdfDescSuffix: " - Accès sur somosbivec.com, exports Word (.docx), figures 600 DPI, scripts R/Python reproductibles et garantie 14 jours.",
       pdfPriv: "Confidentialité RGPD par conception : BIVEC Open Lab exécute les calculs 100 % localement dans le navigateur sans transfert de données personnelles (conforme RGPD / CNIL).",
       pdfPayPrefix: "Instructions de paiement et d'activation : ",
-      pdfPayNote: "Devis institutionnel de référence. Paiement en ligne en USD (carte, Apple/Google Pay ou PayPal) sur https://somosbivec.com/fr/tarifs/ ou activation assistée via lab@somosbivec.com avec le code {CODE}. Garantie remboursement 14 jours."
+      pdfPayNote: "Devis institutionnel de référence. Paiement en ligne en USD via Creem (carte, Google Pay, Apple Pay ou Alipay) sur https://somosbivec.com/fr/tarifs/ ou activation assistée via lab@somosbivec.com avec le code {CODE}. Garantie remboursement 14 jours."
     },
     de: {
       close: "Schließen", back: "← Zurück", continueBtn: "Weiter", backPlan: "← Zurück zum Tarif",
@@ -856,7 +856,7 @@
       trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Quittung (USD) & 14 Tage Geld-zurück-Garantie",
       trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Quittung (USD) & 14 Tage Garantie",
       reqBadge: "Direktaktivierung", reqTitle: "Freischalten:",
-      reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte oder PayPal) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
+      reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte, Google Pay oder Apple Pay) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
       reqEmailLbl: "Ihre E-Mail-Adresse", reqEmailPh: "name@uni.de",
       reqOrgLbl: "Name, Universität, Klinik oder Institut", reqOrgPh: "z. B. Universitätsklinikum",
       reqBtn: "Zahlungslink & Freischaltung anfordern", reqProforma: "Institutionelle Proforma-PDF laden ↓",
@@ -888,7 +888,7 @@
       pdfDescSuffix: " - Zugang auf somosbivec.com, bearbeitbare Word-Dokumente (.docx), 600-DPI-Grafiken, R/Python-Skripte und 14 Tage Geld-zurück-Garantie.",
       pdfPriv: "DSGVO-Datenschutz by Design: BIVEC Open Lab verarbeitet alle Daten 100 % lokal im Browser ohne Upload personenbezogener Daten (100 % lokale Verarbeitung im Browser, 0 Bytes Upload).",
       pdfPayPrefix: "Zahlungs- und Aktivierungshinweise: ",
-      pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD (Karte, Apple/Google Pay oder PayPal) unter https://somosbivec.com/en/plans/ oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
+      pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD via Creem (Karte, Google Pay, Apple Pay oder Alipay) unter https://somosbivec.com/en/plans/ oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
     }
   };
 

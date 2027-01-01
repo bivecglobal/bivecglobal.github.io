@@ -1855,16 +1855,29 @@
       } else if (tab === "code") {
         const rCode = global.BivecStudioCodegen.generateRScript(this.moduleId, this.state, this.lastResult);
         const pyCode = global.BivecStudioCodegen.generatePythonScript(this.moduleId, this.state, this.lastResult);
+        const codeUnlocked = Boolean(global.BivecFinal && typeof global.BivecFinal.isPaid === "function" && global.BivecFinal.isPaid());
+        const cutPreview = (src) => {
+          const lines = String(src || "").split("\n");
+          if (lines.length <= 12) return src;
+          return lines.slice(0, 12).join("\n") + "\n# ...";
+        };
+        const codeUpsell = {
+          es: ["Scripts completos en R (.R) y Python (.py)", "Desbloquear en Paquete Editorial ($29)"],
+          en: ["Full runnable R (.R) & Python (.py) scripts", "Unlock in Publication Kit ($29)"],
+          pt: ["Scripts completos em R (.R) e Python (.py)", "Desbloquear no Pacote Editorial ($29)"],
+          fr: ["Scripts complets R (.R) et Python (.py)", "Débloquer dans le Pack Publication (29\u00a0$)"],
+          de: ["Vollständige R- (.R) & Python-Skripte (.py)", "Im Publikationspaket ($29) freischalten"]
+        }[this.lang] || ["Full runnable R (.R) & Python (.py) scripts", "Unlock in Publication Kit ($29)"];
         bodyHtml = `<div class="st-code-grid">
           <div class="st-code-card">
-            <div class="st-code-hd"><span>R Studio (.R)</span><button type="button" class="st-btn st-btn-sm" id="stCopyRBtn" style="min-height:26px;">${esc(t.copyR)}</button></div>
-            <pre class="st-code-pre" id="stRPre">${esc(rCode)}</pre>
+            <div class="st-code-hd"><span>R Studio (.R)</span>${codeUnlocked ? `<button type="button" class="st-btn st-btn-sm" id="stCopyRBtn" style="min-height:26px;">${esc(t.copyR)}</button>` : `<button type="button" class="st-btn st-btn-sm st-btn-pro" data-unlock-kit="1" style="min-height:26px;">${esc(codeUpsell[1])}</button>`}</div>
+            <pre class="st-code-pre" id="stRPre">${esc(codeUnlocked ? rCode : cutPreview(rCode))}</pre>
           </div>
           <div class="st-code-card">
-            <div class="st-code-hd"><span>Python (.py · SciPy)</span><button type="button" class="st-btn st-btn-sm" id="stCopyPyBtn" style="min-height:26px;">${esc(t.copyPy)}</button></div>
-            <pre class="st-code-pre" id="stPyPre">${esc(pyCode)}</pre>
+            <div class="st-code-hd"><span>Python (.py · SciPy)</span>${codeUnlocked ? `<button type="button" class="st-btn st-btn-sm" id="stCopyPyBtn" style="min-height:26px;">${esc(t.copyPy)}</button>` : `<button type="button" class="st-btn st-btn-sm st-btn-pro" data-unlock-kit="1" style="min-height:26px;">${esc(codeUpsell[1])}</button>`}</div>
+            <pre class="st-code-pre" id="stPyPre">${esc(codeUnlocked ? pyCode : cutPreview(pyCode))}</pre>
           </div>
-        </div>`;
+        </div>` + (codeUnlocked ? "" : `<div style="margin-top:.75rem;padding:.75rem .95rem;border-radius:12px;border:1px solid #0F766E;background:rgba(15,118,110,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;font-size:0.875rem;"><span><strong>${esc(codeUpsell[0])}:</strong> TIFF 600 DPI + SVG + Word (.docx) + R/Python.</span><button type="button" class="st-btn st-btn-pro" data-unlock-kit="1" style="background:#0F766E;color:#fff;border-color:#0F766E;">${esc(codeUpsell[1])}</button></div>`);
       }
 
       const hasRows = Boolean(this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length);
@@ -1882,7 +1895,7 @@
       const primaryFreeIsTable = this.moduleId === "table1" || !this.lastSvgInfo;
       const primaryFreeLbl = primaryFreeIsTable
         ? ({ es: "Copiar tabla para Word", en: "Copy table for Word", pt: "Copiar tabela para Word", fr: "Copier le tableau pour Word", de: "Word-Tabelle kopieren (gratis)" }[this.lang] || "Copy table for Word")
-        : ({ es: "Descargar imagen (PNG)", en: "Download image (PNG)", pt: "Baixar imagem (PNG)", fr: "Télécharger l'image (PNG)", de: "PNG gratis laden" }[this.lang] || "Download image (PNG)");
+        : ({ es: "Descargar vista previa (PNG 150 DPI)", en: "Download preview image (PNG 150 DPI)", pt: "Baixar prévia (PNG 150 DPI)", fr: "Télécharger l'aperçu (PNG 150 DPI)", de: "PNG-Vorschau laden (150 DPI)" }[this.lang] || "Download preview image (PNG 150 DPI)");
       // Cierre común a todas las herramientas (shared/bivec-final.js): una acción principal, lo demás explicado y el kit de pago aparte
       const cita = { a: 'id="stQuickCiteBtn"', x: t.copyApa, k: "cita" };
       const btnPrimary = 'id="stPrimaryFreeBtn"';
@@ -1902,6 +1915,8 @@
       });
 
       el.innerHTML = demoBannerHtml + tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + (this._advisorHtml || "") + exportStrip;
+
+      el.querySelectorAll("[data-unlock-kit]").forEach(b => b.addEventListener("click", () => this.handleAntiReviewerZip()));
 
       const demoUpBtn = el.querySelector("#stDemoUploadBtn");
       if (demoUpBtn) {
@@ -1940,13 +1955,21 @@
         const info = tgt === "sim" ? this.lastSimSvgInfo : (tgt === "afc" ? this.lastAfcSvgInfo : this.lastSvgInfo);
         if (info && info.svg) this.openSvgZoom(info.svg, this.buildCtrlBrief());
       }));
-      el.querySelectorAll("[data-dl-extra]").forEach(b => b.addEventListener("click", () => {
+      el.querySelectorAll("[data-dl-extra]").forEach(b => b.addEventListener("click", async () => {
         const act = b.getAttribute("data-dl-extra");
         const simStem = ({ es: "similitud", en: "similarity", pt: "similaridade", fr: "similitude", de: "aehnlichkeit" })[this.state.outLang || this.lang] || "similarity";
         if (act === "sim-png" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastSimSvgInfo, `bivec_iramuteq_${simStem}_150dpi.png`);
-        if (act === "sim-svg" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastSimSvgInfo, `bivec_iramuteq_${simStem}.svg`);
         if (act === "afc-png" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d_150dpi.png");
-        if (act === "afc-svg" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d.svg");
+        if (act === "sim-svg" || act === "afc-svg") {
+          const ok = global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
+            ? await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass") : { unlocked: false };
+          if (ok === true || (ok && ok.unlocked)) {
+            if (act === "sim-svg" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastSimSvgInfo, `bivec_iramuteq_${simStem}.svg`);
+            if (act === "afc-svg" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d.svg");
+          } else {
+            this.handleAntiReviewerZip();
+          }
+        }
       }));
 
       // Persist Pre-Print drawer open state & bind selectors
@@ -1987,7 +2010,16 @@
       const btnPng = el.querySelector("#stDlPngFree");
       if (btnPng) btnPng.addEventListener("click", () => { closeMenu(); global.BivecStudioExport.downloadFreePng(this.lastSvgInfo, `bivec_${this.moduleId}_150dpi.png`); });
       const btnSvg = el.querySelector("#stDlSvgFree");
-      if (btnSvg) btnSvg.addEventListener("click", () => { closeMenu(); global.BivecStudioExport.downloadFreeSvg(this.lastSvgInfo, `bivec_${this.moduleId}_editable.svg`); });
+      if (btnSvg) btnSvg.addEventListener("click", async () => {
+        closeMenu();
+        const ok = global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
+          ? await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass") : { unlocked: false };
+        if (ok === true || (ok && ok.unlocked)) {
+          global.BivecStudioExport.downloadFreeSvg(this.lastSvgInfo, `bivec_${this.moduleId}_editable.svg`);
+        } else {
+          this.handleAntiReviewerZip();
+        }
+      });
       const btnCopyTbl = el.querySelector("#stCopyTblFree");
       if (btnCopyTbl) btnCopyTbl.addEventListener("click", () => { this.copyTableForWord(btnCopyTbl); });
       const btnSav = el.querySelector("#stExportSavBtn");

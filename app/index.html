@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261231v479" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261231v480" defer></script>
 <script src="/shared/bivec-logos.js?v=20261231v477" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261231v477" defer></script>
   <style>
@@ -1206,10 +1206,12 @@ function pickSeg(gridId, inputId, btn) {
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById(inputId).value = btn.dataset.v;
+  if (inputId === "evPurpose" && typeof syncEvalInstrument === "function") syncEvalInstrument();
 }
 function setSegVal(gridId, inputId, val) {
   document.getElementById(inputId).value = String(val);
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.toggle("active", b.dataset.v === String(val)));
+  if (inputId === "evPurpose" && typeof syncEvalInstrument === "function") syncEvalInstrument();
 }
 
 function toggleCSelect(ev, id) {
@@ -2482,7 +2484,7 @@ function renderMain() {
           Agregar espacio para tu firma y fecha al final del PDF
         </label>
         <div style="font-size:0.8125rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-          <span>${isProWs ? "Plan actual: <strong>BIVEC Pro</strong> (grupos ilimitados · hasta 2.000 personas c/u)" : `Plan actual: <strong>Gratis</strong> (1 a 1 ilimitadas · grupos de hasta 200 personas)${(ws.study_pass_credits || 0) > 0 ? ` · <strong>+${ws.study_pass_credits} Pase(s)</strong>` : ""}`}</span>
+          <span>${isProWs ? "Plan actual: <strong>BIVEC Pro</strong> (grupos ilimitados · hasta 2.000 personas c/u)" : `Plan actual: <strong>Gratis</strong> (1 a 1 ilimitadas · grupos académicos hasta 200 o piloto comercial hasta 25)${(ws.study_pass_credits || 0) > 0 ? ` · <strong>+${ws.study_pass_credits} Pase(s)</strong>` : ""}`}</span>
           <span style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
             <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
             ${(isProWs || ws.has_paddle_customer) ? `<button type="button" onclick="openBillingPortal(this)" style="border:none;background:none;padding:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Facturas y suscripción</button>` : ""}
@@ -3361,12 +3363,16 @@ function syncEvalInstrument() {
   }
   const capNote = document.getElementById("evGrpCapNote");
   if (capNote) {
+    const curPurpose = document.getElementById("evPurpose")?.value || "investigacion";
+    const isAcademicFree = (curPurpose === "investigacion" || curPurpose === "educacion");
     if (fam === "nom035") {
       capNote.innerHTML = '<strong>Hasta 9 trabajadores:</strong> 1 estudio piloto gratis ($0) · Guía I ATS siempre gratis. <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta NOM-035 (.zip) por <strong>$29 USD (~$580 MXN)</strong> pago único. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else if (fam === "mdt58") {
       capNote.innerHTML = '<strong>Microempresa (1–9 trab. · MDT-2025-186):</strong> 1 estudio piloto gratis ($0). <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta SUT (.zip) por <strong>$29 USD</strong> pago único. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
+    } else if (isAcademicFree) {
+      capNote.innerHTML = '<strong style="color:#0F766E;">Beca académica gratis: hasta 200 personas</strong> (uso académico no comercial con cita APA 7) · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 ($29) o 2.000?</button>';
     } else {
-      capNote.innerHTML = 'Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button>';
+      capNote.innerHTML = '<strong style="color:#142B47;">Piloto comercial gratis: hasta 25 personas</strong> · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Ampliar a 500 ($29) o 2.000?</button>';
     }
   }
   const ethWrap = document.getElementById("evEthicsWrap");

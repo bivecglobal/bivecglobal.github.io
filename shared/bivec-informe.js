@@ -545,13 +545,14 @@
     var oldCss = document.getElementById("bviCss");
     if (oldCss) oldCss.textContent = CSS;
     else { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
-    var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return tienePaseInforme(kb) || (typeof o.pro === "function" ? !!o.pro() : !!o.pro); };
+    var sinCobro = Boolean(o.sinCobro || m.test === "rses");
+    var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return !sinCobro && (tienePaseInforme(kb) || (typeof o.pro === "function" ? !!o.pro() : !!o.pro)); };
     try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); if (g) E.sal = g.sal || ""; } catch (e) {}
     if (!E.sal) E.sal = cryptoSal();
     // Modo activo: "pro" si ya tiene plan o ya subió logo; "free" si inicia limpio sin plan.
-    var modo = (pro() || E.logo) ? "pro" : "free";
+    var modo = (!sinCobro && (pro() || E.logo)) ? "pro" : "free";
     // «directo»: la pestaña gratis enseña el PDF ya hecho, sin nada que rellenar; editar es la otra pestaña.
-    var directo = !!o.directo; if (directo && !pro()) modo = "free";
+    var directo = !!o.directo; if ((directo && !pro()) || sinCobro) modo = "free";
     try { var g2 = JSON.parse(localStorage.getItem(kb) || "null"); if (directo && g2 && Date.now() - g2.t < 2592e6 && !sessionStorage.getItem(kb)) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g2[k] || {}; }); } catch (e) {}
     var crop = null; // { src, img, ratio, zoom, dx, dy, stripBg }
     var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", ui.ariaDlg);
@@ -566,6 +567,12 @@
     var LADO = function (t) { return '<button type="button" class="g bvi-solo" data-a="lado"><span class="va">' + esc(t) + '</span><span class="ve">' + esc(ui.volverHoja) + '</span></button>'; };
 
     var precioTxt = function () { return "Word + PDF" + (global.BivecPrecios ? (XI && XI.lang === "fr" ? " · " + global.BivecPrecios.informe + "\u00a0$" : " · $" + global.BivecPrecios.informe) : ""); };
+    var wordLogoPill = function () {
+      var p = global.BivecPrecios ? global.BivecPrecios.informe : (XI ? 5 : 3);
+      if (XI && XI.lang === "fr") return "Word + logo · " + p + "\u00a0$";
+      if (XI) return "Word + logo · $" + p;
+      return pt ? ("Word + logo · $" + p) : ("Word + tu logo · $" + p);
+    };
     // Cuántas personas llegan a cada paso (sin datos personales): abrir, editar, descargar gratis y tocar pagar.
     var mide = function (ev) { try { global.BivecOps.trackOnce(ev); } catch (e) {} };
     mide("inf_abre");
@@ -576,22 +583,22 @@
       if (directo) {
         el.classList.toggle("libre", !P && modo === "free"); if (!P && modo === "free") el.classList.remove("lado");
         top.innerHTML = CERRAR()
-          + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.edTab) + '</button></div>')
-          + (P || modo === "pro" ? '<button type="button" class="g gua" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
-          + '<div class="bvi-acc">' + (P || modo === "pro" ? LADO(m.firma === false ? "Logo" : ui.datBtn) : "")
-          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : modo === "pro" ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>') + "</div>";
+          + (P || sinCobro ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.edTab) + '</button></div>')
+          + (P || (!sinCobro && modo === "pro") ? '<button type="button" class="g gua" data-a="guardar">' + esc(ui.guardarB) + '</button>' : "")
+          + '<div class="bvi-acc">' + (P || (!sinCobro && modo === "pro") ? LADO(m.firma === false ? "Logo" : ui.datBtn) : "")
+          + (P ? '<button type="button" class="g" data-a="word">Word</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>' : (!sinCobro && modo === "pro") ? '<button type="button" class="g teal" data-a="pagar">' + CANDADO + precioTxt() + "</button>" : ((!sinCobro ? '<button type="button" class="g teal" data-modo="pro">' + esc(wordLogoPill()) + '</button>' : '') + '<button type="button" class="g p" data-a="libre">' + esc(ui.bajarPdfGratis) + '</button>')) + "</div>";
         return;
       }
       var ctas = "";
       if (P) {
         ctas = '<button type="button" class="g" data-a="word">Word (.docx)</button><button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdf) + '</button>';
-      } else if (modo === "pro") {
+      } else if (!sinCobro && modo === "pro") {
         ctas = '<button type="button" class="g teal" data-a="pagar">' + CANDADO + esc(ui.desbloquear) + '</button>';
       } else {
-        ctas = '<button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdfGratis) + '</button>';
+        ctas = (!sinCobro ? '<button type="button" class="g teal" data-modo="pro">' + esc(wordLogoPill()) + '</button>' : '') + '<button type="button" class="g p" data-a="pdf">' + esc(ui.bajarPdfGratis) + '</button>';
       }
       top.innerHTML = CERRAR()
-        + (P ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.tuMarcaWord) + '</button></div>')
+        + (P || sinCobro ? "" : '<div class="bvi-modo" role="tablist" aria-label="' + esc(ui.ariaModo) + '"><button type="button" role="tab" data-modo="free" aria-selected="' + (modo === "free") + '">' + esc(ui.pdfGratis) + '</button><button type="button" role="tab" data-modo="pro" aria-selected="' + (modo === "pro") + '">' + esc(ui.tuMarcaWord) + '</button></div>')
         + '<div class="bvi-acc">' + LADO(ui.logoFirma) + ctas + "</div>";
     }
 

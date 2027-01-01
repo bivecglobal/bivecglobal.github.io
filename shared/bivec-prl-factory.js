@@ -436,7 +436,7 @@
   }
   function ofrece(spec, trigger) {
     var paga = function () { global.BivecPaywall.open({ trigger: trigger, studyTitle: spec.packTitle || "Carpeta Oficial PRL", onUnlocked: function () { return buildAndDownloadZip(spec); } }); };
-    return trae("/shared/bivec-informe.js?v=20261231v478", function () { return !!global.BivecInforme; })
+    return trae("/shared/bivec-informe.js?v=20261231v480", function () { return !!global.BivecInforme; })
       .then(function () { return trae("/shared/bivec-visor.js?v=20261231v467", function () { return !!global.BivecVisor; }); })
       .then(function () { return global.BivecInforme.muestraPdf(modeloDe(spec)); })
       .then(function (blob) { global.BivecVisor.pdf(blob, "muestra.pdf", { titulo: spec.packTitle, venta: { boton: "Descargar todo · $29", nota: "Un solo pago: Word para editar, acta y Excel, sin marca de agua.", alTocar: paga } }); })
