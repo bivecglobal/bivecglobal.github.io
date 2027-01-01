@@ -518,3 +518,22 @@ html:not(#_):not(#_) body:not(#_) main>.pq{max-width:none!important;margin-inlin
 html:not(#_):not(#_) body:not(#_) main #planes>.seg-bar{margin-inline:0!important}
 html[data-theme="dark"]:not(#_):not(#_) body:not(#_) main .bvc-pdf-strip-btn{background:#265E9A!important;color:#FFFFFF!important}
 html:not(#_) body:not(#_) main .bev-sec-h{font-weight:700!important}
+/* 31 · páginas de herramientas y guías: misma tinta en subtítulos, primera columna a la izquierda y campos con aire */
+html:not([data-theme="dark"]):not(#_):not(#_) body:not(#_).bpt-page main :is(.bpt-guia,.bev-guia,.bvc-faq,section:not([class])):not([class*="card"] *)>:is(h2,h3){color:#0F172A!important}
+html:not(#_):not(#_) body:not(#_) main table tbody th[scope=row]{text-align:left!important}
+html:not(#_):not(#_) body:not(#_) main .bev-field :is(input:not([type=checkbox],[type=radio],[type=range]),select){padding-inline:.75rem!important}
+html:not(#_):not(#_) body:not(#_) main .bev-faq-wrap>.bev-faq{border:0!important;border-bottom:1px solid #E2E8F0!important;border-radius:0!important;margin:0!important;background:none!important}
+html:not(#_):not(#_) body:not(#_) main .bev-faq-wrap>.bev-faq>summary{font-weight:600!important;padding:.9rem 0!important;min-height:48px}
+html[data-theme="dark"]:not(#_):not(#_) body:not(#_) main .bev-faq-wrap>.bev-faq{border-bottom-color:#2A3A52!important}
+html:not(#_):not(#_) body:not(#_) main :is(.bvc-ymyl-gov,.bvc-ymyl-gov+aside,.bvc-ymyl-gov+div){max-width:none!important;margin-inline:0!important}
+@media(max-width:760px){
+html:not(#_):not(#_) body:not(#_) main :is(.bs-grid-4,.bm-grid-4,.bb-grid-4,.nr1-grid-4){display:grid!important;grid-template-columns:1fr 1fr!important;gap:.6rem!important}
+html:not(#_):not(#_) body:not(#_) main :is(.bs-tabs,.bm-tabs,.bb-tabs,.nr1-tabs){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:.45rem;padding-bottom:.35rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}
+html:not(#_):not(#_) body:not(#_) main :is(.bs-tab,.bm-tab,.bb-tab,.nr1-tab){flex:0 0 auto!important;width:auto!important;white-space:nowrap}
+html:not(#_):not(#_) body:not(#_) main :is(#csStage,#prStage)::after{content:"Desliza el diagrama para verlo completo";position:sticky;left:0;display:block;padding:.5rem 0 0;font-size:.8125rem;color:#475569}
+html[lang^=en] body main :is(#csStage,#prStage)::after{content:"Swipe to see the whole diagram"!important}
+html[lang^=pt] body main :is(#csStage,#prStage)::after{content:"Deslize para ver o diagrama inteiro"!important}
+html[lang^=fr] body main :is(#csStage,#prStage)::after{content:"Faites glisser pour voir tout le diagramme"!important}
+}
+html:not(#_):not(#_) body:not(#_) main :is(.bs-pack,.bm-pack,.bb-pack,.nr1-pack-box){background:#142B47!important;border-radius:16px!important}
+html:not(#_):not(#_) body:not(#_) main :is(.bs-pack,.bm-pack,.bb-pack,.nr1-pack-box) :is(h2,h3){color:#FFFFFF!important}

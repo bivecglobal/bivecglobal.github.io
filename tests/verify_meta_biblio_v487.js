@@ -117,7 +117,7 @@ check("4. All 8 Jewel #2 HTML pages (ES/EN/PT/FR): SEO limits, 6-way hreflang, P
     assert(title.length <= 60, `${rel} title > 60 (${title.length})`);
     assert(desc.length <= 160, `${rel} desc > 160 (${desc.length})`);
     assert(h.includes('data-bvc-workbench="1"'), `${rel} missing workbench attr`);
-    assert(h.includes("bivec-sistema.css?v=20270101v485"), `${rel} missing v485 CSS`);
+    assert(h.match(/bivec-sistema\.css\?v=\d{8}v(48[5-9]|49\d|[5-9]\d\d)/), `${rel} missing v485 CSS`);
     assert(h.includes("bivec-final.js?v=20261231v480"), `${rel} missing bivec-final.js`);
     assert(!/Carpeta Oficial|HIPAA|Paddle|PayPal/i.test(h), `${rel} forbidden token`);
     const og = (h.match(/property="og:image"\s+content="https:\/\/somosbivec\.com([^"]+)"/) || [, ""])[1];

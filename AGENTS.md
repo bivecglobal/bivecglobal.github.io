@@ -41,3 +41,9 @@ node tests/verify_evergreen_v467.js
 # Full 50-suite pre-push gate (must be 100% green)
 for t in tests/verify_*.js; do node "$t" || exit 1; done
 ```
+
+## Maquetación de páginas nuevas (obligatorio)
+- `<body>` lleva `data-serie` ("tests", "datos", "riesgo" o "proyecto") y `<main>` lleva `data-medida="amplia"`. Sin eso la página pierde la franja, los márgenes y la ilustración.
+- Nada de título dentro de una caja, antetítulo, ni "0-PII" o siglas entre paréntesis en el h1.
+- Un solo azul de marca (`#142B47`), sin degradados en las cajas. Pestañas en una fila que se desliza en celular.
+- Después de cambiar `shared/bivec-sistema.css`, subir su `?v=` en todo el sitio.
