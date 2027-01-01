@@ -1,47 +1,41 @@
-# BIVEC Open Lab / BIVEC Studio — Agent & OpenCode Playbook
+# BIVEC Open Lab — Agent Playbook (`somosbivec.com`)
 
-This repository hosts **https://somosbivec.com/**, a 100% browser-local, zero-upload scientific statistics, psychometrics, text-mining (IRaMuTeQ Reinert), and Machine Learning / Deep Neural Network platform deployed automatically from `main` to **Cloudflare Pages** (`somosbivec`).
+Static, 100% browser-local (**0-PII**), zero-server-cost open-science platform for psychometrics, clinical screening, biostatistics (APA 7 / ABNT / ISO 690), and LATAM workplace risk — deployed automatically from `main` to **Cloudflare Pages** (`somosbivec`).
 
-## Golden Architectural Rules
-1. **100% Client-Side Privacy (Zero PII Upload):** Every analysis (Table 1, BioPlot, ROC, Kaplan-Meier, Bland-Altman, IRaMuTeQ, Survey Cleaner, AutoML, Deep Neural Nets, and optional Transformers.js ONNX/WebGPU) MUST run strictly inside the user's browser. Never send raw user rows or PII to external servers.
-2. **MIT Open-Source Vanilla Stack (Zero Build Traps):** Pure HTML5, CSS3, and modular ES2020 JavaScript under `shared/`. No fragile bundler required — every script works directly in browsers AND in Node.js for CLI testing (`node --check`, `node tests/...`).
-3. **Cloudflare Free-Tier Guardrails:**
-   - Cloudflare Pages max single file size = **25 MiB** (never commit large ML weights into git; Level 3 ONNX weights stream directly from Hugging Face CDN into the user's browser cache).
-   - `_headers` max rule count = **100** (currently ~58). Always keep `'wasm-unsafe-eval'` in `script-src` and `https://huggingface.co https://*.hf.co` in `connect-src`.
-   - Cloudflare Workers Free = **100k req/day, 10 ms CPU/invocation, 128 MB RAM**; Workers AI Free = **10,000 Neurons/day**. Keep heavy math/training client-side!
+## 1. Non-Negotiable Guardrails
+- **0-PII Local-First:** All scoring, `.sav`/`.xlsx`/`.csv` parsing, Word/PDF/TIFF generation, ML, and networks MUST run strictly in the browser. Never upload user responses or PII to external servers.
+- **Clinical Sharing Firewall:** `BivecProfileCompare` (`#cmp=` & 9:16 Story PNG) allowlists **only** non-clinical instruments (`bf120`, `ipip50`, `riasec`, `swls`, `who5`). Never enable profile sharing on PHQ-9, GAD-7, DASS-21, PCL-5, GDS-15, CBI-19, NOM-035, or MDT-58.
+- **Copyright & Scientific Integrity:** Only public-domain or open-license instruments (never copyrighted scales like ISI, PSS-10, ASRS, BDI-II, BAI, MMSE, MoCA, MBI). Never claim FLACSO endorsement or mention FLACSO/Discord on `nosotros/`, `about/`, `sobre/`, or `a-propos/`. Preserve `"BIVEC Open Lab"` as Schema root name.
+- **No Public Pages Under `/tests/`:** `_headers` marks `/tests/*` as `noindex, nofollow`. Never add `/fr/*` rules to `_redirects` (guarded by `verify_tres_idiomas_v377.js`).
+- **Cloudflare Limits:** Pages max file = `25 MiB`; `_headers` max = `100` rules (keep `'wasm-unsafe-eval'` in `script-src` and `huggingface.co`/`*.hf.co` in `connect-src`); Workers Free = `100k req/day`, `10 ms CPU`. Keep heavy math client-side.
 
-## Core Studio Engines (`shared/studio/`)
-- `bivec-studio-io.js` — Hardened parser for `.xlsx` (multi-sheet), `.sav`/`.zsav` (native SPSS binary), `.csv`/`.tsv`, `.docx`, `.txt`. Stress-tested on 5,000 severely broken datasets (0 defects).
-- `bivec-studio-stats.js` — Exact Table 1, BioPlot, DeLong ROC, Kaplan-Meier, Bland-Altman.
-- `bivec-studio-reinert.js` — IRaMuTeQ Web (CHD, Similarity Network, 2D CA, `*variables`).
-- `bivec-studio-ml.js` — **MIT AutoML + Deep Neural Network Engine (v25.0):** leakage-free k-fold CV (Ridge/Logistic/Softmax, CART + IF-THEN rules, Random Forest, Gradient Boosting GBDT, KNN), Deep MLP + Anomaly Autoencoder (Backprop, Adam, Cosine LR, Dropout, Early Stopping), K-Means++ + PCA, XAI Permutation Importance + What-If explainer, and Python (scikit-learn + PyTorch) / R / TRIPOD-AI / `.bivec-model.json` codegen.
-- `bivec-studio-ml-charts.js` & `bivec-studio-ml-ui.js` — Publication SVGs + 5-language UI + opt-in Level 3 `@huggingface/transformers` (ONNX/WebGPU).
-- `bivec-studio-export.js` — 600 DPI PackBits TIFF, PNG, SVG, Word `.docx`, and Anti-Reviewer `.zip`.
+## 2. Fast & Accurate 4-Language Propagation (`ES · EN · PT-BR · FR`)
+Only 4 languages are active (`de/` is retired and 301-redirected to `/en/`). **URL always wins (`BivecI18n.getLang()`)** — auto-redirecting by `navigator.language` or `localStorage` is strictly forbidden.
+1. **Change shared logic once:** Put formulas, UI components, exporters, and evergreen tools in `shared/` or `shared/evergreen/` with a 4-language dictionary (`es`, `en`, `pt`, `fr`) so one edit updates all 4 languages simultaneously.
+2. **Propagate HTML edits via the route map:** Use `tools/espejo/rutas.json` to locate the 4 sibling pages. Adapt culturally (never literal machine translation): **PT-BR** (`TCC`, `ABNT`, `triagem`, never PT-PT `rastreio`), **FR** (`mémoire`, `en ligne`, `bilan de compétences`), **EN** (`APA 7`, US/international clinical terms). Country-specific guides (e.g., Ecuador SBU / SUT, NOM-035) stay ES-only.
+3. **Generators vs. manual edits:**
+   - Pages flagged `"espejo": 1` can be rebuilt from ES via `sh tools/espejo/todo.sh`, **but always preserve localized `data-keywords` in EN/PT/FR hubs and native `<title>`/`<meta description>`**.
+   - Never run `tools/menus.py` on `en/`, `pt/`, or `fr/`.
+   - Reusable asset builders: `tools/generate_48_pdfs.py` (tagged A4 PDFs), `tools/generate_og_and_pwa.py` (PNG OG cards + PWA icons), `tools/marca.py`, `tools/serie.py`.
+4. **Sync inventory & cache-busters:** Whenever adding/removing a public page or PDF, update `sitemap.xml`, `sitemap-{es,en,pt,fr}.xml` (or `sitemap-docs.xml`), `catalog-source.json`, `shared/bivec-cmdk.js`, and `llms*.txt`. Every shared CSS/JS asset MUST have a **single unique `?v=` across all HTML/JS files** (including `sw.js`). Note: `verify_v296_fluid.js` validates the `?v=` version format — update it if changing the date prefix.
 
-## Marca, menús y modo oscuro (no editar a mano en cada página)
-- Menús en español: `tools/menus.py` (solo páginas ES; omite `en/`, `pt/`, `fr/`, `de/`). Después de cambiarlo, ejecutar y subir `?v=` de `bivec-chrome.js`.
-- Páginas ligeras: `tools/aligerar.py` pliega las secciones técnicas y pasa la autoría al final. Textos de portada: cortos, en español llano, sin siglas ni cifras técnicas.
-- Logo, botón claro/oscuro, serie gráfica y medida del contenido: `tools/marca.py`. Página nueva con cabecera: ejecutar `menus.py` (ES) o `sh tools/espejo/todo.sh` (EN/PT/FR) y `marca.py`.
-- Dibujos por familia (tests, datos, riesgo, proyecto) y títulos: `tools/serie.py` escribe el bloque SERIE de `bivec-chrome.css`.
-- Modo oscuro: `shared/bivec-theme.js` lo calcula desde los colores claros. Diseñar siempre en claro; no crear estilos oscuros aparte.
-- Cambios importantes: agregar una línea en la bitácora de `impacto/index.html`.
+## 3. SEO, UX & Visual Hygiene
+- Every sitemap page: `<title>` <= 60 chars, `<meta name="description">` <= 160 chars, PNG `og:image` in `/img/og/` (never `.webp`), `BreadcrumbList` JSON-LD, `<link rel="manifest" href="/manifest.webmanifest">`.
+- Every tool under `herramientas/*`, `en/tools/*`, `pt/ferramentas/*`, `fr/outils/*` needs `bivec-workbench.css`, `data-bvc-workbench="1"`, `bivec-final.js`, localized `bivec-accion.js`, and a `/studio/` link in `<main>`.
+- Vanilla HTML5/CSS3/ES2020 (no build step). Never use raw OS emojis in UI chrome. Design in light mode first (`shared/bivec-theme.js` derives dark mode; check `.bev-*` overrides in `shared/evergreen/bivec-evergreen.css`). Log major releases in `impacto/index.html`.
 
-## Quick Verification Commands (Works in OpenCode & Any Local Shell)
+## 4. Core Engines Map
+- `shared/studio/`: `bivec-studio-io.js` (`.xlsx`/`.sav`/`.csv`), `bivec-studio-stats.js` (Table 1, BioPlot, ROC/DeLong, KM, Bland-Altman), `bivec-studio-reinert.js` (IRaMuTeQ), `bivec-studio-ml.js` (AutoML/DNN), `bivec-studio-net.js` (EBICglasso), `bivec-studio-export.js` (600 DPI TIFF/PNG/SVG/Word/ZIP).
+- `shared/evergreen/`: `bivec-ooxml-kit.js`, `bivec-sav-viewer.js`, `bivec-prisma-2020.js`, `bivec-consort-2025.js`, `bivec-stat-tables.js`, `bivec-bell-curve.js`, `bivec-clinical-scales.js`, `bivec-wellbeing-scales.js`, `bivec-genogram.js`, `bivec-word-templates.js`.
+
+## 5. Mandatory Verification Gate (Run Before Every Push)
 ```bash
-# 1. Run permanent i18n guardrail (R1–R10: zero auto-redirect, hreflang, leaks, runtime VM, syntax)
+# Fast core guardrails (i18n R1–R10, v472, v473, evergreen)
 node tests/verify_i18n_guardrail.js
+node tests/verify_v472_blindaje.js
+node tests/verify_v473_10x.js
+node tests/verify_evergreen_v467.js
 
-# 2. Run MIT AutoML + Deep Neural Network verification suite
-node tests/verify_ml_engine.js
-
-# 3. Validate sitemap XML and JSON-LD integrity
-python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("sitemap.xml").getroot(); print("Sitemap URLs:", len(r))'
+# Full 50-suite pre-push gate (must be 100% green)
+for t in tests/verify_*.js; do node "$t" || exit 1; done
 ```
-
-## Idiomas: solo cuatro y Escudo Permanente i18n (decisión del 29–30-12-2026)
-
-El sitio y Studio se publican en español, inglés, portugués de Brasil y francés. La carpeta `de/` queda archivada: `_redirects` lleva sus direcciones a la página en inglés. No agregues alemán ni otro idioma.
-
-- **Regla de oro de idioma (`shared/bivec-i18n.js`):** la URL siempre manda (`BivecI18n.getLang()`). Está prohibido redirigir automáticamente por `navigator.language` o `localStorage` en cualquier página o script. Todas las rutas de cuenta, planes, limpiador y Studio salen de `BivecI18n.ROUTES` / `BivecI18n.DOCK`.
-- **Generación unificada:** las páginas en `en/`, `pt/` y `fr/` marcadas con `"espejo": 1` en `tools/espejo/rutas.json` se generan desde la página en español con `sh tools/espejo/todo.sh` (que ejecuta `espejo.py`, `cabecera.py`, `testes.py`, `propias.py` y `voluntariado1.py`). No uses `tools/menus.py` para `en/`, `pt/` ni `fr/`.
-- **Gate obligatorio antes de publicar:** toda página, test o cambio en `shared/` debe pasar `node tests/verify_i18n_guardrail.js` (también activo en GitHub Actions y Cloudflare Pages Build Command).
