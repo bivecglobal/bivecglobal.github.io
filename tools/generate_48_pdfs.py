@@ -1,53 +1,73 @@
 #!/usr/bin/env python3
 """
 BIVEC Open Lab — Batch Generator for 48 Printable Tagged A4 Vector PDFs (12 scales x 4 langs).
-Reads authoritative validated items directly from /tmp/bivec_scales_all.json (dumped from shared/*.js)
+Lee los ítems con tools/pdf_datos.js (los mismos archivos de los tests en línea). Uso: python3 tools/generate_48_pdfs.py
 and keeps the 4 existing legacy ES PDF URLs untouched so existing Google rankings/backlinks stay 100% intact.
 Generates 44 new tagged (PDF/UA) vector PDFs across /descargas/, /en/downloads/, /pt/arquivos/, /fr/fichiers/.
 """
 import html as htmllib
 import json
-import os
+import base64
+import re
+import subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path("/home/antigravity/bivecglobal/bivecglobal.github.io")
-DATA = json.loads(Path("/tmp/bivec_scales_all.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parent.parent
+DATA = json.loads(subprocess.check_output(["node", str(ROOT / "tools/pdf_datos.js")], text=True))
+FUENTE = "".join(
+    '@font-face { font-family: Inter; font-weight: 100 900; src: url(data:font/woff2;base64,%s) format("woff2"); unicode-range: %s; }\n'
+    % (base64.b64encode((ROOT / "shared/fonts" / f).read_bytes()).decode(), u)
+    for f, u in (("inter-var-latin.woff2", "U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212"), ("inter-var-latin-ext.woff2", "U+0100-02BA"))
+)
 
-CSS = """
-@page { size: A4; margin: 13mm 14mm 12mm; }
-* { box-sizing: border-box; }
-body { font: 9.8pt/1.38 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #0F172A; margin: 0; }
-.hdr { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #142B47; padding-bottom: 2.5mm; margin-bottom: 3.5mm; }
-.brand { font-size: 8.5pt; font-weight: 700; color: #0F766E; letter-spacing: .04em; text-transform: uppercase; }
-h1 { font-size: 16pt; color: #142B47; margin: 0 0 1mm; line-height: 1.18; }
-h2 { font-size: 11.5pt; color: #142B47; margin: 4.5mm 0 2mm; border-left: 3px solid #14B8A6; padding-left: 2.5mm; }
+CSS = FUENTE + """
+@page { size: A4; margin: 12mm 14mm 12mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* --t es el tamaño de letra de la hoja: ajusta() lo sube hasta llenar la página y nunca deja que pase a otra. */
+body { --t: 10pt; font: 10pt/1.4 Inter, Arial, sans-serif; color: #0F172A; margin: 0; }
+.nb { white-space: nowrap; }
+.hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; border-bottom: 1.5px solid #142B47; padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.hdr > :last-child { flex: none; font-size: 9pt; color: #475569; }
+.brand { font-size: 9pt; font-weight: 600; color: #0F766E; margin-bottom: .5mm; }
+h1 { font-size: 16pt; color: #142B47; margin: 0; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.12em; color: #142B47; margin: 1.15em 0 .5em; break-after: avoid; }
 p { margin: 0 0 2.5mm; }
-.sub { font-size: 9.2pt; color: #334155; }
-.meta-row { display: flex; gap: 5mm; margin: 2.5mm 0 3.5mm; }
-.meta-row span { flex: 1; border-bottom: 1px solid #64748B; padding-bottom: 1mm; font-size: 9pt; color: #334155; }
+.sub { color: #334155; }
+.meta-row { display: flex; gap: 6mm; margin: 4mm 0 5mm; }
+.meta-row span { flex: 1; border-bottom: 1px solid #64748B; padding-bottom: 1mm; font-size: 9.5pt; color: #334155; }
+.hoja { font-size: var(--t); }
+.hoja > .sub { font-size: max(1em, 10pt); margin-bottom: 2mm; }
 table { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
-th { background: #142B47; color: #fff; font-size: 8.2pt; font-weight: 600; padding: 2mm 1.5mm; text-align: center; line-height: 1.2; }
-th:first-child { text-align: left; padding-left: 2.5mm; }
-td { border-bottom: 1px solid #CBD5E1; padding: 1.85mm 1.2mm; text-align: center; vertical-align: middle; font-size: 9.2pt; }
-td:first-child { text-align: left; padding-left: 2.5mm; }
-tr:nth-child(even) td { background: #F8FAFC; }
-.o { display: inline-block; width: 5.6mm; height: 5.6mm; border: 1.3px solid #142B47; border-radius: 50%; font-size: 8.2pt; line-height: 5.1mm; text-align: center; font-weight: 600; color: #142B47; }
-.compact td { padding: 1.1mm 1mm; font-size: 8.1pt; line-height: 1.22; }
-.compact th { padding: 1.5mm 1mm; font-size: 7.6pt; }
-.compact .o { width: 4.8mm; height: 4.8mm; font-size: 7.4pt; line-height: 4.4mm; }
-.dense td { padding: 0.72mm 0.8mm; font-size: 7.4pt; line-height: 1.16; }
-.dense th { padding: 1.2mm 0.8mm; font-size: 7.2pt; }
-.dense .o { width: 4.2mm; height: 4.2mm; font-size: 6.8pt; line-height: 3.8mm; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
-.sec-cap { background: #E2E8F0; color: #142B47; font-weight: 700; font-size: 8.6pt; text-align: left !important; padding: 1.6mm 2.5mm !important; }
-.foot { margin-top: 3.5mm; font-size: 7.8pt; color: #475569; border-top: 1px solid #E2E8F0; padding-top: 2mm; }
-.page-break { break-before: page; }
-.key-tbl th, .key-tbl td { text-align: left; padding: 2mm 2.5mm; font-size: 9pt; }
-.box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; padding: 2.8mm 3.5mm; margin: 2.5mm 0; font-size: 8.8pt; }
-.crisis { background: #FEF2F2; border: 1px solid #FCA5A5; border-left: 3.5px solid #DC2626; border-radius: 4px; padding: 2.6mm 3.5mm; margin: 3mm 0; font-size: 8.6pt; color: #7F1D1D; }
-.cta { background: #F0FDFA; border: 1px solid #5EEAD4; border-radius: 4px; padding: 2.6mm 3.5mm; margin-top: 3.5mm; font-size: 8.8pt; color: #134E4A; }
-.cta strong { color: #0F766E; }
+th { background: #E8EEF5; color: #142B47; font-size: .86em; font-weight: 600; padding: .5em .25em; text-align: center; line-height: 1.2; border-bottom: 1.3px solid #142B47; }
+th:first-child { text-align: left; padding-left: .6em; }
+td { border-bottom: 1px solid #CBD5E1; padding: .42em .25em; text-align: center; vertical-align: middle; line-height: 1.28; }
+td:first-child { text-align: left; padding-left: .6em; padding-right: .8em; }
+tr { break-inside: avoid; }
+.it { display: flex; gap: .45em; }
+.it b { flex: none; min-width: 1.35em; font-weight: 600; color: #475569; }
+.o { display: inline-flex; align-items: center; justify-content: center; min-width: 2.05em; height: 2.05em; padding: 0 .35em; border: 1.2px solid #142B47; border-radius: 99px; font-size: .88em; font-weight: 600; color: #142B47; }
+.num .o { min-width: 2.6em; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.two-col td { padding-left: .1em; padding-right: .1em; }
+.two-col td:first-child { padding-left: .2em; }
+.two-col .it { gap: .25em; }
+.two-col .it b { min-width: 1.6em; }
+.two-col .o { min-width: 1.75em; height: 1.75em; padding: 0; }
+.llena td { padding-top: .2em; padding-bottom: .2em; line-height: 1.2; }
+.llena .o { height: 1.62em; min-width: 1.62em; padding: 0 .25em; }
+.num { table-layout: fixed; }
+.llena .num .o { min-width: 2.5em; }
+.llena table { margin-bottom: 1.5mm; }
+.parte { font-weight: 700; color: #142B47; margin: .9em 0 .35em; break-after: avoid; }
+.leyenda { display: flex; flex-wrap: wrap; gap: .25em 1.3em; margin: 0 0 1em; font-size: max(.95em, 8.5pt); }
+.foot { margin: 3mm 0 0; font-size: 8pt; line-height: 1.4; color: #475569; }
+.page-break { break-before: page; font-size: var(--t2, 9.5pt); }
+.key-tbl th, .key-tbl td { text-align: left; padding: .45em .7em; }
+.key-tbl .casilla { border-left: 1px solid #CBD5E1; }
+.box { background: #F3F6FA; border-radius: 5px; padding: .8em 1em; }
+.crisis { border: 1px solid #DC2626; border-radius: 5px; padding: .7em 1em; margin: .9em 0; color: #7F1D1D; }
+.cta { margin: 1.2em 0 0; color: #134E4A; }
 """
 
 LANG_UI = {
@@ -55,18 +75,18 @@ LANG_UI = {
         "html_lang": "es",
         "fields": ("Código / ID:", "Edad:", "Fecha:"),
         "item_col": "Ítem / Enunciado",
-        "key_title": "Hoja de Calificación e Interpretación (Uso Profesional)",
+        "key_title": "Hoja de calificación e interpretación",
         "key_note": "Esta página es para quien aplica o corrige el instrumento. No la entregues a la persona evaluada.",
         "score_h": "Regla de puntuación",
         "bands_h": "Puntos de corte y categorías orientativas",
         "ws_h": "Hoja de cálculo manual",
         "ethics_h": "Nota clínica y uso responsable",
-        "ethics_p": "Este instrumento es una herramienta de tamizaje, seguimiento o investigación de dominio público y no sustituye una evaluación diagnóstica presencial. Los resultados deben interpretarse junto con entrevista clínica y baremos poblacionales.",
+        "ethics_p": "Este instrumento es una herramienta de tamizaje, seguimiento o investigación y no sustituye una evaluación diagnóstica presencial. Los resultados deben interpretarse junto con entrevista clínica y baremos poblacionales.",
         "crisis_h": "Líneas gratuitas de apoyo en crisis (24/7)",
         "crisis_p": "EE. UU. / PR: 988 (opción 2) · España: 024 · México: 800 911 2000 · Ecuador: 171 (op. 6) · Colombia: 106 · Argentina: 135 · Chile: *4141 · Perú: 113 (op. 5) · Directorio 22 países: somosbivec.com/lineas-ayuda/",
         "cite_h": "Cita académica sugerida (APA 7)",
-        "cta_p": "<strong>Calificación automática 100 % local (0-PII) + Word APA 7:</strong> aplica, puntúa y exporta resultados sin subir datos en <strong>https://somosbivec.com{url}</strong>",
-        "pdf_footer": "Dominio público · Uso libre citando a los autores originales · BIVEC Open Lab · somosbivec.com{url}",
+        "cta_p": "¿Prefieres que se calcule solo? Hazlo gratis, sin registro y sin enviar tus datos en <strong>https://somosbivec.com{url}</strong>",
+        "pdf_footer": "{lic} · BIVEC Open Lab · somosbivec.com{url}",
         "col_score": "Puntaje",
         "col_cat": "Interpretación / Categoría",
         "col_sub": "Subescala / Factor",
@@ -78,41 +98,41 @@ LANG_UI = {
         "html_lang": "en",
         "fields": ("Participant ID:", "Age:", "Date:"),
         "item_col": "Item / Statement",
-        "key_title": "Clinician Scoring Key & Interpretation Guide",
+        "key_title": "Scoring and interpretation sheet",
         "key_note": "For clinician, researcher, or administrator use only. Detach before giving Page 1 to the respondent.",
         "score_h": "Scoring procedure",
         "bands_h": "Standard cut-offs and severity / profile bands",
         "ws_h": "Manual scoring worksheet",
         "ethics_h": "Clinical & ethical notice",
-        "ethics_p": "This public-domain instrument is intended for screening, symptom monitoring, education, or research and does not replace a formal clinical diagnosis. Interpret scores within full clinical and cultural context.",
+        "ethics_p": "This instrument is intended for screening, symptom monitoring, education, or research and does not replace a formal clinical diagnosis. Interpret scores within full clinical and cultural context.",
         "crisis_h": "Free 24/7 Crisis Support Lines",
         "crisis_p": "US & Canada: Call or text 988 · UK: 116 123 (Samaritans) · Australia: 13 11 14 (Lifeline) · Ireland: 116 123 · International directory: somosbivec.com/en/bivec-psy/",
         "cite_h": "Suggested academic citation (APA 7)",
-        "cta_p": "<strong>Instant 100% browser-local auto-scoring (0-PII) + Word APA 7:</strong> administer and score privately with zero server uploads at <strong>https://somosbivec.com{url}</strong>",
-        "pdf_footer": "Public domain · Free for clinical, academic & research use with attribution · BIVEC Open Lab · somosbivec.com{url}",
+        "cta_p": "Want it scored for you? Free, no sign-up, and your answers stay on your device: <strong>https://somosbivec.com{url}</strong>",
+        "pdf_footer": "{lic} · BIVEC Open Lab · somosbivec.com{url}",
         "col_score": "Score",
         "col_cat": "Interpretation / Band",
         "col_sub": "Subscale / Factor",
         "col_items": "Items",
-        "col_raw": "Raw Sum",
+        "col_raw": "Sum",
         "col_final": "Final",
     },
     "pt": {
         "html_lang": "pt-BR",
         "fields": ("Código / ID:", "Idade:", "Data:"),
         "item_col": "Item / Afirmação",
-        "key_title": "Folha de Correção e Interpretação (Uso Profissional)",
+        "key_title": "Folha de correção e interpretação",
         "key_note": "Esta página destina-se ao profissional, pesquisador ou aplicador. Não entregue ao respondente.",
         "score_h": "Regra de pontuação",
         "bands_h": "Pontos de corte e faixas de interpretação",
         "ws_h": "Quadro de soma manual",
-        "ethics_h": "Nota clínica e ética (0-PII)",
-        "ethics_p": "Este instrumento de domínio público destina-se a triagem, acompanhamento clínico, ensino ou pesquisa científica e não substitui avaliação diagnóstica presencial. Nota: não possui caráter de teste psicológico restrito (SATEPSI).",
+        "ethics_h": "Nota clínica e ética",
+        "ethics_p": "Este instrumento destina-se a triagem, acompanhamento clínico, ensino ou pesquisa científica e não substitui avaliação diagnóstica presencial. Nota: não possui caráter de teste psicológico restrito (SATEPSI).",
         "crisis_h": "Apoio gratuito em crise emocional (24h)",
         "crisis_p": "Brasil: CVV 188 (ligação gratuita 24h ou cvv.org.br) · Emergências: SAMU 192 · Portugal: SOS Voz Amiga 213 544 545 / SNS 24 (808 24 24 24).",
         "cite_h": "Referência bibliográfica (ABNT / APA 7)",
-        "cta_p": "<strong>Correção automática 100% local no navegador (0-PII) + Word:</strong> aplique e calcule escores instantaneamente sem enviar dados em <strong>https://somosbivec.com{url}</strong>",
-        "pdf_footer": "Domínio público · Uso livre citando os autores originais · BIVEC Open Lab · somosbivec.com{url}",
+        "cta_p": "Prefere que o cálculo seja automático? Grátis, sem cadastro e sem enviar seus dados em <strong>https://somosbivec.com{url}</strong>",
+        "pdf_footer": "{lic} · BIVEC Open Lab · somosbivec.com{url}",
         "col_score": "Escore",
         "col_cat": "Interpretação / Faixa",
         "col_sub": "Subescala / Fator",
@@ -124,18 +144,18 @@ LANG_UI = {
         "html_lang": "fr",
         "fields": ("Code / ID :", "Âge :", "Date :"),
         "item_col": "Item / Énoncé",
-        "key_title": "Grille de Cotation et d'Interprétation (Usage Professionnel)",
+        "key_title": "Grille de cotation et d'interprétation",
         "key_note": "Page réservée au clinicien ou au chercheur. Ne pas remettre à la personne évaluée.",
         "score_h": "Règle de cotation",
         "bands_h": "Seuils cliniques et catégories d'interprétation",
         "ws_h": "Tableau de calcul manuel",
         "ethics_h": "Note clinique et déontologique",
-        "ethics_p": "Cet instrument du domaine public est destiné au dépistage, au suivi clinique, à l'enseignement ou à la recherche ; il ne remplace pas un diagnostic clinique posé par un professionnel qualifié.",
+        "ethics_p": "Cet instrument est destiné au dépistage, au suivi clinique, à l'enseignement ou à la recherche ; il ne remplace pas un diagnostic clinique posé par un professionnel qualifié.",
         "crisis_h": "Lignes gratuites d'aide et de prévention du suicide (24h/24)",
         "crisis_p": "France : 3114 (gratuit, 24h/24, 7j/7) · Belgique : 0800 32 123 · Suisse : 143 (La Main Tendue) · Québec / Canada : 988 ou 1-866-APPELLE.",
         "cite_h": "Référence académique (APA 7 / ISO 690)",
-        "cta_p": "<strong>Cotation automatique 100 % locale (0-PII) + export Word :</strong> calculez instantanément les scores sans aucun envoi serveur sur <strong>https://somosbivec.com{url}</strong>",
-        "pdf_footer": "Domaine public · Libre d'utilisation avec citation des auteurs · BIVEC Open Lab · somosbivec.com{url}",
+        "cta_p": "Vous préférez un calcul automatique ? Gratuit, sans inscription et sans envoi de vos réponses : <strong>https://somosbivec.com{url}</strong>",
+        "pdf_footer": "{lic} · BIVEC Open Lab · somosbivec.com{url}",
         "col_score": "Score",
         "col_cat": "Interprétation / Niveau",
         "col_sub": "Sous-échelle / Facteur",
@@ -147,59 +167,120 @@ LANG_UI = {
 
 
 def esc(s):
-    return htmllib.escape(str(s), quote=True)
+    # En francés, el signo final nunca queda solo en otra línea.
+    return htmllib.escape(re.sub(r" (?=[?!:;»%])", "\u00a0", str(s)), quote=True)
 
 
-def render_table_html(items, options, values, table_cls="", section_splits=None):
-    # section_splits: dict {0-based index: header_text}
-    col_w = "14mm" if len(options) >= 5 else ("18mm" if len(options) == 4 else "16mm")
-    ths = f"<th>{esc(items[0]['_col_lbl'])}</th>" + "".join(
-        f'<th style="width:{col_w}">{esc(o)}</th>' for o in options
-    )
-    rows = []
-    for idx, it in enumerate(items):
-        if section_splits and idx in section_splits:
-            rows.append(
-                f'<tr><td class="sec-cap" colspan="{len(options)+1}">{esc(section_splits[idx])}</td></tr>'
-            )
-        txt = it["text"]
-        bubbles = "".join(f'<td><span class="o">{esc(v)}</span></td>' for v in values)
-        rows.append(f"<tr><td>{idx+1}. {esc(txt)}</td>{bubbles}</tr>")
-    return f'<table class="{table_cls}"><thead><tr>{ths}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+def nb(t):
+    """Siglas como GAD-7 o IPIP-50 nunca se parten en dos líneas."""
+    return re.sub(r"[A-Z]{2,}-\d+|DSM-5", lambda m: f'<span class="nb">{m[0]}</span>', t)
+
+
+def tel(t):
+    """Un teléfono nunca se parte en dos líneas."""
+    t = re.sub(r"(?<=\d) (?=\d)", "\u00a0", t)
+    return re.sub(r"(1-866-APPELLE|somosbivec\.com/\S+)", r'<span style="white-space:nowrap">\1</span>', t)
+
+
+def sin_num(o):
+    return re.sub(r"^\d\s*[·=]\s*", "", str(o))
+
+
+def fila(n, txt, values):
+    return f'<tr><td><div class="it"><b>{n}.</b><span>{esc(txt)}</span></div></td>' + "".join(f'<td><span class="o">{esc(v)}</span></td>' for v in values) + "</tr>"
+
+
+def tabla(col, items, desde, options, values, ancho):
+    num = " class=\"num\"" if any(len(str(v)) > 2 for v in values) else ""
+    ths = f"<th>{esc(col)}</th>" + "".join(f'<th style="width:{ancho}">{esc(sin_num(o))}</th>' for o in options)
+    return f"<table{num}><thead><tr>{ths}</tr></thead><tbody>" + "".join(fila(desde + k + 1, t, values) for k, t in enumerate(items)) + "</tbody></table>"
+
+
+LIC = {
+    "libre": {"es": "Uso libre, sin permiso previo", "en": "Free to use, no permission required", "pt": "Uso livre, sem autorização prévia", "fr": "Utilisation libre, sans autorisation préalable"},
+    "dp": {"es": "Dominio público, citando a los autores", "en": "Public domain, credit the authors", "pt": "Domínio público, citando os autores", "fr": "Domaine public, en citant les auteurs"},
+    "nc": {"es": "Uso académico y no comercial citando a los autores", "en": "Academic and non-commercial use, credit the authors", "pt": "Uso acadêmico e não comercial, citando os autores", "fr": "Usage académique et non commercial, en citant les auteurs"},
+    "oms": {"es": "© OMS 2024, licencia CC BY-NC-SA 3.0 IGO (uso no comercial). La OMS no ha revisado esta traducción", "en": "© WHO 2024, licence CC BY-NC-SA 3.0 IGO (non-commercial use)", "pt": "© OMS 2024, licença CC BY-NC-SA 3.0 IGO (uso não comercial). A OMS não revisou esta tradução", "fr": "© OMS 2024, licence CC BY-NC-SA 3.0 IGO (usage non commercial). L'OMS n'a pas revu cette traduction"},
+    "onet": {"es": "Basado en O*NET® Mini-IP (USDOL/ETA)", "en": "Based on the O*NET® Mini-IP (USDOL/ETA)", "pt": "Baseado no O*NET® Mini-IP (USDOL/ETA)", "fr": "D'après l'O*NET® Mini-IP (USDOL/ETA)"},
+}
+LIC_DE = {"PHQ-9": "libre", "GAD-7": "libre", "PHQ-9 + GAD-7": "libre", "CBI-19": "nc", "RSES-10": "nc", "WHO-5": "oms", "RIASEC-30": "onet"}
+IMPR = {"es": "Instrumento imprimible", "en": "Printable form", "pt": "Instrumento para impressão", "fr": "Questionnaire imprimable"}
+# Hoja de cálculo: cada palabra en el idioma de la hoja.
+HOJA = {
+    "Reverse (NO=1)": {"es": "Inversos (No = 1)", "en": "Reversed (No = 1)", "pt": "Invertidos (Não = 1)", "fr": "Inversés (Non = 1)"},
+    "Direct (YES=1)": {"es": "Directos (Sí = 1)", "en": "Direct (Yes = 1)", "pt": "Diretos (Sim = 1)", "fr": "Directs (Oui = 1)"},
+    "Direct": {"en": "Direct", "pt": "Diretos", "fr": "Directs"},
+    "Reversed (5−x)": {"en": "Reversed (5 − answer)", "pt": "Invertidos (5 − resposta)", "fr": "Inversés (5 − réponse)"},
+    "Personal (mean)": {"en": "Personal (mean)", "pt": "Pessoal (média)", "fr": "Personnel (moyenne)"},
+    "Work (mean, #13 rev)": {"en": "Work (mean, item 13 reversed)", "pt": "Trabalho (média, item 13 invertido)", "fr": "Travail (moyenne, item 13 inversé)"},
+    "Client (mean)": {"en": "Client (mean)", "pt": "Clientes (média)", "fr": "Usagers (moyenne)"},
+    "WHO-5 (raw × 4)": {"es": "WHO-5 (suma × 4)", "en": "WHO-5 (sum × 4)", "pt": "WHO-5 (soma × 4)", "fr": "WHO-5 (somme × 4)"},
+    "1 – 5 (0–25 → ×4 = 0–100%)": {k: "1 – 5" for k in ("es", "en", "pt", "fr")},
+    "1 – 5 (range 5–35)": {k: "1 – 5" for k in ("es", "en", "pt", "fr")},
+    "D (×2)": {"es": "Depresión (×2)", "en": "Depression (×2)", "pt": "Depressão (×2)", "fr": "Dépression (×2)"},
+    "A (×2)": {"es": "Ansiedad (×2)", "en": "Anxiety (×2)", "pt": "Ansiedade (×2)", "fr": "Anxiété (×2)"},
+    "S (×2)": {"es": "Estrés (×2)", "en": "Stress (×2)", "pt": "Estresse (×2)", "fr": "Stress (×2)"},
+}
+
+
+def hoja(t, lang):
+    if t in HOJA:
+        return HOJA[t][lang]
+    m = re.match(r"Cluster ([B-E])$", t)
+    if m:
+        return {"es": "Clúster ", "en": "Cluster ", "pt": "Grupo ", "fr": "Groupe "}[lang] + m[1]
+    m = re.match(r"(.+) \(≥(\d) items? ≥2\)$", t)
+    if m:
+        n = int(m[2])
+        return m[1] + {"es": f" (al menos {n} con 2 o más)", "en": f" (at least {n} rated 2 or more)", "pt": f" (pelo menos {n} com 2 ou mais)", "fr": f" (au moins {n} à 2 ou plus)"}[lang]
+    return t
+
+
+# Sube la letra hasta que la hoja 1 (--t) y la hoja 2 (--t2) llenen su página sin pasarse.
+AJUSTA = """() => {
+  const mm = 96 / 25.4, alto = (297 - 24) * mm - 6, b = document.body, h1 = document.getElementById("p1"), h2 = document.getElementById("p2"), out = [];
+  b.style.width = (210 - 28) * mm + "px";
+  for (const [h, v, max, min] of [[h1, "--t", 11.5, 7.5], [h2, "--t2", 10.5, 8]]) {
+    let t = max; b.style.setProperty(v, t + "pt");
+    while (t > min && h.getBoundingClientRect().height > alto) { t -= .1; b.style.setProperty(v, t.toFixed(1) + "pt"); }
+    out.push([+t.toFixed(1), Math.round(100 * h.getBoundingClientRect().height / alto), h.scrollWidth > h.clientWidth + 1]);
+  }
+  b.style.width = ""; return out;
+}"""
 
 
 def build_pdf_html(spec):
-    u = LANG_UI[spec["lang"]]
-    items_wrapped = [{"text": t, "_col_lbl": u["item_col"]} for t in spec["items"]]
-    n = len(items_wrapped)
-
+    lang, u, n = spec["lang"], LANG_UI[spec["lang"]], len(spec["items"])
+    col, vals = u["item_col"], spec["values"]
+    ancho = f"{max(6.4, 7.6 - .2 * len(vals)) if len(spec['options'][0]) == 1 else (4.6 if len(vals) == 2 else (6.2 if len(vals) == 4 else 5.6))}em"
+    leyenda = '<p class="leyenda">' + "".join(f"<span><strong>{esc(v)}</strong> {esc(sin_num(o))}</span>" for v, o in zip(vals, spec.get("leyenda") or spec["options"])) + "</p>"
     if spec.get("two_col_50"):
-        # Clean 2-column compact 50-item layout so all 50 items fit nicely across 1-2 crisp pages
-        left_items = items_wrapped[:25]
-        right_items = items_wrapped[25:]
-        def mini_tbl(arr, start_num):
-            ths = f"<th>{esc(u['item_col'])}</th>" + "".join(f'<th style="width:6.2mm">{esc(v)}</th>' for v in spec["values"])
-            rs = []
-            for k, it in enumerate(arr):
-                bs = "".join(f'<td><span class="o">{esc(v)}</span></td>' for v in spec["values"])
-                rs.append(f"<tr><td>{start_num+k}. {esc(it['text'])}</td>{bs}</tr>")
-            return f'<table class="dense"><thead><tr>{ths}</tr></thead><tbody>{"".join(rs)}</tbody></table>'
-        legend = " · ".join(f"<strong>{esc(v)}</strong> = {esc(o)}" for v, o in zip(spec["values"], spec["options"]))
-        items_block = f'<p class="sub" style="margin-bottom:2mm">{legend}</p><div class="two-col">{mini_tbl(left_items, 1)}{mini_tbl(right_items, 26)}</div>'
+        cols = [tabla(col, spec["items"][a : a + 25], a, vals, vals, "2em") for a in (0, 25)]
+        items_block = leyenda + f'<div class="two-col">{"".join(cols)}</div>'
+    elif spec.get("bloques"):
+        items_block = "".join(
+            (f'<p class="parte">{esc(b["titulo"])}</p>' if b["titulo"] else "")
+            + tabla(col, spec["items"][b["desde"] : b["desde"] + b["n"]], b["desde"], b["opts"], vals, "7.3em")
+            for b in spec["bloques"]
+        )
+    elif spec.get("section_splits"):
+        c = sorted(spec["section_splits"]) + [n]
+        items_block = "".join(f'<p class="parte">{esc(spec["section_splits"][a])}</p>' + tabla(col, spec["items"][a:z], a, spec["options"], vals, ancho) for a, z in zip(c, c[1:]))
+    elif spec.get("leyenda"):
+        items_block = leyenda + tabla(col, spec["items"], 0, spec["options"], vals, "3em")
     else:
-        tcls = "dense" if n >= 26 else ("compact" if n >= 16 else "")
-        items_block = render_table_html(items_wrapped, spec["options"], spec["values"], tcls, spec.get("section_splits"))
+        items_block = tabla(col, spec["items"], 0, spec["options"], vals, ancho)
 
     bands_rows = "".join(
-        f"<tr><td><strong>{esc(b[0])}</strong></td><td>{esc(b[1])}</td></tr>"
+        f"<tr><td><strong>{nb(esc(b[0]))}</strong></td><td>{nb(esc(b[1]))}</td></tr>"
         for b in spec["bands"]
     )
     ws_rows = "".join(
-        f"<tr><td>{esc(r[0])}</td><td>{esc(r[1])}</td><td style='width:24mm'></td><td style='width:24mm'></td></tr>"
+        f"<tr><td>{nb(esc(hoja(r[0], lang)))}</td><td>{esc(hoja(r[1], lang))}</td><td class='casilla' style='width:24mm'></td><td class='casilla' style='width:24mm'></td></tr>"
         for r in spec["worksheet"]
     )
     crisis_html = (
-        f'<div class="crisis"><strong>{esc(u["crisis_h"])}:</strong> {esc(u["crisis_p"])}</div>'
+        f'<div class="crisis"><strong>{esc(u["crisis_h"])}:</strong> {tel(esc(u["crisis_p"]))}</div>'
         if spec.get("clinical")
         else ""
     )
@@ -214,25 +295,27 @@ def build_pdf_html(spec):
 <style>{CSS}</style>
 </head>
 <body>
+  <div id="p1">
   <div class="hdr">
     <div>
       <div class="brand">BIVEC Open Lab · {esc(spec['code'])}</div>
-      <h1>{esc(spec['title'])}</h1>
+      <h1>{nb(esc(spec['title']))}</h1>
     </div>
-    <div style="text-align:right;font-size:8.2pt;color:#475569;">somosbivec.com</div>
+    <div>somosbivec.com</div>
   </div>
-  <p class="sub">{esc(spec['prompt'])}</p>
+  <div class="hoja"><p class="sub">{esc(spec['prompt'])}</p></div>
   <div class="meta-row"><span>{esc(u['fields'][0])}</span><span>{esc(u['fields'][1])}</span><span>{esc(u['fields'][2])}</span></div>
-  {items_block}
-  <p class="foot">{esc(spec['ref'])} · {esc(u['pdf_footer'].format(url=spec['page_url']))}</p>
+  <div class="hoja{" llena" if n >= 19 else ""}">{items_block}</div>
+  <p class="foot">{esc(spec['ref'])}<br/>{esc(u['pdf_footer'].format(lic=LIC[LIC_DE.get(spec['code'], 'dp')][lang], url=spec['page_url']))}</p>
+  </div>
 
-  <div class="page-break">
+  <div class="page-break" id="p2">
     <div class="hdr">
       <div>
         <div class="brand">BIVEC Open Lab · {esc(spec['code'])}</div>
         <h1>{esc(u['key_title'])}</h1>
       </div>
-      <div style="text-align:right;font-size:8.2pt;color:#475569;">{esc(spec['title'])}</div>
+      <div class="nb">{esc(spec['code'])}</div>
     </div>
     <p class="sub">{esc(u['key_note'])}</p>
 
@@ -250,7 +333,7 @@ def build_pdf_html(spec):
     {crisis_html}
 
     <h2>{esc(u['cite_h'])}</h2>
-    <p class="sub">{esc(spec['ref'])}<br/>BIVEC Open Lab (2026). <em>{esc(spec['title'])}</em> [Instrumento imprimible]. https://somosbivec.com{esc(spec['page_url'])}</p>
+    <p class="sub">{esc(spec['ref'])}<br/>BIVEC Open Lab. (2026). <em>{nb(esc(spec['title']))}</em> [{IMPR[lang]}]. https://somosbivec.com{esc(spec['page_url'])}</p>
 
     <div class="cta">{u['cta_p'].format(url=esc(spec['page_url']))}</div>
   </div>
@@ -358,7 +441,7 @@ def make_specs():
             "page_url": url, "prompt": phq_prompt[lang], "items": items, "options": phq_opts[lang], "values": [0, 1, 2, 3],
             "section_splits": splits, "scoring_html": comb_rule[lang], "bands": comb_bands[lang],
             "worksheet": [("PHQ-9", "1 – 9"), ("GAD-7", "10 – 16"), ("PHQ-ADS", "PHQ-9 + GAD-7")], "clinical": True,
-            "ref": "Kroenke, K. et al. (2001, 2016) & Spitzer, R. L. et al. (2006). PHQ-9, GAD-7 & PHQ-ADS composite depression-anxiety scale.",
+            "ref": "Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716–727.",
         })
 
     # 4. DASS-21 (4 langs)
@@ -460,7 +543,7 @@ def make_specs():
     who5 = DATA["wellbeing"]["who5"]
     who5_meta = {
         "es": ("descargas/WHO-5_Indice_Bienestar_OMS_Espanol_PDF_BIVEC.pdf", "/indice-bienestar-who-5/", "Índice de Bienestar de la OMS (WHO-5)", "Índice WHO-5 OMS en Español PDF Imprimible | BIVEC", "Cuestionario WHO-5 de 5 ítems con conversión ×4 (0–100) y corte ≤50."),
-        "en": ("en/downloads/WHO-5_Well_Being_Index_Printable_PDF_BIVEC.pdf", "/en/who-5-well-being-index/", "WHO-5 Well-Being Index", "WHO-5 Well-Being Index Printable PDF + Key | BIVEC", "Official 5-item WHO-5 questionnaire with ×4 percentage scoring guide."),
+        "en": ("en/downloads/WHO-5_Well_Being_Index_Printable_PDF_BIVEC.pdf", "/en/who-5-well-being-index/", "WHO-5 Well-Being Index", "WHO-5 Well-Being Index Printable PDF + Key | BIVEC", "5-item WHO-5 questionnaire with ×4 percentage scoring guide."),
         "pt": ("pt/arquivos/WHO-5_Indice_Bem_Estar_OMS_PDF_BIVEC.pdf", "/pt/indice-bem-estar-who-5/", "Índice de Bem-Estar da OMS (WHO-5)", "WHO-5 OMS em Português PDF Imprimível | BIVEC", "Questionário WHO-5 de 5 itens com conversão ×4 (0–100) e corte ≤50."),
         "fr": ("fr/fichiers/WHO-5_Indice_Bien_Etre_OMS_PDF_BIVEC.pdf", "/fr/indice-bien-etre-who-5/", "Indice de Bien-Être de l'OMS (WHO-5)", "WHO-5 OMS en Français PDF Imprimable | BIVEC", "Questionnaire WHO-5 à 5 items avec conversion ×4 (0–100) et seuil ≤50."),
     }
@@ -480,10 +563,10 @@ def make_specs():
         specs.append({
             "out": out, "lang": lang, "code": "WHO-5", "title": title, "pdf_title": pt, "pdf_desc": pd,
             "page_url": url, "prompt": who5["prompt"][lang], "items": who5["items"][lang],
-            "options": who5["opts"][lang], "values": [5, 4, 3, 2, 1, 0],
+            "options": who5["opts"][lang], "values": [0, 1, 2, 3, 4, 5],
             "scoring_html": who5_rule[lang], "bands": who5_bands[lang],
             "worksheet": [("WHO-5 (raw × 4)", "1 – 5 (0–25 → ×4 = 0–100%)")], "clinical": False,
-            "ref": "Topp, C. W., Østergaard, S. D., Søndergaard, S., & Bech, P. (2015). The WHO-5 Well-Being Index: A systematic review of the literature. Psychotherapy and Psychosomatics, 84(3), 167–176.",
+            "ref": "World Health Organization. (2024). The World Health Organization-Five Well-Being Index (WHO-5). Topp, C. W., Østergaard, S. D., Søndergaard, S., & Bech, P. (2015). The WHO-5 Well-Being Index: A systematic review of the literature. Psychotherapy and Psychosomatics, 84(3), 167–176.",
         })
 
     # 8. SWLS (4 langs)
@@ -510,8 +593,8 @@ def make_specs():
         specs.append({
             "out": out, "lang": lang, "code": "SWLS", "title": title, "pdf_title": pt, "pdf_desc": pd,
             "page_url": url, "prompt": swls["prompt"][lang], "items": swls["items"][lang],
-            "options": [str(k) for k in range(1, 8)], "values": [1, 2, 3, 4, 5, 6, 7],
-            "scoring_html": swls_rule[lang] + "<br/><small>" + " · ".join(f"{k+1}={esc(o)}" for k, o in enumerate(swls["opts"][lang])) + "</small>",
+            "options": [str(k) for k in range(1, 8)], "values": [1, 2, 3, 4, 5, 6, 7], "leyenda": swls["opts"][lang],
+            "scoring_html": swls_rule[lang],
             "bands": swls_bands[lang],
             "worksheet": [("SWLS Total", "1 – 5 (range 5–35)")], "clinical": False,
             "ref": "Diener, E., Emmons, R. A., Larsen, R. J., & Griffin, S. (1985). The Satisfaction With Life Scale. Journal of Personality Assessment, 49(1), 71–75.",
@@ -538,24 +621,24 @@ def make_specs():
         opts = [o["l"] if isinstance(o, dict) else o for o in r["options"]]
         specs.append({
             "out": out, "lang": lang, "code": "RSES-10", "title": title, "pdf_title": pt, "pdf_desc": pd,
-            "page_url": url, "prompt": r.get("prompt") or r.get("subtitle", ""),
+            "page_url": url, "prompt": r.get("prompt") or "O quanto você concorda com cada frase?",
             "items": [x["t"] for x in r["items"]], "options": opts, "values": [1, 2, 3, 4],
             "scoring_html": rses_rule[lang], "bands": rses_bands[lang],
             "worksheet": [("Direct", "1, 2, 4, 6, 7"), ("Reversed (5−x)", "3, 5, 8, 9, 10"), ("RSES-10 Total", "10 – 40")],
             "clinical": False,
-            "ref": "Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.",
+            "ref": r["ref"],
         })
 
     # 10. CBI-19 Burnout (EN, PT, FR; ES already exists at test-burnout-cbi/archivos/...)
     cbi_meta = {
-        "en": ("en/downloads/CBI-19_Copenhagen_Burnout_Inventory_PDF_BIVEC.pdf", "/en/burnout-test-cbi/", "Copenhagen Burnout Inventory (CBI-19)", "CBI-19 Burnout Inventory Printable PDF + Key | BIVEC", "Public-domain 19-item Copenhagen Burnout Inventory (Personal, Work, Client)."),
+        "en": ("en/downloads/CBI-19_Copenhagen_Burnout_Inventory_PDF_BIVEC.pdf", "/en/burnout-test-cbi/", "Copenhagen Burnout Inventory (CBI-19)", "CBI-19 Burnout Inventory Printable PDF + Key | BIVEC", "19-item Copenhagen Burnout Inventory (Personal, Work, Client)."),
         "pt": ("pt/arquivos/CBI-19_Inventario_Burnout_Copenhague_PDF_BIVEC.pdf", "/pt/burnout-laboral/", "Inventário de Burnout de Copenhague (CBI-19)", "CBI-19 Burnout em Português PDF Imprimível | BIVEC", "Inventário CBI-19 (Pessoal, Trabalho e Clientes) com fórmula 0–100."),
         "fr": ("fr/fichiers/CBI-19_Inventaire_Burnout_Copenhague_PDF_BIVEC.pdf", "/fr/test-burnout-cbi/", "Inventaire de Burnout de Copenhague (CBI-19)", "CBI-19 Burnout en Français PDF Imprimable | BIVEC", "Inventaire CBI-19 (Personnel, Travail, Usagers) imprimable avec cotation."),
     }
     cbi_rule = {
-        "en": "Recode responses to 0–100: <strong>Always/Very high = 100, Often/High = 75, Sometimes/Somewhat = 50, Seldom/Low = 25, Never/Very low = 0</strong>. <strong>Reverse item 10</strong> (100↔0, 75↔25). Average each subscale separately: Personal (1–6), Work (7–13), Client (14–19).",
-        "pt": "Converta as respostas para 0–100: <strong>Sempre/Muito alto = 100, Frequentemente/Alto = 75, Às vezes/Moderado = 50, Raramente/Baixo = 25, Nunca/Muito baixo = 0</strong>. <strong>Inverta o item 10</strong>. Calcule a média de cada dimensão: Pessoal (1–6), Trabalho (7–13), Clientes (14–19).",
-        "fr": "Recodez de 0 à 100 : <strong>Toujours/Très élevé = 100, Souvent/Élevé = 75, Parfois/Modéré = 50, Rarement/Faible = 25, Jamais/Très faible = 0</strong>. <strong>Inversez l'item 10</strong>. Calculez la moyenne par dimension : Personnel (1–6), Travail (7–13), Usagers (14–19).",
+        "en": "Recode responses to 0–100: <strong>Always/Very high = 100, Often/High = 75, Sometimes/Somewhat = 50, Seldom/Low = 25, Never/Very low = 0</strong>. <strong>Reverse item 13 only</strong> (100↔0, 75↔25). Average each subscale separately: Personal (1–6), Work (7–13), Client (14–19).",
+        "pt": "Converta as respostas para 0–100: <strong>Sempre/Muito alto = 100, Frequentemente/Alto = 75, Às vezes/Moderado = 50, Raramente/Baixo = 25, Nunca/Muito baixo = 0</strong>. <strong>Inverta somente o item 13</strong> (100↔0, 75↔25). Calcule a média de cada dimensão: Pessoal (1–6), Trabalho (7–13), Clientes (14–19).",
+        "fr": "Recodez de 0 à 100 : <strong>Toujours/Très élevé = 100, Souvent/Élevé = 75, Parfois/Modéré = 50, Rarement/Faible = 25, Jamais/Très faible = 0</strong>. <strong>Inversez uniquement l'item 13</strong> (100↔0, 75↔25). Calculez la moyenne par dimension : Personnel (1–6), Travail (7–13), Usagers (14–19).",
     }
     cbi_bands = {
         "en": [("0 – 49", "Low burnout risk"), ("50 – 74", "Moderate burnout (Kristensen threshold ≥ 50)"), ("75 – 99", "High burnout · Preventive action recommended"), ("100", "Severe exhaustion")],
@@ -564,18 +647,27 @@ def make_specs():
     }
     for lang, (out, url, title, pt, pd) in cbi_meta.items():
         c = DATA[lang]["cbi"]
-        opts = [o["l"] if isinstance(o, dict) else o for o in c["optionsFreq"]]
-        splits = {0: "Personal Burnout (1–6)" if lang == "en" else ("Burnout Pessoal (1–6)" if lang == "pt" else "Épuisement personnel (1–6)"),
-                  6: "Work-Related Burnout (7–13)" if lang == "en" else ("Burnout no Trabalho (7–13)" if lang == "pt" else "Épuisement lié au travail (7–13)"),
-                  13: "Client-Related Burnout (14–19)" if lang == "en" else ("Burnout com Clientes/Pacientes (14–19)" if lang == "pt" else "Épuisement lié aux usagers/clients (14–19)")}
+        fr_, de_ = [[o["l"] for o in c[k]] for k in ("optionsFreq", "optionsDeg")]
+        nom = {"en": ("Personal burnout", "Work-related burnout", "Client-related burnout (only if you work with clients, patients or students)"),
+               "pt": ("Burnout pessoal", "Burnout no trabalho", "Burnout com clientes (só se você atende clientes, pacientes ou alunos)"),
+               "fr": ("Épuisement personnel", "Épuisement lié au travail", "Épuisement lié aux usagers (seulement si vous travaillez avec des clients, patients ou élèves)")}[lang]
+        # Cada bloque lleva sus propias opciones: unas preguntas son de frecuencia y otras de intensidad.
+        bloques = []
+        for k, it in enumerate(c["items"]):
+            if not bloques or c["items"][k - 1]["kind"] != it["kind"] or c["items"][k - 1]["s"] != it["s"]:
+                nuevo = k == 0 or c["items"][k - 1]["s"] != it["s"]
+                bloques.append({"desde": k, "n": 0, "titulo": nom["PB WB CB".split().index(it["s"])] if nuevo else "", "opts": fr_ if it["kind"] == "freq" else de_})
+            bloques[-1]["n"] += 1
+        assert [k + 1 for k, it in enumerate(c["items"]) if it["rev"]] == [13]
+        opts = fr_
         specs.append({
             "out": out, "lang": lang, "code": "CBI-19", "title": title, "pdf_title": pt, "pdf_desc": pd,
-            "page_url": url, "prompt": c.get("subtitle", ""),
+            "page_url": url, "prompt": {"en": "Mark one option per row. The options change from one block to the next, so read the heading of each block.", "pt": "Marque uma opção por linha. As opções mudam de um bloco para outro: leia o título de cada bloco.", "fr": "Cochez une réponse par ligne. Les réponses changent d'un bloc à l'autre : lisez l'en-tête de chaque bloc."}[lang],
             "items": [x["t"] for x in c["items"]], "options": opts, "values": [100, 75, 50, 25, 0],
-            "section_splits": splits, "scoring_html": cbi_rule[lang], "bands": cbi_bands[lang],
-            "worksheet": [("Personal (mean)", "1 – 6"), ("Work (mean, #10 rev)", "7 – 13"), ("Client (mean)", "14 – 19")],
+            "bloques": bloques, "scoring_html": cbi_rule[lang], "bands": cbi_bands[lang],
+            "worksheet": [("Personal (mean)", "1 – 6"), ("Work (mean, #13 rev)", "7 – 13"), ("Client (mean)", "14 – 19")],
             "clinical": False,
-            "ref": "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192–207.",
+            "ref": c["ref"],
         })
 
     # 11. Holland RIASEC 30 (EN, PT, FR; ES already exists at test-orientacion-vocacional/archivos/...)
@@ -586,7 +678,7 @@ def make_specs():
     }
     hol_rule = {
         "en": "Rate each activity from 1 (Strongly dislike) to 5 (Strongly like). Sum the 5 items per letter (range 5–25 each). Your <strong>3-letter Holland Code</strong> is formed by your three highest-scoring letters.",
-        "pt": "Avalie cada atividade de 1 (Não gosto nada) a 5 (Gosto muito). Some os 5 itens de cada letra (faixa 5–25). Seu <strong>Código de Holland de 3 letras</strong> corresponde às 3 maiores pontuações.",
+        "pt": "Avalie cada atividade de 1 (Detestaria) a 5 (Gostaria muito). Some os 5 itens de cada letra (faixa 5–25). Seu <strong>Código de Holland de 3 letras</strong> corresponde às 3 maiores pontuações.",
         "fr": "Évaluez chaque activité de 1 (Pas du tout) à 5 (Beaucoup). Additionnez les 5 items de chaque lettre (5–25). Votre <strong>code Holland à 3 lettres</strong> correspond à vos 3 scores les plus élevés.",
     }
     hol_bands = {
@@ -604,7 +696,7 @@ def make_specs():
         ws = [(f"{k}", ", ".join(by_code[k])) for k in "RIASEC"]
         specs.append({
             "out": out, "lang": lang, "code": "RIASEC-30", "title": title, "pdf_title": pt, "pdf_desc": pd,
-            "page_url": url, "prompt": h.get("prompt") or h.get("subtitle", ""),
+            "page_url": url, "prompt": h.get("prompt") or "O quanto você gostaria de fazer este trabalho? Não pense no salário nem na formação necessária.",
             "items": [x["t"] for x in h["items"]], "options": opts, "values": [1, 2, 3, 4, 5],
             "scoring_html": hol_rule[lang], "bands": hol_bands[lang],
             "worksheet": ws, "clinical": False,
@@ -671,6 +763,11 @@ def main():
             out_path.parent.mkdir(parents=True, exist_ok=True)
             html_str = build_pdf_html(sp)
             page.set_content(html_str, wait_until="load")
+            page.emulate_media(media="print")
+            page.evaluate("() => document.fonts.ready")
+            aj = page.evaluate(AJUSTA)
+            print(sp["out"].split("/")[-1][:44], aj)
+            assert all(a[1] <= 100 and not a[2] for a in aj), sp["out"]
             page.pdf(
                 path=str(out_path),
                 prefer_css_page_size=True,
