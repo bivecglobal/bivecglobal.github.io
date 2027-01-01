@@ -157,3 +157,6 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - **Spanish Clinical Safety & Crisis Routing Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es
 - **BIVEC-PSY LATAM Psychometric & Regulatory Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es
 - **Carreras en Ecuador 2027 (Orientación Vocacional):** https://somosbivec.com/orientacion-vocacional/ecuador/
+
+- Meta-Analysis & Forest/Funnel Plot (REML/DL/PM/HKSJ, Egger, Trim-and-Fill, R metafor parity): https://somosbivec.com/herramientas/metaanalisis-forest-plot/ | https://somosbivec.com/en/tools/meta-analysis-forest-plot/ | https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/ | https://somosbivec.com/fr/outils/meta-analyse-forest-plot/
+- Bibliometric Network Mapper (VOSviewer/Biblioshiny browser alternative — Scopus/WoS/PubMed/RIS/BibTeX, Louvain, Callon, Bradford, Lotka): https://somosbivec.com/herramientas/analisis-bibliometrico/ | https://somosbivec.com/en/tools/bibliometric-analysis/ | https://somosbivec.com/pt/ferramentas/analise-bibliometrica/ | https://somosbivec.com/fr/outils/analyse-bibliometrique/

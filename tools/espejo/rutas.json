@@ -379,5 +379,15 @@
     "en": "/en/tools/consort-2025-flow-diagram/",
     "pt": "/pt/ferramentas/fluxograma-consort-2025/",
     "fr": "/fr/outils/diagramme-consort-2025/"
+  },
+  "/herramientas/metaanalisis-forest-plot/": {
+    "en": "/en/tools/meta-analysis-forest-plot/",
+    "pt": "/pt/ferramentas/metanalise-forest-plot/",
+    "fr": "/fr/outils/meta-analyse-forest-plot/"
+  },
+  "/herramientas/analisis-bibliometrico/": {
+    "en": "/en/tools/bibliometric-analysis/",
+    "pt": "/pt/ferramentas/analise-bibliometrica/",
+    "fr": "/fr/outils/analyse-bibliometrique/"
   }
 }

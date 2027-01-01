@@ -840,6 +840,24 @@
       "category": "templates",
       "url": "https://somosbivec.com/herramientas/plantillas-word-tesis-clinica/",
       "url_en": "https://somosbivec.com/en/tools/free-apa7-word-clinical-templates/"
+    },
+    {
+      "id": "meta-analysis-forest-plot",
+      "name": "Online Meta-Analysis, Forest Plot & Contour Funnel Plot (R metafor parity: REML, DL, PM, HKSJ, Egger, Trim-and-Fill)",
+      "category": "evidence-synthesis",
+      "url": "https://somosbivec.com/herramientas/metaanalisis-forest-plot/",
+      "url_en": "https://somosbivec.com/en/tools/meta-analysis-forest-plot/",
+      "url_pt": "https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/",
+      "url_fr": "https://somosbivec.com/fr/outils/meta-analyse-forest-plot/"
+    },
+    {
+      "id": "bibliometric-network-mapper",
+      "name": "Browser-Local Bibliometric Network Mapper (VOSviewer & Biblioshiny alt: Scopus/WoS/PubMed/RIS/BibTeX, Louvain, Callon, Bradford, Lotka)",
+      "category": "scientometrics",
+      "url": "https://somosbivec.com/herramientas/analisis-bibliometrico/",
+      "url_en": "https://somosbivec.com/en/tools/bibliometric-analysis/",
+      "url_pt": "https://somosbivec.com/pt/ferramentas/analise-bibliometrica/",
+      "url_fr": "https://somosbivec.com/fr/outils/analyse-bibliometrique/"
     }
   ]
 }

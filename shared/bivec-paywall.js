@@ -181,7 +181,7 @@
 
   function planSpec(planKey) {
     const X = PLAN_X[getPwLang()];
-    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt" && (_ctx || {}).trigger !== "brasil_nr1_b2b") return X[planKey](Boolean((_ctx || {}).esGrupo));
+    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt" && (_ctx || {}).trigger !== "brasil_nr1_b2b" && (_ctx || {}).trigger !== "meta_pub_kit" && (_ctx || {}).trigger !== "biblio_pub_kit") return X[planKey](Boolean((_ctx || {}).esGrupo));
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
       if (getPwLang() === "pt") {
@@ -402,6 +402,61 @@
           switchLabel: "Atende vários CNPJs ou consultoria SST? Ver BIVEC Pro ($149 USD/ano)",
           switchTo: "pro_annual"
         };
+      }
+      if (c.trigger === "meta_pub_kit" || c.trigger === "biblio_pub_kit") {
+        const lang = getPwLang();
+        const isMeta = c.trigger === "meta_pub_kit";
+        const specs = {
+          en: {
+            badge: isMeta ? "Meta-Analysis · One-Time Kit" : "Bibliometrics · One-Time Kit",
+            title: isMeta ? "Meta-Analysis Publication Kit (.zip)" : "Bibliometric Publication Kit (.zip)",
+            price: "$29 USD",
+            term: "one-time payment · no subscription · 100% browser-local",
+            cta: "Unlock Publication Kit ($29 USD)",
+            bullets: isMeta
+              ? ["Editable APA 7 Word (.docx) with 600 DPI Forest, Funnel & Bubble plots, Table 1 & Methods/Results text", "Watermark-free 600 DPI PNGs + editable SVG vectors ready for journal submission", "Multi-sheet Excel (.xlsx) + reproducible R (metafor) & Python scripts", "Offline SHA-256 local-processing certificate (0 bytes uploaded)"]
+              : ["Editable APA 7 Word (.docx) with 600 DPI Network Map, Callon Thematic Map & Bradford/Authors tables", "Watermark-free 600 DPI PNGs + SVG + native VOSviewer (.json) & Gephi (.gexf)", "5-sheet Excel (.xlsx) + reproducible R (bibliometrix) script", "Offline SHA-256 local-processing certificate (0 bytes uploaded)"],
+            switchLabel: "Publishing multiple papers or running a lab? See BIVEC Pro ($149 USD/year)",
+            switchTo: "pro_annual"
+          },
+          pt: {
+            badge: isMeta ? "Metanálise · Pacote Único" : "Bibliometria · Pacote Único",
+            title: isMeta ? "Pacote Editorial Metanálise (.zip)" : "Pacote Editorial Bibliometria (.zip)",
+            price: "$29 USD",
+            term: "pagamento único · sem assinatura · 100% local (LGPD)",
+            cta: "Desbloquear Pacote Editorial ($29 USD)",
+            bullets: isMeta
+              ? ["Word (.docx) editável com Forest, Funnel e Bubble Plot 600 DPI, Tabela 1 e texto de Métodos/Resultados", "Figuras 600 DPI (.png) sem marca + SVG vetorial para revista Qualis/SciELO ou TCC", "Excel (.xlsx) multi-abas + scripts R (metafor) e Python reproduzíveis", "Certificado offline SHA-256 (0 bytes enviados · LGPD / CEP)"]
+              : ["Word (.docx) editável com Mapa de Rede 600 DPI, Mapa Temático Callon e tabelas Bradford/Autores", "Figuras 600 DPI (.png) sem marca + SVG + VOSviewer (.json) e Gephi (.gexf)", "Excel (.xlsx) de 5 abas + script R (bibliometrix)", "Certificado offline SHA-256 (0 bytes enviados · LGPD / CAPES)"],
+            switchLabel: "Publica vários artigos ou lidera grupo de pesquisa? Ver BIVEC Pro ($149 USD/ano)",
+            switchTo: "pro_annual"
+          },
+          fr: {
+            badge: isMeta ? "Méta-Analyse · Pack Unique" : "Bibliométrie · Pack Unique",
+            title: isMeta ? "Pack Publication Méta-Analyse (.zip)" : "Pack Publication Bibliométrie (.zip)",
+            price: "29\u00a0$ USD",
+            term: "paiement unique · sans abonnement · 100 % local (RGPD)",
+            cta: "Débloquer le Pack Publication (29\u00a0$ USD)",
+            bullets: isMeta
+              ? ["Word (.docx) éditable APA 7 avec Forest, Funnel et Bubble Plot 600 DPI, Tableau 1 et texte Méthodes/Résultats", "Figures 600 DPI (.png) sans filigrane + SVG vectoriels pour revue ou thèse", "Classeur Excel (.xlsx) multi-onglets + scripts R (metafor) et Python exacts", "Certificat local SHA-256 (0 octet téléversé · conforme RGPD / CNIL)"]
+              : ["Word (.docx) éditable APA 7 avec Carte Réseau 600 DPI, Diagramme Callon et tableaux Bradford/Auteurs", "Figures 600 DPI (.png) sans filigrane + SVG + VOSviewer (.json) et Gephi (.gexf)", "Classeur Excel (.xlsx) 5 onglets + script R (bibliometrix)", "Certificat local SHA-256 (0 octet téléversé · conforme RGPD / CNIL)"],
+            switchLabel: "Plusieurs articles ou laboratoire ? Voir BIVEC Pro (149\u00a0$ USD/an)",
+            switchTo: "pro_annual"
+          },
+          es: {
+            badge: isMeta ? "Metaanálisis · Pago único" : "Bibliometría · Pago único",
+            title: isMeta ? "Paquete Editorial Metaanálisis (.zip)" : "Paquete Editorial Bibliometría (.zip)",
+            price: "$29 USD",
+            term: "pago único · sin suscripción · 100 % local en tu navegador",
+            cta: "Desbloquear Paquete Editorial ($29 USD)",
+            bullets: isMeta
+              ? ["Word (.docx) editables APA 7 con Forest, Funnel y Bubble Plot 600 DPI, Tabla 1 y texto de Métodos/Resultados", "Figuras 600 DPI (.png) sin marcas de agua + SVG vectoriales para revista o tesis", "Excel (.xlsx) multi-hoja + scripts R (metafor) y Python reproducibles", "Certificado local SHA-256 (0 bytes enviados)"]
+              : ["Word (.docx) editables APA 7 con Mapa de Red 600 DPI, Mapa Temático Callon y tablas Bradford/Autores", "Figuras 600 DPI (.png) sin marcas de agua + SVG + VOSviewer (.json) y Gephi (.gexf)", "Excel (.xlsx) de 5 hojas + script R (bibliometrix)", "Certificado local SHA-256 (0 bytes enviados)"],
+            switchLabel: "¿Publicas varios artículos o diriges un grupo? Ver BIVEC Pro ($149 USD/año)",
+            switchTo: "pro_annual"
+          }
+        };
+        return specs[lang] || specs.es;
       }
       if (c.trigger === "studio_manuscript_pass") {
         const lang = getPwLang();
@@ -1144,7 +1199,7 @@
       es: "BIVEC Studio · los 8 módulos"
     }[getPwLang()] || "BIVEC Studio · los 8 módulos";
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|brasil_nr1_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
+    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|brasil_nr1_b2b|meta_pub_kit|biblio_pub_kit|studio_manuscript_pass)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? pwT.lblGroup : (isLocalPrl ? pwT.lblKit : (_ctx.activePlan === "study_pass" ? pwT.lblApply : pwT.lblSpace));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
@@ -1837,7 +1892,7 @@
     const studyTriggers = new Set([
       "study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap",
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
-      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "brasil_nr1_b2b", "studio_manuscript_pass"
+      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "brasil_nr1_b2b", "meta_pub_kit", "biblio_pub_kit", "studio_manuscript_pass"
     ]);
     const validPref = (o.preferredPlan === "report_pass" || o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual") ? o.preferredPlan : "";
     const defaultPlan = (o.fromCheckoutReturn && validPref) ? validPref

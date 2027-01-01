@@ -4515,4 +4515,132 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/pt/riscos-psicossociais-nr1/" />
   </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/metaanalisis-forest-plot/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/metaanalisis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/meta-analyse-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-meta-analysis-es.png</image:loc>
+      <image:title>Calculadora de Metaanálisis Online: Forest Plot y Funnel Plot</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/analisis-bibliometrico/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/analisis-bibliometrico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/analyse-bibliometrique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-bibliometrics-es.png</image:loc>
+      <image:title>Análisis Bibliométrico Online: Mapas de Coocurrencia y Coautoría</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/meta-analysis-forest-plot/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/metaanalisis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/meta-analyse-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-meta-analysis-en.png</image:loc>
+      <image:title>Meta-Analysis Calculator: Forest Plot, Funnel Plot &amp; Egger's Test</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/bibliometric-analysis/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/analisis-bibliometrico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/analyse-bibliometrique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-bibliometrics-en.png</image:loc>
+      <image:title>Bibliometric Network Mapper Online (No-Install VOSviewer Alternative)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/metaanalisis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/meta-analyse-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-meta-analysis-pt.png</image:loc>
+      <image:title>Calculadora de Metanálise Online: Forest Plot e Funnel Plot</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/pt/ferramentas/analise-bibliometrica/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/analisis-bibliometrico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/analyse-bibliometrique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-bibliometrics-pt.png</image:loc>
+      <image:title>Análise Bibliométrica Online: Redes de Coocorrência e Coautoria</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/meta-analyse-forest-plot/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/metaanalisis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/meta-analyse-forest-plot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/meta-analysis-forest-plot/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-meta-analysis-fr.png</image:loc>
+      <image:title>Calculateur de Méta-Analyse en Ligne : Forest Plot et Funnel Plot</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/fr/outils/analyse-bibliometrique/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/analisis-bibliometrico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/analise-bibliometrica/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/analyse-bibliometrique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bibliometric-analysis/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-bibliometrics-fr.png</image:loc>
+      <image:title>Analyse et Cartographie Bibliométrique en Ligne (Sans Java ni R)</image:title>
+    </image:image>
+  </url>
 </urlset>
