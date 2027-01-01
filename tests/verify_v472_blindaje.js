@@ -162,6 +162,10 @@ check("4. CITATION.cff & JOSS paper.md / paper.bib integrity", () => {
   const cffWeb = read("CITATION.cff");
   assert(cffWeb.includes('cff-version: 1.2.0') && cffWeb.includes('version: "1.10.0"') && cffWeb.includes("0009-0001-3526-946X"));
 
+  const paperPath = path.join(PY_ROOT, "paper/paper.md");
+  if (!fs.existsSync(paperPath)) {
+    return "CITATION.cff v1.10.0 OK (sibling bivec-psychometrics skipped in standalone CI)";
+  }
   const paperMd = read("paper/paper.md", PY_ROOT);
   const paperBib = read("paper/paper.bib", PY_ROOT);
   assert(paperMd.includes("orcid: 0009-0001-3526-946X"), "JOSS paper missing ORCID");
