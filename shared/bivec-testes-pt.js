@@ -48,7 +48,7 @@
       return;
     }
     var sc = document.createElement("script");
-    sc.src = "/shared/bivec-paywall.js?v=20270101v489";
+    sc.src = "/shared/bivec-paywall.js?v=20270101v494";
     sc.onload = function () {
       if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open(payload);

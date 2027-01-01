@@ -1574,7 +1574,10 @@
       const dest = retPath.startsWith("/en/") ? "/en/account/"
         : retPath.startsWith("/pt/") ? "/pt/conta/"
         : retPath.startsWith("/fr/") ? "/fr/compte/"
-        : (retCode ? `/app/?unlocked=1&estudio=${encodeURIComponent(retCode)}` : "/app/?nueva=group&unlocked=1");
+        : (retCode ? `/app/?unlocked=1&estudio=${encodeURIComponent(retCode)}`
+        : _ctx.trigger === "mdt58_b2b" ? "/app/?nueva=group&inst=mdt58&unlocked=1"
+        : _ctx.trigger === "nom035_b2b" ? "/app/?nueva=group&inst=nom035&unlocked=1"
+        : ({ peru_sunafil_b2b: "/riesgo-psicosocial-peru/", colombia_pve_b2b: "/riesgo-psicosocial-colombia/", chile_cealsm_b2b: "/riesgo-psicosocial-chile/", espana_fpsico_b2b: "/riesgo-psicosocial-espana/" })[_ctx.trigger] || "/app/?nueva=group&unlocked=1");
       setTimeout(() => { close(true); global.location.href = dest; }, 1050);
     }
   }

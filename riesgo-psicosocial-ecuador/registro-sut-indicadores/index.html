@@ -91,7 +91,7 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v492" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v494" />
   <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -235,6 +235,16 @@
       <strong>Alerta de plazos críticos SUT:</strong> Si omites descargar el comprobante dentro de los <strong>15 días calendario</strong> posteriores a la aprobación, el portal SUT borra el documento y no podrás acreditarlo en una inspección. Respalda siempre el PDF en tu carpeta física y en la nube el mismo día de aprobación.
     </div>
 
+  <!-- CARPETA:INI --><aside class="bvc-carpeta" aria-label="Carpeta para el SUT">
+    <div><p class="bvc-carpeta-t">Los documentos para el SUT, ya armados</p>
+    <p>Informe, plan anual y Excel con los dos indicadores ya calculados, con el logo de tu empresa.</p>
+    <p>Tu equipo responde desde el celular y tú descargas los archivos. Un profesional habilitado debe revisarlos y firmarlos.</p></div>
+    <div><p class="bvc-carpeta-p">$29 <small>una vez, hasta 500 trabajadores</small></p>
+    <button type="button" class="btn" data-carpeta data-origen="registro">Comprar la carpeta</button>
+    <a href="/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx" download>Ver un ejemplo en Word</a>
+    <a href="/app/?view=grupos&amp;inst=mdt58&amp;mode=register" rel="nofollow">Empezar gratis y pagar al descargar</a>
+    <p class="bvc-carpeta-m" role="status"></p></div>
+  </aside><!-- CARPETA:FIN -->
     <h2>3. Checklist de la Carpeta de Inspección SST / MDT (Anexo 1 y Anexo 3)</h2>
 <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table><caption class="sr-only">Tabla de referencia</caption>
@@ -355,5 +365,6 @@
     calc();
   })();
   </script>
+<script src="/shared/bivec-carpeta.js?v=20270101v494" defer></script>
 </body>
 </html>

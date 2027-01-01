@@ -547,3 +547,18 @@ html:not(#_) body:not(#_) main .bev-adv{margin:0 0 1rem;border-block:1px solid #
 html:not(#_) body:not(#_) main .bev-adv>summary{cursor:pointer;min-height:44px;padding:.7rem 0!important;font-size:.9375rem;font-weight:600}
 html:not(#_) body:not(#_) main .bev-adv[open]{padding-bottom:1rem}
 html[data-theme="dark"]:not(#_) body:not(#_) main .bev-adv{border-color:#2A3A52}
+/* 33 · recuadro de la carpeta SUT (tools/carpeta_sut.py) */
+.bvc-carpeta{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem 2rem;margin:2rem 0;padding:1.5rem;border:1px solid #CBD5E1;border-top:3px solid #0F766E;border-radius:0 0 16px 16px;background:#FFFFFF}
+html:not(#_) body:not(#_) main .bvc-carpeta p{margin:0 0 .6rem!important;font-size:1rem!important;line-height:1.55;color:#475569!important;max-width:60ch}
+html:not(#_) body:not(#_) main .bvc-carpeta .bvc-carpeta-t{font-size:1.25rem!important;font-weight:700;line-height:1.25;letter-spacing:-.018em;color:#0F172A!important}
+html:not(#_) body:not(#_) main .bvc-carpeta .bvc-carpeta-p{font-size:2rem!important;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#0F172A!important}
+.bvc-carpeta-p small{font-size:.9375rem;font-weight:500;letter-spacing:0;color:#475569}
+html:not(#_) body:not(#_) main .bvc-carpeta .btn{width:100%;min-height:48px!important}
+html:not(#_) body:not(#_) main .bvc-carpeta a{display:block;padding:.7rem 0 0;text-align:center;font-size:.9375rem;font-weight:600;color:#0F766E!important;text-decoration:underline!important;text-underline-offset:3px;min-height:40px}
+html:not(#_) body:not(#_) main .bvc-carpeta .bvc-carpeta-m:empty{display:none}
+html[data-theme="dark"] .bvc-carpeta{background:#121C2C;border-color:#2A3A52;border-top-color:#14B8A6}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bvc-carpeta p,html[data-theme="dark"] .bvc-carpeta-p small{color:#AAB8CA!important}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bvc-carpeta :is(.bvc-carpeta-t,.bvc-carpeta-p){color:#F1F5F9!important}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bvc-carpeta a{color:#5EEAD4!important}
+@media(max-width:760px){.bvc-carpeta{grid-template-columns:1fr;gap:.75rem;padding:1.15rem}}
+@media print{.bvc-carpeta{display:none}}

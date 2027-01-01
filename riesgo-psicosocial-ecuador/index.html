@@ -198,7 +198,7 @@
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
-  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v492" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v494" />
   <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="stylesheet" href="/shared/bivec-accion.css?v=20261231v467">
@@ -364,6 +364,16 @@
   </div>
 
   <!-- SECCIÓN 1: MARCO NORMATIVO 2026 -->
+  <!-- CARPETA:INI --><aside class="bvc-carpeta" aria-label="Carpeta para el SUT">
+    <div><p class="bvc-carpeta-t">Los documentos para el SUT, ya armados</p>
+    <p>Informe, plan anual y Excel con los indicadores, con el logo de tu empresa.</p>
+    <p>Tu equipo responde desde el celular y tú descargas los archivos. Un profesional habilitado debe revisarlos y firmarlos.</p></div>
+    <div><p class="bvc-carpeta-p">$29 <small>una vez, hasta 500 trabajadores</small></p>
+    <button type="button" class="btn" data-carpeta data-origen="guia">Comprar la carpeta</button>
+    <a href="/riesgo-psicosocial-ecuador/archivos/Ejemplo_Documento_Maestro_MDT58_SUT_60_Empleados_BIVEC.docx" download>Ver un ejemplo en Word</a>
+    <a href="/app/?view=grupos&amp;inst=mdt58&amp;mode=register" rel="nofollow">Empezar gratis y pagar al descargar</a>
+    <p class="bvc-carpeta-m" role="status"></p></div>
+  </aside><!-- CARPETA:FIN -->
   <section id="marco2026" class="sec">
 <h2>1. Marco legal vigente en Ecuador y guías operativas SUT</h2>
     <p class="geo-ans">A diferencia de modelos desactualizados que siguen citando la guía de 2018 o el derogado MDT-2017-0082, todo diagnóstico e informe técnico presentado en auditorías SST o en el Sistema Único de Trabajo (SUT) debe sustentarse en seis pilares vigentes:</p>
@@ -683,5 +693,6 @@
 
 })();
 </script>
+<script src="/shared/bivec-carpeta.js?v=20270101v494" defer></script>
 </body>
 </html>
