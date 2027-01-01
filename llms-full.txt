@@ -183,7 +183,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **URLs canónicas:**
   - Aplicador web: https://somosbivec.com/test-orientacion-vocacional/
   - Hub interactivo: https://somosbivec.com/orientacion-vocacional/
-  - Qué carrera estudiar en Ecuador 2027: https://somosbivec.com/orientacion-vocacional/ecuador/
+  - Qué carrera estudiar en Ecuador: https://somosbivec.com/orientacion-vocacional/ecuador/
   - Adultos / Cambio de carrera: https://somosbivec.com/orientacion-vocacional/adultos/
   - Colegios, DECE y Orientadores: https://somosbivec.com/orientacion-vocacional/orientadores-colegios/
   - Test de Holland PDF/Excel/SPSS: https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/

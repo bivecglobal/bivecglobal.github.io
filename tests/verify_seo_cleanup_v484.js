@@ -94,7 +94,7 @@ check("3. PHQ/GAD, Big Five, Vocational de-cannibalized + SISAT 2026 CTR upgrade
   assert(/Holland RIASEC/i.test(vocTest.t) && /sin registrarte/i.test(vocTest.d), "test-orientacion-vocacional missing high-CTR target terms");
 
   const sisat = getMeta("riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/index.html");
-  assert(/00004-2026/i.test(sisat.t) && /SISAT 2026/i.test(sisat.t), "SISAT title missing 00004-2026 / SISAT 2026");
+  assert(/00004-2026/i.test(sisat.t) && /SISAT Ecuador/i.test(sisat.t), "SISAT title missing 00004-2026 / SISAT Ecuador");
 
   return "8 pages verified (distinct intents + <=60/160 limits)";
 });

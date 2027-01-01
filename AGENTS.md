@@ -49,3 +49,8 @@ for t in tests/verify_*.js; do node "$t" || exit 1; done
 - Después de cambiar `shared/bivec-sistema.css`, subir su `?v=` en todo el sitio.
 - Herramientas: título corto, una frase que diga para qué sirve, aviso de que se ve un ejemplo, botón principal para los datos propios y lo técnico dentro de "Opciones avanzadas". Sin inglés mezclado.
 - NR-1 (Brasil): la suspensión del STF (ADPF 1.316) va hasta marzo de 2027. Revisar la decisión vigente después del 22/03/2027. No poner cifras, notas técnicas ni multas sin la fuente oficial abierta. La alerta crítica por Q21/Q5 es regla de BIVEC, no del HSE.
+
+## Títulos sin año
+- Ni 2026, ni 2027, ni ningún año en `<title>`, descripción, título social, h1–h3 o preguntas. La prueba `tests/verify_titulos_sin_ano_v495.js` lo impide.
+- Excepciones: el número oficial de una norma (MSP 00004-2026, MDT-2025-102), el nombre de un estándar (CONSORT 2025) y las citas.
+- En el texto sí va el año cuando es la fecha de un dato (salario básico, UMA, plazos).
