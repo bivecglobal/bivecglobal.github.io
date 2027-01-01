@@ -181,7 +181,7 @@
 
   function planSpec(planKey) {
     const X = PLAN_X[getPwLang()];
-    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt" && (_ctx || {}).trigger !== "brasil_nr1_b2b" && (_ctx || {}).trigger !== "meta_pub_kit" && (_ctx || {}).trigger !== "biblio_pub_kit") return X[planKey](Boolean((_ctx || {}).esGrupo));
+    if (X && X[planKey] && (_ctx || {}).trigger !== "studio_manuscript_pass" && (_ctx || {}).trigger !== "informe_pt" && (_ctx || {}).trigger !== "brasil_nr1_b2b" && (_ctx || {}).trigger !== "meta_pub_kit" && (_ctx || {}).trigger !== "biblio_pub_kit" && (_ctx || {}).trigger !== "sociogram_dossier_kit") return X[planKey](Boolean((_ctx || {}).esGrupo));
     if (planKey === "report_pass") {
       const g = Boolean((_ctx || {}).esGrupo);
       if (getPwLang() === "pt") {
@@ -453,6 +453,72 @@
               ? ["Word (.docx) editables APA 7 con Forest, Funnel y Bubble Plot 600 DPI, Tabla 1 y texto de Métodos/Resultados", "Figuras 600 DPI (.png) sin marcas de agua + SVG vectoriales para revista o tesis", "Excel (.xlsx) multi-hoja + scripts R (metafor) y Python reproducibles", "Certificado local SHA-256 (0 bytes enviados)"]
               : ["Word (.docx) editables APA 7 con Mapa de Red 600 DPI, Mapa Temático Callon y tablas Bradford/Autores", "Figuras 600 DPI (.png) sin marcas de agua + SVG + VOSviewer (.json) y Gephi (.gexf)", "Excel (.xlsx) de 5 hojas + script R (bibliometrix)", "Certificado local SHA-256 (0 bytes enviados)"],
             switchLabel: "¿Publicas varios artículos o diriges un grupo? Ver BIVEC Pro ($149 USD/año)",
+            switchTo: "pro_annual"
+          }
+        };
+        return specs[lang] || specs.es;
+      }
+      if (c.trigger === "sociogram_dossier_kit") {
+        const lang = getPwLang();
+        const specs = {
+          en: {
+            badge: "Sociogram & ONA · One-Time Dossier",
+            title: "School / HR Dossier Kit (.zip)",
+            price: "$29 USD",
+            term: "one-time payment · no subscription · 0-PII browser-local",
+            cta: "Unlock Dossier Kit ($29 USD)",
+            bullets: [
+              "Editable Word (.docx) Psychopedagogical / ONA Report with 0-PII compliance stamp, 600 DPI Target & Z-Map charts, risk flags, and balanced groups",
+              "Watermark-free 600 DPI PNGs + editable SVG vectors ready for leadership or counselor review",
+              "Multi-sheet Excel (.xlsx) workbook (Coie-Dodge/Moreno/ISI, ONA Brandes, Dept E-I Silos, Balanced Groups)",
+              "Printable A4 0-PII paper nomination sheet + reproducible R (igraph) script (0 bytes uploaded)"
+            ],
+            switchLabel: "Managing multiple classrooms or teams? See BIVEC Pro ($149 USD/year)",
+            switchTo: "pro_annual"
+          },
+          pt: {
+            badge: "Sociograma & ONA · Dossiê Único",
+            title: "Dossiê Psicopedagógico / ONA (.zip)",
+            price: "$29 USD",
+            term: "pagamento único · sem assinatura · 0-PII local (LGPD)",
+            cta: "Desbloquear Dossiê ($29 USD)",
+            bullets: [
+              "Relatório Word (.docx) editável com selo LGPD 0-PII, gráficos 600 DPI (Alvo + Quadrantes Z), alertas ISI e grupos equilibrados",
+              "Figuras em 600 DPI (.png) sem marca d'água + vetores SVG editáveis",
+              "Excel (.xlsx) multi-abas (Coie-Dodge/Moreno/ISI, ONA Brandes, Silos E-I por setor e Grupos Equilibrados)",
+              "Ficha A4 imprimível 0-PII em papel + script reproduzível R (igraph) · 0 bytes enviados"
+            ],
+            switchLabel: "Atende várias turmas ou equipes de RH? Ver BIVEC Pro ($149 USD/ano)",
+            switchTo: "pro_annual"
+          },
+          fr: {
+            badge: "Sociogramme & ONA · Dossier Unique",
+            title: "Dossier Psychopédagogique / ONA (.zip)",
+            price: "29\u00a0$ USD",
+            term: "paiement unique · sans abonnement · 0-PII local (RGPD)",
+            cta: "Débloquer le Dossier (29\u00a0$ USD)",
+            bullets: [
+              "Rapport Word (.docx) modifiable avec bandeau RGPD 0-PII, graphiques 600 DPI (Cible + Quadrants Z), alertes ISI et groupes équilibrés",
+              "Figures haute résolution 600 DPI (.png) sans filigrane + vecteurs SVG éditables",
+              "Classeur Excel (.xlsx) multi-onglets (Coie-Dodge/Moreno/ISI, ONA Brandes, Silos E-I et Groupes Équilibrés)",
+              "Fiche papier A4 0-PII imprimable + script reproductible R (igraph) · 0 octet téléversé"
+            ],
+            switchLabel: "Plusieurs classes ou équipes RH ? Voir BIVEC Pro (149\u00a0$ USD/an)",
+            switchTo: "pro_annual"
+          },
+          es: {
+            badge: "Sociograma y ONA · Pago único",
+            title: "Dossier Psicopedagógico / ONA (.zip)",
+            price: "$29 USD",
+            term: "pago único · sin suscripción · 0-PII local (LOPDGDD / RGPD)",
+            cta: "Desbloquear Dossier ($29 USD)",
+            bullets: [
+              "Informe Word (.docx) editables con sello 0-PII, gráficos 600 DPI (Diana + Cuadrantes Z), alertas ISI y grupos equilibrados",
+              "Figuras 600 DPI (.png) sin marcas de agua + vectores SVG editables",
+              "Excel (.xlsx) multi-hoja (Coie-Dodge/Moreno/ISI, ONA Brandes, Silos E-I por departamento y Grupos Equilibrados)",
+              "Ficha A4 imprimible 0-PII en papel + script reproducible R (igraph) · 0 bytes enviados"
+            ],
+            switchLabel: "¿Gestionas varios cursos o departamentos? Ver BIVEC Pro ($149 USD/año)",
             switchTo: "pro_annual"
           }
         };
@@ -1199,7 +1265,7 @@
       es: "BIVEC Studio · los 8 módulos"
     }[getPwLang()] || "BIVEC Studio · los 8 módulos";
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|brasil_nr1_b2b|meta_pub_kit|biblio_pub_kit|studio_manuscript_pass)$/.test(_ctx.trigger || "");
+    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|brasil_nr1_b2b|meta_pub_kit|biblio_pub_kit|sociogram_dossier_kit|studio_manuscript_pass)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? pwT.lblGroup : (isLocalPrl ? pwT.lblKit : (_ctx.activePlan === "study_pass" ? pwT.lblApply : pwT.lblSpace));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
@@ -1892,7 +1958,7 @@
     const studyTriggers = new Set([
       "study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap",
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
-      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "brasil_nr1_b2b", "meta_pub_kit", "biblio_pub_kit", "studio_manuscript_pass"
+      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "brasil_nr1_b2b", "meta_pub_kit", "biblio_pub_kit", "sociogram_dossier_kit", "studio_manuscript_pass"
     ]);
     const validPref = (o.preferredPlan === "report_pass" || o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual") ? o.preferredPlan : "";
     const defaultPlan = (o.fromCheckoutReturn && validPref) ? validPref

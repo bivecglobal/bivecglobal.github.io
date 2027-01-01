@@ -1042,4 +1042,20 @@
       <image:title>Bibliometric Network Mapper Online (No-Install VOSviewer Alternative)</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://somosbivec.com/en/tools/sociogram-maker/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/sociograma-online/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/sociogram-maker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/ferramentas/sociograma-online/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/sociograma-online/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/sociogramme-en-ligne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/sociogram-maker/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-sociogram-en.png</image:loc>
+      <image:title>Free Classroom and HR/ONA Sociogram Maker (0-PII Browser-Local)</image:title>
+    </image:image>
+  </url>
 </urlset>

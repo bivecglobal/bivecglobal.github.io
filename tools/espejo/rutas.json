@@ -389,5 +389,10 @@
     "en": "/en/tools/bibliometric-analysis/",
     "pt": "/pt/ferramentas/analise-bibliometrica/",
     "fr": "/fr/outils/analyse-bibliometrique/"
+  },
+  "/herramientas/sociograma-online/": {
+    "en": "/en/tools/sociogram-maker/",
+    "pt": "/pt/ferramentas/sociograma-online/",
+    "fr": "/fr/outils/sociogramme-en-ligne/"
   }
 }

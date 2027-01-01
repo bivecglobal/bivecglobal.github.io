@@ -39,9 +39,9 @@ const i18nTools = [
   "pt/limpeza-dados-questionario/index.html",
 ].filter(exists);
 
-check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 44 ES + 128 i18n tools", () => {
-  assert.strictEqual(esTools.length, 44, `Expected 44 ES tools, got ${esTools.length}`);
-  assert.strictEqual(i18nTools.length, 128, `Expected 128 i18n tools, got ${i18nTools.length}`);
+check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 45 ES + 131 i18n tools", () => {
+  assert.strictEqual(esTools.length, 45, `Expected 45 ES tools, got ${esTools.length}`);
+  assert.strictEqual(i18nTools.length, 131, `Expected 131 i18n tools, got ${i18nTools.length}`);
   assert(exists("shared/bivec-workbench.css"), "Missing shared/bivec-workbench.css");
   const wbCss = read("shared/bivec-workbench.css");
   assert(wbCss.includes('body[data-bvc-workbench="1"]'), "bivec-workbench.css missing workbench scope");
@@ -55,7 +55,7 @@ check("1. Calm Workbench CSS & data-bvc-workbench=1 wired on all 44 ES + 128 i18
   }
 });
 
-check("2. All 35 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
+check("2. All 36 standalone ES calculators load bivec-smart-input.js, have clean next-strip, and 0 duplicate .bvc-autoria", () => {
   assert(exists("shared/bivec-smart-input.js"), "Missing shared/bivec-smart-input.js");
   const siJs = read("shared/bivec-smart-input.js");
   assert(siJs.includes("detectLikertText") && siJs.includes("convertLikertText") && siJs.includes("GROUP_SLUGS"), "bivec-smart-input.js missing Likert rescue or Long->Wide pivot");
@@ -72,7 +72,7 @@ check("2. All 35 standalone ES calculators load bivec-smart-input.js, have clean
       assert(!(h.includes("bvc-fresh-meta") && h.includes('<div class="bvc-autoria">')), `${rel} still has duplicate author byline`);
     }
   }
-  assert.strictEqual(calcCount, 35, `Expected 35 standalone ES calculators, got ${calcCount}`);
+  assert.strictEqual(calcCount, 36, `Expected 36 standalone ES calculators, got ${calcCount}`);
 });
 
 check("3. Mobile WhatsApp nags removed from bivec-chrome.js & cleaner-ui.js; Cleaner SEO folded in ES/EN/PT", () => {

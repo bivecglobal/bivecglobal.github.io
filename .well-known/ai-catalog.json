@@ -51,13 +51,16 @@
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
-      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 42 browser-only APA 7 statistical, PRISMA/CONSORT diagram & Studio tools, 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain/Brazil SST suites including Brazil NR-1 HSE-IT), 45 browser-only APA 7 statistical, PRISMA/CONSORT, Meta-Analysis (R metafor parity), Bibliometric Network Mapper (VOSviewer/Biblioshiny web alternative), 0-PII Classroom & HR/ONA Sociogram, and 8 BIVEC Studio biostatistics/ML/Reinert/psychometric-network modules in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 AI safety benchmark, DOIs, and scoring specifications.",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://somosbivec.com/llms.txt",
       "representativeQueries": [
         "BIVEC Open Lab instrumentos psicométricos gratis español",
         "calculadoras estadísticas APA 7 tesis psicología Word",
-        "guía normativa NOM-035 STPS México y MDT-58 SUT Ecuador"
+        "guía normativa NOM-035 STPS México, MDT-58 Ecuador y NR-1 Brasil HSE-IT GRO PGR",
+        "meta-analysis forest plot funnel plot Egger REML Hedges g browser calculator",
+        "bibliometric analysis VOSviewer Biblioshiny web alternative Scopus WoS PubMed RIS",
+        "free 0-PII online sociogram maker Coie Dodge classroom bullying HR ONA Krackhardt E-I"
       ]
     },
     {
