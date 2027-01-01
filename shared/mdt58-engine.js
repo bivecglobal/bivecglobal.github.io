@@ -1,5 +1,5 @@
 /* ==========================================================================
- * BIVEC Open Lab · Motor Determinista Oficial MDT-58 (Ecuador · 2026)
+ * BIVEC Open Lab · Motor Determinista Oficial MDT-58 (Ecuador)
  * Normativa vigente: Decreto Ejecutivo 255 (2024), MDT-2024-196 (Anexo 3 / SUT),
  * MDT-2025-102 y reforma MDT-2025-186 (deroga MDT-2017-0082).
  * Cuestionario Oficial del Ministerio del Trabajo del Ecuador (58 ítems, 1-4).

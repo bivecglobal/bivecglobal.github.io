@@ -24,6 +24,8 @@ Only 4 languages are active (`de/` is retired and 301-redirected to `/en/`). **U
 - Every tool under `herramientas/*`, `en/tools/*`, `pt/ferramentas/*`, `fr/outils/*` needs `bivec-workbench.css`, `data-bvc-workbench="1"`, `bivec-final.js`, localized `bivec-accion.js`, and a `/studio/` link in `<main>`.
 - Vanilla HTML5/CSS3/ES2020 (no build step). Never use raw OS emojis in UI chrome. Design in light mode first (`shared/bivec-theme.js` derives dark mode; check `.bev-*` overrides in `shared/evergreen/bivec-evergreen.css`). Log major releases in `impacto/index.html`.
 
+- **No hand-typed years:** the footer year is automatic (`bivec-chrome.js`); generated reports use `new Date().getFullYear()`. Keep a fixed year only for norms, studies, citations, and real dates (`Revisado el…` must be a true review date). Official values to review by hand: Ecuador SBU (January), Mexico UMA (February), Ecuador university calendar (`orientacion-vocacional/ecuador/`), `.well-known/security.txt` (`Expires`).
+
 ## 4. Core Engines Map
 - `shared/studio/`: `bivec-studio-io.js` (`.xlsx`/`.sav`/`.csv`), `bivec-studio-stats.js` (Table 1, BioPlot, ROC/DeLong, KM, Bland-Altman), `bivec-studio-reinert.js` (IRaMuTeQ), `bivec-studio-ml.js` (AutoML/DNN), `bivec-studio-net.js` (EBICglasso), `bivec-studio-export.js` (600 DPI TIFF/PNG/SVG/Word/ZIP).
 - `shared/evergreen/`: `bivec-ooxml-kit.js`, `bivec-sav-viewer.js`, `bivec-prisma-2020.js`, `bivec-consort-2025.js`, `bivec-stat-tables.js`, `bivec-bell-curve.js`, `bivec-clinical-scales.js`, `bivec-wellbeing-scales.js`, `bivec-genogram.js`, `bivec-word-templates.js`.

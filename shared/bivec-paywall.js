@@ -303,11 +303,11 @@
       }
       if (c.trigger === "mdt58_b2b") {
         return {
-          badge: "Suite Ecuador SUT 2026 · Pago único",
-          title: "Carpeta Técnica de Apoyo SUT 2026 (MDT-58 + Plan Anual)",
+          badge: "Suite Ecuador SUT · Pago único",
+          title: "Carpeta Técnica de Apoyo SUT (MDT-58 + Plan Anual)",
           price: "$29 USD",
           term: "pago único · USD directo · sin suscripción · hasta 500 trabajadores",
-          cta: "Desbloquear Carpeta SUT 2026 ($29 USD)",
+          cta: "Desbloquear Carpeta SUT ($29 USD)",
           bullets: [
             "Carpeta SUT Completa (.zip): 1 Documento Maestro Word (.docx) con Informe Técnico + Programa 3 Niveles + 1 solo bloque de 5 firmas",
             "Mapa de Calor Área × Dimensión (IPER D.E. 255), alertas PEDVAL (MDT-2025-102/186), perfil sociodemográfico y cronograma mensual Mes 1–12",

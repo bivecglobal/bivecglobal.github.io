@@ -398,7 +398,7 @@
         kw: "nom 035 nom035 mexico stps guia 1 2 3 riesgo psicosocial empresa sst" },
       { id: "mdt58", group: "test", url: "/riesgo-psicosocial-ecuador/",
         title: "Riesgo Psicosocial Ecuador (MDT-58 · D.E. 255 / SUT)",
-        sub: "Vigente 2026 · PEDVAL acoso laboral, Word maestro y Plan Anual",
+        sub: "PEDVAL acoso laboral, Word maestro y Plan Anual",
         kw: "mdt 58 mdt58 ecuador sut sisat pedval acoso laboral riesgo psicosocial sst" },
       { id: "sst-co", group: "test", url: "/riesgo-psicosocial-colombia/",
         title: "SST Colombia (Batería Res. 2764 · Baremos 0–100 y PVE)",

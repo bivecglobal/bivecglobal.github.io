@@ -215,7 +215,7 @@
     "nom035-g1-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia I (Acontecimientos Traumáticos Severos · 20 ítems)",
     "nom035-g2-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia II (Factores de Riesgo Psicosocial · 46 ítems)",
     "nom035-g3-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia III (Riesgo Psicosocial y Entorno Organizacional · 72 ítems)",
-    "mdt-rps-58-ec-1.0": "Cuestionario Oficial de Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · D.E. 255 / SUT 2026)"
+    "mdt-rps-58-ec-1.0": "Cuestionario Oficial de Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · D.E. 255 / SUT)"
   };
 
   const SHORT_INST_NAMES = {

@@ -23,6 +23,9 @@
 # Consolidar archivos vocacionales hacia la ruta canónica /test-orientacion-vocacional/archivos/
 /orientacion-vocacional/archivos/* /test-orientacion-vocacional/archivos/:splat 301
 
+# Archivo sin año en el nombre
+/riesgo-psicosocial-ecuador/archivos/Anexo_Seguimiento_Trimestral_SUT_2026_BIVEC.docx /riesgo-psicosocial-ecuador/archivos/Anexo_Seguimiento_Trimestral_SUT_BIVEC.docx 301
+
 # Consolidar directorios puente */archivos/ hacia sus páginas canónicas de recursos
 /test-big-five-es/archivos /test-big-five-es/recursos 301
 /test-big-five-es/archivos/ /test-big-five-es/recursos 301

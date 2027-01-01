@@ -16,7 +16,7 @@
     "nom035-g1-mx-1.0": "NOM-035 · Guía I (ATS · 20 ítems)",
     "nom035-g2-mx-1.0": "NOM-035 · Guía II (16-50 trab. · 46 ítems)",
     "nom035-g3-mx-1.0": "NOM-035 · Guía III (>50 trab. · 72 ítems)",
-    "mdt-rps-58-ec-1.0": "Ecuador MDT-58 (SUT 2026 · 58 ítems)"
+    "mdt-rps-58-ec-1.0": "Ecuador MDT-58 (SUT · 58 ítems)"
   };
 
   function esc(s) {
@@ -642,7 +642,7 @@
     drawMast();
     var titleTxt = suite === "nom035"
       ? (isG1 ? (isGroup ? "Resumen Ejecutivo Anónimo · Guía I ATS (NOM-035)" : "Dictamen Clínico de Tamizaje · Guía I ATS (NOM-035)") : "Resumen Ejecutivo Gerencial · NOM-035-STPS-2018")
-      : "Resumen Ejecutivo Gerencial · Ecuador MDT-58 (SUT 2026)";
+      : "Resumen Ejecutivo Gerencial · Ecuador MDT-58 (SUT)";
     doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(20, 43, 71);
     var tLines = doc.splitTextToSize(titleTxt, CW);
     doc.text(tLines, M, y); y += tLines.length * 6.2 + 1;
@@ -760,7 +760,7 @@
         addBanner("PROTECCIÓN LOPDP ACTIVA (n = " + res.n + " < 5) · MUESTRA INSUFICIENTE PARA ANONIMATO k >= 5 (SIMULACIÓN / PILOTO): PROHIBIDO SU USO EN AUDITORÍA SUT/LOPDP. Se suprimen áreas y porcentajes individuales para impedir reidentificación (Res. SPDP-SPD-2026-0055-R).", "#FEE2E2", "#991B1B");
       }
       addKpiStrip([
-        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: isEcSup ? "Piloto n < 5 (LOPDP)" : "Ecuador MDT-58 (2026)" },
+        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: isEcSup ? "Piloto n < 5 (LOPDP)" : "Ecuador MDT-58" },
         { label: "Puntaje Global", value: gSc + " / 232", sub: "Más puntaje, menos riesgo", accent: "#0F766E" },
         { label: "Clasificación MDT", value: gBd.label.toUpperCase(), sub: "Vigencia SUT: 12 meses", accent: gBd.color, valColor: gBd.color },
         { label: "Semáforo PEDVAL", value: pedValTxt, sub: pedSubTxt, accent: pedCol, valColor: pedCol }

@@ -2618,7 +2618,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 7. ECUADOR MDT-58 (2026) — Forensic Legal Compliance Engine v6.0
+  // 7. ECUADOR MDT-58 — Forensic Legal Compliance Engine v6.0
   //    D.E. 255 (2024) · AM MDT-2024-196 (Arts. 19-20 & Anexo 3 Art. 28) ·
   //    AM MDT-2025-102 & MDT-2025-186 (PEDVAL) · Sentencia CC 99-22-IN/26 ·
   //    AM MSP 00004-2026 (SISAT I-V) · LOPDP / SPDP-2025-0030-R & 2026-0055-R
@@ -2973,8 +2973,8 @@
 
     // PAGE 1: Executive 3-Third Cover Page (Logo box + Institutional Ficha + 4 KPI Cards)
     parts.push(coverPageXml({
-      kicker: "REPÚBLICA DEL ECUADOR · SISTEMA ÚNICO DE TRABAJO (SUT 2026 · ANEXO 3)",
-      docCode: "SUT-MDT58-MAESTRO-2026",
+      kicker: "REPÚBLICA DEL ECUADOR · SISTEMA ÚNICO DE TRABAJO (SUT · ANEXO 3)",
+      docCode: "SUT-MDT58-MAESTRO-" + new Date().getFullYear(),
       classification: isGlobalSuppressed ? "Piloto n < 5 · Reserva LOPDP" : "Confidencial · Auditoría MDT / SISAT",
       validity: tier.sutProgramRequired ? "12 meses (Renovación anual SUT)" : "Gestión preventiva interna (D.E. 255)",
       title: "Informe Técnico de Riesgo Psicosocial y Programa Anual SUT",
@@ -3007,7 +3007,7 @@
     // PAGE 2: Clean Single-Block TOC + Section 1 (flows naturally, zero empty whitespace!)
     parts.push(tocPageXml([
       ["1. Introducción, Antecedentes y Objetivos", "Propósito institucional, régimen por nómina y objetivos técnicos."],
-      ["2. Marco Legal y Normativo Vigente (Ecuador 2026)", "D.E. 255, MDT-2024-196, MDT-2025-102/186, CC 99-22-IN/26, SISAT y LOPDP/SPDP."],
+      ["2. Marco Legal y Normativo Vigente (Ecuador)", "D.E. 255, MDT-2024-196, MDT-2025-102/186, CC 99-22-IN/26, SISAT y LOPDP/SPDP."],
       ["3. Metodología, Baremo MDT-58, Fiabilidad y Matriz Cualitativa 3B", "Arquitectura 0-PII en origen, baremo protector, alfa de Cronbach, sociodemográficos y Art. 28.1."],
       ["4. Resultado Global MDT-58", "Puntaje global (58-232) y distribución porcentual en 3 niveles."],
       ["5. Las 8 Dimensiones Oficiales (Insumo Matriz IPER)", "Gráficos 310 DPI priorizados y tabla semáforo para Matriz IPER (D.E. 255)."],
@@ -3022,7 +3022,7 @@
     parts.push(pXml("Objetivo general: Identificar, evaluar y gestionar los factores de riesgo psicosocial en las ocho dimensiones oficiales del trabajo mediante acciones preventivas primarias, secundarias y terciarias verificables, protegiendo la salud mental, seguridad y bienestar de todo el personal.", { before: 30, after: 30 }));
     parts.push(pXml("Objetivos específicos: (1) Aplicar el Cuestionario Oficial MDT-58 bajo recolección anónima en origen (0-PII) y garantía de k-anonimato (k >= 5); (2) Integrar la matriz cualitativa base (Art. 28.1) y el diagnóstico cuantitativo por 8 dimensiones, 8 subdimensiones D8 (PEDVAL) y áreas IPER; y (3) Ejecutar el Programa Anual con indicadores de Ejecución, Cobertura, Eficacia/Impacto e Indicadores Cualitativos (Art. 28.7 Anexo 3).", { before: 20, after: 60 }));
 
-    parts.push(h2Xml("2. Marco Legal y Normativo Vigente (Ecuador · 2026)", false));
+    parts.push(h2Xml("2. Marco Legal y Normativo Vigente (Ecuador)", false));
     parts.push(tblXml(
       ["Cuerpo normativo vigente", "Disposición aplicable al diagnóstico y programa psicosocial"],
       [
@@ -3397,7 +3397,7 @@
 
     // SECTION 9: Dynamic Signatures by Company Size (1.34 cm tall rows, clean bottom-border signature cells!)
     parts.push(h2Xml("9. Firmas Reglamentarias de Responsabilidad (" + tier.sizeLabel + " · D.E. 255 / SISAT)", false));
-    parts.push(pXml("Los suscritos aprueban y avalan el presente Documento Maestro (Informe Técnico MDT-58 y Programa Anual de Prevención de Riesgos Psicosociales 2026) para su ejecución, socialización y respaldo ante inspecciones del Ministerio del Trabajo y del Ministerio de Salud Pública.", { size: 16, color: "334155", keepNext: true, before: 18, after: 45 }));
+    parts.push(pXml("Los suscritos aprueban y avalan el presente Documento Maestro (Informe Técnico MDT-58 y Programa Anual de Prevención de Riesgos Psicosociales " + new Date().getFullYear() + ") para su ejecución, socialización y respaldo ante inspecciones del Ministerio del Trabajo y del Ministerio de Salud Pública.", { size: 16, color: "334155", keepNext: true, before: 18, after: 45 }));
     parts.push(tblXml(
       ["Rol reglamentario (" + tier.sizeLabel + ")", "Nombre completo y registro SENESCYT / MSP / ACESS", "Firma y sello"],
       buildEcuadorSignatureRows(tier, org),
@@ -3471,7 +3471,7 @@
 
     // ANEXO 3: Ecuador-only Cryptographic Audit Block (ZERO "STPS México"!)
     appendAuditBlock(parts, opts.audit, "ec");
-    return packageDocx(parts, "Documento Maestro MDT-58 y Programa SUT 2026 - BIVEC", media, { _async: !!opts._async });
+    return packageDocx(parts, "Documento Maestro MDT-58 y Programa SUT " + new Date().getFullYear() + " - BIVEC", media, { _async: !!opts._async });
   }
 
   // Upgraded Separate Quarterly Monitoring Annex (Full D1-D8 + 4 SUT KPIs + SISAT/PEDVAL + Sign-off!)
@@ -3537,7 +3537,7 @@
       14,
       { keepTogether: true, compact: true, rowHeight: 540 }
     ));
-    return packageDocx(parts, "Anexo Seguimiento Trimestral SUT 2026 - BIVEC", [], { noTitlePg: true, _async: !!opts._async });
+    return packageDocx(parts, "Anexo Seguimiento Trimestral SUT " + new Date().getFullYear() + " - BIVEC", [], { noTitlePg: true, _async: !!opts._async });
   }
 
   function bandStyleIdx(label) {
@@ -3571,8 +3571,8 @@
         freezeRow: 1,
         colWidths: [36, 56],
         rows: [
-          ["Campo de control SUT / SISAT 2026", "Valor registrado"],
-          ["Normativa vigente 2026", "D.E. 255 (2024), AM MDT-2024-196 (Arts. 19-20 y Anexo 3 Art. 28), AM MDT-2025-102/186, CC 99-22-IN/26, AM MSP 00004-2026 (SISAT), LOPDP/SPDP 2026"],
+          ["Campo de control SUT / SISAT", "Valor registrado"],
+          ["Normativa vigente", "D.E. 255 (2024), AM MDT-2024-196 (Arts. 19-20 y Anexo 3 Art. 28), AM MDT-2025-102/186, CC 99-22-IN/26, AM MSP 00004-2026 (SISAT), LOPDP/SPDP 2026"],
           ["Razón social / RUC", cleanVal(org.name, "[POR CONSIGNAR]") + " · RUC: " + cleanVal(org.ruc, "[POR CONSIGNAR]")],
           ["Régimen SST / SUT (D.E. 255)", tier.sutCoverBadge.t],
           ["Categoría SISAT (AM MSP 00004-2026)", tier.sisat.badge.t],
@@ -3623,7 +3623,7 @@
         freezeRow: 1,
         colWidths: [38, 16, 16, 18, 22, 36],
         rows: [
-          ["Indicador oficial SUT / Anexo 3 (2026)", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula / Criterio legal"],
+          ["Indicador oficial SUT / Anexo 3", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula / Criterio legal"],
           ["1. Ejecución (%) · Art. 19 SUT", { f: 'COUNTIF(Plan_SUT_Cualitativo!F2:F' + planEndRow + ',"Ejecutado")', v: 0, s: 5 }, { f: 'COUNTA(Plan_SUT_Cualitativo!C2:C' + planEndRow + ')', v: planDimList.length + 2, s: 5 }, { f: 'IF(C2>0,B2/C2,0)', v: 0, s: 4 }, { f: 'IF(D2>=0.9,"Óptimo (>=90%)",IF(D2>=0.7,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Actividades ejecutadas / Planificadas) x 100"],
           ["2. Cobertura (%) · Art. 19 SUT", { v: evalN, s: 6 }, { v: nominaN, s: 6 }, { f: 'IF(C3>0,MIN(1,B3/C3),0)', v: Math.min(1, evalN / nominaN), s: 4 }, { f: 'IF(D3>=0.95,"Óptimo",IF(D3>=0.8,"En seguimiento","Crítico"))', v: evalN / nominaN >= 0.95 ? "Óptimo" : "En seguimiento", s: 2 }, "(Trabajadores alcanzados / Nómina IESS) x 100"],
           ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: "", s: 6 }, { v: isGroup && !isGlobalSuppressed ? res.global.pctAlto : 0, s: 3 }, { f: 'IF(OR(C4=0,B4=""),0,(C4-B4)/C4)', v: 0, s: 4 }, { f: 'IF(C4=0,"Óptimo",IF(B4="","Pendiente re-eval.",IF(D4>=0.2,"Óptimo","En seguimiento")))', v: "Pendiente re-eval.", s: 2 }, "((% Alto Base - % Alto Re-eval.) / % Alto Base) x 100 · Ingrese B4 tras re-evaluación"],
@@ -3765,8 +3765,8 @@
 
     // Sheet 1: 01_Resumen_MDT58 (Live linked to 02_Captura_Grupal!)
     var resRows = [
-      [{ v: "PLANTILLA AUTOCALIFICABLE MDT-58 ECUADOR 2026 (100 % SIN MACROS VBA · BIVEC OPEN LAB)", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }],
-      ["Ficha de control (celdas azules editables)", "Dato / Fórmula", "Nota legal Ecuador 2026", "", "", "", ""],
+      [{ v: "PLANTILLA AUTOCALIFICABLE MDT-58 ECUADOR (100 % SIN MACROS VBA · BIVEC OPEN LAB)", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }],
+      ["Ficha de control (celdas azules editables)", "Dato / Fórmula", "Nota legal Ecuador", "", "", "", ""],
       ["Razón social / Institución", { v: "[ESCRIBIR RAZÓN SOCIAL]", s: 6 }, "Uso interno SST / SUT (D.E. 255 / AM MDT-2024-196)", "", "", "", ""],
       ["Nómina IESS activa (total trabajadores)", { v: 25, s: 6 }, "1-9: exento SUT PEDVAL | 10-49: Delegado SST | 50+: Comité Paritario", "", "", "", ""],
       ["Evaluados completos (58 ítems respondidos)", { f: "COUNT('02_Captura_Grupal'!BQ" + capFirstRow + ":BQ" + capLastRow + ")", v: 0, s: 5 }, "Cuenta solo protocolos completos (evita sesgos por celdas vacías)", "", "", "", ""],
@@ -3827,7 +3827,7 @@
 
     // Sheet 3: 03_Indicadores_SUT_4KPI
     var kpiRows = [
-      ["Indicador Oficial SUT / Anexo 3 (AM MDT-2024-196 · 2026)", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula y criterio normativo"],
+      ["Indicador Oficial SUT / Anexo 3 (AM MDT-2024-196)", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula y criterio normativo"],
       ["1. Ejecución (%) · Art. 19 SUT", { f: 'COUNTIF(\'04_Matriz_Cualitativa_Plan\'!G2:G11,"Ejecutado")', v: 0, s: 5 }, { f: 'COUNTA(\'04_Matriz_Cualitativa_Plan\'!C2:C11)', v: 10, s: 5 }, { f: 'IF(C2>0,B2/C2,0)', v: 0, s: 4 }, { f: 'IF(D2>=0.9,"Óptimo (>=90%)",IF(D2>=0.7,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Actividades ejecutadas en Hoja 4 / Planificadas) x 100"],
       ["2. Cobertura (%) · Art. 19 SUT", { f: "'01_Resumen_MDT58'!B5", v: 0, s: 5 }, { f: "'01_Resumen_MDT58'!B4", v: 25, s: 5 }, { f: 'IF(C3>0,MIN(1,B3/C3),0)', v: 0, s: 4 }, { f: 'IF(D3>=0.95,"Óptimo",IF(D3>=0.8,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Evaluados completos / Nómina IESS) x 100 (<= 100 %)"],
       ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: "", s: 6 }, { v: 0, s: 6 }, { f: 'IF(OR(C4=0,B4=""),0,(C4-B4)/C4)', v: 0, s: 4 }, { f: 'IF(OR(C4=0,B4=""),"Pendiente re-eval.",IF(D4>=0.2,"Óptimo","En seguimiento"))', v: "Pendiente re-eval.", s: 2 }, "((% Alto Línea Base - % Alto Re-eval.) / % Alto Base) x 100 · Ingrese B4 tras re-evaluación"],
@@ -3851,7 +3851,7 @@
 
     // Sheet 6: 06_Guia_LOPDP_y_SUT
     var guiaRows = [
-      ["Guía Rápida de Cumplimiento Legal Ecuador 2026 (BIVEC Open Lab)", "Detalle operativo"],
+      ["Guía Rápida de Cumplimiento Legal Ecuador (BIVEC Open Lab)", "Detalle operativo"],
       ["1. Cero Macros VBA", "Esta plantilla funciona en Excel Windows, macOS, LibreOffice Calc y Google Sheets sin habilitar macros."],
       ["2. Umbrales reales D.E. 255 + MDT-2025-186", "1 a 9 trabajadores: exento registro SUT de PEDVAL, participación directa | 10 a 49 trabajadores: Delegado SST + registro obligatorio SUT | 50+ trabajadores: Comité SST Paritario (3+3) + registro obligatorio SUT."],
       ["3. Categorías SISAT (AM MSP 00004-2026)", "Cat. I (1-24 riesgo medio/alto; bajo riesgo exento Art. 25), Cat. II (25-49), Cat. III (50-99 o <50 en alto riesgo), Cat. IV (100-199 permanente), Cat. V (200+ permanente; psicólogo obligatorio >= 300)."],
@@ -3956,7 +3956,7 @@
 
   function buildMdt58ZipBundle(opts) {
     opts = opts || {};
-    var readme = "CARPETA DE INSPECCION SUT ECUADOR 2026 (BIVEC OPEN LAB v6.0)\r\n============================================================\r\n1) 01_Documento_Maestro_MDT58_y_Programa_SUT_2026.docx : Documento maestro unificado (Portada ejecutiva, Indice automatico, Marco legal 2026, Matriz Cualitativa 3B Art. 28.1, Graficos 310 DPI, 8 Dimensiones IPER, Bloque PEDVAL 3 niveles + 4 ejes/4 espacios, Mapa de Calor k>=5, Evaluacion Especifica Art. 28.3, 4 Indicadores SUT, Plan inteligente por items criticos, Gantt 12 meses, Firmas dinamicas D.E. 255 / SISAT, Anexo 1 y Anexo 2 Acta).\r\n2) 02_Anexo_Seguimiento_Trimestral_SUT_Q1_Q4.docx : Anexo editable Q1-Q4 (4 KPIs SUT, D1-D8, verificacion SISAT/PEDVAL y cierre).\r\n3) 03_Matriz_Operativa_SUT_IPER_y_SPSS_Protegida.xlsx : Libro Excel sin macros con 4 KPIs SUT con formulas vivas, Plan cualitativo, frecuencias 58 items, Heatmap IPER y matriz SPSS protegida k>=5.\r\n4) 04_Resumen_Ejecutivo_Gerencial.pdf y 05_Cartel_QR_Imprimible_A4.pdf (cuando incluidos).\r\n";
+    var readme = "CARPETA DE INSPECCION SUT ECUADOR " + new Date().getFullYear() + " (BIVEC OPEN LAB v6.0)\r\n============================================================\r\n1) 01_Documento_Maestro_MDT58_y_Programa_SUT_" + new Date().getFullYear() + ".docx : Documento maestro unificado (Portada ejecutiva, Indice automatico, Marco legal, Matriz Cualitativa 3B Art. 28.1, Graficos 310 DPI, 8 Dimensiones IPER, Bloque PEDVAL 3 niveles + 4 ejes/4 espacios, Mapa de Calor k>=5, Evaluacion Especifica Art. 28.3, 4 Indicadores SUT, Plan inteligente por items criticos, Gantt 12 meses, Firmas dinamicas D.E. 255 / SISAT, Anexo 1 y Anexo 2 Acta).\r\n2) 02_Anexo_Seguimiento_Trimestral_SUT_Q1_Q4.docx : Anexo editable Q1-Q4 (4 KPIs SUT, D1-D8, verificacion SISAT/PEDVAL y cierre).\r\n3) 03_Matriz_Operativa_SUT_IPER_y_SPSS_Protegida.xlsx : Libro Excel sin macros con 4 KPIs SUT con formulas vivas, Plan cualitativo, frecuencias 58 items, Heatmap IPER y matriz SPSS protegida k>=5.\r\n4) 04_Resumen_Ejecutivo_Gerencial.pdf y 05_Cartel_QR_Imprimible_A4.pdf (cuando incluidos).\r\n";
     if (opts._async) {
       var aOpts = Object.assign({}, opts, { _async: true });
       return Promise.all([
@@ -3965,24 +3965,24 @@
         Promise.resolve(buildMdt58Xlsx(aOpts))
       ]).then(function (arr) {
         var entries = [
-          { name: "01_Documento_Maestro_MDT58_y_Programa_SUT_2026.docx", content: arr[0] },
+          { name: "01_Documento_Maestro_MDT58_y_Programa_SUT_" + new Date().getFullYear() + ".docx", content: arr[0] },
           { name: "02_Anexo_Seguimiento_Trimestral_SUT_Q1_Q4.docx", content: arr[1] },
           { name: "03_Matriz_Operativa_SUT_IPER_y_SPSS_Protegida.xlsx", content: arr[2] }
         ];
         if (opts.pdfBytes) entries.push({ name: "04_Resumen_Ejecutivo_Gerencial.pdf", content: opts.pdfBytes });
         if (opts.qrPdfBytes) entries.push({ name: "05_Cartel_QR_Imprimible_A4.pdf", content: opts.qrPdfBytes });
-        entries.push({ name: "LEEME_Carpeta_SUT_2026.txt", content: readme });
+        entries.push({ name: "LEEME_Carpeta_SUT_" + new Date().getFullYear() + ".txt", content: readme });
         return buildZipCompressed(entries);
       });
     }
     var entriesSync = [
-      { name: "01_Documento_Maestro_MDT58_y_Programa_SUT_2026.docx", content: buildMdt58TecnicoDocx(opts) },
+      { name: "01_Documento_Maestro_MDT58_y_Programa_SUT_" + new Date().getFullYear() + ".docx", content: buildMdt58TecnicoDocx(opts) },
       { name: "02_Anexo_Seguimiento_Trimestral_SUT_Q1_Q4.docx", content: buildMdt58PlanSutDocx(opts) },
       { name: "03_Matriz_Operativa_SUT_IPER_y_SPSS_Protegida.xlsx", content: buildMdt58Xlsx(opts) }
     ];
     if (opts.pdfBytes) entriesSync.push({ name: "04_Resumen_Ejecutivo_Gerencial.pdf", content: opts.pdfBytes });
     if (opts.qrPdfBytes) entriesSync.push({ name: "05_Cartel_QR_Imprimible_A4.pdf", content: opts.qrPdfBytes });
-    entriesSync.push({ name: "LEEME_Carpeta_SUT_2026.txt", content: readme });
+    entriesSync.push({ name: "LEEME_Carpeta_SUT_" + new Date().getFullYear() + ".txt", content: readme });
     return buildZip(entriesSync);
   }
 
@@ -4188,10 +4188,10 @@
       return dlAsync(buildNom035ZipBundle, opts, "Carpeta_Oficial_NOM035_STPS_BIVEC.zip", "application/zip");
     },
     downloadMdt58TecnicoDocx: function (opts) {
-      return dlAsync(buildMdt58TecnicoDocx, opts, "Documento_Maestro_MDT58_Programa_SUT_2026_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      return dlAsync(buildMdt58TecnicoDocx, opts, "Documento_Maestro_MDT58_Programa_SUT_" + new Date().getFullYear() + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     },
     downloadMdt58PlanSutDocx: function (opts) {
-      return dlAsync(buildMdt58PlanSutDocx, opts, "Anexo_Seguimiento_Trimestral_SUT_2026_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      return dlAsync(buildMdt58PlanSutDocx, opts, "Anexo_Seguimiento_Trimestral_SUT_" + new Date().getFullYear() + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     },
     downloadMdt58Xlsx: function (opts) {
       return dlAsync(buildMdt58Xlsx, opts, "Resultados_MDT58_SUT_Ecuador_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -4200,7 +4200,7 @@
       return dlAsync(buildMdt58FormulaTemplateXlsx, {}, "Plantilla_Autocalificable_MDT58_Ecuador_SinMacros_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     },
     downloadMdt58ZipBundle: function (opts) {
-      return dlAsync(buildMdt58ZipBundle, opts, "Carpeta_Oficial_SUT_2026_Ecuador_BIVEC.zip", "application/zip");
+      return dlAsync(buildMdt58ZipBundle, opts, "Carpeta_Oficial_SUT_" + new Date().getFullYear() + "_Ecuador_BIVEC.zip", "application/zip");
     },
     downloadParticipationReceiptDocx: function (opts) {
       return dlAsync(buildParticipationReceiptDocx, opts, "Constancia_Participacion_Anonima_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");

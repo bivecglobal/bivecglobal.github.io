@@ -322,15 +322,15 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v474" />
-  <script src="/shared/bivec-chrome.js?v=20261231v474" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v475" />
+  <script src="/shared/bivec-chrome.js?v=20261231v475" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
-  <script src="/shared/bivec-movil.js?v=20261231v474" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261231v475" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
@@ -586,10 +586,11 @@
   <!-- BLOQUE 4: BITACORA PUBLICA DE AUDITORIAS Y CORRECCIONES -->
   <section id="bitacora" class="tr-sec" aria-labelledby="trBit">
     <h2 id="trBit">3. ¿Qué hemos corregido?</h2>
-    <p class="tr-lead">Lista de errores arreglados y cambios importantes, del más reciente al más antiguo. Diciembre de 2026.</p>
+    <p class="tr-lead">Lista de errores arreglados y cambios importantes, del más reciente al más antiguo. Las fechas sin año son de diciembre de 2026.</p>
     <ol class="tr-log card">
-      <li><time>1 ene</time><div><strong>DASS-21: solo en PDF</strong><p>Quitamos el test en línea en los 4 idiomas porque sus autores piden no ofrecerlo en webs abiertas al público. Quedan el cuestionario en PDF, la hoja de corrección y los puntos de corte.</p></div></li>
-      <li><time>1 ene</time><div><strong>PDF para imprimir corregidos en los 4 idiomas</strong><p>El WHO-5 ordena sus opciones de 0 a 5, el CBI-19 da a cada bloque sus propias opciones y la escala SWLS explica qué significa cada número. También se corrigió la licencia del WHO-5: es de la OMS, no de dominio público.</p></div></li>
+      <li><time datetime="2027-01-01">1 ene 2027</time><div><strong>La web ya no se queda en un año viejo</strong><p>El año del pie cambia solo en los 4 idiomas y el informe de Ecuador lleva el año en que se genera. Quitamos 2026 de títulos, plantillas e imágenes que no lo necesitaban.</p></div></li>
+      <li><time datetime="2027-01-01">1 ene 2027</time><div><strong>DASS-21: solo en PDF</strong><p>Quitamos el test en línea en los 4 idiomas porque sus autores piden no ofrecerlo en webs abiertas al público. Quedan el cuestionario en PDF, la hoja de corrección y los puntos de corte.</p></div></li>
+      <li><time datetime="2027-01-01">1 ene 2027</time><div><strong>PDF para imprimir corregidos en los 4 idiomas</strong><p>El WHO-5 ordena sus opciones de 0 a 5, el CBI-19 da a cada bloque sus propias opciones y la escala SWLS explica qué significa cada número. También se corrigió la licencia del WHO-5: es de la OMS, no de dominio público.</p></div></li>
       <li><time>31 dic</time><div><strong>Guías de Ecuador al día para 2027 y Operación 10x</strong><p>Las multas por riesgo psicosocial ya usan el salario básico de $500 (2027). Nueva página de carreras en Ecuador, 48 PDFs imprimibles en 4 idiomas, diagrama CONSORT 2025, 71 tarjetas OG y modo offline (PWA).</p></div></li>
       <li><time>31 dic</time><div><strong>Empezar un test cuesta un paso menos</strong><p>En celular, el botón para empezar ya se ve al abrir la página en los cuatro idiomas. Los registros mostraban que ahí se iba parte de la gente. Además, ver un ejemplo ya no se cuenta como test terminado.</p></div></li>
       <li><time>31 dic</time><div><strong>Resultados más fáciles de leer en el celular</strong><p>Ninguna letra baja de 13 píxeles en las herramientas, las cifras van en una sola franja, las tablas cortas se ven completas y la revisión de encuestas usa todo el ancho. Menos cuadros y menos palabras, en cuatro idiomas.</p></div></li>

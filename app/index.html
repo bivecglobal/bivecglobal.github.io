@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261231v467" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261231v475" defer></script>
 <script src="/shared/bivec-logos.js?v=20261231v467" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261231v467" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261231v475" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -721,7 +721,7 @@
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
             <button type="button" class="cselect-opt" data-family="mdt58" onclick="pickEvalFamily('mdt58',this)">
-              <span><strong>Riesgo Psicosocial Ecuador (MDT-58 · SUT 2026)</strong><small style="display:block;font-size:0.8125rem;color:var(--muted);font-weight:400;">58 ítems · D.E. 255 / MDT-2025-102 · Word y Plan SUT</small></span>
+              <span><strong>Riesgo Psicosocial Ecuador (MDT-58 · SUT)</strong><small style="display:block;font-size:0.8125rem;color:var(--muted);font-weight:400;">58 ítems · D.E. 255 / MDT-2025-102 · Word y Plan SUT</small></span>
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
           </div>
@@ -2383,7 +2383,7 @@ function renderMain() {
         <div class="cat-card acc-rose">
           <div>
             <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-              <span class="tag ok"><span class="dot"></span>Ecuador · SUT 2026</span>
+              <span class="tag ok"><span class="dot"></span>Ecuador · SUT</span>
               <span class="tag">58 ítems</span>
             </div>
             <h3>Riesgo laboral en Ecuador (MDT-58)</h3>
@@ -3251,7 +3251,7 @@ function pickEvalFamily(fam, btn) {
                   : (fam === "nom035"
                       ? "NOM-035 México (STPS · Guías I, II y III)"
                       : (fam === "mdt58"
-                          ? "Riesgo Psicosocial Ecuador (MDT-58 · SUT 2026)"
+                          ? "Riesgo Psicosocial Ecuador (MDT-58 · SUT)"
                           : "Big Five · Personalidad (120 preguntas)")))));
   }
   document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
@@ -3364,7 +3364,7 @@ function syncEvalInstrument() {
     if (fam === "nom035") {
       capNote.innerHTML = '<strong>Hasta 9 trabajadores:</strong> 1 estudio piloto gratis ($0) · Guía I ATS siempre gratis. <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta NOM-035 (.zip) por <strong>$29 USD (~$580 MXN)</strong> pago único. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else if (fam === "mdt58") {
-      capNote.innerHTML = '<strong>Microempresa (1–9 trab. · MDT-2025-186):</strong> 1 estudio piloto gratis ($0). <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta SUT 2026 (.zip) por <strong>$29 USD</strong> pago único. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
+      capNote.innerHTML = '<strong>Microempresa (1–9 trab. · MDT-2025-186):</strong> 1 estudio piloto gratis ($0). <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta SUT (.zip) por <strong>$29 USD</strong> pago único. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else {
       capNote.innerHTML = 'Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button>';
     }
