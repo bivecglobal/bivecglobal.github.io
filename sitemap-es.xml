@@ -1488,4 +1488,10 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/diagramme-consort-2025/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
   </url>
+  <url>
+    <loc>https://somosbivec.com/orientacion-vocacional/ecuador/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

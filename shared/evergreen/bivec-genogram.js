@@ -356,6 +356,7 @@
       }
       lastSvg = buildSvg(data, T);
       stage.innerHTML = lastSvg.svg;
+      stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
       var prevF = selFrom.value, prevT = selTo.value;
       var opts = data.members.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + ' (G' + (m.gen + 1) + ')</option>'; }).join("");
       selFrom.innerHTML = opts;

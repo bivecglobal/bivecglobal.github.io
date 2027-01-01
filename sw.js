@@ -9,7 +9,7 @@ const CORE_SHELL = [
   "/shared/bivec-chrome.css?v=20261231v473",
   "/shared/bivec-chrome.js?v=20261231v473",
   "/shared/bivec-movil.css?v=20261231v467",
-  "/shared/bivec-movil.js?v=20261231v467",
+  "/shared/bivec-movil.js?v=20261231v473",
   "/shared/evergreen/bivec-ooxml-kit.js?v=20261231v473"
 ];
 

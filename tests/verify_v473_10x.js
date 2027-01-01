@@ -91,7 +91,7 @@ check("2. 4 CONSORT 2025 pages + 2 Table 1 Guides (EN/FR) + 4-way Table 1 hrefla
     }
   }
   const smCount = (read("sitemap.xml").match(/<loc>/g) || []).length;
-  assert(smCount >= 333, `Expected >= 333 URLs in sitemap.xml, got ${smCount}`);
+  assert(smCount >= 334, `Expected >= 334 URLs in sitemap.xml, got ${smCount}`);
   const cat = JSON.parse(read("catalog-source.json"));
   assert.strictEqual(cat.inventory.sitemap_html_urls, smCount);
   const cmdk = require(path.join(ROOT, "shared/bivec-cmdk.js"));

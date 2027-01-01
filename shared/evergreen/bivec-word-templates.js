@@ -4,7 +4,7 @@
 
   var COPY = {
     es: {
-      badges: ["Archivos Word (.docx) puros ISO 29500", "Sin registro · Sin suscripción · 0 PII", "Listos para Word, Google Docs y LibreOffice"],
+      badges: ["Archivos Word (.docx) puros ISO 29500", "Sin registro · Sin suscripción", "Listos para Word, Google Docs y LibreOffice"],
       customTitle: "Personaliza el encabezado antes de descargar (opcional)",
       fTitle: "Título del documento / tesis / consulta",
       fAuthor: "Autor(a) o profesional",
@@ -23,7 +23,7 @@
       ]
     },
     en: {
-      badges: ["Pure ISO 29500 Word (.docx) files", "No sign-up · No paywall · 0-PII", "Ready for Word, Google Docs & LibreOffice"],
+      badges: ["Pure ISO 29500 Word (.docx) files", "No sign-up · No paywall", "Ready for Word, Google Docs & LibreOffice"],
       customTitle: "Customize document header before download (optional)",
       fTitle: "Document / manuscript / clinic title",
       fAuthor: "Author or clinician",
@@ -42,7 +42,7 @@
       ]
     },
     pt: {
-      badges: ["Arquivos Word (.docx) puros ISO 29500", "Sem cadastro · Sem assinatura · 0 PII", "Prontos para Word, Google Docs e LibreOffice"],
+      badges: ["Arquivos Word (.docx) puros ISO 29500", "Sem cadastro · Sem assinatura", "Prontos para Word, Google Docs e LibreOffice"],
       customTitle: "Personalize o cabeçalho antes de baixar (opcional)",
       fTitle: "Título do TCC, artigo ou documento clínico",
       fAuthor: "Autor(a) ou psicólogo(a)",
@@ -61,7 +61,7 @@
       ]
     },
     fr: {
-      badges: ["Fichiers Word (.docx) conformes ISO 29500", "Sans inscription · Sans abonnement · 0 PII", "Prêts pour Word, Google Docs et LibreOffice"],
+      badges: ["Fichiers Word (.docx) conformes ISO 29500", "Sans inscription · Sans abonnement", "Prêts pour Word, Google Docs et LibreOffice"],
       customTitle: "Personnaliser l'en-tête avant téléchargement (optionnel)",
       fTitle: "Titre du mémoire, article ou document clinique",
       fAuthor: "Auteur(e) ou clinicien(ne)",
@@ -131,7 +131,7 @@
         fr: [["S — Subjectif", "Propos du patient, symptômes rapportés, événements de la semaine, retour sur les exercices :"], ["O — Objectif", "Observations cliniques, affects, scores d'échelles (ex. PHQ-9 / GAD-7 / DASS-21) :"], ["A — Analyse", "Hypothèses cliniques, évolution depuis la dernière séance, évaluation du risque :"], ["P — Plan", "Interventions menées, objectifs inter-séances, date du prochain rendez-vous :"]]
       }[lang];
       var soapH = { es: ["SOAP", "Registro clínico"], en: ["SOAP", "Clinical notes"], pt: ["SOAP", "Registro clínico"], fr: ["SOAP", "Notes cliniques"] }[lang] || ["SOAP", "Clinical notes"];
-      var soapNote = { es: "BIVEC Open Lab · Plantilla editable 0-PII (somosbivec.com)", en: "BIVEC Open Lab · 0-PII Editable Template (somosbivec.com)", pt: "BIVEC Open Lab · Modelo editável 0-PII (somosbivec.com)", fr: "BIVEC Open Lab · Modèle éditable 0-PII (somosbivec.com)" }[lang] || "BIVEC Open Lab (somosbivec.com)";
+      var soapNote = { es: "BIVEC Open Lab · Plantilla editable (somosbivec.com)", en: "BIVEC Open Lab Editable Template (somosbivec.com)", pt: "BIVEC Open Lab · Modelo editável (somosbivec.com)", fr: "BIVEC Open Lab · Modèle éditable (somosbivec.com)" }[lang] || "BIVEC Open Lab (somosbivec.com)";
       return Object.assign({}, margins, {
         blocks: headerBlock.concat([
           { type: "table", headers: soapH, rows: S },
