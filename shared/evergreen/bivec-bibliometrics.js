@@ -48,7 +48,7 @@
       packTitle: "Paquete Editorial Bibliométrico (.zip) — Listo para Tesis o Revista",
       packDesc: "El análisis bibliométrico completo, los mapas de coocurrencia y Callon, Bradford, Lotka, h/g-index, VOSviewer JSON y Gephi GEXF son 100 % gratis. Genera en 1 clic tu paquete editorial completo:",
       packBullets: [
-        "Word (.docx) editables APA 7 con Mapa de Red 600 DPI + Mapa Temático Callon + Producción Anual + Tablas de Bradford, Autores y Países + texto de Métodos y Resultados",
+        "Word (.docx) editable APA 7 con Mapa de Red 600 DPI + Mapa Temático Callon + Producción Anual + Tablas de Bradford, Autores y Países + texto de Métodos y Resultados",
         "Figuras en alta resolución 600 DPI (.png) sin marcas de agua + SVG vectoriales + archivos nativos VOSviewer (.json) y Gephi (.gexf)",
         "Excel (.xlsx) de 5 hojas (Resumen, Producción Anual, Bradford/Fuentes, Autores h/g, Países SCP/MCP) + script R (bibliometrix)",
         "Certificado local SHA-256 (0 bytes enviados · apto tesis, TFG/TFM y comité científico)"
@@ -569,7 +569,7 @@
       } else if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open({
           trigger: "biblio_pub_kit",
-          studyTitle: T.packTitle,
+          studyTitle: T.packTitle.split("—")[0].trim(),
           onUnlock: function () {
             try { localStorage.setItem("bivec:unlock:biblio_pub_kit", "1"); } catch (e) {}
             generatePubKitZip();

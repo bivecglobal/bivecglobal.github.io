@@ -89,7 +89,7 @@ check("4. All 4 Jewel #3 0-PII Sociogram HTML pages (ES/EN/PT/FR): SEO limits, 0
     assert(title.length <= 60, `${rel} title > 60 (${title.length})`);
     assert(desc.length <= 160, `${rel} desc > 160 (${desc.length})`);
     assert(h.includes('data-bvc-workbench="1"'));
-    assert(h.includes("bivec-paywall.js?v=20270101v488"));
+    assert(h.includes("bivec-paywall.js?v=20270101v489"));
     assert(!/Carpeta Oficial|HIPAA|Paddle|PayPal/i.test(h));
     const og = (h.match(/property="og:image"\s+content="https:\/\/somosbivec\.com([^"]+)"/) || [, ""])[1];
     assert(og.endsWith(".png") && fs.existsSync(path.join(ROOT, og.slice(1))), `${rel} missing PNG og ${og}`);

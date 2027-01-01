@@ -450,8 +450,8 @@
             term: "pago único · sin suscripción · 100 % local en tu navegador",
             cta: "Desbloquear Paquete Editorial ($29 USD)",
             bullets: isMeta
-              ? ["Word (.docx) editables APA 7 con Forest, Funnel y Bubble Plot 600 DPI, Tabla 1 y texto de Métodos/Resultados", "Figuras 600 DPI (.png) sin marcas de agua + SVG vectoriales para revista o tesis", "Excel (.xlsx) multi-hoja + scripts R (metafor) y Python reproducibles", "Certificado local SHA-256 (0 bytes enviados)"]
-              : ["Word (.docx) editables APA 7 con Mapa de Red 600 DPI, Mapa Temático Callon y tablas Bradford/Autores", "Figuras 600 DPI (.png) sin marcas de agua + SVG + VOSviewer (.json) y Gephi (.gexf)", "Excel (.xlsx) de 5 hojas + script R (bibliometrix)", "Certificado local SHA-256 (0 bytes enviados)"],
+              ? ["Word (.docx) editable APA 7 con Forest, Funnel y Bubble Plot 600 DPI, Tabla 1 y texto de Métodos/Resultados", "Figuras 600 DPI (.png) sin marcas de agua + SVG vectoriales para revista o tesis", "Excel (.xlsx) multi-hoja + scripts R (metafor) y Python reproducibles", "Certificado local SHA-256 (0 bytes enviados)"]
+              : ["Word (.docx) editable APA 7 con Mapa de Red 600 DPI, Mapa Temático Callon y tablas Bradford/Autores", "Figuras 600 DPI (.png) sin marcas de agua + SVG + VOSviewer (.json) y Gephi (.gexf)", "Excel (.xlsx) de 5 hojas + script R (bibliometrix)", "Certificado local SHA-256 (0 bytes enviados)"],
             switchLabel: "¿Publicas varios artículos o diriges un grupo? Ver BIVEC Pro ($149 USD/año)",
             switchTo: "pro_annual"
           }
@@ -513,7 +513,7 @@
             term: "pago único · sin suscripción · 0-PII local (LOPDGDD / RGPD)",
             cta: "Desbloquear Dossier ($29 USD)",
             bullets: [
-              "Informe Word (.docx) editables con sello 0-PII, gráficos 600 DPI (Diana + Cuadrantes Z), alertas ISI y grupos equilibrados",
+              "Informe Word (.docx) editable con sello 0-PII, gráficos 600 DPI (Diana + Cuadrantes Z), alertas ISI y grupos equilibrados",
               "Figuras 600 DPI (.png) sin marcas de agua + vectores SVG editables",
               "Excel (.xlsx) multi-hoja (Coie-Dodge/Moreno/ISI, ONA Brandes, Silos E-I por departamento y Grupos Equilibrados)",
               "Ficha A4 imprimible 0-PII en papel + script reproducible R (igraph) · 0 bytes enviados"
@@ -818,7 +818,7 @@
       passTab: "Pase de Estudio", passSub: "$29 USD pago único",
       proTab: "BIVEC Pro", proSub: "$149 USD / año", choosePlan: "Elegir plan",
       lblGroup: "Grupo:", lblKit: "Paquete:", lblApply: "Se aplicará a:", lblSpace: "Espacio:",
-      proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF →",
+      proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF\u00A0→",
       trustPass: "Pago único vía Creem (tarjeta, Google/Apple Pay) · Sin suscripción · Reembolso 14 días",
       trustPro: "Plan anual vía Creem (tarjeta, Google/Apple Pay) · Cancelas cuando quieras · Reembolso 14 días",
       reqBadge: "Activación directa", reqTitle: "Activar:",
@@ -861,7 +861,7 @@
       passTab: "Passe Único", passSub: "$29 USD pagamento único",
       proTab: "BIVEC Pro", proSub: "$149 USD / ano", choosePlan: "Escolher plano",
       lblGroup: "Grupo:", lblKit: "Pacote:", lblApply: "Aplicado a:", lblSpace: "Espaço:",
-      proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF →",
+      proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF\u00A0→",
       trustPass: "Pagamento único via Creem (cartão, Google/Apple Pay) · Sem assinatura · Reembolso 14 dias",
       trustPro: "Plano anual via Creem (cartão, Google/Apple Pay) · Cancele quando quiser · Reembolso 14 dias",
       reqBadge: "Ativação direta", reqTitle: "Ativar:",
@@ -904,7 +904,7 @@
       passTab: "One-Time Pass", passSub: "$29 USD one-time",
       proTab: "BIVEC Pro", proSub: "$149 USD / year", choosePlan: "Choose plan",
       lblGroup: "Group:", lblKit: "Bundle:", lblApply: "Applies to:", lblSpace: "Workspace:",
-      proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF →",
+      proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF\u00A0→",
       trustPass: "One-time USD payment via Creem (card, Google/Apple Pay) · No subscription · International receipt & 14-day refund",
       trustPro: "Annual USD plan via Creem (card, Google/Apple Pay) · Cancel anytime · International receipt & 14-day refund",
       reqBadge: "Direct activation", reqTitle: "Activate:",
@@ -947,7 +947,7 @@
       passTab: "Pass Unique", passSub: "29 $ USD unique",
       proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
       lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
-      proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
+      proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF\u00A0→",
       trustPass: "Paiement unique via Creem (carte, Google/Apple Pay) · Sans abonnement · Remboursement 14 jours",
       trustPro: "Abonnement annuel via Creem (carte, Google/Apple Pay) · Résiliable à tout moment · Garantie 14 jours",
       reqBadge: "Activation directe", reqTitle: "Activer :",

@@ -44,7 +44,7 @@
       packTitle: "Paquete Editorial de Metaanálisis (.zip) — Listo para Revista o Tesis",
       packDesc: "El motor estadístico completo, Forest Plot, Funnel Plot, Egger, Begg, Trim-and-Fill, subgrupos, meta-regresión y SVG/PNG 300 DPI son 100 % gratis. Si necesitas entregar tu tesis o manuscrito hoy, genera en 1 clic tu paquete completo en el navegador:",
       packBullets: [
-        "Word (.docx) editables estilo APA 7 con Forest Plot + Funnel Plot + Bubble Plot incrustados, Tabla 1 y redacción completa de Métodos y Resultados",
+        "Word (.docx) editable estilo APA 7 con Forest Plot + Funnel Plot + Bubble Plot incrustados, Tabla 1 y redacción completa de Métodos y Resultados",
         "Figuras en alta resolución 600 DPI (.png) sin marcas de agua + vectores SVG editables para Elsevier, Nature, Lancet o tesis",
         "Excel (.xlsx) multi-hoja (Resumen, Estudios, Sesgo/Subgrupos y Leave-One-Out) + scripts R (metafor) y Python exactos",
         "Certificado local SHA-256 (0 bytes enviados · apto comité de ética / IRB)"
@@ -818,7 +818,7 @@
       } else if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
         global.BivecPaywall.open({
           trigger: "meta_pub_kit",
-          studyTitle: T.packTitle,
+          studyTitle: T.packTitle.split("—")[0].trim(),
           onUnlock: function () {
             try { localStorage.setItem("bivec:unlock:meta_pub_kit", "1"); } catch (e) {}
             generatePubKitZip();

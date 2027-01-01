@@ -778,17 +778,81 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  var SVG_I18N = {
+    es: {
+      tClass: "Sociograma Diana Concéntrico (Northway-Moreno)",
+      tOna: "Sociograma Diana HR / ONA (Centralidad y Puentes)",
+      priv0: "0-PII Seudonimizado · Sin nombres personales",
+      privL: "Vista local de sesión (0 bytes enviados)",
+      coh: "Cohesión IC", trans: "Transitividad",
+      r1c: "NÚCLEO (POPULAR)", r2c: "PROMEDIO", r3c: "PERIFERIA (IGNORADO / RECHAZADO)",
+      r1o: "HUBS / PUENTES", r2o: "CONECTADOS", r3o: "PERIFERIA",
+      st: { Popular: "Popular", Average: "Promedio", Controversial: "Controvertido", Neglected: "Ignorado", Rejected: "Rechazado" },
+      qTitle: "Mapa Sociométrico Coie & Dodge (Preferencia Z_SP vs. Impacto Z_SI)",
+      qSub: "Ejes estandarizados Coie & Dodge (1983, DE ddof=1) · Umbrales Z = ±1,0",
+      qPop: "POPULAR (Z_SP > 1)", qRej: "RECHAZADO (Z_SP < -1)", qCon: "CONTROVERTIDO (Z_SI > 1)", qNeg: "IGNORADO (Z_SI < -1)",
+      qAxX: "Preferencia Social (Z_SP = Z_LM − Z_LL) →",
+      qAxY: "Impacto Social (Z_SI = Z_LM + Z_LL) →"
+    },
+    en: {
+      tClass: "Northway-Moreno Concentric Target Sociogram",
+      tOna: "HR / ONA Target Sociogram (Centrality & Bridges)",
+      priv0: "0-PII Pseudonymized · No Personal Names",
+      privL: "Local Session View (0 bytes uploaded)",
+      coh: "Cohesion IC", trans: "Transitivity",
+      r1c: "CORE (POPULAR)", r2c: "AVERAGE", r3c: "PERIPHERY (NEGLECTED / REJECTED)",
+      r1o: "HUBS / BRIDGES", r2o: "CONNECTED", r3o: "PERIPHERAL",
+      st: { Popular: "Popular", Average: "Average", Controversial: "Controversial", Neglected: "Neglected", Rejected: "Rejected" },
+      qTitle: "Coie & Dodge Sociometric Map (Social Preference Z_SP vs. Social Impact Z_SI)",
+      qSub: "Coie & Dodge (1983) Standardized Axes (SD ddof=1) · Thresholds at Z = ±1.0",
+      qPop: "POPULAR (Z_SP > 1)", qRej: "REJECTED (Z_SP < -1)", qCon: "CONTROVERSIAL (Z_SI > 1)", qNeg: "NEGLECTED (Z_SI < -1)",
+      qAxX: "Social Preference (Z_SP = Z_LM − Z_LL) →",
+      qAxY: "Social Impact (Z_SI = Z_LM + Z_LL) →"
+    },
+    pt: {
+      tClass: "Sociograma Alvo Concêntrico (Northway-Moreno)",
+      tOna: "Sociograma Alvo RH / ONA (Centralidade e Pontes)",
+      priv0: "0-PII Pseudonimizado · Sem nomes pessoais (LGPD)",
+      privL: "Sessão local (0 bytes enviados)",
+      coh: "Coesão IC", trans: "Transitividade",
+      r1c: "NÚCLEO (POPULAR)", r2c: "MÉDIO", r3c: "PERIFERIA (NEGLIGENCIADO / REJEITADO)",
+      r1o: "HUBS / PONTES", r2o: "CONECTADOS", r3o: "PERIFERIA",
+      st: { Popular: "Popular", Average: "Médio", Controversial: "Controverso", Neglected: "Negligenciado", Rejected: "Rejeitado" },
+      qTitle: "Mapa Sociométrico Coie & Dodge (Preferência Z_SP vs. Impacto Z_SI)",
+      qSub: "Eixos padronizados Coie & Dodge (1983, DP ddof=1) · Limiares Z = ±1,0",
+      qPop: "POPULAR (Z_SP > 1)", qRej: "REJEITADO (Z_SP < -1)", qCon: "CONTROVERSO (Z_SI > 1)", qNeg: "NEGLIGENCIADO (Z_SI < -1)",
+      qAxX: "Preferência Social (Z_SP = Z_LM − Z_LL) →",
+      qAxY: "Impacto Social (Z_SI = Z_LM + Z_LL) →"
+    },
+    fr: {
+      tClass: "Sociogramme Cible Concentrique (Northway-Moreno)",
+      tOna: "Sociogramme Cible RH / ONA (Centralité & Ponts)",
+      priv0: "0-PII Pseudonymisé · Aucun nom personnel (RGPD)",
+      privL: "Vue locale de session (0 octet envoyé)",
+      coh: "Cohésion IC", trans: "Transitivité",
+      r1c: "NOYAU (POPULAIRE)", r2c: "MOYEN", r3c: "PÉRIPHÉRIE (NÉGLIGÉ / REJETÉ)",
+      r1o: "HUBS / PONTS", r2o: "CONNECTÉS", r3o: "PÉRIPHÉRIE",
+      st: { Popular: "Populaire", Average: "Moyen", Controversial: "Controversé", Neglected: "Négligé", Rejected: "Rejeté" },
+      qTitle: "Carte Sociométrique Coie & Dodge (Préférence Z_SP vs Impact Z_SI)",
+      qSub: "Axes standardisés Coie & Dodge (1983, ET ddof=1) · Seuils Z = ±1,0",
+      qPop: "POPULAIRE (Z_SP > 1)", qRej: "REJETÉ (Z_SP < -1)", qCon: "CONTROVERSÉ (Z_SI > 1)", qNeg: "NÉGLIGÉ (Z_SI < -1)",
+      qAxX: "Préférence Sociale (Z_SP = Z_LM − Z_LL) →",
+      qAxY: "Impact Social (Z_SI = Z_LM + Z_LL) →"
+    }
+  };
+
   function renderTargetSociogramSvg(analysis, opts) {
     opts = opts || {};
+    var L = SVG_I18N[opts.lang] || SVG_I18N.en;
     var mode = opts.mode || "classroom"; // classroom | ona
     var showNeg = opts.showNeg !== false && mode === "classroom";
     var labelFn = opts.labelFn || function (p) { return p.id; };
-    var title = opts.title || (mode === "ona" ? "HR / ONA Target Sociogram (Centrality & Bridges)" : "Northway-Moreno Concentric Target Sociogram");
-    var privacyStamp = opts.pseudonymized ? "0-PII Pseudonymized · No Personal Names" : "Local Session View (0 bytes uploaded)";
+    var title = opts.title || (mode === "ona" ? L.tOna : L.tClass);
+    var privacyStamp = opts.pseudonymized ? L.priv0 : L.privL;
 
     var W = 860, H = 560;
-    var cx = 430, cy = 285;
-    var R1 = 82, R2 = 152, R3 = 218;
+    var cx = 430, cy = 286;
+    var R1 = 84, R2 = 154, R3 = 220;
 
     // Assign nodes to 3 concentric rings cleanly
     var ring1 = [], ring2 = [], ring3 = [];
@@ -805,16 +869,25 @@
     });
     if (!ring1.length && ring2.length) ring1.push(ring2.shift());
 
+    // Place nodes symmetrically AWAY from 12 o'clock (-PI/2) so no node ever covers the top ring captions
     var pos = {};
-    function placeRing(arr, rad, offset) {
+    function placeRing(arr, rad, extraShift) {
+      var n = arr.length;
+      if (!n) return;
+      if (n === 1 && rad === R1) {
+        pos[arr[0].idx] = { x: cx, y: cy + 10 };
+        return;
+      }
+      var halfStep = Math.PI / Math.max(2, n);
+      var baseOffset = -Math.PI / 2 + halfStep + (extraShift || 0);
       arr.forEach(function (p, i) {
-        var ang = offset + (2 * Math.PI * i) / Math.max(1, arr.length);
+        var ang = baseOffset + (2 * Math.PI * i) / n;
         pos[p.idx] = { x: cx + rad * Math.cos(ang), y: cy + rad * Math.sin(ang) };
       });
     }
-    placeRing(ring1, ring1.length === 1 ? 0 : R1, -Math.PI / 2);
-    placeRing(ring2, R2, -Math.PI / 2 + 0.35);
-    placeRing(ring3, R3, -Math.PI / 2 + 0.18);
+    placeRing(ring1, ring1.length === 1 ? R1 : R1, 0);
+    placeRing(ring2, R2, 0.12);
+    placeRing(ring3, R3, 0);
 
     var deptList = [];
     analysis.depts.forEach(function (d) { if (deptList.indexOf(d) < 0) deptList.push(d); });
@@ -823,21 +896,21 @@
     out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + escXml(title) + '">');
     out.push('<defs>');
     out.push('<marker id="bvcArrPos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/></marker>');
-    out.push('<marker id="bvcArrNeg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>');
+    out.push('<marker id="bvcArrNeg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/></marker>');
     out.push('</defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/>');
     out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">' + escXml(title) + '</text>');
-    out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">N = ' + analysis.N + ' · Cohesion IC = ' + analysis.group.icRec.toFixed(3) + ' · Transitivity = ' + analysis.group.transitivity.toFixed(2) + ' · ' + escXml(privacyStamp) + '</text>');
+    out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">N = ' + analysis.N + ' · ' + escXml(L.coh) + ' = ' + analysis.group.icRec.toFixed(3) + ' · ' + escXml(L.trans) + ' = ' + analysis.group.transitivity.toFixed(2) + ' · ' + escXml(privacyStamp) + '</text>');
 
     // Concentric target rings
     out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R3 + '" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 4"/>');
     out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R2 + '" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4 4"/>');
     out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + R1 + '" fill="#E0F2FE" fill-opacity="0.45" stroke="#94A3B8"/>');
 
-    // Ring captions
-    out.push('<text x="' + cx + '" y="' + (cy - R1 + 14) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#0369A1">' + (mode === "ona" ? "HUBS / BRIDGES" : "CORE (POPULAR)") + '</text>');
-    out.push('<text x="' + cx + '" y="' + (cy - R2 + 14) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#475569">' + (mode === "ona" ? "CONNECTED" : "AVERAGE") + '</text>');
-    out.push('<text x="' + cx + '" y="' + (cy - R3 + 14) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#991B1B">' + (mode === "ona" ? "PERIPHERAL" : "PERIPHERY (NEGLECTED / REJECTED)") + '</text>');
+    // Ring captions (clean 12 o'clock lane with white stroke halo)
+    out.push('<text x="' + cx + '" y="' + (cy - R1 + 15) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#0369A1" stroke="#E0F2FE" stroke-width="3" paint-order="stroke">' + escXml(mode === "ona" ? L.r1o : L.r1c) + '</text>');
+    out.push('<text x="' + cx + '" y="' + (cy - R2 + 15) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#475569" stroke="#F1F5F9" stroke-width="3" paint-order="stroke">' + escXml(mode === "ona" ? L.r2o : L.r2c) + '</text>');
+    out.push('<text x="' + cx + '" y="' + (cy - R3 + 15) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#991B1B" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">' + escXml(mode === "ona" ? L.r3o : L.r3c) + '</text>');
 
     // Edges: Optional dashed rejections first, then asymmetric positive, then bold mutual positive
     var N = analysis.N;
@@ -847,10 +920,10 @@
           if (i === j || !analysis.Aneg[i][j]) continue;
           var p1 = pos[i], p2 = pos[j];
           var dx = p2.x - p1.x, dy = p2.y - p1.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          var sx = p1.x + (dx / d) * 18, sy = p1.y + (dy / d) * 18;
-          var ex = p2.x - (dx / d) * 20, ey = p2.y - (dy / d) * 20;
+          var sx = p1.x + (dx / d) * 20, sy = p1.y + (dy / d) * 20;
+          var ex = p2.x - (dx / d) * 23, ey = p2.y - (dy / d) * 23;
           var mx = (sx + ex) / 2 - (ey - sy) * 0.14, my = (sy + ey) / 2 + (ex - sx) * 0.14;
-          out.push('<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="#DC2626" stroke-opacity="0.32" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#bvcArrNeg)"/>');
+          out.push('<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="#DC2626" stroke-opacity="0.30" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#bvcArrNeg)"/>');
         }
       }
     }
@@ -861,42 +934,41 @@
         if (mutual && u > v) continue;
         var pu = pos[u], pv = pos[v];
         var dx2 = pv.x - pu.x, dy2 = pv.y - pu.y, d2 = Math.sqrt(dx2 * dx2 + dy2 * dy2) || 1;
-        var sx2 = pu.x + (dx2 / d2) * 18, sy2 = pu.y + (dy2 / d2) * 18;
-        var ex2 = pv.x - (dx2 / d2) * (mutual ? 18 : 21), ey2 = pv.y - (dy2 / d2) * (mutual ? 18 : 21);
+        var sx2 = pu.x + (dx2 / d2) * 20, sy2 = pu.y + (dy2 / d2) * 20;
+        var ex2 = pv.x - (dx2 / d2) * (mutual ? 20 : 23), ey2 = pv.y - (dy2 / d2) * (mutual ? 20 : 23);
         var mx2 = (sx2 + ex2) / 2 + (ey2 - sy2) * 0.08, my2 = (sy2 + ey2) / 2 - (ex2 - sx2) * 0.08;
         if (mutual) {
           out.push('<path d="M ' + sx2.toFixed(1) + ' ' + sy2.toFixed(1) + ' Q ' + mx2.toFixed(1) + ' ' + my2.toFixed(1) + ' ' + ex2.toFixed(1) + ' ' + ey2.toFixed(1) + '" fill="none" stroke="#0F766E" stroke-opacity="0.82" stroke-width="2.5"/>');
         } else {
-          out.push('<path d="M ' + sx2.toFixed(1) + ' ' + sy2.toFixed(1) + ' Q ' + mx2.toFixed(1) + ' ' + my2.toFixed(1) + ' ' + ex2.toFixed(1) + ' ' + ey2.toFixed(1) + '" fill="none" stroke="#3B82F6" stroke-opacity="0.48" stroke-width="1.35" marker-end="url(#bvcArrPos)"/>');
+          out.push('<path d="M ' + sx2.toFixed(1) + ' ' + sy2.toFixed(1) + ' Q ' + mx2.toFixed(1) + ' ' + my2.toFixed(1) + ' ' + ex2.toFixed(1) + ' ' + ey2.toFixed(1) + '" fill="none" stroke="#3B82F6" stroke-opacity="0.46" stroke-width="1.35" marker-end="url(#bvcArrPos)"/>');
         }
       }
     }
 
-    // Nodes
+    // Nodes (generous radius so 6-char codes like EST-08 have comfortable interior padding)
     analysis.participants.forEach(function (p) {
       var pt = pos[p.idx];
       var col = mode === "ona"
         ? DEPT_COLORS[deptList.indexOf(p.dept) % DEPT_COLORS.length]
         : (STATUS_COLORS[p.cd83] || "#2563EB");
-      var rad = 14 + Math.min(8, p.LM * 1.1);
-      // Halo for Critical ISI or ONA Overload/Bridge
+      var rad = 18 + Math.min(6, p.LM * 0.8);
       if ((mode === "classroom" && p.isiLevel === "critical") || (mode === "ona" && p.ona.flags.indexOf("OVERLOAD>2SD") >= 0)) {
-        out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (rad + 5).toFixed(1) + '" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="3 2"/>');
+        out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (rad + 4.5).toFixed(1) + '" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="3 2"/>');
       } else if (mode === "ona" && p.ona.flags.indexOf("BRIDGE") >= 0) {
-        out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (rad + 5).toFixed(1) + '" fill="none" stroke="#D97706" stroke-width="2.2"/>');
+        out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (rad + 4.5).toFixed(1) + '" fill="none" stroke="#D97706" stroke-width="2.2"/>');
       }
       out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + col + '" stroke="#FFFFFF" stroke-width="2"/>');
-      var lbl = String(labelFn(p)).slice(0, 12);
-      out.push('<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y + 3.5).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">' + escXml(lbl) + '</text>');
+      var lbl = String(labelFn(p)).slice(0, 10);
+      out.push('<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y + 3.2).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">' + escXml(lbl) + '</text>');
     });
 
     // Legend bar
     if (mode === "classroom") {
       var stKeys = ["Popular", "Average", "Controversial", "Neglected", "Rejected"];
       stKeys.forEach(function (k, idx) {
-        var lx = 20 + idx * 116;
+        var lx = 20 + idx * 124;
         out.push('<circle cx="' + (lx + 5) + '" cy="' + (H - 22) + '" r="5" fill="' + STATUS_COLORS[k] + '"/>');
-        out.push('<text x="' + (lx + 14) + '" y="' + (H - 18) + '" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#334155">' + k + '</text>');
+        out.push('<text x="' + (lx + 14) + '" y="' + (H - 18) + '" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#334155">' + escXml(L.st[k] || k) + '</text>');
       });
     } else {
       deptList.slice(0, 6).forEach(function (d, idx) {
@@ -912,15 +984,16 @@
 
   function renderQuadrantSvg(analysis, opts) {
     opts = opts || {};
+    var L = SVG_I18N[opts.lang] || SVG_I18N.en;
     var labelFn = opts.labelFn || function (p) { return p.id; };
-    var title = opts.title || "Coie & Dodge Sociometric Map (Social Preference Z_SP vs. Social Impact Z_SI)";
+    var title = opts.title || L.qTitle;
     var W = 740, H = 450;
     var pL = 70, pR = 705, pT = 62, pB = 388;
     var pW = pR - pL, pH = pB - pT;
 
     var lim = 2.6;
     analysis.participants.forEach(function (p) {
-      lim = Math.max(lim, Math.abs(p.zSP) + 0.4, Math.abs(p.zSI) + 0.4);
+      lim = Math.max(lim, Math.abs(p.zSP) + 0.45, Math.abs(p.zSI) + 0.45);
     });
     function xOf(z) { return pL + ((z + lim) / (2 * lim)) * pW; }
     function yOf(z) { return pB - ((z + lim) / (2 * lim)) * pH; }
@@ -928,8 +1001,8 @@
     var out = [];
     out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + escXml(title) + '">');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/>');
-    out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A">' + escXml(title) + '</text>');
-    out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">Coie &amp; Dodge (1983) Standardized Axes (SD ddof=1) · Thresholds at Z = ±1.0</text>');
+    out.push('<text x="20" y="28" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">' + escXml(title) + '</text>');
+    out.push('<text x="20" y="46" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475569">' + escXml(L.qSub) + '</text>');
     out.push('<rect x="' + pL + '" y="' + pT + '" width="' + pW + '" height="' + pH + '" fill="#F8FAFC" stroke="#CBD5E1"/>');
 
     // Cutoff zones at Z = +/-1.0
@@ -940,37 +1013,77 @@
     out.push('<line x1="' + pL + '" y1="' + yOf(1).toFixed(1) + '" x2="' + pR + '" y2="' + yOf(1).toFixed(1) + '" stroke="#D97706" stroke-dasharray="4 3"/>');
     out.push('<line x1="' + pL + '" y1="' + yOf(-1).toFixed(1) + '" x2="' + pR + '" y2="' + yOf(-1).toFixed(1) + '" stroke="#64748B" stroke-dasharray="4 3"/>');
 
-    out.push('<text x="' + (pR - 8) + '" y="' + (yOf(0) - 6).toFixed(1) + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#0F766E">POPULAR (Z_SP &gt; 1)</text>');
-    out.push('<text x="' + (pL + 8) + '" y="' + (yOf(0) - 6).toFixed(1) + '" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#DC2626">REJECTED (Z_SP &lt; -1)</text>');
-    out.push('<text x="' + xOf(0).toFixed(1) + '" y="' + (pT + 15) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#B45309">CONTROVERSIAL (Z_SI &gt; 1)</text>');
-    out.push('<text x="' + xOf(0).toFixed(1) + '" y="' + (pB - 7) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#475569">NEGLECTED (Z_SI &lt; -1)</text>');
+    out.push('<text x="' + (pR - 8) + '" y="' + (yOf(0) - 6).toFixed(1) + '" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">' + escXml(L.qPop) + '</text>');
+    out.push('<text x="' + (pL + 8) + '" y="' + (yOf(0) - 6).toFixed(1) + '" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">' + escXml(L.qRej) + '</text>');
+    out.push('<text x="' + xOf(0).toFixed(1) + '" y="' + (pT + 15) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#B45309" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">' + escXml(L.qCon) + '</text>');
+    out.push('<text x="' + xOf(0).toFixed(1) + '" y="' + (pB - 7) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="#475569" stroke="#F8FAFC" stroke-width="3" paint-order="stroke">' + escXml(L.qNeg) + '</text>');
 
-    // Relax coincident points gently so overlapping identical Z-scores remain legible
+    // Relax coincident points cleanly so identical/near Z-scores never touch
     var pts = analysis.participants.map(function (p) {
       return { p: p, x: xOf(p.zSP), y: yOf(p.zSI) };
     });
-    for (var it = 0; it < 25; it++) {
+    for (var it = 0; it < 35; it++) {
       for (var a = 0; a < pts.length; a++) {
         for (var b = a + 1; b < pts.length; b++) {
           var dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y;
           var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 28) {
+          if (dist < 38) {
             var ang = dist < 0.01 ? (a * 1.7 + b) : Math.atan2(dy, dx);
-            var mv = (28 - dist) * 0.4;
+            var mv = (38 - dist) * 0.42;
             pts[a].x += Math.cos(ang) * mv; pts[a].y += Math.sin(ang) * mv;
             pts[b].x -= Math.cos(ang) * mv; pts[b].y -= Math.sin(ang) * mv;
           }
         }
+        pts[a].x = Math.max(pL + 22, Math.min(pR - 22, pts[a].x));
+        pts[a].y = Math.max(pT + 26, Math.min(pB - 24, pts[a].y));
       }
     }
+
+    // Reserve quadrant caption boxes + dot discs so labels never overlap each other or headings
+    var boxes = [
+      { x0: pR - 145, y0: yOf(0) - 18, x1: pR - 2, y1: yOf(0) + 2 },
+      { x0: pL + 2, y0: yOf(0) - 18, x1: pL + 150, y1: yOf(0) + 2 },
+      { x0: xOf(0) - 90, y0: pT + 2, x1: xOf(0) + 90, y1: pT + 20 },
+      { x0: xOf(0) - 85, y0: pB - 20, x1: xOf(0) + 85, y1: pB - 2 }
+    ];
+    pts.forEach(function (pt) {
+      boxes.push({ x0: pt.x - 9, y0: pt.y - 9, x1: pt.x + 9, y1: pt.y + 9 });
+    });
+    function collides(b) {
+      if (b.x0 < pL + 2 || b.x1 > pR - 2 || b.y0 < pT + 2 || b.y1 > pB - 2) return true;
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var o = boxes[bi];
+        if (b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0) return true;
+      }
+      return false;
+    }
+
     pts.forEach(function (pt) {
       var col = STATUS_COLORS[pt.p.cd83] || "#2563EB";
-      out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="8" fill="' + col + '" stroke="#FFFFFF" stroke-width="1.5"/>');
-      out.push('<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y - 11).toFixed(1) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">' + escXml(String(labelFn(pt.p)).slice(0, 12)) + '</text>');
+      out.push('<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="8" fill="' + col + '" stroke="#FFFFFF" stroke-width="1.6"/>');
+    });
+    pts.forEach(function (pt) {
+      var txt = String(labelFn(pt.p)).slice(0, 12);
+      var tw = Math.max(36, txt.length * 6.4);
+      var th = 12;
+      var cands = [
+        { x: pt.x, y: pt.y - 12, anc: "middle", box: { x0: pt.x - tw / 2, y0: pt.y - 23, x1: pt.x + tw / 2, y1: pt.y - 10 } },
+        { x: pt.x, y: pt.y + 20, anc: "middle", box: { x0: pt.x - tw / 2, y0: pt.y + 10, x1: pt.x + tw / 2, y1: pt.y + 23 } },
+        { x: pt.x + 12, y: pt.y + 3.5, anc: "start", box: { x0: pt.x + 10, y0: pt.y - 7, x1: pt.x + 12 + tw, y1: pt.y + 7 } },
+        { x: pt.x - 12, y: pt.y + 3.5, anc: "end", box: { x0: pt.x - 12 - tw, y0: pt.y - 7, x1: pt.x - 10, y1: pt.y + 7 } },
+        { x: pt.x + 11, y: pt.y - 11, anc: "start", box: { x0: pt.x + 9, y0: pt.y - 22, x1: pt.x + 11 + tw, y1: pt.y - 9 } },
+        { x: pt.x - 11, y: pt.y - 11, anc: "end", box: { x0: pt.x - 11 - tw, y0: pt.y - 22, x1: pt.x - 9, y1: pt.y - 9 } }
+      ];
+      var chosen = cands[0];
+      for (var ci = 0; ci < cands.length; ci++) {
+        if (!collides(cands[ci].box)) { chosen = cands[ci]; break; }
+      }
+      boxes.push(chosen.box);
+      out.push('<text x="' + chosen.x.toFixed(1) + '" y="' + chosen.y.toFixed(1) + '" text-anchor="' + chosen.anc + '" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">' + escXml(txt) + '</text>');
     });
 
-    out.push('<text x="' + ((pL + pR) / 2) + '" y="' + (pB + 32) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Social Preference (Z_SP = Z_LM − Z_LL) →</text>');
-    out.push('<text x="20" y="' + ((pT + pB) / 2) + '" text-anchor="middle" transform="rotate(-90 20 ' + ((pT + pB) / 2) + ')" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Social Impact (Z_SI = Z_LM + Z_LL) →</text>');
+    out.push('<text x="' + ((pL + pR) / 2) + '" y="' + (pB + 32) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">' + escXml(L.qAxX) + '</text>');
+    out.push('<text x="20" y="' + ((pT + pB) / 2) + '" text-anchor="middle" transform="rotate(-90 20 ' + ((pT + pB) / 2) + ')" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">' + escXml(L.qAxY) + '</text>');
     out.push('</svg>');
     return { svg: out.join(""), width: W, height: H };
   }
