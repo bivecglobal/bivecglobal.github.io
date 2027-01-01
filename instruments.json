@@ -321,7 +321,7 @@
     {
       "id": "who-5-4lang",
       "name": "WHO-5 Well-Being Index",
-      "license": "Public Domain / Free without permission (WHO Regional Office for Europe, 1998)",
+      "license": "CC BY-NC-SA 3.0 IGO (WHO Regional Office for Europe, 1998 — free non-commercial / academic use with attribution)",
       "items": 5,
       "languages": [
         "es",
@@ -339,10 +339,11 @@
     },
     {
       "id": "dass-21",
-      "name": "DASS-21 — Depression, Anxiety and Stress Scales (21 items)",
+      "name": "DASS-21 — Depression, Anxiety and Stress Scales (Printable PDF & Scoring Key)",
       "domain": "clinical_screening",
+      "delivery_mode": "pdf_only",
       "items": 21,
-      "license": "Public domain (Lovibond & Lovibond, 1995, UNSW)",
+      "license": "Public domain (Lovibond & Lovibond, 1995, UNSW — official printable PDF & scoring key only)",
       "loinc": "89204-2",
       "citation": "Lovibond, P. F., & Lovibond, S. H. (1995). Behaviour Research and Therapy, 33(3), 335-343.",
       "urls": {

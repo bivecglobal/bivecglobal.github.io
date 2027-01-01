@@ -431,7 +431,7 @@
       var q = document.getElementById("bptQ"); if (!q) return; var c = q.cloneNode(false), m = 0; c.removeAttribute("id"); c.style.cssText = "position:absolute;visibility:hidden;min-height:0;margin:0;left:0;right:0;width:" + q.clientWidth + "px"; q.parentNode.appendChild(c);
       var tope = parseFloat(getComputedStyle(q).lineHeight) * 5 + 2; spec.items.forEach(function (x) { c.textContent = x.t; c.classList.toggle("larga", x.t.length > 110); m = Math.max(m, Math.min(tope, c.offsetHeight)); }); c.remove(); q.style.minHeight = Math.ceil(m) + "px";
     }
-    var item9CrisisHtml = '<div class="bpt-crisis" role="alert"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <a href="tel:988">call or text 988</a>. In the UK and Ireland, call the Samaritans on <a href="tel:116123">116 123</a>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
+    var item9CrisisHtml = '<div class="bpt-crisis" role="alert"><strong>Free help, right now</strong><p>You marked thoughts of hurting yourself or of being better off dead. You do not have to go through this alone. In the US and Canada, <a href="tel:988">call or text 988</a>. In the UK and Ireland, call the Samaritans on <a href="tel:116123">116 123</a>. In Australia, call Lifeline on <a href="tel:131114">13 11 14</a>. Elsewhere, find a free line at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>. If you are in danger, call your local emergency number.</p></div>';
     function liveCrisisMarkup() {
       return ((testId === "phq_gad" || testId === "phq9") && Number(state.ans.PHQ9 || 0) > 0) ? item9CrisisHtml : "";
     }
@@ -439,7 +439,8 @@
     function cambiaPregunta(uno, it, cur, pct) {
       uno.querySelector(".bpt-prog-top strong").textContent = state.page + 1; uno.querySelector(".bpt-prog-top>span:last-child").textContent = pct + "%";
       var b = uno.querySelector(".bpt-bar"); b.setAttribute("aria-valuenow", state.page); b.firstElementChild.style.width = pct + "%";
-      var lc = document.getElementById("bptLiveCrisis"); if (lc) lc.innerHTML = liveCrisisMarkup();
+      var lc = document.getElementById("bptLiveCrisis");
+      if (lc) { var nextCrisis = liveCrisisMarkup(); if (lc.dataset.cur !== nextCrisis) { lc.innerHTML = nextCrisis; lc.dataset.cur = nextCrisis; } }
       var h = document.getElementById("bptQ"); h.textContent = it.t; h.classList.toggle("larga", it.t.length > 110);
       var c = uno.querySelector(".bpt-opts"), o = optsFor(it);
       if (o !== ops) { c.innerHTML = htmlOpciones(it, cur); ops = o; }

@@ -188,7 +188,7 @@
       nextTitle: "Próximo passo para o seu artigo ou TCC?",
       nextLinks: [
         { label: "Gerador de Tabela 1 no Word (p-valor e SMD)", href: "/pt/ferramentas/tabela-1-clinica/" },
-        { label: "Curva Kaplan-Meier (Log-Rank)", href: "/pt/ferramentas/sobrevivencia-kaplan-meier/" },
+        { label: "Curva Kaplan-Meier (Log-Rank)", href: "/pt/ferramentas/curva-kaplan-meier/" },
         { label: "Fluxograma PRISMA 2020", href: "/pt/ferramentas/fluxograma-prisma-2020/" }
       ]
     },
@@ -251,14 +251,16 @@
       nextTitle: "Étape suivante pour votre article clinique ?",
       nextLinks: [
         { label: "Générateur de Tableau 1 Word (p et SMD)", href: "/fr/outils/generateur-tableau-1/" },
-        { label: "Courbe de survie Kaplan-Meier", href: "/fr/outils/survie-kaplan-meier/" },
+        { label: "Courbe de survie Kaplan-Meier", href: "/fr/outils/courbe-kaplan-meier/" },
         { label: "Diagramme de flux PRISMA 2020", href: "/fr/outils/diagramme-flux-prisma-2020/" }
       ]
     }
   };
 
   function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function defaultArms(lang) {
@@ -321,10 +323,23 @@
   function buildSvg(st, lang) {
     var T = COPY[lang] || COPY.es;
     var S = T.svg;
+    var num = function (v) { var n = Number(v); return (Number.isFinite(n) && n >= 0) ? Math.round(n) : 0; };
+    st = st || {};
+    var assessed = num(st.assessed), exCrit = num(st.exCrit), exDec = num(st.exDec), exOth = num(st.exOth);
     var nArms = st.armsMode === 3 ? 3 : 2;
-    var arms = st.arms.slice(0, nArms);
-    var excluded = st.exCrit + st.exDec + st.exOth;
-    var randomized = Math.max(0, st.assessed - excluded);
+    var rawArms = Array.isArray(st.arms) && st.arms.length ? st.arms : defaultArms(lang);
+    var arms = rawArms.slice(0, nArms).map(function (a) {
+      a = a || {};
+      return {
+        name: String(a.name || "Arm"),
+        alloc: num(a.alloc), recv: num(a.recv), notRecvReason: String(a.notRecvReason || ""),
+        lost: num(a.lost), lostReason: String(a.lostReason || ""),
+        disc: num(a.disc), discReason: String(a.discReason || ""),
+        anal: num(a.anal), exclAnal: num(a.exclAnal), exclAnalReason: String(a.exclAnalReason || "")
+      };
+    });
+    var excluded = exCrit + exDec + exOth;
+    var randomized = Math.max(0, assessed - excluded);
     var sumAlloc = arms.reduce(function (a, b) { return a + b.alloc; }, 0);
 
     var W = nArms === 3 ? 980 : 780;
@@ -354,15 +369,15 @@
     var enrCenterX = contentX + contentW * 0.34;
     var assW = 290, assH = 44;
     var assX = enrCenterX - assW / 2;
-    parts.push(svgBox(assX, 68, assW, assH, [S.assessed.replace("{n}", st.assessed)], { align: "center", boldFirst: true, fill: "#f8fafc" }));
+    parts.push(svgBox(assX, 68, assW, assH, [S.assessed.replace("{n}", assessed)], { align: "center", boldFirst: true, fill: "#f8fafc" }));
 
     var exclX = contentX + contentW * 0.56;
     var exclW = contentW - (exclX - contentX);
     var exclLines = [
       S.excluded.replace("{n}", excluded),
-      S.exCrit.replace("{n}", st.exCrit),
-      S.exDec.replace("{n}", st.exDec),
-      S.exOth.replace("{n}", st.exOth)
+      S.exCrit.replace("{n}", exCrit),
+      S.exDec.replace("{n}", exDec),
+      S.exOth.replace("{n}", exOth)
     ];
     parts.push(svgBox(exclX, 122, exclW, 92, exclLines, { boldFirst: true, fill: "#fff7ed", stroke: "#c2410c", valign: "top", fontSize: 11 }));
 
@@ -431,10 +446,11 @@
     parts.push("</svg>");
 
     var warnings = [];
-    if (st.assessed < excluded) warnings.push(T.warnAss.replace("{ass}", st.assessed).replace("{exc}", excluded));
+    if (assessed < excluded) warnings.push(T.warnAss.replace("{ass}", assessed).replace("{exc}", excluded));
     if (randomized !== sumAlloc) warnings.push(T.warnSum.replace("{rand}", randomized).replace("{sum}", sumAlloc));
     arms.forEach(function (arm) {
       if (arm.recv > arm.alloc) warnings.push(T.warnArm.replace("{name}", arm.name).replace("{r}", arm.recv).replace("{a}", arm.alloc));
+      if (arm.anal > arm.alloc) warnings.push(T.warnArm.replace("{name}", arm.name + " (analyzed)").replace("{r}", arm.anal).replace("{a}", arm.alloc));
     });
 
     return { svg: parts.join(""), width: W, height: H, randomized: randomized, excluded: excluded, sumAlloc: sumAlloc, warnings: warnings };

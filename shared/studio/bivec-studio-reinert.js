@@ -110,7 +110,8 @@
         list.forEach((body, idx) => docs.push({ id: "D" + (idx + 1), stars: ["*doc_" + (idx + 1)], text: body }));
       }
     } else if (input && Array.isArray(input.rows)) {
-      const textCol = opts.textCol || input.columns.find(c => input.schema[c] && input.schema[c].type === "text") || input.columns[input.columns.length - 1];
+      const cols = Array.isArray(input.columns) ? input.columns : (input.rows[0] ? Object.keys(input.rows[0]) : []);
+      const textCol = opts.textCol || cols.find(c => input.schema && input.schema[c] && input.schema[c].type === "text") || cols[cols.length - 1];
       const metaCols = (opts.metaCols || []).filter(c => c && c !== textCol);
       input.rows.forEach((r, idx) => {
         const body = String(r[textCol] ?? "").trim();

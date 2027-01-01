@@ -173,7 +173,7 @@
   async function rasterizeSvg600Dpi(svgInfo, targetDpi) {
     const dpi = targetDpi || 600;
     const widthMm = svgInfo.widthMm || 165;
-    const heightMm = svgInfo.heightMm || 108;
+    const heightMm = svgInfo.heightMm || (svgInfo.widthPx && svgInfo.heightPx ? Math.round((widthMm * svgInfo.heightPx) / Math.max(1, svgInfo.widthPx)) : 108);
     // Multi-strip TIFF uses 512px strips (Safari-safe up to 4400px = true 600 DPI for 183mm Nature 2-col!)
     const exactW = Math.round((widthMm / 25.4) * dpi);
     const exactH = Math.round((heightMm / 25.4) * dpi);
@@ -207,11 +207,18 @@
       }
       stripsRgb.push({ rows: curH, rgb });
     }
+    stripCanvas.width = 0; stripCanvas.height = 0;
     const tiffBytes = encodeMultiStripTiff(outW, outH, stripsRgb, stripH, tiffDpi);
 
-    // 2) PNG with truthful 600 DPI pHYs matching actual physical mm width (up to 4400 px = true 600 DPI at 183 mm)
-    const pngW = Math.min(outW, 4400);
-    const pngH = Math.round(pngW * (outH / outW));
+    // 2) PNG with truthful pHYs DPI, clamped <= 15 MP to stay safely below iOS Safari WebKit's 16.7 MP canvas limit
+    let pngW = Math.min(outW, 4400);
+    let pngH = Math.max(1, Math.round(pngW * (outH / outW)));
+    const MAX_PNG_PIXELS = 15000000;
+    if (pngW * pngH > MAX_PNG_PIXELS) {
+      const f = Math.sqrt(MAX_PNG_PIXELS / (pngW * pngH));
+      pngW = Math.max(1, Math.floor(pngW * f));
+      pngH = Math.max(1, Math.floor(pngH * f));
+    }
     const pngDpi = Math.round((pngW * 25.4) / widthMm);
     const pCanvas = document.createElement("canvas");
     pCanvas.width = pngW; pCanvas.height = pngH;
@@ -220,6 +227,8 @@
     pctx.fillRect(0, 0, pngW, pngH);
     pctx.drawImage(img, 0, 0, pngW, pngH);
     const pngBlob = await new Promise(res => pCanvas.toBlob(res, "image/png"));
+    pCanvas.width = 0; pCanvas.height = 0;
+    if (!pngBlob) throw new Error("No se pudo generar la imagen PNG en este dispositivo");
     const pngRaw = new Uint8Array(await pngBlob.arrayBuffer());
     const pngBytes = injectPngDpi(pngRaw, pngDpi);
 
@@ -227,18 +236,28 @@
   }
 
   function triggerDownload(blob, filename) {
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, filename, { directo: true });
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = filename;
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 4500);
   }
 
   // Free 150 DPI PNG preview download (always free, zero login)
   async function downloadFreePng(svgInfo, filename) {
     const img = await loadSvgImage(svgInfo.svg);
-    const w = Math.round(svgInfo.widthPx * 2), h = Math.round(svgInfo.heightPx * 2);
+    let w = Math.max(1, Math.round((svgInfo.widthPx || 900) * 2));
+    let h = Math.max(1, Math.round((svgInfo.heightPx || 600) * 2));
+    if (w * h > 15000000) {
+      const f = Math.sqrt(15000000 / (w * h));
+      w = Math.max(1, Math.floor(w * f));
+      h = Math.max(1, Math.floor(h * f));
+    }
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const ctx = c.getContext("2d");
@@ -246,6 +265,8 @@
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
+    c.width = 0; c.height = 0;
+    if (!blob) throw new Error("No se pudo exportar la vista previa PNG");
     const bytes = injectPngDpi(new Uint8Array(await blob.arrayBuffer()), 150);
     triggerDownload(new Blob([bytes], { type: "image/png" }), filename || "bivec_figure_150dpi.png");
   }

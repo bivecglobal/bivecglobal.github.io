@@ -19,7 +19,9 @@
         { label: "España: 024", href: "tel:024" },
         { label: "México: 800 911 2000", href: "tel:8009112000" },
         { label: "Ecuador: 171 (opción 6)", href: "tel:171" },
-        { label: "Colombia: 106", href: "tel:106" }
+        { label: "Colombia: 106", href: "tel:106" },
+        { label: "22 países en español", href: "/lineas-ayuda/" },
+        { label: "Directorio mundial", href: "https://findahelpline.com/" }
       ],
       levels: ["Normal", "Leve", "Moderado", "Severo", "Extremadamente severo"],
       pclPositive: "Tamizaje positivo provisional (puntaje ≥ 33 o criterio de 4 clústeres DSM-5). Se recomienda entrevista clínica especializada.",
@@ -48,7 +50,8 @@
       crisisLinks: [
         { label: "US & Canada: Call 988", href: "tel:988" },
         { label: "UK & Ireland: 116 123", href: "tel:116123" },
-        { label: "Australia: 13 11 14", href: "tel:131114" }
+        { label: "Australia: 13 11 14", href: "tel:131114" },
+        { label: "Worldwide directory", href: "https://findahelpline.com/" }
       ],
       levels: ["Normal", "Mild", "Moderate", "Severe", "Extremely severe"],
       pclPositive: "Provisional positive PTSD screen (score ≥ 33 or DSM-5 4-cluster rule met). A structured clinical interview is recommended.",
@@ -77,7 +80,9 @@
       crisisLinks: [
         { label: "Brasil CVV: Ligue 188", href: "tel:188" },
         { label: "Brasil SAMU: 192", href: "tel:192" },
-        { label: "Portugal SOS Voz Amiga: 213 544 545", href: "tel:213544545" }
+        { label: "Portugal Prevenção: 1411", href: "tel:1411" },
+        { label: "Portugal SNS 24: 808 24 24 24", href: "tel:808242424" },
+        { label: "Outros países", href: "https://findahelpline.com/" }
       ],
       levels: ["Normal", "Leve", "Moderado", "Severo", "Extremamente severo"],
       pclPositive: "Rastreio positivo provisório (escore ≥ 33 ou critério dos 4 agrupamentos DSM-5). Recomenda-se entrevista clínica.",
@@ -107,7 +112,8 @@
         { label: "France : Appeler le 3114", href: "tel:3114" },
         { label: "Belgique : 0800 32 123", href: "tel:080032123" },
         { label: "Suisse : 143", href: "tel:143" },
-        { label: "Canada / Québec : 988", href: "tel:988" }
+        { label: "Canada / Québec : 988", href: "tel:988" },
+        { label: "Autres pays", href: "https://findahelpline.com/" }
       ],
       levels: ["Normal", "Léger", "Modéré", "Sévère", "Extrêmement sévère"],
       pclPositive: "Dépistage positif provisoire (score ≥ 33 ou règle des 4 groupes DSM-5). Un entretien clinique est recommandé.",
@@ -125,121 +131,7 @@
   };
 
   var SCALES = {
-    dass21: {
-      opts: {
-        es: ["0 · No me aplicó", "1 · Un poco / parte del tiempo", "2 · Bastante / buena parte del tiempo", "3 · Mucho / la mayor parte del tiempo"],
-        en: ["0 · Did not apply to me at all", "1 · Applied to some degree", "2 · Applied a considerable degree", "3 · Applied very much / most of the time"],
-        pt: ["0 · Não se aplicou de maneira alguma", "1 · Aplicou-se em algum grau", "2 · Aplicou-se em grau considerável", "3 · Aplicou-se muito / na maioria do tempo"],
-        fr: ["0 · Ne s'appliquait pas du tout", "1 · S'appliquait un peu", "2 · S'appliquait beaucoup", "3 · S'appliquait entièrement / la plupart du temps"]
-      },
-      prompt: {
-        es: "Indica cuánto te aplicó cada enunciado durante la última semana:",
-        en: "Indicate how much each statement applied to you over the past week:",
-        pt: "Indique o quanto cada afirmação se aplicou a você durante a última semana:",
-        fr: "Indiquez dans quelle mesure chaque énoncé s'est appliqué à vous au cours de la dernière semaine :"
-      },
-      subLabels: {
-        es: { d: "Depresión (DASS-D)", a: "Ansiedad (DASS-A)", s: "Estrés (DASS-E)" },
-        en: { d: "Depression (DASS-D)", a: "Anxiety (DASS-A)", s: "Stress (DASS-S)" },
-        pt: { d: "Depressão (DASS-D)", a: "Ansiedade (DASS-A)", s: "Estresse (DASS-E)" },
-        fr: { d: "Dépression (DASS-D)", a: "Anxiété (DASS-A)", s: "Stress (DASS-S)" }
-      },
-      items: {
-        es: [
-          "Me costó mucho relajarme",
-          "Me di cuenta de que tenía la boca seca",
-          "No podía sentir ningún sentimiento positivo",
-          "Se me hizo difícil respirar (respiración agitada o falta de aire sin esfuerzo físico)",
-          "Se me hizo difícil tomar la iniciativa para hacer cosas",
-          "Reaccioné exageradamente en ciertas situaciones",
-          "Sentí que mis manos temblaban",
-          "Sentí que tenía muchos nervios",
-          "Estaba preocupado por situaciones en las cuales podía tener pánico o hacer el ridículo",
-          "Sentí que no tenía nada por qué vivir o esperar con ilusión",
-          "Noté que me agitaba",
-          "Se me hizo difícil relajarme",
-          "Me sentí triste y deprimido",
-          "No toleré nada que me impidiera continuar con lo que estaba haciendo",
-          "Sentí que estaba al punto de pánico",
-          "No me pude entusiasmar por nada",
-          "Sentí que valía muy poco como persona",
-          "Sentí que estaba muy irritable",
-          "Sentí los latidos de mi corazón a pesar de no haber hecho esfuerzo físico",
-          "Tuve miedo sin razón",
-          "Sentí que la vida no tenía ningún sentido"
-        ],
-        en: [
-          "I found it hard to wind down",
-          "I was aware of dryness of my mouth",
-          "I couldn't seem to experience any positive feeling at all",
-          "I experienced breathing difficulty (e.g., excessively rapid breathing, breathlessness without exertion)",
-          "I found it difficult to work up the initiative to do things",
-          "I tended to over-react to situations",
-          "I experienced trembling (e.g., in the hands)",
-          "I felt that I was using a lot of nervous energy",
-          "I was worried about situations in which I might panic and make a fool of myself",
-          "I felt that I had nothing to look forward to",
-          "I found myself getting agitated",
-          "I found it difficult to relax",
-          "I felt down-hearted and blue",
-          "I was intolerant of anything that kept me from getting on with what I was doing",
-          "I felt I was close to panic",
-          "I was unable to become enthusiastic about anything",
-          "I felt I wasn't worth much as a person",
-          "I felt that I was rather touchy",
-          "I was aware of the action of my heart in the absence of physical exertion",
-          "I felt scared without any good reason",
-          "I felt that life was meaningless"
-        ],
-        pt: [
-          "Achei difícil me acalmar",
-          "Senti minha boca seca",
-          "Não consegui vivenciar nenhum sentimento positivo",
-          "Tive dificuldade em respirar (ex.: respiração ofegante ou falta de ar sem esforço físico)",
-          "Achei difícil ter iniciativa para fazer as coisas",
-          "Tive a tendência de reagir de forma exagerada às situações",
-          "Senti tremores (ex.: nas mãos)",
-          "Senti que estava sempre nervoso(a)",
-          "Fiquei preocupado(a) com situações em que pudesse entrar em pânico e passar vergonha",
-          "Senti que não tinha nada a desejar",
-          "Me senti agitado(a)",
-          "Achei difícil relaxar",
-          "Me senti deprimido(a) e sem ânimo",
-          "Fui intolerante com as coisas que me impediam de continuar o que estava fazendo",
-          "Senti que ia entrar em pânico",
-          "Não consegui me entusiasmar com nada",
-          "Senti que não tinha valor como pessoa",
-          "Senti que estava um pouco emotivo(a) ou sensível demais",
-          "Sabia que meu coração estava alterado mesmo sem esforço físico",
-          "Senti medo sem motivo",
-          "Senti que a vida não tinha sentido"
-        ],
-        fr: [
-          "J'ai trouvé difficile de décompresser",
-          "J'ai été conscient(e) d'avoir la bouche sèche",
-          "J'ai eu l'impression de ne pouvoir ressentir aucun sentiment positif",
-          "J'ai eu des difficultés respiratoires (souffle rapide ou court sans effort physique)",
-          "J'ai eu du mal à prendre l'initiative de faire des choses",
-          "J'ai eu tendance à réagir de façon excessive aux situations",
-          "J'ai eu des tremblements (par exemple, des mains)",
-          "J'ai eu l'impression de dépenser beaucoup d'énergie nerveuse",
-          "Je me suis inquiété(e) de situations où je pourrais paniquer et me couvrir de ridicule",
-          "J'ai eu le sentiment de n'avoir rien à attendre de l'avenir",
-          "Je me suis senti(e) agité(e)",
-          "J'ai trouvé difficile de me détendre",
-          "Je me suis senti(e) triste et déprimé(e)",
-          "Je me suis montré(e) intolérant(e) envers tout ce qui m'empêchait de poursuivre ce que je faisais",
-          "J'ai eu le sentiment d'être près de la panique",
-          "Je n'ai réussi à m'enthousiasmer pour rien",
-          "J'ai eu le sentiment de ne pas valoir grand-chose en tant que personne",
-          "J'ai eu l'impression d'être assez susceptible",
-          "J'ai senti les battements de mon cœur en l'absence d'effort physique",
-          "J'ai eu peur sans bonne raison",
-          "J'ai eu le sentiment que la vie n'avait aucun sens"
-        ]
-      }
-    },
-
+    // DASS-21 is PDF-only per Lovibond & Lovibond (UNSW FAQ); zero interactive items shipped.
     pcl5: {
       opts: {
         es: ["0 · Nada", "1 · Un poco", "2 · Moderadamente", "3 · Bastante", "4 · Extremadamente"],
@@ -662,7 +554,7 @@
         pt: [
           ["Índice de Bem-Estar OMS (WHO-5)", "/pt/indice-bem-estar-who-5/"],
           ["Teste PHQ-9 e GAD-7", "/pt/phq-gad/"],
-          ["Relatórios clínicos com seu logo ($29 / $149)", "/pt/planos/#planes"]
+          ["Relatórios clínicos com seu logo ($29 / $149)", "/pt/planos/#planos"]
         ],
         fr: [
           ["Indice de Bien-Être OMS (WHO-5)", "/fr/indice-bien-etre-who-5/"],
@@ -674,7 +566,6 @@
         + (cNextMap[lang] || cNextMap.es).map(function (it) { return '<a class="bev-btn" style="font-size:.82rem;padding:.42rem .75rem;" href="' + it[1] + '">' + esc(it[0]) + ' →</a>'; }).join("")
         + '</div>';
 
-      resEl.innerHTML += cNextHtml;
       resEl.hidden = false;
       resEl.innerHTML =
         '<div class="bev-panel">' +
@@ -687,6 +578,7 @@
             '<button type="button" class="bev-btn" id="csDocxBtn">' + esc(T.docxBtn) + '</button>' +
             '<button type="button" class="bev-btn" id="csCopyBtn">' + esc(T.copySummary) + '</button>' +
           '</div>' +
+          cNextHtml +
         '</div>';
 
       resEl.querySelector("#csPrintBtn").addEventListener("click", function () { window.print(); });

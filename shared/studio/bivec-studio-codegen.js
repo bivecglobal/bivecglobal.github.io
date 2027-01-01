@@ -23,7 +23,7 @@
   const CTRL_BIDI_RE = /[\x00-\x1f\x7f\u2028\u2029\u202A-\u202E\u2066-\u2069]/g;
   function escR(s) { return String(s || "").replace(CTRL_BIDI_RE, " ").replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
   function btR(s) {
-    const clean = String(s || "").replace(CTRL_BIDI_RE, "").replace(/`/g, "");
+    const clean = String(s || "").replace(CTRL_BIDI_RE, "").replace(/[`\\]/g, "");
     return /^[A-Za-z.][A-Za-z0-9._]*$/.test(clean) ? clean : "`" + clean + "`";
   }
 

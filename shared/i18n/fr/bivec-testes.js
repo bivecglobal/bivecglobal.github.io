@@ -439,7 +439,8 @@
     function cambiaPregunta(uno, it, cur, pct) {
       uno.querySelector(".bpt-prog-top strong").textContent = state.page + 1; uno.querySelector(".bpt-prog-top>span:last-child").textContent = pct + "%";
       var b = uno.querySelector(".bpt-bar"); b.setAttribute("aria-valuenow", state.page); b.firstElementChild.style.width = pct + "%";
-      var lc = document.getElementById("bptLiveCrisis"); if (lc) lc.innerHTML = liveCrisisMarkup();
+      var lc = document.getElementById("bptLiveCrisis");
+      if (lc) { var nextCrisis = liveCrisisMarkup(); if (lc.dataset.cur !== nextCrisis) { lc.innerHTML = nextCrisis; lc.dataset.cur = nextCrisis; } }
       var h = document.getElementById("bptQ"); h.textContent = it.t; h.classList.toggle("larga", it.t.length > 110);
       var c = uno.querySelector(".bpt-opts"), o = optsFor(it);
       if (o !== ops) { c.innerHTML = htmlOpciones(it, cur); ops = o; }

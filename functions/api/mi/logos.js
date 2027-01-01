@@ -9,8 +9,9 @@ const MAX_LOGOS = 12, MAX_LEN = 400000;
 const RE = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
 const TABLA = "CREATE TABLE IF NOT EXISTS user_logos (id TEXT NOT NULL, user_id TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', data TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, id), FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)";
 const hex = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex, nofollow" } });
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Strict-Transport-Security": "max-age=31536000; includeSubDomains", "X-Robots-Tag": "noindex, nofollow" } });
 const RL = new Map();
+let _logosTableReady = false;
 const rateLimited = (req, bucket, max) => {
   const ip = req.headers.get("CF-Connecting-IP") || "unknown";
   const key = `${bucket}:${ip}`, now = Date.now(), cur = RL.get(key);
@@ -23,7 +24,7 @@ const badOrigin = req => {
   if (!o) return true;
   try {
     const u = new URL(o);
-    if (u.origin === "https://somosbivec.com" || u.origin === "https://www.somosbivec.com" || /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(u.origin)) return false;
+    if (u.origin === "https://somosbivec.com" || u.origin === "https://www.somosbivec.com") return false;
     const reqHost = new URL(req.url).hostname;
     if ((reqHost === "localhost" || reqHost === "127.0.0.1") && (u.hostname === "localhost" || u.hostname === "127.0.0.1")) return false;
     return true;
@@ -50,7 +51,10 @@ export async function onRequest({ request, env }) {
     const s = await env.DB.prepare("SELECT user_id FROM sessions WHERE token_hash = ?1 AND expires_at > ?2 AND created_at > ?2 - 7776000").bind(await hex(token), Math.floor(Date.now() / 1000)).first();
     if (!s) return json({ error: "Tu sesión terminó. Vuelve a entrar." }, 401);
     const uid = s.user_id;
-    await env.DB.prepare(TABLA).run();
+    if (!_logosTableReady) {
+      await env.DB.prepare(TABLA).run();
+      _logosTableReady = true;
+    }
 
     if (request.method === "GET") {
       const r = await env.DB.prepare("SELECT id, name, data FROM user_logos WHERE user_id = ? ORDER BY created_at DESC LIMIT ?").bind(uid, MAX_LOGOS).all();

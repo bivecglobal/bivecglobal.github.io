@@ -73,33 +73,45 @@ export function welfordMeanSd(arr) {
 export function pearsonCorr(u, v) {
   const n = Math.min(u.length, v.length);
   let count = 0;
-  let sumU = 0;
-  let sumV = 0;
+  let mu = 0;
+  let mv = 0;
   for (let i = 0; i < n; i++) {
     const a = u[i], b = v[i];
     if (Number.isFinite(a) && Number.isFinite(b)) {
-      sumU += a;
-      sumV += b;
       count++;
+      mu += (a - mu) / count;
+      mv += (b - mv) / count;
     }
   }
   if (count < 2) return { r: NaN, count, status: 'INSUFFICIENT_N' };
-  const mu = sumU / count;
-  const mv = sumV / count;
+  let maxU = 0, maxV = 0;
+  for (let i = 0; i < n; i++) {
+    const a = u[i], b = v[i];
+    if (Number.isFinite(a) && Number.isFinite(b)) {
+      const au = Math.abs(a - mu);
+      const av = Math.abs(b - mv);
+      if (au > maxU) maxU = au;
+      if (av > maxV) maxV = av;
+    }
+  }
+  if (!Number.isFinite(maxU) || !Number.isFinite(maxV) || maxU === 0 || maxV === 0 ||
+      maxU <= 1e-15 * Math.abs(mu) || maxV <= 1e-15 * Math.abs(mv)) {
+    return { r: NaN, count, status: 'ZERO_VARIANCE', sdU: 0, sdV: 0 };
+  }
   let sxx = 0, syy = 0, sxy = 0;
   for (let i = 0; i < n; i++) {
     const a = u[i], b = v[i];
     if (Number.isFinite(a) && Number.isFinite(b)) {
-      const du = a - mu;
-      const dv = b - mv;
+      const du = (a - mu) / maxU;
+      const dv = (b - mv) / maxV;
       sxx += du * du;
       syy += dv * dv;
       sxy += du * dv;
     }
   }
-  const sdU = Math.sqrt(sxx / (count - 1));
-  const sdV = Math.sqrt(syy / (count - 1));
-  if (sdU < 1e-12 || sdV < 1e-12) {
+  const sdU = Math.sqrt(sxx / (count - 1)) * maxU;
+  const sdV = Math.sqrt(syy / (count - 1)) * maxV;
+  if (sxx <= 0 || syy <= 0) {
     return { r: NaN, count, status: 'ZERO_VARIANCE', sdU, sdV };
   }
   const r = Math.max(-1, Math.min(1, sxy / Math.sqrt(sxx * syy)));
@@ -225,11 +237,21 @@ export function ledoitWolfShrinkage(X, n, p) {
   const means = new Float64Array(p);
   for (let i = 0; i < n; i++) {
     const base = i * p;
-    for (let j = 0; j < p; j++) means[j] += X[base + j];
+    for (let j = 0; j < p; j++) means[j] += (X[base + j] - means[j]) / (i + 1);
   }
-  for (let j = 0; j < p; j++) means[j] /= n;
 
-  // Centered matrix C & empirical covariance S = (1/n) C^T C
+  // Scale centered entries by maxAbs so 4th-power norms never overflow (1e80+) or underflow (1e-13)
+  let maxAbs = 0;
+  for (let i = 0; i < n; i++) {
+    const base = i * p;
+    for (let j = 0; j < p; j++) {
+      const ad = Math.abs(X[base + j] - means[j]);
+      if (ad > maxAbs) maxAbs = ad;
+    }
+  }
+  const scale = maxAbs > 0 ? maxAbs : 1.0;
+
+  // Scaled centered matrix C_s & empirical covariance S_s = (1/n) C_s^T C_s
   const S = new Float64Array(p * p);
   let sumNorm4 = 0;
   const rowDiff = new Float64Array(p);
@@ -238,7 +260,7 @@ export function ledoitWolfShrinkage(X, n, p) {
     const base = i * p;
     let norm2 = 0;
     for (let j = 0; j < p; j++) {
-      const d = X[base + j] - means[j];
+      const d = (X[base + j] - means[j]) / scale;
       rowDiff[j] = d;
       norm2 += d * d;
     }
@@ -259,7 +281,7 @@ export function ledoitWolfShrinkage(X, n, p) {
   }
 
   let traceS = 0;
-  let delta0 = 0; // ||S||_F^2
+  let delta0 = 0; // ||S_s||_F^2
   for (let a = 0; a < p; a++) {
     const sa = a * p;
     const diag = S[sa + a] / n;
@@ -274,24 +296,29 @@ export function ledoitWolfShrinkage(X, n, p) {
     }
   }
 
-  const mu = traceS / p;
-  const d2 = delta0 - p * mu * mu;
+  const muScaled = traceS / p;
+  const d2 = delta0 - p * muScaled * muScaled;
   const b2 = (sumNorm4 / (n * n)) - (delta0 / n);
 
   let shrinkage;
-  if (d2 <= 1e-15 * Math.max(1.0, delta0)) {
+  if (d2 <= 1e-15 * Math.max(1e-300, delta0)) {
     shrinkage = 1.0;
   } else {
     shrinkage = Math.max(0.0, Math.min(1.0, b2 / d2));
   }
 
+  // Unscale S and sigma back to original units
+  const scale2 = scale * scale;
+  const mu = muScaled * scale2;
   const sigma = new Float64Array(p * p);
   const oneMinus = 1.0 - shrinkage;
-  const diagBoost = shrinkage * mu;
+  const diagBoostScaled = shrinkage * muScaled;
   for (let a = 0; a < p; a++) {
     const sa = a * p;
     for (let b = 0; b < p; b++) {
-      sigma[sa + b] = oneMinus * S[sa + b] + (a === b ? diagBoost : 0);
+      const sVal = S[sa + b];
+      S[sa + b] = sVal * scale2;
+      sigma[sa + b] = (oneMinus * sVal + (a === b ? diagBoostScaled : 0)) * scale2;
     }
   }
 
@@ -303,6 +330,13 @@ export function ledoitWolfShrinkage(X, n, p) {
  * Returns lower-triangular L (Float64Array p x p) or null if non-positive pivot encountered.
  */
 export function choleskyDecompose(A, p) {
+  let maxDiag = 0;
+  for (let i = 0; i < p; i++) {
+    const d = Math.abs(A[i * p + i]);
+    if (d > maxDiag) maxDiag = d;
+  }
+  if (!Number.isFinite(maxDiag) || maxDiag <= 0) return null;
+  const tol = 1e-14 * maxDiag;
   const L = new Float64Array(p * p);
   for (let i = 0; i < p; i++) {
     const li = i * p;
@@ -311,7 +345,7 @@ export function choleskyDecompose(A, p) {
       let sum = A[li + j];
       for (let k = 0; k < j; k++) sum -= L[li + k] * L[lj + k];
       if (i === j) {
-        if (sum <= 1e-14) return null;
+        if (!Number.isFinite(sum) || sum <= tol) return null;
         L[li + j] = Math.sqrt(sum);
       } else {
         L[li + j] = sum / L[lj + j];

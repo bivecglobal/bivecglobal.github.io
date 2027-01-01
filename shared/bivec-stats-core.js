@@ -183,19 +183,38 @@
     var sum = 0;
     for (var k = lo; k <= hi; k++) {
       var pk = prob(k);
-      if (pk <= pObs * (1 + 1e-9) + 1e-15) sum += pk;
+      if (pk <= pObs * (1 + 1e-9)) sum += pk;
     }
     return Math.min(1, sum);
   }
 
   /* ── 3. Basic Descriptives & Parsers ── */
   function mean(a) {
-    return a.reduce(function (s, v) { return s + v; }, 0) / a.length;
+    var n = a.length;
+    if (!n) return NaN;
+    var m = 0;
+    for (var i = 0; i < n; i++) m += (a[i] - m) / (i + 1);
+    return m;
   }
 
   function variance(a) {
+    var n = a.length;
+    if (n < 2) return NaN;
     var m = mean(a);
-    return a.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0) / (a.length - 1);
+    var maxAbs = 0;
+    for (var i = 0; i < n; i++) {
+      var ad = Math.abs(a[i] - m);
+      if (ad > maxAbs) maxAbs = ad;
+    }
+    if (maxAbs === 0) return 0;
+    var sumSq = 0, sumDiff = 0;
+    for (var j = 0; j < n; j++) {
+      var u = (a[j] - m) / maxAbs;
+      sumSq += u * u;
+      sumDiff += u;
+    }
+    var vScaled = Math.max(0, sumSq - (sumDiff * sumDiff) / n) / (n - 1);
+    return (vScaled * maxAbs) * maxAbs;
   }
 
   function quantile(sorted, q) {
@@ -234,14 +253,25 @@
   }
 
   function pearsonCore(x, y) {
-    var mx = mean(x), my = mean(y), num = 0, dx2 = 0, dy2 = 0;
-    for (var i = 0; i < x.length; i++) {
-      var dx = x[i] - mx, dy = y[i] - my;
+    var n = x.length;
+    if (n < 2) return 0;
+    var mx = mean(x), my = mean(y);
+    var maxX = 0, maxY = 0;
+    for (var i0 = 0; i0 < n; i0++) {
+      var ax = Math.abs(x[i0] - mx), ay = Math.abs(y[i0] - my);
+      if (ax > maxX) maxX = ax;
+      if (ay > maxY) maxY = ay;
+    }
+    if (!Number.isFinite(maxX) || !Number.isFinite(maxY) || maxX === 0 || maxY === 0) return 0;
+    if (maxX <= 1e-15 * Math.abs(mx) || maxY <= 1e-15 * Math.abs(my)) return 0;
+    var num = 0, dx2 = 0, dy2 = 0;
+    for (var i = 0; i < n; i++) {
+      var dx = (x[i] - mx) / maxX, dy = (y[i] - my) / maxY;
       num += dx * dy;
       dx2 += dx * dx;
       dy2 += dy * dy;
     }
-    if (dx2 < 1e-12 || dy2 < 1e-12) return 0;
+    if (dx2 <= 0 || dy2 <= 0) return 0;
     return Math.max(-1, Math.min(1, num / Math.sqrt(dx2 * dy2)));
   }
 
@@ -467,7 +497,16 @@
   }
 
   /* ── 4. Calculator 1: Spearman & Pearson ── */
+  function isFiniteVec(arr) {
+    if (!Array.isArray(arr)) return false;
+    for (var i = 0; i < arr.length; i++) {
+      if (typeof arr[i] !== "number" || !Number.isFinite(arr[i])) return false;
+    }
+    return true;
+  }
+
   function calcSpearmanPearson(x, y) {
+    if (!isFiniteVec(x) || !isFiniteVec(y)) return { error: "Todos los valores de X e Y deben ser números finitos válidos (sin NaN, null ni infinito)." };
     var n = x.length;
     if (n < 4 || y.length !== n) return { error: "Se requieren al menos 4 pares numéricos válidos (X, Y)." };
     var df = n - 2;
@@ -497,15 +536,21 @@
 
   /* ── 5. Calculator 2: Chi-Square + Cramér's V + Exact Fisher 2x2 ── */
   function calcChiSquare(mat) {
+    if (!Array.isArray(mat) || mat.length < 2) return { error: "Se requiere una tabla de contingencia mínima de 2 × 2 frecuencias." };
     var R = mat.length;
-    var C = R ? Math.min.apply(null, mat.map(function (r) { return r.length; })) : 0;
-    if (R < 2 || C < 2) return { error: "Se requiere una tabla de contingencia mínima de 2 × 2 frecuencias." };
+    var C = Array.isArray(mat[0]) ? mat[0].length : 0;
+    if (C < 2) return { error: "Se requiere una tabla de contingencia mínima de 2 × 2 frecuencias." };
+    for (var rChk = 0; rChk < R; rChk++) {
+      if (!Array.isArray(mat[rChk]) || mat[rChk].length !== C) {
+        return { error: "Todas las filas de la tabla de contingencia deben tener exactamente el mismo número de columnas." };
+      }
+    }
     var rowSum = mat.map(function (r) { return r.slice(0, C).reduce(function (a, b) { return a + b; }, 0); });
     var colSum = new Array(C).fill(0);
     var N = 0;
     for (var i = 0; i < R; i++) {
       for (var j = 0; j < C; j++) {
-        if (!Number.isFinite(mat[i][j]) || mat[i][j] < 0) {
+        if (typeof mat[i][j] !== "number" || !Number.isFinite(mat[i][j]) || mat[i][j] < 0) {
           return { error: "Todas las frecuencias observadas deben ser números reales no negativos (≥ 0)." };
         }
         colSum[j] += mat[i][j];
@@ -584,6 +629,7 @@
   }
 
   function calcMannWhitney(g1, g2) {
+    if (!isFiniteVec(g1) || !isFiniteVec(g2)) return { error: "Todos los datos de ambos grupos deben ser números finitos válidos." };
     if (g1.length < 3 || g2.length < 3) return { error: "Se requieren al menos 3 datos numéricos válidos en cada grupo." };
     var n1 = g1.length, n2 = g2.length, N = n1 + n2;
     var pooled = g1.concat(g2);
@@ -610,13 +656,18 @@
     var smallSampleCaution = (n1 < 10 || n2 < 10) && !exactUsed;
 
     var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
-    var se = Math.sqrt(v1 / n1 + v2 / n2);
-    var zeroVariance = se <= 1e-12;
-    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? null : 0);
-    var dfW = !zeroVariance ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
-    var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
+    var s1 = v1 / n1, s2 = v2 / n2;
+    var se = Math.sqrt(s1 + s2);
+    var scaleM = Math.max(Math.abs(m1), Math.abs(m2));
+    var diffTol = 1e-14 * scaleM;
+    var zeroVariance = !Number.isFinite(se) || se === 0 || se <= diffTol;
+    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > diffTol ? null : 0);
+    var sMax = Math.max(s1, s2);
+    var u1 = sMax > 0 ? s1 / sMax : 0, u2 = sMax > 0 ? s2 / sMax : 0;
+    var dfW = (!zeroVariance && sMax > 0) ? Math.pow(u1 + u2, 2) / ((u1 * u1) / (n1 - 1) + (u2 * u2) / (n2 - 1)) : (N - 2);
+    var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > diffTol ? 0 : 1);
     var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
-    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? null : 0);
+    var dCohen = (Number.isFinite(sp) && sp > diffTol) ? (m1 - m2) / sp : (Math.abs(m1 - m2) > diffTol ? null : 0);
     var gHedges = Number.isFinite(dCohen) ? dCohen * hedgesJ(N - 2) : dCohen;
     return {
       n1: n1, n2: n2, N: N,
@@ -1164,19 +1215,24 @@
     if (x <= 0) return 1;
     if (ncp <= 1e-12) return chi2Pval(x, df);
     var halfL = ncp / 2;
+    if (halfL > 5e6) {
+      var zNorm = (x - (df + ncp)) / Math.sqrt(2 * (df + 2 * ncp));
+      return Math.max(0, Math.min(1, 1 - normCdf(zNorm)));
+    }
     var kMode = Math.max(0, Math.floor(halfL));
+    var kSpan = Math.max(250, Math.ceil(12 * Math.sqrt(halfL) + 100));
     var logWMode = -halfL + kMode * Math.log(halfL) - logGamma(kMode + 1);
     var total = 0;
     var w = Math.exp(logWMode);
-    for (var k = kMode; k < kMode + 250; k++) {
+    for (var k = kMode; k <= kMode + kSpan; k++) {
       if (k > kMode) w *= halfL / k;
-      if (w < 1e-14 && k > kMode + 10) break;
+      if (w < 1e-15 && k > kMode + 10) break;
       total += w * chi2Pval(x, df + 2 * k);
     }
     w = Math.exp(logWMode);
     for (var k2 = kMode - 1; k2 >= 0; k2--) {
       w *= (k2 + 1) / halfL;
-      if (w < 1e-14) break;
+      if (w < 1e-15) break;
       total += w * chi2Pval(x, df + 2 * k2);
     }
     return Math.max(0, Math.min(1, total));
@@ -1187,21 +1243,27 @@
     if (fCrit <= 0) return 1;
     if (ncp <= 1e-12) return fPval(fCrit, df1, df2);
     var halfL = ncp / 2;
+    if (halfL > 5e6) {
+      var muF = (df1 + ncp) / df1;
+      var sdF = Math.sqrt(2 * (df1 + 2 * ncp)) / df1;
+      return Math.max(0, Math.min(1, 1 - normCdf((fCrit - muF) / Math.max(1e-12, sdF))));
+    }
     var kMode = Math.max(0, Math.floor(halfL));
+    var kSpan = Math.max(250, Math.ceil(12 * Math.sqrt(halfL) + 100));
     var logWMode = -halfL + kMode * Math.log(halfL) - logGamma(kMode + 1);
     var y = (df1 * fCrit) / (df1 * fCrit + df2);
     var total = 0;
     var w = Math.exp(logWMode);
-    for (var k = kMode; k < kMode + 250; k++) {
+    for (var k = kMode; k <= kMode + kSpan; k++) {
       if (k > kMode) w *= halfL / k;
-      if (w < 1e-14 && k > kMode + 10) break;
+      if (w < 1e-15 && k > kMode + 10) break;
       var sfCentral = betaInc(df2 / 2, df1 / 2 + k, 1 - y);
       total += w * sfCentral;
     }
     w = Math.exp(logWMode);
     for (var k2 = kMode - 1; k2 >= 0; k2--) {
       w *= (k2 + 1) / halfL;
-      if (w < 1e-14) break;
+      if (w < 1e-15) break;
       var sfCentral2 = betaInc(df2 / 2, df1 / 2 + k2, 1 - y);
       total += w * sfCentral2;
     }
@@ -1245,6 +1307,7 @@
   /* ── 14. Student's t (Independent Student/Welch + Paired) ── */
   function calcStudentT(g1, g2, opts) {
     opts = opts || {};
+    if (!isFiniteVec(g1) || !isFiniteVec(g2)) return { error: "Todos los datos de ambos grupos deben ser números finitos válidos." };
     var mode = opts.mode === "paired" ? "paired" : "independent";
     if (mode === "paired") {
       if (g1.length < 3 || g1.length !== g2.length) {
@@ -1257,15 +1320,17 @@
       var md = mean(diffs), vd = variance(diffs), sdd = Math.sqrt(vd);
       var se = sdd / Math.sqrt(n);
       var df = n - 1;
-      var zeroVarP = se <= 1e-12;
-      var t = !zeroVarP ? md / se : (Math.abs(md) > 1e-12 ? null : 0);
-      var p = !zeroVarP ? tPval2(t, df) : (Math.abs(md) > 1e-12 ? 0 : 1);
+      var scaleP = Math.max(Math.abs(m1), Math.abs(m2), Math.abs(md));
+      var tolP = 1e-14 * scaleP;
+      var zeroVarP = !Number.isFinite(se) || se === 0 || se <= tolP;
+      var t = !zeroVarP ? md / se : (Math.abs(md) > tolP ? null : 0);
+      var p = !zeroVarP ? tPval2(t, df) : (Math.abs(md) > tolP ? 0 : 1);
       var tCrit = invT(0.05, df);
       var ciDiff = [md - tCrit * se, md + tCrit * se];
-      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? null : 0);
+      var dz = (!zeroVarP && sdd > tolP) ? md / sdd : (Math.abs(md) > tolP ? null : 0);
       var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : null;
       var sdAv = Math.sqrt((sd1 * sd1 + sd2 * sd2) / 2);
-      var dav = sdAv > 1e-12 ? md / sdAv : null;
+      var dav = (Number.isFinite(sdAv) && sdAv > tolP) ? md / sdAv : null;
       var rPair = pearsonCore(g1, g2);
       return {
         mode: "paired", n: n, df: df, zeroVariance: zeroVarP,
@@ -1282,21 +1347,26 @@
     var m1i = mean(g1), m2i = mean(g2), v1 = variance(g1), v2 = variance(g2);
     var sd1i = Math.sqrt(v1), sd2i = Math.sqrt(v2);
     var diff = m1i - m2i;
+    var scaleI = Math.max(Math.abs(m1i), Math.abs(m2i));
+    var tolI = 1e-14 * scaleI;
     var dfPool = N - 2;
     var sp2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / dfPool;
     var sp = Math.sqrt(sp2);
     var sePool = sp * Math.sqrt(1 / n1 + 1 / n2);
-    var zeroVarI = sePool <= 1e-12;
-    var tPool = !zeroVarI ? diff / sePool : (Math.abs(diff) > 1e-12 ? null : 0);
-    var pPool = !zeroVarI ? tPval2(tPool, dfPool) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var zeroVarI = !Number.isFinite(sePool) || sePool === 0 || sePool <= tolI;
+    var tPool = !zeroVarI ? diff / sePool : (Math.abs(diff) > tolI ? null : 0);
+    var pPool = !zeroVarI ? tPval2(tPool, dfPool) : (Math.abs(diff) > tolI ? 0 : 1);
     var tCritPool = invT(0.05, dfPool);
     var ciPool = [diff - tCritPool * sePool, diff + tCritPool * sePool];
 
-    var seWelch = Math.sqrt(v1 / n1 + v2 / n2);
-    var zeroVarW = seWelch <= 1e-12;
-    var tWelch = !zeroVarW ? diff / seWelch : (Math.abs(diff) > 1e-12 ? null : 0);
-    var dfWelch = !zeroVarW ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : dfPool;
-    var pWelch = !zeroVarW ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var s1w = v1 / n1, s2w = v2 / n2;
+    var seWelch = Math.sqrt(s1w + s2w);
+    var zeroVarW = !Number.isFinite(seWelch) || seWelch === 0 || seWelch <= tolI;
+    var tWelch = !zeroVarW ? diff / seWelch : (Math.abs(diff) > tolI ? null : 0);
+    var sMaxW = Math.max(s1w, s2w);
+    var u1w = sMaxW > 0 ? s1w / sMaxW : 0, u2w = sMaxW > 0 ? s2w / sMaxW : 0;
+    var dfWelch = (!zeroVarW && sMaxW > 0) ? Math.pow(u1w + u2w, 2) / ((u1w * u1w) / (n1 - 1) + (u2w * u2w) / (n2 - 1)) : dfPool;
+    var pWelch = !zeroVarW ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > tolI ? 0 : 1);
     var tCritWelch = invT(0.05, dfWelch);
     var ciWelch = [diff - tCritWelch * seWelch, diff + tCritWelch * seWelch];
 
@@ -1304,12 +1374,14 @@
     var z1 = g1.map(function (v) { return Math.abs(v - med1); });
     var z2 = g2.map(function (v) { return Math.abs(v - med2); });
     var zm1 = mean(z1), zm2 = mean(z2), zGrand = (z1.reduce(function (a, b) { return a + b; }, 0) + z2.reduce(function (a, b) { return a + b; }, 0)) / N;
+    var zScale = Math.max(Math.abs(zm1), Math.abs(zm2), Math.abs(zGrand));
+    var zScaleSq = zScale > 0 ? zScale * zScale : 1;
     var ssBL = n1 * Math.pow(zm1 - zGrand, 2) + n2 * Math.pow(zm2 - zGrand, 2);
     var ssWL = z1.reduce(function (a, v) { return a + Math.pow(v - zm1, 2); }, 0) + z2.reduce(function (a, v) { return a + Math.pow(v - zm2, 2); }, 0);
-    var leveneF = ssWL > 1e-12 ? (ssBL / 1) / (ssWL / (N - 2)) : 0;
-    var leveneP = ssWL > 1e-12 ? fPval(leveneF, 1, N - 2) : 1;
+    var leveneF = ssWL > 1e-28 * zScaleSq ? (ssBL / 1) / (ssWL / (N - 2)) : 0;
+    var leveneP = ssWL > 1e-28 * zScaleSq ? fPval(leveneF, 1, N - 2) : 1;
 
-    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? null : 0);
+    var d = (Number.isFinite(sp) && sp > tolI) ? diff / sp : (Math.abs(diff) > tolI ? null : 0);
     var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : null;
     var seD = Number.isFinite(d) ? Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2))) : null;
     var ciD = Number.isFinite(d) ? [d - 1.95996398454 * seD, d + 1.95996398454 * seD] : [null, null];
@@ -1563,7 +1635,8 @@
     var cols = [];
     for (var c = 0; c < p; c++) {
       var col = rows.map(function (r) { return r[c]; });
-      if (variance(col) <= 1e-12) return { error: "La pregunta «" + headers[c] + "» tiene exactamente la misma respuesta en todas las personas (varianza cero). Quítala antes de calcular KMO." };
+      var mc = mean(col), vc = variance(col);
+      if (!Number.isFinite(vc) || vc <= 1e-28 * Math.max(1e-300, mc * mc)) return { error: "La pregunta «" + headers[c] + "» tiene exactamente la misma respuesta en todas las personas (varianza cero). Quítala antes de calcular KMO." };
       cols.push(col);
     }
     var R = [];
@@ -1573,7 +1646,7 @@
       R.push(rRow);
     }
     var invRes = invertMatrixAndDet(R);
-    if (invRes.singular || invRes.detSign <= 0 || invRes.det <= 1e-15) {
+    if (invRes.singular || invRes.detSign <= 0 || !Number.isFinite(invRes.logDet)) {
       return { error: "Hay dos preguntas idénticas (o una columna es suma exacta de otras) o faltan participantes para tantas preguntas (matriz singular det(R) ≤ 0). Revisa y quita columnas repetidas o de puntaje total." };
     }
     var P = invRes.inv;
@@ -1606,22 +1679,21 @@
 
   /* ── 19. One-Way ANOVA + Welch ANOVA + Brown-Forsythe Levene + Tukey-Kramer HSD ── */
   function calcAnovaOneWay(groups, names) {
+    if (!Array.isArray(groups) || groups.length < 3) return { error: "ANOVA de un factor requiere al menos 3 grupos independientes." };
     var k = groups.length;
-    if (k < 3) return { error: "ANOVA de un factor requiere al menos 3 grupos independientes." };
-    var N = 0, grandSum = 0;
+    var N = 0, grandMean = 0;
     var gStats = [];
     for (var g = 0; g < k; g++) {
       var arr = groups[g];
-      if (!arr || arr.length < 2) return { error: "Cada grupo debe contener al menos 2 observaciones numéricas." };
+      if (!isFiniteVec(arr) || arr.length < 2) return { error: "Cada grupo debe contener al menos 2 observaciones numéricas finitas." };
       var nj = arr.length, mj = mean(arr), vj = variance(arr);
-      N += nj; grandSum += nj * mj;
+      for (var ii0 = 0; ii0 < nj; ii0++) { N++; grandMean += (arr[ii0] - grandMean) / N; }
       gStats.push({
         name: (names && names[g]) || ("Grupo " + (g + 1)),
         n: nj, mean: mj, var: vj, sd: Math.sqrt(vj), se: Math.sqrt(vj / nj),
         median: median(arr)
       });
     }
-    var grandMean = grandSum / N;
     var ssB = 0, ssW = 0;
     for (var g2 = 0; g2 < k; g2++) {
       ssB += gStats[g2].n * Math.pow(gStats[g2].mean - grandMean, 2);
@@ -1630,20 +1702,23 @@
     var ssT = ssB + ssW;
     var dfB = k - 1, dfW = N - k, dfT = N - 1;
     var msB = ssB / dfB, msW = ssW / dfW;
-    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? null : 0);
-    var p = msW > 1e-12 ? fPval(F, dfB, dfW) : (ssB > 1e-12 ? 0 : 1);
-    var eta2 = ssT > 1e-12 ? ssB / ssT : 0;
-    var omega2 = (ssT + msW) > 1e-12 ? Math.max(0, (ssB - dfB * msW) / (ssT + msW)) : 0;
+    var scaleSqA = Math.max(1e-300, grandMean * grandMean);
+    var varTolA = 1e-28 * scaleSqA;
+    var F = msW > varTolA ? msB / msW : (ssB > varTolA ? null : 0);
+    var p = msW > varTolA ? fPval(F, dfB, dfW) : (ssB > varTolA ? 0 : 1);
+    var eta2 = ssT > varTolA ? ssB / ssT : 0;
+    var omega2 = (ssT + msW) > varTolA ? Math.max(0, (ssB - dfB * msW) / (ssT + msW)) : 0;
     var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : null;
 
     var welchF = null, welchDf2 = null, welchP = null;
-    var welchUnavailable = !gStats.every(function (gs) { return gs.var > 1e-12; });
+    var welchUnavailable = !gStats.every(function (gs) { return Number.isFinite(gs.var) && gs.var > 1e-28 * Math.max(1e-300, gs.mean * gs.mean); });
     var welchNote = welchUnavailable ? "ANOVA de Welch no disponible: al menos un grupo presenta varianza cero (valores constantes)." : null;
     if (!welchUnavailable) {
-      var wArr = gStats.map(function (gs) { return gs.n / gs.var; });
+      var minVar = Math.min.apply(null, gStats.map(function (gs) { return gs.var; }));
+      var wArr = gStats.map(function (gs) { return gs.n * (minVar / gs.var); });
       var wSum = wArr.reduce(function (a, b) { return a + b; }, 0);
       var yBarW = gStats.reduce(function (a, gs, idx) { return a + wArr[idx] * gs.mean; }, 0) / wSum;
-      var numW = gStats.reduce(function (a, gs, idx) { return a + wArr[idx] * Math.pow(gs.mean - yBarW, 2); }, 0) / (k - 1);
+      var numW = gStats.reduce(function (a, gs, idx) { return a + (gs.n / gs.var) * Math.pow(gs.mean - yBarW, 2); }, 0) / (k - 1);
       var lam = gStats.reduce(function (a, gs, idx) { return a + Math.pow(1 - wArr[idx] / wSum, 2) / (gs.n - 1); }, 0);
       var denomW = 1 + (2 * (k - 2) / (k * k - 1)) * lam;
       welchF = numW / denomW;
@@ -1657,22 +1732,23 @@
     });
     var zMeans = zGroups.map(mean);
     var zGrand = zGroups.reduce(function (acc, arr) { return acc + arr.reduce(function (a, b) { return a + b; }, 0); }, 0) / N;
+    var zScaleA = Math.max(1e-300, zGrand * zGrand);
     var ssBL = 0, ssWL = 0;
     for (var g3 = 0; g3 < k; g3++) {
       ssBL += zGroups[g3].length * Math.pow(zMeans[g3] - zGrand, 2);
       for (var ii = 0; ii < zGroups[g3].length; ii++) ssWL += Math.pow(zGroups[g3][ii] - zMeans[g3], 2);
     }
-    var leveneF = ssWL > 1e-12 ? (ssBL / dfB) / (ssWL / dfW) : 0;
-    var leveneP = ssWL > 1e-12 ? fPval(leveneF, dfB, dfW) : 1;
+    var leveneF = ssWL > 1e-28 * zScaleA ? (ssBL / dfB) / (ssWL / dfW) : 0;
+    var leveneP = ssWL > 1e-28 * zScaleA ? fPval(leveneF, dfB, dfW) : 1;
 
     var tukey = [];
     for (var a = 0; a < k; a++) {
       for (var b = a + 1; b < k; b++) {
         var md = gStats[a].mean - gStats[b].mean;
         var seQ = Math.sqrt(0.5 * msW * (1 / gStats[a].n + 1 / gStats[b].n));
-        var qStat = seQ > 1e-12 ? Math.abs(md) / seQ : 0;
+        var qStat = seQ > Math.sqrt(varTolA) ? Math.abs(md) / seQ : 0;
         var pTuk = ptukeyPval(qStat, k, dfW);
-        var dPair = msW > 1e-12 ? md / Math.sqrt(msW) : 0;
+        var dPair = msW > varTolA ? md / Math.sqrt(msW) : 0;
         tukey.push({
           a: gStats[a].name, b: gStats[b].name,
           meanDiff: md, q: qStat, p: pTuk, d: dPair
@@ -1694,50 +1770,66 @@
 
   /* ── 20. Simple Linear Regression (OLS + 95% CI + Beta + Durbin-Watson) ── */
   function calcLinearRegression(x, y) {
+    if (!isFiniteVec(x) || !isFiniteVec(y)) return { error: "Todos los valores de X e Y deben ser números finitos válidos." };
     var n = x.length;
     if (n < 4 || y.length !== n) return { error: "La regresión lineal simple requiere al menos 4 pares numéricos (X, Y)." };
     var mx = mean(x), my = mean(y);
-    var sxx = 0, syy = 0, sxy = 0;
-    for (var i = 0; i < n; i++) {
-      var dx = x[i] - mx, dy = y[i] - my;
-      sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+    var maxX = 0, maxY = 0;
+    for (var i0 = 0; i0 < n; i0++) {
+      var ax = Math.abs(x[i0] - mx), ay = Math.abs(y[i0] - my);
+      if (ax > maxX) maxX = ax;
+      if (ay > maxY) maxY = ay;
     }
-    if (sxx <= 1e-12) return { error: "La variable predictora X tiene varianza cero (valores constantes)." };
-    if (syy <= 1e-12) return { error: "La variable criterio Y tiene varianza cero (valores constantes)." };
-    var b1 = sxy / sxx;
+    if (!Number.isFinite(maxX) || maxX === 0 || maxX <= 1e-15 * Math.abs(mx)) return { error: "La variable predictora X tiene varianza cero (valores constantes)." };
+    if (!Number.isFinite(maxY) || maxY === 0 || maxY <= 1e-15 * Math.abs(my)) return { error: "La variable criterio Y tiene varianza cero (valores constantes)." };
+    var sxxS = 0, syyS = 0, sxyS = 0;
+    for (var i = 0; i < n; i++) {
+      var ux = (x[i] - mx) / maxX, uy = (y[i] - my) / maxY;
+      sxxS += ux * ux; syyS += uy * uy; sxyS += ux * uy;
+    }
+    var sxx = (sxxS * maxX) * maxX;
+    var syy = (syyS * maxY) * maxY;
+    var b1 = (sxyS / sxxS) * (maxY / maxX);
     var b0 = my - b1 * mx;
-    var r = sxy / Math.sqrt(sxx * syy);
+    var r = Math.max(-1, Math.min(1, sxyS / Math.sqrt(sxxS * syyS)));
     var r2 = r * r;
     var dfReg = 1, dfRes = n - 2, dfTot = n - 1;
     var r2Adj = 1 - (1 - r2) * (dfTot / dfRes);
-    var sse = 0, ssr = 0, dwNum = 0, prevE = 0;
+    // Centered residual calculation avoids catastrophic cancellation from (b0 + b1*x) on shifted data (NIST StRD parity)
+    var sseS = 0, ssrS = 0, dwNumS = 0, prevES = 0;
+    var b1Scaled = sxyS / sxxS;
     for (var i2 = 0; i2 < n; i2++) {
-      var yHat = b0 + b1 * x[i2];
-      var e = y[i2] - yHat;
-      sse += e * e;
-      ssr += Math.pow(yHat - my, 2);
-      if (i2 > 0) dwNum += Math.pow(e - prevE, 2);
-      prevE = e;
+      var ux2 = (x[i2] - mx) / maxX;
+      var uy2 = (y[i2] - my) / maxY;
+      var fitS = b1Scaled * ux2;
+      var eS = uy2 - fitS;
+      sseS += eS * eS;
+      ssrS += fitS * fitS;
+      if (i2 > 0) dwNumS += Math.pow(eS - prevES, 2);
+      prevES = eS;
     }
+    var sse = (sseS * maxY) * maxY;
+    var ssr = (ssrS * maxY) * maxY;
     var mse = sse / dfRes;
-    var see = Math.sqrt(mse);
-    var F = mse > 1e-12 ? (ssr / dfReg) / mse : null;
-    var pF = mse > 1e-12 ? fPval(F, dfReg, dfRes) : 0;
-    var seB1 = Math.sqrt(mse / sxx);
-    var seB0 = Math.sqrt(mse * (1 / n + (mx * mx) / sxx));
-    var tB1 = seB1 > 1e-12 ? b1 / seB1 : (Math.abs(b1) > 1e-12 ? null : 0);
-    var pB1 = seB1 > 1e-12 ? tPval2(tB1, dfRes) : (Math.abs(b1) > 1e-12 ? 0 : 1);
-    var tB0 = seB0 > 1e-12 ? b0 / seB0 : (Math.abs(b0) > 1e-12 ? null : 0);
-    var pB0 = seB0 > 1e-12 ? tPval2(tB0, dfRes) : (Math.abs(b0) > 1e-12 ? 0 : 1);
+    var see = Math.sqrt(sseS / dfRes) * maxY;
+    var mseS = sseS / dfRes;
+    var F = mseS > 1e-28 ? (ssrS / dfReg) / mseS : null;
+    var pF = mseS > 1e-28 ? fPval(F, dfReg, dfRes) : 0;
+    var seB1 = Math.sqrt(mseS / sxxS) * (maxY / maxX);
+    var seB0 = Math.sqrt(mseS * (1 / n + (mx * mx) / sxx)) * maxY;
+    var tB1 = (Number.isFinite(seB1) && seB1 > 0) ? b1 / seB1 : (Math.abs(b1) > 0 ? null : 0);
+    var pB1 = (Number.isFinite(seB1) && seB1 > 0) ? tPval2(tB1, dfRes) : (Math.abs(b1) > 0 ? 0 : 1);
+    var tB0 = (Number.isFinite(seB0) && seB0 > 0) ? b0 / seB0 : (Math.abs(b0) > 0 ? null : 0);
+    var pB0 = (Number.isFinite(seB0) && seB0 > 0) ? tPval2(tB0, dfRes) : (Math.abs(b0) > 0 ? 0 : 1);
     var tCrit = invT(0.05, dfRes);
-    var dw = sse > 1e-12 ? dwNum / sse : null;
+    var dw = sseS > 1e-28 ? dwNumS / sseS : null;
     return {
       n: n, dfReg: dfReg, dfRes: dfRes, dfTot: dfTot,
       r: r, R: Math.abs(r), r2: r2, r2Adj: r2Adj, see: see,
       ssr: ssr, sse: sse, sst: syy, F: F, pF: pF,
       b0: b0, seB0: seB0, tB0: tB0, pB0: pB0, ciB0: [b0 - tCrit * seB0, b0 + tCrit * seB0],
       b1: b1, seB1: seB1, beta: r, tB1: tB1, pB1: pB1, ciB1: [b1 - tCrit * seB1, b1 + tCrit * seB1],
-      durbinWatson: dw, mx: mx, my: my, sdx: Math.sqrt(sxx / (n - 1)), sdy: Math.sqrt(syy / (n - 1))
+      durbinWatson: dw, mx: mx, my: my, sdx: Math.sqrt(sxxS / (n - 1)) * maxX, sdy: Math.sqrt(syyS / (n - 1)) * maxY
     };
   }
 
@@ -1793,16 +1885,18 @@
   }
 
   function calcPowerGPower(opts) {
+    opts = opts || {};
     var test = opts.test || "t_ind";
     var mode = opts.mode === "posthoc" ? "posthoc" : "apriori";
     var effect = Number(opts.effect);
-    var alpha = Number(opts.alpha || 0.05);
-    var targetPower = Number(opts.power || 0.80);
-    var tails = Number(opts.tails || 2);
-    var groupsOrDf = Number(opts.groupsOrDf || (test === "anova" ? 3 : 1));
+    var alpha = (opts.alpha === undefined || opts.alpha === null || opts.alpha === "") ? 0.05 : Number(opts.alpha);
+    var targetPower = (opts.power === undefined || opts.power === null || opts.power === "") ? 0.80 : Number(opts.power);
+    var tails = (opts.tails === undefined || opts.tails === null || opts.tails === "") ? 2 : Number(opts.tails);
+    var groupsOrDf = (opts.groupsOrDf === undefined || opts.groupsOrDf === null || opts.groupsOrDf === "") ? (test === "anova" ? 3 : 1) : Number(opts.groupsOrDf);
     var ratio = (opts.ratio === undefined || opts.ratio === null || opts.ratio === "") ? 1 : Number(opts.ratio);
 
     if (!Number.isFinite(effect) || effect <= 0) return { error: "El tamaño del efecto debe ser estrictamente mayor a 0." };
+    if (tails !== 1 && tails !== 2) return { error: "El número de colas debe ser 1 (unilateral) o 2 (bilateral)." };
     if (test === "t_ind" && (!Number.isFinite(ratio) || ratio <= 0)) return { error: "La razón n2/n1 debe ser un número positivo mayor a 0." };
     if (test === "corr" && effect >= 0.99) return { error: "Para correlación r, ingresa un valor entre 0,05 y 0,98." };
     if (!Number.isFinite(alpha) || alpha < 0.001 || alpha > 0.20) return { error: "Alfa (α) debe estar entre 0,001 y 0,20." };

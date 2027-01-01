@@ -313,7 +313,7 @@
               '<button type="button" class="bev-btn" id="savSampleBtn">' + esc(T.sampleBtn) + '</button>' +
               '<button type="button" class="bev-btn" id="savPasteToggle" aria-expanded="false">' + esc(T.pasteBtn) + '</button>' +
             '</div>' +
-            '<input type="file" id="savFileInput" accept=".sav,.zsav,.xlsx,.csv,.tsv,.txt" hidden />' +
+            '<input type="file" id="savFileInput"' + ((/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (typeof matchMedia === "function" && matchMedia("(pointer:coarse)").matches)) ? '' : ' accept=".sav,.zsav,.xlsx,.csv,.tsv,.txt"') + ' hidden />' +
           '</div>' +
           '<div id="savPasteBox" class="bev-paste-box" hidden>' +
             '<textarea id="savPasteArea" class="bev-textarea" rows="4" placeholder="' + esc(T.pastePh) + '" aria-label="' + esc(T.pasteBtn) + '"></textarea>' +

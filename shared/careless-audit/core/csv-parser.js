@@ -764,8 +764,13 @@ function extractNumericAnchor(raw) {
     if (v >= 1 && v <= 10) return v;
   }
   // Leading anchor with punctuation (supports zero-space "1.Totalmente", "5)Siempre", "(1) Label", "5 - Label", "1 = Label")
-  m = /^\(?\s*(\d{1,2})\s*(?:\)|[-:=–.])\s*\D/.exec(s);
-  if (m) return parseInt(m[1], 10);
+  m = /^\(?\s*(\d{1,2})\s*(?:\)|[-:=–.])\s*(\D.*)$/.exec(s);
+  if (m) {
+    const tail = m[2].trim();
+    if (!/^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|ene|abr|ago|dic|fev|mai|out|janv|f[eé]vr|avr|juin|juil|ao[uû]t|d[eé]c)\b/i.test(tail) && !/^[A-Za-z]$/.test(tail)) {
+      return parseInt(m[1], 10);
+    }
+  }
   // Leading anchor with space + non-unit word ("1 Totalmente en desacuerdo", "5 Strongly agree")
   m = /^(\d{1,2})\s+([\p{L}]{3,})/u.exec(s);
   if (m && !UNIT_STOPWORDS_RE.test(m[2])) {
@@ -1018,8 +1023,8 @@ export async function parseSurveyFile(input, options = {}) {
     diagnostics.hadBom = decoded.hadBom;
     let csvText = decoded.text;
     let forcedDelim = options.delimiter || null;
-    // Strip Excel `sep=;` / `sep=,` / `sep=\t` directive line BEFORE sniffing delimiter!
-    const sepDirective = /^sep=([;,\t|])\r?\n/i.exec(csvText);
+    // Strip Excel `sep=;` / `sep=";"` / `sep=,` / `sep=\t` directive line BEFORE sniffing delimiter!
+    const sepDirective = /^sep="?([;,\t|])"?[ \t]*(?:\r\n|\r|\n)/i.exec(csvText);
     if (sepDirective) {
       forcedDelim = forcedDelim || sepDirective[1];
       csvText = csvText.slice(sepDirective[0].length);

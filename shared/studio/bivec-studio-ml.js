@@ -282,8 +282,12 @@
         }
         const std = nums.length > 1 ? Math.sqrt(sq / nums.length) : 1;
         const safeStd = std > 1e-9 ? std : 1;
-        const minV = nums.length ? Math.min.apply(null, nums) : 0;
-        const maxV = nums.length ? Math.max.apply(null, nums) : 1;
+        let minV = nums.length ? nums[0] : 0;
+        let maxV = nums.length ? nums[0] : 1;
+        for (let i = 1; i < nums.length; i++) {
+          if (nums[i] < minV) minV = nums[i];
+          if (nums[i] > maxV) maxV = nums[i];
+        }
         specs.push({
           col,
           kind: "numeric",
@@ -1223,8 +1227,14 @@
   function actDerivative(preAct, postAct, name) {
     if (name === "relu") return preAct > 0 ? 1 : 0;
     if (name === "leaky_relu") return preAct > 0 ? 1 : 0.05;
-    if (name === "tanh") return 1 - postAct * postAct;
-    if (name === "sigmoid") return postAct * (1 - postAct);
+    if (name === "tanh") {
+      const t = Math.tanh(preAct);
+      return 1 - t * t;
+    }
+    if (name === "sigmoid") {
+      const s = sigmoid(preAct);
+      return s * (1 - s);
+    }
     if (name === "gelu") {
       const x = preAct;
       const k = 0.7978845608028654;
@@ -1586,7 +1596,7 @@
         let norm = 0;
         for (let j = 0; j < d; j++) norm += w[j] * w[j];
         norm = Math.sqrt(norm);
-        if (norm < 1e-12) break;
+        if (!Number.isFinite(norm) || norm <= 1e-15 * Math.max(1, totalVar)) break;
         eigVal = norm;
         for (let j = 0; j < d; j++) v[j] = w[j] / norm;
       }
@@ -1618,8 +1628,10 @@
   }
 
   function runKMeansPlusPlus(X, k, rng) {
+    rng = typeof rng === "function" ? rng : Math.random;
     const n = X.length;
     const d = X[0] ? X[0].length : 0;
+    if (!n || !d) return { labels: new Int32Array(0), centroids: [], k: 0, inertia: 0 };
     k = clamp(k, 2, Math.min(8, Math.max(2, Math.floor(n / 3))));
 
     function sqDist(a, b) {
@@ -1919,7 +1931,7 @@
         await new Promise(ok => {
           if (typeof MessageChannel === "undefined") { setTimeout(ok, 0); return; }
           const c = new MessageChannel();
-          c.port1.onmessage = () => { c.port1.close(); ok(); };
+          c.port1.onmessage = () => { c.port1.close(); c.port2.close(); ok(); };
           c.port2.postMessage(0);
         });
         if (sigue && !sigue()) return null;

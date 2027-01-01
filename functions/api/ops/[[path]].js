@@ -52,17 +52,15 @@ function checkRateLimit(bucketKey, maxHits, windowMs) {
 }
 
 function getClientIp(request) {
-  return (
-    request.headers.get("CF-Connecting-IP") ||
-    (request.headers.get("X-Forwarded-For") || "").split(",")[0].trim() ||
-    "unknown"
-  ).slice(0, 64);
+  const raw = (request.headers.get("CF-Connecting-IP") || "unknown").trim();
+  if (raw.includes(":")) return (raw.split(":").slice(0, 4).join(":") + "::/64").slice(0, 64);
+  return raw.slice(0, 64);
 }
 
 function isAllowedOrigin(request) {
   const origin = request.headers.get("Origin");
-  if (!origin) return true;
-  if (PROD_ORIGINS.has(origin) || /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(origin)) return true;
+  if (!origin) return false;
+  if (PROD_ORIGINS.has(origin)) return true;
   try {
     const reqHost = new URL(request.url).hostname;
     if ((reqHost === "localhost" || reqHost === "127.0.0.1") && LOCAL_ORIGINS.has(origin)) return true;
@@ -88,6 +86,8 @@ function json(data, status = 200) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
@@ -200,7 +200,13 @@ export async function onRequest(context) {
     try {
       const body = await readJsonCapped(request);
       if (!body || typeof body !== "object") return json({ ok: false }, 400);
-      const ev = cleanStr(body.event || "view", 40).toLowerCase().replace(/[^a-z0-9_\-]/g, "");
+      const ALLOWED_EVENTS = new Set([
+        "view", "page_view", "tool_run", "test_start", "test_complete", "result_viewed",
+        "ejemplo_visto", "export_download", "js_error", "paywall_open", "paywall_click",
+        "paywall_proforma", "paywall_toca", "paywall_ve", "studio_run", "studio_export"
+      ]);
+      const rawEv = cleanStr(body.event || "view", 40).toLowerCase().replace(/[^a-z0-9_\-]/g, "");
+      const ev = ALLOWED_EVENTS.has(rawEv) ? rawEv : "other_event";
       const rawSlug = typeof body.slug === "string" ? body.slug.trim() : "";
       const safeRaw = (rawSlug && !/^\[object\s/i.test(rawSlug)) ? rawSlug : "";
       const fallbackPath = cleanPath(body.page_path || "/").replace(/^\/+|\/+$/g, "") || "home";
@@ -215,10 +221,19 @@ export async function onRequest(context) {
         const pagePath = cleanPath(body.page_path || "/");
         const lang = cleanStr(body.lang || "es", 8);
         const viewport = cleanStr(body.viewport || "", 48);
-        await env.DB.prepare(
-          `INSERT INTO client_errors (page_path, lang, error_msg, viewport, hits)
-           VALUES (?, ?, ?, ?, 1)`
-        ).bind(pagePath, lang, errMsg, viewport).run();
+        const existing = await env.DB.prepare(
+          `SELECT id FROM client_errors
+           WHERE page_path = ? AND error_msg = ? AND created_at >= datetime('now', '-1 day')
+           LIMIT 1`
+        ).bind(pagePath, errMsg).first().catch(() => null);
+        if (existing && existing.id) {
+          await env.DB.prepare(`UPDATE client_errors SET hits = hits + 1 WHERE id = ?`).bind(existing.id).run();
+        } else {
+          await env.DB.prepare(
+            `INSERT INTO client_errors (page_path, lang, error_msg, viewport, hits)
+             VALUES (?, ?, ?, ?, 1)`
+          ).bind(pagePath, lang, errMsg, viewport).run();
+        }
       } else {
         await env.DB.prepare(
           `INSERT INTO funnel_telemetry (utc_day, event_name, tool_slug, hits)
@@ -552,18 +567,18 @@ export async function onRequest(context) {
       // Silent SQI computation (0.0 to 1.0)
       const uniqueAnswers = new Set(primaryAnswers).size;
       const straightLining = parsedCards.length >= 6 && uniqueAnswers <= 1;
-      const ctrlScore = ctrlTotal > 0 ? (ctrlOkCount / ctrlTotal) : 1.0;
+      const ctrlScore = ctrlTotal >= 2 ? (ctrlOkCount / ctrlTotal) : 0.0;
       const speedPenalty = Math.min(0.45, (fastCards / Math.max(1, parsedCards.length)) * 0.65);
       const copyPenalty = Math.min(0.25, copyOrLongBlur * 0.12);
       const straightPenalty = straightLining ? 0.45 : 0;
       const sqi = Math.max(0, Math.min(1, Number((ctrlScore - speedPenalty - copyPenalty - straightPenalty).toFixed(3))));
-      const isClean = (ctrlTotal >= 2 ? ctrlOkCount === ctrlTotal : true) && sqi >= 0.70 ? 1 : 0;
+      const isClean = parsedCards.length >= 6 && ctrlTotal >= 2 && ctrlOkCount === ctrlTotal && sqi >= 0.70 ? 1 : 0;
 
-      // Generate verifiable certificate code ONLY if clean
+      // Generate verifiable certificate code ONLY if clean (64-bit random entropy)
       let certCode = null;
       const calibrationPct = Math.round(Math.max(72, Math.min(100, sqi * 100)));
       if (isClean === 1) {
-        const randBytes = new Uint8Array(4);
+        const randBytes = new Uint8Array(6);
         crypto.getRandomValues(randBytes);
         const hex = Array.from(randBytes).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
         certCode = `BVC-V1-${hex}`;
@@ -598,7 +613,7 @@ export async function onRequest(context) {
       if (certCode) {
         const auditedReal = parsedCards.filter(c => c.isCtrl === 0).length;
         await env.DB.prepare(
-          `INSERT INTO collab_certificates (cert_code, utc_day, track_id, country_iso, role_bucket, cases_audited, calibration_pct, tier)
+          `INSERT OR IGNORE INTO collab_certificates (cert_code, utc_day, track_id, country_iso, role_bucket, cases_audited, calibration_pct, tier)
            VALUES (?, ?, ?, ?, ?, ?, ?, 'nivel_1')`
         ).bind(certCode, utcDay, trackId, countryIso, roleBucket, auditedReal, calibrationPct).run();
       }

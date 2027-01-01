@@ -511,6 +511,15 @@
   window.addEventListener("popstate", function (e) { if (ign) { ign = 0; e.stopImmediatePropagation(); return; } if (!act || (global.BivecVisor && global.BivecVisor.abierto())) return; if ((e && e.state && e.state.bviInforme) || paywallActivo()) return; e.stopImmediatePropagation(); cierra(false); }, true);
   document.addEventListener("keydown", function (e) { if (act && e.key === "Escape" && !paywallActivo()) cierra(); });
 
+  function cryptoSal() {
+    if (global.crypto && global.crypto.getRandomValues) {
+      var b = new Uint8Array(8);
+      global.crypto.getRandomValues(b);
+      return Array.prototype.map.call(b, function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    }
+    return Math.random().toString(36).slice(2, 10);
+  }
+
   function abrir(m, o) {
     o = o || {}; if (act) cierra(false);
     var pt = isPt(m), ui = L(pt);
@@ -519,7 +528,7 @@
     else { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
     var E = decideFirma(m, estado(m)), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
     try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); if (g) E.sal = g.sal || ""; } catch (e) {}
-    if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10);
+    if (!E.sal) E.sal = cryptoSal();
     // Modo activo: "pro" si ya tiene plan o ya subió logo; "free" si inicia limpio sin plan.
     var modo = (pro() || E.logo) ? "pro" : "free";
     // «directo»: la pestaña gratis enseña el PDF ya hecho, sin nada que rellenar; editar es la otra pestaña.
@@ -833,7 +842,7 @@
   }
 
   /** El PDF gratis: con marca BIVEC y solo lo que el test ya sabe, sin textos por completar. */
-  async function libre(m, E0) { var E = decideFirma(m, estado(m)); if (E0) ["prof", "registro", "pais", "centro", "firma", "mudo", "ficha"].forEach(function (k) { E[k] = E0[k]; }); E.logo = ""; E.firma = E.firma && !!E.prof; E.sal = Math.random().toString(36).slice(2, 10); return (await pdfDoc(m, E, false)).output("blob"); }
+  async function libre(m, E0) { var E = decideFirma(m, estado(m)); if (E0) ["prof", "registro", "pais", "centro", "firma", "mudo", "ficha"].forEach(function (k) { E[k] = E0[k]; }); E.logo = ""; E.firma = E.firma && !!E.prof; E.sal = cryptoSal(); return (await pdfDoc(m, E, false)).output("blob"); }
 
   /** El PDF se ve completo antes de bajarlo. Sin plan se puede comparar con la versión de pago, marcada como muestra. */
   async function verPdf(m, E, pro, paga, conLogo) {
@@ -846,10 +855,10 @@
   }
 
   /** Hoja de perfil directa, sin pasar por la edición. Devuelve true si se descargó. */
-  async function pdf(m, o) { o = o || {}; var E = decideFirma(m, estado(m)); E.firma = E.firma && !!E.prof; if (!E.sal) E.sal = Math.random().toString(36).slice(2, 10); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
+  async function pdf(m, o) { o = o || {}; var E = decideFirma(m, estado(m)); E.firma = E.firma && !!E.prof; if (!E.sal) E.sal = cryptoSal(); if (o.guardar === false) { E.sinSello = 1; return pdfDoc(m, E, !!o.pro); } return verPdf(m, E, !!o.pro, o.alPagar); }
 
   /** Código y enlace para comprobar los puntajes, los mismos que lleva el QR del PDF. */
-  async function comprobar(m) { var E = estado(m); E.sal = Math.random().toString(36).slice(2, 10); E.qr = true; var S = await sello(m, E); return S ? { codigo: S.codigo, url: S.url } : null; }
+  async function comprobar(m) { var E = estado(m); E.sal = cryptoSal(); E.qr = true; var S = await sello(m, E); return S ? { codigo: S.codigo, url: S.url } : null; }
   /** Excel del informe: resultado, respuestas y cómo comprobarlo. Igual en todos los tests e idiomas. */
   async function excel(m) {
     var ui = L(isPt(m)); if (!global.XLSX) await trae("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v293");

@@ -39,6 +39,9 @@ jobs:
             node --check "$f"
           done
 
+      - name: Verify crisis lines parity across all 22 jurisdictions
+        run: node tools/build_crisis_lines.js --check
+
       - name: Run all automated verification suites
         run: |
           for t in tests/verify_*.js; do
@@ -46,7 +49,7 @@ jobs:
             node "$t"
           done
 
-      - name: Validate all 6 XML sitemaps & URL counts
+      - name: Validate all 6 XML sitemaps, feed.xml & URL counts
         run: |
           python3 -c '
           import xml.etree.ElementTree as ET
@@ -59,6 +62,8 @@ jobs:
           root_main = ET.parse("sitemap.xml").getroot()
           main_urls = [e.text for e in root_main.findall("s:url/s:loc", ns)]
           assert len(main_urls) >= 330, f"Expected >= 330 URLs in sitemap.xml, got {len(main_urls)}"
+          feed_root = ET.parse("feed.xml").getroot()
+          print(f"feed.xml valid Atom XML: {len(list(feed_root))} top-level elements")
           '
 
       - name: Check live HTTP 200 on core production endpoints
@@ -80,6 +85,7 @@ jobs:
             "https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"
             "https://somosbivec.com/evaluacion/"
             "https://somosbivec.com/sitemap.xml"
+            "https://somosbivec.com/feed.xml"
           )
           for u in "${URLS[@]}"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$u")
@@ -122,11 +128,16 @@ jobs:
           if not urls:
             print("IndexNow: no canonical sitemap URLs modified")
             raise SystemExit(0)
+          if len(urls) > 40:
+            # Avoid IndexNow spam bursts during sitewide cache-busting / chrome updates; ping top 40 canonical hubs/pages only
+            priority = [u for u in urls if u.count("/") <= 4] + [u for u in urls if u.count("/") > 4]
+            urls = priority[:40]
+            print(f"IndexNow: throttled bulk commit to {len(urls)} priority canonical URLs")
           payload = json.dumps({
             "host": "somosbivec.com",
             "key": "7b72fed4dd2642beb8f8f5f8cfc640f1",
             "keyLocation": "https://somosbivec.com/7b72fed4dd2642beb8f8f5f8cfc640f1.txt",
-            "urlList": urls[:500]
+            "urlList": urls
           }).encode("utf-8")
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
           with urllib.request.urlopen(req, timeout=15) as r:

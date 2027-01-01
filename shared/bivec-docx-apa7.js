@@ -47,6 +47,9 @@
   function track(eventName, toolSlug) {
     try {
       if (!eventName || !toolSlug) return;
+      if (typeof location !== "undefined" && (location.hostname === "localhost" || location.hostname === "127.0.0.1")) return;
+      if (typeof navigator !== "undefined" && navigator.webdriver === true) return;
+      try { if (typeof localStorage !== "undefined" && localStorage.getItem("bivec:ignore_telemetry") === "1") return; } catch (e) {}
       var rawSlug = String(toolSlug).trim();
       var mapped = TELEMETRY_ALIAS[rawSlug] || rawSlug;
       if (!mapped || mapped === "tool" || mapped.indexOf("_") !== -1) return;
@@ -186,7 +189,7 @@
     return {
       addHyperlink: function (url) {
         var clean = String(url || "").trim();
-        if (!clean) return null;
+        if (!clean || !/^https?:\/\//i.test(clean)) return null;
         if (urlMap[clean]) return urlMap[clean];
         var id = "rId" + (nextId++);
         urlMap[clean] = id;
@@ -883,17 +886,17 @@
     opts = opts || {};
     var nowIso = new Date().toISOString().slice(0, 10);
     var pngBytes = opts.pngBytes || dataUrlToBytes(opts.pngDataUrl || "");
-    var isLandscape = Boolean(opts.landscape || (opts.widthPx && opts.heightPx && opts.widthPx > opts.heightPx));
-    var wPx = Number(opts.widthPx) || (isLandscape ? 1600 : 1654);
-    var hPx = Number(opts.heightPx) || (isLandscape ? 1130 : 2339);
+    var isLandscape = Boolean(opts.landscape || (opts.widthPx > 0 && opts.heightPx > 0 && opts.widthPx > opts.heightPx));
+    var wPx = (Number(opts.widthPx) > 0 && isFinite(Number(opts.widthPx))) ? Number(opts.widthPx) : (isLandscape ? 1600 : 1654);
+    var hPx = (Number(opts.heightPx) > 0 && isFinite(Number(opts.heightPx))) ? Number(opts.heightPx) : (isLandscape ? 1130 : 2339);
 
     // Fit crisp onto 1 A4 page leaving clean room at bottom for the APA 7 clickable Note!
     // 1 mm = 36000 EMU. Margins = 15 mm (850 twips).
     var maxW = isLandscape ? 9288000 : 6264000; // 258 mm landscape, 174 mm portrait
     var maxH = isLandscape ? 5580000 : 8424000; // 155 mm landscape, 234 mm portrait
     var scale = Math.min(maxW / wPx, maxH / hPx);
-    var cxEmu = Math.round(wPx * scale);
-    var cyEmu = Math.round(hPx * scale);
+    var cxEmu = Math.max(1, Math.round(wPx * scale));
+    var cyEmu = Math.max(1, Math.round(hPx * scale));
 
     var relReg = createRelRegistry();
     var imgRelId = relReg.addImage("media/image1.png");

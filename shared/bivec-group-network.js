@@ -23,9 +23,9 @@
   const NET_ENGINE_URL = "/shared/studio/bivec-studio-net.js?v=20261228v302";
   const NET_CHARTS_URL = "/shared/studio/bivec-studio-net-charts.js?v=20261229v394";
 
-  // Canonical IPIP-NEO-120 negative items & 30 facets (1-indexed, exact BF-ES parity)
+  // Canonical IPIP-NEO-120 negative items & 30 facets (1-indexed, exact BF-ES parity — 55 reversed items)
   const BF_NEG = new Set([
-    9,19,24,30,39,40,48,49,51,53,54,58,60,62,67,68,69,70,73,74,75,78,79,80,81,83,84,85,88,89,
+    9,19,24,30,39,40,48,49,51,53,54,60,62,67,68,69,70,73,74,75,78,79,80,81,83,84,85,88,89,
     90,92,94,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114,115,116,118,119,120
   ]);
   const BF_FACETS = [

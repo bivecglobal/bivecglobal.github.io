@@ -359,7 +359,7 @@
       ST.consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : ("2.0-" + jur);
       var cbN = document.getElementById("chkNormConsent");
       if (cbN && !cbN.dataset.userTouched) {
-        cbN.checked = !ST.studyCode || Boolean(ST.studyMeta && ST.studyMeta.norm_opt_in);
+        cbN.checked = Boolean(ST.studyCode && ST.studyMeta && ST.studyMeta.norm_opt_in);
       }
     }
   };

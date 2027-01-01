@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261231v475" defer></script>
-<script src="/shared/bivec-logos.js?v=20261231v467" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261231v475" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261231v477" defer></script>
+<script src="/shared/bivec-logos.js?v=20261231v477" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261231v477" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -414,14 +414,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script defer src="/shared/bivec-icons-v292.js?v=20261231v467"></script>
 <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
-<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
 </head>
 <body>
 <a class="bvc-skip-link" href="#authView">Saltar al contenido principal</a>
 <script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")==="1")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
 
 <!-- 1. PANTALLA DE ACCESO (INICIAR SESIÓN / CREAR CUENTA) -->
-<main id="authView" class="auth-shell">
+<section id="authView" class="auth-shell" aria-label="Acceso a cuenta BIVEC">
   <div class="auth-card">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
       <a href="../" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8125rem;color:var(--muted);min-height:32px;">← BIVEC Open Lab</a>
@@ -522,7 +522,7 @@
       ¿Solo quieres hacer un test rápido? <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;">Ver tests gratis</a>
     </div>
   </div>
-</main>
+</section>
 
 <!-- 2. BARRA MÓVIL LIMPIA (SOLO 2 CONTROLES: ESPACIO + CUENTA) -->
 <div id="mobTop" class="mob-top">

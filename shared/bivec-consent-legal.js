@@ -12,7 +12,7 @@
       shortLaw: "Ley N.° 25.326 y Res. MSAL 1480/2011",
       fullLaw: "Ley N.° 25.326 de Protección de Datos Personales y Guía para Investigaciones con Seres Humanos (Res. MSAL 1480/2011).",
       rights: "Participación voluntaria, secreto estadístico, retiro libre en cualquier momento y derechos de acceso, rectificación y supresión ante el responsable.",
-      crisis: "Línea Nacional de Salud Mental (Ministerio de Salud): 0800-999-0091 (24 horas) · Emergencias: 911 / 107"
+      crisis: "Línea Nacional de Salud Mental (Ministerio de Salud): 0800-999-0091 (24 horas) · Asistencia al Suicida (CAS Buenos Aires / Nacional): 135 (CABA/GBA) · 0800-345-1435 (todo el país) (24 horas) · Emergencias: 911 / 107"
     },
     BO: {
       code: "BO", name: "Bolivia", committeeAcronym: "CNB / CEI",
@@ -69,6 +69,13 @@
       fullLaw: "Reglamento General de Protección de Datos (UE 2016/679), Ley Orgánica 3/2018 (LOPDGDD) y Ley 14/2007 de Investigación Biomédica.",
       rights: "Consentimiento libre, retiro en cualquier momento y derechos de acceso, rectificación, borrado, limitación y oposición.",
       crisis: "Atención a la conducta suicida (Ministerio de Sanidad): 024 (24 horas) · Emergencias: 112"
+    },
+    GQ: {
+      code: "GQ", name: "Guinea Ecuatorial", committeeAcronym: "CEI",
+      shortLaw: "Ley Núm. 1/2016 (Datos Personales) y Helsinki / CIOMS",
+      fullLaw: "Ley Núm. 1/2016 sobre Protección de Datos Personales de Guinea Ecuatorial y principios éticos internacionales de Helsinki y CIOMS/OMS.",
+      rights: "Participación voluntaria, confidencialidad sin datos personales identificables y retiro libre en cualquier momento.",
+      crisis: "Emergencias: 112 / 115"
     },
     GT: {
       code: "GT", name: "Guatemala", committeeAcronym: "CEI",
@@ -163,32 +170,33 @@
     }
   };
 
-  // Alphabetical Spanish-speaking list (21) + INT at end (ZERO Ecuador bias!)
+  // Alphabetical Spanish-speaking list (22) + INT at end (ZERO Ecuador bias!)
   const COUNTRY_ORDER = [
     "AR", "BO", "CL", "CO", "CR", "CU", "EC", "SV", "ES", "US",
-    "GT", "HN", "MX", "NI", "PA", "PY", "PE", "PR", "DO", "UY", "VE"
+    "GT", "GQ", "HN", "MX", "NI", "PA", "PY", "PE", "PR", "DO", "UY", "VE"
   ];
 
   const TZ_TO_ISO = {
     "America/Argentina/Buenos_Aires": "AR", "America/Buenos_Aires": "AR", "America/Cordoba": "AR", "America/Mendoza": "AR",
     "America/La_Paz": "BO",
-    "America/Santiago": "CL", "Pacific/Easter": "CL",
+    "America/Santiago": "CL", "America/Punta_Arenas": "CL", "Pacific/Easter": "CL",
     "America/Bogota": "CO",
     "America/Costa_Rica": "CR",
     "America/Havana": "CU",
     "America/Santo_Domingo": "DO",
     "America/Guayaquil": "EC", "Pacific/Galapagos": "EC",
-    "Europe/Madrid": "ES", "Atlantic/Canary": "ES",
+    "Europe/Madrid": "ES", "Atlantic/Canary": "ES", "Africa/Ceuta": "ES",
+    "Africa/Malabo": "GQ",
     "America/Guatemala": "GT",
     "America/Tegucigalpa": "HN",
-    "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Merida": "MX", "America/Cancun": "MX", "America/Chihuahua": "MX",
+    "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Merida": "MX", "America/Cancun": "MX", "America/Chihuahua": "MX", "America/Hermosillo": "MX", "America/Mazatlan": "MX", "America/Ciudad_Juarez": "MX", "America/Matamoros": "MX",
     "America/Managua": "NI",
     "America/Panama": "PA",
     "America/Lima": "PE",
     "America/Puerto_Rico": "PR",
     "America/Asuncion": "PY",
     "America/El_Salvador": "SV",
-    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US",
+    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Anchorage": "US", "Pacific/Honolulu": "US", "America/Detroit": "US", "America/Indiana/Indianapolis": "US",
     "America/Montevideo": "UY",
     "America/Caracas": "VE"
   };
@@ -269,7 +277,7 @@
     try {
       const langs = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language || ""];
       for (const l of langs) {
-        const m = String(l || "").match(/[-_]([A-Za-z]{2})$/);
+        const m = String(l || "").match(/[-_]([A-Za-z]{2})(?:[-_]|$)/);
         if (m) {
           const iso = m[1].toUpperCase();
           if (COUNTRIES[iso] && iso !== "INT") return iso;

@@ -72,7 +72,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body>
-<section class="w-card" id="wRoot" aria-label="Línea gratuita de ayuda en crisis">
+<main class="w-card" id="wRoot" aria-label="Línea gratuita de ayuda en crisis">
   <div class="w-top">
     <p class="w-kicker">Ayuda gratuita en salud mental y crisis</p>
     <span class="w-pill warn" id="wPill"><span class="w-dot" aria-hidden="true"></span>Cargando…</span>
@@ -85,40 +85,77 @@
     <div class="w-actions" id="wActions"></div>
   </div>
   <div class="w-foot">
-    <span id="wMeta">Directorio verificado por <a href="https://somosbivec.com/lineas-ayuda/?de=embed" target="_blank" rel="noopener">BIVEC Open Lab</a> · 0 rastreo</span>
+    <span id="wMeta">Directorio verificado por <a href="https://somosbivec.com/embed/" target="_blank" rel="noopener">BIVEC Open Lab</a> · 0 rastreo</span>
     <label id="wSelWrap" style="display:inline-flex;align-items:center;gap:6px">
       <span>País:</span>
       <select class="w-sel" id="wSel" aria-label="Cambiar país"></select>
     </label>
   </div>
-</section>
+</main>
 <script src="/shared/bivec-crisis.js?v=20261230v420"></script>
 <script>
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const loc = v => (v && typeof v === "object") ? (v.es || v.en || Object.values(v)[0] || "") : String(v ?? "");
   const q = new URLSearchParams(location.search);
   if (q.get("tema") === "oscuro") document.documentElement.setAttribute("data-tema", "oscuro");
   if (q.get("cambiar") === "0") document.getElementById("wSelWrap").style.display = "none";
 
-  const list = (window.BivecCrisis?.list() || []).slice().sort((a, b) => a.iso === "INT" ? 1 : b.iso === "INT" ? -1 : a.country.localeCompare(b.country, "es"));
+  const baseList = (window.BivecCrisis?.list() || []).slice();
+  const intlMap = window.BivecCrisis?.INTL || {};
+  Object.keys(intlMap).forEach(code => {
+    if (code === "US_EN") return;
+    const it = intlMap[code];
+    const iso = (it && it.iso) || code;
+    if (!baseList.some(c => c.iso === iso)) {
+      const em = it && it.emergency
+        ? (typeof it.emergency === "object"
+          ? it.emergency
+          : { display: String(it.emergency), tel: String(it.emergency).replace(/[^\d+]/g, "") })
+        : null;
+      baseList.push({
+        iso,
+        country: loc(it && it.country) || iso,
+        emergency: em,
+        _intl: it
+      });
+    }
+  });
+  const list = baseList.sort((a, b) => a.iso === "INT" ? 1 : b.iso === "INT" ? -1 : String(a.country).localeCompare(String(b.country), "es"));
   const sel = document.getElementById("wSel");
   sel.innerHTML = list.map(c => `<option value="${esc(c.iso)}">${esc(c.country)}</option>`).join("");
 
-  const tzMap = { Guayaquil: "EC", Mexico: "MX", Bogota: "CO", Lima: "PE", Santiago: "CL", Argentina: "AR", Madrid: "ES", La_Paz: "BO", Asuncion: "PY", Montevideo: "UY", Caracas: "VE", Santo_Domingo: "DO", Tegucigalpa: "HN", Guatemala: "GT", San_Salvador: "SV", Managua: "NI", Costa_Rica: "CR", Panama: "PA", Havana: "CU", Puerto_Rico: "PR", New_York: "US", Chicago: "US", Los_Angeles: "US" };
+  const tzMap = {
+    Guayaquil: "EC", Galapagos: "EC",
+    Mexico: "MX", Monterrey: "MX", Tijuana: "MX", Cancun: "MX", Merida: "MX", Chihuahua: "MX", Hermosillo: "MX", Mazatlan: "MX",
+    Bogota: "CO", Lima: "PE", Santiago: "CL", Punta_Arenas: "CL", Easter: "CL",
+    Argentina: "AR", Buenos_Aires: "AR", Cordoba: "AR", Mendoza: "AR",
+    Madrid: "ES", Canary: "ES", Ceuta: "ES",
+    La_Paz: "BO", Asuncion: "PY", Montevideo: "UY", Caracas: "VE", Santo_Domingo: "DO",
+    Tegucigalpa: "HN", Guatemala: "GT", San_Salvador: "SV", Managua: "NI", Costa_Rica: "CR", Panama: "PA", Havana: "CU", Puerto_Rico: "PR",
+    Malabo: "GQ",
+    New_York: "US", Chicago: "US", Denver: "US", Phoenix: "US", Los_Angeles: "US", Anchorage: "US", Honolulu: "US",
+    Sao_Paulo: "BR", Fortaleza: "BR", Manaus: "BR", Recife: "BR", Bahia: "BR", Belem: "BR",
+    Lisbon: "PT", Azores: "PT", Madeira: "PT",
+    Paris: "FR", Brussels: "BE", Zurich: "CH", London: "GB", Dublin: "IE",
+    Toronto: "CA", Montreal: "CA", Vancouver: "CA", Sydney: "AU", Melbourne: "AU", Auckland: "NZ"
+  };
   function detectIso() {
     const p = (q.get("pais") || "").toUpperCase();
     if (p && p !== "AUTO" && list.some(c => c.iso === p)) return p;
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      for (const [k, v] of Object.entries(tzMap)) if (tz.includes(k)) return v;
+      for (const [k, v] of Object.entries(tzMap)) if (tz.includes(k) && list.some(c => c.iso === v)) return v;
     } catch {}
-    return "EC";
+    return "INT";
   }
 
   function render(iso) {
-    const c = list.find(x => x.iso === iso) || list[list.length - 1];
-    const r = window.BivecCrisis.resolve(c.iso);
+    const c = list.find(x => x.iso === iso) || list.find(x => x.iso === "INT") || list[list.length - 1];
+    const r = window.BivecCrisis.resolve(c.iso, new Date(), "es");
     const line = r.line;
+    const lineDisp = line ? loc(line.display) : "";
+    const hoursTxt = line && line.hours?.text ? loc(line.hours.text) : "";
     const pill = document.getElementById("wPill");
     if (r.primary === "line") {
       pill.className = "w-pill ok";
@@ -132,17 +169,20 @@
     }
 
     document.getElementById("wTitle").textContent = line
-      ? `${line.name}: ${line.display}`
+      ? `${line.name}: ${lineDisp}`
       : c.emergency ? `Emergencias en ${c.country}: ${c.emergency.display}` : "Encuentra ayuda gratuita en tu país";
 
     const parts = [];
-    if (line) parts.push(`Horario: <strong>${esc(line.hours.text)}</strong>.`);
+    if (hoursTxt) parts.push(`Horario: <strong>${esc(hoursTxt)}</strong>.`);
     if (c.emergency) parts.push(`Peligro inmediato: llama al <strong>${esc(c.emergency.display)}</strong>.`);
     if (line?.note) parts.push(esc(line.note));
     if (!line && !c.emergency) parts.push("Consulta líneas gratuitas verificadas en tu país o llama al número local de emergencias.");
     document.getElementById("wSub").innerHTML = parts.join(" ");
 
     const acts = [`<a class="w-cta" href="${esc(r.href)}"${r.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(r.text)}</a>`];
+    if (r.primary === "emergency" && line?.tel) {
+      acts.push(`<a class="w-cta w-cta-alt" href="tel:${esc(line.tel)}">Línea ${esc(lineDisp)}</a>`);
+    }
     if (line?.whatsapp) {
       const waNum = line.whatsapp.replace(/[^\d]/g, "");
       acts.push(`<a class="w-cta w-cta-alt" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`);
@@ -153,7 +193,7 @@
     document.getElementById("wActions").innerHTML = acts.join("");
 
     document.getElementById("wMeta").innerHTML =
-      `Verificado por <a href="https://somosbivec.com/lineas-ayuda/?pais=${encodeURIComponent(c.iso)}&amp;de=embed" target="_blank" rel="noopener">BIVEC Open Lab</a> (rev. ${esc(window.BivecCrisis.DATA.updated_on)}) · <a href="https://somosbivec.com/embed/" target="_blank" rel="noopener">Incrustar gratis</a>`;
+      `Verificado por <a href="https://somosbivec.com/embed/" target="_blank" rel="noopener">BIVEC Open Lab</a> (rev. ${esc(window.BivecCrisis.DATA.updated_on)}) · <a href="https://somosbivec.com/embed/" target="_blank" rel="noopener">Incrustar gratis</a>`;
   }
 
   sel.value = detectIso();

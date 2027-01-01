@@ -4,7 +4,7 @@
     "type": "individual",
     "role": "owner",
     "name": "Jaime Alexander Imbaquingo Castro",
-    "email": "contacto@somosbivec.com",
+    "email": "lab@somosbivec.com",
     "description": "Clinical psychologist, network-analysis researcher, and independent maintainer of BIVEC Open Lab — open-source zero-PII psychometric infrastructure, APA 7 statistical tools, Hispanic/Latin American norms, and 22-jurisdiction Spanish crisis safety benchmarks.",
     "webpageUrl": {
       "url": "https://somosbivec.com/nosotros/",
@@ -62,7 +62,6 @@
           "bivec-institutional"
         ]
       }
-    ],
-    "history": []
+    ]
   }
 }

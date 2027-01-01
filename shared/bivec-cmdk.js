@@ -632,13 +632,13 @@
       <div class="bvc-cmdk-box">
         <div class="bvc-cmdk-head">
           <span class="bvc-cmdk-ico">${SEARCH_SVG}</span>
-          <input id="bvcCmdkInput" class="bvc-cmdk-in" type="search" autocomplete="off" spellcheck="false" placeholder="${t.ph}" aria-label="${t.aria}" />
+          <input id="bvcCmdkInput" class="bvc-cmdk-in" type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="bvcCmdkList" autocomplete="off" spellcheck="false" placeholder="${t.ph}" aria-label="${t.aria}" />
           <button type="button" id="bvcCmdkClose" class="bvc-cmdk-close" aria-label="${t.closeLbl}">${CLOSE_SVG}</button>
         </div>
         <div class="bvc-cmdk-chips" id="bvcCmdkChips">
           ${t.chips.map((c) => `<button type="button" class="bvc-cmdk-chip" data-q="${c}">${c}</button>`).join("")}
         </div>
-        <div id="bvcCmdkList" class="bvc-cmdk-list" role="listbox"></div>
+        <div id="bvcCmdkList" class="bvc-cmdk-list" role="listbox" aria-label="${t.aria}"></div>
         <div class="bvc-cmdk-foot">
           <span>${t.hintNav}</span>
           <span>${t.footCount}</span>
@@ -652,16 +652,23 @@
     const chipsEl = modal.querySelector("#bvcCmdkChips");
     let currentHits = [];
     let activeIdx = 0;
+    let lastActiveEl = null;
 
     function esc(s) {
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function syncActiveDescendant() {
+      const optId = currentHits.length ? ("bvcCmdkOpt-" + activeIdx) : "";
+      if (optId) input.setAttribute("aria-activedescendant", optId);
+      else input.removeAttribute("aria-activedescendant");
     }
 
     function renderRows(rows) {
       return rows.map((it, idx) => {
         const grp = (t.groups && t.groups[it.group]) || it.group;
         const intentHtml = it._intent ? `<span class="bvc-cmdk-intent-tag">${esc(t.intentBadge)}</span>` : "";
-        return `<a class="bvc-cmdk-row${idx === activeIdx ? " is-active" : ""}" href="${esc(it.url)}" role="option" aria-selected="${idx === activeIdx ? "true" : "false"}" data-idx="${idx}">
+        return `<a id="bvcCmdkOpt-${idx}" class="bvc-cmdk-row${idx === activeIdx ? " is-active" : ""}" href="${esc(it.url)}" role="option" aria-selected="${idx === activeIdx ? "true" : "false"}" data-idx="${idx}">
           <div class="bvc-cmdk-row-main">
             <div class="bvc-cmdk-row-top"><strong>${esc(it.title)}</strong><span class="bvc-cmdk-tag">${esc(grp)}</span>${intentHtml}</div>
             <span class="bvc-cmdk-sub">${esc(it.sub)}</span>
@@ -678,6 +685,7 @@
         currentHits = catalog.slice(0, 4);
         activeIdx = 0;
         listEl.innerHTML = `<div class="bvc-cmdk-empty"><span>${esc(t.noExact)}</span><button type="button" id="bvcCmdkSuggestBtn" class="bvc-cmdk-suggest-btn">${esc(t.suggestBtn)}</button></div>` + renderRows(currentHits);
+        syncActiveDescendant();
         const sBtn = listEl.querySelector("#bvcCmdkSuggestBtn");
         if (sBtn) {
           sBtn.addEventListener("click", () => {
@@ -694,6 +702,7 @@
       currentHits = hits;
       activeIdx = Math.min(activeIdx, Math.max(0, currentHits.length - 1));
       listEl.innerHTML = renderRows(currentHits);
+      syncActiveDescendant();
     }
 
     let cmdkHist = false;
@@ -702,6 +711,7 @@
 
     function open(initialQuery) {
       const wasHidden = modal.hidden;
+      if (wasHidden) lastActiveEl = document.activeElement;
       modal.hidden = false;
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
@@ -729,6 +739,10 @@
           try { history.back(); } catch { cmdkIgnPop = false; }
         }
       }
+      if (lastActiveEl && typeof lastActiveEl.focus === "function" && document.contains(lastActiveEl)) {
+        try { lastActiveEl.focus(); } catch {}
+      }
+      lastActiveEl = null;
     }
 
     window.addEventListener("popstate", (e) => {
@@ -747,6 +761,14 @@
     input.addEventListener("input", () => { activeIdx = 0; renderList(); });
     modal.querySelector("#bvcCmdkClose").addEventListener("click", () => close(false));
     modal.addEventListener("click", (e) => { if (e.target === modal) close(false); });
+    modal.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const focusables = Array.from(modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')).filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     listEl.addEventListener("click", (e) => {
       if (e.target && e.target.closest && e.target.closest("a[href]")) {
         cmdkHist = false;
@@ -771,6 +793,7 @@
           el.classList.toggle("is-active", k === activeIdx);
           el.setAttribute("aria-selected", k === activeIdx ? "true" : "false");
         });
+        syncActiveDescendant();
       }
     });
 

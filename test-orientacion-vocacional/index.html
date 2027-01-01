@@ -32,14 +32,14 @@
   <link rel="stylesheet" href="/test-orientacion-vocacional/voc-app.css?v=20261231v467">
   <link rel="stylesheet" href="/shared/bivec-profile-compare.css?v=20261231v475" />
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261231v467">
-  <script src="/shared/bivec-informe.js?v=20261231v467" defer></script>
+  <script src="/shared/bivec-informe.js?v=20261231v477" defer></script>
   <script src="../shared/bivec-apa-citation.js?v=20261227v293" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261231v475" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261231v475" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261231v476" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261227v293" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261231v477" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261231v477" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261231v477" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261231v477" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261227v293" defer></script>
-  <script src="../shared/bivec-download.js?v=20261231v455" defer></script>
+  <script src="../shared/bivec-download.js?v=20261231v477" defer></script>
   <script src="./vocational-v2-engine.js?v=20261230v418" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261231v455" defer></script>
   <script src="/shared/bivec-profile-compare.js?v=20261231v475" defer></script>
@@ -50,7 +50,7 @@
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
-  <script src="/shared/bivec-movil.js?v=20261231v475" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/test-orientacion-vocacional/#webpage", "url": "https://somosbivec.com/test-orientacion-vocacional/", "inLanguage": "es", "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://somosbivec.com/orientacion-vocacional/img/informe-test-vocacional-holland.webp", "url": "https://somosbivec.com/orientacion-vocacional/img/informe-test-vocacional-holland.webp", "width": 1200, "height": 1209, "encodingFormat": "image/webp", "caption": "Resultado del test vocacional de Holland (RIASEC) en español con los seis intereses", "inLanguage": "es", "creditText": "BIVEC Open Lab", "creator": {"@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Este test vocacional sirve para elegir carrera universitaria?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve como punto de partida. Muestra qué tipo de actividades te interesan más según el modelo de Holland (RIASEC) y qué familias de carreras se relacionan con ellas. No decide por ti: conviene contrastarlo con tus notas, tu situación y una conversación con un orientador."}}, {"@type": "Question", "name": "¿Cuántas preguntas tiene y cuánto dura?", "acceptedAnswer": {"@type": "Answer", "text": "Tiene 30 actividades que valoras según cuánto te gustaría hacerlas. Se responde en unos 4 minutos."}}, {"@type": "Question", "name": "¿Es gratis y tengo que registrarme?", "acceptedAnswer": {"@type": "Answer", "text": "Es gratis y no pide nombre, correo ni registro para ver tu resultado."}}, {"@type": "Question", "name": "¿En qué test se basa?", "acceptedAnswer": {"@type": "Answer", "text": "En el O*NET Mini Interest Profiler, del Departamento de Trabajo de Estados Unidos, basado en la teoría de John Holland."}}]}</script>
@@ -280,8 +280,8 @@
 
       <h3>Comparativa técnica verificable para orientación, colegios y tesis</h3>
       <div class="bf-cmp-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
-        <table class="bf-cmp-tbl">
-          <thead><tr><th>Criterio auditable</th><th>CHASIDE (98 ítems Sí/No)</th><th>Tests comerciales cerrados</th><th>BIVEC Vocacional (O*NET + Big Five)</th></tr></thead>
+        <table class="bf-cmp-tbl"><caption class="sr-only">Tabla de referencia</caption>
+          <thead><tr><th scope="col">Criterio auditable</th><th scope="col">CHASIDE (98 ítems Sí/No)</th><th scope="col">Tests comerciales cerrados</th><th scope="col">BIVEC Vocacional (O*NET + Big Five)</th></tr></thead>
           <tbody>
             <tr><td><strong>Evidencia psicométrica</strong></td><td>Sin autor verificado; sin manual oficial ni pasarela internacional (estudios 2018 y 2026)</td><td>Baremos propietarios de pago</td><td><strong>α = 0,74 a 0,81 · RSQ hexagonal = 0,99 (Rounds et al., 2016)</strong></td></tr>
             <tr><td><strong>Uso en tesis (DSpace) y aula</strong></td><td>Cuestionado por jurados académicos</td><td>Prohibido reproducir ítems</td><td><strong>Autorizado (O*NET Tools Developer License · Anónimo)</strong></td></tr>
@@ -625,7 +625,7 @@
     <button id="speedModalBtn" type="button" class="btn" style="width:100%;min-height:46px;" disabled onclick="window.VocApp&&window.VocApp.closeSpeedModal()">Continuar con calma</button>
   </div>
 </div>
-<script src="/shared/bivec-ops.js?v=20261231v467" defer></script>
+<script src="/shared/bivec-ops.js?v=20261231v477" defer></script>
 <script src="/shared/bivec-otros.js?v=20261230v425" defer></script>
 </body>
 </html>

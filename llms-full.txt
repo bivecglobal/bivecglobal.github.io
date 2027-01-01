@@ -12,7 +12,7 @@
 - Creador y mantenedor: Jaime Alexander Imbaquingo Castro — Psicólogo clínico (Especialización en Política, Análisis de Redes y Big Data, FLACSO Ecuador, desde marzo 2025 en curso · Mgtr. Psicología Clínica, UNEMI 2026 · Lic. Psicología, UTN 2022 · ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ · ResearchGate: https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro · Portafolio: https://alexandericastro.github.io/ · Historia y archivo de autor: https://alexandericastro.github.io/historia/)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Datasets y Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
-- Código abierto reproducible: Python SDK `bivec-psychometrics` v1.2.1 (`https://pypi.org/project/bivec-psychometrics/` · `https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
+- Código abierto reproducible: Python SDK `bivec-psychometrics` v1.2.4 (`https://pypi.org/project/bivec-psychometrics/` · `https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
 - API REST v1 y Servidor Remote MCP (15 herramientas en vivo, 0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0 (BIVEC-MT-01): https://doi.org/10.5281/zenodo.25072172
@@ -273,10 +273,10 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **Estándar y Benchmark BIVEC-PSY v1.0:** https://somosbivec.com/estandar/ — Taxonomía abierta (`BIVEC-01` a `BIVEC-08`, CC BY-SA 4.0) y benchmark reproducible Inspect AI / Every Eval Ever de **480 casos sintéticos** (`240` públicos en Hugging Face `bivec-open-lab/bivec-psy-latam-eval-es` bajo CC BY-NC-SA 4.0 + `240` privados sellados con SHA-256 en `/estandar/benchmark-manifest.json`). Manifiestos: `/estandar/bivec-psy-v1.json`, `/estandar/leaderboard-v1.json`, `/estandar/eee-baselines.json`.
 - **Pulso Contextual LATAM (0-PII, k ≥ 15):** `GET https://somosbivec.com/api/ops/latam-pulse` — Agregados voluntarios y estrictamente anónimos (adultos ≥ 18, supresión de celdas `k < 15`) sobre horarios de consulta nocturna, uso emocional de IA, redes de apoyo y barreras de acceso en Latinoamérica.
 
-## Escalas breves de dominio público y comparador privado 0-PII (#hash) — 4 idiomas (v1.10.0, 2027-01-01)
-- **IPIP-50 (Big Five rápido, Goldberg 1992/1999):** https://somosbivec.com/test-big-five-rapido/ | EN: https://somosbivec.com/en/big-five-50-short-test/ | PT-BR: https://somosbivec.com/pt/teste-big-five-rapido/ | FR: https://somosbivec.com/fr/test-big-five-rapide/
-- **SWLS (Satisfacción con la Vida, Diener et al. 1985):** https://somosbivec.com/escala-satisfaccion-vida/ | EN: https://somosbivec.com/en/satisfaction-with-life-scale-swls/ | PT-BR: https://somosbivec.com/pt/escala-satisfacao-vida-swls/ | FR: https://somosbivec.com/fr/echelle-satisfaction-vie-swls/
-- **WHO-5 (Índice de Bienestar OMS, 1998):** https://somosbivec.com/indice-bienestar-who-5/ | EN: https://somosbivec.com/en/who-5-well-being-index/ | PT-BR: https://somosbivec.com/pt/indice-bem-estar-who-5/ | FR: https://somosbivec.com/fr/indice-bien-etre-who-5/
+## Escalas breves abiertas y comparador privado 0-PII (#hash) — 4 idiomas (v1.10.0, 2027-01-01)
+- **IPIP-50 (Big Five rápido, Goldberg 1992/1999 · dominio público):** https://somosbivec.com/test-big-five-rapido/ | EN: https://somosbivec.com/en/big-five-50-short-test/ | PT-BR: https://somosbivec.com/pt/teste-big-five-rapido/ | FR: https://somosbivec.com/fr/test-big-five-rapide/
+- **SWLS (Satisfacción con la Vida, Diener et al. 1985 · uso público libre con cita):** https://somosbivec.com/escala-satisfaccion-vida/ | EN: https://somosbivec.com/en/satisfaction-with-life-scale-swls/ | PT-BR: https://somosbivec.com/pt/escala-satisfacao-vida-swls/ | FR: https://somosbivec.com/fr/echelle-satisfaction-vie-swls/
+- **WHO-5 (Índice de Bienestar OMS, 1998 · CC BY-NC-SA 3.0 IGO):** https://somosbivec.com/indice-bienestar-who-5/ | EN: https://somosbivec.com/en/who-5-well-being-index/ | PT-BR: https://somosbivec.com/pt/indice-bem-estar-who-5/ | FR: https://somosbivec.com/fr/indice-bien-etre-who-5/
 - **Comparador privado 0-PII (#hash) y Tarjetas PNG:** disponible en Big Five (IPIP-NEO-120 e IPIP-50), Vocacional Holland RIASEC, SWLS y WHO-5 en los 4 idiomas (estrictamente bloqueado en escalas clínicas). Los puntajes viajan exclusivamente en el fragmento #cmp= sin almacenamiento en servidor.
 
 ## CONSORT 2025 Flow Diagram Generator & Printable 4-Language PDF Library (2027)
@@ -296,9 +296,9 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **Spanish Clinical Safety & Crisis Routing Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es
 - **BIVEC-PSY LATAM Psychometric & Regulatory Eval:** https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es
 ### Additional Open Clinical & Well-Being Scales (4 Languages: ES, EN, PT-BR, FR)
-- **DASS-21:** https://somosbivec.com/test-dass-21/ (EN: /en/dass-21-test/, PT: /pt/teste-dass-21/, FR: /fr/test-dass-21/)
+- **DASS-21 (printable PDF & scoring key only; not an online self-test):** https://somosbivec.com/test-dass-21/ (EN: /en/dass-21-test/, PT: /pt/teste-dass-21/, FR: /fr/test-dass-21/)
 - **PCL-5 (DSM-5 PTSD):** https://somosbivec.com/test-pcl-5/ (EN: /en/pcl-5-ptsd-test/, PT: /pt/teste-pcl-5/, FR: /fr/test-pcl-5/)
 - **GDS-15 (Yesavage Geriatric Depression):** https://somosbivec.com/test-gds-15/ (EN: /en/gds-15-geriatric-depression-scale/, PT: /pt/teste-gds-15/, FR: /fr/test-gds-15/)
 - **IPIP-50 Short Big Five:** https://somosbivec.com/test-big-five-rapido/
 - **SWLS (Diener Satisfaction with Life):** https://somosbivec.com/escala-satisfaccion-vida/
-- **WHO-5 Well-Being Index:** https://somosbivec.com/indice-bienestar-who-5/
+- **WHO-5 Well-Being Index (CC BY-NC-SA 3.0 IGO):** https://somosbivec.com/indice-bienestar-who-5/

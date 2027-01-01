@@ -9,14 +9,23 @@
   var S = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var FLECHA = S + '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>', BAJA = S + '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>';
   var ACEPTA = ".xlsx,.csv,.tsv,.txt,.sav,.zsav";
+  var ES_MOVIL_PICKER = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (typeof matchMedia === "function" && matchMedia("(pointer:coarse)").matches);
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
   function crea(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
   function lector() {
     if (window.BivecStudioIO) return Promise.resolve(window.BivecStudioIO);
-    return new Promise(function (ok, mal) { var s = crea("script"); s.src = "/shared/studio/bivec-studio-io.js?v=20261227v293"; s.onload = function () { ok(window.BivecStudioIO); }; s.onerror = function () { mal(new Error("No se pudo cargar el lector de archivos. Revisa tu conexión.")); }; D.head.appendChild(s); });
+    return new Promise(function (ok, mal) { var s = crea("script"); s.src = "/shared/studio/bivec-studio-io.js?v=20261231v477"; s.onload = function () { ok(window.BivecStudioIO); }; s.onerror = function () { mal(new Error("No se pudo cargar el lector de archivos. Revisa tu conexión.")); }; D.head.appendChild(s); });
   }
-  function elige(cb) { var i = crea("input"); i.type = "file"; i.accept = ACEPTA; i.hidden = true; i.onchange = function () { var f = i.files[0]; i.remove(); if (f) cb(f); }; D.body.appendChild(i); i.click(); }
+  function elige(cb) {
+    var i = crea("input"); i.type = "file"; if (!ES_MOVIL_PICKER) i.accept = ACEPTA; i.hidden = true;
+    var done = false;
+    var clean = function () { if (!done) { done = true; i.remove(); } };
+    i.onchange = function () { var f = i.files && i.files[0]; clean(); if (f) cb(f); };
+    i.addEventListener("cancel", clean);
+    window.addEventListener("focus", function onFoc() { window.removeEventListener("focus", onFoc); setTimeout(function () { if (!done && !(i.files && i.files.length)) clean(); }, 800); }, { once: true });
+    D.body.appendChild(i); i.click();
+  }
 
   /* ---------- ventana ---------- */
   function hoja(titulo) {

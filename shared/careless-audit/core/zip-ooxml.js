@@ -769,11 +769,13 @@ export function guardFormulaInjection(str) {
 
 function sanitizeSheetName(name, usedNames) {
   let clean = String(name || 'Sheet')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]/g, '')
     .replace(/[\\/*?:\[\]]/g, '_')
     .replace(/^'+|'+$/g, '')
     .trim();
   if (!clean) clean = 'Sheet';
-  if (clean.length > 31) clean = clean.slice(0, 31);
+  if (/^history$/i.test(clean)) clean = clean.slice(0, 26) + '_Data';
+  if (clean.length > 31) clean = clean.slice(0, 31).replace(/^'+|'+$/g, '').trim() || 'Sheet';
   let candidate = clean;
   let suffix = 2;
   while (usedNames.has(candidate.toLowerCase())) {

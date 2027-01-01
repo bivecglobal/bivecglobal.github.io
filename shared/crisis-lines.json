@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_on": "2026-12-29",
+  "updated_on": "2027-01-01",
   "scope": "22 países o territorios hispanohablantes y una opción internacional (INT). Los números de emergencia provienen del directorio anterior y están pendientes de una verificación propia.",
   "fallback_url": "https://findahelpline.com/",
   "countries": [
@@ -22,7 +22,20 @@
           },
           "source_url": "https://www.argentina.gob.ar/node/513585",
           "source_type": "oficial",
-          "checked_on": "2026-12-28",
+          "checked_on": "2027-01-01",
+          "status": "verificada"
+        },
+        {
+          "name": "Asistencia al Suicida (CAS Buenos Aires / Nacional)",
+          "tel": "135",
+          "display": "135 (CABA/GBA) · 0800-345-1435 (todo el país)",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.asistenciaalsuicida.org.ar/",
+          "source_type": "operador",
+          "checked_on": "2027-01-01",
           "status": "verificada"
         }
       ]

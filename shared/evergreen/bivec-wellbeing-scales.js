@@ -5,6 +5,7 @@
   var UI = {
     es: {
       badges: ["Dominio público · Uso libre", "100 % privado en tu navegador (0 PII)", "Tarjeta PNG + Comparador #hash + Word"],
+      who5Badge: "OMS · CC BY-NC-SA 3.0 IGO",
       progress: "Respondidas: {a} de {n}",
       pageOf: "Bloque {p} de {t}",
       prevBtn: "Anterior",
@@ -22,11 +23,18 @@
       fullBfLink: "/test-big-five-es/",
       fullBfBtn: "Abrir Big Five completo (120 ítems) →",
       who5LowTitle: "Tu índice de bienestar está en zona baja (≤ 50 / 100)",
-      who5LowBody: "La OMS utiliza el umbral ≤ 50 como señal para valorar con calma el estado de ánimo reciente (por ejemplo, con el tamizaje PHQ-9) o conversar con un profesional.",
+      who5LowBody: "La OMS utiliza el umbral ≤ 50 como señal para valorar con calma el estado de ánimo reciente (por ejemplo, con el tamizaje PHQ-9) o conversar con un profesional. Si necesitas hablar ahora mismo, hay líneas gratuitas 24 h:",
       who5PhqLink: "/phq-gad/",
       who5PhqBtn: "Evaluar ánimo y ansiedad (PHQ-9 / GAD-7)",
       who5HelpLink: "/lineas-ayuda/",
-      who5HelpBtn: "Ver líneas gratuitas de apoyo",
+      who5HelpBtn: "Ver líneas gratuitas (22 países)",
+      who5CrisisLinks: [
+        { label: "España: 024", href: "tel:024" },
+        { label: "México: 800 911 2000", href: "tel:8009112000" },
+        { label: "EE. UU./PR: 988", href: "tel:988" },
+        { label: "Ecuador: 171 (opc. 6)", href: "tel:171" },
+        { label: "Directorio mundial", href: "https://findahelpline.com/", ext: true }
+      ],
       bands3: ["Bajo", "Moderado", "Alto"],
       swlsBands: [
         { min: 31, label: "Extremadamente satisfecho/a", desc: "Percibes que los principales ámbitos de tu vida marchan muy bien y se alinean con lo que valoras." },
@@ -55,6 +63,7 @@
     },
     en: {
       badges: ["Public Domain · Free use", "100% private in browser (0-PII)", "PNG Card + #hash Compare + Word"],
+      who5Badge: "WHO · CC BY-NC-SA 3.0 IGO",
       progress: "Answered: {a} of {n}",
       pageOf: "Section {p} of {t}",
       prevBtn: "Previous",
@@ -72,11 +81,16 @@
       fullBfLink: "/en/big-five-personality-test/",
       fullBfBtn: "Open full Big Five (120 items) →",
       who5LowTitle: "Your well-being score is in the low range (≤ 50 / 100)",
-      who5LowBody: "The WHO uses ≤ 50 as the screening threshold to check recent mood more closely (for instance with PHQ-9) or speak with a healthcare professional.",
+      who5LowBody: "The WHO uses ≤ 50 as the screening threshold to check recent mood more closely (for instance with PHQ-9) or speak with a healthcare professional. Free 24/7 confidential support is also available right now:",
       who5PhqLink: "/en/phq-9-gad-7-test/",
       who5PhqBtn: "Check mood & anxiety (PHQ-9 / GAD-7)",
-      who5HelpLink: "/en/phq-9-depression-test/",
-      who5HelpBtn: "Free support resources",
+      who5HelpLink: "https://findahelpline.com/",
+      who5HelpBtn: "Find a helpline worldwide",
+      who5CrisisLinks: [
+        { label: "US & Canada: Call 988", href: "tel:988" },
+        { label: "UK & Ireland: 116 123", href: "tel:116123" },
+        { label: "Australia: 13 11 14", href: "tel:131114" }
+      ],
       bands3: ["Low", "Moderate", "High"],
       swlsBands: [
         { min: 31, label: "Extremely satisfied", desc: "You feel that the major areas of your life are going very well and align closely with your values." },
@@ -105,6 +119,7 @@
     },
     pt: {
       badges: ["Domínio público · Uso livre", "100% privado no navegador (0 PII)", "Cartão PNG + Comparador #hash + Word"],
+      who5Badge: "OMS · CC BY-NC-SA 3.0 IGO",
       progress: "Respondidas: {a} de {n}",
       pageOf: "Bloco {p} de {t}",
       prevBtn: "Anterior",
@@ -122,11 +137,16 @@
       fullBfLink: "/pt/big-five/",
       fullBfBtn: "Abrir Big Five completo (120 itens) →",
       who5LowTitle: "Seu índice de bem-estar está na faixa baixa (≤ 50 / 100)",
-      who5LowBody: "A OMS utiliza o ponto de corte ≤ 50 como sinal para avaliar com calma o humor recente (por exemplo, com o PHQ-9) ou conversar com um profissional.",
+      who5LowBody: "A OMS utiliza o ponto de corte ≤ 50 como sinal para avaliar com calma o humor recente (por exemplo, com o PHQ-9) ou conversar com um profissional. Se precisar de apoio imediato, há atendimento gratuito 24 h:",
       who5PhqLink: "/pt/phq-gad/",
       who5PhqBtn: "Avaliar humor e ansiedade (PHQ-9 / GAD-7)",
-      who5HelpLink: "/pt/phq-9/",
-      who5HelpBtn: "Ver apoio gratuito (CVV 188)",
+      who5HelpLink: "https://findahelpline.com/",
+      who5HelpBtn: "Outros países (findahelpline)",
+      who5CrisisLinks: [
+        { label: "Brasil CVV: Ligue 188", href: "tel:188" },
+        { label: "Portugal: 1411", href: "tel:1411" },
+        { label: "SNS 24 PT: 808 24 24 24", href: "tel:808242424" }
+      ],
       bands3: ["Baixo", "Moderado", "Alto"],
       swlsBands: [
         { min: 31, label: "Extremamente satisfeito(a)", desc: "Você sente que os principais aspectos da sua vida estão indo muito bem e alinhados aos seus valores." },
@@ -155,6 +175,7 @@
     },
     fr: {
       badges: ["Domaine public · Usage libre", "100 % privé dans le navigateur (0 PII)", "Carte PNG + Comparateur #hash + Word"],
+      who5Badge: "OMS · CC BY-NC-SA 3.0 IGO",
       progress: "Répondues : {a} sur {n}",
       pageOf: "Bloc {p} sur {t}",
       prevBtn: "Précédent",
@@ -172,11 +193,17 @@
       fullBfLink: "/fr/test-big-five/",
       fullBfBtn: "Ouvrir le Big Five complet (120 items) →",
       who5LowTitle: "Votre indice de bien-être est en zone basse (≤ 50 / 100)",
-      who5LowBody: "L'OMS retient le seuil ≤ 50 pour explorer plus finement l'humeur récente (par exemple avec le PHQ-9) ou en parler à un professionnel de santé.",
+      who5LowBody: "L'OMS retient le seuil ≤ 50 pour explorer plus finement l'humeur récente (par exemple avec le PHQ-9) ou en parler à un professionnel de santé. Une écoute gratuite et confidentielle 24 h/24 existe aussi :",
       who5PhqLink: "/fr/test-phq-9-gad-7/",
       who5PhqBtn: "Évaluer humeur et anxiété (PHQ-9 / GAD-7)",
-      who5HelpLink: "/fr/test-depression-phq-9/",
-      who5HelpBtn: "Ressources d'aide gratuite (3114)",
+      who5HelpLink: "https://findahelpline.com/",
+      who5HelpBtn: "Autres pays (findahelpline)",
+      who5CrisisLinks: [
+        { label: "France : 3114", href: "tel:3114" },
+        { label: "Belgique : 0800 32 123", href: "tel:080032123" },
+        { label: "Suisse : 143", href: "tel:143" },
+        { label: "Canada / Québec : 988", href: "tel:988" }
+      ],
       bands3: ["Bas", "Modéré", "Élevé"],
       swlsBands: [
         { min: 31, label: "Extrêmement satisfait(e)", desc: "Vous estimez que les grands domaines de votre vie vont très bien et correspondent à vos valeurs." },
@@ -531,7 +558,8 @@
       var aCnt = answeredCount();
       var pctDone = Math.round((aCnt / N) * 100);
 
-      var badgesHtml = '<div class="bev-badges">' + tx.badges.map(function (b) { return '<span class="bev-badge">' + esc(b) + '</span>'; }).join("") + '</div>';
+      var pageBadges = scaleId === "who5" && tx.who5Badge ? [tx.who5Badge].concat(tx.badges.slice(1)) : tx.badges;
+      var badgesHtml = '<div class="bev-badges">' + pageBadges.map(function (b) { return '<span class="bev-badge">' + esc(b) + '</span>'; }).join("") + '</div>';
       var progHtml = '<div class="bev-row" style="justify-content:space-between;margin-bottom:.45rem;font-size:.86rem;font-weight:600;color:var(--bev-muted,#334155);" aria-live="polite"><span id="bevProgLbl">' + esc(tx.progress.replace("{a}", aCnt).replace("{n}", N)) + '</span><span id="bevProgPct">' + (totalPages > 1 ? esc(tx.pageOf.replace("{p}", state.page + 1).replace("{t}", totalPages)) + ' · ' : '') + pctDone + '%</span></div><div class="bev-prog-bar"><div class="bev-prog-fill" id="bevProgFill" style="width:' + pctDone + '%"></div></div>';
 
       var qHtml = '<div class="bev-q-list">';
@@ -692,8 +720,12 @@
       } else if (scaleId === "who5") {
         summaryLines.push(res.pct + " / 100 (raw " + res.raw + "/25 · " + res.band + ")");
         docRows.push([sc.title[lang], res.pct + " / 100 (raw " + res.raw + "/25)", res.band + " — " + res.desc]);
+        var crisisBtns = (tx.who5CrisisLinks || []).map(function (lk) {
+          return '<a class="bev-btn" style="font-weight:700;" href="' + esc(lk.href) + '"' + (lk.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(lk.label) + '</a>';
+        }).join("");
+        var helpExt = /^https?:\/\//.test(tx.who5HelpLink) ? ' target="_blank" rel="noopener noreferrer"' : '';
         var alertHtml = res.lowAlert
-          ? '<div class="bev-notice bev-notice--warn" role="alert" style="margin:1rem 0;"><strong>' + esc(tx.who5LowTitle) + '</strong><p style="margin:.35rem 0 .7rem;">' + esc(tx.who5LowBody) + '</p><div class="bev-row" style="gap:.5rem;"><a class="bev-btn bev-btn--primary" href="' + tx.who5PhqLink + '">' + esc(tx.who5PhqBtn) + '</a><a class="bev-btn" href="' + tx.who5HelpLink + '">' + esc(tx.who5HelpBtn) + '</a></div></div>'
+          ? '<div class="bev-notice bev-notice--warn" role="alert" style="margin:1rem 0;"><strong>' + esc(tx.who5LowTitle) + '</strong><p style="margin:.35rem 0 .7rem;">' + esc(tx.who5LowBody) + '</p><div class="bev-row" style="gap:.5rem;flex-wrap:wrap;margin-bottom:.55rem;">' + crisisBtns + '</div><div class="bev-row" style="gap:.5rem;flex-wrap:wrap;"><a class="bev-btn bev-btn--primary" href="' + tx.who5PhqLink + '">' + esc(tx.who5PhqBtn) + '</a><a class="bev-btn" href="' + tx.who5HelpLink + '"' + helpExt + '>' + esc(tx.who5HelpBtn) + '</a></div></div>'
           : "";
         bodyHtml = '<div class="bev-kpis"><div class="bev-kpi"><span class="bev-kpi-lbl">' + esc(sc.title[lang]) + '</span><strong class="bev-kpi-val" style="color:var(--bev-teal,#0f766e);">' + res.pct + ' / 100</strong><small>' + res.raw + ' / 25 × 4 · ' + esc(res.band) + '</small></div></div>'
           + '<div class="bev-bar-track" style="margin:.85rem 0;"><div class="bev-bar-fill' + (res.lowAlert ? ' bev-bar-fill--warn' : '') + '" style="width:' + Math.max(4, res.pct) + '%"></div></div>'

@@ -31,8 +31,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v475" />
-  <script src="/shared/bivec-chrome.js?v=20261231v475" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v477" />
+  <script src="/shared/bivec-chrome.js?v=20261231v477" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -207,16 +207,16 @@
   <meta property="og:locale:alternate" content="es_US" />
   <meta property="og:locale:alternate" content="es_MX" />
   <meta property="og:locale:alternate" content="es_CO" />
-  <meta property="og:locale:alternate" content="es_EC" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:locale:alternate" content="es_PE" />
   <meta property="og:locale:alternate" content="es_AR" />
   <meta property="og:locale:alternate" content="es_CL" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script><!-- /BIVEC:TEMA -->
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
   <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
   <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20261231v467" />
-  <script src="/shared/bivec-movil.js?v=20261231v475" defer></script>
+  <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
   <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/"}, {"@type": "ListItem", "position": 2, "name": "Verificador de Constancias", "item": "https://somosbivec.com/v/"}]}</script>
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -466,7 +466,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/shared/bivec-stats-core.js?v=20261231v467"></script>
+<script src="/shared/bivec-stats-core.js?v=20261231v477"></script>
 <script>
 (function () {
   "use strict";
@@ -515,15 +515,32 @@
   }
 
   function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
 
-  function b64UrlToBytes(s) {
-    var pad = s.length % 4 ? "=".repeat(4 - (s.length % 4)) : "";
-    var bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + pad);
+  function b64UrlToBytes(s, strict) {
+    var str = String(s || "");
+    if (strict && (!/^[A-Za-z0-9_-]+$/.test(str) || str.length % 4 === 1)) return null;
+    if (strict && str.length === 86) {
+      var alph = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      var lastIdx = alph.indexOf(str.charAt(85));
+      if (lastIdx < 0 || (lastIdx & 0x0f) !== 0) return null; // Reject non-canonical trailing 4 bits
+    }
+    var pad = str.length % 4 ? "=".repeat(4 - (str.length % 4)) : "";
+    var bin = atob(str.replace(/-/g, "+").replace(/_/g, "/") + pad);
     var arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
+  }
+
+  // P-256 group order n and half-order n/2 for Wycheproof low-S malleability defense
+  var P256_HALF_N = (typeof BigInt === "function")
+    ? BigInt("0x7fffffff800000007fffffffffffffffde737d56d38bcf4279dce5617e3192a8")
+    : null;
+  function bytesToBigInt(u8, off, len) {
+    var v = BigInt(0);
+    for (var i = 0; i < len; i++) v = (v << BigInt(8)) | BigInt(u8[off + i]);
+    return v;
   }
 
   function fmtUtc(ts) {
@@ -716,11 +733,18 @@
     if (parts.length !== 2) return { ok: false, reason: "format" };
     try {
       var pubKey = await crypto.subtle.importKey("jwk", BIVEC_PUB_JWK, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-      var sigBytes = b64UrlToBytes(parts[1]);
+      var sigBytes = b64UrlToBytes(parts[1], true);
       if (!sigBytes || sigBytes.length !== 64) return { ok: false, reason: "sig" };
+      if (P256_HALF_N !== null) {
+        var rVal = bytesToBigInt(sigBytes, 0, 32);
+        var sVal = bytesToBigInt(sigBytes, 32, 32);
+        if (rVal === BigInt(0) || sVal === BigInt(0) || sVal > P256_HALF_N) return { ok: false, reason: "sig" };
+      }
       var valid = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pubKey, sigBytes, new TextEncoder().encode(parts[0]));
       if (!valid) return { ok: false, reason: "sig" };
-      var payload = JSON.parse(new TextDecoder().decode(b64UrlToBytes(parts[0])));
+      var payloadBytes = b64UrlToBytes(parts[0], true);
+      if (!payloadBytes) return { ok: false, reason: "decode" };
+      var payload = JSON.parse(new TextDecoder().decode(payloadBytes));
       return { ok: true, payload: payload };
     } catch (e) {
       return { ok: false, reason: "decode" };
@@ -755,7 +779,9 @@
         ["País / Marco", esc(cInfo.name)]
       ];
       if (p.nm) cRows.push(["Colaborador acreditado", "<strong>" + esc(p.nm) + "</strong>"]);
-      if (p.or) cRows.push(["ORCID verificado", '<a href="' + esc(p.or) + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy);text-decoration:underline;font-weight:600;">' + esc(p.or) + '</a>']);
+      if (p.or && /^https:\/\/orcid\.org\/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$/i.test(String(p.or).trim())) {
+        cRows.push(["ORCID verificado", '<a href="' + esc(String(p.or).trim()) + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy);text-decoration:underline;font-weight:600;">' + esc(String(p.or).trim()) + '</a>']);
+      }
       cRows.push(["Fecha de emisión y firma (UTC)", esc(fmtUtc(p.ts))]);
       cRows.push(["Llave pública verificada", "<code>bivec-es256-2026-v1</code> (ECDSA P-256 · verificación offline)"]);
       renderVerifiedDossier({
@@ -1235,7 +1261,8 @@
 
   function buildReplicationScriptR(toolSlug, tableTitle) {
     var slug = String(toolSlug || "tool").toLowerCase();
-    var hdr = "# Replicación exacta en R / Jamovi — BIVEC Open Lab\n# Tabla: " + String(tableTitle || "") + "\n# Lee tu archivo limpio (.csv o .xlsx):\ndf <- read.csv('mi_base_limpia.csv', sep = ';', dec = ',')\n\n";
+    var safeTitle = String(tableTitle || "").replace(/[\r\n\x00-\x1f\u2028\u2029]+/g, " ").trim().slice(0, 180);
+    var hdr = "# Replicación exacta en R / Jamovi — BIVEC Open Lab\n# Tabla: " + safeTitle + "\n# Lee tu archivo limpio (.csv o .xlsx):\ndf <- read.csv('mi_base_limpia.csv', sep = ';', dec = ',')\n\n";
     if (/alfa|omega|cronbach/.test(slug)) {
       return hdr + "library(psych)\n# Excluye la columna ID si existe (ej. df <- df[, -1])\npsych::alpha(df, check.keys = TRUE)\npsych::omega(df, nfactors = 1, plot = FALSE)\n# En Jamovi: Factor -> Reliability Analysis (marcar Cronbach's alpha y McDonald's omega)";
     }
@@ -1332,17 +1359,18 @@
         '</div>';
 
       renderVerifiedDossier({
-        modeTag: "CÁPSULA REPRODUCIBLE · 0 % IA GENERATIVA",
-        kickerText: "Tabla APA 7 Verificada Localmente (SHA-256)",
-        headline: "Tabla Íntegra y Reproducible",
-        leadText: "La huella criptográfica SHA-256 de esta tabla coincide exactamente con el cálculo determinista ejecutado en el navegador del autor (sin servidor ni IA generativa).",
-        code: "AUDIT-" + String(env.f || env.s).slice(0, 8).toUpperCase(),
-        seal: "SHA256:" + String(env.f || env.s).slice(0, 12).toUpperCase(),
+        modeTag: "INTEGRIDAD LOCAL SHA-256 · SIN FIRMA ECDSA",
+        stampSub: "CHECKSUM LOCAL SHA-256 · 0 PII",
+        kickerText: "Integridad de Tabla Comprobada Localmente (SHA-256)",
+        headline: "Tabla Íntegra en Enlace (Checksum Local)",
+        leadText: "La huella SHA-256 de esta cápsula coincide con los números incluidos en el enlace (0 % IA generativa). Esta comprobación valida que el enlace no fue alterado, pero no lleva firma criptográfica ECDSA de servidor.",
+        code: "AUDIT-" + hex.slice(0, 8).toUpperCase(),
+        seal: "SHA256:" + hex.slice(0, 12).toUpperCase(),
         cutShort: p.d || "--",
         title: p.tt || "Tabla estadística APA 7",
         instrument: "Calculadora BIVEC: " + (p.t || "estadística APA 7"),
         isIndividual: true,
-        cryptoOk: true,
+        cryptoOk: false,
         kpis: [
           { label: "Integridad SHA-256", val: "Íntegra", note: "Sin alteraciones en URL", ok: true },
           { label: "Motor de cálculo", val: "0 % IA Gen.", note: "Determinista local", ok: true },
@@ -1353,11 +1381,11 @@
           ["Título de la tabla", "<strong>" + esc(p.tt || "Tabla APA 7") + "</strong>"],
           ["Herramienta BIVEC", "<code>" + esc(p.t || "tool") + "</code>"],
           ["Declaración No-GenAI", "Cómputo 100 % determinista en navegador local (0 bytes enviados a modelos de IA generativa)"],
-          ["Huella SHA-256 completa", "<code>" + esc(String(env.f || env.s).toUpperCase()) + "</code>"]
+          ["Huella SHA-256 calculada", "<code>" + esc(hex.toUpperCase()) + "</code>"]
         ],
         extraHtml: tableHtml + scHtml + rHtml,
-        privacyNote: "Esta cápsula sin estado verifica la integridad de la tabla estadística exportada mediante SHA-256 local y ofrece el script equivalente en R / Jamovi. No contiene datos personales ni registros crudos de participantes.",
-        summaryLine: "Tabla APA 7 verificada · " + (p.tt || "") + " · 0 % IA generativa · SHA-256: " + String(env.f || env.s).slice(0, 16).toUpperCase()
+        privacyNote: "Esta cápsula sin estado verifica únicamente la integridad local del enlace mediante SHA-256 y ofrece el script equivalente en R / Jamovi; no constituye firma criptográfica ECDSA de autoría ni certificación de servidor. No contiene datos personales.",
+        summaryLine: "Tabla APA 7 íntegra (checksum SHA-256 local) · " + (p.tt || "") + " · 0 % IA generativa · SHA-256: " + hex.slice(0, 16).toUpperCase()
       });
     } catch (e) {
       setErrorState(
@@ -1480,7 +1508,20 @@
       var r = await fetch("/api/ops/sello?c=" + c), j = await r.json().catch(function () { return {}; });
       if (r.status === 404 || r.status === 400) { setErrorState("Informe no encontrado", "Ningún informe emitido con BIVEC tiene este código. Revisa que esté bien copiado.", "INF-" + c); return; }
       if (!r.ok || !j.ok) throw 0;
-      if (/^#i\./.test(frag || "")) { try { texto = decodeURIComponent(frag.slice(3).replace(/_/g, " ").replace(/~/g, "|").replace(/!/g, "\n")); var Lq = texto.split("\n"), c0 = Lq[0].split("|"); d = { t: c0[0], f: c0[1], q: c0[2], r: Lq.slice(1).map(function (x) { return x.split("|"); }) }; } catch (e) { d = null; } }
+      if (/^#i\./.test(frag || "")) {
+        try {
+          texto = decodeURIComponent(frag.slice(3).replace(/_/g, " ").replace(/~/g, "|").replace(/!/g, "\n"));
+          var Lq = texto.split("\n"), c0 = Lq[0].split("|");
+          d = { t: c0[0], f: c0[1], q: c0[2], r: Lq.slice(1).map(function (x) { return x.split("|"); }) };
+        } catch (e) {
+          setErrorState("Enlace QR incompleto o dañado", "El código del informe está incompleto o alterado. Escanea de nuevo el QR del documento original.", "INF-" + c);
+          return;
+        }
+        if (!texto) {
+          setErrorState("Enlace QR incompleto o dañado", "El código del informe está incompleto o alterado. Escanea de nuevo el QR del documento original.", "INF-" + c);
+          return;
+        }
+      }
       if (texto) {
         var h = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto))), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
         if (!d || h !== j.huella) { setErrorState("Los puntajes no coinciden", "Los datos de este QR no son los que se registraron al emitir el informe. Pide el documento original.", "INF-" + c); return; }

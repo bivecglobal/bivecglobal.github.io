@@ -270,7 +270,7 @@
       var m =
         ln.match(/^(.*?)\s*[\(\[]\s*(?:n\s*[=:]\s*)?(\d+)\s*[\)\]]\s*$/i) ||
         ln.match(/^(.*?)[,;]\s*n\s*[=:]\s*(\d+)\s*$/i) ||
-        ln.match(/^(.*?)[=:–—-]\s*(?:n\s*[=:]\s*)?(\d+)\s*$/i) ||
+        ln.match(/^(.*?)(?:[=:]|\s+[–—-]\s*|\s*[–—-]\s+)(?:n\s*[=:]\s*)?(\d+)\s*$/i) ||
         ln.match(/^(.*\S)\s+(\d+)\s*$/);
       if (m) {
         var n = parseInt(m[2], 10) || 0;
@@ -285,7 +285,9 @@
   }
 
   function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function fitLabel(s, maxLen) {

@@ -120,7 +120,8 @@
     var iq16 = 100 + 16 * z;
     var sc = Math.max(1, Math.min(19, 10 + 3 * z));
     var st = Math.max(1, Math.min(9, Math.round(5 + 2 * z)));
-    var bandIdx = iq15 < 70 ? 0 : iq15 < 80 ? 1 : iq15 < 90 ? 2 : iq15 < 110 ? 3 : iq15 < 120 ? 4 : iq15 < 130 ? 5 : 6;
+    var iq15Round = Math.round(iq15);
+    var bandIdx = iq15Round < 70 ? 0 : iq15Round < 80 ? 1 : iq15Round < 90 ? 2 : iq15Round < 110 ? 3 : iq15Round < 120 ? 4 : iq15Round < 130 ? 5 : 6;
     return { z: z, t: t, p: p, iq15: iq15, iq16: iq16, sc: sc, stanine: st, bandIdx: bandIdx };
   }
 

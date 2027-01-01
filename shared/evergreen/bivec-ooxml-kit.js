@@ -133,12 +133,21 @@
   }
 
   function safeSheetName(name, fallback) {
-    var clean = String(name || fallback || "Sheet").replace(/[\[\]\*\?\/\\:]/g, " ").trim().slice(0, 31);
-    return clean || (fallback || "Sheet");
+    var clean = String(name || fallback || "Sheet")
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]/g, "")
+      .replace(/[\[\]\*\?\/\\:]/g, " ")
+      .replace(/^'+|'+$/g, "")
+      .trim()
+      .slice(0, 31)
+      .replace(/^'+|'+$/g, "")
+      .trim();
+    if (!clean || /^history$/i.test(clean)) clean = clean ? (clean.slice(0, 26) + "_Data") : (fallback || "Sheet");
+    return clean;
   }
 
   // Build valid multi-sheet ISO 29500 .xlsx binary (Uint8Array)
   function buildXlsxBytes(sheets) {
+    if (!Array.isArray(sheets) || !sheets.length) sheets = [{ name: "Sheet1", rows: [[""]] }];
     var files = [];
     var ctOverrides = [];
     var wbSheets = [];
@@ -146,7 +155,7 @@
 
     var usedNames = Object.create(null);
     for (var s = 0; s < sheets.length; s++) {
-      var sh = sheets[s];
+      var sh = sheets[s] || {};
       var sid = s + 1;
       var baseName = safeSheetName(sh.name, "Sheet" + sid);
       var sname = baseName;
@@ -173,7 +182,13 @@
           if (typeof val === "number" && isFinite(val)) {
             cells.push('<c r="' + ref + '"' + sty + '><v>' + val + '</v></c>');
           } else {
-            cells.push('<c r="' + ref + '" t="inlineStr"' + sty + '><is><t xml:space="preserve">' + xmlEsc(val) + '</t></is></c>');
+            var sv = String(val);
+            if (sv.length > 32767) sv = Array.from(sv).slice(0, 32766).join("");
+            var st = sv.replace(/^[\s\u00A0\u200B\uFEFF]+/, "");
+            var isNeg = /^-\s*\d+(?:[.,]\d+)?(?:e[+-]?\d+)?$/i.test(st);
+            if (/^[=+@|\t\r\n＝＋－＠]/.test(sv) || /^[=+@|＝＋－＠]/.test(st) || (/^[-－]/.test(st) && !isNeg)) sv = "'" + sv;
+            if (sv.length > 32767) sv = Array.from(sv).slice(0, 32767).join("");
+            cells.push('<c r="' + ref + '" t="inlineStr"' + sty + '><is><t xml:space="preserve">' + xmlEsc(sv) + '</t></is></c>');
           }
         }
         rowsXml.push('<row r="' + (r + 1) + '">' + cells.join("") + '</row>');
@@ -296,15 +311,17 @@
       var fname = "media/image" + id + ".png";
       mediaFiles.push({ name: "word/" + fname, data: pngBytes });
       rels.push('<Relationship Id="' + rId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + fname + '"/>');
-      // Fit within 6.2 inches wide (5669280 EMU)
+      // Fit within 6.2 inches wide (5669280 EMU); enforce positive dimensions (ST_PositiveCoordinate)
+      var wPx = (typeof widthPx === "number" && isFinite(widthPx) && widthPx > 0) ? widthPx : 900;
+      var hPx = (typeof heightPx === "number" && isFinite(heightPx) && heightPx > 0) ? heightPx : 600;
       var maxCx = 5669280;
       var maxCy = 7000000;
-      var aspect = (heightPx || 600) / Math.max(1, widthPx || 900);
+      var aspect = hPx / Math.max(1, wPx);
       var cx = maxCx;
-      var cy = Math.round(cx * aspect);
+      var cy = Math.max(1, Math.round(cx * aspect));
       if (cy > maxCy) {
         cy = maxCy;
-        cx = Math.round(cy / aspect);
+        cx = Math.max(1, Math.round(cy / aspect));
       }
       return '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="120"/></w:pPr><w:r><w:drawing>' +
         '<wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
@@ -374,6 +391,10 @@
 
   function triggerDownload(bytesOrBlob, filename, mime) {
     var blob = bytesOrBlob instanceof Blob ? bytesOrBlob : new Blob([bytesOrBlob], { type: mime || "application/octet-stream" });
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, filename, { directo: !/\.pdf$/i.test(filename) });
+      return;
+    }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
@@ -382,21 +403,28 @@
     a.click();
     setTimeout(function () {
       try { document.body.removeChild(a); } catch (e) {}
-      URL.revokeObjectURL(url);
-    }, 350);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 4500);
   }
 
-  // Convert an inline SVG string into a crisp high-DPI PNG (returns Promise<{bytes, blob, width, height}>)
+  // Convert an inline SVG string into a crisp high-DPI PNG (iOS Safari <= 15 MP safe)
   function svgToPng(svgStr, width, height, scale) {
-    scale = scale || 3; // ~300-600 DPI equivalent crisp print
+    scale = scale || 3;
     return new Promise(function (resolve, reject) {
       var img = new Image();
       var svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
       var url = URL.createObjectURL(svgBlob);
       img.onload = function () {
         try {
-          var cw = Math.round(width * scale);
-          var ch = Math.round(height * scale);
+          var effScale = scale;
+          var cw = Math.round(width * effScale);
+          var ch = Math.round(height * effScale);
+          var maxPixels = 15000000; // Stay safely under iOS Safari's 16.77 MP canvas cap
+          if (cw * ch > maxPixels) {
+            var shrink = Math.sqrt(maxPixels / (cw * ch));
+            cw = Math.max(300, Math.floor(cw * shrink));
+            ch = Math.max(200, Math.floor(ch * shrink));
+          }
           var canvas = document.createElement("canvas");
           canvas.width = cw;
           canvas.height = ch;
@@ -406,6 +434,7 @@
           ctx.drawImage(img, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
           canvas.toBlob(function (blob) {
+            try { canvas.width = 0; canvas.height = 0; } catch (e) {}
             if (!blob) return reject(new Error("Canvas toBlob failed"));
             blob.arrayBuffer().then(function (buf) {
               resolve({ blob: blob, bytes: new Uint8Array(buf), width: cw, height: ch });

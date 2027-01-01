@@ -122,7 +122,7 @@
       if (/bot|crawl|spider|slurp|yandex|googlebot|bingbot|claude-agent|headless|bivec-?audit|bivec-seo-auditor/i.test(navigator.userAgent || "")) return true;
       if (localStorage.getItem(IGNORE_KEY) === "1") return true;
       const uRaw = localStorage.getItem("bivec:user") || "";
-      if (/alex\.imba95@gmail\.com|alex\.imab95@gmail\.com|lab@somosbivec\.com/i.test(uRaw) && localStorage.getItem(IGNORE_KEY) !== "0") {
+      if (/lab@somosbivec\.com/i.test(uRaw) && localStorage.getItem(IGNORE_KEY) !== "0") {
         localStorage.setItem(IGNORE_KEY, "1");
         return true;
       }
@@ -132,6 +132,10 @@
 
   function sendTelemetry(payload) {
     if (isTelemetryIgnored()) return;
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", () => sendTelemetry(payload), { once: true });
+      return;
+    }
     try {
       const body = JSON.stringify(payload);
       if (navigator.sendBeacon) {
@@ -163,6 +167,10 @@
   // 1. Official Cloudflare Web Analytics Beacon (zero cookies, prod only, skipped when founder excluded)
   function mountCloudflareAnalytics() {
     if (isTelemetryIgnored()) return;
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", mountCloudflareAnalytics, { once: true });
+      return;
+    }
     if (location.hostname !== "somosbivec.com" && location.hostname !== "www.somosbivec.com") return;
     if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
     const s = document.createElement("script");
@@ -172,11 +180,18 @@
     document.head.appendChild(s);
   }
 
-  // 2. Silent Zero-PII JS Error Reporter (max 3 per session)
+  // 2. Silent Zero-PII JS Error Reporter (max 3 per session; strips URLs/emails/tokens before send)
   let errCount = 0;
+  function scrubError(msg) {
+    return String(msg || "")
+      .replace(/https?:\/\/[^\s"'<>]+/gi, "[url]")
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+      .replace(/([?#])[^\s"'<>]+/g, "$1[redacted]")
+      .slice(0, 280);
+  }
   function reportError(msg) {
     if (isTelemetryIgnored() || errCount >= 3) return;
-    const txt = String(msg || "").slice(0, 280);
+    const txt = scrubError(msg);
     // Avisos del navegador al cambiar de página o de tamaño: no son fallos del sitio.
     if (!txt || /ResizeObserver loop|Transition was (aborted|skipped)|ViewTransition/i.test(txt)) return;
     errCount++;
@@ -218,7 +233,17 @@
       };
       // Ver un ejemplo no es terminar un test: solo cuenta como terminado si antes se respondió.
       const empezo = () => { try { return !!sessionStorage.getItem(`bvc_ops_ev_test_start_${slug}`); } catch { return true; } };
-      const termina = () => { if (empezo()) { trackOnce("test_complete", slug); trackOnce("result_viewed", slug); markSelfDone(); } else trackOnce("ejemplo_visto", slug); };
+      let obs = null;
+      const termina = () => {
+        if (empezo()) {
+          trackOnce("test_complete", slug);
+          trackOnce("result_viewed", slug);
+          markSelfDone();
+          if (obs) { try { obs.disconnect(); } catch {} obs = null; }
+        } else {
+          trackOnce("ejemplo_visto", slug);
+        }
+      };
       const scanStages = () => {
         const b = document.body;
         if (b && b.classList.contains("quiz-mode")) trackOnce("test_start", slug);
@@ -232,7 +257,7 @@
           termina();
         }
       };
-      const obs = new MutationObserver(scanStages);
+      obs = new MutationObserver(scanStages);
       obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style", "class", "hidden"] });
       scanStages();
       if (slug === "escala-rosenberg") {
@@ -332,7 +357,7 @@
 
     let kind = "idea";
     const more = bg.querySelector("#bvcOpsMore"), note = bg.querySelector("#bvcOpsMsg");
-    const say = (txt, ok) => { note.style.color = ok ? "#0F766E" : "#991B1B"; note.innerHTML = `${ok ? OPS_SVG.ok : OPS_SVG.err}<span>${txt}</span>`; };
+    const say = (txt, ok) => { note.style.color = ok ? "#0F766E" : "#991B1B"; note.innerHTML = ok ? OPS_SVG.ok : OPS_SVG.err; const sp = document.createElement("span"); sp.textContent = String(txt || ""); note.appendChild(sp); };
     const close = () => { if (!bg.classList.contains("open")) return; bg.classList.remove("open"); fab.focus({ preventScroll: true }); };
     const open = () => {
       more.hidden = true; note.textContent = "";

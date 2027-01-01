@@ -44,6 +44,7 @@
     }
     if (eocd < 0) throw new Error("Invalid ZIP archive");
     const cdCount = dv.getUint16(eocd + 10, true);
+    if (cdCount > 4096) throw new Error("ZIP archive exceeds maximum entry limit");
     const cdOffset = dv.getUint32(eocd + 16, true);
     const dec = new TextDecoder("utf-8");
     const map = new Map();
@@ -56,6 +57,7 @@
       const extraLen = dv.getUint16(ptr + 30, true);
       const commLen = dv.getUint16(ptr + 32, true);
       const localOff = dv.getUint32(ptr + 42, true);
+      if (ptr + 46 + nameLen > u8.length) break;
       const name = dec.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
       ptr += 46 + nameLen + extraLen + commLen;
       if (name.endsWith("/")) continue;
@@ -63,6 +65,7 @@
       const lNameLen = dv.getUint16(localOff + 26, true);
       const lExtraLen = dv.getUint16(localOff + 28, true);
       const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      if (dataStart < 0 || compSize < 0 || dataStart + compSize > u8.length) continue;
       const raw = u8.subarray(dataStart, dataStart + compSize);
       map.set(name, {
         name,
@@ -83,7 +86,7 @@
 
   // ---------- Number & Locale Normalization (5 Languages: ES, EN, PT, FR, DE) ----------
   const MISSING_STR_RE = /^(na|n\/a|n\/d|s\/d|nan|null|none|missing|dk|unk|unknown|nr|n\/r|ns\/nr|ns-nr|sin dato|sin respuesta|no responde|no sabe|prefiero no responder|prefer not to say|n[aã]o sabe|sem dado|sem resposta|n[aã]o informado|n[aã]o respondeu|ne sait pas|nsp|sans r[eé]ponse|sans objet|non renseign[eé]|keine angabe|k\.a\.|wei[sß] nicht|fehlt|unbekannt|\.|--|-|—|#n\/a|#value!|#div\/0!|#ref!|#name\?|#num!|#null!)$/i;
-  const TRAILING_UNIT_RE = /^([+-]?\s*(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)?\s*\d[\d.,\s]*(?:[eE][+-]?\d+)?)\s*(%|años?|anos?|yrs?|years?|mes(?:es)?|months?|d[ií]as?|days?|kg|mg\/dl|mmol\/l|mmhg|g\/dl|g|cm|mm|m|l\/min|ml|hrs?|h|min|seg|s|pts?|puntos?|bpm|lpm|°c|°f)?$/i;
+  const TRAILING_UNIT_RE = /^([+-]?\s*(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)?\s*\d(?:[\d.,]+(?:\s+[\d.,]+)*)?(?:[eE][+-]?\d+)?)\s*(%|años?|anos?|yrs?|years?|mes(?:es)?|months?|d[ií]as?|days?|kg|mg\/dl|mmol\/l|mmhg|g\/dl|g|cm|mm|m|l\/min|ml|hrs?|h|min|seg|s|pts?|puntos?|bpm|lpm|°c|°f)?$/i;
   const SUMMARY_ROW_RE = /^(total|totales|subtotal|sub-total|promedio|promedios|media|mean|average|sum|suma|resumen|general|global|grand\s+total|n\s*=\s*\d*)$/i;
 
   function normalizeUnicodeNumChars(raw) {
@@ -304,6 +307,11 @@
 
   function parseDelimitedText(text, forcedDelim) {
     let clean = String(text || "").replace(/^\uFEFF/, "");
+    const sepDir = /^sep="?([;,\t|])"?[ \t]*(?:\r\n|\r|\n)/i.exec(clean);
+    if (sepDir) {
+      if (!forcedDelim) forcedDelim = sepDir[1];
+      clean = clean.slice(sepDir[0].length);
+    }
     const delim = (typeof forcedDelim === "string" && forcedDelim.length) ? forcedDelim : detectDelimiter(clean);
     const rows = [];
     let row = [], field = "", inQ = false;
@@ -376,12 +384,17 @@
     return idx - 1;
   }
 
+  function safeFromCodePoint(cp) {
+    if (!Number.isInteger(cp) || cp < 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return "";
+    return String.fromCodePoint(cp);
+  }
+
   function decodeXmlEntities(s) {
     return String(s || "")
       .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
       .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
-      .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-      .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+      .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => safeFromCodePoint(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (_, d) => safeFromCodePoint(parseInt(d, 10)))
       .replace(/&amp;/g, "&");
   }
 
@@ -755,8 +768,9 @@
         trPos += 24;
         if (compOfs < 0 || compLen < 0 || compOfs + compLen > u8.length) throw new Error("Corrupt SPSS .zsav compressed block.");
         const inflated = await inflateBytes(u8.subarray(compOfs, compOfs + compLen), "deflate");
-        blockParts.push(inflated);
         totalB += inflated.byteLength;
+        if (totalB > MAX_INFLATED) throw new Error("SPSS .zsav decompressed payload exceeds 64 MB safety limit.");
+        blockParts.push(inflated);
       }
       dataBytes = new Uint8Array(totalB);
       let off = 0;
@@ -769,7 +783,8 @@
       if (off < 0 || off + 8 > dataBytes.byteLength) return sysmisVal;
       return dView.getFloat64(off, littleEndian);
     };
-    const totalSlots = slots.length || nominalCaseSize;
+    const totalSlots = slots.length || (nominalCaseSize > 0 ? nominalCaseSize : 0);
+    if (totalSlots <= 0 || !vars.length) throw new Error("Corrupt SPSS .sav/.zsav file: zero variable slots.");
     const isMissingNum = (v, val) => {
       if (!Number.isFinite(val) || Math.abs(val) > 1e300 || val === sysmisVal) return "sysmis";
       if (v.missingVals.some(m => m === val)) return "user";
@@ -809,6 +824,7 @@
           if (code === 0) continue; // padding
           if (code === 252) { eof = true; return null; } // EOF
           if (code === 253) {
+            if (dPtr + 8 > dataBytes.length) { eof = true; return null; }
             const slice = dataBytes.subarray(dPtr, dPtr + 8);
             dPtr += 8;
             return { kind: "raw", bytes: slice };
@@ -831,7 +847,12 @@
     }
 
     // Assemble rows with Variable Labels + Value Labels + User-Missing exclusion
-    const columns = vars.map(v => v.name);
+    vars.forEach((v, idx) => {
+      if (!v.name) v.name = "V" + (idx + 1);
+      if (v.name === "__proto__" || v.name === "constructor" || v.name === "prototype") v.name = "col_" + v.name;
+    });
+    const columns = dedupeHeaders(vars.map(v => v.name));
+    vars.forEach((v, idx) => { if (columns[idx]) v.name = columns[idx]; });
     const variableLabels = Object.create(null);
     const valueLabelsExport = Object.create(null);
     const measureExport = Object.create(null);
@@ -857,13 +878,16 @@
       for (const v of vars) {
         if (v.type === 0) {
           const item = rSlots[sCursor++];
+          if (!item) { rowObj[v.name] = ""; continue; }
           let val = NaN;
           if (compression === 0) {
-            const tmp = new DataView(item.buffer, item.byteOffset, 8);
-            val = tmp.getFloat64(0, littleEndian);
+            if (item.byteLength === 8) {
+              const tmp = new DataView(item.buffer, item.byteOffset, 8);
+              val = tmp.getFloat64(0, littleEndian);
+            }
           } else {
             if (item.kind === "num") val = item.val;
-            else if (item.kind === "raw") {
+            else if (item.kind === "raw" && item.bytes && item.bytes.byteLength === 8) {
               const tmp = new DataView(item.bytes.buffer, item.bytes.byteOffset, 8);
               val = tmp.getFloat64(0, littleEndian);
             }
@@ -893,12 +917,15 @@
             }
           }
         } else {
+          if (v.type < 0 || v.type > 32767) throw new Error("Corrupt SPSS .sav/.zsav string variable length.");
           const nSlotsStr = Math.ceil(v.type / 8);
+          if (sCursor + nSlotsStr > rSlots.length) throw new Error("Corrupt SPSS .sav/.zsav string continuation slots.");
           const buf = new Uint8Array(nSlotsStr * 8);
           for (let k = 0; k < nSlotsStr; k++) {
             const item = rSlots[sCursor++];
-            if (compression === 0) buf.set(item, k * 8);
-            else if (item.kind === "raw") buf.set(item.bytes, k * 8);
+            if (!item) { buf.fill(32, k * 8, (k + 1) * 8); continue; }
+            if (compression === 0 && item.byteLength === 8) buf.set(item, k * 8);
+            else if (item.kind === "raw" && item.bytes && item.bytes.byteLength === 8) buf.set(item.bytes, k * 8);
             else buf.fill(32, k * 8, (k + 1) * 8);
           }
           const strVal = decodeBytes(buf);
@@ -1275,6 +1302,21 @@
     } catch { return null; }
   }
 
+  function decodeTextBytes(buf) {
+    const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    if (u8.length >= 2 && u8[0] === 0xFF && u8[1] === 0xFE) {
+      try { return new TextDecoder("utf-16le").decode(u8.subarray(2)); } catch {}
+    }
+    if (u8.length >= 2 && u8[0] === 0xFE && u8[1] === 0xFF) {
+      try { return new TextDecoder("utf-16be").decode(u8.subarray(2)); } catch {}
+    }
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(u8);
+    } catch {
+      try { return new TextDecoder("windows-1252").decode(u8); } catch { return new TextDecoder("utf-8").decode(u8); }
+    }
+  }
+
   // ---------- Unified File / Blob / Text Dispatcher ----------
   async function parseAnyFile(file, opts) {
     opts = opts || {};
@@ -1298,12 +1340,12 @@
       return { isCorpusText: true, text, meta: { source: "docx", fileName: name, rawBuffer: buf } };
     }
     if (ext === "svg") {
-      const txt = new TextDecoder("utf-8").decode(buf);
+      const txt = decodeTextBytes(buf);
       const recipe = extractBoomerangFromSvg(txt);
       if (recipe) return { isBoomerang: true, recipe, meta: { source: "svg-boomerang", fileName: name } };
       throw new Error("SVG file does not contain a BIVEC Boomerang recipe");
     }
-    const txt = new TextDecoder("utf-8").decode(buf);
+    const txt = decodeTextBytes(buf);
     if (ext === "txt" && (/^\*{4}\s+\*/m.test(txt) || opts.preferText)) {
       return { isCorpusText: true, text: txt, meta: { source: "txt", fileName: name, rawBuffer: buf } };
     }

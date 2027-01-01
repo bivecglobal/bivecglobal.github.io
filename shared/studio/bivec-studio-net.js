@@ -39,19 +39,26 @@
     const centered = new Array(p);
     const norms = new Array(p);
     for (let i = 0; i < p; i++) {
-      let s = 0;
-      for (let r = 0; r < n; r++) s += cols[i][r];
-      const m = s / n;
+      let m = 0;
+      for (let r = 0; r < n; r++) m += (cols[i][r] - m) / (r + 1);
       means[i] = m;
+      let maxAbs = 0;
+      for (let r = 0; r < n; r++) {
+        const ad = Math.abs(cols[i][r] - m);
+        if (ad > maxAbs) maxAbs = ad;
+      }
+      if (!Number.isFinite(maxAbs) || maxAbs <= 1e-15 * Math.abs(m) || maxAbs === 0) {
+        throw new Error("Variable at index " + i + " has zero variance across complete cases.");
+      }
       const c = new Float64Array(n);
       let ss = 0;
       for (let r = 0; r < n; r++) {
-        const d = cols[i][r] - m;
-        c[r] = d;
-        ss += d * d;
+        const u = (cols[i][r] - m) / maxAbs;
+        c[r] = u;
+        ss += u * u;
       }
       const nm = Math.sqrt(ss);
-      if (nm <= 1e-12) {
+      if (!Number.isFinite(nm) || nm <= 0) {
         throw new Error("Variable at index " + i + " has zero variance across complete cases.");
       }
       centered[i] = c;

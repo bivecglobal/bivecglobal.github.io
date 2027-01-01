@@ -10,12 +10,23 @@
 
   function xmlEsc(s) {
     return String(s == null ? "" : s)
-      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]/g, "")
+      .replace(/[\uD800-\uDFFF]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&apos;");
+  }
+
+  function safeCellText(v) {
+    var s = String(v == null ? "" : v);
+    var trimmed = s.replace(/^[\s\u00A0\u200B\uFEFF]+/, "");
+    var isPureNeg = /^-\s*\d+(?:[.,]\d+)?(?:e[+-]?\d+)?$/i.test(trimmed);
+    if (/^[=+@|\t\r\n＝＋－＠]/.test(s) || /^[=+@|＝＋－＠]/.test(trimmed) || (/^[-－]/.test(trimmed) && !isPureNeg)) {
+      s = "'" + s;
+    }
+    return xmlEsc(s);
   }
 
   function safeSlug(s) {
@@ -55,18 +66,18 @@
     var rIdx = 1;
 
     if (sheet.title) {
-      rowXml.push('<row r="' + rIdx + '" ht="24" customHeight="1"><c r="A' + rIdx + '" t="inlineStr" s="1"><is><t>' + xmlEsc(sheet.title) + "</t></is></c></row>");
+      rowXml.push('<row r="' + rIdx + '" ht="24" customHeight="1"><c r="A' + rIdx + '" t="inlineStr" s="1"><is><t>' + safeCellText(sheet.title) + "</t></is></c></row>");
       rIdx++;
     }
     if (sheet.subtitle) {
-      rowXml.push('<row r="' + rIdx + '" ht="18" customHeight="1"><c r="A' + rIdx + '" t="inlineStr" s="4"><is><t>' + xmlEsc(sheet.subtitle) + "</t></is></c></row>");
+      rowXml.push('<row r="' + rIdx + '" ht="18" customHeight="1"><c r="A' + rIdx + '" t="inlineStr" s="4"><is><t>' + safeCellText(sheet.subtitle) + "</t></is></c></row>");
       rIdx++;
     }
     if (sheet.title || sheet.subtitle) rIdx++;
 
     if (headers.length) {
       var hCells = headers.map(function (h, c) {
-        return '<c r="' + colLetter(c) + rIdx + '" t="inlineStr" s="2"><is><t>' + xmlEsc(h) + "</t></is></c>";
+        return '<c r="' + colLetter(c) + rIdx + '" t="inlineStr" s="2"><is><t>' + safeCellText(h) + "</t></is></c>";
       }).join("");
       rowXml.push('<row r="' + rIdx + '" ht="22" customHeight="1">' + hCells + "</row>");
       rIdx++;
@@ -81,7 +92,7 @@
         if (typeof val === "number" && Number.isFinite(val)) {
           cells.push('<c r="' + ref + '" s="3"><v>' + val + "</v></c>");
         } else {
-          cells.push('<c r="' + ref + '" t="inlineStr" s="3"><is><t>' + xmlEsc(val == null ? "" : val) + "</t></is></c>");
+          cells.push('<c r="' + ref + '" t="inlineStr" s="3"><is><t>' + safeCellText(val) + "</t></is></c>");
         }
       }
       rowXml.push('<row r="' + rIdx + '">' + cells.join("") + "</row>");
@@ -425,7 +436,7 @@
   }
   function ofrece(spec, trigger) {
     var paga = function () { global.BivecPaywall.open({ trigger: trigger, studyTitle: spec.packTitle || "Carpeta Oficial PRL", onUnlocked: function () { return buildAndDownloadZip(spec); } }); };
-    return trae("/shared/bivec-informe.js?v=20261231v467", function () { return !!global.BivecInforme; })
+    return trae("/shared/bivec-informe.js?v=20261231v477", function () { return !!global.BivecInforme; })
       .then(function () { return trae("/shared/bivec-visor.js?v=20261231v467", function () { return !!global.BivecVisor; }); })
       .then(function () { return global.BivecInforme.muestraPdf(modeloDe(spec)); })
       .then(function (blob) { global.BivecVisor.pdf(blob, "muestra.pdf", { titulo: spec.packTitle, venta: { boton: "Descargar todo · $29", nota: "Un solo pago: Word para editar, acta y Excel, sin marca de agua.", alTocar: paga } }); })

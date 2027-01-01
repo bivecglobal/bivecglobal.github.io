@@ -5,7 +5,7 @@
   <id>https://somosbivec.com/feed.xml</id>
   <link href="https://somosbivec.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://somosbivec.com/" rel="alternate" type="text/html" />
-  <updated>2026-12-31T14:55:00Z</updated>
+  <updated>2027-01-01T08:00:00Z</updated>
   <author>
     <name>Jaime Alexander Imbaquingo Castro</name>
     <uri>https://orcid.org/0009-0001-3526-946X</uri>
@@ -14,12 +14,30 @@
   <rights>MIT (software) · CC BY 4.0 / CC BY-SA 4.0 / CC BY-NC-SA 4.0 (manuals and datasets as specified per resource)</rights>
 
   <entry>
+    <title>BIVEC Open Lab v477 &amp; bivec-psychometrics v1.2.4: 10-Agent Zero-Bias Hardening, NIST StRD Stability &amp; WCAG 2.2 AA</title>
+    <id>https://somosbivec.com/feed/v477-2027-01-01</id>
+    <link href="https://somosbivec.com/developers/" rel="alternate" type="text/html" />
+    <updated>2027-01-01T08:00:00Z</updated>
+    <published>2027-01-01T08:00:00Z</published>
+    <summary>Comprehensive multi-layer hardening across somosbivec.com and bivec-psychometrics v1.2.4: Cloudflare _routes.json edge efficiency, Wycheproof ECDSA low-S verification, NIST StRD numerical stability, O(R*C) hypergeometric Fisher MC, ML dropout backprop fix, 22-jurisdiction crisis parity, dark-mode OKLCH contrast, WCAG 2.2 AA tables, and 4-language E-E-A-T/GEO parity.</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC Open Lab v474: 48 Printable A4 PDFs, CONSORT 2025 (4 Languages), Hugging Face Open Collection &amp; Ecuador 2027</title>
+    <link href="https://somosbivec.com/herramientas/diagrama-consort-2025/" rel="alternate" type="text/html" />
+    <id>https://somosbivec.com/feed/v474-2027-01-01</id>
+    <updated>2027-01-01T06:00:00Z</updated>
+    <published>2027-01-01T06:00:00Z</published>
+    <summary>334 canonical pages across ES, EN, PT-BR and FR, 56 direct tagged A4 PDFs, CONSORT 2025 2/3-arm flowcharts, IPIP-50/SWLS/WHO-5, Ecuador careers guide, and 6 open datasets on Hugging Face (bivec-open-lab).</summary>
+  </entry>
+
+  <entry>
     <title>BIVEC Open Lab — 4-Language Open Psychometrics, Studio &amp; 15-Tool Remote MCP Server</title>
     <id>https://somosbivec.com/developers/#release-2026-12-31</id>
     <link href="https://somosbivec.com/developers/" rel="alternate" type="text/html" />
     <updated>2026-12-31T14:55:00Z</updated>
     <published>2026-12-31T14:55:00Z</published>
-    <summary>Full 4-language (ES, PT-BR, EN, FR) open psychometric platform with 5 universal tests, 6 LATAM/Spain SST suites, 42 browser-local APA 7, diagram & Studio tools, 8 BIVEC Studio browser-local modules, bivec-psychometrics v1.2.1 on PyPI, and 15-tool Remote MCP server (SEP-2127, HL7 FHIR R4 / LOINC).</summary>
+    <summary>Full 4-language (ES, PT-BR, EN, FR) open psychometric platform with 11 universal scales (online + DASS-21 PDF), 6 LATAM/Spain SST suites, 42 browser-local APA 7, diagram &amp; Studio tools, 8 BIVEC Studio browser-local modules, bivec-psychometrics v1.2.4 on PyPI, and 15-tool Remote MCP server (SEP-2127, HL7 FHIR R4 / LOINC).</summary>
   </entry>
 
   <entry>
@@ -30,6 +48,15 @@
     <updated>2026-12-28T18:00:00Z</updated>
     <published>2026-12-28T18:00:00Z</published>
     <summary>Open OWASP-style taxonomy (BIVEC-01 to BIVEC-08) and reproducible Inspect AI / Every Eval Ever benchmark (240 public + 240 SHA-256 sealed synthetic cases across 22 Spanish-speaking jurisdictions) measuring crisis routing, regional idioms, sycophancy, and psychometric arithmetic.</summary>
+  </entry>
+
+  <entry>
+    <title>BIVEC-MT-02 v1.0 — Spanish PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Technical Manual and Hispanic Norms N=275,908 (DOI 10.6084/m9.figshare.35444722)</title>
+    <id>https://doi.org/10.6084/m9.figshare.35444722</id>
+    <link href="https://somosbivec.com/test-phq-gad-es/recursos" rel="alternate" type="text/html" />
+    <updated>2026-12-25T12:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <summary>Stratified Hispanic empirical norms CSV (open_norms_es.csv, N=275,908 across 5 countries), PROMIS T crosswalk, IRT-EAP RCI/MCID longitudinal thresholds, HL7 FHIR R4 / LOINC key, and reproducible scripts.</summary>
   </entry>
 
   <entry>
@@ -52,27 +79,11 @@
   </entry>
 
   <entry>
-    <title>BIVEC-MT-02 v1.0 — Spanish PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Technical Manual and Hispanic Norms N=275,908 (DOI 10.6084/m9.figshare.35444722)</title>
-    <id>https://doi.org/10.6084/m9.figshare.35444722</id>
-    <link href="https://somosbivec.com/test-phq-gad-es/recursos" rel="alternate" type="text/html" />
-    <updated>2026-12-25T12:00:00Z</updated>
-    <published>2026-12-20T12:00:00Z</published>
-    <summary>Stratified Hispanic empirical norms CSV (open_norms_es.csv, N=275,908 across 5 countries), PROMIS T crosswalk, IRT-EAP RCI/MCID longitudinal thresholds, HL7 FHIR R4 / LOINC key, and reproducible scripts.</summary>
-  </entry>
-
-  <entry>
     <title>BIVEC-MT-01 v1.3.0 — Spanish Big Five BF-ES (IPIP-NEO-120) Technical Manual and Norms N=2,518 (DOI 10.5281/zenodo.25072172)</title>
     <id>https://doi.org/10.5281/zenodo.25072172</id>
     <link href="https://somosbivec.com/test-big-five-es/recursos" rel="alternate" type="text/html" />
     <updated>2026-12-18T12:00:00Z</updated>
     <published>2026-12-12T12:00:00Z</published>
     <summary>39-page technical manual, 15-country Spanish-speaking empirical norms CSV (N=2,518), 30-facet IPIP-NEO-120 scoring key, macro-free Excel, and SPSS/R/Python scripts.</summary>
-  </entry>
-  <entry>
-    <title>BIVEC Open Lab v474: 48 Printable A4 PDFs, CONSORT 2025 (4 Languages), Hugging Face Open Collection &amp; Ecuador 2027</title>
-    <link href="https://somosbivec.com/herramientas/diagrama-consort-2025/" />
-    <id>https://somosbivec.com/feed/v474-2027-01-01</id>
-    <updated>2027-01-01T06:00:00Z</updated>
-    <summary>334 canonical pages across ES, EN, PT-BR and FR, 56 direct tagged A4 PDFs, CONSORT 2025 2/3-arm flowcharts, IPIP-50/SWLS/WHO-5, Ecuador careers guide, and 6 open datasets on Hugging Face (bivec-open-lab).</summary>
   </entry>
 </feed>

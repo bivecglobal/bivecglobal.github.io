@@ -1254,9 +1254,16 @@
 
       _ctx.isStudyCredit = _ctx.activePlan === "study_pass" && (data.custom_data?.target_scope === "study_credit" || !_ctx.studyCode);
 
-      // Multi-gateway redirect mode (Dodo Payments, Creem.io, PayPal Checkout, or hosted Payment Links)
+      // Multi-gateway redirect mode (Dodo Payments, Creem.io, PayPal Checkout, Paddle, or hosted Payment Links)
       const hostedUrl = data.checkout_url || data.payment_url || (cfg.checkout_mode === "redirect" && cfg.payment_links && cfg.payment_links[_ctx.activePlan]);
-      if (hostedUrl && /^https:\/\//i.test(String(hostedUrl).trim())) {
+      const isAllowedCheckoutHost = (raw) => {
+        try {
+          const u = new URL(String(raw || "").trim());
+          if (u.protocol !== "https:") return false;
+          return /(^|\.)(paddle\.com|dodopayments\.com|creem\.io|paypal\.com|stripe\.com|somosbivec\.com)$/i.test(u.hostname);
+        } catch { return false; }
+      };
+      if (hostedUrl && isAllowedCheckoutHost(hostedUrl)) {
         try {
           sessionStorage.setItem("bivec:pending_checkout", JSON.stringify({
             plan: _ctx.activePlan,

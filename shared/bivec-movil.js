@@ -237,10 +237,45 @@
     if (!ya) D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
     setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
-    var mb = D.querySelector("header .bvc-menu-btn"); if (mb) mb.addEventListener("click", function () { if (mq.matches && scrollY) scrollTo(0, 0); }, true);
-    // con el teclado abierto la barra estorba
-    D.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/checkbox|radio|range|button|submit|file/.test(e.target.type)) H.classList.add("bvm-teclado"); });
-    D.addEventListener("focusout", function () { H.classList.remove("bvm-teclado"); });
+    // con el teclado abierto la barra estorba (focus + visualViewport para iOS/Android)
+    var kbdOn = function () { H.classList.add("bvm-teclado"); };
+    var kbdOff = function () { H.classList.remove("bvm-teclado"); };
+    D.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/checkbox|radio|range|button|submit|file/.test(e.target.type)) kbdOn(); });
+    D.addEventListener("focusout", kbdOff);
+    if (window.visualViewport) {
+      var baseH = window.innerHeight;
+      window.visualViewport.addEventListener("resize", function () {
+        if (window.visualViewport.height < baseH * 0.78) kbdOn();
+        else if (!D.activeElement || !/^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName)) kbdOff();
+      });
+    }
+    // En táctil no existe hover sobre <title> en SVG: tocar un punto/barra muestra una píldora limpia y accesible.
+    if (matchMedia("(hover:none),(pointer:coarse)").matches && !D._bvmSvgTip) {
+      D._bvmSvgTip = 1;
+      var tipEl = null, tipTimer = 0;
+      D.addEventListener("click", function (ev) {
+        var svg = ev.target && ev.target.closest && ev.target.closest("main svg");
+        if (!svg) { if (tipEl) tipEl.hidden = true; return; }
+        var cur = ev.target, ttl = null;
+        while (cur && cur !== svg) {
+          ttl = cur.querySelector && cur.querySelector(":scope > title");
+          if (ttl && (ttl.textContent || "").trim()) break;
+          ttl = null; cur = cur.parentNode;
+        }
+        if (!ttl) { if (tipEl) tipEl.hidden = true; return; }
+        if (!tipEl) {
+          tipEl = D.createElement("div");
+          tipEl.className = "no-print";
+          tipEl.setAttribute("role", "status");
+          tipEl.style.cssText = "position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0F172A;color:#F8FAFC;padding:0.5rem 0.85rem;border-radius:10px;font-size:0.8125rem;line-height:1.35;max-width:90vw;z-index:1400;box-shadow:0 8px 24px rgba(15,23,42,0.35);pointer-events:none;";
+          D.body.appendChild(tipEl);
+        }
+        tipEl.textContent = ttl.textContent.replace(/\s+/g, " ").trim();
+        tipEl.hidden = false;
+        clearTimeout(tipTimer);
+        tipTimer = setTimeout(function () { if (tipEl) tipEl.hidden = true; }, 3800);
+      }, { passive: true });
+    }
   }
   // una pregunta de verdad para tocar: se entiende qué es el test sin leer. No guarda nada ni da resultado.
   var U = { "/big-five/": ["Me preocupo por las cosas.", ["Para nada", "Muy poco", "Neutral", "Bastante", "Totalmente"], "/test-big-five-es/", "120 frases como esta", "¿Cuánto te describe esta frase?"],

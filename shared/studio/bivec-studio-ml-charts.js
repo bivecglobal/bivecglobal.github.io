@@ -32,7 +32,9 @@
       inner +
       `<text x="${w - 14}" y="${h - 8}" text-anchor="end" font-size="9.5" fill="#94A3B8">BIVEC ML &amp; Neural Studio</text>` +
       `</svg>`;
-    return { svg, widthPx: w, heightPx: h, widthMm: 180 };
+    const widthMm = 180;
+    const heightMm = Math.round((widthMm * h) / Math.max(1, w));
+    return { svg, widthPx: w, heightPx: h, widthMm, heightMm };
   }
 
   const ML_I18N = {

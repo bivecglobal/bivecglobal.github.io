@@ -7,7 +7,8 @@ import { crc32 } from './core/zip-ooxml.js?v=5';
 
 function xmlEsc(s) {
   return String(s ?? '')
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]/g, '')
+    .replace(/([\uD800-\uDBFF][\uDC00-\uDFFF])|[\uD800-\uDFFF]/g, (_, pair) => pair || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -170,9 +171,10 @@ function toBase64Url(str) {
 }
 
 function buildCarelessAuditCapsule({ locale, tier, tableTitle, tableHeaders, tableRows, methodsText }) {
-  const headers = (tableHeaders || []).slice(0, 10).map(c => String(c ?? '').trim().slice(0, 44));
+  const cpSlice = (v, n) => Array.from(String(v ?? '').trim()).slice(0, n).join('');
+  const headers = (tableHeaders || []).slice(0, 10).map(c => cpSlice(c, 44));
   const allRows = Array.isArray(tableRows) ? tableRows : [];
-  const rows = allRows.slice(0, 16).map(row => (Array.isArray(row) ? row : []).slice(0, 10).map(c => String(c ?? '').trim().slice(0, 44)));
+  const rows = allRows.slice(0, 16).map(row => (Array.isArray(row) ? row : []).slice(0, 10).map(c => cpSlice(c, 44)));
   const fullSha = sha256HexSync(JSON.stringify({ t: 'limpiar-encuestas-excel', h: tableHeaders || [], r: allRows, p: [String(methodsText || '')] }));
   const payload = {
     v: 1,

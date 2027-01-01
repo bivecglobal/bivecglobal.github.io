@@ -268,7 +268,9 @@
     async function tryPassphrase(pass) {
       const slot = vaultObj.slots.passphrase;
       if (!slot || !slot.salt || !slot.iv || !slot.wrappedDek) return null;
-      const passKek = await derivePassKek(pass, b64uToU8(slot.salt), Number(slot.iterations || PBKDF2_DEFAULT_ITERS));
+      const rawIters = Number(slot.iterations || PBKDF2_DEFAULT_ITERS);
+      if (!Number.isFinite(rawIters) || rawIters < 100000 || rawIters > 2000000) return null;
+      const passKek = await derivePassKek(pass, b64uToU8(slot.salt), Math.floor(rawIters));
       const buf = await c.subtle.decrypt(
         { name: "AES-GCM", iv: b64uToU8(slot.iv) },
         passKek,

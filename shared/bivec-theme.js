@@ -33,7 +33,7 @@
       if (v[3] < 0.35 && L > 0.9) out = c;
       else if (L > 0.985) out = toRgb(0.205, 0.026, H, v[3]);
       else if (L > 0.86) out = toRgb(0.235 + (0.985 - L) * 0.5, Math.max(0.024, Math.min(C, 0.06) * 0.95), h, v[3]);
-      else if (L > 0.64 && L <= 0.8 && C > 0.09) out = toRgb(0.52, C * 0.85, h, v[3]);
+      else if (L > 0.64 && L <= 0.86 && C >= 0.05) out = toRgb(0.46, Math.min(C, 0.12) * 0.85, h, v[3]);
       else if (L > 0.7 && C < 0.05) out = toRgb(0.36, 0.03, h, v[3]);
       else if (L < 0.4 && L > 0.25) out = toRgb(0.4 + (0.4 - L) * 0.12, Math.min(0.1, C * 1.7 + 0.015), h, v[3]);
     } else if (k === "g") { if (L > 0.86) out = toRgb(0.2 + (1 - L) * 0.5, Math.max(0.026, Math.min(C, 0.07)), C < 0.012 ? H : o[2], v[3]); }

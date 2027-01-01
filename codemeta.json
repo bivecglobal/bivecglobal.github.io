@@ -66,10 +66,30 @@
     "zero-PII"
   ],
   "referencePublication": [
-    "https://doi.org/10.5281/zenodo.25072172",
-    "https://doi.org/10.6084/m9.figshare.35444722",
-    "https://doi.org/10.6084/m9.figshare.35481298",
-    "https://doi.org/10.6084/m9.figshare.35481310"
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.5281/zenodo.25072172",
+      "identifier": "10.5281/zenodo.25072172",
+      "name": "Manual Técnico BF-ES (IPIP-NEO-120 en Español) — BIVEC-MT-01"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.6084/m9.figshare.35444722",
+      "identifier": "10.6084/m9.figshare.35444722",
+      "name": "Baremos Empíricos Hispanos PHQ-9 / GAD-7 (N = 275.908) — BIVEC-MT-02"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.6084/m9.figshare.35481298",
+      "identifier": "10.6084/m9.figshare.35481298",
+      "name": "Orientación Vocacional Holland RIASEC y Crosswalk Hispano — BIVEC-MT-03"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.6084/m9.figshare.35481310",
+      "identifier": "10.6084/m9.figshare.35481310",
+      "name": "Meta-análisis REGEMA Burnout CBI-19 en Español — BIVEC-MT-04"
+    }
   ],
   "sameAs": [
     "https://github.com/bivecglobal",
