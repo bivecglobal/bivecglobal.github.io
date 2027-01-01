@@ -144,7 +144,7 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - CONSORT 2025 Flow Diagram (2-arm & 3-arm RCT, SVG / 600 DPI PNG / Word .docx): https://somosbivec.com/herramientas/diagrama-consort-2025/ | https://somosbivec.com/en/tools/consort-2025-flow-diagram/ | https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/ | https://somosbivec.com/fr/outils/diagramme-consort-2025/
 - Table 1 Clinical Guides (4 languages): https://somosbivec.com/en/guides/how-to-make-table-1-clinical-paper-word/ | https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/
 - 56 Direct Printable A4 Tagged Vector PDFs (12 scales x 4 languages + manuals) indexed in https://somosbivec.com/sitemap-docs.xml
-- 334 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
+- 351 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
 
 ### Hugging Face Open Data & Interactive Spaces (`bivec-open-lab`)
 - **Official Collection (6 Datasets + 2 Static Spaces):** https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety
@@ -161,3 +161,4 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - Meta-Analysis & Forest/Funnel Plot (REML/DL/PM/HKSJ, Egger, Trim-and-Fill, R metafor parity): https://somosbivec.com/herramientas/metaanalisis-forest-plot/ | https://somosbivec.com/en/tools/meta-analysis-forest-plot/ | https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/ | https://somosbivec.com/fr/outils/meta-analyse-forest-plot/
 - Bibliometric Network Mapper (VOSviewer/Biblioshiny browser alternative — Scopus/WoS/PubMed/RIS/BibTeX, Louvain, Callon, Bradford, Lotka): https://somosbivec.com/herramientas/analisis-bibliometrico/ | https://somosbivec.com/en/tools/bibliometric-analysis/ | https://somosbivec.com/pt/ferramentas/analise-bibliometrica/ | https://somosbivec.com/fr/outils/analyse-bibliometrique/
 - 0-PII Classroom Sociogram & HR/ONA Suite (Coie & Dodge, Moreno, Metaperception, Brandes Betweenness, Krackhardt E-I, Balanced Groups): https://somosbivec.com/herramientas/sociograma-online/ | https://somosbivec.com/en/tools/sociogram-maker/ | https://somosbivec.com/pt/ferramentas/sociograma-online/ | https://somosbivec.com/fr/outils/sociogramme-en-ligne/
+- High-Intent Technical Comparisons (2027): [NR-1 Brasil: HSE-IT vs COPSOQ II (PT-BR)](https://somosbivec.com/pt/riscos-psicossociais-nr1/hse-it-vs-copsoq/) · [VOSviewer vs Biblioshiny vs BIVEC sin Java (ES)](https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/) · [Sociograma Escolar: Papel vs Google Forms vs 0-PII (ES)](https://somosbivec.com/guias/sociograma-escolar-papel-google-forms-vs-0pii/)

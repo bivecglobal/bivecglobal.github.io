@@ -1549,4 +1549,28 @@
       <image:title>Sociograma Escolar y ONA Online Gratis (0-PII, Sin Subir Nombres)</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-comp-biblio-es.png</image:loc>
+      <image:title>VOSviewer vs Biblioshiny vs BIVEC: Bibliometría sin Java ni R</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/guias/sociograma-escolar-papel-google-forms-vs-0pii/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/sociograma-escolar-papel-google-forms-vs-0pii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/sociograma-escolar-papel-google-forms-vs-0pii/"/>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/og/og-comp-sociogram-es.png</image:loc>
+      <image:title>Sociograma Escolar: Papel vs Google Forms vs 0-PII</image:title>
+    </image:image>
+  </url>
 </urlset>

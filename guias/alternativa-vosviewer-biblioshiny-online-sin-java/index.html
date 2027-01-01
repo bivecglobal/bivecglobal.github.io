@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VOSviewer vs Biblioshiny vs BIVEC: Sin Java ni R | BIVEC</title>
+  <meta name="description" content="Compara VOSviewer, Biblioshiny (R), CiteSpace y BIVEC Web para análisis bibliométrico: errores de Java/RStudio, Scopus, WoS, PubMed, Louvain y Callon." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="VOSviewer vs Biblioshiny vs BIVEC: Alternativa Bibliométrica Online sin Java ni R" />
+  <meta property="og:description" content="Compara VOSviewer, Biblioshiny (R), CiteSpace y BIVEC Web para análisis bibliométrico: errores de Java/RStudio, Scopus, WoS, PubMed, Louvain y Callon." />
+  <meta property="og:url" content="https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/" />
+  <meta property="og:image" content="https://somosbivec.com/img/og/og-comp-biblio-es.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VOSviewer vs Biblioshiny vs BIVEC: Alternativa Bibliométrica Online sin Java ni R" />
+  <meta name="twitter:description" content="Compara VOSviewer, Biblioshiny (R), CiteSpace y BIVEC Web para análisis bibliométrico: errores de Java/RStudio, Scopus, WoS, PubMed, Louvain y Callon." />
+  <meta name="twitter:image" content="https://somosbivec.com/img/og/og-comp-biblio-es.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/", "sameAs": ["https://github.com/bivecglobal", "https://pypi.org/project/bivec-psychometrics/", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://huggingface.co/bivec-open-lab", "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety", "https://orcid.org/0009-0001-3526-946X"]}, {"@type": "Person", "@id": "https://somosbivec.com/nosotros/#person", "name": "Jaime Alexander Imbaquingo Castro", "url": "https://somosbivec.com/nosotros/", "sameAs": ["https://orcid.org/0009-0001-3526-946X", "https://scholar.google.com/citations?user=mNEt-mgAAAAJ", "https://github.com/bivecglobal", "https://doi.org/10.5281/zenodo.25072172", "https://doi.org/10.6084/m9.figshare.35444722", "https://alexandericastro.github.io/"]}, {"@type": "Article", "@id": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/#article", "headline": "VOSviewer vs Biblioshiny vs BIVEC: Cómo Hacer Análisis Bibliométrico Online sin Errores de Java ni R", "description": "Compara VOSviewer, Biblioshiny (R), CiteSpace y BIVEC Web para análisis bibliométrico: errores de Java/RStudio, Scopus, WoS, PubMed, Louvain y Callon.", "inLanguage": "es", "url": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/", "mainEntityOfPage": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@id": "https://somosbivec.com/nosotros/#person"}, "publisher": {"@id": "https://somosbivec.com/#organization"}, "image": "https://somosbivec.com/img/og/og-comp-biblio-es.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herramientas APA 7", "item": "https://somosbivec.com/herramientas/"}, {"@type": "ListItem", "position": 2, "name": "Análisis Bibliométrico", "item": "https://somosbivec.com/herramientas/analisis-bibliometrico/"}, {"@type": "ListItem", "position": 3, "name": "VOSviewer vs Biblioshiny vs BIVEC", "item": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo hacer un mapa bibliométrico tipo VOSviewer sin instalar Java en Mac o Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El motor de Análisis Bibliométrico de BIVEC corre 100 % en JavaScript dentro de tu navegador: no requiere Java (JRE), ni RStudio, ni descargas, y genera mapas de coocurrencia y coautoría con detección de comunidades Louvain y exportación vectorial SVG."}}, {"@type": "Question", "name": "¿Qué archivos acepta BIVEC Análisis Bibliométrico?", "acceptedAnswer": {"@type": "Answer", "text": "Acepta exportaciones directas de Scopus (.csv), Web of Science (tab-delimited/plaintext), PubMed (.nbib/.txt), RIS (.ris) y BibTeX (.bib). Además permite consultar la base científica abierta OpenAlex directamente por tema o DOI sin crear cuentas."}}, {"@type": "Question", "name": "¿El Mapa Temático de Callon y las leyes de Bradford y Lotka son equivalentes a Biblioshiny?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El mapa estratégico sigue la formulación clásica de Callon et al. (1991) de centralidad vs. densidad en 4 cuadrantes (temas motores, básicos, nicho y emergentes/declive), junto con las zonas de dispersión de Bradford y el ajuste de productividad de Lotka, e incluye un script R reproducible."}}, {"@type": "Question", "name": "¿Los revisores de revistas Scopus o WoS aceptan gráficas hechas en BIVEC?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La herramienta exporta redes en SVG vectorial limpio y PNG de 600 DPI aptos para producción editorial, además de tablas APA 7 en Word y el algoritmo documentado (Louvain, conteo fraccionado, citas primarias de Blondel 2008 y Callon 1991)."}}, {"@type": "Question", "name": "¿Mis archivos bibliográficos suben a algún servidor al procesarlos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el parseo, la deduplicación por DOI, el cálculo de redes y el renderizado gráfico se ejecutan localmente en tu navegador (0 bytes subidos)."}}]}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}
+.bvc-g-main {
+  max-width: 860px; width: 100%; box-sizing: border-box;
+  margin: 0 auto; padding: 1.5rem 1.25rem 3.8rem;
+  font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0F172A; line-height: 1.66; overflow-x: clip;
+}
+.bvc-g-crumb { font-size: 0.8125rem; color: #475569; margin-bottom: .9rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bvc-g-crumb a { color: #142B47; font-weight: 600; text-decoration: none; }
+.bvc-g-crumb a:hover { text-decoration: underline; }
+.bvc-g-kicker { display: inline-flex; align-items: center; gap: .35rem; font-size: 0.8125rem; font-weight: 700;   color: #0F766E; background: #ECFDF5; border: 1px solid #A7F3D0; padding: .2rem .62rem; border-radius: 999px; margin-bottom: .75rem; }
+.bvc-g-h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 700; letter-spacing: -.028em; line-height: 1.16; margin: 0 0 .7rem; color: #0F172A; }
+.bvc-g-lead { font-size: 1rem; color: #334155; margin: 0 0 1.25rem; line-height: 1.62; }
+.bvc-g-meta { font-size: 0.8125rem; color: #64748B; padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.bvc-g-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0F766E; border-radius: 12px; padding: 1rem 1.15rem; margin: 1.2rem 0 1.6rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.bvc-g-box strong { color: #0F172A; }
+.bvc-g-cta-card { background: linear-gradient(135deg, #F0F6FC 0%, #ECFDF5 100%); border: 1px solid #CBD5E1; border-radius: 16px; padding: 1.15rem 1.25rem; margin: 1.6rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.2rem; }
+.bvc-g-cta-card h3 { margin: 0 0 .28rem; font-size: 1rem; color: #142B47; }
+.bvc-g-cta-card p { margin: 0; font-size: 0.875rem; color: #334155; max-width: 52ch; }
+.bvc-g-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .5rem 1.05rem; border-radius: 12px; background: #142B47; color: #FFFFFF !important; font-weight: 700; font-size: 0.875rem; text-decoration: none !important; white-space: nowrap; }
+.bvc-g-btn:hover { background: #0D1E33; }
+.bvc-g-body { max-width: 100%; min-width: 0; }
+.bvc-g-body h2 { font-size: 1.25rem; font-weight: 700; color: #142B47; letter-spacing: -.018em; margin: 2rem 0 .65rem; line-height: 1.26; }
+.bvc-g-body h3 { font-size: 1rem; font-weight: 700; color: #0F172A; margin: 1.35rem 0 .45rem; }
+.bvc-g-body p { margin: 0 0 .9rem; font-size: 0.9375rem; color: #334155; overflow-wrap: anywhere; }
+.bvc-g-body ul, .bvc-g-body ol { margin: .35rem 0 1rem 1.25rem; padding: 0; font-size: 0.9375rem; color: #334155; max-width: 100%; }
+.bvc-g-body li { margin-bottom: .42rem; overflow-wrap: anywhere; min-width: 0; }
+.bvc-g-body pre { background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: .9rem 1.05rem; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; max-width: 100%; box-sizing: border-box; margin: .7rem 0 1.2rem; white-space: pre-wrap; word-break: break-word; }
+.bvc-g-body code { background: #F1F5F9; color: #0F172A; padding: .08rem .35rem; border-radius: 5px; font: .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+.bvc-g-body pre code { background: none; color: inherit; padding: 0; white-space: inherit; word-break: inherit; }
+.bvc-g-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border: 1px solid #E2E8F0; border-radius: 12px; margin: .85rem 0 1.35rem; }
+.bvc-g-tbl { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.bvc-g-tbl th { background: #F8FAFC; border-bottom: 1.5px solid #0F172A; padding: .6rem .75rem; text-align: left; color: #0F172A; font-weight: 700; }
+.bvc-g-tbl td { padding: .55rem .75rem; border-bottom: 1px solid #F1F5F9; color: #334155; vertical-align: top; }
+.bvc-g-faq { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid #E2E8F0; }
+.bvc-g-faq h2 { margin-top: 0; }
+.bvc-g-faq details { border: 1px solid #E2E8F0; border-radius: 12px; padding: .75rem .95rem; margin-bottom: .55rem; background: #FFFFFF; }
+.bvc-g-faq summary { font-weight: 700; font-size: 0.9375rem; color: #0F172A; cursor: pointer; }
+.bvc-g-faq details p { margin: .5rem 0 0; font-size: 0.875rem; color: #475569; overflow-wrap: anywhere; word-break: break-word; }
+.bvc-g-rel { margin-top: 2rem; padding: 1.1rem 1.2rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; }
+.bvc-g-rel h2 { font-size: 1rem; margin: 0 0 .55rem; color: #142B47; }
+.bvc-g-rel ul { margin: 0 0 0 1.15rem; font-size: 0.875rem; }
+.bvc-g-rel a { color: #142B47; font-weight: 600; text-decoration: underline; }
+@media (max-width: 680px) {
+  .bvc-g-main { padding: 1rem .9rem 2.8rem; }
+  .bvc-g-btn { width: 100%; }
+}
+
+html[data-theme="dark"] body { background: #0B1220; color: #E2E8F0; }
+html[data-theme="dark"] .bvc-g-main { color: #E2E8F0; }
+html[data-theme="dark"] .bvc-g-crumb { color: #94A3B8; }
+html[data-theme="dark"] .bvc-g-crumb a { color: #5EEAD4; }
+html[data-theme="dark"] .bvc-g-kicker { background: #0F2E2B; color: #5EEAD4; border-color: #115E59; }
+html[data-theme="dark"] .bvc-g-h1, html[data-theme="dark"] .bvc-g-body h2, html[data-theme="dark"] .bvc-g-body h3, html[data-theme="dark"] .bvc-g-box strong, html[data-theme="dark"] .bvc-g-faq summary { color: #F8FAFC; }
+html[data-theme="dark"] .bvc-g-lead, html[data-theme="dark"] .bvc-g-body p, html[data-theme="dark"] .bvc-g-body li, html[data-theme="dark"] .bvc-g-tbl td, html[data-theme="dark"] .bvc-g-faq details p { color: #CBD5E1; }
+html[data-theme="dark"] .bvc-g-meta { color: #94A3B8; border-bottom-color: #1E293B; }
+html[data-theme="dark"] .bvc-g-box, html[data-theme="dark"] .bvc-g-rel, html[data-theme="dark"] .bvc-g-faq details { background: #111B2E; border-color: #1E293B; }
+html[data-theme="dark"] .bvc-g-cta-card { background: linear-gradient(135deg, #102136 0%, #0E2A28 100%); border-color: #1E3A5F; }
+html[data-theme="dark"] .bvc-g-cta-card h2, html[data-theme="dark"] .bvc-g-cta-card h3 { color: #F8FAFC; }
+html[data-theme="dark"] .bvc-g-cta-card p { color: #CBD5E1; }
+html[data-theme="dark"] .bvc-g-btn { background: #14B8A6; color: #06201E !important; }
+html[data-theme="dark"] .bvc-g-btn:hover { background: #2DD4BF; }
+html[data-theme="dark"] .bvc-g-tbl-wrap { border-color: #1E293B; }
+html[data-theme="dark"] .bvc-g-tbl th { background: #111B2E; color: #F8FAFC; border-bottom-color: #334155; }
+html[data-theme="dark"] .bvc-g-tbl td { border-bottom-color: #1E293B; }
+html[data-theme="dark"] .bvc-g-body code { background: #1E293B; color: #99F6E4; }
+html[data-theme="dark"] .bvc-g-rel h2 { color: #F8FAFC; }
+html[data-theme="dark"] .bvc-g-rel a { color: #5EEAD4; }
+</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261231v477" />
+  <script src="/shared/bivec-chrome.js?v=20261231v480" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- BIVEC:TEMA --><script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261231v477")</script><!-- /BIVEC:TEMA -->
+  <script>/*bvm*/document.documentElement.classList.add("bvm-js","bvm-con","bvm-pre");try{+sessionStorage.getItem("bvm:y:"+location.pathname)>80&&/reload|back/.test(performance.getEntriesByType("navigation")[0].type)&&document.documentElement.classList.add("bvm-espera")}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261231v467" />
+  <link rel="stylesheet" href="/shared/bivec-sistema.css?v=20270101v494" />
+  <script src="/shared/bivec-movil.js?v=20261231v477" defer></script>
+  <script src="/shared/bivec-imagen.js?v=20261231v467" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/#webpage", "url": "https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/", "inLanguage": "es", "citation": [{"@type": "ScholarlyArticle", "name": "van Eck, N. J., & Waltman, L. (2010). Software survey: VOSviewer, a computer program for bibliometric mapping. Scientometrics, 84(2), 523–538.", "sameAs": "https://doi.org/10.1007/s11192-009-0146-3"}, {"@type": "ScholarlyArticle", "name": "Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975.", "sameAs": "https://doi.org/10.1016/j.joi.2017.08.007"}, {"@type": "ScholarlyArticle", "name": "Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research. Scientometrics, 22(1), 155–205.", "sameAs": "https://doi.org/10.1007/BF02019280"}, {"@type": "ScholarlyArticle", "name": "Blondel, V. D., Guillaume, J. L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large networks (Louvain method). Journal of Statistical Mechanics, P10008.", "sameAs": "https://doi.org/10.1088/1742-5468/2008/10/P10008"}, {"@type": "ScholarlyArticle", "name": "Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An overview and guidelines. Journal of Business Research, 133, 285–296.", "sameAs": "https://doi.org/10.1016/j.jbusres.2021.04.070"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest" />
+</head>
+<body data-serie="datos">
+<a class="bvc-skip-link" href="#main-content">Ir al contenido principal</a>
+
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
+    </a>
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests por tema">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Psicológicos</div>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Personalidad (Big Five)</strong><span>120 preguntas · 15 a 20 min</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y ansiedad (PHQ-9 / GAD-7)</strong><span>16 preguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación vocacional (Holland)</strong><span>30 actividades · 4 min</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout (CBI-19)</strong><span>19 preguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima (Rosenberg)</strong><span>10 preguntas</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/evaluacion/"><strong>Ver todos los tests →</strong></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Riesgo laboral por país</div>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Ecuador</strong><span>MDT-58</span></a>
+          <a class="bvc-dd-a" href="/nom-035/"><strong>México</strong><span>NOM-035</span></a>
+          <a class="bvc-dd-a" href="/instituciones/#sst"><strong>Más países (CO · PE · CL · ES)</strong><span>Guías normativas por país</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="studio">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdStudio">Studio <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdStudio" class="bvc-dd bvc-dd-wide" role="region" aria-label="Módulos de BIVEC Studio (Excel, SPSS y texto)">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Tablas y gráficas 600 DPI</div>
+          <a class="bvc-dd-a" href="/herramientas/tabla-1-clinica/"><strong>Tabla 1 Clínica</strong><span>Describe tu muestra en Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/bioplot-graficas-cientificas/"><strong>BioPlot 600 DPI</strong><span>Compara grupos en una gráfica de revista</span></a>
+          <a class="bvc-dd-a" href="/herramientas/curva-roc-delong/"><strong>Curva ROC + DeLong</strong><span>¿Qué tan preciso es un test o puntaje?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/curva-kaplan-meier/"><strong>Kaplan-Meier</strong><span>Supervivencia y tiempo hasta un evento</span></a>
+          <a class="bvc-dd-a" href="/herramientas/grafico-bland-altman/"><strong>Bland-Altman</strong><span>¿Dos instrumentos o evaluadores concuerdan?</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Texto, redes y modelos</div>
+          <a class="bvc-dd-a" href="/herramientas/iramuteq-web-reinert/"><strong>IRaMuTeQ Web</strong><span>Entrevistas, texto libre y método Reinert</span></a>
+          <a class="bvc-dd-a" href="/herramientas/psicometria-redes/"><strong>Psicometría de Redes</strong><span>Redes EBICglasso y síntomas puente</span></a>
+          <a class="bvc-dd-a" href="/herramientas/machine-learning-redes-neuronales/"><strong>Machine Learning</strong><span>Modelos predictivos en tu navegador</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/studio/"><strong>Abrir BIVEC Studio →</strong></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Calculadoras APA 7 y recursos para tu tesis">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Tesis y encuestas</div>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar una encuesta</strong><span>Pasa Google Forms a números y detecta azar</span></a>
+          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Saber qué prueba usar</strong><span>Te ayuda a elegir la prueba estadística</span></a>
+          <a class="bvc-dd-a" href="/tesis/"><strong>Guía para tesis</strong><span>Qué test usar, citas APA 7 y ficha para tu tutor</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Calculadoras APA 7</div>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>¿Mi cuestionario es confiable?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra</strong><span>¿A cuántas personas necesito?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/convertir-sav-spss-a-excel/"><strong>Convertir .sav SPSS a Excel</strong><span>Abre .sav sin subir datos</span></a>
+          <a class="bvc-dd-a" href="/herramientas/diagrama-prisma-2020/"><strong>PRISMA 2020 y CONSORT 2025</strong><span>Diagramas 600 DPI y Word</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/herramientas/"><strong>Ver las 30+ calculadoras →</strong></a>
+          </div>
+        </div>
+      </div>
+      <a class="bvc-nav-link" href="/planes/">Planes</a>
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Proyecto y participación">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Participa</div>
+          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea</strong><span>4 a 8 minutos, con constancia</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar una constancia</strong><span>Comprueba un código o QR</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">El proyecto</div>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de BIVEC</strong><span>Quién lo hace y con qué fuentes</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta — Ctrl K" title="Buscar herramienta, test o pregunta — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" class="bvc-tema" data-bvc-tema aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"><svg class="t-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="t-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Mi cuenta</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/herramientas/tabla-1-clinica/">Tabla 1</a>
+    <a class="bvc-mob-a" href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas</a>
+    <a class="bvc-mob-a" href="/herramientas/">Calculadoras APA 7</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+
+<main id="main-content" class="bvc-g-main" data-medida="lectura">
+  <nav class="bvc-g-crumb" aria-label="Ruta de navegación">
+    <a href="/herramientas/">Herramientas APA 7</a> <span>/</span> <a href="/herramientas/analisis-bibliometrico/">Análisis Bibliométrico</a> <span>/</span> <span>VOSviewer vs Biblioshiny vs BIVEC</span>
+  </nav>
+
+  <article>
+    <span class="bvc-g-kicker">Comparativa Bibliométrica · Scopus, WoS, PubMed & OpenAlex</span>
+    <h1 class="bvc-g-h1">VOSviewer vs Biblioshiny vs BIVEC: Cómo Hacer Análisis Bibliométrico Online sin Errores de Java ni R</h1>
+    <p class="bvc-g-lead">Si VOSviewer no abre por error de Java en Windows o Mac, Biblioshiny se congela al instalar paquetes en RStudio o necesitas unir archivos de Scopus y Web of Science con deduplicación limpia, aquí tienes la comparativa honesta y cómo generar mapas publicables directo en tu navegador.</p>
+    <div class="bvc-g-meta"><span>Revisado por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr., ORCID 0009-0001-3526-946X) · Actualizado: 01 ene 2027</span></div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h2>¿Necesitas tus mapas de coocurrencia, Callon, Bradford y Lotka hoy sin instalar Java ni R?</h2>
+      <p>Sube tus archivos de Scopus (.csv), Web of Science, PubMed, RIS o BibTeX —o consulta OpenAlex en vivo— 100 % local en tu navegador (0 bytes subidos).</p>
+    </div>
+    <a class="bvc-g-btn" href="/herramientas/analisis-bibliometrico/">Abrir Bibliometría Online gratis →</a>
+  </div>
+
+    <div class="bvc-g-body">
+<div class="bvc-g-box">
+  <strong>Resumen en 15 segundos:</strong> <strong>VOSviewer</strong> sigue siendo el estándar clásico para redes gigantes (&gt; 10 000 documentos) en escritorio, y <strong>Biblioshiny (R)</strong> es potentísimo si dominas RStudio. Sin embargo, para el 85 % de tesis, TFM y artículos con corpus de 50 a 3 000 artículos, el verdadero cuello de botella no es la teoría sino los <strong>errores de Java (JRE 8 vs 17/21)</strong>, las <strong>dependencias rotas de R/Rtools</strong> y la <strong>fusión manual de Scopus + WoS</strong>. BIVEC resuelve ese flujo en 1 clic desde cualquier navegador, con 0 archivos enviados a servidores externos.
+</div>
+
+<h2>1. Por qué fallan VOSviewer y Biblioshiny (y cómo arreglarlos si quieres usar escritorio)</h2>
+<ol>
+  <li><strong>VOSviewer no abre o muestra <code>Java Runtime Environment not found</code>:</strong> Instala <strong>Eclipse Temurin JRE 17</strong> (64-bit) y evita descomprimir VOSviewer dentro de carpetas sincronizadas en OneDrive o con tildes en el nombre de usuario.</li>
+  <li><strong>Biblioshiny se congela al cargar <code>bibliometrix</code> en R 4.3/4.4:</strong> Ejecuta en consola de R <code>install.packages(c("bibliometrix", "igraph", "Matrix", "FactoMineR"), dependencies = TRUE)</code>; en Windows necesitarás <strong>Rtools</strong> y en Mac Apple Silicon (M1–M4) suele requerir <strong>Xcode Command Line Tools</strong>.</li>
+  <li><strong>Scopus + Web of Science duplicados:</strong> VOSviewer de escritorio no deduplica dos bases distintas automáticamente; si las mezclas sin script previo en R o Python, inflas artificialmente las citas y la coocurrencia de palabras clave.</li>
+</ol>
+
+<h2>2. Comparativa técnica honesta: VOSviewer vs Biblioshiny vs CiteSpace vs BIVEC Web</h2>
+<div class="bvc-g-tbl-wrap" tabindex="0" role="group" aria-label="Tabla comparativa de software de análisis bibliométrico">
+  <table class="bvc-g-tbl"><caption class="sr-only">Comparativa técnica entre VOSviewer, Biblioshiny, CiteSpace y BIVEC Análisis Bibliométrico Web</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dimensión</th>
+        <th scope="col">VOSviewer<br />(Escritorio Java)</th>
+        <th scope="col">Biblioshiny / R<br />(<code>bibliometrix</code>)</th>
+        <th scope="col">CiteSpace<br />(Escritorio Java)</th>
+        <th scope="col">BIVEC Bibliometría<br />(100 % navegador)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Instalación</strong></td>
+        <td>Requiere Java (JRE) + permiso de ejecución Mac/Win.</td>
+        <td>Requiere R + RStudio + compilación de ~40 paquetes.</td>
+        <td>Requiere Java JDK + registro/licencia según edición.</td>
+        <td><strong>Cero instalación</strong> — funciona en Windows, Mac, Linux, Chromebook y tablet.</td>
+      </tr>
+      <tr>
+        <td><strong>Bases compatibles</strong></td>
+        <td>Scopus, WoS, Dimensions, PubMed, Lens, RIS.</td>
+        <td>Scopus, WoS, PubMed, Dimensions, Cochrane, Lens.</td>
+        <td>WoS, Scopus, PubMed, Dimensions, CNKI.</td>
+        <td><strong>Scopus CSV, WoS, PubMed, RIS, BibTeX + consulta en vivo a OpenAlex</strong> (sin API key).</td>
+      </tr>
+      <tr>
+        <td><strong>Deduplicación multi-base</strong></td>
+        <td>No nativa (requiere script previo).</td>
+        <td>Sí, mediante código R <code>mergeDbSources()</code>.</td>
+        <td>Incorporada para WoS/Scopus.</td>
+        <td><strong>Automática por DOI y título normalizado</strong> con reporte auditable de duplicados.</td>
+      </tr>
+      <tr>
+        <td><strong>Redes y clustering</strong></td>
+        <td>VOS Mapping + SLM (excelente en redes masivas).</td>
+        <td>Coocurrencia, coautoría, acoplamiento, <strong>Mapa de Callon</strong>.</td>
+        <td>Co-citación y <em>citation bursts</em> (Kleinberg).</td>
+        <td><strong>Coocurrencia + Coautoría (Louvain + conteo fraccionado) + Mapa Temático de Callon (4 cuadrantes)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Leyes bibliométricas</strong></td>
+        <td>No incluye Bradford ni Lotka nativos.</td>
+        <td><strong>Sí</strong> (Bradford, Lotka, producción anual, H-index).</td>
+        <td>Enfocado en ráfagas y modularidad Q/S.</td>
+        <td><strong>Sí: Ley de Bradford (zonas núcleo), Ley de Lotka, producción anual e índice h local</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Exportación para revista</strong></td>
+        <td>PNG/SVG de mapa (tablas en texto plano).</td>
+        <td>Tablas Excel + gráficas R (requiere formato manual APA).</td>
+        <td>Imágenes PNG + reportes de clúster.</td>
+        <td><strong>SVG vectorial gratis, PNG 600 DPI, tablas APA 7 en Word (.docx) y script R reproducible</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Privacidad del manuscrito</strong></td>
+        <td>100 % local.</td>
+        <td>100 % local.</td>
+        <td>100 % local.</td>
+        <td><strong>100 % local en navegador (0 bytes subidos a servidores)</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Cuándo SÍ conviene usar VOSviewer o R en escritorio (sin humo)</h2>
+<p>En ciencia abierta la honestidad metodológica está por encima del marketing. Sigue usando <strong>VOSviewer de escritorio</strong> o <strong>R <code>bibliometrix</code></strong> si tu estudio cumple alguna de estas condiciones:</p>
+<ul>
+  <li>Tu corpus supera los <strong>10 000–50 000 registros</strong> con millones de referencias citadas (donde la memoria RAM nativa de escritorio supera a una pestaña del navegador).</li>
+  <li>Tu revista solicita explícitamente algoritmos exclusivos de <strong>CiteSpace</strong> como detección de ráfagas de citas (<em>citation burstness</em>) o silueta temporal por co-citación de referencias históricas.</li>
+</ul>
+<p>En cambio, si haces una <strong>tesis de grado, maestría, revisión de alcance (scoping review) o artículo Q1–Q4 con entre 30 y 3 500 documentos</strong>, <a href="/herramientas/analisis-bibliometrico/" style="color:#0F766E;font-weight:600;text-decoration:underline;">BIVEC Análisis Bibliométrico Web</a> te ahorra días de instalación, limpia tus duplicados, dibuja la red Louvain y el mapa estratégico de Callon en segundos, y te entrega un <strong>script reproducible en R</strong> para respaldar tu revisión ante cualquier evaluador.</p>
+
+<h2>4. Cómo combinar Bibliometría + PRISMA 2020 + Metaanálisis en un solo flujo</h2>
+<p>Los artículos bibliométricos y las revisiones sistemáticas más citadas hoy integran tres piezas coherentes: (1) el <a href="/herramientas/diagrama-prisma-2020/" style="color:#0F766E;font-weight:600;text-decoration:underline;">diagrama de flujo PRISMA 2020</a> para documentar exactamente cuántos registros entraron y se deduplicaron, (2) el <a href="/herramientas/analisis-bibliometrico/" style="color:#0F766E;font-weight:600;text-decoration:underline;">mapeo bibliométrico</a> (coocurrencia, Callon, Bradford y Lotka) para mostrar la estructura intelectual del campo, y (3) si sintetizas resultados cuantitativos, la <a href="/herramientas/metaanalisis-forest-plot/" style="color:#0F766E;font-weight:600;text-decoration:underline;">calculadora de metaanálisis con Forest Plot y Funnel Plot</a> con paridad <code>R/metafor</code>.</p>
+    </div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h2>¿Necesitas tus mapas de coocurrencia, Callon, Bradford y Lotka hoy sin instalar Java ni R?</h2>
+      <p>Sube tus archivos de Scopus (.csv), Web of Science, PubMed, RIS o BibTeX —o consulta OpenAlex en vivo— 100 % local en tu navegador (0 bytes subidos).</p>
+    </div>
+    <a class="bvc-g-btn" href="/herramientas/analisis-bibliometrico/">Abrir Bibliometría Online gratis →</a>
+  </div>
+
+    <section class="bvc-g-faq" aria-labelledby="gFaqTitle">
+      <h2 id="gFaqTitle">Preguntas frecuentes sobre VOSviewer, Biblioshiny y bibliometría web</h2>
+    <details open>
+      <summary>¿Puedo hacer un mapa bibliométrico tipo VOSviewer sin instalar Java en Mac o Windows?</summary>
+      <p>Sí. El motor de Análisis Bibliométrico de BIVEC corre 100 % en JavaScript dentro de tu navegador: no requiere Java (JRE), ni RStudio, ni descargas, y genera mapas de coocurrencia y coautoría con detección de comunidades Louvain y exportación vectorial SVG.</p>
+    </details>
+    <details>
+      <summary>¿Qué archivos acepta BIVEC Análisis Bibliométrico?</summary>
+      <p>Acepta exportaciones directas de Scopus (.csv), Web of Science (tab-delimited/plaintext), PubMed (.nbib/.txt), RIS (.ris) y BibTeX (.bib). Además permite consultar la base científica abierta OpenAlex directamente por tema o DOI sin crear cuentas.</p>
+    </details>
+    <details>
+      <summary>¿El Mapa Temático de Callon y las leyes de Bradford y Lotka son equivalentes a Biblioshiny?</summary>
+      <p>Sí. El mapa estratégico sigue la formulación clásica de Callon et al. (1991) de centralidad vs. densidad en 4 cuadrantes (temas motores, básicos, nicho y emergentes/declive), junto con las zonas de dispersión de Bradford y el ajuste de productividad de Lotka, e incluye un script R reproducible.</p>
+    </details>
+    <details>
+      <summary>¿Los revisores de revistas Scopus o WoS aceptan gráficas hechas en BIVEC?</summary>
+      <p>Sí. La herramienta exporta redes en SVG vectorial limpio y PNG de 600 DPI aptos para producción editorial, además de tablas APA 7 en Word y el algoritmo documentado (Louvain, conteo fraccionado, citas primarias de Blondel 2008 y Callon 1991).</p>
+    </details>
+    <details>
+      <summary>¿Mis archivos bibliográficos suben a algún servidor al procesarlos?</summary>
+      <p>No. Todo el parseo, la deduplicación por DOI, el cálculo de redes y el renderizado gráfico se ejecutan localmente en tu navegador (0 bytes subidos).</p>
+    </details>
+    </section>
+
+    <aside class="bvc-g-rel" aria-label="Herramientas y guías relacionadas para revisiones sistemáticas">
+      <h2>Herramientas y guías relacionadas para revisiones sistemáticas</h2>
+      <ul>
+      <li><a href="/herramientas/analisis-bibliometrico/">Análisis Bibliométrico Online (Coocurrencia, Coautoría, Callon, Bradford y Lotka)</a></li>
+      <li><a href="/herramientas/metaanalisis-forest-plot/">Calculadora de Metaanálisis Online (Forest Plot, Funnel Plot, REML y paridad R metafor)</a></li>
+      <li><a href="/herramientas/diagrama-prisma-2020/">Generador de Diagrama PRISMA 2020 (SVG, 600 DPI y Word)</a></li>
+      <li><a href="/guias/iramuteq-error-r-mac-windows-alternativa-online/">IRaMuTeQ Error R en Windows y Mac: solución o alternativa web</a></li>
+      </ul>
+    </aside>
+  </article>
+<!-- BIVEC:FUENTES:INI --><section class="bvc-fuentes" style="margin:1.75rem 0;"><h2 style="font-size:1.125rem;margin:0 0 .5rem;">Fuentes metodológicas primarias</h2><ul style="margin:0;padding-left:1.1rem;font-size:0.875rem;line-height:1.6;max-width:76ch;"><li style="margin:.35rem 0;">van Eck, N. J., & Waltman, L. (2010). Software survey: VOSviewer, a computer program for bibliometric mapping. Scientometrics, 84(2), 523–538. <a href="https://doi.org/10.1007/s11192-009-0146-3" rel="noopener noreferrer" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1007/s11192-009-0146-3</a></li><li style="margin:.35rem 0;">Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of Informetrics, 11(4), 959–975. <a href="https://doi.org/10.1016/j.joi.2017.08.007" rel="noopener noreferrer" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1016/j.joi.2017.08.007</a></li><li style="margin:.35rem 0;">Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research. Scientometrics, 22(1), 155–205. <a href="https://doi.org/10.1007/BF02019280" rel="noopener noreferrer" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1007/BF02019280</a></li><li style="margin:.35rem 0;">Blondel, V. D., Guillaume, J. L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large networks (Louvain method). Journal of Statistical Mechanics, P10008. <a href="https://doi.org/10.1088/1742-5468/2008/10/P10008" rel="noopener noreferrer" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1088/1742-5468/2008/10/P10008</a></li><li style="margin:.35rem 0;">Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An overview and guidelines. Journal of Business Research, 133, 285–296. <a href="https://doi.org/10.1016/j.jbusres.2021.04.070" rel="noopener noreferrer" target="_blank" style="color:#0F766E;text-decoration:underline;overflow-wrap:anywhere;">doi.org/10.1016/j.jbusres.2021.04.070</a></li></ul></section><!-- BIVEC:FUENTES:FIN -->
+</main>
+
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FAF9F6"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/studio/">BIVEC Studio (600 DPI · Gráficas · Tabla 1)</a>
+        <a href="/herramientas/">Calculadoras APA 7 gratis</a>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/planes/">Planes y capacidades</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/estandar/">Estándar de IA (BIVEC-PSY)</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/prensa/">Sala de prensa y kit de medios</a>
+        <a href="/developers/">Para programadores (API y código)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Legal y calidad</p>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/accesibilidad/">Accesibilidad (WCAG 2.1 AA)</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Idiomas</p>
+        <a href="/">Español</a>
+        <a href="/en/">English</a>
+        <a href="/pt/">Português</a>
+        <a href="/fr/">Français</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

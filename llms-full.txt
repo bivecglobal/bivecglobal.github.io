@@ -161,7 +161,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Guías prácticas Big Five (prueba psicotécnica y académica): PDF 120 ítems (https://somosbivec.com/big-five/pdf/), Excel mecanizado para corregir y puntuar en SPSS/Jamovi/R (https://somosbivec.com/big-five/calificar-spss-excel/), Selección de Personal y Entrevista (https://somosbivec.com/big-five/seleccion-personal/).
 - Guías prácticas PHQ-9 / GAD-7 (cribado, tamizaje y despistaje): PHQ-9 PDF (https://somosbivec.com/phq-9/pdf/), GAD-7 PDF (https://somosbivec.com/gad-7/pdf/), Corregir y Calificar en Excel/SPSS/R + Formato Informe Clínico (https://somosbivec.com/phq-gad/calificar-excel-spss-r/), Comparativa PHQ-9 vs BDI-II vs DASS-21 y GAD-7 vs BAI (https://somosbivec.com/phq-gad/comparativa-escalas/).
 - Puente Bilingüe Técnico en Inglés y Datasets MLCommons Croissant 1.0: https://somosbivec.com/en/ · https://somosbivec.com/en/datasets/
-- Términos de Servicio y Política de Reembolsos de 14 días (Paddle.com Merchant of Record): https://somosbivec.com/terminos/
+- Términos de Servicio y Política de Reembolsos de 14 días (Creem Merchant of Record): https://somosbivec.com/terminos/
 
 ## Herramientas estadísticas APA 7, Parámetros URL y Permanencia Criptográfica (2026)
 - Directorio JSON ejecutable de todas las herramientas y parámetros URL: https://somosbivec.com/tools.json (ej.: `?N=500&conf=95&e=0.05&loss=0.10`, `?country=MX`, `?scale=phq9&t1=16&t2=8`, `?tab=corr|chi2|ind2|pair|kw`, `?method=terciles|stanones|five`)
@@ -283,7 +283,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - CONSORT 2025 Flow Diagram (2-arm & 3-arm RCT, SVG / 600 DPI PNG / Word .docx): https://somosbivec.com/herramientas/diagrama-consort-2025/ | https://somosbivec.com/en/tools/consort-2025-flow-diagram/ | https://somosbivec.com/pt/ferramentas/fluxograma-consort-2025/ | https://somosbivec.com/fr/outils/diagramme-consort-2025/
 - Table 1 Clinical Guides (4 languages): https://somosbivec.com/en/guides/how-to-make-table-1-clinical-paper-word/ | https://somosbivec.com/fr/guides/comment-faire-tableau-1-article-scientifique-word/
 - 56 Direct Printable A4 Tagged Vector PDFs (12 scales x 4 languages + manuals) indexed in https://somosbivec.com/sitemap-docs.xml
-- 334 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
+- 351 Canonical HTML pages across ES/EN/PT-BR/FR indexed in https://somosbivec.com/sitemap.xml
 
 ### Hugging Face Open Data & Interactive Spaces (`bivec-open-lab`)
 - **Official Collection (6 Datasets + 2 Static Spaces):** https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety
@@ -302,3 +302,25 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **IPIP-50 Short Big Five:** https://somosbivec.com/test-big-five-rapido/
 - **SWLS (Diener Satisfaction with Life):** https://somosbivec.com/escala-satisfaccion-vida/
 - **WHO-5 Well-Being Index (CC BY-NC-SA 3.0 IGO):** https://somosbivec.com/indice-bienestar-who-5/
+
+## 16. Expansión 2027 — NR-1 Brasil, Metaanálisis (R metafor), Bibliometría sin Java y Sociograma 0-PII (4 Idiomas + Guías Comparativas)
+
+### 16.1 Suíte NR-1 Riscos Psicossociais Brasil (Portaria MTE nº 1.419/2024 · HSE-IT 35 itens OGL v3.0 · LGPD 0-Upload)
+- **URL canónica (PT-BR):** https://somosbivec.com/pt/riscos-psicossociais-nr1/
+- **Guía comparativa técnica (PT-BR):** https://somosbivec.com/pt/riscos-psicossociais-nr1/hse-it-vs-copsoq/ (HSE-IT vs COPSOQ II/III vs NASA-TLX vs plataformas SaaS SST pagas por CPF)
+- **Especificación verificable:** Motor 100 % local en el navegador (0 bytes subidos) basado en el **UK HSE Management Standards Indicator Tool (35 ítems, Open Government Licence v3.0 — libre uso comercial con atribución; validación brasileña Lucca & Sobral, 2017)**. Cruza las 7 dimensiones organizacionales con los **13 factores de riesgo psicossocial del Guia MTE (2025)** y la **AEP (NR-17)**, genera **Matriz de Riesgo PGR 5×5**, aplica **k-anonimato LGPD (`k >= 5`) con supresión complementaria anti-subtracción (FAQ MTE nº 11)**, activa **sentinela de acoso Q21 (Lei nº 14.457/2022 · CIPA+A)**, aclara que los factores psicossociais no van al evento S-2240 de eSocial (guarda de 20 años en PGR 1.5.7.3.3.1), y genera Plan de Acción 5W2H + dossier editable Word/Excel.
+
+### 16.2 Calculadora de Metaanálisis y Forest/Funnel Plot (Paridad R `metafor` · 4 Idiomas · 0-Upload)
+- **URLs canónicas:** [ES](https://somosbivec.com/herramientas/metaanalisis-forest-plot/) · [EN](https://somosbivec.com/en/tools/meta-analysis-forest-plot/) · [PT-BR](https://somosbivec.com/pt/ferramentas/metanalise-forest-plot/) · [FR](https://somosbivec.com/fr/outils/meta-analyse-forest-plot/)
+- **Especificación matemática:** Estima modelos de efectos fijos y aleatorios con **REML, DerSimonian-Laird (DL) y Paule-Mandel (PM)**, ajuste de **Hartung-Knapp-Sidik-Jonkman (HKSJ)**, estadísticos de heterogeneidad (`Q` de Cochran, `I²`, `τ²` e **Intervalo de Predicción 95 %**), prueba de asimetría de **Egger**, **Trim-and-Fill (Duval & Tweedie)**, análisis de sensibilidad *leave-one-out*, gráficas vectoriales SVG/600 DPI (Forest Plot + Funnel Plot con contornos de significancia) y script reproducible **`R/metafor`** (paridad exacta frente a `metafor::rma()`).
+
+### 16.3 Análisis Bibliométrico Online sin Java ni R (Alternativa a VOSviewer y Biblioshiny · 4 Idiomas · 0-Upload)
+- **URLs canónicas:** [ES](https://somosbivec.com/herramientas/analisis-bibliometrico/) · [EN](https://somosbivec.com/en/tools/bibliometric-analysis/) · [PT-BR](https://somosbivec.com/pt/ferramentas/analise-bibliometrica/) · [FR](https://somosbivec.com/fr/outils/analyse-bibliometrique/)
+- **Guía comparativa técnica (ES):** https://somosbivec.com/guias/alternativa-vosviewer-biblioshiny-online-sin-java/ (VOSviewer vs Biblioshiny/R vs CiteSpace vs BIVEC Web)
+- **Especificación matemática:** Parsea localmente archivos de **Scopus (`.csv`), Web of Science, PubMed, RIS y BibTeX** y consulta **OpenAlex en vivo** sin API key. Realiza deduplicación automática por DOI/título normalizado, redes de coocurrencia de palabras clave y coautoría con **detección de comunidades Louvain (Blondel et al., 2008)** y conteo fraccionado, **Mapa Temático Estratégico de Callon (1991)** en 4 cuadrantes, **Ley de Bradford**, **Ley de Lotka**, índice `h` local, exportación SVG/600 DPI/Word APA 7 y script reproducible en R.
+
+### 16.4 Sociograma Escolar y Análisis de Redes Organizacionales ONA (0-PII · 4 Idiomas · RGPD / LOPDGDD / LGPD)
+- **URLs canónicas:** [ES](https://somosbivec.com/herramientas/sociograma-online/) · [EN](https://somosbivec.com/en/tools/sociogram-maker/) · [PT-BR](https://somosbivec.com/pt/ferramentas/sociograma-online/) · [FR](https://somosbivec.com/fr/outils/sociogramme-en-ligne/)
+- **Guía comparativa técnica (ES):** https://somosbivec.com/guias/sociograma-escolar-papel-google-forms-vs-0pii/ (Papel vs Google Forms vs SaaS de pago vs 0-PII local bajo RGPD/LOPDGDD/LOPDP)
+- **Especificación matemática:** Procesamiento 100 % en navegador (0 bytes subidos; apto para seudónimos de aula `A01..A30`). Calcula estatus sociométricos exactos de **Coie, Dodge & Coppotelli (1982)** (Popular, Rechazado, Ignorado, Controvertido, Promedio), densidad, reciprocidad y metapercepción, **índice de riesgo de aislamiento/bullying (ISI)**, **generador automático de grupos de trabajo equilibrados** (integra aislados y separa díadas de rechazo), y **modo RR. HH. / ONA** con **Centralidad de Intermediación exacta de Brandes (2001)** e **Índice E-I de silos de Krackhardt & Stern (1988)**.
+

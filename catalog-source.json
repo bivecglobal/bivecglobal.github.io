@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "release": "30.8",
+  "release": "30.9",
   "updated_at": "2027-01-01",
   "brand": "BIVEC Open Lab",
   "site_url": "https://somosbivec.com",
   "api_url": "https://api.somosbivec.com",
   "inventory": {
-    "sitemap_html_urls": 348,
+    "sitemap_html_urls": 351,
     "sitemap_pdf_urls": 56,
-    "total_public_urls": 404,
+    "total_public_urls": 407,
     "languages": [
       "es",
       "en",
@@ -16,9 +16,9 @@
       "fr"
     ],
     "language_counts": {
-      "es": 130,
+      "es": 132,
       "en": 73,
-      "pt": 73,
+      "pt": 74,
       "fr": 72
     },
     "psychometric_instruments_total": 18,
