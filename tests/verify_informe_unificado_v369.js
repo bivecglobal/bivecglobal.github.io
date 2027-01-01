@@ -61,7 +61,7 @@ check("3. All 7 tests unified under identical commercial rules (0 wordLibre leak
   }
   assert(!read("test-nom-035/index.html").includes('id="btnDlG1Docx"'), "test-nom-035 must use single Ver informe button without duplicate btnDlG1Docx");
   const rsesHtml = read("escala-rosenberg/index.html");
-  assert(/\/shared\/bivec-informe\.js\?v=202612\d\dv\d+/.test(rsesHtml) && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
+  assert(/\/shared\/bivec-informe\.js\?v=202[6-9]\d{4}v\d+/.test(rsesHtml) && rsesHtml.includes("BivecInforme.modelos.rses") && rsesHtml.includes(">Ver informe<"), "escala-rosenberg/index.html must integrate unified BivecInforme v2 with Ver informe button");
 });
 
 check("4. Uniform v20261229v394 cache-busters on all modified report files & zero raw OS emojis", () => {

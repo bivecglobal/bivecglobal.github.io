@@ -440,6 +440,7 @@
       <span>✓ <strong>Excel</strong> listo para SPSS</span>
       <span>✓ <strong>Suites MX/EC</strong> gratis microempresas · $29 empresas</span>
     </div>
+    <div id="bviSavedAuthSlot" hidden></div>
 
     <div id="authTabsBox" class="auth-tabs">
       <button id="tabLogin" type="button" class="auth-tab active" onclick="setAuthMode('login')">Iniciar sesión</button>
@@ -624,7 +625,9 @@
           <a href="../" target="_blank" rel="noopener noreferrer" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         </div>
       </div>
+      <div id="bviSavedAccountSlot" hidden></div>
       <div id="mainArea"><div class="evq" role="status" aria-label="Cargando tus evaluaciones"><p>Cargando tus evaluaciones…</p><div class="skel" style="height:30px;width:55%"></div><div class="skel" style="height:44px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div><div class="skel" style="height:74px"></div></div></div>
+      <script>(function(){try{var raw=localStorage.getItem("bivec:saved_reports_v1");if(!raw||raw==="[]")return;var run=function(){if(!window.BivecInforme||!window.BivecInforme.montarGuardados)return;var s1=document.getElementById("bviSavedAccountSlot"),s2=document.getElementById("bviSavedAuthSlot");if(s1)window.BivecInforme.montarGuardados(s1,{todos:true});if(s2)window.BivecInforme.montarGuardados(s2,{todos:true});};if(window.BivecInforme)return run();var sc=document.createElement("script");sc.src="/shared/bivec-informe.js?v=20270101v483";sc.onload=run;document.head.appendChild(sc);}catch(e){}})();</script>
     </main>
   </div>
 </div>
@@ -1741,7 +1744,7 @@ async function logout() {
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
   // Nada de la cuenta se queda en el dispositivo: logo, nombre, registro, centro, plan ni informes a medio escribir.
-  try { ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:entitlements", "bivec:sin_logo", "bivec:bfes_last_result", "bivec:last_self_test"].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  try { ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:entitlements", "bivec:sin_logo", "bivec:bfes_last_result", "bivec:last_self_test", "bivec:saved_reports_v1"].forEach(k => localStorage.removeItem(k)); } catch(e) {}
   try { sessionStorage.removeItem("bivec:from_test"); } catch(e) {}
   [localStorage, sessionStorage].forEach(S => { try { Object.keys(S).forEach(k => { if (/^bivec:(prl_unlocked|informe_borrador):/.test(k)) S.removeItem(k); }); } catch(e) {} });
   setToken("");

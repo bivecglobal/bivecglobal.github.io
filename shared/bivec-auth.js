@@ -243,7 +243,7 @@
   function setToken(tok) { try { if (tok) localStorage.setItem(SESS_KEY, tok); else localStorage.removeItem(SESS_KEY); } catch (e) {} }
   /** Lo que la cuenta dejó en este dispositivo: logo, nombre, registro, centro y plan. Al salir se borran también los informes a medio escribir. */
   function limpiaPrivado(salir) {
-    ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:report_defaults", "bivec:entitlements", "bivec:sin_logo"].concat(salir ? ["bivec:bfes_last_result"] : []).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    ["bivec:report_logo_dataurl", "bivec:logos", "bivec:informe_prof", "bivec:report_defaults", "bivec:entitlements", "bivec:sin_logo"].concat(salir ? ["bivec:bfes_last_result", "bivec:saved_reports_v1"] : []).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     [global.localStorage, global.sessionStorage].forEach(function (S) {
       try { Object.keys(S).forEach(function (k) { if (k.indexOf("bivec:prl_unlocked:") === 0 || (salir && k.indexOf("bivec:informe_borrador:") === 0)) S.removeItem(k); }); } catch (e) {}
     });

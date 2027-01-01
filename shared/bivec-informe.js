@@ -30,7 +30,8 @@
     return pt ? {
       xEsc: "Escala", xPun: "Pontuação", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respostas", xComp: "Verificar", xCod: "Código", xEnl: "Link", xTxt: "Abra o link e compare as pontuações com as deste arquivo. A BIVEC não recebe nomes nem pontuações.", xSin: "Não foi possível criar o código. Baixe o arquivo de novo com conexão à internet.",
       datBtn: "Dados e logo", sinDat: "Sem nome de profissional nem assinatura.", conDat: "Assina: ", ponDat: "Adicionar dados", camDat: "Alterar dados", persona: "Pessoa avaliada (opcional)", soyPro: "Sou profissional: incluir meu nome e assinatura", proAviso: "Escreva seu nome para que a assinatura apareça.", listoDat: "Atualizar PDF", misLogos: "Meus logos salvos", ponFirma: "Adicionar minha assinatura",
-      edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão.", guard30: "Salvo neste navegador por 30 dias.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
+      edTab: "Editar e Word", guardarB: "Salvar", ribDir: "Escreva, coloque seu logo e salve grátis. Você só paga quando quiser baixar em Word e PDF.", prepPdf: "Preparando seu PDF…", noVista: "Não foi possível mostrar a prévia, mas você pode baixar o PDF com o botão.", guard30: "Salvo neste navegador (30 dias). Volte a esta página ou à Minha conta para continuar editando.", noGuard: "Não foi possível salvar neste navegador.", alejar: "Afastar", ampliar: "Aproximar",
+      svTitPag: "Seu relatório pago segue salvo aqui (30 dias)", svTitBor: "Rascunho salvo neste navegador (30 dias)", svTitCta: "Relatórios salvos neste navegador (30 dias)", svBadgePag: "Pago · Word e PDF", svBadgeBor: "Rascunho", svNota: "Por privacidade clínica (0-PII), fica salvo apenas neste dispositivo. Baixe o Word (.docx) para editar em outro aparelho.", svAbrir: "Continuar editando / Word e PDF", svAbrirBor: "Continuar editando", svQuitar: "Remover", svBorrado: "Relatório removido deste navegador.",
       cerrar: "Fechar", pdfGratis: "PDF grátis", tuMarcaWord: "Sua marca + Word", logoFirma: "Logo e assinatura",
       bajarPdf: "Baixar PDF", bajarPdfGratis: "Baixar PDF grátis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Relatório confidencial", completar: "Preencher", completarDe: "Preencher: ",
@@ -75,7 +76,8 @@
     } : {
       xEsc: "Escala", xPun: "Puntaje", xMax: "Máximo", xRes: "Resultado", xHoja: "Resultado", xResp: "Respuestas", xComp: "Comprobar", xCod: "Código", xEnl: "Enlace", xTxt: "Abre el enlace y compara los puntajes con los de este archivo. BIVEC no recibe nombres ni puntajes.", xSin: "No se pudo crear el código. Descarga el archivo otra vez con conexión a internet.",
       datBtn: "Datos y logo", sinDat: "Sin nombre de profesional ni firma.", conDat: "Firma: ", ponDat: "Añadir datos", camDat: "Cambiar datos", persona: "Persona evaluada (opcional)", soyPro: "Soy profesional: poner mi nombre y firma", proAviso: "Escribe tu nombre para que salga la firma.", listoDat: "Actualizar PDF", misLogos: "Mis logos guardados", ponFirma: "Añadir mi firma",
-      edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón.", guard30: "Guardado en este navegador por 30 días.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
+      edTab: "Editar y Word", guardarB: "Guardar", ribDir: "Escribe, pon tu logo y guarda gratis. Pagas solo cuando quieras descargarlo en Word y PDF.", prepPdf: "Preparando tu PDF…", noVista: "No se pudo mostrar la vista previa, pero puedes descargar el PDF con el botón.", guard30: "Guardado en este navegador (30 días). Vuelve a esta página o a Mi cuenta para seguir editando.", noGuard: "No se pudo guardar en este navegador.", alejar: "Alejar", ampliar: "Ampliar",
+      svTitPag: "Tu informe pagado sigue guardado aquí (30 días)", svTitBor: "Borrador guardado en este navegador (30 días)", svTitCta: "Informes guardados en este navegador (30 días)", svBadgePag: "Pagado · Word y PDF", svBadgeBor: "Borrador", svNota: "Por privacidad clínica (0-PII) se guarda solo en este dispositivo. Descarga el Word (.docx) si quieres editarlo en otro equipo.", svAbrir: "Seguir editando / Word y PDF", svAbrirBor: "Seguir editando", svQuitar: "Borrar", svBorrado: "Informe borrado de este navegador.",
       cerrar: "Cerrar", pdfGratis: "PDF gratis", tuMarcaWord: "Tu marca + Word", logoFirma: "Logo y firma",
       bajarPdf: "Descargar PDF", bajarPdfGratis: "Descargar PDF gratis", desbloquear: "Desbloquear Word + PDF",
       confidencial: "Confidencial", docConf: "Informe confidencial", completar: "Completar", completarDe: "Completar: ",
@@ -539,6 +541,180 @@
     return false;
   }
 
+  var K_SAVED = "bivec:saved_reports_v1", TTL_SAVED = 30 * 86400000, MAX_SAVED = 8, _svMounts = [];
+  function normPath(p) { return String(p || "/").replace(/index\.html$/i, "").replace(/\/+$/, "") || "/"; }
+  function leeGuardados() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(K_SAVED) || "[]");
+      if (!Array.isArray(arr)) return [];
+      var now = Date.now(), dirty = false, out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || !it.kb || !it.m || now - Number(it.ts || 0) > TTL_SAVED) { dirty = true; continue; }
+        if (!it.paid && tienePaseInforme(it.kb)) { it.paid = true; dirty = true; }
+        out.push(it);
+      }
+      if (dirty) try { localStorage.setItem(K_SAVED, JSON.stringify(out)); } catch (e2) {}
+      return out;
+    } catch (e) { return []; }
+  }
+  function guardaSnapshot(m, kb, E, paid) {
+    if (!m || !kb) return false;
+    try {
+      var cur = leeGuardados(), prev = null, rest = [];
+      for (var i = 0; i < cur.length; i++) {
+        if (cur[i].kb === kb) prev = cur[i];
+        else rest.push(cur[i]);
+      }
+      var persona = (E && E.ficha && E.ficha[0]) || (m.ficha && m.ficha[0] && m.ficha[0][1]) || (prev && prev.persona) || "";
+      var fecha = (prev && prev.fecha) || "";
+      if (!fecha && m.ficha) {
+        for (var j = 0; j < m.ficha.length; j++) {
+          if (m.ficha[j] && /fecha|date|data/i.test(String(m.ficha[j][0] || ""))) { fecha = String((E && E.ficha && E.ficha[j]) || m.ficha[j][1] || ""); break; }
+        }
+      }
+      if (!fecha) try { fecha = new Date().toLocaleDateString(); } catch (e0) { fecha = ""; }
+      var snap = {
+        kb: kb,
+        path: normPath(typeof location !== "undefined" ? location.pathname : (prev && prev.path) || "/"),
+        lang: XI ? XI.lang : (isPt(m) ? "pt" : "es"),
+        test: String(m.test || ""),
+        corto: String(m.corto || m.titulo || "Informe").slice(0, 90),
+        persona: String(persona || "").slice(0, 80),
+        fecha: String(fecha || "").slice(0, 40),
+        paid: !!(paid || (prev && prev.paid) || tienePaseInforme(kb)),
+        ts: Date.now(),
+        m: JSON.parse(JSON.stringify(m))
+      };
+      var next = [snap].concat(rest).slice(0, MAX_SAVED);
+      try {
+        localStorage.setItem(K_SAVED, JSON.stringify(next));
+      } catch (qErr) {
+        // Si localStorage está casi lleno, priorizar informes pagados recientes.
+        var trimmed = [snap].concat(rest.filter(function (x) { return x.paid; })).slice(0, 3);
+        localStorage.setItem(K_SAVED, JSON.stringify(trimmed));
+      }
+      refrescaGuardados();
+      return true;
+    } catch (e) { return false; }
+  }
+  function borraGuardado(kb) {
+    if (!kb) return;
+    try {
+      var next = leeGuardados().filter(function (x) { return x.kb !== kb; });
+      if (next.length) localStorage.setItem(K_SAVED, JSON.stringify(next));
+      else localStorage.removeItem(K_SAVED);
+      localStorage.removeItem(kb);
+      sessionStorage.removeItem(kb);
+    } catch (e) {}
+    refrescaGuardados();
+  }
+  var SV_CSS = '.bvi-sv{margin:0 0 1.15rem;padding:.95rem 1.05rem;border:1px solid #cbd5e1;border-left:4px solid #0f766e;border-radius:14px;background:#f8fafc;color:#0f172a;font-family:inherit;text-align:left}'
+    + '.bvi-sv.is-draft{border-left-color:#1e3a5f}'
+    + '.bvi-sv-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:0 0 .55rem}'
+    + '.bvi-sv-t{margin:0;font-size:.9375rem;font-weight:700;color:#0f172a;line-height:1.3}'
+    + '.bvi-sv-list{display:flex;flex-direction:column;gap:.55rem}'
+    + '.bvi-sv-row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.65rem .75rem;border:1px solid #e2e8f0;border-radius:11px;background:#fff}'
+    + '.bvi-sv-meta{min-width:180px;flex:1 1 200px}'
+    + '.bvi-sv-name{font-size:.875rem;font-weight:700;color:#0f172a;line-height:1.35}'
+    + '.bvi-sv-sub{font-size:.8125rem;color:#475569;margin-top:.15rem}'
+    + '.bvi-sv-badge{display:inline-flex;align-items:center;padding:.15rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;margin-right:.4rem;vertical-align:middle}'
+    + '.bvi-sv-badge.is-paid{background:#dcfce7;color:#166534}'
+    + '.bvi-sv-badge.is-draft{background:#e2e8f0;color:#334155}'
+    + '.bvi-sv-acts{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}'
+    + '.bvi-sv-open{min-height:40px;padding:.45rem .9rem;border:0;border-radius:10px;background:#142b47;color:#fff;font:600 .84rem/1.2 inherit;cursor:pointer}'
+    + '.bvi-sv-open:hover{background:#1e3a5f}'
+    + '.bvi-sv-del{min-height:40px;padding:.45rem .7rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font:500 .8125rem/1.2 inherit;cursor:pointer}'
+    + '.bvi-sv-del:hover{background:#f1f5f9;color:#0f172a}'
+    + '.bvi-sv-note{margin:.55rem 0 0;font-size:.78rem;color:#475569;line-height:1.45}'
+    + '[data-theme="dark"] .bvi-sv{background:#131c2e;border-color:#2c3a52;border-left-color:#14b8a6;color:#e2e8f0}'
+    + '[data-theme="dark"] .bvi-sv-t,[data-theme="dark"] .bvi-sv-name{color:#f1f5f9}'
+    + '[data-theme="dark"] .bvi-sv-row{background:#0f172a;border-color:#253349}'
+    + '[data-theme="dark"] .bvi-sv-sub,[data-theme="dark"] .bvi-sv-note{color:#94a3b8}'
+    + '[data-theme="dark"] .bvi-sv-badge.is-paid{background:#064e3b;color:#a7f3d0}'
+    + '[data-theme="dark"] .bvi-sv-badge.is-draft{background:#1e293b;color:#cbd5e1}'
+    + '[data-theme="dark"] .bvi-sv-open{background:#0f766e;color:#fff}'
+    + '[data-theme="dark"] .bvi-sv-del{background:#1e293b;border-color:#334155;color:#cbd5e1}';
+  function aseguraSvCss() {
+    if (typeof document === "undefined" || document.getElementById("bviSvCss")) return;
+    var s = document.createElement("style"); s.id = "bviSvCss"; s.textContent = SV_CSS; document.head.appendChild(s);
+  }
+  function pintaGuardadosEn(host, opts) {
+    if (!host || typeof document === "undefined") return;
+    opts = opts || {};
+    var all = leeGuardados();
+    var curPath = normPath(typeof location !== "undefined" ? location.pathname : "/");
+    var items = opts.todos ? all : all.filter(function (x) { return normPath(x.path) === curPath; }).slice(0, 3);
+    if (!items.length) { host.innerHTML = ""; host.hidden = true; return; }
+    aseguraSvCss();
+    var pt = isPt(items[0].m), ui = L(pt);
+    var anyPaid = items.some(function (x) { return !!x.paid; });
+    var title = opts.todos ? ui.svTitCta : (anyPaid ? ui.svTitPag : ui.svTitBor);
+    var rows = items.map(function (it) {
+      var badge = '<span class="bvi-sv-badge ' + (it.paid ? "is-paid" : "is-draft") + '">' + esc(it.paid ? ui.svBadgePag : ui.svBadgeBor) + '</span>';
+      var subParts = [];
+      if (it.persona) subParts.push(it.persona);
+      if (it.fecha) subParts.push(it.fecha);
+      return '<div class="bvi-sv-row" data-sv-kb="' + esc(it.kb) + '">'
+        + '<div class="bvi-sv-meta"><div class="bvi-sv-name">' + badge + esc(it.corto) + '</div>'
+        + (subParts.length ? '<div class="bvi-sv-sub">' + esc(subParts.join(" · ")) + '</div>' : '')
+        + '</div>'
+        + '<div class="bvi-sv-acts">'
+        + '<button type="button" class="bvi-sv-open" data-sv-open="' + esc(it.kb) + '">' + esc(it.paid ? ui.svAbrir : ui.svAbrirBor) + '</button>'
+        + '<button type="button" class="bvi-sv-del" data-sv-del="' + esc(it.kb) + '">' + esc(ui.svQuitar) + '</button>'
+        + '</div></div>';
+    }).join("");
+    host.hidden = false;
+    host.innerHTML = '<section class="bvi-sv' + (anyPaid ? "" : " is-draft") + '" aria-label="' + esc(title) + '">'
+      + '<div class="bvi-sv-h"><h2 class="bvi-sv-t">' + esc(title) + '</h2></div>'
+      + '<div class="bvi-sv-list">' + rows + '</div>'
+      + '<p class="bvi-sv-note">' + esc(ui.svNota) + '</p>'
+      + '</section>';
+    if (!host._bviSvBound) {
+      host._bviSvBound = 1;
+      host.addEventListener("click", function (ev) {
+        var ob = ev.target.closest && ev.target.closest("[data-sv-open]");
+        if (ob) {
+          var kb0 = ob.getAttribute("data-sv-open");
+          var found = leeGuardados().filter(function (x) { return x.kb === kb0; })[0];
+          if (found && found.m) abrir(found.m, { directo: true, pro: !!(found.paid || tienePaseInforme(found.kb)) });
+          return;
+        }
+        var db = ev.target.closest && ev.target.closest("[data-sv-del]");
+        if (db) {
+          borraGuardado(db.getAttribute("data-sv-del"));
+        }
+      });
+    }
+  }
+  function montarGuardados(destino, opts) {
+    if (typeof document === "undefined") return;
+    opts = opts || {};
+    if (!opts.todos && typeof location !== "undefined" && /[?&](?:estudio|panel)=/i.test(location.search || "")) return;
+    var host = destino;
+    if (!host) {
+      host = document.getElementById("bviSavedAutoHost");
+      if (!host) {
+        var anchor = document.getElementById("startTitle") || document.querySelector(".bpt-hero") || document.querySelector("main h1");
+        if (!anchor || !anchor.parentNode) return;
+        host = document.createElement("div");
+        host.id = "bviSavedAutoHost";
+        host.hidden = true;
+        if (anchor.classList && anchor.classList.contains("bpt-hero")) anchor.parentNode.insertBefore(host, anchor);
+        else anchor.parentNode.insertBefore(host, anchor);
+      }
+    }
+    var rec = { host: host, opts: opts };
+    if (!_svMounts.some(function (r) { return r.host === host; })) _svMounts.push(rec);
+    pintaGuardadosEn(host, opts);
+  }
+  function refrescaGuardados() {
+    for (var i = 0; i < _svMounts.length; i++) pintaGuardadosEn(_svMounts[i].host, _svMounts[i].opts);
+    if (!_svMounts.length && typeof document !== "undefined" && document.readyState !== "loading") {
+      try { montarGuardados(null, {}); } catch (e) {}
+    }
+  }
+
   function abrir(m, o) {
     o = o || {}; if (act) cierra(false);
     var pt = isPt(m), ui = L(pt);
@@ -553,10 +729,14 @@
     var modo = (!sinCobro && (pro() || E.logo)) ? "pro" : "free";
     // «directo»: la pestaña gratis enseña el PDF ya hecho, sin nada que rellenar; editar es la otra pestaña.
     var directo = !!o.directo; if ((directo && !pro()) || sinCobro) modo = "free";
-    try { var g2 = JSON.parse(localStorage.getItem(kb) || "null"); if (directo && g2 && Date.now() - g2.t < 2592e6 && !sessionStorage.getItem(kb)) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g2[k] || {}; }); } catch (e) {}
+    try { var g2 = JSON.parse(localStorage.getItem(kb) || "null"); if (g2 && Date.now() - g2.t < 2592e6 && !sessionStorage.getItem(kb)) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g2[k] || {}; }); } catch (e) {}
     var crop = null; // { src, img, ratio, zoom, dx, dy, stripBg }
     var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", ui.ariaDlg);
-    var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0, firma: E.eligio ? (E.firma ? 1 : 0) : lee(K_PROF).firma })); } catch (e) {} };
+    var guarda = function () {
+      try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, sal: E.sal })); } catch (e) {}
+      try { if (localStorage.getItem(kb) || tienePaseInforme(kb)) localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); } catch (e) {}
+      try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro, qr: E.qr ? 1 : 0, firma: E.eligio ? (E.firma ? 1 : 0) : lee(K_PROF).firma })); } catch (e) {}
+    };
     // Los avisos salen sobre el informe. Antes iban a la página de atrás y nadie los veía.
     var aviso = function (t, mal) {
       if (!t) return; if (!act || act.el !== el) { if (o.aviso) o.aviso(t, mal); return; }
@@ -786,10 +966,15 @@
       mide("inf_pagar");
       guarda();
       try {
+        localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() }));
+        guardaSnapshot(m, kb, E, pro());
         sessionStorage.setItem("bivec:pending_report_pass", JSON.stringify({ m: m, kb: kb, directo: directo ? 1 : 0, ts: Date.now() }));
       } catch (e) {}
       if (o.alPagar) o.alPagar();
-      var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; pintaTodo(); } }, 1500);
+      else if (global.BivecPaywall && typeof global.BivecPaywall.open === "function") {
+        global.BivecPaywall.open({ trigger: isPt(m) ? "informe_pt" : "report_edit", preferredPlan: "report_pass", source: "informe_saved" });
+      }
+      var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; modo = "pro"; guardaSnapshot(m, kb, E, true); pintaTodo(); } }, 1500);
     }
     pintaTodo(); el.querySelector("[data-a=cerrar]").focus(); traeLogo();
     el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
@@ -855,7 +1040,7 @@
         } catch (x) { aviso(ui.iaErr, true); }
         return;
       }
-      if (a === "guardar") { guarda(); try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); aviso(ui.guard30); } catch (x) { aviso(ui.noGuard, true); } return; }
+      if (a === "guardar") { guarda(); try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); guardaSnapshot(m, kb, E, pro()); aviso(ui.guard30); } catch (x) { aviso(ui.noGuard, true); } return; }
       if (a === "libre") { mide("inf_gratis"); b.disabled = true; try { libreB = libreB || await libre(m, E); await baja(libreB, m.archivo + ".pdf", 1); } catch (x) { aviso(x.message || ui.errGen, true); } b.disabled = false; return; }
       if (a === "datos") { datAbierto = true; pintaDatos(); var d1 = el.querySelector(".bvi-dat input"); if (d1) d1.focus(); return; }
       if (a === "datosok") { if (E.firma && !E.prof) { aviso(ui.proAviso, true); var d2 = el.querySelector(".bvi-dat [data-e=prof]"); if (d2) d2.focus(); return; } datAbierto = false; guarda(); pintaDatos(); caduca(); pintaHoja(); return; }
@@ -867,6 +1052,10 @@
       if (a === "word" || a === "pdf" || a === "muestra") {
         var tt = b.textContent; b.disabled = true; b.textContent = ui.prep;
         try {
+          if (pro()) {
+            try { localStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta, t: Date.now() })); } catch (eS) {}
+            guardaSnapshot(m, kb, E, true);
+          }
           if (a === "word") { await baja(await word(m, E, pro()), m.archivo + ".docx"); aviso(ui.wordOk); }
           else if (await verPdf(m, E, pro(), paga, a === "muestra")) aviso(ui.pdfOk);
         } catch (x) { aviso(x.message || ui.errGen, true); }
@@ -1151,11 +1340,17 @@
     global.addEventListener("bivec:entitlement-unlocked", function (ev) {
       try {
         var raw = sessionStorage.getItem("bivec:pending_report_pass");
-        if (!raw) return;
-        var p = JSON.parse(raw);
-        sessionStorage.removeItem("bivec:pending_report_pass");
-        if (!p || !p.m || Date.now() - Number(p.ts || 0) > 3600000) return;
+        var p = raw ? JSON.parse(raw) : null;
+        if (raw) sessionStorage.removeItem("bivec:pending_report_pass");
         var det = (ev && ev.detail) || {};
+        // Respaldo si el navegador móvil limpió sessionStorage durante la vuelta desde Creem
+        if ((!p || !p.m) && det.activated && det.plan === "report_pass") {
+          var latest = leeGuardados()[0];
+          if (latest && latest.m && Date.now() - Number(latest.ts || 0) < 3600000) {
+            p = { m: latest.m, kb: latest.kb, directo: 1, ts: latest.ts };
+          }
+        }
+        if (!p || !p.m || Date.now() - Number(p.ts || 0) > 3600000) return;
         if (det.activated && det.plan === "report_pass" && p.kb) {
           var grants = JSON.parse(localStorage.getItem("bivec:report_pass_grants") || "[]");
           var arr = Array.isArray(grants) ? grants : [];
@@ -1163,6 +1358,7 @@
             arr.unshift({ kb: p.kb, checkout_id: String(det.checkout_id || ""), ts: Date.now() });
             localStorage.setItem("bivec:report_pass_grants", JSON.stringify(arr.slice(0, 25)));
           }
+          guardaSnapshot(p.m, p.kb, null, true);
         }
         if (!act) {
           setTimeout(function () {
@@ -1176,5 +1372,15 @@
     });
   }
 
-  global.BivecInforme = { excel: excel, comprobar: comprobar, libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado, tienePaseInforme: tienePaseInforme } };
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    var _autoSv = function () {
+      try {
+        if (leeGuardados().length) montarGuardados(null, {});
+      } catch (e) {}
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _autoSv, { once: true });
+    else if (typeof setTimeout === "function") setTimeout(_autoSv, 0);
+  }
+
+  global.BivecInforme = { excel: excel, comprobar: comprobar, libre: libre, marcaAgua: marcaAgua, muestraPdf: muestraPdf, abrir: abrir, pdf: pdf, bytesWord: bytesWord, pdfDentro: pdfDentro, cerrar: cierra, montarGuardados: montarGuardados, listarGuardados: leeGuardados, borrarGuardado: borraGuardado, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc, grupoVoc: grupoVoc, grupoBf: grupoBf, mdt: mdt, nom: nom, ats: ats, rses: rses }, _: { word: word, pdfDoc: pdfDoc, estado: estado, tienePaseInforme: tienePaseInforme, guardaSnapshot: guardaSnapshot } };
 })(window);
