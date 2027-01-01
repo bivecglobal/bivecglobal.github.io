@@ -122,3 +122,7 @@ Disallow: /api/
 # https://somosbivec.com/feed.xml
 Sitemap: https://somosbivec.com/sitemap.xml
 Sitemap: https://somosbivec.com/sitemap-docs.xml
+Sitemap: https://somosbivec.com/sitemap-es.xml
+Sitemap: https://somosbivec.com/sitemap-en.xml
+Sitemap: https://somosbivec.com/sitemap-pt.xml
+Sitemap: https://somosbivec.com/sitemap-fr.xml

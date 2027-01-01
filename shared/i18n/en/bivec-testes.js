@@ -419,6 +419,9 @@
       var shTop = document.getElementById("bptShareTop");
       if (shTop) shTop.addEventListener("click", function () { copyApplyLink(shTop, document.getElementById("bptTopToast")); });
       wireForm();
+      if (global.BivecProfileCompare && !isApplyMode && (testId === "big_five" || testId === "holland")) {
+        global.BivecProfileCompare.mountIncomingBanner(root, testId === "holland" ? "riasec" : "bf120", "en");
+      }
     }
     var ops = null; // las opciones que están en pantalla
     function htmlOpciones(it, cur) { return optsFor(it).map(function (o) { var sel = cur != null && Number(cur) === o.v; return '<button type="button" class="bpt-opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + o.v + '">' + esc(o.l) + '</button>'; }).join(""); }
@@ -555,6 +558,7 @@
         + '</div>'
         + (envia ? '<p class="bpt-nota">Anyone who opens the link sees all your answers. Send it only to the person who asked.</p>' : '')
         + cards
+        + '<div id="bptProfileCmpSlot"></div>'
         + (cal.hay ? '<p class="bpt-cal' + (cal.mal ? ' mal' : '') + '"><strong>' + (cal.mal ? 'Read this result with caution' : 'Consistent answers') + '.</strong> Time per question: ' + num(cal.med / 1000, 1) + ' s. Answers under 1.2 s: ' + cal.rap + '%. Longest identical run: ' + cal.run + '.' + (cal.mal ? ' Many answers were very fast or identical. It is worth repeating the test calmly.' : '') + '</p>' : '')
         + '<details class="bpt-mas"><summary>More options</summary><div class="bpt-actions">'
         + '<button type="button" class="bpt-btn sec" id="bptCsv">Data for SPSS (.csv)</button>'
@@ -566,6 +570,33 @@
         + '<p class="bpt-satepsi">' + esc(DATA.SATEPSI_NOTA) + '</p>'
         + '<p class="bpt-ref"><strong>Reference:</strong> ' + esc(spec.ref) + '</p>'
         + '</div>';
+      if (global.BivecProfileCompare && !isApplyMode && !recebido && (testId === "big_five" || testId === "holland")) {
+        var cmpSlot = document.getElementById("bptProfileCmpSlot");
+        if (testId === "holland") {
+          var hMap = {};
+          res.ranked.forEach(function (a) { hMap[a.code] = a; });
+          var hOrd = ["R", "I", "A", "S", "E", "C"];
+          global.BivecProfileCompare.mountResultWidget(cmpSlot, {
+            testKey: "riasec", lang: "en", title: "Holland Code Career Test (RIASEC)",
+            primaryMetric: "Code " + res.code,
+            normNote: "O*NET Mini Interest Profiler (30 items) · BIVEC Open Lab",
+            scores: hOrd.map(function (c) { return Math.round(((hMap[c] ? hMap[c].score : 0) / 20) * 100); }),
+            labels: hOrd.map(function (c) { return hMap[c] ? hMap[c].name : c; }),
+            bands: hOrd.map(function (c) { return hMap[c] ? hMap[c].band : ""; })
+          });
+        } else {
+          var dMap = {};
+          res.domains.forEach(function (d) { dMap[d.code] = d; });
+          var pctRaw = function (d) { return d ? Math.max(0, Math.min(100, Math.round(((d.raw - 24) / 96) * 100))) : 50; };
+          global.BivecProfileCompare.mountResultWidget(cmpSlot, {
+            testKey: "bf120", lang: "en", title: "Big Five Personality Test (IPIP-NEO-120)",
+            normNote: "IPIP-NEO-120 (Goldberg / Johnson) · BIVEC Open Lab · 100% local",
+            scores: [pctRaw(dMap.O), pctRaw(dMap.C), pctRaw(dMap.E), pctRaw(dMap.A), 100 - pctRaw(dMap.N)],
+            labels: [dMap.O ? dMap.O.name : "Openness", dMap.C ? dMap.C.name : "Conscientiousness", dMap.E ? dMap.E.name : "Extraversion", dMap.A ? dMap.A.name : "Agreeableness", "Emotional Stability"],
+            bands: [dMap.O ? dMap.O.band : "", dMap.C ? dMap.C.band : "", dMap.E ? dMap.E.band : "", dMap.A ? dMap.A.band : "", ""]
+          });
+        }
+      }
       // Oculta a prévia estática pré-teste para não roubar foco do botão de PDF/Word após concluir.
       if (cal.hay) { try { document.querySelectorAll(".bvc-ejemplo").forEach(function (el) { el.style.display = "none"; }); } catch (e) {} }
 

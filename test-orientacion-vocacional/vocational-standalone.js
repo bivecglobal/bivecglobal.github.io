@@ -1016,6 +1016,28 @@
     var adultBox = el("vocAdultOpenScienceBox");
     if (adultBox) adultBox.style.display = (state.classroomMode || STUDY_CODE || state.viewingPanelProto || isBeta) ? "none" : "block";
 
+    var vocCmpAnchor = el("vocBarsSlot");
+    if (window.BivecProfileCompare && vocCmpAnchor && !STUDY_CODE && !state.viewingPanelProto && !state.classroomMode) {
+      var vocCmpSlot = el("vocProfileCmpSlot");
+      if (!vocCmpSlot) {
+        vocCmpSlot = document.createElement("div");
+        vocCmpSlot.id = "vocProfileCmpSlot";
+        vocCmpAnchor.parentNode.insertBefore(vocCmpSlot, vocCmpAnchor.nextSibling);
+      }
+      var rMap = {};
+      (res.ranked_areas || []).forEach(function (a) { rMap[a.code] = a; });
+      var rOrd = ["R", "I", "A", "S", "E", "C"];
+      window.BivecProfileCompare.mountResultWidget(vocCmpSlot, {
+        testKey: "riasec",
+        lang: "es",
+        title: "Orientación Vocacional Holland (RIASEC)",
+        primaryMetric: res.flat_profile ? "Exploración amplia" : ("Código " + res.holland_code_3),
+        normNote: "O*NET Mini Interest Profiler (30 actividades) · BIVEC Open Lab",
+        scores: rOrd.map(function (c) { return Math.round(((rMap[c] ? rMap[c].score : 0) / 20) * 100); }),
+        labels: rOrd.map(function (c) { return rMap[c] ? rMap[c].name_es : c; })
+      });
+    }
+
     if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

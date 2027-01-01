@@ -132,3 +132,9 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - Software Metadata (CodeMeta 2.0): https://somosbivec.com/codemeta.json
 - Release & Dataset Updates Feed (Atom 1.0): https://somosbivec.com/feed.xml
 - GitHub Organization: https://github.com/bivecglobal
+
+## Escalas breves de dominio público y comparador privado 0-PII (#hash) — 4 idiomas (v1.10.0, 2027-01-01)
+- **IPIP-50 (Big Five rápido, Goldberg 1992/1999):** https://somosbivec.com/test-big-five-rapido/ | EN: https://somosbivec.com/en/big-five-50-short-test/ | PT-BR: https://somosbivec.com/pt/teste-big-five-rapido/ | FR: https://somosbivec.com/fr/test-big-five-rapide/
+- **SWLS (Satisfacción con la Vida, Diener et al. 1985):** https://somosbivec.com/escala-satisfaccion-vida/ | EN: https://somosbivec.com/en/satisfaction-with-life-scale-swls/ | PT-BR: https://somosbivec.com/pt/escala-satisfacao-vida-swls/ | FR: https://somosbivec.com/fr/echelle-satisfaction-vie-swls/
+- **WHO-5 (Índice de Bienestar OMS, 1998):** https://somosbivec.com/indice-bienestar-who-5/ | EN: https://somosbivec.com/en/who-5-well-being-index/ | PT-BR: https://somosbivec.com/pt/indice-bem-estar-who-5/ | FR: https://somosbivec.com/fr/indice-bien-etre-who-5/
+- **Comparador privado 0-PII (#hash) y Tarjetas PNG:** disponible en Big Five (IPIP-NEO-120 e IPIP-50), Vocacional Holland RIASEC, SWLS y WHO-5 en los 4 idiomas (estrictamente bloqueado en escalas clínicas). Los puntajes viajan exclusivamente en el fragmento #cmp= sin almacenamiento en servidor.

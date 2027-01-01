@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español"
+title: "BIVEC Open Lab: Open Psychometrics, Biostatistics & Zero-PII Assessment Infrastructure (ES, PT-BR, EN, FR)"
 message: "If you use the BIVEC Open Lab web platform, calculators, API/MCP, or cryptographic verification protocol in your research or thesis, please cite the software using these metadata. For specific psychometric instruments, always co-cite the primary scale authors and the corresponding BIVEC technical manual with DOI."
 type: software
-version: "1.9.0"
-date-released: "2026-12-29"
+version: "1.10.0"
+date-released: "2027-01-01"
 license: MIT
 url: "https://somosbivec.com/"
 repository-code: "https://github.com/bivecglobal/bivecglobal.github.io"
@@ -18,8 +18,17 @@ keywords:
   - psicometria
   - open science
   - Spanish
+  - Portuguese
+  - French
+  - English
   - Big Five
   - IPIP-NEO-120
+  - IPIP-50
+  - SWLS
+  - WHO-5
+  - DASS-21
+  - PCL-5
+  - GDS-15
   - PHQ-9
   - GAD-7
   - PHQ-ADS
@@ -36,9 +45,12 @@ keywords:
   - IRaMuTeQ
   - REGEMA
   - APA 7
+  - ABNT
+  - ISO 690
   - IRT
   - RCI
   - zero-PII
+  - Model Context Protocol
 references:
   - type: report
     title: "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante"

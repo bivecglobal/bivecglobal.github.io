@@ -1820,6 +1820,26 @@ function renderReport(useStd, opts = {}) {
     </div>`;
 
   document.getElementById("view-report").innerHTML = html;
+  if (window.BivecProfileCompare && !STUDY_CODE && !viewingFromPanel && res && res.domains) {
+    const repSum = document.getElementById("repTabSummary");
+    if (repSum) {
+      const slot = document.createElement("div");
+      slot.id = "bfesProfileCmpSlot";
+      repSum.insertBefore(slot, repSum.children[1] || null);
+      const byC = {};
+      res.domains.forEach(d => { byC[d.code] = d; });
+      const pctP = d => d ? Math.max(0, Math.min(100, Math.round(d.pomp))) : 50;
+      window.BivecProfileCompare.mountResultWidget(slot, {
+        testKey: "bf120",
+        lang: "es",
+        title: "Test de Personalidad Big Five (BF-ES)",
+        normNote: "IPIP-NEO-120 · Muestra hispanohablante de referencia (N = 2.518) · BIVEC Open Lab",
+        scores: [pctP(byC.O), pctP(byC.C), pctP(byC.E), pctP(byC.A), 100 - pctP(byC.N)],
+        labels: ["Apertura", "Responsabilidad", "Extraversión", "Amabilidad", "Estabilidad Emocional"],
+        bands: [byC.O ? byC.O.band : "", byC.C ? byC.C.band : "", byC.E ? byC.E.band : "", byC.A ? byC.A.band : "", ""]
+      });
+    }
+  }
   show("view-report");
   window.scrollTo({ top: 0 });
   const shouldSubmitOpen = !STUDY_CODE && Boolean(document.getElementById("fAnonNorms")?.checked);

@@ -357,5 +357,20 @@
   "en": "/en/tools/free-apa7-word-clinical-templates/",
   "pt": "/pt/ferramentas/modelos-word-tcc-abnt-clinica/",
   "fr": "/fr/outils/modeles-word-memoire-clinique/"
+ },
+ "/test-big-five-rapido/": {
+  "en": "/en/big-five-50-short-test/",
+  "pt": "/pt/teste-big-five-rapido/",
+  "fr": "/fr/test-big-five-rapide/"
+ },
+ "/escala-satisfaccion-vida/": {
+  "en": "/en/satisfaction-with-life-scale-swls/",
+  "pt": "/pt/escala-satisfacao-vida-swls/",
+  "fr": "/fr/echelle-satisfaction-vie-swls/"
+ },
+ "/indice-bienestar-who-5/": {
+  "en": "/en/who-5-well-being-index/",
+  "pt": "/pt/indice-bem-estar-who-5/",
+  "fr": "/fr/indice-bien-etre-who-5/"
  }
 }

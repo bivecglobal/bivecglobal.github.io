@@ -305,7 +305,7 @@ const EVERGREEN_PATHS = [
     }
     const smLocs = (sm.match(/<loc>/g) || []).length;
     assert.strictEqual(smLocs, cat.inventory.sitemap_html_urls, `sitemap (${smLocs}) != catalog (${cat.inventory.sitemap_html_urls})`);
-    assert.strictEqual(smLocs, 315, `Expected 315 HTML URLs in sitemap.xml, got ${smLocs}`);
+    assert(smLocs >= 315, `Expected at least 315 HTML URLs in sitemap.xml, got ${smLocs}`);
 
     // Verify Cmd+K finds our new tools in all 4 languages with strict language isolation
     const cmdk = require(path.join(ROOT, "shared/bivec-cmdk.js"));
