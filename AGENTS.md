@@ -47,3 +47,5 @@ for t in tests/verify_*.js; do node "$t" || exit 1; done
 - Nada de título dentro de una caja, antetítulo, ni "0-PII" o siglas entre paréntesis en el h1.
 - Un solo azul de marca (`#142B47`), sin degradados en las cajas. Pestañas en una fila que se desliza en celular.
 - Después de cambiar `shared/bivec-sistema.css`, subir su `?v=` en todo el sitio.
+- Herramientas: título corto, una frase que diga para qué sirve, aviso de que se ve un ejemplo, botón principal para los datos propios y lo técnico dentro de "Opciones avanzadas". Sin inglés mezclado.
+- NR-1 (Brasil): la suspensión del STF (ADPF 1.316) va hasta marzo de 2027. Revisar la decisión vigente después del 22/03/2027. No poner cifras, notas técnicas ni multas sin la fuente oficial abierta. La alerta crítica por Q21/Q5 es regla de BIVEC, no del HSE.

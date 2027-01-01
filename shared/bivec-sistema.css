@@ -537,3 +537,13 @@ html[lang^=fr] body main :is(#csStage,#prStage)::after{content:"Faites glisser p
 }
 html:not(#_):not(#_) body:not(#_) main :is(.bs-pack,.bm-pack,.bb-pack,.nr1-pack-box){background:#142B47!important;border-radius:16px!important}
 html:not(#_):not(#_) body:not(#_) main :is(.bs-pack,.bm-pack,.bb-pack,.nr1-pack-box) :is(h2,h3){color:#FFFFFF!important}
+/* 32 · avisos y opciones avanzadas de las herramientas */
+html:not(#_) body:not(#_) main .bev-aviso{margin:0 0 1rem!important;font-size:.9375rem!important;line-height:1.55;color:#475569!important;max-width:76ch}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bev-aviso{color:#AAB8CA!important}
+html:not(#_) body:not(#_) main .bev-ej{color:#0F766E!important;font-weight:600}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bev-ej{color:#5EEAD4!important}
+html:not(#_) body:not(#_) main .bev-ej[hidden]{display:none!important}
+html:not(#_) body:not(#_) main .bev-adv{margin:0 0 1rem;border-block:1px solid #E2E8F0}
+html:not(#_) body:not(#_) main .bev-adv>summary{cursor:pointer;min-height:44px;padding:.7rem 0!important;font-size:.9375rem;font-weight:600}
+html:not(#_) body:not(#_) main .bev-adv[open]{padding-bottom:1rem}
+html[data-theme="dark"]:not(#_) body:not(#_) main .bev-adv{border-color:#2A3A52}

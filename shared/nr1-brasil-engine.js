@@ -468,7 +468,7 @@
       }
     }
 
-    // Sentinels (UK HSE official Q21 bullying rule + Q5 harassment rule)
+    // Sentinels (Q21: regra do manual do HSE; Q5 e a elevação de P e S são regra própria da BIVEC)
     var q21 = itemStats[21];
     var q5 = itemStats[5];
     var q21AnyAlert = q21.le3 >= 1; // Always(1), Often(2), or Sometimes(3) after reversal
@@ -895,11 +895,11 @@
     var hasErgo = cfg.riscosErgonomicos !== false;
 
     var pgrObrigatorio = true;
-    var pgrNota = "PGR completo obrigatório (NR-1 1.5.7.1), incluindo 3 documentos formais: Critérios (1.5.4.4.2.2), Inventário de Riscos com 9 alíneas (1.5.7.3.2 a–i) e Plano de Ação 5W2H (1.5.5.2), com guarda por 20 anos (1.5.7.3.3.1).";
+    var pgrNota = "PGR completo obrigatório (NR-1 1.5.7.1), incluindo 3 documentos formais: Critérios (1.5.4.4.2.2), Inventário de Riscos com 9 alíneas (1.5.7.3.2 a–i) e Plano de Ação (1.5.5.2), com guarda por 20 anos (1.5.7.3.3.1).";
     var aepObrigatoria = true;
     var aepNota = "Avaliação Ergonômica Preliminar (AEP — NR-17 17.3.1) obrigatória, contemplando fatores psicossociais e organização do trabalho (NR-1 1.5.3.2.1).";
     var pcmsoObrigatorio = true;
-    var pcmsoNota = "PCMSO (NR-7) obrigatório e articulado com o Inventário do PGR (1.5.5.4.1). Exames periódicos NÃO substituem o diagnóstico organizacional (NT SEI 4655/2024/MTE).";
+    var pcmsoNota = "PCMSO (NR-7) obrigatório e articulado com o Inventário do PGR (1.5.5.4.1). Exames periódicos NÃO substituem o diagnóstico organizacional (perguntas e respostas do MTE, nº 6).";
 
     if (porte === "mei") {
       pgrObrigatorio = false;
@@ -910,9 +910,9 @@
       pcmsoNota = "Para MEI com empregado, cumprir PCMSO/ASO na admissão e periódicos.";
     } else if (porte === "me_epp" && (gr === 1 || gr === 2) && !hasFQB) {
       pgrObrigatorio = false;
-      pgrNota = "Dispensada de PGR formal mediante Declaração de Inexistência de Riscos (DIR — NR-1 1.8.4) se comprovada ausência de agentes físicos, químicos e biológicos. ATENÇÃO: segundo o FAQ oficial do MTE (30/04/2026, #1–#2), essa dispensa NÃO dispensa a AEP (NR-17) de riscos ergonômicos e psicossociais!";
+      pgrNota = "Dispensada de PGR formal mediante Declaração de Inexistência de Riscos (DIR — NR-1 1.8.4) se comprovada ausência de agentes físicos, químicos e biológicos. Essa dispensa não inclui a Avaliação Ergonômica Preliminar (AEP), segundo as perguntas e respostas do MTE (nº 2).";
       aepObrigatoria = true;
-      aepNota = "OBRIGATÓRIA mesmo com DIR! ME/EPP de Graus de Risco 1 e 2 devem realizar e documentar a AEP (NR-17) abrangendo fatores psicossociais (Guia MTE 2025 p. 7 e FAQ MTE 30/04/2026 #1).";
+      aepNota = "Obrigatória mesmo com a dispensa do PGR. Inclui fatores psicossociais quando aplicável às condições avaliadas (perguntas e respostas do MTE, nº 2).";
       if (!hasErgo) {
         pcmsoObrigatorio = false;
         pcmsoNota = "Dispensa de PCMSO (NR-1 1.8.6) só vale se não houver agentes físicos, químicos, biológicos NEM riscos ergonômicos identificados na AEP (mantendo ASOs obrigatórios).";
@@ -927,15 +927,11 @@
       : "Com menos de 20 trabalhadores, designar representante da NR-5 (quando aplicável) e manter mecanismo simples de escuta/consulta dos trabalhadores (NR-1 1.5.3.3).";
 
     var smallGroupNote = func < 10
-      ? "Grupo pequeno (< 10 respondentes): o benchmark UK HSE exige n >= 10 e setores com n < 5 quebram o anonimato (LGPD). Priorize a AEP qualitativa (oficinas/diálogo estruturado — FAQ MTE #11) somada ao agregado geral."
+      ? "Grupo pequeno (< 10 respondentes): com menos de 10 respostas a média muda muito e é fácil reconhecer as pessoas. O MTE sugere observar o trabalho e conversar com a equipe (perguntas e respostas, nº 11)."
       : "Amostra adequada para aplicação anônima do HSE-IT com k-anonimato (k >= 5 por GHE/setor) e supressão complementar.";
 
     // Accurate NR-28 / Portaria MTE 1.758/2026 & 1.131/2025 reference (per infraction, NOT per employee!)
-    var fineBand = func <= 10 ? "R$ 693 a R$ 2.380 por infração (faixa 1–10 trab.)"
-      : func <= 25 ? "R$ 1.130 a R$ 3.300 por infração (faixa 11–25 trab.)"
-      : func <= 50 ? "R$ 1.660 a R$ 4.300 por infração (faixa 26–50 trab.)"
-      : func <= 100 ? "R$ 2.390 a R$ 5.450 por infração (faixa 51–100 trab.)"
-      : "R$ 3.300 a R$ 6.935 por infração (faixa > 100 trab., teto Portaria MTE 1.131/2025)";
+    var fineBand = "R$ 693,11 a R$ 6.935,56";
 
     return {
       pgrObrigatorio: pgrObrigatorio,
@@ -946,8 +942,8 @@
       pcmsoNota: pcmsoNota,
       cipaNota: cipaNota,
       smallGroupNote: smallGroupNote,
-      nr28Ref: fineBand + " — multas da NR-28 (Portaria MTE nº 1.758/2026) incidem por infração/subitem autuado (Graus 2 a 4), e não por funcionário individual.",
-      stfStatus: "Vigência NR-1 ativa desde 26/05/2026. Por decisão do STF (ADPFs 1.316/1.333/1.340, prorrogação de 17/12/2026), apenas as autuações punitivas nos 5 subitens psicossociais (1.5.3.1.4, 1.5.3.2.1, 1.5.4.4.2.1, 1.5.4.4.2.2 e 1.5.4.4.5.3) estão pausadas até ~22–23/03/2027. Obrigações preventivas, AEP NR-17, fiscalização orientativa, Justiça do Trabalho, NTEP/FAP e ações regressivas do INSS seguem 100% vigentes.",
+      nr28Ref: "Multas por infração de segurança do trabalho: de " + fineBand + " por infração (Portaria MTE nº 1.131/2025). O valor depende do grau da infração e do número de trabalhadores.",
+      stfStatus: "A NR-1 vale desde 26/05/2026. O STF (ADPF 1.316) suspendeu até março de 2027 as punições baseadas nos itens 1.5.3.1.4, 1.5.3.2.1, 1.5.4.4.2.1, 1.5.4.4.2.2 e 1.5.4.4.5.3, no que trata de fatores psicossociais. O dever de prevenir continua. Depois de março de 2027, confira a decisão atual.",
       esocialNote: "Mito esclarecido: NÃO existe código específico para fatores psicossociais no evento S-2240 / Tabela 24 do eSocial (restrito a agentes nocivos de aposentadoria especial). O registro oficial ocorre no PGR/GRO e na AEP (NR-17)."
     };
   }
@@ -1369,7 +1365,7 @@
               ["4", "Alta", "Vermelho (< P20)", "35% a < 50%", "Ação urgente UK HSE ou disparo Sentinela Q21/Q5"],
               ["5", "Muito Alta", "Vermelho severo (< P20 - 0,40)", ">= 50%", "Maioria exposta ou assédio recorrente (Q21 >= 10%)"]
             ],
-            note: "Regra conservadora: P = max(P_HSE, P_prevalencia). Qualquer relato em Q21 (assédio moral <= 3) eleva P(Relacionamentos) para >= 4 e Severidade para 5."
+            note: "Regra própria da BIVEC, mais cautelosa que o manual do HSE: P = max(P_HSE, P_prevalencia). Qualquer relato em Q21 (assédio moral <= 3) eleva P(Relacionamentos) para >= 4 e Severidade para 5."
           },
           { type: "h2", text: "3. Gradação de Severidade (S = 1 a 5) e Matriz PGR 5x5 (NR = P x S)" },
           {
@@ -1386,7 +1382,7 @@
             note: "Elevação Karasek: Controle e Apoio sobem Severidade para 4 quando coexistem com Demandas em P >= 4 (Job Strain / Iso-Strain)."
           },
           { type: "h2", text: "4. Privacidade LGPD, k-Anonimato e Guarda de 20 Anos" },
-          { type: "p", text: "Em conformidade com a LGPD (Lei nº 13.709/2018, Arts. 5º II, 11 e 12) e o FAQ oficial do MTE (30/04/2026, #11), toda análise ocorre localmente no navegador sem envio a servidores externos. Setores/GHEs com menos de k = " + analysis.kMin + " respondentes são automaticamente suprimidos (com supressão complementar para impedir reidentificação por subtração). O histórico e o snapshot SHA-256 devem ser preservados por no mínimo 20 anos (NR-1 1.5.7.3.3.1)." }
+          { type: "p", text: "Em conformidade com a LGPD (Lei nº 13.709/2018, Arts. 5º II, 11 e 12) e o orientação do MTE de preservar o anonimato (perguntas e respostas, nº 11), toda análise ocorre localmente no navegador sem envio a servidores externos. Setores/GHEs com menos de k = " + analysis.kMin + " respondentes são automaticamente suprimidos (com supressão complementar para impedir reidentificação por subtração). O histórico e o snapshot SHA-256 devem ser preservados por no mínimo 20 anos (NR-1 1.5.7.3.3.1)." }
         ]
       });
 
@@ -1443,7 +1439,7 @@
       var doc2Blocks = [
         { type: "h2", text: "Alíneas (a)–(b) Caracterização da Organização, Processos e Atividades" },
         { type: "p", text: "Organização: " + org + " · CNPJ: " + cnpj + " · Enquadramento: " + gr + " · Ciclo: " + ((meta && meta.cycle) || "Ciclo 1") + " · Respondentes válidos: N = " + analysis.overall.n + " · Responsável Técnico SST: " + rt + "." },
-        { type: "p", text: "Nota regulatória (Orientação Técnica SIT nº 3/2023 e Nota Técnica SEI nº 4655/2024/MTE): Este inventário integra a AEP (NR-17) ao PGR (NR-1 1.5.7.3.2), devendo ser revisado e assinado pelo Responsável Técnico da organização e compartilhado com o médico coordenador do PCMSO (NR-7 1.5.5.4.1). Não possui caráter de diagnóstico clínico individual." }
+        { type: "p", text: "Nota regulatória (Orientação Técnica SIT nº 9/2023): Este inventário integra a AEP (NR-17) ao PGR (NR-1 1.5.7.3.2), devendo ser revisado e assinado pelo Responsável Técnico da organização e compartilhado com o médico coordenador do PCMSO (NR-7 1.5.5.4.1). Não possui caráter de diagnóstico clínico individual." }
       ];
       if (analysis.overall.sentinels.q21AnyAlert || analysis.overall.sentinels.q5Alert) {
         doc2Blocks.push({ type: "h2", text: "ALERTA SENTINELA UK HSE / LEI 14.457/2022 (Q21 Assédio Moral / Q5 Assédio Pessoal)" });
@@ -1465,7 +1461,7 @@
         tableTitle: "Resumo por Grupo Homogêneo de Exposição (GHE) — Supressão Automática Anti-Reidentificação",
         headers: ["Setor / GHE", "N", "Dem. / Contr.", "Chef. / Col.", "Relacionam.", "Cargo / Mud.", "Resumo PGR"],
         rows: gheRows,
-        note: "Setores marcados como SUPRIMIDO compõem o agregado geral, mas não são abertos isoladamente (LGPD Art. 12; FAQ MTE #11)."
+        note: "Setores marcados como SUPRIMIDO compõem o agregado geral, mas não são abertos isoladamente para proteger o anonimato."
       });
       if (prevDiff && prevDiff.rows && prevDiff.rows.length) {
         var diffRows = prevDiff.rows.map(function (dr) {
@@ -1516,7 +1512,7 @@
           { type: "h2", text: "2. Registro de Consulta e Comunicação aos Trabalhadores / CIPA+A (NR-1 1.5.3.3 e Lei 14.457/2022)" },
           { type: "p", text: "Em ____/____/202__, foram apresentados à CIPA e aos trabalhadores os resultados consolidados (anônimos) do Diagnóstico Psicossocial e o Plano de Ação 5W2H acima, colhendo contribuições sobre a percepção de riscos e validando os canais confidenciais de prevenção ao assédio. Participantes / Assinaturas: ___________________________" },
           { type: "h2", text: "3. Encaminhamento Técnico ao Médico Coordenador do PCMSO (NR-7 / NR-1 1.5.5.4.1)" },
-          { type: "p", text: "Encaminha-se o Inventário de Riscos Psicossociais anexo (Selo SHA-256: " + hash.slice(0, 16) + ") para subsidiar a vigilância epidemiológica passiva/ativa de saúde mental no PCMSO (NR-7), em estrita observância à Nota Técnica SEI nº 4655/2024/MTE (sigilo médico preservado)." }
+          { type: "p", text: "Encaminha-se o Inventário de Riscos Psicossociais anexo (Selo SHA-256: " + hash.slice(0, 16) + ") para subsidiar a vigilância epidemiológica passiva/ativa de saúde mental no PCMSO (NR-7), com sigilo médico preservado." }
         ]
       });
 
