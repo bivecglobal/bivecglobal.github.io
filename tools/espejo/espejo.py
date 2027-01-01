@@ -112,7 +112,7 @@ def previo(es, s):
         s = re.sub(r'\s*<section class="bvc-calc-bridge"[\s\S]*?</section>', '', s); s = re.sub(r'\s*<div style="border-top:1px solid var\(--line\);padding-top:0.8rem[\s\S]*?</div>', '', s); s = re.sub(r'\s*<span>¿Eres jurado[\s\S]*?</span>', '', s)
     return s
 RUT0 = json.load(open(os.path.join(AQUI, 'rutas.json'), encoding='utf8'))
-ALIAS = {l: {k: RUT0[v][l] for k, v in {'/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/', '/planes/': '/instituciones/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
+ALIAS = {l: {k: RUT0[v][l] for k, v in {'/instituciones/': '/planes/', '/test-big-five-es/': '/big-five/', '/test-phq-gad-es/': '/phq-gad/', '/test-orientacion-vocacional/': '/orientacion-vocacional/', '/test-burnout-cbi/': '/burnout-laboral/', '/colaborar/': '/herramientas/limpiar-encuestas-excel/', '/planes/': '/instituciones/'}.items() if RUT0[v].get(l)} for l in ('en', 'pt', 'fr')}
 for _l, _u in (('en', '/en/account/'), ('pt', '/pt/conta/'), ('fr', '/fr/compte/')): ALIAS[_l]['/app/'] = _u
 for _l, _u in (('en', '/en/datasets/'), ('pt', '/pt/dados-abertos/'), ('fr', '/fr/donnees-ouvertes/')): ALIAS[_l]['/en/datasets/'] = _u
 def textos(ruta):
@@ -313,7 +313,7 @@ def arma(es, l, L):
     if es == '/' and ruta('/evaluacion/', l) == '/evaluacion/':  # mientras no haya tests en este idioma, la portada no los ofrece
         main = re.sub(r'\s*<p class="hero-sublink">[\s\S]*?</p>', '', main); main = re.sub(r'\s*<section class="ini-sec" aria-labelledby="secTestsHome">[\s\S]*?</section>', '', main)
         main = re.sub(r'\s*<a href="/evaluacion/">\s*<span class="ini-art[\s\S]*?</a>', '', main, count=1); main = re.sub(r'\s*<li><a href="/test-[^"]*"[\s\S]*?</li>', '', main)
-    if es == '/' and ruta('/instituciones/', l) == '/instituciones/': main = re.sub(r'\s*<a class="ini-spec-link" href="/instituciones/#planes">[\s\S]*?</a>', '', main)
+    if es == '/' and ruta('/instituciones/', l) == '/instituciones/': main = re.sub(r'\s*<a class="ini-spec-link" href="/planes/">[\s\S]*?</a>', '', main)
     main = main.replace('font-weight:600;color:#475569;">', 'font-weight:600;color:#475569;white-space:nowrap;">')
     o = head + body + '\n' + hdr + enlaces(main, l) + '\n' + pie + enlaces(scr, l)
     if es == '/': o = re.sub(r'\s*<li>\s*<a href="[^"]*" hreflang="es"[^>]*>[\s\S]*?</li>', '', o)

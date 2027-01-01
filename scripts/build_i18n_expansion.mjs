@@ -96,7 +96,7 @@ ${altLinks}
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261229v378" />
   <link rel="stylesheet" href="/shared/bivec-movil.css?v=20261229v372" />${wbCss}
   <link rel="stylesheet" href="/shared/bivec-i18n-pages.css?v=${V_NEW}" />
-  <script src="/shared/bivec-chrome.js?v=20261227v376" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261231v479" defer></script>
   <script src="/shared/bivec-movil.js?v=20261229v376" defer></script>
   <script>(function(d,u){var h=d.documentElement,t=null;try{t=localStorage.getItem("bivec:theme")}catch(e){}if(t==="dark"){h.setAttribute("data-theme","dark");d.write('<script src="'+u+'"><\\/script>')}d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bvc-tema]");if(!b)return;var o=h.getAttribute("data-theme")!=="dark";try{localStorage.setItem("bivec:theme",o?"dark":"light")}catch(x){}if(o){h.setAttribute("data-theme","dark");if(window.BivecTema)BivecTema.on();else{var s=d.createElement("script");s.src=u;d.head.appendChild(s)}}else{h.removeAttribute("data-theme");window.BivecTema&&BivecTema.off()}})})(document,"/shared/bivec-theme.js?v=20261229v364")</script>
 ${headExtra}
@@ -290,7 +290,7 @@ for (const t of PT_TESTS) {
   </section>`;
   const scripts = `
   <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v367" />
-  <script src="/shared/bivec-paywall.js?v=20261231v478" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261231v479" defer></script>
   <script src="/shared/bivec-informe.js?v=${V_INFORME}" defer></script>
   <script src="/shared/bivec-testes-pt-data.js?v=${V_NEW}" defer></script>
   <script src="/shared/bivec-testes-pt.js?v=${V_NEW}" defer></script>

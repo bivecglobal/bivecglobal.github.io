@@ -46,9 +46,7 @@
 # Consolidar www.somosbivec.com hacia el dominio raíz canónico somosbivec.com
 https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 
-# Redirección directa de /planes/ hacia la tabla de planes en /instituciones/#planes
-/planes /instituciones/#planes 301
-/planes/ /instituciones/#planes 301
+# /planes/ es una página propia (tools/pagina_planes.py)
 
 # Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
 /acerca-de/estandar-sistemas-humanos /estandar/ 301

@@ -544,7 +544,7 @@
         es: [
           ["Índice de Bienestar OMS (WHO-5)", "/indice-bienestar-who-5/"],
           ["Test PHQ-9 y GAD-7", "/test-phq-gad-es/"],
-          ["Informes clínicos con tu logo ($29 / $149)", "/instituciones/#planes"]
+          ["Informes clínicos con tu logo ($29 / $149)", "/planes/"]
         ],
         en: [
           ["WHO-5 Well-Being Index", "/en/who-5-well-being-index/"],

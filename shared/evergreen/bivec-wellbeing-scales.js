@@ -743,7 +743,7 @@
         es: [
           ["Test Big Five Completo (120 ítems)", "/test-big-five-es/"],
           ["Orientación Vocacional Holland", "/test-orientacion-vocacional/"],
-          ["¿Necesitas informes con tu logo o BIVEC Studio?", "/instituciones/#planes"]
+          ["¿Necesitas informes con tu logo o BIVEC Studio?", "/planes/"]
         ],
         en: [
           ["Full Big Five Test (120 items)", "/en/big-five-personality-test/"],

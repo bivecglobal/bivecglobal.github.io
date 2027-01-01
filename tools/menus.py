@@ -39,7 +39,7 @@ MENU = [
   ("/herramientas/alfa-cronbach-omega/", "Alfa de Cronbach y Omega", "¿Mi cuestionario es confiable?"),
   ("/herramientas/tamano-muestral-tesis/", "Tamaño de muestra", "¿A cuántas personas necesito?"),
   ("/herramientas/", "Ver las 24 calculadoras →", "")]),
- ("/instituciones/#planes", "Planes"),
+ ("/planes/", "Planes"),
  ("comunidad", "Más", "bvcDdComm", "Proyecto y participación", [
   "Participa",
   ("/voluntariado/", "Voluntariado en línea", "4 a 8 minutos, con constancia"),

@@ -38,7 +38,7 @@ def planes(l):
     P = [('Free', '0'), ('One report', '5' if l in ('en', 'fr') else '3'), ('One-Time Pass', '29'), ('BIVEC Pro', '149')]
     ld = [{'@type': 'Product', 'name': 'BIVEC Open Lab', 'description': d['d'], 'brand': {'@type': 'Brand', 'name': 'BIVEC'}, 'offers': [{'@type': 'Offer', 'name': n, 'price': p, 'priceCurrency': 'USD', 'url': U + d['u'], 'availability': 'https://schema.org/InStock'} for n, p in P]}, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['f']]}]
     js = f'<script src="/shared/bivec-paywall.js?v={V}" defer></script>\n<script>document.addEventListener("click",function(e){{var b=e.target.closest&&e.target.closest("[data-plan]");if(!b||!window.BivecPaywall)return;var p=b.dataset.plan;window.BivecPaywall.open({{trigger:p==="pro_annual"?"account_plan":"study_pass",preferredPlan:p,lockPlan:true,source:"planes_{l}",onUnlocked:function(){{location.href="{t.CUENTA[l]["u"]}";}}}});}});</script>'
-    return pagina(d, l, '/instituciones/', m, ld, js)
+    return pagina(d, l, '/planes/', m, ld, js)
 def cuenta(l):
     d = t.CUENTA[l]; x = d['x']; alt = [(k, t.CUENTA[j]['u']) for k, j in (('pt-BR', 'pt'), ('pt', 'pt'), ('en', 'en'), ('fr', 'fr'))] + [('es', '/app/'), ('x-default', '/app/')]; d = {**d, 'c': d['h']}
     m = f'''<div class="pr"><div class="hero-head"><h1>{d['h']}</h1><p class="lead">{d['p']}</p></div>

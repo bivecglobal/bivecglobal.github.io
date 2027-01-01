@@ -114,16 +114,22 @@
     </image:image>
   </url>
   <url>
-    <loc>https://somosbivec.com/instituciones/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://somosbivec.com/planes/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/planes/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/planes/"/>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/instituciones/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
@@ -3451,36 +3457,36 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/planes/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/planes/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/en/plans/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/planes/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/planes/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/fr/tarifs/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/planes/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/planos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://somosbivec.com/en/plans/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/tarifs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/planes/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/pt/privacidade/</loc>

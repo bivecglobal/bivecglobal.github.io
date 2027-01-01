@@ -11,7 +11,7 @@ const CORE_SHELL = [
   "/icon-192.png",
   "/shared/fonts/inter-var-latin.woff2",
   "/shared/bivec-chrome.css?v=20261231v477",
-  "/shared/bivec-chrome.js?v=20261231v477",
+  "/shared/bivec-chrome.js?v=20261231v479",
   "/shared/bivec-movil.css?v=20261231v467",
   "/shared/bivec-movil.js?v=20261231v477",
   "/shared/bivec-sistema.css?v=20261231v467"

@@ -118,7 +118,7 @@ check("3. 56 direct printable PDFs in sitemap-docs.xml (0 docx/xlsx) + irbms.com
 });
 
 check("4. Zero crawl/SEO/header/OG/PWA regressions (0 zombies, 0 >60 titles, 0 >160 descs, 0 .webp OG)", () => {
-  assert(!exists("de/studio/index.html") && !exists("planes/index.html") && !exists("orientacion-vocacional/archivos/index.html"), "Zombie files shadowing _redirects still exist");
+  assert(!exists("de/studio/index.html") && !exists("orientacion-vocacional/archivos/index.html"), "Zombie files shadowing _redirects still exist");
   const redir = read("_redirects");
   assert(redir.indexOf("/acerca-de/estandar-sistemas-humanos /estandar/ 301") < redir.indexOf("/acerca-de/* /nosotros/ 301"), "_redirects legacy estandar rule must precede /acerca-de/*");
   const hc = read(".github/workflows/health-check.yml");

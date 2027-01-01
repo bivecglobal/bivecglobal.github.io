@@ -93,11 +93,11 @@ check("4. B2B SST funnels route cleanly across Home, all 6 country hubs, planes 
   ];
   for (const [rel, iso] of sstHubs) {
     const main = (read(rel).match(/<main\b[\s\S]*?<\/main>/) || [""])[0];
-    assert(main.includes(`/instituciones/?tab=sst&amp;pais=${iso}#planes`), `${rel} missing B2B pricing/proforma CTA for ${iso}`);
+    assert(main.includes(`/planes/?para=empresa&amp;pais=${iso}`), `${rel} missing B2B pricing/proforma CTA for ${iso}`);
   }
   const nom = read("nom-035/index.html");
   assert(/<div class="cta-row">\s*<a href="\/app\/\?view=grupos&amp;inst=nom035&amp;mode=register" class="btn"/.test(nom), "nom-035 primary CTA must be Evaluar mi empresa matching H1");
-  assert(!exists("planes/index.html") && read("_redirects").includes("/planes/ /instituciones/#planes 301"), "planes/ must redirect via _redirects without shadowing HTML stub");
+  assert(exists("planes/index.html") && !/^\/planes\/? /m.test(read("_redirects")), "planes/ must be a real page, never redirected");
   const redir = read("_redirects");
   assert(exists("en/tools/index.html") && (redir.match(/^\/de\/\* \/en\/studio\/ 301$/gm) || []).length === 1, "_redirects missing /de/tools/ rule or /en/tools/ hub missing");
 });

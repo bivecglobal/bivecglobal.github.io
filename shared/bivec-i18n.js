@@ -26,8 +26,8 @@
     datasets:     { es: null,                            pt: "/pt/dados-abertos/",                      en: "/en/datasets/",                           fr: "/fr/donnees-ouvertes/" },
     account:      { es: "/app/",                         pt: "/pt/conta/",                              en: "/en/account/",                            fr: "/fr/compte/" },
     forgot:       { es: "/app/#forgot",                  pt: "/pt/conta/#forgot",                       en: "/en/account/#forgot",                     fr: "/fr/compte/#forgot" },
-    pricing:      { es: "/instituciones/#planes",        pt: "/pt/planos/",                             en: "/en/plans/",                              fr: "/fr/tarifs/" },
-    plansBase:    { es: "/instituciones/",               pt: "/pt/planos/",                             en: "/en/plans/",                              fr: "/fr/tarifs/" },
+    pricing:      { es: "/planes/",        pt: "/pt/planos/",                             en: "/en/plans/",                              fr: "/fr/tarifs/" },
+    plansBase:    { es: "/planes/",               pt: "/pt/planos/",                             en: "/en/plans/",                              fr: "/fr/tarifs/" },
     volunteer:    { es: "/voluntariado/",                pt: "/pt/voluntariado/",                       en: "/en/volunteering/",                       fr: "/fr/benevolat/" },
     crisisChat:   { es: "/segunda-mirada/",              pt: "/pt/voluntariado/apoio-em-crise/",        en: "/en/volunteering/crisis-chat/",           fr: "/fr/benevolat/soutien-en-crise/" },
     privacy:      { es: "/privacidad/",                  pt: "/pt/privacidade/",                        en: "/en/privacy/",                            fr: "/fr/confidentialite/" },
@@ -87,7 +87,7 @@
     hasNative: function (key, lang) { return Boolean(route(key, lang)); },
     accountUrl: function (lang) { return route("account", lang) || "/app/"; },
     forgotUrl: function (lang) { return route("forgot", lang) || "/app/#forgot"; },
-    plansUrl: function (lang) { return route("pricing", lang) || "/instituciones/#planes"; }
+    plansUrl: function (lang) { return route("pricing", lang) || "/planes/"; }
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

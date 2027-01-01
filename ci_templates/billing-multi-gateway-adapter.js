@@ -139,7 +139,7 @@ export async function createHostedCheckoutSession(env, { plan, email, returnUrl,
     const desc = plan === "pro_annual"
       ? "BIVEC Pro Anual (grupos hasta 2.000 + Carpetas PRL)"
       : "Pase de Estudio BIVEC (pago unico)";
-    const cancelUrl = String(returnUrl || "https://somosbivec.com/instituciones/#planes").replace(/paid=1/g, "status=cancelled");
+    const cancelUrl = String(returnUrl || "https://somosbivec.com/planes/").replace(/paid=1/g, "status=cancelled");
     const orderRes = await fetch(`${base}/v2/checkout/orders`, {
       method: "POST",
       headers: {

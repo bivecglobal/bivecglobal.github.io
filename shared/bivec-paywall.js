@@ -716,7 +716,7 @@
       pdfDescSuffix: " - Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días.",
       pdfPriv: "Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú, Ley 19.628 Chile y RGPD España).",
       pdfPayPrefix: "Instrucciones de pago y activación: ",
-      pdfPayNote: "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código {CODE}. Garantía de reembolso completo de 14 días calendario."
+      pdfPayNote: "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/planes/ o activación asistida vía lab@somosbivec.com indicando el código {CODE}. Garantía de reembolso completo de 14 días calendario."
     },
     pt: {
       close: "Fechar", back: "← Voltar", continueBtn: "Continuar", backPlan: "← Voltar ao plano",
@@ -1432,7 +1432,7 @@
         close(true);
         try { await cb(res); } catch (e) { console.warn("[BIVEC Paywall] onUnlocked callback error:", e); }
       }, 850);
-    } else if (_ctx.fromCheckoutReturn && (/^planes_/.test(retSrc) || /^\/(instituciones|en\/plans|pt\/planos|fr\/tarifs)\/?$/i.test(retPath))) {
+    } else if (_ctx.fromCheckoutReturn && (/^planes_/.test(retSrc) || /^\/(instituciones|planes|en\/plans|pt\/planos|fr\/tarifs)\/?$/i.test(retPath))) {
       const dest = retPath.startsWith("/en/") ? "/en/account/"
         : retPath.startsWith("/pt/") ? "/pt/conta/"
         : retPath.startsWith("/fr/") ? "/fr/compte/"
