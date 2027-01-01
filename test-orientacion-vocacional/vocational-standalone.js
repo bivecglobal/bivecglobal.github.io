@@ -88,7 +88,7 @@
     big5T: { N: 50, E: 50, O: 50, A: 50, C: 50 },
     lastResult: null,
     classroomRecords: [],
-    courseCode: "CURSO-2026",
+    courseCode: "MI-CURSO",
     adultEdu: "",
     adultPgi: null,
     submissionId: "voc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8),
@@ -2946,7 +2946,7 @@
     var defAlias = "EST-" + (n < 10 ? "00" + n : (n < 100 ? "0" + n : String(n)));
     var alias = (el("vocClassAliasInp")?.value || "").trim() || defAlias;
     var wave = (el("vocClassWaveSel")?.value || "T1").toUpperCase();
-    state.courseCode = (el("vocCourseCodeInp")?.value || "CURSO-2026").trim();
+    state.courseCode = (el("vocCourseCodeInp")?.value || "MI-CURSO").trim();
     state.classroomRecords.push({
       alias: alias,
       wave: wave,
