@@ -540,7 +540,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const medMs = clar.map(x => x.ms).sort((a, c) => a - c)[Math.floor(clar.length / 2)] || 0;
         const okCtrl = !ctrlRow || ctrlRow.value >= 1;
         const notAllConfused = realClar.filter(x => x.value <= 1).length >= Math.ceil(realClar.length * 0.45);
-        const qOk = okCtrl && notAllConfused && medMs >= 1100 ? 1 : 0;
+        const qOk = calidad = okCtrl && notAllConfused && medMs >= 1100 ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -553,7 +553,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
         const medMs = aud.map(x => x.ms).sort((a, c) => a - c)[Math.floor(aud.length / 2)] || 0;
         const vals = new Set(aud.map(x => x.value)).size;
         const okCtrl = !ctrlRow || ctrlRow.value >= 1;
-        const qOk = okCtrl && vals >= 2 && medMs >= 1500 ? 1 : 0;
+        const qOk = calidad = okCtrl && vals >= 2 && medMs >= 1500 ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -567,13 +567,14 @@ export async function onRequest({ request, env, params, waitUntil }) {
       } else if (own.some(x => esCr(x.q))) {
         const e = evalua(own);
         if (e.completa) {
+          calidad = e.calidad;
           await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(e.calidad, b.sid).run();
           if (!b.test && e.calidad === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.cr = null; memCache.crAt = 0; }
         }
       } else if (lin.length >= 1) {
         const okCtrl = !linCtrl.length || linCtrl.every(x => x.value === 0);
         const okMs = lin.some(x => x.ms >= 1000);
-        const qOk = okCtrl && okMs ? 1 : 0;
+        const qOk = calidad = okCtrl && okMs ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; }
       }

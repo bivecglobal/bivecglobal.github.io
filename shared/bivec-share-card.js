@@ -84,20 +84,21 @@
   };
   const icon = k => `<svg class="bvc-sh-g" viewBox="0 0 24 24" aria-hidden="true">${GLIFO[k] ? `<path fill="currentColor" d="${GLIFO[k]}"/>` : '<path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>`;
 
-  const CSS = `.bvc-sh{margin:20px 0 6px}#end .bvc-sh-t{margin:0 0 10px;font-weight:700;color:inherit;text-align:center}.bvc-sh-f{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-#end .bvc-sh-f a,#end .bvc-sh-f button{all:unset;box-sizing:border-box;display:grid;align-content:start;justify-items:center;gap:7px;padding:4px 0;font:600 14px/1.2 inherit;font-size:14px;color:#2b2b3a;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-.bvc-sh-f i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;color:#fff;background:var(--r);transition:transform .15s}.bvc-sh-f svg{width:28px;height:28px}.bvc-sh-f :active>i{transform:scale(.92)}
+  const CSS = `.bvc-sh{margin:20px 0 6px}#end .bvc-sh-t{margin:0 0 10px;font-weight:700;color:inherit;text-align:center}.bvc-sh-f{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#end .bvc-sh-f a,#end .bvc-sh-f button{all:unset;box-sizing:border-box;display:grid;align-content:start;justify-items:center;gap:6px;padding:4px 0;font:600 12.5px/1.2 inherit;font-size:12.5px;color:#2b2b3a;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.bvc-sh-f i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;background:var(--r);transition:transform .15s}.bvc-sh-f svg{width:24px;height:24px}.bvc-sh-f :active>i{transform:scale(.92)}
 #end .bvc-sh-f a:focus-visible,#end .bvc-sh-f button:focus-visible{outline:3px solid #1f6feb;outline-offset:2px;border-radius:12px}#end .bvc-sh-f button:disabled{opacity:.5}
 #end button.bvc-sh-c{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:11px 4px;margin-top:6px;text-align:center;font-size:15px;font-weight:600;color:#2b2b3a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#end button.bvc-sh-c:focus-visible{outline:3px solid #1f6feb}
 #end .bvc-sh-m{margin:10px 0 0;font-size:15px;text-align:center}#end .bvc-sh-m:empty{display:none}#end .cred b{margin-top:9px}.bvc-sh-g{flex:none}a>.bvc-sh-g{width:22px;height:22px;margin-right:10px}.bvc-sh-f .bvc-sh-g{margin:0}`;
 
-  /** Una fila de iconos: se reconoce la red sin leer. wa = texto de invitación; trae el enlace que también usa Facebook. */
-  function buttons(wa) {
+  /** Una fila de iconos: se reconoce la red sin leer. wa = texto de invitación; liUrl = enlace verificable para LinkedIn. */
+  function buttons(wa, liUrl) {
     if (!document.getElementById("bvcShCss")) document.head.insertAdjacentHTML("beforeend", `<style id="bvcShCss">${CSS}</style>`);
     const liga = (/https:\/\/\S+/.exec(wa || "") || ["https://somosbivec.com/voluntariado/"])[0];
     const a = (k, c, t, h) => `<a href="${h}" target="_blank" rel="noopener"><i style="--r:${c}">${icon(k)}</i>${t}</a>`;
     const b = (k, c, t, fmt) => `<button type="button" data-do="img" data-fmt="${fmt}"><i style="--r:${c}">${icon(k)}</i>${t}</button>`;
     return `<div class="bvc-sh"><p class="bvc-sh-t">${TX[0]}</p><div class="bvc-sh-f">` +
+      a("linkedin", "#0a66c2", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(liUrl || liga)}`) +
       a("whatsapp", "#1da851", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(wa || liga)}`) +
       b("instagram", "linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)", "Instagram", "9x16") +
       a("facebook", "#1877f2", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(liga)}`) +

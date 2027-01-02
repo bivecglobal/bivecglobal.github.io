@@ -22,7 +22,7 @@
   try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "inicio" && Date.now() - o.at < 6048e5 && !qs.has("nuevo")) s = o; } catch {}
   {
     const rawDe = qs.get("de") || "", rawPais = qs.get("pais") || "";
-    const m = /^li_([a-z]{2})$/i.exec(rawDe) || /^([a-z]{2})$/i.exec(rawPais);
+    const m = /^([a-z]{2})$/i.exec(rawPais) || /^li_([a-z]{2})(?:[_-]|$)/i.exec(rawDe);
     if (!s.country && m && PAIS[m[1].toUpperCase()]) s.country = m[1].toUpperCase();
   }
   window.BVSigue?.rellena(s);
@@ -36,7 +36,7 @@
     let z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
     const T = { "America/Guayaquil": "EC", "America/Bogota": "CO", "America/Lima": "PE", "America/La_Paz": "BO", "America/Caracas": "VE", "America/Santiago": "CL", "America/Asuncion": "PY", "America/Montevideo": "UY", "Europe/Madrid": "ES", "America/Mexico_City": "MX" }[z];
     fetch("https://api.somosbivec.com/api/geo").then(r => r.ok ? r.json() : null).catch(() => null).then(g => {
-      const c = String(g?.country || g?.country_code || "").toUpperCase(); if (s.country || s.v !== "inicio" && s.v !== "quien") return;
+      const c = String(g?.country_iso || g?.country || g?.country_code || "").toUpperCase(); if (s.country || s.v !== "inicio" && s.v !== "quien") return;
       s.country = PAIS[c] ? c : T || ""; if ($("pais") && s.country) { $("pais").value = s.country; check(); } if (s.country) barra();
     });
   }
@@ -159,7 +159,7 @@
 
   function check() {
     const g = $("go"); if (!g) return;
-    if (s.v === "quien") g.disabled = !(s.country && s.age && s.sex && s.role && (s.role !== "otra" || s.other.trim().length > 2) && s.adult);
+    if (s.v === "quien") g.disabled = !(s.country && s.role && (s.role !== "otra" || s.other.trim().length > 2) && s.adult);
     else if (s.v === "firma") g.disabled = !s.name.trim();
   }
 
@@ -207,7 +207,7 @@
     end.hidden = !isEnd; ui.hidden = isEnd; (isEnd ? ui : end).innerHTML = ""; ui.dataset.v = s.v;
     ["BO", "PY"].forEach(k => { $("t" + k).style.display = s.country === k ? "" : "none"; });
     avance(fin ? 8 : s.v === "t" ? TRAMO[PASO()] - (PASO() === "destape" || PASO() === "reporta" ? 0 : 1) : 0); mus.fiesta(false);
-    $("ella").style.display = ["inicio", "quien", "elvira", "costa"].includes(s.v) ? "" : "none";
+    $("ella").style.display = ["inicio", "quien", "elvira", "lento", "costa"].includes(s.v) ? "" : "none";
     const otros = s.dir.filter(c => c.iso !== s.country); faros(fin ? otros.map(c => c.participaron > 0) : []);
 
     if (s.v === "inicio") {
@@ -222,8 +222,8 @@
           <label class="lb" for="pais">País</label>
           <select id="pais"><option value="">Elige uno de los 22 países</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select>
           <div class="two">
-            <label class="lb">Edad<select id="edad"><option value="">Elige</option>${EDAD.map(x => `<option ${x === s.age ? "selected" : ""}>${x}</option>`).join("")}</select></label>
-            <label class="lb">Sexo<select id="sexo"><option value="">Elige</option>${Object.entries(SEXO).map(([k, v]) => `<option value="${k}" ${k === s.sex ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+            <label class="lb">Edad (opcional)<select id="edad"><option value="">Elige</option>${EDAD.map(x => `<option ${x === s.age ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+            <label class="lb">Sexo (opcional)<select id="sexo"><option value="">Elige</option>${Object.entries(SEXO).map(([k, v]) => `<option value="${k}" ${k === s.sex ? "selected" : ""}>${v}</option>`).join("")}</select></label>
           </div>
           <span class="lb">¿A qué te dedicas?</span>
           <div class="chips">${Object.entries(ROL).map(([k, v]) => `<button type="button" data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div>
@@ -236,6 +236,8 @@
       check();
     } else if (s.v === "elvira") {
       ui.innerHTML = `${topbar()}<div class="pie"><div class="voz up"><p><b>Nerea, la farera</b>${AGUA[s.country] ? AGUA[s.country] + " Veo" : "Desde aquí veo"} una barca en la niebla. Quien va en ella necesita ayuda y no ve mi luz. Son ocho tramos hasta la orilla. En cada uno te pregunto algo y la niebla se abre un poco.</p></div><button class="go" data-do="abrir">Empezar a cruzar</button><p class="sm">Nada es sobre tu salud ni tu historia. Y no llames solo para probar: la línea puede estar atendiendo a alguien.</p></div>`;
+    } else if (s.v === "lento") {
+      ui.innerHTML = `${topbar()}<div class="sheet up"><h2>Vamos con más calma</h2><p>Algunas respuestas llegaron demasiado rápido o no superaron el control de lectura atenta, y así no podemos usarlas ni emitir constancia. Si quieres, inténtalo otra vez leyendo cada tramo con calma.</p><button class="main-btn" data-do="repite">Intentar otra vez</button></div>`;
     } else if (s.v === "t") {
       const [q, caja, ops] = tramo(), n = TRAMO[PASO()];
       ui.innerHTML = `${topbar(`<span class="cta-n">Tramo ${n} de 8</span>`)}
@@ -259,11 +261,11 @@
       const done = s.v === "hecho", paisTag = PAIS[s.country] || "Español";
       const cred = `<div class="cred"><span>BIVEC Open Lab · Estudio abierto en 22 países</span><div><strong>Mapeo Abierto de Acceso y Barreras en Crisis</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Aportó la mirada desde ${esc(paisTag)} sobre si la gente conoce la línea gratuita de ayuda, confía en ella y logra usarla. Contribución abierta en español.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
       if (!done) {
-        end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, perfil y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, para verificación previa)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Mostrar mi nombre en el enlace verificable de LinkedIn y en la lista pública de BIVEC. (Opcional: si no marcas esto, el enlace se muestra anónimo)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, para verificación previa)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p><div id="errAct"></div></div>`;
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o comparte la tarjeta con la línea de ayuda de ${esc(paisTag)}.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">${window.BivecShareCard?.icon("linkedin") || ""}Agregar a mi perfil de LinkedIn</a>${window.BivecShareCard ? window.BivecShareCard.buttons(shareWa()) : '<button class="alt-btn" data-do="img">Guardar o compartir la imagen</button>'}<p>Tu aporte sobre ${esc(paisTag)} quedó registrado. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#lineas">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o comparte la tarjeta con la línea de ayuda de ${esc(paisTag)}.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">${window.BivecShareCard?.icon("linkedin") || ""}Agregar a mi perfil de LinkedIn</a>${window.BivecShareCard ? window.BivecShareCard.buttons(shareWa(), vu) : '<button class="alt-btn" data-do="img">Guardar o compartir la imagen</button>'}<p>Tu aporte sobre ${esc(paisTag)} quedó registrado. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><div class="avi" id="avi" style="margin-top:22px"><h3 style="margin:0 0 8px;font-size:18px">¿Te avisamos?</h3><label>Avísame cuando salgan los resultados de mi país o haya algo nuevo que revisar.<input id="mail" type="text" inputmode="email" autocomplete="email" maxlength="120" placeholder="tu correo (opcional)"></label><button class="alt-btn" data-do="aviso">Avisarme</button><p class="sm" id="aviP" role="status" style="text-align:left;color:#475569;margin-top:8px">Se guarda aparte de tus respuestas y solo se usa para avisarte.</p></div><p><a href="/segunda-mirada/resultados/#lineas">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
         window.BivecShareCard?.fiesta(s.cert, "lineas");
         window.BVSigue?.pinta($("sig"), "lineas", s, { pais: s.country && s.country !== "XX" ? PAIS[s.country] : "", rol: s.role });
       }
@@ -284,12 +286,14 @@
     setTimeout(async () => {
       if (!ult) { busy = false; s.k++; return draw(); }
       await envio; s.stage = 1;
+      let savedRes = null;
       for (let k = 0; ; k++) {
-        try { await save(); break; } catch (err) {
+        try { savedRes = await save(); break; } catch (err) {
           if (k < 2) { await new Promise(r => setTimeout(r, 850)); continue; }
           busy = false; $("opts")?.classList.remove("locked"); if ($("err")) $("err").textContent = "No se pudo guardar. Revisa tu conexión y vuelve a tocar tu respuesta."; return;
         }
       }
+      if (savedRes?.calidad === 0) { busy = false; s.v = "lento"; return draw(); }
       try { const r = await fetch(API + "crisis?pais=" + s.country), d = await r.json(); if (d.ok) s.foto = d; } catch {}
       busy = false; s.v = "costa"; draw();
     }, calma ? 150 : pasa ? 620 : 300);
@@ -350,17 +354,38 @@
       }
     }
 
+    if (D.do === "repite") {
+      s.sid = newId(); s.k = 0; s.r = {}; s.mez = {}; s.peek = false; s.pend = []; s.stage = 0; s.foto = null; s.v = "quien"; tone(); return draw();
+    }
+
     if (D.do === "hecho") {
-      busy = true; b.disabled = true; b.textContent = "Emitiendo constancia…"; if ($("err")) $("err").textContent = "";
+      busy = true; b.disabled = true; b.textContent = "Emitiendo constancia…"; if ($("err")) $("err").textContent = ""; if ($("errAct")) $("errAct").innerHTML = "";
+      let st = 0;
       try {
         const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, mode: "lineas", name: s.name, pub: s.pub, link: s.link }) });
+        st = r.status;
         const d = await r.json(); if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo emitir la constancia.");
         s.cert = d.cert; s.autoOk = !!d.auto_approved; s.v = "hecho"; busy = false; mus.fx("nota", 7); return draw();
       } catch (err) {
         busy = false; b.disabled = false; b.textContent = "Recibir mi constancia";
         if ($("err")) $("err").textContent = err.message || "Sin conexión. Intenta otra vez.";
+        if ((st === 422 || /lectura atenta/i.test(err.message || "")) && $("errAct")) $("errAct").innerHTML = '<button type="button" class="alt-btn" data-do="repite">Repetir desde cero con calma</button>';
         return;
       }
+    }
+
+    if (D.do === "aviso") {
+      const p = $("aviP"), mail = ($("mail")?.value || "").trim();
+      if (!mail) { if (p) p.textContent = "Escribe tu correo primero."; return $("mail")?.focus(); }
+      busy = true; b.disabled = true;
+      try {
+        const r = await fetch(API + "aviso", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: mail, country: s.country, test: TEST }) });
+        const d = await r.json(); if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo guardar.");
+        if ($("avi")) $("avi").innerHTML = '<p role="status"><strong>Listo, te avisaremos.</strong> Para salir de la lista, escribe a lab@somosbivec.com.</p>';
+      } catch (err) {
+        b.disabled = false; if (p) p.textContent = err.message || "No se pudo guardar. Intenta otra vez.";
+      }
+      busy = false; return;
     }
 
     if (D.do === "img") {
