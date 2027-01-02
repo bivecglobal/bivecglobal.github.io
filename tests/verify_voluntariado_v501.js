@@ -26,8 +26,8 @@ const read = rel => fs.readFileSync(path.join(R, rel), "utf8");
     const h1Text = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "";
     assert(h.h1.test(h1Text), `${h.rel}: H1 missing curiosity-led 2:30 a.m. hook`);
     assert(!h.ban.test(html), `${h.rel}: contains banned court-ordered/préfecture phrasing`);
-    assert(html.includes("voluntariado.css?v=20270102v501"), `${h.rel}: CSS cache-buster not v501`);
-    assert(html.includes("siguiente.js?v=20270102v501"), `${h.rel}: siguiente.js cache-buster not v501`);
+    assert(/voluntariado\.css\?v=20270102v50[12]/.test(html), `${h.rel}: CSS cache-buster not v501/v502`);
+    assert(/siguiente\.js\?v=20270102v50[12]/.test(html), `${h.rel}: siguiente.js cache-buster not v501/v502`);
     assert(html.includes("vp-bar"), `${h.rel}: missing universal metadata bar (.vp-bar)`);
   }
   for (const rel of ["en/volunteering/index.html", "pt/voluntariado/index.html", "fr/benevolat/index.html"]) {
@@ -77,7 +77,7 @@ const read = rel => fs.readFileSync(path.join(R, rel), "utf8");
     const html = read(rel);
     assert(!html.includes("@keyframes shine"), `${rel}: holographic shine animation must be removed`);
     assert(html.includes(".mir-pills") && html.includes(".scope-note"), `${rel}: missing N=1 mirror CSS classes`);
-    assert(html.includes("bivec-share-card.js?v=20270102v501"), `${rel}: share-card cache-buster not v501`);
+    assert(/bivec-share-card\.js\?v=20270102v50[12]/.test(html), `${rel}: share-card cache-buster not v501/v502`);
   }
 }
 

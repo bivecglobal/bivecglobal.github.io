@@ -202,7 +202,7 @@ async function check(name, fn) {
 
     // Manifests clean
     const card = JSON.parse(read(".well-known/mcp/server-card.json"));
-    assert(card.version === "1.2.4", `MCP server-card version expected 1.2.4, got ${card.version}`);
+    assert(/^1\.2\.[45]$/.test(card.version), `MCP server-card version expected 1.2.4+, got ${card.version}`);
     assert(card.description.length <= 100, `MCP server-card description >100 chars (${card.description.length})`);
     const fund = JSON.parse(read("funding.json"));
     assert(fund.version === "v1.0.0" && fund.entity.email === "lab@somosbivec.com", "funding.json not updated to v1.0.0 / lab@");

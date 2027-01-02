@@ -30,7 +30,7 @@
       "https://orcid.org/0009-0001-3526-946X"
     ]
   },
-  "version": "1.2.4",
+  "version": "1.2.5",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,

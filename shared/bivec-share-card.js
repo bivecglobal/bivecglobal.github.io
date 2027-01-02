@@ -91,14 +91,16 @@
 #end button.bvc-sh-c{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:11px 4px;margin-top:6px;text-align:center;font-size:15px;font-weight:600;color:#2b2b3a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#end button.bvc-sh-c:focus-visible{outline:3px solid #1f6feb}
 #end .bvc-sh-m{margin:10px 0 0;font-size:15px;text-align:center}#end .bvc-sh-m:empty{display:none}#end .cred b{margin-top:9px}.bvc-sh-g{flex:none}a>.bvc-sh-g{width:22px;height:22px;margin-right:10px}.bvc-sh-f .bvc-sh-g{margin:0}`;
 
+  const LI_POST = { en: "Post", pt: "Publicar", fr: "Publier" }[(global.document?.documentElement.lang || "es").slice(0, 2)] || "Publicar";
+
   /** Una fila de iconos: se reconoce la red sin leer. wa = texto de invitación; liUrl = enlace verificable para LinkedIn. */
   function buttons(wa, liUrl) {
     if (!document.getElementById("bvcShCss")) document.head.insertAdjacentHTML("beforeend", `<style id="bvcShCss">${CSS}</style>`);
     const liga = (/https:\/\/\S+/.exec(wa || "") || ["https://somosbivec.com/voluntariado/"])[0];
-    const a = (k, c, t, h) => `<a href="${h}" target="_blank" rel="noopener"><i style="--r:${c}">${icon(k)}</i>${t}</a>`;
+    const a = (k, c, t, h, al) => `<a href="${h}" target="_blank" rel="noopener"${al ? ` aria-label="${al}"` : ""}><i style="--r:${c}">${icon(k)}</i>${t}</a>`;
     const b = (k, c, t, fmt) => `<button type="button" data-do="img" data-fmt="${fmt}"><i style="--r:${c}">${icon(k)}</i>${t}</button>`;
     return `<div class="bvc-sh"><p class="bvc-sh-t">${TX[0]}</p><div class="bvc-sh-f">` +
-      a("linkedin", "#0a66c2", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(liUrl || liga)}`) +
+      a("linkedin", "#0a66c2", LI_POST, `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(liUrl || liga)}`, "LinkedIn") +
       a("whatsapp", "#1da851", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(wa || liga)}`) +
       b("instagram", "linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)", "Instagram", "9x16") +
       a("facebook", "#1877f2", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(liga)}`) +

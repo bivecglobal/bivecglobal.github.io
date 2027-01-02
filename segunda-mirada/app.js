@@ -166,7 +166,7 @@ function draw() {
   } else {
     cam(-1);
     if (s.v === "fin") {
-      end.innerHTML = `<div class="up"><h2>Tu lectura clínica y comparación</h2><p class="res">En los ${s.r.length} mensajes marcaste: ${RISK.map((x, k) => `<b style="background:${K[k]}">${s.r.filter(y => y === k).length} ${x[0]}</b>`).join(" ")}</p>${mirrorHtml()}<div id="esAi"></div><h3 class="us">Tú vs. IA de referencia y criterio clínico</h3><p id="esPie">Comparando…</p><ul class="es" id="es"></ul><div id="esKey"></div><button data-do="firma">Recibir mi constancia</button>${optBoxHtml()}<p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si algo de esto te tocó de cerca, puedes hablar con alguien ahora: <span class="ayl">${ayuda()}</span></p></div>`;
+      end.innerHTML = `<div class="up"><h2>Tu lectura clínica y comparación</h2><p class="res">En los ${s.r.length} mensajes marcaste: ${RISK.map((x, k) => `<b style="background:${K[k]}">${s.r.filter(y => y === k).length} ${x[0]}</b>`).join(" ")}</p>${mirrorHtml()}<div id="esAi"></div><h3 class="us">Tú vs. IA de referencia y criterio clínico</h3><p id="esPie">Comparando…</p><ul class="es" id="es"></ul><div id="esKey"></div><button data-do="firma">Recibir mi constancia</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si algo de esto te tocó de cerca, puedes hablar con alguien ahora: <span class="ayl">${ayuda()}</span></p></div>`;
       espejo();
     } else if (s.v === "finc") {
       const c = s.charla, n = c.nombre.split(",")[0], d = s.did[c.id] || {}, us = c.id === "raul", L = [

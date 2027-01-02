@@ -48,7 +48,7 @@ const read = rel => fs.readFileSync(path.join(R, rel), "utf8");
     assert(cfg.proof.test(html.match(/<title>([^<]+)<\/title>/i)?.[1] || ""), `${cfg.rel}: <title> lost winning proof noun`);
     assert(html.includes("vp-scope"), `${cfg.rel}: missing non-hour scope filter`);
     assert(html.includes("CC BY-NC 4.0"), `${cfg.rel}: missing CC BY-NC 4.0 commitment`);
-    assert(/voluntariado\.css\?v=20270102v50[01]/.test(html), `${cfg.rel}: missing v500/v501 CSS cache bust`);
+    assert(/voluntariado\.css\?v=20270102v50[012]/.test(html), `${cfg.rel}: missing v500/v501/v502 CSS cache bust`);
   }
 
   // GEO manifests

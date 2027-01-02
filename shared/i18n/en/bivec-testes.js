@@ -410,7 +410,11 @@
         + '<label>Age<input type="number" id="bptAge" min="12" max="110" placeholder="e.g. 28" value="' + esc(state.meta.age) + '"></label>'
         + '<label>Setting<select id="bptAmb">' + ["Self-knowledge / Screening", "Clinical / Psychotherapy", "Research / Thesis", "Workplace / HR", "Education"].map(function (o) { return '<option' + (state.meta.ambito === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label></div></details>'
         + '<label class="bpt-cons" id="bptConsBox"><input type="checkbox" id="bptCons"' + (state.ok ? " checked" : "") + '><span><strong>I am taking part freely and will read each question carefully.</strong> My answers stay on this device and I can stop at any time.</span></label>'
-        + '<label class="bpt-cons bpt-dona"><input type="checkbox" id="bptDona"' + (state.dona ? " checked" : "") + '><span>I am 18 or older and want to add my answers to the English-language research dataset. This is optional. We store the answers, the time per question and the country. Never your name or IP address.</span></label>'
+        + '<label class="bpt-cons bpt-dona"><input type="checkbox" id="bptDona"' + (state.dona ? " checked" : "") + '><span>I am 18 or older and want to add my answers to the English-language research dataset. This is optional. We store the answers, time per question, country, and any optional demographic band below. Never your name or IP address.</span></label>'
+        + '<div id="bptDonaDemo" class="bpt-meta-row" style="margin:.4rem 0 .85rem;' + (state.dona ? "" : "display:none") + '">'
+        + '<label>Age group (optional)<select id="bptAgeBand"><option value="">Prefer not to say</option>' + ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"].map(function (o) { return '<option value="' + o + '"' + (state.ageBand === o ? ' selected' : '') + '>' + o + '</option>'; }).join("") + '</select></label>'
+        + '<label>Sex (optional)<select id="bptSexCode"><option value="">Prefer not to say</option><option value="F"' + (state.sexCode === "F" ? ' selected' : '') + '>Female</option><option value="M"' + (state.sexCode === "M" ? ' selected' : '') + '>Male</option><option value="O"' + (state.sexCode === "O" ? ' selected' : '') + '>Other</option></select></label>'
+        + '<label>Education (optional)<select id="bptEduIsced"><option value="">Prefer not to say</option><option value="sec"' + (state.eduIsced === "sec" ? ' selected' : '') + '>High school or less</option><option value="tec"' + (state.eduIsced === "tec" ? ' selected' : '') + '>Technical / Associate</option><option value="uni"' + (state.eduIsced === "uni" ? ' selected' : '') + '>University / Bachelor</option><option value="pos"' + (state.eduIsced === "pos" ? ' selected' : '') + '>Graduate (Master / PhD)</option></select></label></div>'
         + '<p id="bptErr" class="bpt-err" role="alert"></p>'
         + '<div class="bpt-nav bpt-nav-ini"><button type="button" class="bpt-btn pri" data-act="empezar">' + (nAns ? "Continue (" + nAns + " of " + N + ")" : "Start the test") + '</button>'
         + (!isApplyMode ? '<button type="button" class="bpt-btn sec" id="bptShareTop">Copy link for someone else</button><button type="button" class="bpt-btn sec" data-act="demo">See a sample result</button>' : '')
@@ -486,7 +490,8 @@
     var donado = "";
     function dona() {
       if (!state.dona || donado) return; var c = calidad(); donado = "…";
-      fetch("/api/ops/respuestas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: "en", test: testId, r: spec.items.map(function (x) { return Number(state.ans[x.id]); }), ms: spec.items.map(function (x) { return Math.round(state.rts[x.id] || 0); }), avisos: avisos, adulto: true, id: (global.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)) }) })
+      var ab = state.ageBand || (function (a) { var n = Number(a); return n >= 18 && n <= 24 ? "18-24" : n >= 25 && n <= 34 ? "25-34" : n >= 35 && n <= 44 ? "35-44" : n >= 45 && n <= 54 ? "45-54" : n >= 55 && n <= 64 ? "55-64" : n >= 65 && n <= 110 ? "65+" : ""; })(state.meta.age);
+      fetch("/api/ops/respuestas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: "en", test: testId, r: spec.items.map(function (x) { return Number(state.ans[x.id]); }), ms: spec.items.map(function (x) { return Math.round(state.rts[x.id] || 0); }), avisos: avisos, adulto: true, age_band: ab || undefined, sex_code: state.sexCode || undefined, edu_isced: state.eduIsced || undefined, id: (global.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)) }) })
         .then(function (x) { return x.json(); }).then(function (x) { donado = x.ok ? "Your answers were added to the English dataset. Thank you." : "Your answers could not be added to the dataset."; }).catch(function () { donado = "Your answers could not be added to the dataset."; })
         .then(function () { var t = document.getElementById("bptDonado"); if (t) t.textContent = donado; });
     }
@@ -643,7 +648,11 @@
       if (ag) ag.addEventListener("input", function () { state.meta.age = ag.value.trim(); save(); });
       if (am) am.addEventListener("change", function () { state.meta.ambito = am.value; save(); });
 
-      var dn = document.getElementById("bptDona"); if (dn) dn.addEventListener("change", function () { state.dona = dn.checked; });
+      var dn = document.getElementById("bptDona"), dd = document.getElementById("bptDonaDemo"), ab = document.getElementById("bptAgeBand"), sx = document.getElementById("bptSexCode"), ed = document.getElementById("bptEduIsced");
+      if (dn) dn.addEventListener("change", function () { state.dona = dn.checked; if (dd) dd.style.display = dn.checked ? "" : "none"; });
+      if (ab) ab.addEventListener("change", function () { state.ageBand = ab.value; });
+      if (sx) sx.addEventListener("change", function () { state.sexCode = sx.value; });
+      if (ed) ed.addEventListener("change", function () { state.eduIsced = ed.value; });
       var ck = document.getElementById("bptCons"); if (ck) ck.addEventListener("change", function () { state.ok = ck.checked; document.getElementById("bptConsBox").classList.remove("falta"); document.getElementById("bptErr").textContent = ""; });
       root.querySelectorAll("[data-act]").forEach(function (b) {
         b.addEventListener("click", function () {

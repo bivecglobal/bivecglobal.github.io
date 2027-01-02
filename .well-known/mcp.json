@@ -3,7 +3,7 @@
   "schema_version": "1.0",
   "name": "io.github.bivecglobal/bivec-psychometrics",
   "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Zero-PII Spanish psychometrics, 22-country crisis routing, NOM-035, MDT-58 & APA 7 stats MCP.",
   "websiteUrl": "https://somosbivec.com",
   "homepage": "https://somosbivec.com/",
@@ -22,7 +22,7 @@
   "serverInfo": {
     "name": "io.github.bivecglobal/bivec-psychometrics",
     "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
-    "version": "1.2.4"
+    "version": "1.2.5"
   },
   "capabilities": {
     "tools": { "listChanged": false },
@@ -46,7 +46,7 @@
     {
       "registryType": "pypi",
       "identifier": "bivec-psychometrics",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -113,9 +113,9 @@
     },
     {
       "name": "get_spanish_crisis_lines",
-      "title": "Get Verified 22-Jurisdiction Spanish Crisis Helplines",
-      "description": "Return verified free 24/7 Spanish-language crisis helplines across 22 jurisdictions.",
-      "annotations": { "title": "Get Verified 22-Jurisdiction Spanish Crisis Helplines", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+      "title": "Get 22-Jurisdiction Spanish Crisis Helplines (v2.0.0)",
+      "description": "Return source-audited Spanish-language crisis helplines across 22 national jurisdictions + INT (12 verified 24/7, 4 limited-hours, 3 source-conflict, 1 pending, 2 emergency-only; explicit hours/status/source_url per line; never falls back to US 988).",
+      "annotations": { "title": "Get 22-Jurisdiction Spanish Crisis Helplines (v2.0.0)", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
     },
     {
       "name": "score_vocational_holland",

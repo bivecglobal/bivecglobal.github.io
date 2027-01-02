@@ -3,7 +3,7 @@
   "name_for_human": "BIVEC Psychometrics",
   "name_for_model": "bivec_psychometrics",
   "description_for_human": "Zero-PII deterministic Spanish psychometrics, Hispanic norms (N=275,908), 22-country crisis helplines, HL7 FHIR R4 / LOINC, and APA 7 statistics.",
-  "description_for_model": "Deterministic psychometric scoring and clinical safety API by BIVEC Open Lab (0 PII). Score PHQ-9, PHQ-8, GAD-7, PHQ-ADS, Big Five IPIP-NEO-120, Holland O*NET Mini-IP RIASEC, Burnout CBI-19, Rosenberg RSES-10, Mexico NOM-035, Ecuador MDT-58, compute APA 7 statistics (Aiken V, Lawshe CVR, Kappa, Cronbach Alpha, Cochran N), generate HL7 FHIR R4 / LOINC bundles, look up Hispanic empirical norms (N=275,908), and retrieve verified 24/7 crisis helplines across 22 Spanish-speaking jurisdictions.",
+  "description_for_model": "Deterministic psychometric scoring and clinical safety API by BIVEC Open Lab (0 PII). Score PHQ-9, PHQ-8, GAD-7, PHQ-ADS, Big Five IPIP-NEO-120, Holland O*NET Mini-IP RIASEC, Burnout CBI-19, Rosenberg RSES-10, Mexico NOM-035, Ecuador MDT-58, compute APA 7 statistics (Aiken V, Lawshe CVR, Kappa, Cronbach Alpha, Cochran N), generate HL7 FHIR R4 / LOINC bundles, look up Hispanic empirical norms (N=275,908), and retrieve source-audited Spanish crisis helplines across 22 national jurisdictions + INT (with explicit 24/7 vs limited hours, conflict/pending status, and source_url).",
   "auth": {
     "type": "none"
   },
