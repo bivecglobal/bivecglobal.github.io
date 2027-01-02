@@ -132,7 +132,7 @@
     {
       "name": "score_cbi_19",
       "title": "Score Copenhagen Burnout Inventory (CBI-19)",
-      "description": "Deterministically score Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v1.0) with 3 independent subscales (PB, WB, CB), wb7 reverse scoring, and PB >= 75 safety trigger.",
+      "description": "Deterministically score Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v1.0) with 3 independent subscales (PB, WB, CB), wb7 reverse scoring, and PB >= 75 safety trigger (local Python SDK stdio tool name: score_cbi19).",
       "annotations": { "title": "Score Copenhagen Burnout Inventory (CBI-19)", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
     },
     {

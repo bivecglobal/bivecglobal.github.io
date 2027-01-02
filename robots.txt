@@ -6,6 +6,11 @@ Allow: /
 Allow: /api/ops/mirada/resumen-publico
 Allow: /api/ops/latam-pulse
 Disallow: /api/
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /LICENSE
+Disallow: /opencode.json
+Disallow: /orientacion-vocacional/data/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: GPTBot

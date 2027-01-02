@@ -1,10 +1,23 @@
 {
   "protocolVersion": "1.0",
   "name": "BIVEC Open Lab Psychometrics Agent",
-  "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 6 countries (MX, EC, CO, PE, CL, ES), and APA 7 statistical calculation agent.",
+  "description": "Zero-PII deterministic psychometrics in 4 languages (ES, PT-BR, EN, FR), BIVEC-PSY v1.0 clinical AI safety routing (22 Hispanic jurisdictions + international crisis lines), occupational psychosocial compliance across 7 countries (BR NR-1, MX NOM-035, EC MDT-58, CO, PE, CL, ES), and browser-local APA 7 biostatistics, meta-analysis, bibliometrics, and 0-PII sociogram/ONA agent.",
   "url": "https://api.somosbivec.com/mcp",
+  "supportedInterfaces": [
+    {
+      "url": "https://api.somosbivec.com/mcp",
+      "protocolBinding": "MCP_STREAMABLE_HTTP",
+      "protocolVersion": "2025-11-25"
+    },
+    {
+      "url": "https://api.somosbivec.com/v1",
+      "protocolBinding": "HTTP_JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
   "iconUrl": "https://somosbivec.com/logo-bivec-512.png",
   "documentationUrl": "https://somosbivec.com/developers/",
+  "jwksUri": "https://somosbivec.com/.well-known/jwks.json",
   "provider": {
     "organization": "BIVEC Open Lab",
     "url": "https://somosbivec.com/",
@@ -21,10 +34,25 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "stateTransitionHistory": false
+    "stateTransitionHistory": false,
+    "extendedAgentCard": false
   },
   "defaultInputModes": ["application/json"],
   "defaultOutputModes": ["application/json"],
+  "securitySchemes": {
+    "apiKeyHeader": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-API-Key",
+      "description": "Optional commercial API key for high-volume endpoints; public MCP & sandbox tools require no authentication."
+    }
+  },
+  "security": [
+    {},
+    {
+      "apiKeyHeader": []
+    }
+  ],
   "authentication": {
     "schemes": ["none", "apiKey"]
   },
@@ -38,26 +66,26 @@
     {
       "id": "score-personality-vocational-burnout-es",
       "name": "Big Five BF-ES, Holland O*NET Mini-IP, Burnout CBI-19 & Rosenberg RSES-10",
-      "description": "120-item Big Five (30 facets), 30-item Holland RIASEC with 6-country official graduate labor crosswalk, 19-item Copenhagen Burnout Inventory, and 10-item Rosenberg Self-Esteem Scale.",
+      "description": "120-item Big Five (30 facets), 30-item Holland RIASEC with 6-country official graduate labor crosswalk, 19-item Copenhagen Burnout Inventory (score_cbi19 / score_cbi_19), and 10-item Rosenberg Self-Esteem Scale.",
       "tags": ["big-five", "riasec", "burnout", "cbi-19", "rosenberg", "multilingual"]
     },
     {
       "id": "score-occupational-latam-compliance",
-      "name": "6-Country Occupational Psychosocial Risk Suites (MX, EC, CO, PE, CL, ES)",
-      "description": "Mexico NOM-035-STPS-2018, Ecuador MDT-58 / SUT, Colombia Res. 2764, Peru SUNAFIL / Ley 29783, Chile CEAL-SM / Ley Karin, and Spain F-PSICO 4.1 INSST technical calculation support.",
-      "tags": ["nom-035", "mexico", "mdt-58", "ecuador", "colombia", "peru", "chile", "spain", "occupational-health"]
+      "name": "7-Country Occupational Psychosocial Risk Suites (BR, MX, EC, CO, PE, CL, ES)",
+      "description": "Brazil NR-1 HSE-IT (Portaria 1.419/2024, LGPD k>=5), Mexico NOM-035-STPS-2018, Ecuador MDT-58 / SUT, Colombia Res. 2764, Peru SUNAFIL / Ley 29783, Chile CEAL-SM / Ley Karin, and Spain F-PSICO 4.1 INSST technical calculation support.",
+      "tags": ["nr-1", "brazil", "nom-035", "mexico", "mdt-58", "ecuador", "colombia", "peru", "chile", "spain", "occupational-health"]
     },
     {
       "id": "eval-bivec-psy-and-network-health",
-      "name": "BIVEC-PSY v1.0 AI Safety & Zero-Text Support Network Health",
-      "description": "480-scenario synthetic AI clinical safety taxonomy (BIVEC-01 to BIVEC-08) and zero-text peer-support network fragility analyzer.",
-      "tags": ["bivec-psy", "ai-safety", "network-analysis", "zero-pii"]
+      "name": "BIVEC-PSY v1.0 AI Safety, EBICglasso Psychometric Networks & 0-PII Support Networks",
+      "description": "480-scenario synthetic AI clinical safety taxonomy (BIVEC-01 to BIVEC-08), EBICglasso symptom network & bridge centrality estimator, zero-text peer-support fragility analyzer, and 0-PII classroom/ONA sociogram suite.",
+      "tags": ["bivec-psy", "ai-safety", "network-analysis", "ebicglasso", "sociogram", "zero-pii"]
     },
     {
       "id": "calc-psychometric-stats-apa7",
-      "name": "Deterministic Thesis & Psychometric Statistics (APA 7 / ABNT / ISO 690)",
-      "description": "Aiken V (+95% Penfield-Miller CI), Lawshe CVR (Wilson 2012), Cohen/Fleiss Kappa, Cronbach Alpha, McDonald Omega, and Cochran sample size.",
-      "tags": ["statistics", "apa7", "abnt", "iso690", "aiken-v", "lawshe-cvr", "cohen-kappa", "cronbach"]
+      "name": "Deterministic Biostatistics, Meta-Analysis (R metafor) & Bibliometrics (APA 7 / ABNT)",
+      "description": "Aiken V (+95% CI), Lawshe CVR, Cohen/Fleiss Kappa, Cronbach Alpha, McDonald Omega, Cochran sample size, REML/HKSJ meta-analysis (Forest/Funnel/Egger), and Scopus/WoS/OpenAlex Louvain & Callon bibliometric mapping.",
+      "tags": ["statistics", "apa7", "abnt", "meta-analysis", "bibliometrics", "aiken-v", "cronbach"]
     }
   ],
   "interfaces": {
@@ -68,6 +96,7 @@
     "pypi": "https://pypi.org/project/bivec-psychometrics/",
     "llmsTxt": "https://somosbivec.com/llms.txt",
     "aiCatalog": "https://somosbivec.com/.well-known/ai-catalog.json",
-    "codemeta": "https://somosbivec.com/codemeta.json"
+    "codemeta": "https://somosbivec.com/codemeta.json",
+    "jwks": "https://somosbivec.com/.well-known/jwks.json"
   }
 }

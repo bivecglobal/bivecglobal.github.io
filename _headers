@@ -30,37 +30,11 @@ https://:branch.:project.pages.dev/*
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=3600
 
-/.well-known/*.json
-  Content-Type: application/json; charset=utf-8
-
-/.well-known/security.txt
-  Content-Type: text/plain; charset=utf-8
-
 /.well-known/funding-manifest-urls
   Content-Type: text/plain; charset=utf-8
 
-/.well-known/agent-skills/bivec-psychometrics/SKILL.md
-  ! Content-Type
-  Content-Type: text/markdown; charset=utf-8
-
-/funding.json
-  ! Cache-Control
-  ! CDN-Cache-Control
-  ! Vary
-  ! Cross-Origin-Resource-Policy
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-
-/llms.txt
-  ! Vary
-  ! Cross-Origin-Resource-Policy
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
-  Content-Type: text/markdown; charset=utf-8
-
-/llms-full.txt
+# Consolida /llms.txt y /llms-full.txt en una sola regla
+/llms*.txt
   ! Vary
   ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
@@ -161,7 +135,7 @@ https://:branch.:project.pages.dev/*
 /test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf
   Link: <https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/>; rel="canonical"
 
-# Panel privado, rutas API, archivos de repositorio y ruta heredada de archivos vocacionales
+# Panel privado, rutas API y markdown interno (con excepción explícita para SKILL.md después de /*.md)
 /app/*
   ! CDN-Cache-Control
   X-Robots-Tag: noindex, nofollow
@@ -172,41 +146,25 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
   CDN-Cache-Control: no-store
 
-/orientacion-vocacional/archivos/*
+/*.md
   X-Robots-Tag: noindex, nofollow
 
-/README.md
-  X-Robots-Tag: noindex, nofollow
+/.well-known/agent-skills/bivec-psychometrics/SKILL.md
+  ! X-Robots-Tag
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
 
-/LICENSE
-  X-Robots-Tag: noindex, nofollow
-
-/AGENTS.md
-  X-Robots-Tag: noindex, nofollow
-
-/opencode.json
-  X-Robots-Tag: noindex, nofollow
-
-/tests/*
-  X-Robots-Tag: noindex, nofollow
-
-# PDFs anexos/espejo secundarios: noindex, follow (evita canibalizar guías HTML en Google y Bing, conserva autoridad)
+# PDFs anexos secundarios consolidados: noindex, follow (conserva autoridad sin canibalizar guías HTML)
 /test-orientacion-vocacional/archivos/Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf
   X-Robots-Tag: noindex, follow
 
 /test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
   X-Robots-Tag: noindex, follow
 
-/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf
+/*/archivos/*Anexo2*.pdf
   X-Robots-Tag: noindex, follow
 
-/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
+/*/archivos/*Anexo3*.pdf
   X-Robots-Tag: noindex, follow
 
 # Excluir archivos crudos de datos/plantillas de SERPs (siguen descargándose 200 OK)
@@ -258,13 +216,10 @@ https://:branch.:project.pages.dev/*
 /*.R
   X-Robots-Tag: noindex, nofollow
 
-/*.r
-  X-Robots-Tag: noindex, nofollow
-
 /*.py
   X-Robots-Tag: noindex, nofollow
 
-# Manifiestos públicos JSON (catalog.json, instruments.json, tools.json, codemeta.json) SÍ indexables y CORS abierto sin duplicación
+# Manifiestos públicos JSON (catalog.json, instruments.json, tools.json, codemeta.json, funding.json) SÍ indexables y CORS abierto
 /*.json
   ! Vary
   ! Access-Control-Allow-Origin
@@ -272,17 +227,8 @@ https://:branch.:project.pages.dev/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
-# Claves y datasets internos JSON dentro de carpetas de archivos: noindex
-/test-big-five-es/archivos/*.json
-  X-Robots-Tag: noindex, nofollow
-
-/test-phq-gad-es/archivos/*.json
-  X-Robots-Tag: noindex, nofollow
-
-/test-orientacion-vocacional/archivos/*.json
-  X-Robots-Tag: noindex, nofollow
-
-/test-burnout-cbi/archivos/*.json
+# Claves y datasets internos JSON dentro de carpetas de archivos: noindex (consolida 4 reglas /test-*/archivos/*.json)
+/*/archivos/*.json
   X-Robots-Tag: noindex, nofollow
 
 # Biblioteca de datasets abiertos precargables de BIVEC Studio (lazy-fetch local sin indexación cruda)
@@ -301,14 +247,11 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
   Content-Type: application/octet-stream
 
-
-/orientacion-vocacional/data/*.json
-  X-Robots-Tag: noindex, nofollow
-
-# Segunda Mirada: la página y su servidor cambian juntos, sin copias viejas
+# Segunda Mirada y Voluntariado: la página y su servidor cambian juntos, sin copias viejas
 /segunda-mirada/
   ! CDN-Cache-Control
   CDN-Cache-Control: no-store
+
 /voluntariado/
   ! CDN-Cache-Control
   CDN-Cache-Control: no-store
@@ -319,7 +262,3 @@ https://:branch.:project.pages.dev/*
   ! Content-Security-Policy
   X-Robots-Tag: noindex, follow
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors *
-
-# Plantillas internas del armado de idiomas
-/tools/*
-  X-Robots-Tag: noindex, nofollow
