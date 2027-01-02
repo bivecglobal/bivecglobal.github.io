@@ -33,7 +33,11 @@ https://:branch.:project.pages.dev/*
 /.well-known/funding-manifest-urls
   Content-Type: text/plain; charset=utf-8
 
-# Consolida /llms.txt y /llms-full.txt en una sola regla
+/.well-known/agent-skills/bivec-psychometrics/SKILL.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+
+# Consolida /llms.txt y /llms-full.txt en una sola regla (un solo splat *)
 /llms*.txt
   ! Vary
   ! Cross-Origin-Resource-Policy
@@ -48,14 +52,6 @@ https://:branch.:project.pages.dev/*
   ! Vary
   ! Link
   Cache-Control: public, max-age=31536000, immutable
-
-/manifest.webmanifest
-  ! Cache-Control
-  ! CDN-Cache-Control
-  ! Vary
-  ! Link
-  Content-Type: application/manifest+json; charset=utf-8
-  Cache-Control: public, max-age=86400
 
 /*.js
   ! Cache-Control
@@ -135,7 +131,7 @@ https://:branch.:project.pages.dev/*
 /test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf
   Link: <https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/>; rel="canonical"
 
-# Panel privado, rutas API y markdown interno (con excepción explícita para SKILL.md después de /*.md)
+# Panel privado y rutas API
 /app/*
   ! CDN-Cache-Control
   X-Robots-Tag: noindex, nofollow
@@ -146,25 +142,23 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
   CDN-Cache-Control: no-store
 
-/*.md
-  X-Robots-Tag: noindex, nofollow
-
-/.well-known/agent-skills/bivec-psychometrics/SKILL.md
-  ! X-Robots-Tag
-  ! Content-Type
-  Content-Type: text/markdown; charset=utf-8
-
-# PDFs anexos secundarios consolidados: noindex, follow (conserva autoridad sin canibalizar guías HTML)
+# PDFs anexos secundarios: noindex, follow exacto (evita canibalizar guías HTML, conserva autoridad)
 /test-orientacion-vocacional/archivos/Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf
   X-Robots-Tag: noindex, follow
 
 /test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
   X-Robots-Tag: noindex, follow
 
-/*/archivos/*Anexo2*.pdf
+/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf
   X-Robots-Tag: noindex, follow
 
-/*/archivos/*Anexo3*.pdf
+/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
   X-Robots-Tag: noindex, follow
 
 # Excluir archivos crudos de datos/plantillas de SERPs (siguen descargándose 200 OK)
@@ -227,8 +221,8 @@ https://:branch.:project.pages.dev/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
-# Claves y datasets internos JSON dentro de carpetas de archivos: noindex (consolida 4 reglas /test-*/archivos/*.json)
-/*/archivos/*.json
+# Claves y datasets internos JSON dentro de carpetas de archivos: noindex (placeholder :dir + un solo splat *)
+/:dir/archivos/*.json
   X-Robots-Tag: noindex, nofollow
 
 # Biblioteca de datasets abiertos precargables de BIVEC Studio (lazy-fetch local sin indexación cruda)
