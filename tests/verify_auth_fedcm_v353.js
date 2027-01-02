@@ -73,7 +73,7 @@ check("3. app/index.html enables FedCM Active Mode, button_auto_select, itp_supp
 check("4. shared/bivec-chrome.js intercepts Account triggers inline and lazy-loads bivec-auth.js", () => {
   const ch = read("shared/bivec-chrome.js");
   assert(ch.includes("BivecChromeSyncAuth=Y"), "chrome.js missing BivecChromeSyncAuth export");
-  assert(/\/shared\/bivec-auth\.js\?v=202612\d\dv\d+/.test(ch), "chrome.js missing lazy loader for bivec-auth.js");
+  assert(/\/shared\/bivec-auth\.js\?v=202\d{5}v\d+/.test(ch), "chrome.js missing lazy loader for bivec-auth.js");
   assert(ch.includes("#navAccountBtn,#bvcMobAcctLink,.bvm-tabs a[data-cuenta]"), "chrome.js missing Account click delegation");
   assert(ch.includes('hasSess=!!localStorage.getItem("bivec:session")') && ch.includes("if(hasSess)return;"), "chrome.js must let signed-in users navigate straight to /app/");
 });

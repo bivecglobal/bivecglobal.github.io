@@ -226,7 +226,7 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261230v449"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261231v467"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {

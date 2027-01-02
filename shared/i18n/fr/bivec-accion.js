@@ -15,7 +15,7 @@
   function crea(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
   function lector() {
     if (window.BivecStudioIO) return Promise.resolve(window.BivecStudioIO);
-    return new Promise(function (ok, mal) { var s = crea("script"); s.src = "/shared/studio/bivec-studio-io.js?v=20261227v293"; s.onload = function () { ok(window.BivecStudioIO); }; s.onerror = function () { mal(new Error("Le lecteur de fichiers n'a pas pu être chargé. Vérifiez votre connexion.")); }; D.head.appendChild(s); });
+    return new Promise(function (ok, mal) { var s = crea("script"); s.src = "/shared/studio/bivec-studio-io.js?v=20261231v477"; s.onload = function () { ok(window.BivecStudioIO); }; s.onerror = function () { mal(new Error("Le lecteur de fichiers n'a pas pu être chargé. Vérifiez votre connexion.")); }; D.head.appendChild(s); });
   }
   function elige(cb) { var i = crea("input"); i.type = "file"; i.accept = ACEPTA; i.hidden = true; i.onchange = function () { var f = i.files[0]; i.remove(); if (f) cb(f); }; D.body.appendChild(i); i.click(); }
 

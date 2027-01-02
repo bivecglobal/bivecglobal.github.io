@@ -127,9 +127,11 @@
   </url>
   <url>
     <loc>https://somosbivec.com/instituciones/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somosbivec.com/instituciones/"/>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
