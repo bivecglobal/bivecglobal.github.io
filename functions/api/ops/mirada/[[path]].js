@@ -380,7 +380,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       // Cuántas personas hay y de qué países, para no llamar "Latinoamérica" a un solo país. Cuenta a quien mira.
       const G2 = (await db.prepare(`SELECT s.country AS c, COUNT(DISTINCT s.sid) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'riesgo' AND a.item_id = ? AND (s.sid = ? OR (s.is_test = 0 AND s.quality = 1)) GROUP BY s.country ORDER BY n DESC`).bind(FIJOS[0], sid).all()).results || [];
       const nCaso = id => L.reduce((a, x) => a + (x.id === id ? x.n : 0), 0);
-      return json({ ok: true, minimo: MIN_ESPEJO, personas: G2.reduce((a, x) => a + x.n, 0), personas_pais: G2.find(x => x.c === yo.country)?.n || 0, paises: G2.map(x => x.c), casos: FIJOS.map(id => ({ id, faltan: Math.max(0, MIN_ESPEJO - nCaso(id)), pais: yo.country === "XX" ? null : suma(id, x => x.mio), todos: suma(id, () => true), pro: suma(id, x => x.g === "pro"), pub: suma(id, x => x.g === "pub") })) });
+      return json({ ok: true, minimo: MIN_ESPEJO, personas: G2.reduce((a, x) => a + x.n, 0), personas_pais: G2.find(x => x.c === yo.country)?.n || 0, paises: G2.map(x => x.c), casos: FIJOS.map(id => { const row = caseById.get(id); return { id, ref: row ? row[4] : null, ai: row ? row[5] : null, faltan: Math.max(0, MIN_ESPEJO - nCaso(id)), pais: yo.country === "XX" ? null : suma(id, x => x.mio), todos: suma(id, () => true), pro: suma(id, x => x.g === "pro"), pub: suma(id, x => x.g === "pub") }; }) });
     }
 
     if (m === "GET" && route === "deck-claridad") {
@@ -654,7 +654,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     if (m === "GET" && route === "verify") {
       const code = clean(url.searchParams.get("code"), 24).toUpperCase();
-      const s = /^BVC-(SM|CL|AI|LN)-[0-9A-F]{10}$/.test(code) ? await buscaCert(env, code, `SELECT cert, country, role, stage, created_at, is_test, CASE WHEN pub = 1 AND approved = 1 THEN name END AS name,
+      const s = /^BVC-(SM|CL|AI|LN)-[0-9A-F]{10}$/.test(code) ? await buscaCert(env, code, `SELECT cert, country, role, stage, created_at, is_test, CASE WHEN pub = 1 AND approved = 1 THEN name END AS name, CASE WHEN pub = 1 AND approved = 0 THEN 1 ELSE 0 END AS name_pending,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q IN ('riesgo','par','factor')) AS casos,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'claridad' AND a.item_id != 'ctrl_doble') AS preguntas,
           (SELECT COUNT(*) FROM mirada_answers a WHERE a.sid = s.sid AND a.q = 'relevancia') AS relevancia,

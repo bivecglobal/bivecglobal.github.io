@@ -48,7 +48,7 @@ const read = rel => fs.readFileSync(path.join(R, rel), "utf8");
     assert(cfg.proof.test(html.match(/<title>([^<]+)<\/title>/i)?.[1] || ""), `${cfg.rel}: <title> lost winning proof noun`);
     assert(html.includes("vp-scope"), `${cfg.rel}: missing non-hour scope filter`);
     assert(html.includes("CC BY-NC 4.0"), `${cfg.rel}: missing CC BY-NC 4.0 commitment`);
-    assert(html.includes('voluntariado.css?v=20270102v500'), `${cfg.rel}: missing v500 CSS cache bust`);
+    assert(/voluntariado\.css\?v=20270102v50[01]/.test(html), `${cfg.rel}: missing v500/v501 CSS cache bust`);
   }
 
   // GEO manifests
@@ -83,7 +83,7 @@ const read = rel => fs.readFileSync(path.join(R, rel), "utf8");
   assert(vi18n.includes("Privacy-protected") && vi18n.includes("Identidade protegida") && vi18n.includes("Identité protégée"), "bivec-verifica-i18n.js missing updated privacy labels");
   for (const rel of ["en/verify/index.html", "pt/verificar/index.html", "fr/verifier/index.html"]) {
     const html = read(rel);
-    assert(html.includes("bivec-verifica-i18n.js?v=20270102v500"), `${rel}: missing v500 cache bust`);
+    assert(/bivec-verifica-i18n\.js\?v=20270102v50[01]/.test(html), `${rel}: missing v500/v501 cache bust`);
     assert(!html.includes("#fff1d6"), `${rel}: loud yellow .vf-inv background still present`);
   }
 

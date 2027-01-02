@@ -13,10 +13,10 @@
   }[(global.document?.documentElement.lang || "es").slice(0, 2)] || ["Compartir", "Guardar imagen", "Copiar texto para publicar en redes", "Constancia de voluntariado", "Colaborador verificado", "Compruébala en ", "Preparando la imagen…", "Elige Instagram en la lista.", "Imagen guardada.", "Imagen guardada. Súbela a tu Instagram."];
 
   const PALETTES = {
-    mirada: { c0: "#161142", c1: "#582c68", c2: "#e07058", accent: "#ffd08a", badge: "rgba(255,208,138,.16)", badgeBd: "rgba(255,208,138,.45)" },
-    claridad: { c0: "#123269", c1: "#0f6e7a", c2: "#1d9480", accent: "#ffe08a", badge: "rgba(255,224,138,.16)", badgeBd: "rgba(255,224,138,.45)" },
-    auditoria: { c0: "#1a0e29", c1: "#5a1a3c", c2: "#992840", accent: "#f5c259", badge: "rgba(245,194,89,.16)", badgeBd: "rgba(245,194,89,.45)" },
-    lineas: { c0: "#091836", c1: "#18396b", c2: "#2c5a8f", accent: "#ffe08a", badge: "rgba(255,224,138,.16)", badgeBd: "rgba(255,224,138,.45)" }
+    mirada: { c0: "#0D1E33", c1: "#142B47", c2: "#1B3657", accent: "#2DD4BF", badge: "rgba(45,212,191,.14)", badgeBd: "rgba(45,212,191,.42)" },
+    claridad: { c0: "#0D1E33", c1: "#142B47", c2: "#1B3657", accent: "#2DD4BF", badge: "rgba(45,212,191,.14)", badgeBd: "rgba(45,212,191,.42)" },
+    auditoria: { c0: "#0D1E33", c1: "#142B47", c2: "#1B3657", accent: "#F59E0B", badge: "rgba(245,158,11,.14)", badgeBd: "rgba(245,158,11,.42)" },
+    lineas: { c0: "#0D1E33", c1: "#142B47", c2: "#1B3657", accent: "#38BDF8", badge: "rgba(56,189,248,.14)", badgeBd: "rgba(56,189,248,.42)" }
   };
 
   // Qué parte del dibujo se conserva al recortarlo: 0 arriba, 1 abajo.
@@ -107,27 +107,10 @@
   }
   const avisa = t => { const m = document.querySelector(".bvc-sh-m"); if (m) m.textContent = t; };
 
-  /** Confeti de una sola vez por constancia: si la persona vuelve o recarga, ya no sale. Respeta a quien pidió menos movimiento. */
-  function fiesta(cert, track) {
-    const k = "bivec:confeti:" + cert;
-    try { if (localStorage.getItem(k)) return; localStorage.setItem(k, "1"); } catch { return; }
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    const caja = document.getElementById("app") || document.body, c = document.createElement("canvas"), x = c.getContext("2d");
-    const W = c.width = caja.clientWidth, H = c.height = caja.clientHeight, pal = PALETTES[track] || PALETTES.mirada;
-    c.className = "bvc-confeti"; c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"; caja.append(c);
-    const col = [pal.accent, pal.c2, "#fffaf0", "#7fd1c4", pal.c1];
-    const P = Array.from({ length: 90 }, (_, n) => ({ x: W * (n % 2), y: H * .62, vx: (n % 2 ? -1 : 1) * (2 + Math.random() * 7) * W / 390, vy: -(9 + Math.random() * 9) * H / 800, g: 5 + Math.random() * 6, r: Math.random() * 6, w: .1 + Math.random() * .2, c: col[n % 5] }));
-    let t0 = 0, ant = 0;
-    const paso = t => {
-      t0 ||= t; const d = Math.min(2.5, (t - (ant || t)) / 16.7), v = t - t0; ant = t; x.clearRect(0, 0, W, H);
-      x.globalAlpha = Math.max(0, Math.min(1, (3000 - v) / 700));
-      for (const p of P) { p.vy += .3 * d * H / 800; p.vx *= 1 - .015 * d; p.x += p.vx * d; p.y += p.vy * d; p.r += p.w * d; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 1.7)); x.fillStyle = p.c; x.fillRect(-p.g / 2, -p.g * .8, p.g, p.g * 1.6); x.restore(); }
-      if (v < 3000 && c.isConnected) requestAnimationFrame(paso); else c.remove();
-    };
-    requestAnimationFrame(paso);
-  }
+  /** Mantenido como no-op silencioso (v501): un protocolo de prevención en crisis cierra con sobriedad editorial, sin confeti festivo. */
+  function fiesta() {}
 
-  /** Cada bloque se mide antes de dibujarse y el dibujo ocupa lo que sobra: ningún texto puede caer encima de otro. */
+  /** Cada bloque se mide antes de dibujarse y el dibujo ocupa el marco editorial reservado: ningún texto puede caer encima de otro. */
   async function renderVertical(opts) {
     const isStory = opts.fmt === "9x16";
     const W = 1080, H = isStory ? 1920 : 1350, pad = 76, maxW = W - pad * 2, pal = PALETTES[opts.track] || PALETTES.mirada;
@@ -148,51 +131,81 @@
     };
     const hueco = h => ({ h, pinta() {} });
     /** Una caja con sus textos dentro: el alto sale de los textos. */
-    const caja = (fondo, partes, p = 34) => {
+    const caja = (fondo, partes, p = 34, borde) => {
       const h = partes.reduce((n, b) => n + b.h, p * 2);
-      return { h, pinta(x, y) { rrect(ctx, x, y, maxW, h, 26); ctx.fillStyle = fondo; ctx.fill(); let yy = y + p; for (const b of partes) { b.pinta(x + 36, yy); yy += b.h; } } };
+      return { h, pinta(x, y) { rrect(ctx, x, y, maxW, h, 20); ctx.fillStyle = fondo; ctx.fill(); if (borde) { ctx.strokeStyle = borde; ctx.lineWidth = 2; ctx.stroke(); } let yy = y + p; for (const b of partes) { b.pinta(x + 34, yy); yy += b.h; } } };
     };
-    const dentro = maxW - 72, k = isStory ? 1.12 : 1, z = n => Math.round(n * k), ec = opts.emergencyCard;
+    const dentro = maxW - 68, k = isStory ? 1.12 : 1, z = n => Math.round(n * k), ec = opts.emergencyCard;
+    const wins = Array.isArray(opts.windows) ? opts.windows.slice(0, 10) : [];
+    const barColors = ["#8fc7ff", "#ffd08a", "#ff6f61"];
 
     const bloques = [
       { h: 60, pinta(x, yy) {
-        drawBrandMark(ctx, x, yy, 48); ctx.textBaseline = "alphabetic"; ctx.font = F(800, z(28)); ctx.fillStyle = "#ffffff"; ctx.fillText("BIVEC Open Lab", x + 62, yy + 34);
-        ctx.font = F(600, z(26)); ctx.fillStyle = pal.accent; const t = TX[3]; ctx.fillText(t, x + maxW - ctx.measureText(t).width, yy + 34);
+        drawBrandMark(ctx, x, yy, 48); ctx.textBaseline = "alphabetic"; ctx.font = F(800, z(28)); ctx.fillStyle = "#F8FAFC"; ctx.fillText("BIVEC Open Lab", x + 62, yy + 34);
+        ctx.font = F(600, z(25)); ctx.fillStyle = pal.accent; const t = TX[3]; ctx.fillText(t, x + maxW - ctx.measureText(t).width, yy + 34);
       } },
-      hueco(z(12)),
-      texto(opts.titleLines || opts.title || "Colaboración Abierta", 800, z(ec ? 56 : 64), "#ffffff", maxW, 2, 1.1, 40),
+      hueco(z(16)),
+      texto(opts.titleLines || opts.title || "Colaboración Abierta", 800, z(ec ? 54 : 60), "#F8FAFC", maxW, 2, 1.1, 38),
+      hueco(z(18)),
+      texto(opts.name || TX[4], 700, z(44), pal.accent, maxW, 1, 1.2, 28),
+      texto(opts.meta || `Aporte verificado · ${opts.countryName || "Español"}`, 500, z(26), "#CBD5E1", maxW, 2),
       hueco(z(22)),
-      texto(opts.name || TX[4], 700, z(46), pal.accent, maxW, 1, 1.2, 28),
-      texto(opts.meta || `Aporte verificado · ${opts.countryName || "Español"}`, 500, z(27), "#efe9e2", maxW, 2),
-      hueco(z(26)),
-      ...(ec && !isStory ? [] : [caja("rgba(8,12,30,.5)", [texto(opts.highlight || opts.subtitle, 600, z(30), "#ffffff", dentro, 4)], z(28))])
+      ...(ec && !isStory ? [] : [caja("rgba(7,15,27,.52)", [texto(opts.highlight || opts.subtitle, 500, z(28), "#F1F5F9", dentro, 4)], z(26), "rgba(255,255,255,.14)")])
     ];
-    if (ec) bloques.push(...(isStory ? [hueco(z(22))] : []), caja("#fffdf7", [
+    if (wins.length && !ec) {
+      bloques.push(hueco(z(18)), {
+        h: 34,
+        pinta(x, yy) {
+          const gap = 10, segW = Math.floor((maxW - gap * (wins.length - 1)) / wins.length);
+          for (let i = 0; i < wins.length; i++) {
+            rrect(ctx, x + i * (segW + gap), yy + 6, segW, 16, 8);
+            ctx.fillStyle = barColors[wins[i]] || "#475569";
+            ctx.fill();
+          }
+        }
+      });
+    }
+    if (ec) bloques.push(...(isStory ? [hueco(z(20))] : []), caja("#fffdf7", [
       texto(`Ayuda gratuita en ${ec.country || "tu país"}`, 700, z(27), "#0f766e", dentro, 1),
       texto(ec.number || "Emergencias locales", 800, z(66), "#0f172a", dentro, 2, 1.15, 34),
       texto(ec.lineName || "Línea de atención en crisis", 600, z(27), "#334155", dentro, 2),
       ...(ec.schedule ? [texto(ec.schedule, 500, z(24), "#475569", dentro, 3)] : []),
       ...(ec.emergency ? [hueco(8), texto(`Peligro inmediato: ${ec.emergency}`, 700, z(25), "#991b1b", dentro, 2)] : [])
     ], z(28)));
-    else if (opts.ctaPrompt && isStory) bloques.push(hueco(z(24)), texto(opts.ctaPrompt, 600, z(28), "#ffffff", maxW, 3));
+    else if (opts.ctaPrompt && isStory) bloques.push(hueco(z(22)), texto(opts.ctaPrompt, 500, z(26), "#CBD5E1", maxW, 3));
 
-    // Pie: dónde se comprueba y con qué código.
-    const pieH = isStory ? 250 : 118, alto = bloques.reduce((n, b) => n + b.h, 0), arteH = Math.max(260, H - pieH - alto - z(34));
+    // Fondo mate institucional BIVEC + franja de acento superior.
+    const pieH = isStory ? 236 : 116, topPad = z(54), alto = bloques.reduce((n, b) => n + b.h, 0);
+    const arteMax = Math.max(200, Math.min(isStory ? 440 : 300, H - pieH - topPad - alto - z(56)));
 
-    ctx.fillStyle = pal.c0; ctx.fillRect(0, 0, W, H);
-    const g = ctx.createLinearGradient(0, arteH, W, H);
-    g.addColorStop(0, pal.c0); g.addColorStop(1, pal.c1); ctx.fillStyle = g; ctx.fillRect(0, arteH, W, H - arteH);
-    if (arte) {
-      const e = Math.max(W / arte.width, arteH / arte.height), w = arte.width * e, h = arte.height * e;
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, arteH); ctx.clip(); ctx.drawImage(arte, (W - w) / 2, (arteH - h) * (FOCO[opts.track] ?? .5), w, h); ctx.restore();
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, pal.c0); g.addColorStop(1, pal.c1);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = pal.accent; ctx.fillRect(0, 0, W, 8);
+
+    // Marco editorial contenido para la ilustración (en vez de sangrado completo de cuento).
+    let y = topPad;
+    if (arte && arteMax >= 180) {
+      const e = Math.max(maxW / arte.width, arteMax / arte.height), aw = arte.width * e, ah = arte.height * e;
+      ctx.save();
+      rrect(ctx, pad, y, maxW, arteMax, 20);
+      ctx.clip();
+      ctx.drawImage(arte, pad + (maxW - aw) / 2, y + (arteMax - ah) * (FOCO[opts.track] ?? .5), aw, ah);
+      ctx.restore();
+      ctx.save();
+      rrect(ctx, pad, y, maxW, arteMax, 20);
+      ctx.strokeStyle = "rgba(255,255,255,.18)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+      y += arteMax + z(34);
     }
-    let y = arteH + z(34);
     for (const b of bloques) { b.pinta(pad, y); y += b.h; }
 
-    const py = H - pieH + 34;
-    ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, py); ctx.lineTo(W - pad, py); ctx.stroke();
-    ctx.font = F(600, 27); ctx.fillStyle = "#ffffff"; ctx.fillText(TX[5] + (opts.verifica || "somosbivec.com/v"), pad, py + 50);
-    ctx.font = F(800, 27); ctx.fillStyle = pal.accent; const ct = String(opts.cert || ""); ctx.fillText(ct, W - pad - ctx.measureText(ct).width, py + 50);
+    const py = H - pieH + 30;
+    ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, py); ctx.lineTo(W - pad, py); ctx.stroke();
+    ctx.font = F(600, 26); ctx.fillStyle = "#E2E8F0"; ctx.fillText(TX[5] + (opts.verifica || "somosbivec.com/v"), pad, py + 50);
+    ctx.font = F(800, 26); ctx.fillStyle = pal.accent; const ct = String(opts.cert || ""); ctx.fillText(ct, W - pad - ctx.measureText(ct).width, py + 50);
     return c;
   }
 

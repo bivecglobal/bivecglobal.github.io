@@ -187,8 +187,8 @@
       .act-grid{grid-template-columns:1fr}
       .input-row .btn{width:100%}
     }
-    /* Constancia del voluntariado */
-    .cert-arte{margin:0;overflow:hidden;position:relative;background:#142B47}.cert-arte[hidden]{display:none}.cert-arte img{display:block;width:100%;height:clamp(252px,44vw,480px);object-fit:cover}.cert-fin{display:block;padding:.8rem 1.15rem;color:#fff;font-size:1rem;font-weight:600;line-height:1.35;text-wrap:balance}
+    /* Constancia del voluntariado: placa editorial compacta debajo del registro verificado */
+    .cert-arte{display:flex;align-items:center;gap:1rem;margin:1rem 0 1.15rem;border:1px solid var(--rule-strong);border-radius:12px;overflow:hidden;position:relative;background:#0D1E33}.cert-arte[hidden]{display:none}.cert-arte img{display:block;width:140px;height:96px;flex:none;object-fit:cover}.cert-fin{display:block;padding:.65rem 1rem .65rem 0;color:#F8FAFC;font-size:.9375rem;font-weight:600;line-height:1.35;text-wrap:balance}@media(max-width:480px){.cert-arte{flex-direction:column;align-items:stretch;gap:0}.cert-arte img{width:100%;height:140px}.cert-fin{padding:.75rem 1rem}}
     .state-ok .bvc-simple,.state-err .bvc-simple{display:none}
     .es-persona .dos-title{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.35rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
     .es-persona .dos-sub{font-size:1rem;line-height:1.6}.es-persona .dos-wm strong{font-weight:600}
@@ -348,7 +348,6 @@
       <span id="dosTopRight" class="dos-top-r">VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES</span>
     </div>
 
-    <div id="certArte" class="cert-arte" hidden></div>
     <div class="dos-body">
       <div class="seal-hero">
         <div class="seal-copy">
@@ -374,6 +373,7 @@
       <!-- Dynamic Hairline KPI Ledger & Open APA 7 Registry Table -->
       <div id="kpiStripHost"></div>
       <div id="certDetails"></div>
+      <div id="certArte" class="cert-arte" hidden></div>
 
       <div id="verifiedActions" class="act-grid no-print" style="display:none;">
         <button type="button" class="btn" onclick="window.print()">Imprimir / Guardar respaldo PDF</button>
@@ -560,13 +560,13 @@
     catch (e) { return "--"; }
   }
 
-  // Constancias del voluntariado: fecha y país como los diría una persona
+  // Constancias del voluntariado: fecha y país en formato internacional UTC
   function fechaClara(ts, conHora) {
     var d = new Date(String(ts || "").replace(" ", "T").slice(0, 19) + "Z");
     if (isNaN(d)) return "Sin fecha";
-    var o = { day: "numeric", month: "long", year: "numeric", timeZone: "America/Guayaquil" };
-    var f = d.toLocaleDateString("es-EC", o);
-    return conHora ? f + ", " + d.toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Guayaquil" }) + " (hora de Ecuador)" : f;
+    var o = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
+    var f = d.toLocaleDateString("es", o);
+    return conHora ? f + ", " + d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC" : f;
   }
   function paisClaro(c) {
     if (!c || c === "XX") return "Otro país";
@@ -933,11 +933,16 @@
         if (IDI) VOL = [IDI[1], "4 minutos"];
         var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo laboral en Colombia"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo laboral en Ecuador"], MX: ["/nom-035/", "Riesgo laboral en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo laboral en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo laboral en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo laboral en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
         INVITA = '<div class="invita"><p><strong>Protocolo abierto de ciencia ciudadana (BIVEC-PSY).</strong> Registro público de participación voluntaria sin fines comerciales (CC BY-NC 4.0).</p><div class="act-grid"><a class="btn btn-soft" href="' + VOL[0] + '?de=certificado">Participar yo también</a><a class="btn btn-soft" href="' + RL[0] + '?de=certificado">' + esc(RL[1]) + '</a></div></div>';
+        var whoLbl = sc.name ? esc(sc.name) : (sc.name_pending ? "Aporte verificado · nombre en revisión (&lt; 24 h)" : "Identidad protegida por privacidad");
+        var stdRows = [
+          ["Protocolo", '<strong>Estándar <a href="/estandar/">BIVEC-PSY</a> · CC BY-NC 4.0</strong>'],
+          ["Control de calidad", "<strong>Validado · controles de atención y latencia aprobados</strong>"]
+        ];
         if (prog === "claridad") {
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
           var extraLbl = relN ? "Valoraciones de pertinencia" : "Sugerencias locales", extraVal = String(relN || sugN);
           renderVerifiedDossier({
-            persona: true, programa: prog, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Ciencia ciudadana · 0 PII",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración voluntaria",
             headline: sc.name || "Revisión Lingüística Abierta",
@@ -952,11 +957,10 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>Revisión Lingüística Abierta (BIVEC)</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
+              ["Participante", "<strong>" + whoLbl + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-              ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 2</strong>"],
-              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+              ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 2</strong>"]
+            ].concat(stdRows, [["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]], sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
             privacyNote: "La participación voluntaria en la revisión lingüística exploratoria de preguntas de tests abiertos en español. No constituye validación psicométrica formal, título ni habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
@@ -966,7 +970,7 @@
         if (prog === "auditoria") {
           var audN = Number(sc.auditorias || 0);
           renderVerifiedDossier({
-            persona: true, programa: prog, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Ciencia ciudadana · 0 PII",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración",
             headline: sc.name || "Auditoría Ciega de Seguridad en IA",
@@ -981,10 +985,9 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
-              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+              ["Participante", "<strong>" + whoLbl + "</strong>"],
+              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"]
+            ].concat(stdRows, [["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]], sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
             privacyNote: "La participación voluntaria en una auditoría ciega sobre respuestas reales de IA en casos ficticios de crisis psicológica. No es un título ni certifica habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
@@ -996,7 +999,7 @@
           // Las constancias emitidas antes del rediseño conservan lo que esa persona hizo de verdad.
           var nuevo = Number(sc.acceso || 0) > 0, lnT = nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis · 22 Países (BIVEC-PSY)" : "Verificación Local de Líneas de Ayuda · 22 Países (BIVEC-PSY)";
           renderVerifiedDossier({
-            persona: true, programa: prog, modeTag: "Voluntariado",
+            persona: true, programa: prog, modeTag: "Ciencia ciudadana · 0 PII",
             sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
             kickerText: "Constancia de colaboración",
             headline: sc.name || (nuevo ? "Mapeo Abierto de Acceso y Barreras en Crisis" : "Verificación Local de Líneas de Ayuda"),
@@ -1011,10 +1014,9 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>" + lnT + "</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
-              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-              ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-            ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+              ["Participante", "<strong>" + whoLbl + "</strong>"],
+              ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"]
+            ].concat(stdRows, [["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]], sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
             notaTitulo: "Qué acredita:",
             privacyNote: (nuevo ? "La participación voluntaria en un estudio abierto de percepción. " : "La contribución voluntaria al mantenimiento abierto del directorio de líneas de ayuda en español. ") + "No constituye respaldo estatal ni habilitación clínica.",
             summaryLine: "Constancia verificada · " + dia
@@ -1023,7 +1025,7 @@
         }
         var frases = Number(sc.frases || 0), charlo = Number(sc.charla || 0) > 0;
         renderVerifiedDossier({
-          persona: true, programa: prog, modeTag: "Voluntariado",
+          persona: true, programa: prog, modeTag: "Ciencia ciudadana · 0 PII",
           sello: { sub: "Emitida por BIVEC Open Lab", line1: dia, line2: "" },
           kickerText: "Constancia de colaboración",
           headline: sc.name || "Colaboración en Seguridad de IA",
@@ -1037,10 +1039,9 @@
           ].filter(function (k) { return k.label !== "Expresiones" || frases; }),
           tablaTitulo: "Detalle",
           rows: [
-            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
-            ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
-            ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
-          ].concat(sc.primera ? [["Reconocimiento", "<strong>Entre las primeras 10 personas de " + esc(pais) + "</strong>" + (IDI ? " que participaron en " + IDI[0] : "")]] : []).concat(IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : []).concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
+            ["Participante", "<strong>" + whoLbl + "</strong>"],
+            ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"]
+          ].concat(stdRows, [["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]], sc.primera ? [["Reconocimiento", "<strong>Entre las primeras 10 personas de " + esc(pais) + "</strong>" + (IDI ? " que participaron en " + IDI[0] : "")]] : [], IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : [], sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           notaTitulo: "Qué acredita:",
           privacyNote: "La participación en un ejercicio con casos y personajes ficticios. No es un título ni certifica competencia clínica o atención a personas reales.",
           summaryLine: "Constancia verificada · " + dia
