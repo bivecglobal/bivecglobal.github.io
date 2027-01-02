@@ -444,7 +444,7 @@
 
     if (D.cl != null && s.v === "ronda") {
       const v = +D.cl, it = s.items[s.i];
-      if (v === 0 || it.ctrl) {
+      if (v === 0) {
         b.classList.add("picked"); const ms = Date.now() - t0;
         return sella(SELLO[v], v, () => { t0 = Date.now() - ms; advanceClarity(v, ""); });
       }

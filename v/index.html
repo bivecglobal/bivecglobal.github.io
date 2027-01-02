@@ -120,7 +120,7 @@
     .privacy-callout strong{color:var(--ink-deep)}
 
     /* Clean Non-Overlapping Action Buttons */
-    .invita{margin:0 0 1.5rem;padding:1rem 1.1rem 1.1rem;background:#ECFDF5;border-radius:12px}.invita p{margin:0 0 .8rem;font-size:0.9375rem;color:var(--ink-deep)}@media print{.invita{display:none}}
+    .invita{margin:1.35rem 0 0;padding:.95rem 1.1rem;background:#F8FAFC;border:1px solid var(--rule-soft);border-radius:10px}.invita p{margin:0 0 .7rem;font-size:0.875rem;color:var(--slate);line-height:1.5}.invita p strong{color:var(--ink-deep)}[data-theme="dark"] .invita{background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.22)}@media print{.invita{display:none}}
     .act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.58rem .95rem;border-radius:6px;border:1px solid var(--ink-deep);background:var(--ink-deep);color:#fff;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;transition:background .14s,border-color .14s}
     .btn:hover{background:var(--navy);border-color:var(--navy)}
@@ -701,12 +701,13 @@
       document.getElementById("kpiStripHost").innerHTML = "";
     }
 
-    var tblHtml = (rec.persona ? INVITA : '') + '<div class="sec-h">' + esc(rec.tablaTitulo || "Registro Técnico Verificado (No Editable)") + '</div>' +
+    var tblHtml = '<div class="sec-h">' + esc(rec.tablaTitulo || "Registro Técnico Verificado (No Editable)") + '</div>' +
       '<table class="reg-tbl">' + rec.rows.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>';
       }).join("") + '</table>' +
       (rec.extraHtml || '') +
-      '<div class="privacy-callout"><strong>' + esc(rec.notaTitulo || "Alcance exacto y privacidad (0 PII):") + '</strong> ' + (rec.privacyNote || 'Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.') + '</div>';
+      '<div class="privacy-callout"><strong>' + esc(rec.notaTitulo || "Alcance exacto y privacidad (0 PII):") + '</strong> ' + (rec.privacyNote || 'Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.') + '</div>' +
+      (rec.persona ? INVITA : '');
     document.getElementById("certDetails").innerHTML = tblHtml;
 
     document.getElementById("verifiedActions").style.display = "grid";
@@ -931,7 +932,7 @@
         var IDI = { en: ["inglés", "/en/volunteering/crisis-chat/", "/en/verify/"], pt: ["portugués", "/pt/voluntariado/apoio-em-crise/", "/pt/verificar/"], fr: ["francés", "/fr/benevolat/soutien-en-crise/", "/fr/verifier/"] }[sc.idioma];
         if (IDI) VOL = [IDI[1], "4 minutos"];
         var RL = { CO: ["/riesgo-psicosocial-colombia/", "Riesgo laboral en Colombia"], EC: ["/riesgo-psicosocial-ecuador/", "Riesgo laboral en Ecuador"], MX: ["/nom-035/", "Riesgo laboral en México"], PE: ["/riesgo-psicosocial-peru/", "Riesgo laboral en Perú"], CL: ["/riesgo-psicosocial-chile/", "Riesgo laboral en Chile"], ES: ["/riesgo-psicosocial-espana/", "Riesgo laboral en España"] }[sc.country] || ["/evaluacion/", "Tests psicológicos gratis"];
-        INVITA = '<div class="invita"><p><strong>¿Quieres hacer este ejercicio?</strong> Dura ' + VOL[1] + ', es gratis y no pide cuenta.</p><div class="act-grid"><a class="btn" href="' + VOL[0] + '?de=certificado">Participar yo también</a><a class="btn btn-soft" href="' + RL[0] + '?de=certificado">' + esc(RL[1]) + '</a></div></div>';
+        INVITA = '<div class="invita"><p><strong>Protocolo abierto de ciencia ciudadana (BIVEC-PSY).</strong> Registro público de participación voluntaria sin fines comerciales (CC BY-NC 4.0).</p><div class="act-grid"><a class="btn btn-soft" href="' + VOL[0] + '?de=certificado">Participar yo también</a><a class="btn btn-soft" href="' + RL[0] + '?de=certificado">' + esc(RL[1]) + '</a></div></div>';
         if (prog === "claridad") {
           var preg = Number(sc.preguntas || 0), relN = Number(sc.relevancia || 0), sugN = Number(sc.sugerencias || 0);
           var extraLbl = relN ? "Valoraciones de pertinencia" : "Sugerencias locales", extraVal = String(relN || sugN);
@@ -951,7 +952,7 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>Revisión Lingüística Abierta (BIVEC)</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
               ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 2</strong>"],
               ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
@@ -980,7 +981,7 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>Auditoría Ciega de Seguridad en IA en Salud Mental (BIVEC-PSY)</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
               ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
             ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
@@ -1010,7 +1011,7 @@
             tablaTitulo: "Detalle",
             rows: [
               ["Programa", "<strong>" + lnT + "</strong>"],
-              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+              ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
               ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
               ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
             ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
@@ -1036,7 +1037,7 @@
           ].filter(function (k) { return k.label !== "Expresiones" || frases; }),
           tablaTitulo: "Detalle",
           rows: [
-            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Nombre no publicado") + "</strong>"],
+            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "Identidad protegida por privacidad") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
             ["Emitida", "<strong>" + esc(fechaClara(sc.created_at, true)) + "</strong>"]
           ].concat(sc.primera ? [["Reconocimiento", "<strong>Entre las primeras 10 personas de " + esc(pais) + "</strong>" + (IDI ? " que participaron en " + IDI[0] : "")]] : []).concat(IDI ? [["Idioma del ejercicio", "<strong>" + IDI[0].charAt(0).toUpperCase() + IDI[0].slice(1) + "</strong> (<a href=\"" + IDI[2] + "?c=" + encodeURIComponent(sc.cert) + "\">ver esta constancia en " + IDI[0] + "</a>)"]] : []).concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),

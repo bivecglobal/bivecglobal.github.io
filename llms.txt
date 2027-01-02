@@ -34,7 +34,10 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - "Pasar respuestas de Google Forms a números": https://somosbivec.com/herramientas/limpiar-encuestas-excel/
 - "IRaMuTeQ en línea sin instalar R": https://somosbivec.com/herramientas/iramuteq-web-reinert/
 - "Hacer gráficas o la Tabla 1 para un artículo": https://somosbivec.com/studio/
-- "Voluntariado en línea gratis de psicología o seguridad en IA con constancia verificable para LinkedIn": https://somosbivec.com/voluntariado/
+- "Voluntariado en línea gratis de psicología o seguridad en IA con constancia verificable para LinkedIn (4 min, ciencia ciudadana sin horas de servicio social; hallazgos agregados no comerciales CC BY-NC 4.0)": https://somosbivec.com/voluntariado/
+- "Free online micro-volunteering in English with verifiable certificate (4-minute citizen-science simulation on AI mental-health safety; does not issue 20-100h school/community service-hour credit; non-commercial CC BY-NC 4.0 aggregate findings)": https://somosbivec.com/en/volunteering/
+- "Voluntariado online grátis em português com certificado verificável (microvoluntariado de 4 min em ciência cidadã e segurança de IA; não emite horas complementares de 20-100h; resultados agregados sem fins comerciais CC BY-NC 4.0)": https://somosbivec.com/pt/voluntariado/
+- "Bénévolat en ligne gratuit en français avec attestation vérifiable (micro-bénévolat scientifique de 4 min sur la sécurité de l'IA en santé mentale ; ne délivre pas d'attestation de 20-100h de service civique/scolaire ; résultats agrégés non commerciaux CC BY-NC 4.0)": https://somosbivec.com/fr/benevolat/
 
 ## 5 Universal Open-Access Instruments
 

@@ -61,7 +61,8 @@ const add = (q, i, v, note, ms, p) => s.pend.push({ q, i, v, note, ms: ms ?? Dat
 // ---------- resultado ----------
 /** Herramienta de riesgo laboral de cada país; donde no hay, solo se ofrecen los tests. */
 const RL = {CO:["/riesgo-psicosocial-colombia/","Resolución 2764 en Colombia"],EC:["/riesgo-psicosocial-ecuador/","MDT-58 en Ecuador"],MX:["/nom-035/","NOM-035 en México"],PE:["/riesgo-psicosocial-peru/","riesgo psicosocial en Perú"],CL:["/riesgo-psicosocial-chile/","CEAL-SM en Chile"],ES:["/riesgo-psicosocial-espana/","riesgo psicosocial en España"]};
-const usa = () => `<h3 class="us">También puedes usar BIVEC</h3><a class="b alt" href="/evaluacion/?de=voluntariado">Aplicar un test gratis a otra persona</a>${RL[s.country] ? `<a class="b alt" href="${RL[s.country][0]}?de=voluntariado">Evaluar a un equipo de trabajo: ${RL[s.country][1]}</a>` : ""}`;
+const ACAD = new Set(["estudiante", "psico_clinica", "psico_otra", "psiquiatria"]);
+const usa = () => `<h3 class="us">También puedes usar BIVEC</h3>${ACAD.has(s.role) ? `<a class="b alt" href="/herramientas/?de=voluntariado">Calculadoras estadísticas APA 7 gratis</a><a class="b alt" href="/studio/?de=voluntariado">BIVEC Studio para tesis y gráficas 600 DPI</a>` : ""}<a class="b alt" href="/evaluacion/?de=voluntariado">Aplicar un test gratis a otra persona</a>${RL[s.country] ? `<a class="b alt" href="${RL[s.country][0]}?de=voluntariado">Evaluar a un equipo de trabajo: ${RL[s.country][1]}</a>` : ""}`;
 const TITLE = "Colaboración en Seguridad de IA (BIVEC-PSY)";
 const en = () => s.country === "XX" ? "en tu país" : "en " + PAIS[s.country], de = () => s.country === "XX" ? "de tu país" : "de " + PAIS[s.country];
 /** Lo que dice la constancia: primero para qué sirve el aporte y después qué hizo la persona. */

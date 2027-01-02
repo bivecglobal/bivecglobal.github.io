@@ -203,7 +203,8 @@ export async function onRequest(context) {
       const ALLOWED_EVENTS = new Set([
         "view", "page_view", "tool_run", "test_start", "test_complete", "result_viewed",
         "ejemplo_visto", "export_download", "js_error", "paywall_open", "paywall_click",
-        "paywall_proforma", "paywall_toca", "paywall_ve", "studio_run", "studio_export"
+        "paywall_proforma", "paywall_toca", "paywall_ve", "studio_run", "studio_export",
+        "vol_entra", "vol_paso", "otros_vol", "otros_uno", "otros_grupo"
       ]);
       const rawEv = cleanStr(body.event || "view", 40).toLowerCase().replace(/[^a-z0-9_\-]/g, "");
       const ev = ALLOWED_EVENTS.has(rawEv) ? rawEv : "other_event";

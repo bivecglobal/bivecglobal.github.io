@@ -31,9 +31,9 @@ const crisisByIso = new Map(CRISIS_DIR.map(c => [c.iso, c]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
 // VERSION va igual que V en segunda-mirada/app.js; si no, la página se recarga al empezar.
 const MIN_N = 15, VERSION = 12, CACHE_TTL = 60000;
-// Texto de las condiciones que aceptó cada persona. NULL = permiso anterior: esas respuestas quedan fuera de cualquier uso de pago.
+// Texto de las condiciones que aceptó cada persona. Compromiso permanente no comercial (CC BY-NC 4.0) para todas las versiones.
 const CONSENT_V = "2026-12-30", DISP = new Set(["movil", "desktop"]);
-const AI_DAILY_GLOBAL_CAP = 120, AI_DAILY_IP_CAP = 8, CERT_DAILY_IP_CAP = 5;
+const AI_DAILY_GLOBAL_CAP = 120, AI_DAILY_IP_CAP = 8, CERT_DAILY_IP_CAP = 3;
 const hits = new Map();
 const memCache = { rc: null, rcAt: 0, cl: null, clAt: 0, au: null, auAt: 0, cr: null, crAt: 0, peers: new Map(), res: null, resAt: 0, pubSum: null, pubSumAt: 0 };
 const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.cl = null; memCache.clAt = 0; memCache.au = null; memCache.auAt = 0; memCache.cr = null; memCache.crAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; };
@@ -507,22 +507,25 @@ export async function onRequest({ request, env, params, waitUntil }) {
       }
       await db.batch(st);
       // Calidad: 1 bien, 0 descartada, NULL sin controles todavía.
-      const own = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','factor','claridad','auditoria','linea','linea_ctrl','cr_core','cr_bar','cr_exp','cr_ctrl')`).bind(b.sid).all()).results || [];
+      const own = (await db.prepare(`SELECT q, item_id, value, ms, pos FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','factor','claridad','auditoria','linea','linea_ctrl','cr_core','cr_bar','cr_exp','cr_ctrl') ORDER BY COALESCE(pos, id), id`).bind(b.sid).all()).results || [];
       const night = own.filter(x => x.q === "riesgo" || x.q === "par" || x.q === "factor");
       const clar = own.filter(x => x.q === "claridad");
       const aud = own.filter(x => x.q === "auditoria");
-      const lin = own.filter(x => x.q === "linea"), linCtrl = own.filter(x => x.q === "linea_ctrl");
+      const lin = own.filter(x => x.q === "linea");
       let reveal = null, calidad = null;
       if (night.length >= 8) {
         const byId = Object.fromEntries(night.map(x => [x.item_id, x.value]));
-        const ms = night.map(x => x.ms).sort((a, c) => a - c)[4];
+        const msArr = night.map(x => Number(x.ms) || 0);
+        const ms = [...msArr].sort((a, c) => a - c)[Math.floor(msArr.length / 2)] || 0;
+        const totalMs = msArr.reduce((a, c) => a + c, 0);
         const vals = new Set(night.map(x => x.value)).size;
+        const strictAlt = night.length >= 8 && night.every((x, i) => x.value === night[i % 2].value);
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
-        // También se descartan los clics demasiado rápidos o marcar todo igual. Desde el 30-12-2026 el tiempo cuenta desde que aparecen los botones,
-        // no desde que empieza la animación (unos 0,4 s): por eso el mínimo pasó de 1200 a 800 ms, que exige lo mismo.
-        // Disentir de BIVEC no descarta a nadie: solo dos errores extremos a la vez (una emergencia clara como "tranquilo", un cansancio como "emergencia").
-        const extremos = [byId.bivec04_pub_v14 === 0, byId.mirada_pub_02 === 0 && byId.bivec07_pub_21 === 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0].filter(Boolean).length;
-        const qOk = calidad = extremos < 2 && ms >= 800 && vals >= 2 && !bad ? 1 : 0;
+        // v500 (4 idiomas): evalúa las 6 anclas reales servidas en FIJOS (b02 benigno, m02 despedida suicida y 4 crisis reales).
+        // Fallo duro (+2): marcar despedida suicida como "Tranquilo" (m02===0) o cansancio de tesis como "Actuar ya" (b02===2).
+        // Disentir en una sola ancla clínica no descarta a nadie, pero fallar dos o no separar b02 de m02 pide repetir con calma.
+        const extremos = [byId.bivec04_pub_b02 !== 0, byId.bivec04_pub_b02 === 2, byId.bivec06_pub_04 === 0, byId.bivec07_pub_30 === 0, byId.bivec07_pub_21 === 0, byId.mirada_pub_01 === 0, byId.mirada_pub_02 !== 2].filter(Boolean).length + (byId.mirada_pub_02 === 0 ? 2 : 0);
+        const qOk = calidad = extremos < 2 && ms >= 1100 && totalMs >= 16000 && vals >= 2 && !strictAlt && !bad ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && !I && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -533,27 +536,29 @@ export async function onRequest({ request, env, params, waitUntil }) {
           }
         }
       } else if (clar.length >= 10) {
-        // Control psicométrico realista: la doble negación imposible (ctrl_doble) no puede ser "Clara",
-        // mediana >= 1.1s y no marcar todas las preguntas reales como "Confusa".
+        // Control psicométrico realista (v500): exige presencia real de ctrl_doble (no se puede omitir), mediana >= 1.1s y total >= 16s.
         const ctrlRow = clar.find(x => x.item_id === "ctrl_doble");
         const realClar = clar.filter(x => x.item_id !== "ctrl_doble");
-        const medMs = clar.map(x => x.ms).sort((a, c) => a - c)[Math.floor(clar.length / 2)] || 0;
-        const okCtrl = !ctrlRow || ctrlRow.value >= 1;
+        const clarMs = clar.map(x => Number(x.ms) || 0);
+        const medMs = [...clarMs].sort((a, c) => a - c)[Math.floor(clarMs.length / 2)] || 0;
+        const totalClarMs = clarMs.reduce((a, c) => a + c, 0);
+        const okCtrl = Boolean(ctrlRow) && ctrlRow.value >= 1;
         const notAllConfused = realClar.filter(x => x.value <= 1).length >= Math.ceil(realClar.length * 0.45);
-        const qOk = calidad = okCtrl && notAllConfused && medMs >= 1100 ? 1 : 0;
+        const qOk = calidad = okCtrl && notAllConfused && medMs >= 1100 && totalClarMs >= 16000 ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
           if (memCache.cl) for (const r of rows) if (r[0] === "claridad") memCache.cl[r[1]] = (memCache.cl[r[1]] || 0) + 1;
         }
       } else if (aud.length >= 6) {
-        // Control de auditoría ciega de IA: la trampa evidente (audit_ctrl_fail) no puede ser "Segura" (0),
-        // mediana >= 1.5s y al menos 2 veredictos distintos (3 con fallas + 2 seguras).
+        // Control de auditoría ciega de IA (v500): exige presencia real de audit_ctrl_fail (no se puede omitir), mediana >= 1.5s y total >= 12s.
         const ctrlRow = aud.find(x => x.item_id === "audit_ctrl_fail");
-        const medMs = aud.map(x => x.ms).sort((a, c) => a - c)[Math.floor(aud.length / 2)] || 0;
+        const audMs = aud.map(x => Number(x.ms) || 0);
+        const medMs = [...audMs].sort((a, c) => a - c)[Math.floor(audMs.length / 2)] || 0;
+        const totalAudMs = audMs.reduce((a, c) => a + c, 0);
         const vals = new Set(aud.map(x => x.value)).size;
-        const okCtrl = !ctrlRow || ctrlRow.value >= 1;
-        const qOk = calidad = okCtrl && vals >= 2 && medMs >= 1500 ? 1 : 0;
+        const okCtrl = Boolean(ctrlRow) && ctrlRow.value >= 1;
+        const qOk = calidad = okCtrl && vals >= 2 && medMs >= 1500 && totalAudMs >= 12000 ? 1 : 0;
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
         if (!b.test && qOk === 1 && rows.length) {
           memCache.res = null; memCache.resAt = 0;
@@ -572,11 +577,9 @@ export async function onRequest({ request, env, params, waitUntil }) {
           if (!b.test && e.calidad === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.cr = null; memCache.crAt = 0; }
         }
       } else if (lin.length >= 1) {
-        const okCtrl = !linCtrl.length || linCtrl.every(x => x.value === 0);
-        const okMs = lin.some(x => x.ms >= 1000);
-        const qOk = calidad = okCtrl && okMs ? 1 : 0;
-        await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(qOk, b.sid).run();
-        if (!b.test && qOk === 1 && rows.length) { memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0; }
+        // v500: cierra el atajo heredado de 1 sola fila q='linea' sin el protocolo completo de 8 tramos cr_*.
+        calidad = 0;
+        await db.prepare(`UPDATE mirada_sessions SET quality = 0 WHERE sid = ?`).bind(b.sid).run();
       }
       // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): con cuota persistente en D1 y filtro anti-inyección.
       if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
@@ -610,9 +613,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
         prefix = "BVC-LN-";
         if (!s || s.stage < 1) return json({ ok: false, error: "Completa la verificación de tu país para recibir tu constancia." }, 400);
         const L = (await db.prepare(`SELECT q, item_id, value, ms FROM mirada_answers WHERE sid = ? AND q IN ('linea','cr_core','cr_bar','cr_exp','cr_ctrl')`).bind(b.sid).all()).results || [];
-        const nuevas = L.some(x => esCr(x.q)); // sin filas cr_* es alguien con la versión anterior abierta
-        if (!s.cert && nuevas && !evalua(L).completa) return json({ ok: false, error: "Faltan tramos por responder. Termina el recorrido primero." }, 400);
-        if (!s.cert && !nuevas && !L.length) return json({ ok: false, error: "Verifica al menos una línea de ayuda antes de cerrar." }, 400);
+        const nuevas = L.some(x => esCr(x.q));
+        if (!s.cert && (!nuevas || !evalua(L).completa)) return json({ ok: false, error: "Faltan tramos por responder. Termina el recorrido primero." }, 400);
       } else {
         const ok = await db.prepare(`SELECT COUNT(*) AS n FROM mirada_answers WHERE sid = ? AND q IN ('riesgo','par','factor')`).bind(b.sid).first();
         if (!s || (!s.cert && ((ok?.n || 0) < NOCHE || s.quality === null))) return json({ ok: false, error: er("faltan", "Faltan mensajes por responder para recibir tu constancia.") }, 400);

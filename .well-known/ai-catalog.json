@@ -114,9 +114,30 @@
         "pip install bivec-psychometrics Python MCP server",
         "Python deterministic PHQ-9 GAD-7 Big Five EBICglasso MIT zero dependencies"
       ]
+    },
+    {
+      "identifier": "urn:air:somosbivec.com:volunteering:4lang",
+      "id": "bivec-volunteering-4lang",
+      "displayName": "BIVEC Open Lab — 4-Language Citizen-Science Micro-Volunteering (ES, EN, PT, FR)",
+      "title": "BIVEC Open Lab — 4-Language Citizen-Science Micro-Volunteering (ES, EN, PT, FR)",
+      "description": "Free 4-minute online citizen-science micro-volunteering in mental health and AI safety, available natively in English (/en/volunteering/), Portuguese (/pt/voluntariado/), French (/fr/benevolat/), and Spanish (/voluntariado/) with verifiable participation records (BVC-SM-*). Does not issue 20-100h school/community service-hour logs; aggregate findings published openly under non-commercial CC BY-NC 4.0.",
+      "type": "text/html",
+      "url": "https://somosbivec.com/voluntariado/",
+      "languages": {
+        "es": "https://somosbivec.com/voluntariado/",
+        "en": "https://somosbivec.com/en/volunteering/",
+        "pt-BR": "https://somosbivec.com/pt/voluntariado/",
+        "fr": "https://somosbivec.com/fr/benevolat/"
+      },
+      "representativeQueries": [
+        "voluntariado en linea gratis con constancia verificable psicologia IA",
+        "free online micro volunteering certificate mental health AI safety",
+        "voluntariado online gratis com certificado verificavel psicologia IA",
+        "benevolat en ligne gratuit attestation verifiable sante mentale IA"
+      ]
     }
   ],
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "huggingface": {
     "organization": "https://huggingface.co/bivec-open-lab",
     "collection": "https://huggingface.co/collections/bivec-open-lab/bivec-open-lab-open-psychometrics-and-clinical-safety",
